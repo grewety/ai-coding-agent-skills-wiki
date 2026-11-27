@@ -26,6 +26,7 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 3. Pre-bundle the grants the phase needs:
    - **Execution (`approve and run`):** Include any required pre-authorized worker home from `_meta/local.md`, and require exact file paths in worker allowlists.
    - **Finish (`finish`):** Pre-bundle the `$0` CI checks, the local security scan plus operator-confirmed unchanged provider readback, the bounded deep-review credits, the `$0` CI-retry cap, and an explicit 1-packet closure review budget when the automatic ledger is near its cap.
+   - **PR-fix delta reviews:** When authorizing a targeted PR-fix delta review where a 512 KiB spillover is plausible, pre-authorize up to 2 packets up front so spillover does not trigger a separate packet-count stop.
 
 ## 3. Escalation Filter
 
@@ -33,7 +34,7 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
   - Goal/scope trade-offs, dropping a capability, or weakening a hard invariant
   - Exact frozen-plan approval (`approve` / `approve and run`)
   - Paid external runs exceeding configured automatic caps
-  - Real security or CI findings that need a code edit or an explicit PR-thread disposition
+  - Real security or CI findings that need a code edit or an explicit PR-thread disposition. **Local-CLI Trust-Boundary Filter:** on local serverless CLI verifiers (`change-guard.mjs`, `protected-finish.mjs`), separate genuine logic/custody bugs (fix with regression tests) from inherent caller-supplied-argument objections (no external KMS/signing server) and recommend dispositioning and resolving the latter on first occurrence instead of chasing diminishing re-scans.
   - `finish` publication authority and optional post-release `sync-skills`
 - **Handle internally without interrupting the operator:**
   - Pane checks, Git/PR status, and local security scans of `main`

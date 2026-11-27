@@ -8,6 +8,7 @@ updated: 2026-11-27
 
 ## Control Plane
 - [[concepts/release-train-framework]] — Harness-neutral release-train guide
+- [[concepts/operator-prompting-guide]] — Short intent-first prompting, brief-writing craft, and escalation mental model
 - [[hot]] — Cross-project index for a fresh session
 - [[log]] — Chronological release and wiki activity log
 - [[_meta/voice]] — Operator communication style and Decision Card format
@@ -22,7 +23,9 @@ updated: 2026-11-27
   - [[projects/ai-coding-agent-skills/TRAIN]] — Resume line, live state, and lanes (`Now / Next / Later / Parked`)
   - [[projects/ai-coding-agent-skills/SHIPPED]] — Compact index of shipped releases
   - Active/Upcoming Briefs:
-    - [[projects/ai-coding-agent-skills/briefs/release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh]] — 2-skill opt-in bundle (`release-train-supervisor` + `wiki-delivery-sync`)
+    - [[projects/ai-coding-agent-skills/briefs/macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5]] — Native macOS Skill Qualification
+    - [[projects/ai-coding-agent-skills/briefs/multi-change-supervisor-dispatch-01m8ffwy0027aspc38bxsfzk4j]] — Stage 2 External Multi-Change Dispatcher
+    - [[projects/ai-coding-agent-skills/briefs/operator-prompting-docs-01m8fezeakft1fhnsjxjp1md27]] — Operator Prompting Craft & Codex Ergonomics Docs
     - [[projects/ai-coding-agent-skills/briefs/review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] — Explicit Level 1 (`receipt-only`) vs. Level 2 (`whole-file-read`) reviewer proof policy
 - **wiki**
   - [[projects/wiki/PROJECT]] — Self-improvement contract

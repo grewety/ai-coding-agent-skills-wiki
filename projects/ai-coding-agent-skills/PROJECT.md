@@ -19,4 +19,10 @@ updated: 2026-11-27
 3. **Single source of truth for tasks:** Native OpenSpec `tasks.md` inside `$REPO_ROOT` is the sole mutable task authority. GitHub issues/PRs and this wiki never act as a second task list.
 4. **Archive immutability:** `openspec/changes/archive/` and Git history preserve closed changes verbatim. Active documentation and code describe only the current design.
 5. **Synchronized documentation:** Any change to skill prerequisites, versions, installation routes, or workflows updates all affected current guides in the same change before completion.
+
+## Standing Automatic Caps (No Operator Interrupt Needed)
+
+- **Diagnostic probes & bounded retries:** Local diagnostic probes `<= $0.25` and bounded Direct-CLI review retries up to **`$5.00` per change** are pre-authorized without interrupting the operator.
+- **Post-merge `sync-skills`:** Automatically included whenever the operator authorizes a merge or `finish` (no separate post-release `sync-skills` confirmation needed).
+- **Target operator touches per change:** Only 2 — exact frozen-plan Approval Card (`approve and run`) and `finish` publication authority (plus genuine goal/scope/safeguard or security/CI dispositions if encountered).
 6. **Reconcile before dispatch:** `STATE.md` keeps a full `Baseline` SHA, an `Open GitHub State` line, and a `Worktree` flag. `node scripts/wiki.mjs reconcile` compares those lines with git and GitHub.

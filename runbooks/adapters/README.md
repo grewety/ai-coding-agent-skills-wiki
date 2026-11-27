@@ -13,3 +13,4 @@ Read the supervisor adapter and, when the Driver sits in a separate pane host, t
 - [[runbooks/adapters/antigravity]] — Supervisor timer for the harness whose one-shot tool is `schedule`
 - [[runbooks/adapters/herdr]] — Pane host used with that Supervisor
 - [[runbooks/adapters/grok]] — Supervisor timer for Grok Build
+- [[runbooks/adapters/codex]] — Driver CLI ergonomics for Codex (`--approve-for-me`, `$` skills, Auto-review rules, sandbox gotchas)

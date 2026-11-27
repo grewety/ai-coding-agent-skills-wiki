@@ -29,6 +29,7 @@ node scripts/wiki.mjs reconcile
 ## Structure
 
 - [[concepts/release-train-framework]] — Harness-neutral framework guide
+- [[concepts/operator-prompting-guide]] — Short intent-first prompting, brief-writing craft, and escalation mental model
 - [[index]] — Master vault index
 - [[hot]] — Cross-project index (the live narrative stays in each `STATE.md`)
 - [[log]] — Chronological wiki and release log

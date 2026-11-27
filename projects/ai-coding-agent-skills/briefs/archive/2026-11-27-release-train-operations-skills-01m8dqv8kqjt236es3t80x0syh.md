@@ -4,9 +4,11 @@ type: brief
 slug: release-train-operations-skills
 change_id: release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh
 github_issue: 77
-lane: now
-status: proposed
+lane: archived
+status: archived
 updated: 2026-11-27
+shipped_commit: 115db08d
+receipt_sha256: 6c274f5f
 ---
 
 # Change Brief: Release Train Operations Skills

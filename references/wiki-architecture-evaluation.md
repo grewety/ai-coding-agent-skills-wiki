@@ -154,7 +154,7 @@ Currently [[concepts/release-train-framework]] mixes generic framework theory wi
 - Section 5 hardcodes a copy-paste prompt for `grewety/ai-coding-agent-skills` and lists 6 filenames.
 - Section 6 ("Packaging & Cutover Plan") hardcodes repo-specific cutover steps (`#74`, `#77`, legacy personal OneDrive folder) that drift quickly.
 
-Both should move out of `concepts/release-train-framework.md`. Keep `concepts/` 100% project-agnostic (at most a generic `<repo>` example in Section 5, and move Section 6's remaining cutover item into [[projects/ai-coding-agent-skills/briefs/release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh]] or [[projects/ai-coding-agent-skills/TRAIN]]).
+Both should move out of `concepts/release-train-framework.md`. Keep `concepts/` 100% project-agnostic (at most a generic `<repo>` example in Section 5, and move Section 6's remaining cutover item into [[projects/ai-coding-agent-skills/briefs/archive/2026-11-27-release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh]] or [[projects/ai-coding-agent-skills/TRAIN]]).
 
 ### Why Putting the Raw 6-Line Prompt in `TRAIN.md` Is Only Half the Fix
 
