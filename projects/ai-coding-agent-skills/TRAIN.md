@@ -14,7 +14,7 @@ updated: 2026-11-27
 Lane-based delivery queue. Create an item with `node scripts/wiki.mjs brief-new` (`briefs/<slug>-<ulid>.md`). On closeout, `node scripts/wiki.mjs brief-ship` archives it and appends [[projects/ai-coding-agent-skills/SHIPPED]].
 
 ## Now (In Flight)
-  - After it ships: publish this vault and archive the legacy personal workbook. Keep that workbook path in `_meta/local.md`.
+- *(none — clean baseline at `115db08d`)*
 
 ## Next (Ready to Propose)
 - **[[projects/ai-coding-agent-skills/briefs/operator-prompting-docs-01m8fezeakft1fhnsjxjp1md27]]** — Operator Prompting Craft & Codex Ergonomics Docs
