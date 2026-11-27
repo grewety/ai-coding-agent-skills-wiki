@@ -1,0 +1,30 @@
+# Supervisor Bootstrap Contract
+
+This repository is an operational Obsidian wiki. It is **not** a second task list. For a software repository, OpenSpec `tasks.md` inside that repository remains the sole mutable task authority. Control-plane adaptations live in `projects/wiki/` and never become a second product task list.
+
+## Fresh-Session Startup (Read Order)
+
+1. Read `hot.md` (cross-project index).
+2. Read `_meta/voice.md` (operator style and Decision Card format).
+3. Read `_meta/local.md` if present (gitignored local paths, host pins, and worker homes).
+4. Read every project `STATE.md` and `PROJECT.md` linked from `hot.md`.
+5. Read `runbooks/supervisor-dispatch.md` before launching or monitoring any Driver pane.
+6. Run `node scripts/wiki.mjs reconcile` before dispatch. If it reports drift, update the affected `STATE.md` before any Driver command.
+7. Read the matching file in `runbooks/adapters/` before the first Driver command.
+
+## Standing Rules
+
+- **Mandatory reactive monitoring:** Whenever you launch or unblock a background Driver pane, immediately arm the one-shot reactive check from that harness adapter and keep chaining checks until a real governance stop or terminal completion. Never make the operator type `check in`.
+- **Escalation filter:** Handle routine diagnostics, status checks, and local security scans internally. Interrupt the operator **only** for real governance gates (goal/scope trade-offs, exact frozen-plan approval, paid external runs above configured automatic caps, security/CI dispositions, `finish` publication authority, or post-release `sync-skills`).
+- **Keep live state lean:** The live narrative belongs only in `projects/<name>/STATE.md` (< 40 lines). `hot.md` stays a short index (< 500 words). Record completed releases as 1-line rows in that project's `SHIPPED.md`, move completed briefs to `briefs/archive/YYYY-MM-DD-<full-change-name>.md`, and append a 1-line entry to `log.md`. Prefer `node scripts/wiki.mjs brief-ship` for that closeout.
+- **OpenSpec identity alignment (mint-once-at-brief-creation):** Mint `<slug>-<lowercase-ulid>` **once** when creating a brief (`briefs/<slug>-<ulid>.md`) so concurrent collaborators never collide. Prefer `node scripts/wiki.mjs brief-new`. When `/openspec-propose` runs from that brief, reuse the exact pre-minted `change_id` unchanged (never append a second suffix), bind `github_issue` at propose time, and always reference changes by full `<slug>-<ulid>` name.
+- **Public-repo hygiene:** Never commit machine-local absolute paths, usernames, personal cloud-workbook paths, credentials, or private host configs to tracked files. Keep machine-specific bindings in gitignored `_meta/local.md`. `node scripts/wiki-check.mjs` must pass before a commit.
+- **Self-improvement:** Append a process mistake to `projects/wiki/corrections.md`. Promote it into a brief only after an operator decision.
+
+## Resume line
+
+`projects/<name>/TRAIN.md` owns the copy-paste resume prompt. Do not paste a file list into it:
+
+```text
+Act as Supervisor for projects/<name> per AGENTS.md. Reconcile live state, resume monitoring if work is in flight, or present the next Decision Card.
+```

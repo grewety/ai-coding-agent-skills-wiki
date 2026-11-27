@@ -1,0 +1,42 @@
+---
+title: Supervisor Dispatch Runbook
+type: runbook
+updated: 2026-11-27
+---
+
+# Supervisor Dispatch Runbook
+
+Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. Command flags live in [[runbooks/adapters/README]]. Gotchas live in [[runbooks/pitfalls]].
+
+## 1. Mandatory Reactive Monitoring
+
+1. **Arm a check on launch or unblock.** In the same turn that you start a Driver pane or relay an operator decision (`approve`, `authorize`, `finish`, `retry`), arm the one-shot check from the harness adapter.
+   - Proposal, freeze, 1-packet review, or PR checks: **3–4 minutes**
+   - Multi-packet review, full implementation, or a PR fix: **5–6 minutes**
+2. **Chain checks until a real stop or completion.**
+   - On wakeup, read the pane through the adapter and compare Git/GitHub with `node scripts/wiki.mjs reconcile`. Follow [[runbooks/pitfalls]] for worktree status during a Direct-CLI review.
+   - If the Driver is still working, emit a **1-line progress update** and **immediately arm the next check** in the same turn.
+   - Stop only for a **real governance gate** (numbered Decision Card, recommendation `1`) or **terminal completion**.
+3. **On terminal completion,** confirm the clean baseline, then update that project's `STATE.md`. Use `node scripts/wiki.mjs brief-ship` for the archive, `SHIPPED.md`, and `log.md` row. Change `hot.md` only when the project set or the open-decision pointer changes.
+
+## 2. Driver Launch Hygiene
+
+1. Launch execution and `finish` from a fresh session rooted in the change worktree. Confirm the pane actually started before arming the timer.
+2. Invoke `review-candidate.mjs` directly. Do not wrap it in a compound `set -e` script.
+3. Pre-bundle the grants the phase needs:
+   - **Execution (`approve and run`):** Include any required pre-authorized worker home from `_meta/local.md`, and require exact file paths in worker allowlists.
+   - **Finish (`finish`):** Pre-bundle the `$0` CI checks, the local security scan plus operator-confirmed unchanged provider readback, the bounded deep-review credits, the `$0` CI-retry cap, and an explicit 1-packet closure review budget when the automatic ledger is near its cap.
+
+## 3. Escalation Filter
+
+- **Escalate immediately (numbered Decision Card, option `1` recommended):**
+  - Goal/scope trade-offs, dropping a capability, or weakening a hard invariant
+  - Exact frozen-plan approval (`approve` / `approve and run`)
+  - Paid external runs exceeding configured automatic caps
+  - Real security or CI findings that need a code edit or an explicit PR-thread disposition
+  - `finish` publication authority and optional post-release `sync-skills`
+- **Handle internally without interrupting the operator:**
+  - Pane checks, Git/PR status, and local security scans of `main`
+  - Verifying `receipt.json` SHA-256 and live GitHub Pages byte parity
+  - Updating `STATE.md`, `hot.md` when the index changes, `SHIPPED.md`, and `log.md`
+  - Closing finished Driver panes

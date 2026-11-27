@@ -1,0 +1,15 @@
+# Machine-local overrides (paths, host pins, local worker homes)
+_meta/local.md
+
+# Personal Obsidian plugins, themes, and workspace state
+.obsidian/
+
+# Wiki mutation lock
+.wiki.lock
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.trash/
