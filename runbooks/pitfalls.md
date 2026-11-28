@@ -1,7 +1,7 @@
 ---
 title: Operational Pitfalls
 type: runbook
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Operational Pitfalls
@@ -17,3 +17,9 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 7. On `invalid-native-output`, read the fixed-enum diagnostic reason before spending another full review budget.
 8. Use the harness adapter for command flags. Do not reuse one harness's flags in another.
 9. Record a process mistake as an observation brief in `projects/wiki/briefs/later/`. Change a runbook only after the operator promotes it.
+
+## Periodic Mechanical-vs-Judgement Audit
+
+Periodically audit this list during wiki retrospectives:
+- **Mechanical rules** (deterministic file, frontmatter, path, or link invariants such as `#5` and `#6`) should graduate into automated checks in `scripts/wiki-check.mjs` and be pruned or marked enforced here.
+- **Judgement rules** (runtime CLI ergonomics, sequencing, or diagnostic triage) stay here as short, high-signal reminders.

@@ -2,7 +2,7 @@
 title: Operator Prompting & Brief-Writing Guide
 type: concept
 tags: [prompting, briefs, operator, release-train]
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Operator Prompting & Brief-Writing Guide
@@ -72,6 +72,15 @@ Planning spirals happen when scope, failure alternatives, pinned facts, or pass 
 5. **Pin facts before propose from read-only checks.** Verify package versions, tags, commit SHAs, and runtime floors with read-only registry/git readback or disposable-scratch probes—never from memory—and require re-verification before propose.
 6. **Default to Goal-First mode.** Use Goal-First whenever a change has a single verifiable outcome. Ask for `task-guided` explicitly only when strict execution order, a prescribed method, or staged external/destructive authority applies.
 7. **Never write ambiguous "stop on a failed check" clauses.** Routine in-scope test, doc, or review failures should auto-enter bounded correction cycles instead of stopping at cycle 0.
+8. **Prefer behavioral durability and optional Target Test Seam(s).** Describe observable behavior and, when helpful, name the **Target Test Seam(s)** (module, CLI command, or contract boundary) where regression tests should attach. Avoid pinning volatile line numbers or transient internal helper names that rot on the first edit.
+
+### Pre-Propose Frontier Grilling (`➡️` Defaults)
+
+Before invoking `/openspec-propose` on an ambiguous brief, surface **only the unresolved frontier decisions**—one short question per open fork, with the recommended default marked `➡️`:
+
+- *Example:* `Storage format? ➡️ Plain Markdown frontmatter | SQLite sidecar`
+- Skip anything already settled by `PROJECT.md`, [[decisions/README]], or [[decisions/out-of-scope/README]].
+- Once the operator accepts the `➡️` defaults (or overrides one), fold the answers into the brief and run `/openspec-propose`.
 
 ---
 
@@ -103,12 +112,15 @@ flowchart TD
 
 ## 4. Fresh-Session Rollover & Profile Hygiene
 
-### When to Rotate Sessions
+### When to Rotate Sessions (5-Step Phase-Boundary Tree)
 
-Start a fresh session at clean phase boundaries (`freeze -> execute`, `execute -> finish`, `change N -> change N+1`) or whenever context exceeds ~60%.
-- **Supervisor:** paste the 1-line resume prompt from `projects/<name>/TRAIN.md`.
-- **Driver:** launch from the change worktree using the footer starter prompt.
-- **Never summarize chat history by hand:** authoritative state lives on disk in `STATE.md`, the worktree, and OpenSpec records.
+Start a fresh session at clean phase boundaries (`freeze -> execute`, `execute -> finish`, `change N -> change N+1`) or whenever context exceeds ~60%:
+
+1. **Confirm state is on disk:** Active brief frontmatter (`briefs/now/<change_id>.md`), local commits, and OpenSpec records reflect the exact checkpoint.
+2. **Close idle Driver panes:** Do not leave completed-phase TUIs running in the background.
+3. **Start a clean session** rooted in the wiki (Supervisor) or the change worktree (Driver).
+4. **Re-anchor with 1 line:** Paste the 1-line resume prompt from `projects/<name>/TRAIN.md` (Supervisor) or the footer starter prompt (Driver)—never hand-summarize chat history.
+5. **Reconcile before acting:** Run `node scripts/wiki.mjs reconcile` and confirm live git/GitHub parity before dispatching the next phase.
 
 ### Profile & Skill Hygiene
 
