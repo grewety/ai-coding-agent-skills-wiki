@@ -5,7 +5,7 @@ project: wiki
 slug: enforce-automatic-escalation-caps
 change_id: enforce-automatic-escalation-caps-01m8gtkxc534pf7891bkfrz4sk
 github_issue: null
-lane: later
+lane: now
 status: observation
 updated: 2026-11-28
 ---
