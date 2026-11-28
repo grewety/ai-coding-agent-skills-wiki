@@ -5,9 +5,13 @@ project: wiki
 slug: dataview-directory-lanes
 change_id: dataview-directory-lanes-01m8gr3m0ha8ycn29n1hzbddmz
 github_issue: null
-lane: now
-status: executing
+lane: shipped
+status: shipped
 updated: 2026-11-28
+shipped_date: 2026-11-28
+shipped_commit: dfc59f2
+receipt_sha256: none
+summary: "Dataview dashboards, git mv directory lanes, invariant brief filenames, and YYYY-MM/ shipped & log sharding"
 ---
 
 # Change Brief: Dataview-Driven Self-Contained Briefs & Directory-Based Lanes

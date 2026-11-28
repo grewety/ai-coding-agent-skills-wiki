@@ -1,13 +1,12 @@
 ---
 title: Live State — wiki
 type: state
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Live State
 
 - **Active Change:** none
 - **Stage:** idle
-- **Last Shipped:** `control-plane-hardening-01m8fcgdz7d9nj1a0g6vneckdx`
-- **Inbox:** 1 open row in `corrections.md` (frozen `#77` plan still narrates `hot.md`).
-- **Next Action:** Promote or reject that row only through an operator decision. Append new process mistakes to `corrections.md`.
+- **Last Shipped:** `dataview-directory-lanes-01m8gr3m0ha8ycn29n1hzbddmz`
+- **Next Action:** Append process mistakes to `corrections.md`. Promote one only after an operator decision.
