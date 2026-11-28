@@ -8,8 +8,8 @@ github_issue: 93
 lane: now
 status: in-progress
 stage: awaiting-approval
-worktree_head: 3b46df091acd0a94b5e09cf9af6f263612805d6d
-next_action: Operator exact approval for hotfix plan 3b46df09 / 5dc81730 and execution grant
+worktree_head: 2ac5927f1a0ef6c87c2efc89cb5b502fd2bc4221
+next_action: Operator exact approval for refrozen #93 hotfix plan 2ac5927f / a4c4ba1c and execution grant
 updated: 2026-11-28
 ---
 
