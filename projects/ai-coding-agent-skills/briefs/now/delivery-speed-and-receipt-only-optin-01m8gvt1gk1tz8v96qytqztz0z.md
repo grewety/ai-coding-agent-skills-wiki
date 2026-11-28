@@ -8,7 +8,7 @@ github_issue: 92
 lane: now
 status: in-progress
 stage: proposing
-worktree_head: c106779
+worktree_head: c10677904bbfefd2cb9426a47e345fd905bb942a
 next_action: Run propose-to-freeze via Codex Driver and await frozen-plan Approval Card
 updated: 2026-11-28
 ---
