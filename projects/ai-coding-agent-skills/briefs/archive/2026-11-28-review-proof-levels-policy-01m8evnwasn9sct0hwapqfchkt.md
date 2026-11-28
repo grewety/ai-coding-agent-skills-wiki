@@ -3,10 +3,12 @@ title: Change Brief — Configurable Review Proof Levels (Level 1 Receipt-Only v
 type: brief
 slug: review-proof-levels-policy
 change_id: review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt
-github_issue: null
-lane: next
-status: brief
-updated: 2026-11-27
+github_issue: 89
+lane: archived
+status: archived
+updated: 2026-11-28
+shipped_commit: c10677904bbfefd2cb9426a47e345fd905bb942a
+receipt_sha256: 8b24d696fbcf9fbcdd73de735d2fe9e1faf92df753fb447dc31a651347c474be
 ---
 
 # Change Brief: Configurable Review Proof Levels (Level 1 vs. Level 2)

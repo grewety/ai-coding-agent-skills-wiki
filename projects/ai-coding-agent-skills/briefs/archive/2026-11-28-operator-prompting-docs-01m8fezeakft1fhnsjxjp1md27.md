@@ -3,10 +3,12 @@ title: Change Brief — Operator Prompting Craft & Codex Ergonomics Docs
 type: brief
 slug: operator-prompting-docs
 change_id: operator-prompting-docs-01m8fezeakft1fhnsjxjp1md27
-github_issue: null
-lane: next
-status: brief
-updated: 2026-11-27
+github_issue: 86
+lane: archived
+status: archived
+updated: 2026-11-28
+shipped_commit: eb95501b39a8446ae25888c5f72a24ebda484413
+receipt_sha256: 7dd11706c8e6e96ded05068e9b1f5a200581cbd982c28be4150821acb3be36f1
 ---
 
 # Change Brief: Operator Prompting Craft & Codex Ergonomics Docs

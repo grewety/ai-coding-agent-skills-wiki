@@ -23,10 +23,9 @@ updated: 2026-11-27
   - [[projects/ai-coding-agent-skills/TRAIN]] — Resume line, live state, and lanes (`Now / Next / Later / Parked`)
   - [[projects/ai-coding-agent-skills/SHIPPED]] — Compact index of shipped releases
   - Active/Upcoming Briefs:
+    - [[projects/ai-coding-agent-skills/briefs/orca-environment-support-01m8ggsavrc9d1cwypwche2wfr]] — Orca Environment Support for Delivery Skills
     - [[projects/ai-coding-agent-skills/briefs/macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5]] — Native macOS Skill Qualification
     - [[projects/ai-coding-agent-skills/briefs/multi-change-supervisor-dispatch-01m8ffwy0027aspc38bxsfzk4j]] — Stage 2 External Multi-Change Dispatcher
-    - [[projects/ai-coding-agent-skills/briefs/operator-prompting-docs-01m8fezeakft1fhnsjxjp1md27]] — Operator Prompting Craft & Codex Ergonomics Docs
-    - [[projects/ai-coding-agent-skills/briefs/review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] — Explicit Level 1 (`receipt-only`) vs. Level 2 (`whole-file-read`) reviewer proof policy
 - **wiki**
   - [[projects/wiki/PROJECT]] — Self-improvement contract
   - [[projects/wiki/STATE]] — Live wiki-adaptation state
@@ -34,6 +33,7 @@ updated: 2026-11-27
   - [[projects/wiki/SHIPPED]] — Applied control-plane changes
   - [[projects/wiki/corrections]] — Inbox of process mistakes awaiting promotion
   - Active/Upcoming Briefs:
+    - [[projects/wiki/briefs/dataview-directory-lanes-01m8gr3m0ha8ycn29n1hzbddmz]] — Dataview-Driven Self-Contained Briefs & Directory-Based Lanes
 
 ## Architecture Decisions
 - [[decisions/001-direct-cli-reviewer-simplification]] — Pivot from Tier A/B OS containment to a single Direct-CLI Independent Reviewer

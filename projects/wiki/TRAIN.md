@@ -18,6 +18,7 @@ Adapt the control plane here. Product delivery stays on [[projects/ai-coding-age
 None.
 
 ## Next (Ready to Propose)
+- **[[projects/wiki/briefs/dataview-directory-lanes-01m8gr3m0ha8ycn29n1hzbddmz]]** — Dataview-Driven Self-Contained Briefs & Directory-Based Lanes
 
 None.
 

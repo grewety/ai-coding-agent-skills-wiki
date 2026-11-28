@@ -84,7 +84,7 @@ Almost every comparable tool is either a personal knowledge wiki **or** an ungua
 
 1. **Multi-file state drift appeared immediately (even with ~12 files):**
    - At evaluation time, [[hot]] and [[projects/ai-coding-agent-skills/STATE]] reported `#77` stopped at `approach-02` (`invalid-native-output`) in pane `w1:p2` (`done`) on baseline `9ae0bb27`, while gitignored `_meta/local.md` reported `#77` paused for reboot in pane `w1:p3` on `approach-03`.
-   - [[projects/ai-coding-agent-skills/briefs/review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] noted hotfix PR `#78` (`cb37fa2`) had already shipped, while [[hot]], [[projects/ai-coding-agent-skills/STATE]], [[projects/ai-coding-agent-skills/SHIPPED]], and [[log]] still reported `9ae0bb27` and omitted `#78`.
+   - [[projects/ai-coding-agent-skills/briefs/archive/2026-11-28-review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] noted hotfix PR `#78` (`cb37fa2`) had already shipped, while [[hot]], [[projects/ai-coding-agent-skills/STATE]], [[projects/ai-coding-agent-skills/SHIPPED]], and [[log]] still reported `9ae0bb27` and omitted `#78`.
    - [[concepts/release-train-framework]] (Section 6) still listed completing `direct-cli-reviewer-simplification` (`#74`) as the current `Now` change, and [[projects/ai-coding-agent-skills/TRAIN]] still said "once `direct-cli-reviewer-simplification` lands" after it had already shipped.
    - [[concepts/release-train-framework]] (Section 3) still wrote `briefs/<slug>.md`, contradicting Section 4 (`briefs/<slug>-<ulid>.md`).
 
