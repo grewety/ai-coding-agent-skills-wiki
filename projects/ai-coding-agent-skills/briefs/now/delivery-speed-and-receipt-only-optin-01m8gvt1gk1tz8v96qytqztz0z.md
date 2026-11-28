@@ -7,9 +7,9 @@ change_id: delivery-speed-and-receipt-only-optin-01m8gvt1gk1tz8v96qytqztz0z
 github_issue: 92
 lane: now
 status: in-progress
-stage: awaiting-approval
+stage: implementing
 worktree_head: 5b18224c4e57fd29c3f58812a36c17c0da300b9d
-next_action: Operator exact frozen-plan approval (5b18224c / 58e352bf) and execution grant
+next_action: Monitor Codex Driver execution of approved plan 5b18224c through candidate review
 updated: 2026-11-28
 ---
 
