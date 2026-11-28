@@ -5,9 +5,13 @@ project: wiki
 slug: driver-handover-file-contract
 change_id: driver-handover-file-contract-01m8hrfmeg84gbj6yjytjb4s3v
 github_issue: null
-lane: now
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-28
+shipped_date: 2026-11-28
+shipped_commit: e8973d4
+receipt_sha256: none
+summary: "Defined atomic driver-handover.json / supervisor-decision.json contract and wakeup/fallback rules in supervisor-dispatch.md, herdr.md, and antigravity.md (skill-template auto-emission queued for ai-coding-agent-skills)"
 ---
 
 # Observation: Driver Handover File Contract (Replace Screen Scraping)
