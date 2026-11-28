@@ -8,7 +8,7 @@ updated: 2026-11-28
 
 # Ecosystem Inspiration Analysis
 
-> **Reference snapshot (2026-11-28):** Follow-up comparison to [[references/wiki-architecture-evaluation]], evaluating `ai-coding-agent-skills-wiki` after [[decisions/003-control-plane-hardening]] and [[decisions/004-dataview-directory-lanes]] against four concrete repositories: `OthmanAdi/planning-with-files`, `mattpocock/skills`, `cursor-plugins`, and `Ar9av/obsidian-wiki`.
+> **Reference snapshot (2026-11-28):** Follow-up comparison to [[references/wiki-architecture-evaluation]], evaluating `ai-coding-agent-skills-wiki` after ADR 003 and [[decisions/004-dataview-directory-lanes]] against four concrete repositories: `OthmanAdi/planning-with-files`, `mattpocock/skills`, `cursor-plugins`, and `Ar9av/obsidian-wiki`.
 
 ## 1. Status Since Initial Evaluation
 
@@ -20,7 +20,7 @@ Nearly all P0 and P1 items from [[references/wiki-architecture-evaluation]] ship
 
 ### Residual P0 Gaps Identified (2026-11-28)
 
-1. **Post-ADR-004 doc drift:** [[concepts/release-train-framework]] and [[concepts/operator-prompting-guide]] still referenced retired `STATE.md`, `SHIPPED.md`, `corrections.md`, and `briefs/archive/` paths; [[decisions/002-lane-based-obsidian-release-train]] and [[decisions/003-control-plane-hardening]] lacked `superseded_by` links to [[decisions/004-dataview-directory-lanes]].
+1. **Post-ADR-004 doc drift:** [[concepts/release-train-framework]] and [[concepts/operator-prompting-guide]] still referenced retired `STATE.md`, `SHIPPED.md`, `corrections.md`, and `briefs/archive/` paths; retired ADRs 002 and 003 lacked `superseded_by` links to [[decisions/004-dataview-directory-lanes]] (later removed from the active tree into Git history).
 2. **CRLF frontmatter fragility:** `scripts/lib.mjs` `parseFrontmatter()` assumed LF-only (`---\n`), risking silent parse failures after Windows Obsidian edits.
 3. **Non-atomic `brief-move` / `brief-ship` failure window:** Writing updated frontmatter in place before `git mv` left mismatched `lane:` metadata if `git mv` failed.
 4. **Single-project `reconcile` cap and coarse git drift:** `scripts/wiki.mjs reconcile` errored if more than one project had `repo:` frontmatter and did not distinguish `ahead`, `behind`, `not_ancestor` (rebased), or `unavailable` checkouts.

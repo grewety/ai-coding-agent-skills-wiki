@@ -46,8 +46,6 @@ SORT project ASC, choice(lane = "now", 1, choice(lane = "next", 2, choice(lane =
 - [[decisions/README]] — 3-part ADR gate and decision index
 - [[decisions/out-of-scope/README]] — Settled architectural "no"s and revisit triggers
 - [[decisions/001-direct-cli-reviewer-simplification]] — Pivot from Tier A/B OS containment to a single Direct-CLI Independent Reviewer
-- [[decisions/002-lane-based-obsidian-release-train]] — Replace legacy workbooks and ticket friction with a lane-based Obsidian wiki
-- [[decisions/003-control-plane-hardening]] — One live narrative, checked mutations, and a promoted correction inbox
 - [[decisions/004-dataview-directory-lanes]] — Zero-conflict directory-based lanes, brief-owned live state, `YYYY-MM/` archives/logs, and Obsidian Dataview dashboards
 - [[decisions/005-xdg-records-standalone-config-and-ttl]] — XDG separation for standalone project config, per-change verification records with 7-day TTL, and ephemeral worktrees
 
