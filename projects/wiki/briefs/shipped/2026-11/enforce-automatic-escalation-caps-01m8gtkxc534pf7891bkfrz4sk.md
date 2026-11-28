@@ -5,9 +5,13 @@ project: wiki
 slug: enforce-automatic-escalation-caps
 change_id: enforce-automatic-escalation-caps-01m8gtkxc534pf7891bkfrz4sk
 github_issue: null
-lane: now
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-28
+shipped_date: 2026-11-28
+shipped_commit: 2ec85b6
+receipt_sha256: none
+summary: "Promoted standing automatic diagnostic/review cap enforcement (aligned with PROJECT.md) into runbooks/pitfalls.md (#12)"
 ---
 
 # Observation: Enforce Standing Automatic Caps Without Over-Escalating Diagnostics

@@ -5,9 +5,13 @@ project: wiki
 slug: herdr-paste-and-opus-default-lessons
 change_id: herdr-paste-and-opus-default-lessons-01m8hr9dw1c319d3zbbt0zya7x
 github_issue: null
-lane: now
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-28
+shipped_date: 2026-11-28
+shipped_commit: 2ec85b6
+receipt_sha256: none
+summary: "Promoted Herdr <900-char paste/Enter check and strict zero-preamble reviewer config default into runbooks/pitfalls.md (#10-#11)"
 ---
 
 # Observation: Herdr Paste-Mode Enter & Reviewer Config Defaults from `#92`
