@@ -4,11 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: review-receipt-preamble-hotfix
 change_id: review-receipt-preamble-hotfix-01m8h81t7eb2bb1yme8ddqachw
-github_issue: null
+github_issue: 93
 lane: now
 status: in-progress
-stage: proposing
-next_action: Run propose-to-freeze via Codex Driver (w1:pS) and await frozen-plan Approval Card
+stage: awaiting-approval
+worktree_head: 3b46df091acd0a94b5e09cf9af6f263612805d6d
+next_action: Operator exact approval for hotfix plan 3b46df09 / 5dc81730 and execution grant
 updated: 2026-11-28
 ---
 
