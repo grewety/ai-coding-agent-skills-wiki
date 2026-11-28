@@ -5,12 +5,17 @@ project: ai-coding-agent-skills
 slug: review-receipt-preamble-hotfix
 change_id: review-receipt-preamble-hotfix-01m8h81t7eb2bb1yme8ddqachw
 github_issue: 93
-lane: now
-status: in-progress
-stage: ready-for-finish
+lane: shipped
+status: shipped
+stage: finishing
+prs: "94, 95"
 worktree_head: 3cac10220e55cee699ab5585207c01328d72b9cb
-next_action: Operator finish publication authority for #93 (3cac1022) + install:local --update to unblock #92
+next_action: Monitor protected finish (PR, CI, archive, closure PR, Pages, install:local) for #93
 updated: 2026-11-28
+shipped_date: 2026-11-28
+shipped_commit: feb2137d650b3d39f94e763e3b1c6201b5aca71b
+receipt_sha256: df553a7a9ce1a56642a29d91866b87707d60c1e8d15f525c2dc0ed42be57b207
+summary: "Restored Direct-CLI acceptance of benign prose before the terminal 5-line review receipt while preserving strict marker, binding, and whole-file proof checks (0.27.1 / 1.17.1)."
 ---
 
 # Change Brief: Fix Direct-CLI Receipt Preamble Rejection Regression

@@ -7,9 +7,9 @@ change_id: delivery-speed-and-receipt-only-optin-01m8gvt1gk1tz8v96qytqztz0z
 github_issue: 92
 lane: now
 status: in-progress
-stage: blocked-harness-framing
+stage: ready-to-resume
 worktree_head: 44c10f1d3915519c54d99edf18a385ac86340463
-next_action: Operator decision on #89 zero-preamble framing regression (hotfix main vs retry 44c10f1)
+next_action: Unblocked by #93 (feb2137d) — operator decision to resume #92 candidate review (using installed 0.27.1 preamble fix) or rebase on main
 updated: 2026-11-28
 ---
 
