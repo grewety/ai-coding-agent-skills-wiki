@@ -1,7 +1,8 @@
 ---
 title: ADR 003 — Control-Plane Hardening
 type: decision
-status: accepted
+status: superseded
+superseded_by: decisions/004-dataview-directory-lanes
 date: 2026-11-27
 ---
 

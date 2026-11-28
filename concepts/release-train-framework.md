@@ -2,7 +2,7 @@
 title: Release Train Operational Framework
 type: concept
 tags: [framework, release-train, supervisor, obsidian-wiki]
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Release Train Operational Framework
@@ -16,10 +16,10 @@ Traditional ticket trackers (Jira, Linear, GitHub Projects) were built for human
 - Agents cannot read or update ticket boards cleanly without brittle API plumbing.
 - Historical closure comments bloat active planning views.
 
-Modeled on [`Ar9av/obsidian-wiki`](https://github.com/Ar9av/obsidian-wiki), this framework treats **plain Git-tracked Markdown as the artifact, Obsidian as the viewer, and Agent Skills as the maintenance layer**:
-- **Zero-bloat fresh sessions:** A new AI session boots from `AGENTS.md`, a short `hot.md` index, and each linked `STATE.md`.
-- **Lane-based clarity:** Upcoming work lives in four simple lanes (`Now / Next / Later / Parked`) rather than fragile decimal numbering (`Item 4.5`, `Item 5.5`).
-- **Git stays the audit trail:** Full specs, diffs, and receipts live in `openspec/changes/archive/` and Git history. The wiki stores only a 1-row-per-release index (`SHIPPED.md`) and durable architectural decisions (`decisions/`).
+Modeled on [`Ar9av/obsidian-wiki`](https://github.com/Ar9av/obsidian-wiki) with [`obsidian-dataview`](https://github.com/blacksmithgu/obsidian-dataview) (see [[decisions/004-dataview-directory-lanes]]), this framework treats **plain Git-tracked Markdown briefs as the source of truth, directory placement as the release-train state, Obsidian Dataview as the live dashboard, and Agent Skills as the maintenance layer**:
+- **Zero-bloat fresh sessions:** A new AI session boots from `AGENTS.md`, `hot.md`, each project's `PROJECT.md` and `TRAIN.md`, and active briefs under `projects/<name>/briefs/now/`.
+- **Conflict-free directory lanes:** Work moves across `briefs/{now,next,later,parked}/<change_id>.md` and `briefs/shipped/YYYY-MM/<change_id>.md` via `git mv` without renaming `<change_id>.md` or mutating any shared global Markdown file.
+- **Git stays the audit trail:** Full specs, diffs, and receipts live in `openspec/changes/archive/` and Git history. Shipped briefs carry compact frontmatter stamps (`shipped_date`, `shipped_commit`, `receipt_sha256`, `summary`) rendered automatically in `TRAIN.md` and `log.md`, alongside durable ADRs in `decisions/`.
 
 ---
 
@@ -28,7 +28,7 @@ Modeled on [`Ar9av/obsidian-wiki`](https://github.com/Ar9av/obsidian-wiki), this
 | Role | Who / Where | Owns |
 | :--- | :--- | :--- |
 | **Operator (You)** | Human decision-maker | Product intent, scope/safety trade-offs, exact frozen-plan approval, paid-budget exceptions, `finish` publication authority, and post-release `sync-skills`. |
-| **Supervisor** | Interactive chat agent | Reads the wiki, dispatches Driver panes, runs the reactive monitoring loop for the active harness, triages routine diagnostics, emits numbered Decision Cards on real gates, and keeps each `STATE.md` current. |
+| **Supervisor** | Interactive chat agent | Reads the wiki, reconciles live git/GitHub state, dispatches Driver panes, runs the reactive monitoring loop for the active harness, triages routine diagnostics, emits numbered Decision Cards on real gates, and keeps each active brief's frontmatter current. |
 | **Driver** | Autonomous coding agent in an isolated worktree | Executes the OpenSpec lifecycle (`propose → freeze → execute → verify → finish`), runs tests/gates, invokes independent reviewers, and makes local commits. |
 
 > **Single task authority:** OpenSpec `tasks.md` inside the target repository remains the sole mutable task list for an active change. Neither GitHub issues nor this wiki acts as a second task list.
@@ -41,15 +41,15 @@ Harness commands live in `runbooks/adapters/`. This guide names the duty, not th
 
 ```mermaid
 flowchart LR
-  A["1. Brief<br/>briefs/&lt;slug&gt;-&lt;ulid&gt;.md<br/>(Now / Next)"] --> B["2. Freeze<br/>Driver proposes and freezes<br/>Decision Card: Approve and Run"]
+  A["1. Brief<br/>briefs/now|next/&lt;slug&gt;-&lt;ulid&gt;.md"] --> B["2. Freeze<br/>Driver proposes and freezes<br/>Decision Card: Approve and Run"]
   B --> C["3. Execute and Verify<br/>Driver implements, gates, and review<br/>Supervisor monitors on a reactive timer"]
-  C --> D["4. Ship and Roll<br/>finish, PR merge, archive<br/>Update SHIPPED.md and STATE.md"]
+  C --> D["4. Ship and Roll<br/>finish, PR merge, archive<br/>brief-ship to briefs/shipped/YYYY-MM/"]
 ```
 
-1. **Brief:** Align on *What*, *Why*, *Hard Invariants*, and *Done* in a 1-page `briefs/<slug>-<ulid>.md` file and place it in `TRAIN.md`. Mint the id once, with `node scripts/wiki.mjs brief-new` when the helper is available.
+1. **Brief:** Align on *What*, *Why*, *Hard Invariants*, and *Done* in a 1-page `briefs/<lane>/<slug>-<ulid>.md` file. Mint the id once with `node scripts/wiki.mjs brief-new`.
 2. **Freeze:** Supervisor launches a Driver pane to generate and freeze the OpenSpec plan, then presents a compact **Decision Card** (`1. Approve & Run`, `2. Revise`, `3. Hold`).
-3. **Execute & Verify:** Driver implements, runs tests/gates, and invokes the independent reviewer. Supervisor checks progress on the harness reactive timer, handles routine diagnostics internally, and interrupts **only** on a real governance gate.
-4. **Ship & Roll:** After the operator's `finish` grant, Driver opens the protected implementation and closure PRs, merges, archives, and retires worktrees. Supervisor verifies clean `main` and live release parity, then `node scripts/wiki.mjs brief-ship` moves the brief to `briefs/archive/`, appends one `SHIPPED.md` row, and clears the active change from `STATE.md`.
+3. **Execute & Verify:** Driver implements, runs tests/gates, and invokes the independent reviewer. Supervisor checks progress on the harness reactive timer, updates the active brief's frontmatter (`status`, `stage`, `prs`, `worktree_head`, `next_action`), handles routine diagnostics internally, and interrupts **only** on a real governance gate.
+4. **Ship & Roll:** After the operator's `finish` grant, Driver opens the protected implementation and closure PRs, merges, archives, and retires worktrees. Supervisor verifies clean `main` and live release parity, then `node scripts/wiki.mjs brief-ship` stamps the brief and moves it via `git mv` to `briefs/shipped/YYYY-MM/<change_id>.md`. Static Dataview dashboards (`TRAIN.md`, `hot.md`, `index.md`, `log.md`) update automatically with zero global-file edits.
 
 ---
 
@@ -58,39 +58,44 @@ flowchart LR
 ```text
 <wiki-repo>/
 ├── AGENTS.md                 # Fresh-session Supervisor bootstrap contract
-├── index.md                  # Master Obsidian wiki index
-├── hot.md                    # Short cross-project index, not a second narrative
-├── log.md                    # Chronological activity and release log
+├── index.md                  # Master Dataview vault index (static template)
+├── hot.md                    # Cross-project Dataview index (< 500 words)
+├── log.md                    # Dataview release & activity log (static template)
 ├── _meta/
 │   ├── voice.md              # Operator communication and Decision Card style
 │   └── local.md              # Gitignored machine-local paths, host pins, worker homes
 ├── concepts/
-│   └── release-train-framework.md
+│   ├── release-train-framework.md
+│   └── operator-prompting-guide.md
 ├── runbooks/
 │   ├── supervisor-dispatch.md
 │   ├── pitfalls.md
 │   └── adapters/             # Harness command sheets
 ├── scripts/
+│   ├── lib.mjs               # Shared frontmatter, ULID, lock, and git helpers
 │   ├── wiki-check.mjs        # Fail-closed public-repo and lane checks
-│   └── wiki.mjs              # Locked brief mutations and reconcile
-├── decisions/
+│   └── wiki.mjs              # Locked brief/log mutations, view, and reconcile
+├── decisions/                # Durable architectural decisions (ADRs)
+├── logs/YYYY-MM/             # Self-contained non-release activity notes
+├── references/               # Point-in-time evaluations and ecosystem analyses
 └── projects/<name>/
-    ├── PROJECT.md
-    ├── STATE.md              # The only live narrative (< 40 lines)
-    ├── TRAIN.md              # Resume line, STATE embed, lanes
-    ├── SHIPPED.md
+    ├── PROJECT.md            # Project contract and standing caps
+    ├── TRAIN.md              # Resume line and static Dataview board
     └── briefs/
-        ├── <slug>-<ulid>.md
-        └── archive/
+        ├── now/              # In-flight changes (own their live frontmatter state)
+        ├── next/             # Ready to propose
+        ├── later/            # Candidate backlog (and wiki observations)
+        ├── parked/           # Deferred / optional
+        └── shipped/YYYY-MM/  # Terminal shipped briefs (invariant <change_id>.md)
 ```
 
 `projects/wiki/` is the vault's own self-improvement project. Product repositories use `projects/<repo>/`.
 
 **OpenSpec alignment rules:**
 - **Mint-once-at-brief-creation:** Mint `<slug>-<lowercase-ulid>` **once** when creating a brief so concurrent collaborators never collide. When `/openspec-propose` runs from that brief, it passes the pre-minted name unchanged and binds `github_issue` at propose time.
-- **Mirror archive lifecycle:** On closeout, move the brief to `briefs/archive/YYYY-MM-DD-<slug>-<ulid>.md`, stamp `status: archived`, `shipped_commit`, and `receipt_sha256`, and add one `SHIPPED.md` row.
+- **Invariant filenames across lanes and closeout:** Never rename `<change_id>.md` when moving lanes or shipping; `git mv` moves it into `briefs/shipped/YYYY-MM/<change_id>.md` so basename wikilinks (`[[<change_id>]]`) stay valid forever.
 - **Never duplicate OpenSpec internals:** Keep `tasks.md`, `proposal.md`, `design.md`, `specs/`, and raw `evidence/` exclusively in the target repository.
-- **One live narrative:** Do not copy an incident paragraph into both `hot.md` and `STATE.md`.
+- **Brief-owned live state:** Per-change live state lives only in `briefs/now/<change_id>.md`. Terminal and CI viewers use `node scripts/wiki.mjs view`.
 
 **Public-repo safety rule:** The wiki repository is public. Machine-local paths, local worker homes, and private host configs live only in gitignored `_meta/local.md`. Tracked files use portable placeholders (`$REPO_ROOT`, `$RECORDS_ROOT`). `node scripts/wiki-check.mjs` fails the commit when a tracked file breaks that rule.
 
@@ -98,7 +103,7 @@ flowchart LR
 
 ## 5. Fresh-Session Resume
 
-`AGENTS.md` owns the boot read order. Each `projects/<name>/TRAIN.md` carries one stable line, and an Obsidian embed of that project's `STATE.md`, so the board shows the trigger, the live state, and the lanes without a second copy of the text:
+`AGENTS.md` owns the boot read order. Each `projects/<name>/TRAIN.md` carries one stable line above its Dataview lanes:
 
 ```text
 Act as Supervisor for projects/<name> per AGENTS.md. Reconcile live state, resume monitoring if work is in flight, or present the next Decision Card.
@@ -106,7 +111,7 @@ Act as Supervisor for projects/<name> per AGENTS.md. Reconcile live state, resum
 
 Do not paste a file list into the prompt. Before dispatch, run `node scripts/wiki.mjs reconcile` and read the harness adapter.
 
-A later opt-in skill may replace the copy-paste line with one trigger. The line stays as the fallback for a harness that does not have the skill installed.
+The `release-train-supervisor` skill can invoke the same loop directly; the one-line prompt in `TRAIN.md` stays as the universal fallback for harnesses without the skill installed.
 
 ---
 
@@ -114,7 +119,6 @@ A later opt-in skill may replace the copy-paste line with one trigger. The line 
 
 Product delivery stays in `projects/<repo>/`. Control-plane adaptations stay in `projects/wiki/`:
 
-- `corrections.md` is an inbox. Append one observation. Do not change a runbook from the observation itself.
-- Promote an observation into a brief only with an operator decision, then move it through the same lanes.
-- `runbooks/pitfalls.md` holds the promoted one-line rules.
-- Recurring file mutations go through `scripts/wiki.mjs` (advisory lock, atomic replace) instead of freehand edits to `TRAIN.md`, `SHIPPED.md`, and `log.md`.
+- Record a process mistake as a lightweight observation brief in `projects/wiki/briefs/later/<change_id>.md` (`status: observation`). Do not edit a runbook from the observation itself.
+- Promote an observation to `next` or into [[runbooks/pitfalls]] only after an operator decision.
+- Recurring file mutations go through `scripts/wiki.mjs` (advisory lock, atomic replace, `git mv`) so parallel worktrees never collide on shared files.
