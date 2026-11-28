@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
   closeSync,
@@ -20,6 +20,11 @@ export const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 export const yearMonthPattern = /^\d{4}-\d{2}$/;
 export const lanes = ["now", "next", "later", "parked"];
 export const laneTitle = { now: "Now", next: "Next", later: "Later", parked: "Parked" };
+export const wikiSubcommands = ["brief-new", "brief-move", "brief-ship", "log-new", "view", "reconcile", "doctor"];
+
+export function sha256Hex(content) {
+  return createHash("sha256").update(content).digest("hex");
+}
 
 const alphabet = "0123456789abcdefghjkmnpqrstvwxyz";
 
@@ -132,11 +137,12 @@ export function scannedFiles(root) {
 }
 
 export function parseFrontmatter(text) {
-  if (!text.startsWith("---\n")) return { data: {}, body: text };
-  const end = text.indexOf("\n---\n", 4);
+  const normalized = text.replace(/\r\n/g, "\n");
+  if (!normalized.startsWith("---\n")) return { data: {}, body: normalized };
+  const end = normalized.indexOf("\n---\n", 4);
   if (end < 0) throw new Error("Unclosed frontmatter");
   const data = {};
-  for (const line of text.slice(4, end).split("\n")) {
+  for (const line of normalized.slice(4, end).split("\n")) {
     if (!line.trim()) continue;
     const match = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
     if (!match) throw new Error(`Malformed frontmatter line: ${line}`);
@@ -150,7 +156,7 @@ export function parseFrontmatter(text) {
     }
     data[match[1]] = value;
   }
-  return { data, body: text.slice(end + 5) };
+  return { data, body: normalized.slice(end + 5) };
 }
 
 export function formatYamlScalar(value) {
@@ -163,10 +169,11 @@ export function formatYamlScalar(value) {
 }
 
 export function upsertField(text, key, value) {
+  const normalized = text.replace(/\r\n/g, "\n");
   const rendered = formatYamlScalar(value);
   const pattern = new RegExp(`^(${key}:\\s*).*$`, "m");
-  if (pattern.test(text)) return text.replace(pattern, `$1${rendered}`);
-  return text.replace(/\n---\n/, `\n${key}: ${rendered}\n---\n`);
+  if (pattern.test(normalized)) return normalized.replace(pattern, `$1${rendered}`);
+  return normalized.replace(/\n---\n/, `\n${key}: ${rendered}\n---\n`);
 }
 
 export function todayUtc() {

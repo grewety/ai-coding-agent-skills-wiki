@@ -4,10 +4,11 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { resumeLine } from "./lib.mjs";
-import { checkVault } from "./wiki-check.mjs";
+import { resumeLine, sha256Hex } from "./lib.mjs";
+import { checkVault, MAX_MARKDOWN_BYTES } from "./wiki-check.mjs";
 
 const wiki = path.resolve("scripts/wiki.mjs");
+const wikiCheck = path.resolve("scripts/wiki-check.mjs");
 
 function run(command, args, cwd) {
   const result = spawnSync(command, args, { cwd, encoding: "utf8" });
@@ -194,6 +195,322 @@ test("reconcile compares briefs/now directly against git and GitHub", () => {
   });
   assert.equal(drifted.status, 1);
   assert.match(drifted.stdout, /primary checkout dirty/);
+  rmSync(root, { recursive: true, force: true });
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test("handles CRLF frontmatter, idempotent brief-move, and rollback on move collision", () => {
+  const root = vault();
+  const changeId = "crlf-brief-0123456789abcdefghjkmnpqrs";
+  const nowFile = path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`);
+  writeFileSync(nowFile, [
+    "---",
+    "title: CRLF Brief",
+    "type: brief",
+    "project: demo",
+    "slug: crlf-brief",
+    `change_id: ${changeId}`,
+    "github_issue: null",
+    "lane: now",
+    "status: brief",
+    "updated: 2026-11-28",
+    "---",
+    "",
+    "# CRLF Brief",
+    "",
+  ].join("\r\n"));
+  assert.deepEqual(rules(checkVault(root)), []);
+
+  // Same-lane move is a clean no-op.
+  const sameLane = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "now"], { encoding: "utf8" });
+  assert.equal(sameLane.status, 0, sameLane.stderr);
+  assert.ok(existsSync(nowFile));
+
+  // Collision at destination leaves source frontmatter untouched.
+  const nextFile = path.join(root, "projects", "demo", "briefs", "next", `${changeId}.md`);
+  writeFileSync(nextFile, "collision\n");
+  const collided = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "next"], { encoding: "utf8" });
+  assert.equal(collided.status, 1);
+  assert.match(readFileSync(nowFile, "utf8"), /lane: now/);
+  rmSync(nextFile);
+
+  // Valid move succeeds and normalizes frontmatter cleanly.
+  const moved = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "next"], { encoding: "utf8" });
+  assert.equal(moved.status, 0, moved.stderr);
+  assert.ok(existsSync(nextFile));
+  assert.deepEqual(rules(checkVault(root)), []);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("reconcile supports multiple projects, ahead/not_ancestor classification, and loud unavailable degradation", () => {
+  const root = vault();
+  const repoA = mkdtempSync(path.join(tmpdir(), "repo-a-"));
+  run("git", ["init"], repoA);
+  run("git", ["config", "user.email", "t@example.com"], repoA);
+  run("git", ["config", "user.name", "Test"], repoA);
+  writeFileSync(path.join(repoA, "a.txt"), "one\n");
+  run("git", ["add", "a.txt"], repoA);
+  run("git", ["commit", "-m", "c1"], repoA);
+  const sha1 = run("git", ["rev-parse", "HEAD"], repoA).trim();
+  writeFileSync(path.join(repoA, "a.txt"), "two\n");
+  run("git", ["add", "a.txt"], repoA);
+  run("git", ["commit", "-m", "c2"], repoA);
+
+  // Configure two projects with repo frontmatter: demo (ahead 1) and beta (missing checkout).
+  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/demo\n---\n\n# Demo\n");
+  const betaDir = path.join(root, "projects", "beta");
+  for (const lane of ["now", "next", "later", "parked"]) mkdirSync(path.join(betaDir, "briefs", lane), { recursive: true });
+  writeFileSync(path.join(betaDir, "PROJECT.md"), "---\ntitle: Beta\ntype: project\nrepo: example/beta\n---\n\n# Beta\n");
+  writeFileSync(path.join(betaDir, "TRAIN.md"), `---\ntitle: Train\n---\n\n${resumeLine("beta")}\n\n\`\`\`dataview\nTABLE file.link FROM "projects/beta/briefs/shipped"\n\`\`\`\n`);
+
+  const changeId = "ahead-brief-0123456789abcdefghjkmnpqrs";
+  writeFileSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`), [
+    "---",
+    "title: Ahead",
+    "type: brief",
+    "project: demo",
+    "slug: ahead-brief",
+    `change_id: ${changeId}`,
+    "github_issue: null",
+    "prs: null",
+    `worktree_head: ${sha1}`,
+    "lane: now",
+    "status: executing",
+    "updated: 2026-11-28",
+    "---",
+    "",
+    "# Ahead",
+    "",
+  ].join("\n"));
+
+  mkdirSync(path.join(root, "_meta"));
+  writeFileSync(path.join(root, "_meta", "local.md"), [
+    `- **Target Repository (\`demo\`):** \`${repoA}\``,
+    `- **Active Worktree (\`demo\`):** \`${repoA}\``,
+    `- **Target Repository (\`beta\`):** \`${path.join(root, "does-not-exist")}\``,
+    "",
+  ].join("\n"));
+
+  const bin = path.join(root, "bin");
+  mkdirSync(bin);
+  writeFileSync(path.join(bin, "gh"), "#!/bin/sh\necho '[]'\n", { mode: 0o755 });
+
+  const result = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], {
+    encoding: "utf8",
+    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /demo worktree drift \(ahead 1\)/);
+  assert.match(result.stdout, /beta checkout unavailable/);
+  rmSync(root, { recursive: true, force: true });
+  rmSync(repoA, { recursive: true, force: true });
+});
+
+test("wiki-check enforces two-tier fail rules: anchors, cli-subcommand, adapters, superseded_by, and >1MB guard", () => {
+  const root = vault();
+  mkdirSync(path.join(root, "runbooks", "adapters"), { recursive: true });
+  mkdirSync(path.join(root, "concepts"), { recursive: true });
+  writeFileSync(path.join(root, "concepts", "guide.md"), "# Guide\n\n## Deep Section\n\nLink self [[#Deep Section]] and [[concepts/guide#deep-section]].\n");
+  writeFileSync(path.join(root, "hot.md"), "# Hot\n\nSee [[concepts/guide#Deep Section]] and [[concepts/guide#Missing Heading]] and `node scripts/wiki.mjs bogus-cmd`.\n");
+  writeFileSync(path.join(root, "concepts", "old.md"), "---\ntitle: Old\nsuperseded_by: \"[[concepts/does-not-exist]]\"\n---\n\n# Old\n");
+  writeFileSync(path.join(root, "runbooks", "adapters", "README.md"), "---\ntitle: Adapters\ntype: runbook\n---\n\n# Adapters\n\n- [[runbooks/adapters/good]]\n");
+  writeFileSync(path.join(root, "runbooks", "adapters", "good.md"), [
+    "---",
+    "title: Good Adapter",
+    "type: runbook",
+    "---",
+    "",
+    "# Good Adapter",
+    "",
+    "| Capability | Support |",
+    "| :--- | :--- |",
+    "| Role | Supervisor |",
+    "| Reactive timer | Native |",
+    "| Pane control | Native |",
+    "",
+  ].join("\n"));
+  writeFileSync(path.join(root, "runbooks", "adapters", "bad.md"), "---\ntitle: Bad Adapter\ntype: runbook\n---\n\n# Bad\n");
+  writeFileSync(path.join(root, "concepts", "huge.md"), `# Huge\n\n${"a".repeat(MAX_MARKDOWN_BYTES + 16)}\n`);
+
+  // Candidate brief in briefs/later/ may mention proposed future subcommands without failing.
+  const futureId = "future-cmd-0123456789abcdefghjkmnpqrs";
+  writeFileSync(path.join(root, "projects", "demo", "briefs", "later", `${futureId}.md`), [
+    "---",
+    "title: Future",
+    "type: brief",
+    "project: demo",
+    "slug: future-cmd",
+    `change_id: ${futureId}`,
+    "github_issue: null",
+    "lane: later",
+    "status: observation",
+    "updated: 2026-11-28",
+    "---",
+    "",
+    "Propose `node scripts/wiki.mjs future-thing`.",
+    "",
+  ].join("\n"));
+
+  const findings = checkVault(root, { today: "2026-11-28" });
+  const failRules = findings.filter((f) => f.severity === "fail").map((f) => f.rule);
+  assert.ok(failRules.includes("wikilink-anchor"), `expected wikilink-anchor in ${failRules}`);
+  assert.ok(failRules.includes("cli-subcommand"), `expected cli-subcommand in ${failRules}`);
+  assert.ok(failRules.includes("superseded-by"), `expected superseded-by in ${failRules}`);
+  assert.ok(failRules.includes("adapter-capabilities"), `expected adapter-capabilities in ${failRules}`);
+  assert.ok(failRules.includes("adapter-index"), `expected adapter-index in ${failRules}`);
+  assert.ok(failRules.includes("markdown-size"), `expected markdown-size in ${failRules}`);
+  // Only one cli-subcommand failure (hot.md, not briefs/later/)
+  assert.equal(findings.filter((f) => f.rule === "cli-subcommand").length, 1);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("wiki-check emits non-blocking warn tier for ambiguous wikilinks, orphans, and stale briefs; --strict fails", () => {
+  const root = vault();
+  mkdirSync(path.join(root, "concepts", "a"), { recursive: true });
+  mkdirSync(path.join(root, "concepts", "b"), { recursive: true });
+  writeFileSync(path.join(root, "concepts", "a", "dup.md"), "# Dup A\n");
+  writeFileSync(path.join(root, "concepts", "b", "dup.md"), "# Dup B\n");
+  writeFileSync(path.join(root, "concepts", "orphan.md"), "# Orphan\n");
+  writeFileSync(path.join(root, "hot.md"), "# Hot\n\nSee [[dup]].\n");
+  const staleId = "stale-work-0123456789abcdefghjkmnpqrs";
+  writeFileSync(path.join(root, "projects", "demo", "briefs", "now", `${staleId}.md`), [
+    "---",
+    "title: Stale",
+    "type: brief",
+    "project: demo",
+    "slug: stale-work",
+    `change_id: ${staleId}`,
+    "github_issue: null",
+    "lane: now",
+    "status: executing",
+    "updated: 2026-10-01",
+    "---",
+    "",
+    "# Stale",
+    "",
+  ].join("\n"));
+
+  const findings = checkVault(root, { today: "2026-11-28" });
+  const failRules = findings.filter((f) => f.severity === "fail").map((f) => f.rule);
+  const warnRules = findings.filter((f) => f.severity === "warn").map((f) => f.rule);
+  assert.deepEqual(failRules, []);
+  assert.ok(warnRules.includes("ambiguous-wikilink"));
+  assert.ok(warnRules.includes("orphan-page"));
+  assert.ok(warnRules.includes("stale-brief"));
+
+  const nonStrict = spawnSync(process.execPath, [wikiCheck, "--root", root], { encoding: "utf8" });
+  assert.equal(nonStrict.status, 0, nonStrict.stderr);
+  assert.match(nonStrict.stdout, /wiki-check ok \(\d+ warnings\)/);
+
+  const strict = spawnSync(process.execPath, [wikiCheck, "--root", root, "--strict"], { encoding: "utf8" });
+  assert.equal(strict.status, 1);
+  assert.match(strict.stderr, /wiki-check failed/);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("wiki.mjs supports per-subcommand --help, --dry-run, --expected-sha CAS guard, and actionable hints", () => {
+  const root = vault();
+  const helpTop = spawnSync(process.execPath, [wiki, "--help"], { encoding: "utf8" });
+  assert.equal(helpTop.status, 0);
+  assert.match(helpTop.stdout, /doctor/);
+
+  const helpMove = spawnSync(process.execPath, [wiki, "brief-move", "--help"], { encoding: "utf8" });
+  assert.equal(helpMove.status, 0);
+  assert.match(helpMove.stdout, /--dry-run/);
+  assert.match(helpMove.stdout, /--expected-sha/);
+
+  const unknownCmd = spawnSync(process.execPath, [wiki, "nope", "--root", root], { encoding: "utf8" });
+  assert.equal(unknownCmd.status, 1);
+  assert.match(unknownCmd.stderr, /Unknown command "nope"/);
+  assert.match(unknownCmd.stderr, /Hint:/);
+
+  const created = spawnSync(process.execPath, [wiki, "brief-new", "--root", root, "--project", "demo", "--slug", "cas-demo", "--title", "CAS Demo", "--lane", "later"], { encoding: "utf8" });
+  assert.equal(created.status, 0, created.stderr);
+  const changeId = created.stdout.trim();
+  const laterPath = path.join(root, "projects", "demo", "briefs", "later", `${changeId}.md`);
+  const nowPath = path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`);
+
+  // --dry-run previews move without touching disk
+  const dryMove = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "now", "--dry-run"], { encoding: "utf8" });
+  assert.equal(dryMove.status, 0, dryMove.stderr);
+  assert.match(dryMove.stdout, /\[dry-run\] brief-move:/);
+  assert.ok(existsSync(laterPath));
+  assert.ok(!existsSync(nowPath));
+
+  // --expected-sha mismatch aborts cleanly
+  const badSha = "0".repeat(64);
+  const casFail = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "now", "--expected-sha", badSha], { encoding: "utf8" });
+  assert.equal(casFail.status, 1);
+  assert.match(casFail.stderr, /CAS conflict/);
+  assert.ok(existsSync(laterPath));
+
+  // --expected-sha match succeeds
+  const goodSha = sha256Hex(readFileSync(laterPath));
+  const casOk = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "now", "--expected-sha", goodSha], { encoding: "utf8" });
+  assert.equal(casOk.status, 0, casOk.stderr);
+  assert.ok(existsSync(nowPath));
+
+  // --dry-run on brief-ship previews without mutating
+  const dryShip = spawnSync(process.execPath, [wiki, "brief-ship", "--root", root, "--project", "demo", "--change-id", changeId, "--summary", "Done", "--commit", "abc1234", "--date", "2026-11-28", "--dry-run"], { encoding: "utf8" });
+  assert.equal(dryShip.status, 0, dryShip.stderr);
+  assert.match(dryShip.stdout, /\[dry-run\] brief-ship:/);
+  assert.ok(existsSync(nowPath));
+
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("wiki.mjs doctor verifies hooks, local git paths, gh auth, adapters, and wiki-check", () => {
+  const root = vault();
+  const repo = mkdtempSync(path.join(tmpdir(), "doc-repo-"));
+  run("git", ["init"], repo);
+  run("git", ["config", "core.hooksPath", ".githooks"], root);
+  mkdirSync(path.join(root, "runbooks", "adapters"), { recursive: true });
+  writeFileSync(path.join(root, "runbooks", "adapters", "README.md"), "---\ntitle: Adapters\ntype: runbook\n---\n\n# Adapters\n\n- [[runbooks/adapters/sample]]\n");
+  writeFileSync(path.join(root, "runbooks", "adapters", "sample.md"), [
+    "---",
+    "title: Sample",
+    "type: runbook",
+    "---",
+    "",
+    "# Sample",
+    "",
+    "| Capability | Support |",
+    "| :--- | :--- |",
+    "| Role | Supervisor |",
+    "| Reactive timer | Native |",
+    "| Pane control | Native |",
+    "",
+  ].join("\n"));
+  writeFileSync(path.join(root, "hot.md"), "# Hot\n\nSee [[runbooks/adapters/README]].\n");
+  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/demo\n---\n\n# Demo\n");
+  mkdirSync(path.join(root, "_meta"));
+  writeFileSync(path.join(root, "_meta", "local.md"), `- **Target Repository (\`$REPO_ROOT\`):** \`${repo}\`\n`);
+
+  const bin = path.join(root, "bin");
+  mkdirSync(bin);
+  writeFileSync(path.join(bin, "gh"), "#!/bin/sh\necho 'Logged in'\nexit 0\n", { mode: 0o755 });
+
+  const healthy = spawnSync(process.execPath, [wiki, "doctor", "--root", root], {
+    encoding: "utf8",
+    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
+  });
+  assert.equal(healthy.status, 0, healthy.stderr || healthy.stdout);
+  assert.match(healthy.stdout, /\[OK\] node:/);
+  assert.match(healthy.stdout, /\[OK\] hooks:/);
+  assert.match(healthy.stdout, /\[OK\] local:demo:repo:/);
+  assert.match(healthy.stdout, /\[OK\] gh:/);
+  assert.match(healthy.stdout, /\[OK\] adapters:/);
+  assert.match(healthy.stdout, /\[OK\] wiki-check:/);
+
+  // Break local repo path -> doctor fails
+  writeFileSync(path.join(root, "_meta", "local.md"), `- **Target Repository (\`$REPO_ROOT\`):** \`${path.join(root, "missing-repo")}\`\n`);
+  const broken = spawnSync(process.execPath, [wiki, "doctor", "--root", root], {
+    encoding: "utf8",
+    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
+  });
+  assert.equal(broken.status, 1);
+  assert.match(broken.stdout, /\[FAIL\] local:demo:repo:/);
+
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });

@@ -12,10 +12,16 @@ import {
   resumeLine,
   scannedFiles,
   slugPattern,
+  todayUtc,
   ulidPattern,
   vaultRoot,
+  wikiSubcommands,
   yearMonthPattern,
 } from "./lib.mjs";
+
+export const MAX_MARKDOWN_BYTES = 1024 * 1024;
+export const DEFAULT_STALE_DAYS = 14;
+export const REQUIRED_ADAPTER_CAPABILITIES = ["Role", "Reactive timer", "Pane control"];
 
 const hygieneRules = [
   { rule: "home-path", re: /\/home\/[A-Za-z0-9._-]+/g },
@@ -30,52 +36,102 @@ const textExtensions = new Set([
   ".md", ".mjs", ".js", ".yml", ".yaml", ".json", ".txt", ".sh", ".gitignore",
 ]);
 
-export function checkVault(root) {
+const topLevelEntrypoints = new Set([
+  "README.md",
+  "AGENTS.md",
+  "hot.md",
+  "index.md",
+  "log.md",
+  "GLOSSARY.md",
+]);
+
+const checkHelp = `Usage:
+  node scripts/wiki-check.mjs [--root <dir>] [--strict] [--help]
+
+Options:
+  --root <dir>  Vault root directory (default: repository root)
+  --strict      Treat warnings as failures (exit code 1)
+  -h, --help    Show this help message
+`;
+
+export function checkVault(root, options = {}) {
+  const staleDays = options.staleDays ?? DEFAULT_STALE_DAYS;
+  const today = options.today ?? todayUtc();
   const findings = [];
   const files = scannedFiles(root);
   if (files.includes("_meta/local.md")) {
-    findings.push(finding("_meta/local.md", 1, "tracked-local", "Machine-local bindings must stay gitignored"));
+    findings.push(fail("_meta/local.md", 1, "tracked-local", "Machine-local bindings must stay gitignored"));
   }
   for (const file of files) {
     if (file === ".obsidian" || file.startsWith(".obsidian/")) {
-      findings.push(finding(file, 1, "tracked-obsidian", "Personal Obsidian state must stay gitignored"));
+      findings.push(fail(file, 1, "tracked-obsidian", "Personal Obsidian state must stay gitignored"));
     }
   }
+
   const markdown = new Map();
   for (const file of files) {
     const absolute = path.join(root, file);
-    if (!existsSync(absolute) || !statSync(absolute).isFile()) continue;
+    if (!existsSync(absolute)) continue;
+    const stat = statSync(absolute);
+    if (!stat.isFile()) continue;
     if (!isText(file)) continue;
+    if (file.endsWith(".md") && stat.size > MAX_MARKDOWN_BYTES) {
+      findings.push(
+        fail(
+          file,
+          1,
+          "markdown-size",
+          `Markdown file is ${stat.size} bytes; exceeds ${MAX_MARKDOWN_BYTES}-byte crash guard`,
+        ),
+      );
+      continue;
+    }
     const text = readFileSync(absolute, "utf8");
     if (text.includes("\0")) continue;
     scanHygiene(file, text, findings);
     if (file.endsWith(".md")) markdown.set(file, text);
   }
-  for (const [file, text] of markdown) scanWikilinks(root, file, text, files, findings);
-  for (const project of projectNames(root)) checkProject(project, markdown, findings);
+
+  const headingsByFile = new Map();
+  for (const [file, text] of markdown) {
+    headingsByFile.set(file, extractHeadings(text));
+  }
+
+  const incomingLinks = new Map();
+  for (const [file, text] of markdown) {
+    scanWikilinks(root, file, text, files, headingsByFile, incomingLinks, findings);
+    scanCliSubcommands(file, text, findings);
+    checkSupersededBy(root, file, text, files, incomingLinks, findings);
+  }
+
+  for (const project of projectNames(root)) {
+    checkProject(project, markdown, today, staleDays, findings);
+  }
+  checkAdapters(markdown, findings);
   checkLogs(markdown, findings);
   checkHot(markdown.get("hot.md"), findings);
+  checkOrphans(markdown, incomingLinks, findings);
   return findings;
 }
 
-function checkProject(project, markdown, findings) {
+function checkProject(project, markdown, today, staleDays, findings) {
   const base = `projects/${project}`;
   const required = ["PROJECT.md", "TRAIN.md"];
   for (const name of required) {
     if (!markdown.has(`${base}/${name}`)) {
-      findings.push(finding(`${base}/${name}`, 1, "missing-project-file", `Missing ${name}`));
+      findings.push(fail(`${base}/${name}`, 1, "missing-project-file", `Missing ${name}`));
     }
   }
   const train = markdown.get(`${base}/TRAIN.md`);
   if (train) {
     if (!train.includes(resumeLine(project))) {
-      findings.push(finding(`${base}/TRAIN.md`, 1, "resume-line", "TRAIN.md is missing the stable resume line"));
+      findings.push(fail(`${base}/TRAIN.md`, 1, "resume-line", "TRAIN.md is missing the stable resume line"));
     }
     if (!train.includes("```dataview")) {
-      findings.push(finding(`${base}/TRAIN.md`, 1, "dataview-board", "TRAIN.md must render lanes with dataview blocks"));
+      findings.push(fail(`${base}/TRAIN.md`, 1, "dataview-board", "TRAIN.md must render lanes with dataview blocks"));
     }
     if (!train.includes(`projects/${project}/briefs/shipped`)) {
-      findings.push(finding(`${base}/TRAIN.md`, 1, "shipped-section", "TRAIN.md must include a Shipped Dataview section"));
+      findings.push(fail(`${base}/TRAIN.md`, 1, "shipped-section", "TRAIN.md must include a Shipped Dataview section"));
     }
   }
   const projectFile = markdown.get(`${base}/PROJECT.md`);
@@ -83,13 +139,13 @@ function checkProject(project, markdown, findings) {
     try {
       parseFrontmatter(projectFile);
     } catch (error) {
-      findings.push(finding(`${base}/PROJECT.md`, 1, "frontmatter", error.message));
+      findings.push(fail(`${base}/PROJECT.md`, 1, "frontmatter", error.message));
     }
   }
-  checkBriefs(project, markdown, findings);
+  checkBriefs(project, markdown, today, staleDays, findings);
 }
 
-function checkBriefs(project, markdown, findings) {
+function checkBriefs(project, markdown, today, staleDays, findings) {
   const prefix = `projects/${project}/briefs/`;
   const seen = new Map();
   for (const [file, text] of markdown) {
@@ -98,15 +154,15 @@ function checkBriefs(project, markdown, findings) {
     try {
       data = parseFrontmatter(text).data;
     } catch (error) {
-      findings.push(finding(file, 1, "frontmatter", error.message));
+      findings.push(fail(file, 1, "frontmatter", error.message));
       continue;
     }
     const rel = file.slice(prefix.length);
     const parts = rel.split("/");
-    validateBrief(file, project, parts, data, findings);
+    validateBrief(file, project, parts, data, today, staleDays, findings);
     if (data.change_id) {
       if (seen.has(data.change_id)) {
-        findings.push(finding(file, 1, "duplicate-brief", `Duplicate change_id ${data.change_id} (also at ${seen.get(data.change_id)})`));
+        findings.push(fail(file, 1, "duplicate-brief", `Duplicate change_id ${data.change_id} (also at ${seen.get(data.change_id)})`));
       } else {
         seen.set(data.change_id, file);
       }
@@ -114,56 +170,114 @@ function checkBriefs(project, markdown, findings) {
   }
 }
 
-function validateBrief(file, project, parts, data, findings) {
+function validateBrief(file, project, parts, data, today, staleDays, findings) {
   const slug = data.slug;
   const changeId = data.change_id;
   if (data.project !== project) {
-    findings.push(finding(file, 1, "project-mismatch", `Brief project ${data.project ?? "missing"} must match ${project}`));
+    findings.push(fail(file, 1, "project-mismatch", `Brief project ${data.project ?? "missing"} must match ${project}`));
   }
   if (typeof slug !== "string" || !slugPattern.test(slug)) {
-    findings.push(finding(file, 1, "slug", "Brief slug must be lowercase kebab-case"));
+    findings.push(fail(file, 1, "slug", "Brief slug must be lowercase kebab-case"));
   }
   if (typeof changeId !== "string" || !slug || !changeId.startsWith(`${slug}-`)) {
-    findings.push(finding(file, 1, "change-id", "change_id must be <slug>-<ulid>"));
+    findings.push(fail(file, 1, "change-id", "change_id must be <slug>-<ulid>"));
     return;
   }
   const suffix = changeId.slice(slug.length + 1);
   if (!ulidPattern.test(suffix)) {
-    findings.push(finding(file, 1, "ulid", "change_id suffix must be a 26-character lowercase ULID"));
+    findings.push(fail(file, 1, "ulid", "change_id suffix must be a 26-character lowercase ULID"));
   }
   const base = parts[parts.length - 1];
   if (base !== `${changeId}.md`) {
-    findings.push(finding(file, 1, "brief-name", "Brief filename must stay invariant and equal <change_id>.md"));
+    findings.push(fail(file, 1, "brief-name", "Brief filename must stay invariant and equal <change_id>.md"));
   }
   if (parts.length === 3 && parts[0] === "shipped") {
     const ym = parts[1];
     if (!yearMonthPattern.test(ym)) {
-      findings.push(finding(file, 1, "shipped-month", "Shipped briefs must live under briefs/shipped/YYYY-MM/<change_id>.md"));
+      findings.push(fail(file, 1, "shipped-month", "Shipped briefs must live under briefs/shipped/YYYY-MM/<change_id>.md"));
     }
     if (data.lane !== "shipped" || data.status !== "shipped") {
-      findings.push(finding(file, 1, "shipped-status", "Shipped briefs need lane: shipped and status: shipped"));
+      findings.push(fail(file, 1, "shipped-status", "Shipped briefs need lane: shipped and status: shipped"));
     }
     if (!data.shipped_date || !datePattern.test(String(data.shipped_date))) {
-      findings.push(finding(file, 1, "shipped-date", "Shipped briefs need shipped_date: YYYY-MM-DD"));
+      findings.push(fail(file, 1, "shipped-date", "Shipped briefs need shipped_date: YYYY-MM-DD"));
     } else if (String(data.shipped_date).slice(0, 7) !== ym) {
-      findings.push(finding(file, 1, "shipped-month-mismatch", `shipped_date ${data.shipped_date} does not match directory ${ym}`));
+      findings.push(fail(file, 1, "shipped-month-mismatch", `shipped_date ${data.shipped_date} does not match directory ${ym}`));
     }
     if (!data.shipped_commit || !data.receipt_sha256 || !data.summary) {
-      findings.push(finding(file, 1, "shipped-stamp", "Shipped briefs need shipped_commit, receipt_sha256, and summary"));
+      findings.push(fail(file, 1, "shipped-stamp", "Shipped briefs need shipped_commit, receipt_sha256, and summary"));
     }
     return;
   }
   if (parts.length === 2 && lanes.includes(parts[0])) {
     const dirLane = parts[0];
     if (data.lane !== dirLane) {
-      findings.push(finding(file, 1, "lane-mismatch", `Brief frontmatter lane ${data.lane ?? "missing"} does not match directory briefs/${dirLane}/`));
+      findings.push(fail(file, 1, "lane-mismatch", `Brief frontmatter lane ${data.lane ?? "missing"} does not match directory briefs/${dirLane}/`));
     }
     if (data.status === "shipped" || data.status === "archived") {
-      findings.push(finding(file, 1, "shipped-status", "Shipped briefs belong under briefs/shipped/YYYY-MM/"));
+      findings.push(fail(file, 1, "shipped-status", "Shipped briefs belong under briefs/shipped/YYYY-MM/"));
+    }
+    if (dirLane === "now" && data.updated && datePattern.test(String(data.updated)) && datePattern.test(today)) {
+      const ageDays = Math.floor((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${data.updated}T00:00:00Z`)) / 86400000);
+      if (ageDays > staleDays) {
+        findings.push(
+          warn(
+            file,
+            1,
+            "stale-brief",
+            `Active brief in briefs/now/ has not been updated in ${ageDays} days (updated ${data.updated}; threshold ${staleDays}d)`,
+          ),
+        );
+      }
     }
     return;
   }
-  findings.push(finding(file, 1, "brief-location", "Brief must live in briefs/{now,next,later,parked}/<change_id>.md or briefs/shipped/YYYY-MM/<change_id>.md"));
+  findings.push(fail(file, 1, "brief-location", "Brief must live in briefs/{now,next,later,parked}/<change_id>.md or briefs/shipped/YYYY-MM/<change_id>.md"));
+}
+
+function checkAdapters(markdown, findings) {
+  const indexText = markdown.get("runbooks/adapters/README.md");
+  for (const [file, text] of markdown) {
+    if (!file.startsWith("runbooks/adapters/") || file === "runbooks/adapters/README.md") continue;
+    let data;
+    try {
+      data = parseFrontmatter(text).data;
+    } catch (error) {
+      findings.push(fail(file, 1, "frontmatter", error.message));
+      continue;
+    }
+    if (data.type !== "runbook" || !data.title) {
+      findings.push(fail(file, 1, "adapter-frontmatter", "Adapter file requires type: runbook and title frontmatter"));
+    }
+    const missing = REQUIRED_ADAPTER_CAPABILITIES.filter((cap) => {
+      const rowRe = new RegExp(`^\\|\\s*${escapeRegex(cap)}\\s*\\|.+\\|`, "im");
+      return !rowRe.test(text);
+    });
+    if (missing.length > 0) {
+      findings.push(
+        fail(
+          file,
+          1,
+          "adapter-capabilities",
+          `Adapter is missing required capability row(s): ${missing.join(", ")}`,
+        ),
+      );
+    }
+    if (indexText) {
+      const stem = file.replace(/\.md$/, "");
+      const base = path.basename(file, ".md");
+      if (!indexText.includes(`[[${stem}]]`) && !indexText.includes(`[[${stem}|`) && !indexText.includes(`[[${base}]]`)) {
+        findings.push(
+          fail(
+            file,
+            1,
+            "adapter-index",
+            `Adapter ${file} is not indexed in runbooks/adapters/README.md`,
+          ),
+        );
+      }
+    }
+  }
 }
 
 function checkLogs(markdown, findings) {
@@ -171,31 +285,48 @@ function checkLogs(markdown, findings) {
     if (!file.startsWith("logs/")) continue;
     const parts = file.slice("logs/".length).split("/");
     if (parts.length !== 2 || !yearMonthPattern.test(parts[0]) || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(parts[1])) {
-      findings.push(finding(file, 1, "log-location", "Log entries must live in logs/YYYY-MM/YYYY-MM-DD-<slug>.md"));
+      findings.push(fail(file, 1, "log-location", "Log entries must live in logs/YYYY-MM/YYYY-MM-DD-<slug>.md"));
       continue;
     }
     let data;
     try {
       data = parseFrontmatter(text).data;
     } catch (error) {
-      findings.push(finding(file, 1, "frontmatter", error.message));
+      findings.push(fail(file, 1, "frontmatter", error.message));
       continue;
     }
     if (data.type !== "log-entry" || !datePattern.test(String(data.date ?? "")) || !data.project || !data.summary) {
-      findings.push(finding(file, 1, "log-frontmatter", "Log entries need type: log-entry, date, project, and summary"));
+      findings.push(fail(file, 1, "log-frontmatter", "Log entries need type: log-entry, date, project, and summary"));
     } else if (String(data.date).slice(0, 7) !== parts[0]) {
-      findings.push(finding(file, 1, "log-month-mismatch", `Log date ${data.date} does not match directory ${parts[0]}`));
+      findings.push(fail(file, 1, "log-month-mismatch", `Log date ${data.date} does not match directory ${parts[0]}`));
     }
   }
 }
 
 function checkHot(text, findings) {
   if (!text) {
-    findings.push(finding("hot.md", 1, "missing-hot", "Missing hot.md"));
+    findings.push(fail("hot.md", 1, "missing-hot", "Missing hot.md"));
     return;
   }
   const words = text.split(/\s+/).filter(Boolean).length;
-  if (words > 500) findings.push(finding("hot.md", 1, "hot-budget", `hot.md has ${words} words; limit is 500`));
+  if (words > 500) findings.push(fail("hot.md", 1, "hot-budget", `hot.md has ${words} words; limit is 500`));
+}
+
+function checkOrphans(markdown, incomingLinks, findings) {
+  for (const file of markdown.keys()) {
+    if (isEntrypoint(file)) continue;
+    if ((incomingLinks.get(file)?.size ?? 0) === 0) {
+      findings.push(warn(file, 1, "orphan-page", "Orphan page has no incoming wikilinks"));
+    }
+  }
+}
+
+function isEntrypoint(file) {
+  if (topLevelEntrypoints.has(file)) return true;
+  if (file.startsWith("logs/")) return true;
+  if (/^projects\/[^/]+\/(?:PROJECT|TRAIN)\.md$/.test(file)) return true;
+  if (/^projects\/[^/]+\/briefs\//.test(file)) return true;
+  return false;
 }
 
 function scanHygiene(file, text, findings) {
@@ -203,34 +334,179 @@ function scanHygiene(file, text, findings) {
   lines.forEach((line, index) => {
     for (const { rule, re } of hygieneRules) {
       re.lastIndex = 0;
-      if (re.test(line)) findings.push(finding(file, index + 1, rule, `Public-repo hygiene violation (${rule})`));
+      if (re.test(line)) findings.push(fail(file, index + 1, rule, `Public-repo hygiene violation (${rule})`));
     }
   });
 }
 
-function scanWikilinks(root, file, text, files, findings) {
-  const lines = markdownOutsideCode(text);
-  const linkRe = /!?\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g;
+function isActiveOperationalDoc(file) {
+  if (file.startsWith("logs/") || file.startsWith("references/") || file.startsWith("decisions/")) return false;
+  if (/^projects\/[^/]+\/briefs\/(?:next|later|parked|shipped)\//.test(file)) return false;
+  return true;
+}
+
+function scanCliSubcommands(file, text, findings) {
+  if (!isActiveOperationalDoc(file)) return;
+  const lines = text.split("\n");
+  const cmdRe = /\bnode\s+scripts\/wiki\.mjs\s+([a-z][a-z0-9-]*)\b/g;
   lines.forEach((line, index) => {
-    for (const match of line.matchAll(linkRe)) {
-      const target = match[1].trim();
-      if (!target || !resolveWikilink(root, target, files)) {
-        findings.push(finding(file, index + 1, "wikilink", `Broken wikilink [[${target}]]`));
+    for (const match of line.matchAll(cmdRe)) {
+      const subcmd = match[1];
+      if (!wikiSubcommands.includes(subcmd)) {
+        findings.push(
+          fail(
+            file,
+            index + 1,
+            "cli-subcommand",
+            `Unknown wiki.mjs subcommand "${subcmd}" (valid: ${wikiSubcommands.join(", ")})`,
+          ),
+        );
       }
     }
   });
 }
 
-function resolveWikilink(root, target, files) {
-  if (target.startsWith("/") || target.split(/[\\/]/).includes("..")) return false;
-  const relative = path.extname(target) ? target : `${target}.md`;
-  const absolute = path.join(root, relative);
-  if (files.includes(relative)) return true;
-  if (existsSync(absolute) && statSync(absolute).isFile()) return true;
-  if (!target.includes("/") && !path.extname(target)) {
-    return files.some((file) => file.endsWith(".md") && path.basename(file, ".md") === target);
+function checkSupersededBy(root, file, text, files, incomingLinks, findings) {
+  let data;
+  try {
+    data = parseFrontmatter(text).data;
+  } catch {
+    return;
   }
-  return false;
+  if (!data.superseded_by) return;
+  const raw = String(data.superseded_by).trim();
+  const unwrapped = raw.replace(/^\[\[/, "").replace(/\]\]$/, "").split("|")[0].split("#")[0].trim();
+  const matches = resolveWikilinkTargets(root, unwrapped, files);
+  if (matches.length === 0) {
+    findings.push(fail(file, 1, "superseded-by", `Broken superseded_by target "${raw}"`));
+    return;
+  }
+  for (const targetFile of matches) {
+    recordIncoming(incomingLinks, targetFile, file);
+  }
+}
+
+function scanWikilinks(root, file, text, files, headingsByFile, incomingLinks, findings) {
+  const lines = markdownOutsideCode(text);
+  const linkRe = /!?\[\[([^\]|#]*)(?:#([^\]|]+))?(?:\|[^\]]+)?\]\]/g;
+  lines.forEach((line, index) => {
+    for (const match of line.matchAll(linkRe)) {
+      const target = match[1].trim();
+      const anchor = match[2]?.trim() ?? null;
+      if (!target && !anchor) {
+        findings.push(fail(file, index + 1, "wikilink", "Empty wikilink [[]]"));
+        continue;
+      }
+      let resolvedFiles;
+      if (!target && anchor) {
+        resolvedFiles = [file];
+      } else {
+        resolvedFiles = resolveWikilinkTargets(root, target, files);
+        if (resolvedFiles.length === 0) {
+          findings.push(fail(file, index + 1, "wikilink", `Broken wikilink [[${target}]]`));
+          continue;
+        }
+        if (resolvedFiles.length > 1) {
+          findings.push(
+            warn(
+              file,
+              index + 1,
+              "ambiguous-wikilink",
+              `Ambiguous bare wikilink [[${target}]] matches: ${resolvedFiles.join(", ")}`,
+            ),
+          );
+        }
+      }
+      for (const resolved of resolvedFiles) {
+        recordIncoming(incomingLinks, resolved, file);
+      }
+      if (anchor && !anchor.startsWith("^")) {
+        const headingFound = resolvedFiles.some((resolved) => {
+          const headings = headingsByFile.get(resolved);
+          return headings ? matchesHeading(headings, anchor) : false;
+        });
+        if (!headingFound) {
+          const label = target ? `[[${target}#${anchor}]]` : `[[#${anchor}]]`;
+          findings.push(fail(file, index + 1, "wikilink-anchor", `Broken heading anchor ${label}`));
+        }
+      }
+    }
+  });
+}
+
+function resolveWikilinkTargets(root, target, files) {
+  if (!target || target.startsWith("/") || target.split(/[\\/]/).includes("..")) return [];
+  const relative = path.extname(target) ? target : `${target}.md`;
+  if (files.includes(relative)) return [relative];
+  const absolute = path.join(root, relative);
+  if (existsSync(absolute) && statSync(absolute).isFile()) return [relative];
+  if (!target.includes("/") && !path.extname(target)) {
+    return files.filter((file) => file.endsWith(".md") && path.basename(file, ".md") === target);
+  }
+  return [];
+}
+
+function recordIncoming(incomingLinks, targetFile, sourceFile) {
+  if (targetFile === sourceFile) return;
+  let sources = incomingLinks.get(targetFile);
+  if (!sources) {
+    sources = new Set();
+    incomingLinks.set(targetFile, sources);
+  }
+  sources.add(sourceFile);
+}
+
+function extractHeadings(text) {
+  const headings = new Set();
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  let fenced = false;
+  for (const line of lines) {
+    if (/^(```|~~~)/.test(line.trim())) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) continue;
+    const match = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
+    if (!match) continue;
+    const raw = match[1].trim();
+    const plain = stripInlineMarkdown(raw);
+    headings.add(raw.toLowerCase());
+    headings.add(plain.toLowerCase());
+    headings.add(slugifyHeading(plain));
+  }
+  return headings;
+}
+
+function matchesHeading(headings, anchor) {
+  const clean = stripInlineMarkdown(anchor.trim());
+  return (
+    headings.has(anchor.trim().toLowerCase()) ||
+    headings.has(clean.toLowerCase()) ||
+    headings.has(slugifyHeading(clean))
+  );
+}
+
+function stripInlineMarkdown(text) {
+  return text
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/_([^_]+)_/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .trim();
+}
+
+function slugifyHeading(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function isText(file) {
@@ -238,18 +514,47 @@ function isText(file) {
   return textExtensions.has(path.extname(file));
 }
 
-function finding(file, line, rule, message) {
-  return { file, line, rule, message };
+function fail(file, line, rule, message) {
+  return { severity: "fail", file, line, rule, message };
+}
+
+function warn(file, line, rule, message) {
+  return { severity: "warn", file, line, rule, message };
 }
 
 function main() {
-  const { values } = parseArgs({ options: { root: { type: "string" } } });
+  const { values } = parseArgs({
+    options: {
+      root: { type: "string" },
+      strict: { type: "boolean", default: false },
+      help: { type: "boolean", short: "h", default: false },
+    },
+  });
+  if (values.help) {
+    console.log(checkHelp.trimEnd());
+    return;
+  }
   const root = path.resolve(values.root ?? vaultRoot());
   const findings = checkVault(root);
-  for (const item of findings) console.error(`${item.file}:${item.line}: ${item.message}`);
-  if (findings.length > 0) {
-    console.error(`wiki-check failed (${findings.length})`);
+  const failures = findings.filter((item) => item.severity === "fail");
+  const warnings = findings.filter((item) => item.severity === "warn");
+
+  for (const item of failures) {
+    console.error(`FAIL ${item.file}:${item.line} [${item.rule}]: ${item.message}`);
+  }
+  for (const item of warnings) {
+    console.error(`WARN ${item.file}:${item.line} [${item.rule}]: ${item.message}`);
+  }
+
+  const failed = failures.length > 0 || (values.strict && warnings.length > 0);
+  if (failed) {
+    const suffix = warnings.length > 0 ? `, ${warnings.length} warnings` : "";
+    console.error(`wiki-check failed (${failures.length} failures${suffix})`);
     process.exitCode = 1;
+    return;
+  }
+  if (warnings.length > 0) {
+    console.log(`wiki-check ok (${warnings.length} warnings)`);
     return;
   }
   console.log("wiki-check ok");

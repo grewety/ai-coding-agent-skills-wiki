@@ -18,3 +18,11 @@ Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such 
 3. **Avoid heredocs, shell redirects, and compound `set -e` wrappers:** Codex Auto-review evaluates complex shell scripts as whole invocations, defeating prefix allow-rules. Prefer `apply_patch` for edits inside writable roots and invoke `node .../review-candidate.mjs` directly (see [[runbooks/pitfalls]]).
 4. **Network-blocked `gh` false-negative:** under network-blocked `workspace-write`, `gh auth status` falsely reports an invalid token in `hosts.yml`. Escalate outside the sandbox before diagnosing token failure.
 5. **Exact allowlists & read-only checks:** pass exact file paths in worker allowlists (a directory prefix is not a grant), and inspect worktrees with `git --no-optional-locks status -sb` during Direct-CLI reviews.
+
+## Capabilities
+
+| Capability | Support |
+| :--- | :--- |
+| Role | Driver |
+| Reactive timer | None (driven by Supervisor) |
+| Pane control | Hosted inside [[runbooks/adapters/herdr]] or standalone |

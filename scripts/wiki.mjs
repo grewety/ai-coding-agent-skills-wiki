@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -16,42 +16,164 @@ import {
   parseFrontmatter,
   projectNames,
   readText,
+  sha256Hex,
   slugPattern,
   todayUtc,
   upsertField,
   vaultRoot,
+  wikiSubcommands,
   withLock,
 } from "./lib.mjs";
+import { checkVault } from "./wiki-check.mjs";
 
 const help = `Usage:
-  node scripts/wiki.mjs brief-new --project <name> --slug <slug> --title <title> --lane <lane>
-  node scripts/wiki.mjs brief-move --project <name> --change-id <id> --lane <lane>
-  node scripts/wiki.mjs brief-ship --project <name> --change-id <id> --summary <text> --commit <sha> [--receipt <sha>] [--issue <n>] [--prs <n,n>] [--date YYYY-MM-DD]
-  node scripts/wiki.mjs log-new --project <name> --slug <slug> --summary <text> [--title <title>] [--date YYYY-MM-DD]
-  node scripts/wiki.mjs view [--project <name>]
-  node scripts/wiki.mjs reconcile
+  node scripts/wiki.mjs <command> [options]
+
+Commands:
+  brief-new   Mint a new brief with a pre-allocated <slug>-<ulid> ID
+  brief-move  Move an active brief between lanes (supports --dry-run, --expected-sha)
+  brief-ship  Stamp and archive a brief into briefs/shipped/YYYY-MM/ (supports --dry-run, --expected-sha)
+  log-new     Create a monthly non-release log entry under logs/YYYY-MM/
+  view        Render a terminal summary of release-train lanes
+  reconcile   Compare briefs/now/ against live git checkouts and GitHub issues/PRs
+  doctor      Run a read-only preflight across Node, git hooks, _meta/local.md, gh, adapters, and wiki-check
+
+Run "node scripts/wiki.mjs <command> --help" for detailed options and examples.
 `;
 
+const subcommandHelp = {
+  "brief-new": `Usage:
+  node scripts/wiki.mjs brief-new --project <name> --slug <slug> --title <title> --lane <lane> [--root <dir>]
+
+Description:
+  Mint a new brief with an invariant <slug>-<ulid> filename in briefs/<lane>/.
+
+Example:
+  node scripts/wiki.mjs brief-new --project wiki --slug cache-tuning --title "Cache tuning" --lane later`,
+
+  "brief-move": `Usage:
+  node scripts/wiki.mjs brief-move --project <name> --change-id <id> --lane <lane> [--dry-run] [--expected-sha <sha256>] [--root <dir>]
+
+Description:
+  Move an active brief across now/next/later/parked via git mv without renaming.
+
+Options:
+  --dry-run                Preview the move without modifying files or acquiring the lock
+  --expected-sha <sha256>  Compare-and-swap guard against concurrent edits (64-char SHA-256 of source file)
+
+Example:
+  node scripts/wiki.mjs brief-move --project wiki --change-id my-brief-01... --lane now --dry-run`,
+
+  "brief-ship": `Usage:
+  node scripts/wiki.mjs brief-ship --project <name> --change-id <id> --summary <text> --commit <sha> [--receipt <sha>] [--issue <n>] [--prs <n,n>] [--date YYYY-MM-DD] [--dry-run] [--expected-sha <sha256>] [--root <dir>]
+
+Description:
+  Stamp shipping metadata onto an active brief and move it to briefs/shipped/YYYY-MM/<change_id>.md.
+
+Options:
+  --dry-run                Preview the closeout move without modifying files or acquiring the lock
+  --expected-sha <sha256>  Compare-and-swap guard against concurrent edits (64-char SHA-256 of source file)
+
+Example:
+  node scripts/wiki.mjs brief-ship --project wiki --change-id my-brief-01... --summary "Hardened validator" --commit abc1234 --dry-run`,
+
+  "log-new": `Usage:
+  node scripts/wiki.mjs log-new --project <name> --slug <slug> --summary <text> [--title <title>] [--date YYYY-MM-DD] [--root <dir>]
+
+Description:
+  Create a non-release activity note under logs/YYYY-MM/YYYY-MM-DD-<slug>.md.
+
+Example:
+  node scripts/wiki.mjs log-new --project wiki --slug audit --summary "Completed quarterly audit"`,
+
+  view: `Usage:
+  node scripts/wiki.mjs view [--project <name>] [--root <dir>]
+
+Description:
+  Render a terminal summary of all release-train lanes and recent shipped briefs.
+
+Example:
+  node scripts/wiki.mjs view --project wiki`,
+
+  reconcile: `Usage:
+  node scripts/wiki.mjs reconcile [--root <dir>]
+
+Description:
+  Compare active briefs in briefs/now/ against live git checkouts, worktrees, and open GitHub issues/PRs.
+
+Example:
+  node scripts/wiki.mjs reconcile`,
+
+  doctor: `Usage:
+  node scripts/wiki.mjs doctor [--root <dir>]
+
+Description:
+  Run a read-only preflight checking Node version, core.hooksPath, _meta/local.md git paths, gh auth status, adapter files, and wiki-check.
+
+Example:
+  node scripts/wiki.mjs doctor`,
+};
+
 function main() {
-  const { positionals, values } = parseArgs({
-    args: process.argv.slice(2),
-    allowPositionals: true,
-    options: {
-      root: { type: "string" },
-      project: { type: "string" },
-      slug: { type: "string" },
-      title: { type: "string" },
-      lane: { type: "string" },
-      "change-id": { type: "string" },
-      summary: { type: "string" },
-      commit: { type: "string" },
-      receipt: { type: "string", default: "none" },
-      issue: { type: "string" },
-      prs: { type: "string" },
-      date: { type: "string" },
-    },
-  });
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args: process.argv.slice(2),
+      allowPositionals: true,
+      options: {
+        root: { type: "string" },
+        project: { type: "string" },
+        slug: { type: "string" },
+        title: { type: "string" },
+        lane: { type: "string" },
+        "change-id": { type: "string" },
+        summary: { type: "string" },
+        commit: { type: "string" },
+        receipt: { type: "string", default: "none" },
+        issue: { type: "string" },
+        prs: { type: "string" },
+        date: { type: "string" },
+        "dry-run": { type: "boolean", default: false },
+        "expected-sha": { type: "string" },
+        help: { type: "boolean", short: "h", default: false },
+      },
+    });
+  } catch (error) {
+    console.error(`${error.message}\nHint: run "node scripts/wiki.mjs --help" for usage.`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const { positionals, values } = parsed;
   const command = positionals[0];
+
+  if (values.help || command === "help") {
+    const topic = command === "help" ? positionals[1] : command;
+    if (topic && subcommandHelp[topic]) {
+      console.log(subcommandHelp[topic]);
+      return;
+    }
+    if (topic && !subcommandHelp[topic]) {
+      console.error(`Unknown command "${topic}". Valid commands: ${wikiSubcommands.join(", ")}.`);
+      process.exitCode = 1;
+      return;
+    }
+    console.log(help.trimEnd());
+    return;
+  }
+
+  if (!command) {
+    console.error(help.trimEnd());
+    process.exitCode = 1;
+    return;
+  }
+
+  if (!wikiSubcommands.includes(command)) {
+    console.error(`Unknown command "${command}". Valid commands: ${wikiSubcommands.join(", ")}.\nHint: run "node scripts/wiki.mjs --help" for usage.`);
+    process.exitCode = 1;
+    return;
+  }
+
   const root = path.resolve(values.root ?? vaultRoot());
   try {
     if (command === "brief-new") {
@@ -60,11 +182,19 @@ function main() {
       return;
     }
     if (command === "brief-move") {
+      if (values["dry-run"]) {
+        console.log(briefMove(root, values, { dryRun: true }));
+        return;
+      }
       withLock(root, () => briefMove(root, values));
       console.log("brief-move ok");
       return;
     }
     if (command === "brief-ship") {
+      if (values["dry-run"]) {
+        console.log(briefShip(root, values, { dryRun: true }));
+        return;
+      }
       withLock(root, () => briefShip(root, values));
       console.log("brief-ship ok");
       return;
@@ -84,19 +214,27 @@ function main() {
       if (result.drift) process.exitCode = 1;
       return;
     }
+    if (command === "doctor") {
+      const result = doctor(root);
+      for (const check of result.checks) {
+        console.log(`[${check.status.toUpperCase()}] ${check.name}: ${check.message}`);
+      }
+      if (!result.ok) process.exitCode = 1;
+      return;
+    }
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
-    return;
   }
-  console.error(help);
-  process.exitCode = 1;
 }
 
 function briefNew(root, values) {
-  const project = requireProject(root, values.project);
-  const lane = requireLane(values.lane);
-  const title = requireSingleLine(values.title, "Title");
+  const project = requireProject(root, values.project, "brief-new");
+  const lane = requireLane(values.lane, "brief-new");
+  const title = requireSingleLine(values.title, "Title", "brief-new");
+  if (!values.slug) {
+    throw new Error('Missing --slug.\nHint: run "node scripts/wiki.mjs brief-new --help" for an example.');
+  }
   const changeId = generateChangeId(values.slug);
   const destination = activeBriefPath(root, project, lane, changeId);
   if (existsSync(destination)) throw new Error(`Brief already exists: ${changeId}`);
@@ -104,29 +242,54 @@ function briefNew(root, values) {
   return changeId;
 }
 
-function briefMove(root, values) {
-  const project = requireProject(root, values.project);
-  const lane = requireLane(values.lane);
-  const changeId = requireChangeId(values["change-id"]);
+function briefMove(root, values, { dryRun = false } = {}) {
+  const project = requireProject(root, values.project, "brief-move");
+  const lane = requireLane(values.lane, "brief-move");
+  const changeId = requireChangeId(values["change-id"], "brief-move");
   const source = locateActiveBrief(root, project, changeId);
+  verifyExpectedSha(root, source, values["expected-sha"]);
   const destination = activeBriefPath(root, project, lane, changeId);
-  let text = readText(source);
+  const relFrom = path.relative(root, source);
+  const relTo = path.relative(root, destination);
+  if (path.resolve(source) === path.resolve(destination)) {
+    return `[dry-run] brief-move: no-op (${relFrom} is already in ${lane})`;
+  }
+  if (existsSync(destination)) {
+    throw new Error(`Destination already exists: ${relTo}`);
+  }
+  if (dryRun) {
+    return `[dry-run] brief-move: ${relFrom} -> ${relTo}`;
+  }
+  const original = readText(source);
+  let text = original;
   text = upsertField(text, "project", project);
   text = upsertField(text, "lane", lane);
   text = upsertField(text, "updated", todayUtc());
-  atomicWrite(source, text);
-  moveFile(root, source, destination);
+  updateAndMove(root, source, destination, original, text);
+  return `brief-move ok`;
 }
 
-function briefShip(root, values) {
-  const project = requireProject(root, values.project);
-  const changeId = requireChangeId(values["change-id"]);
-  const summary = requireSingleLine(values.summary, "Summary");
-  if (!values.commit) throw new Error("brief-ship requires --commit");
+function briefShip(root, values, { dryRun = false } = {}) {
+  const project = requireProject(root, values.project, "brief-ship");
+  const changeId = requireChangeId(values["change-id"], "brief-ship");
+  const summary = requireSingleLine(values.summary, "Summary", "brief-ship");
+  if (!values.commit) {
+    throw new Error('brief-ship requires --commit <sha>.\nHint: run "node scripts/wiki.mjs brief-ship --help" for an example.');
+  }
   const date = requireDate(values.date ?? todayUtc());
   const source = locateActiveBrief(root, project, changeId);
+  verifyExpectedSha(root, source, values["expected-sha"]);
   const destination = shippedBriefPath(root, project, monthUtc(date), changeId);
-  let text = readText(source);
+  const relFrom = path.relative(root, source);
+  const relTo = path.relative(root, destination);
+  if (existsSync(destination)) {
+    throw new Error(`Destination already exists: ${relTo}`);
+  }
+  if (dryRun) {
+    return `[dry-run] brief-ship: ${relFrom} -> ${relTo} (commit ${values.commit}, date ${date})`;
+  }
+  const original = readText(source);
+  let text = original;
   text = upsertField(text, "project", project);
   text = upsertField(text, "lane", "shipped");
   text = upsertField(text, "status", "shipped");
@@ -137,16 +300,45 @@ function briefShip(root, values) {
   if (values.prs) text = upsertField(text, "prs", values.prs.split(",").map((p) => p.trim()).filter(Boolean).join(", "));
   text = upsertField(text, "summary", summary);
   text = upsertField(text, "updated", date);
-  atomicWrite(source, text);
-  moveFile(root, source, destination);
+  updateAndMove(root, source, destination, original, text);
+  return `brief-ship ok`;
+}
+
+function verifyExpectedSha(root, file, expectedSha) {
+  if (!expectedSha) return;
+  if (!/^[0-9a-f]{64}$/i.test(expectedSha)) {
+    throw new Error(`Invalid --expected-sha "${expectedSha}". Hint: pass a 64-character hex SHA-256 digest of the source brief.`);
+  }
+  const actual = sha256Hex(readFileSync(file));
+  if (actual.toLowerCase() !== expectedSha.toLowerCase()) {
+    const rel = path.relative(root, file);
+    throw new Error(
+      `CAS conflict: ${rel} sha256 is ${actual}, expected ${expectedSha.toLowerCase()}.\nHint: re-read the brief (it may have been edited in Obsidian) and retry with its current SHA-256.`,
+    );
+  }
+}
+
+function updateAndMove(root, source, destination, originalText, updatedText) {
+  if (path.resolve(source) !== path.resolve(destination) && existsSync(destination)) {
+    throw new Error(`Destination already exists: ${path.relative(root, destination)}`);
+  }
+  atomicWrite(source, updatedText);
+  try {
+    moveFile(root, source, destination);
+  } catch (error) {
+    if (existsSync(source)) atomicWrite(source, originalText);
+    throw error;
+  }
 }
 
 function logNew(root, values) {
-  const project = requireProject(root, values.project);
+  const project = requireProject(root, values.project, "log-new");
   const slug = values.slug;
-  if (!slug || !slugPattern.test(slug)) throw new Error("Expected a lowercase kebab-case --slug");
-  const summary = requireSingleLine(values.summary, "Summary");
-  const title = requireSingleLine(values.title ?? summary, "Title");
+  if (!slug || !slugPattern.test(slug)) {
+    throw new Error('Expected a lowercase kebab-case --slug.\nHint: run "node scripts/wiki.mjs log-new --help" for an example.');
+  }
+  const summary = requireSingleLine(values.summary, "Summary", "log-new");
+  const title = requireSingleLine(values.title ?? summary, "Title", "log-new");
   const date = requireDate(values.date ?? todayUtc());
   const rel = path.posix.join("logs", monthUtc(date), `${date}-${slug}.md`);
   const destination = path.join(root, rel);
@@ -169,7 +361,7 @@ function logNew(root, values) {
 }
 
 function renderView(root, selectedProject) {
-  const targets = selectedProject ? [requireProject(root, selectedProject)] : projectNames(root);
+  const targets = selectedProject ? [requireProject(root, selectedProject, "view")] : projectNames(root);
   const out = [];
   for (const project of targets) {
     out.push(`# ${project}`);
@@ -220,27 +412,174 @@ function readShippedBriefs(root, project) {
   return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
 }
 
+export function doctor(root) {
+  const checks = [];
+
+  // 1. Node version
+  const nodeVersion = process.versions.node;
+  const major = Number(nodeVersion.split(".")[0]);
+  if (major >= 20) {
+    checks.push({ name: "node", status: "ok", message: `v${nodeVersion}` });
+  } else {
+    checks.push({ name: "node", status: "fail", message: `v${nodeVersion} (requires Node >= 20)` });
+  }
+
+  // 2. git core.hooksPath
+  const hooks = git(root, ["config", "--get", "core.hooksPath"], { allowFailure: true });
+  const hooksPath = hooks.stdout.trim();
+  if (hooks.status === 0 && hooksPath === ".githooks") {
+    checks.push({ name: "hooks", status: "ok", message: "core.hooksPath = .githooks" });
+  } else {
+    checks.push({
+      name: "hooks",
+      status: "warn",
+      message: `core.hooksPath is ${hooksPath || "unset"} (run: git config core.hooksPath .githooks)`,
+    });
+  }
+
+  // 3. _meta/local.md repo & worktree git paths
+  const localFile = path.join(root, "_meta", "local.md");
+  const repoProjects = projectNames(root).filter((name) => {
+    const file = projectFile(root, name, "PROJECT.md");
+    return existsSync(file) && parseFrontmatter(readText(file)).data.repo;
+  });
+  if (!existsSync(localFile)) {
+    checks.push({ name: "local", status: "warn", message: "_meta/local.md not present (machine-local bindings optional)" });
+  } else {
+    const local = readText(localFile);
+    if (repoProjects.length === 0) {
+      checks.push({ name: "local", status: "ok", message: "_meta/local.md present (no repo-backed projects)" });
+    }
+    for (const project of repoProjects) {
+      const repoRoot = findLocalBinding(local, "Target Repository", project, repoProjects.length === 1 ? "$REPO_ROOT" : null);
+      if (!repoRoot || !existsSync(repoRoot) || git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+        checks.push({
+          name: `local:${project}:repo`,
+          status: "fail",
+          message: `Target Repository invalid or missing (${repoRoot ? "not a git repository" : "unconfigured in _meta/local.md"})`,
+        });
+      } else {
+        checks.push({ name: `local:${project}:repo`, status: "ok", message: "Target Repository is a valid git checkout" });
+      }
+      const worktree = findLocalBinding(local, "Active Worktree", project, repoProjects.length === 1 ? "" : null);
+      if (worktree) {
+        if (!existsSync(worktree) || git(worktree, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+          checks.push({
+            name: `local:${project}:worktree`,
+            status: "fail",
+            message: "Active Worktree path is missing or not a git worktree",
+          });
+        } else {
+          checks.push({ name: `local:${project}:worktree`, status: "ok", message: "Active Worktree is a valid git worktree" });
+        }
+      }
+    }
+  }
+
+  // 4. gh auth status
+  const ghResult = spawnSync("gh", ["auth", "status"], { encoding: "utf8" });
+  if (!ghResult.error && ghResult.status === 0) {
+    checks.push({ name: "gh", status: "ok", message: "gh auth status ok" });
+  } else {
+    const reason = ghResult.error ? ghResult.error.message : (ghResult.stderr || ghResult.stdout || "gh auth status failed").trim().split("\n")[0];
+    checks.push({
+      name: "gh",
+      status: repoProjects.length > 0 ? "fail" : "warn",
+      message: `gh unavailable or unauthenticated (${reason})`,
+    });
+  }
+
+  // 5. Adapter file presence
+  const adaptersDir = path.join(root, "runbooks", "adapters");
+  const adaptersReadme = path.join(adaptersDir, "README.md");
+  if (!existsSync(adaptersDir)) {
+    checks.push({ name: "adapters", status: "warn", message: "runbooks/adapters/ directory not present" });
+  } else if (!existsSync(adaptersReadme)) {
+    checks.push({ name: "adapters", status: "fail", message: "Missing runbooks/adapters/README.md" });
+  } else {
+    const adapterFiles = readdirSync(adaptersDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README.md")
+      .map((entry) => entry.name)
+      .sort();
+    const readmeText = readText(adaptersReadme);
+    const linked = [...readmeText.matchAll(/\[\[runbooks\/adapters\/([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)]
+      .map((m) => `${m[1].trim().replace(/\.md$/, "")}.md`);
+    const missing = linked.filter((name) => !existsSync(path.join(adaptersDir, name)));
+    if (missing.length > 0) {
+      checks.push({ name: "adapters", status: "fail", message: `Missing adapter file(s) linked from README.md: ${missing.join(", ")}` });
+    } else if (adapterFiles.length === 0) {
+      checks.push({ name: "adapters", status: "warn", message: "No adapter files under runbooks/adapters/" });
+    } else {
+      checks.push({ name: "adapters", status: "ok", message: `${adapterFiles.length} adapter(s) present (${adapterFiles.join(", ")})` });
+    }
+  }
+
+  // 6. wiki-check
+  const findings = checkVault(root);
+  const failures = findings.filter((item) => item.severity === "fail");
+  const warnings = findings.filter((item) => item.severity === "warn");
+  if (failures.length > 0) {
+    checks.push({
+      name: "wiki-check",
+      status: "fail",
+      message: `${failures.length} failure(s), ${warnings.length} warning(s) (run: node scripts/wiki-check.mjs)`,
+    });
+  } else if (warnings.length > 0) {
+    checks.push({
+      name: "wiki-check",
+      status: "warn",
+      message: `0 failures, ${warnings.length} warning(s) (run: node scripts/wiki-check.mjs)`,
+    });
+  } else {
+    checks.push({ name: "wiki-check", status: "ok", message: "0 failures, 0 warnings" });
+  }
+
+  return {
+    ok: checks.every((check) => check.status !== "fail"),
+    checks,
+  };
+}
+
 export function reconcile(root) {
   const localFile = path.join(root, "_meta", "local.md");
   if (!existsSync(localFile)) return { drift: false, messages: ["reconcile skipped: no _meta/local.md"] };
   const local = readText(localFile);
-  const repoRoot = local.match(/\$REPO_ROOT`\):\*\*\s+`([^`]+)`/)?.[1];
-  if (!repoRoot) throw new Error("Missing $REPO_ROOT in _meta/local.md");
-  const worktreeLine = local.split("\n").find((line) => line.includes("Active Worktree"));
-  const worktree = worktreeLine?.match(/`(\/[^`]+)`/)?.[1];
   const projects = projectNames(root).filter((name) => parseFrontmatter(readText(projectFile(root, name, "PROJECT.md"))).data.repo);
-  if (projects.length !== 1) throw new Error("reconcile expects exactly one project with repo frontmatter");
-  const project = projects[0];
-  const repo = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data.repo;
-  const active = readLaneBriefs(root, project, "now");
+  if (projects.length === 0) return { drift: false, messages: ["reconcile skipped: no project with repo frontmatter"] };
+
   const messages = [];
   let drift = false;
 
-  const head = git(repoRoot, ["rev-parse", "HEAD"]).stdout.trim();
-  const repoPorcelain = git(repoRoot, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
-  if (repoPorcelain) {
+  for (const project of projects) {
+    const projectResult = reconcileProject(root, local, project, projects.length);
+    if (projectResult.drift) drift = true;
+    messages.push(...projectResult.messages);
+  }
+  return { drift, messages };
+}
+
+function reconcileProject(root, local, project, totalProjects) {
+  const repo = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data.repo;
+  const repoRoot = findLocalBinding(local, "Target Repository", project, totalProjects === 1 ? "$REPO_ROOT" : null);
+  const worktree = findLocalBinding(local, "Active Worktree", project, totalProjects === 1 ? "" : null);
+  const active = readLaneBriefs(root, project, "now");
+  const messages = [];
+  let drift = false;
+  let head = null;
+
+  if (!repoRoot || !existsSync(repoRoot)) {
     drift = true;
-    messages.push(`${project} primary checkout dirty at ${head}`);
+    messages.push(`${project} checkout unavailable (${repoRoot ? "missing path" : "unconfigured in _meta/local.md"})`);
+  } else if (git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+    drift = true;
+    messages.push(`${project} checkout unavailable (not a git repository)`);
+  } else {
+    head = git(repoRoot, ["rev-parse", "HEAD"]).stdout.trim();
+    const repoPorcelain = git(repoRoot, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
+    if (repoPorcelain) {
+      drift = true;
+      messages.push(`${project} primary checkout dirty at ${head}`);
+    }
   }
 
   const expectedIssues = new Set();
@@ -249,24 +588,38 @@ export function reconcile(root) {
     for (const id of idSet(item.data.github_issue)) expectedIssues.add(id);
     for (const id of idSet(item.data.prs)) expectedPulls.add(id);
   }
-  const issues = ghNumbers(repo, "issue");
-  const pulls = ghNumbers(repo, "pr");
-  if (!sameSet(expectedIssues, issues) || !sameSet(expectedPulls, pulls)) {
+  let issues = null;
+  let pulls = null;
+  try {
+    issues = ghNumbers(repo, "issue");
+    pulls = ghNumbers(repo, "pr");
+    if (!sameSet(expectedIssues, issues) || !sameSet(expectedPulls, pulls)) {
+      drift = true;
+      messages.push(`${project} github drift: briefs/now issues ${show(expectedIssues)} pulls ${show(expectedPulls)}; github issues ${show(issues)} pulls ${show(pulls)}`);
+    }
+  } catch (error) {
     drift = true;
-    messages.push(`${project} github drift: briefs/now issues ${show(expectedIssues)} pulls ${show(expectedPulls)}; github issues ${show(issues)} pulls ${show(pulls)}`);
+    messages.push(`${project} github unavailable (${error.message})`);
   }
 
   if (worktree) {
-    const wtHead = git(worktree, ["rev-parse", "HEAD"]).stdout.trim();
-    const porcelain = git(worktree, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
-    const flag = porcelain ? "dirty" : "clean";
-    const matched = active.find((item) => item.data.worktree_head === wtHead);
-    if (active.length === 0) {
+    if (!existsSync(worktree) || git(worktree, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
       drift = true;
-      messages.push(`${project} worktree drift: Active Worktree present (${flag} ${wtHead}) but briefs/now/ is empty`);
-    } else if (active.some((item) => item.data.worktree_head) && !matched) {
-      drift = true;
-      messages.push(`${project} worktree drift: actual ${flag} ${wtHead} does not match any briefs/now/ worktree_head`);
+      messages.push(`${project} worktree unavailable (missing or invalid git worktree)`);
+    } else {
+      const wtHead = git(worktree, ["rev-parse", "HEAD"]).stdout.trim();
+      const porcelain = git(worktree, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
+      const flag = porcelain ? "dirty" : "clean";
+      const matched = active.find((item) => item.data.worktree_head === wtHead);
+      if (active.length === 0) {
+        drift = true;
+        messages.push(`${project} worktree drift: Active Worktree present (${flag} ${wtHead}) but briefs/now/ is empty`);
+      } else if (active.some((item) => item.data.worktree_head) && !matched) {
+        const expected = active.find((item) => item.data.worktree_head)?.data.worktree_head;
+        const relation = classifyCommitRelation(worktree, expected, wtHead);
+        drift = true;
+        messages.push(`${project} worktree drift (${relation}): actual ${flag} ${wtHead} does not match any briefs/now/ worktree_head`);
+      }
     }
   }
 
@@ -274,6 +627,36 @@ export function reconcile(root) {
     messages.push(`reconcile ok (${project} main ${head.slice(0, 8)}; active ${active.length}; issues ${show(issues)}; pulls ${show(pulls)})`);
   }
   return { drift, messages };
+}
+
+function findLocalBinding(local, label, project, fallbackMarker) {
+  const lines = local.replace(/\r\n/g, "\n").split("\n").filter((line) => line.includes(label));
+  const projectLine = lines.find((line) => line.includes(`\`${project}\``));
+  if (projectLine) return extractPath(projectLine);
+  if (fallbackMarker === null) return null;
+  const fallbackLine = fallbackMarker ? lines.find((line) => line.includes(`\`${fallbackMarker}\``)) : lines[0];
+  return fallbackLine ? extractPath(fallbackLine) : null;
+}
+
+function extractPath(line) {
+  const match = line.match(/:\*\*\s+`([^`]+)`/) ?? line.match(/`(\/[^`]+)`/);
+  return match ? match[1] : null;
+}
+
+function classifyCommitRelation(cwd, expectedHead, actualHead) {
+  if (!expectedHead || !/^[0-9a-f]{7,40}$/i.test(String(expectedHead))) return "not_ancestor";
+  const expected = String(expectedHead);
+  const aheadCheck = git(cwd, ["merge-base", "--is-ancestor", expected, actualHead], { allowFailure: true });
+  if (aheadCheck.status === 0) {
+    const count = git(cwd, ["rev-list", "--count", `${expected}..${actualHead}`], { allowFailure: true }).stdout.trim();
+    return `ahead ${count || "?"}`;
+  }
+  const behindCheck = git(cwd, ["merge-base", "--is-ancestor", actualHead, expected], { allowFailure: true });
+  if (behindCheck.status === 0) {
+    const count = git(cwd, ["rev-list", "--count", `${actualHead}..${expected}`], { allowFailure: true }).stdout.trim();
+    return `behind ${count || "?"}`;
+  }
+  return "not_ancestor";
 }
 
 function ghNumbers(repo, kind) {
@@ -346,7 +729,9 @@ function locateActiveBrief(root, project, changeId) {
   const matches = lanes
     .map((lane) => activeBriefPath(root, project, lane, changeId))
     .filter((file) => existsSync(file));
-  if (matches.length === 0) throw new Error(`Missing active brief ${changeId}`);
+  if (matches.length === 0) {
+    throw new Error(`Missing active brief ${changeId}.\nHint: run "node scripts/wiki.mjs view --project ${project}" to list active briefs.`);
+  }
   if (matches.length > 1) throw new Error(`Duplicate active brief ${changeId}`);
   return matches[0];
 }
@@ -355,23 +740,35 @@ function projectFile(root, project, name) {
   return path.join(root, "projects", project, name);
 }
 
-function requireProject(root, project) {
-  if (!project || !projectNames(root).includes(project)) throw new Error(`Unknown project ${project ?? ""}`.trim());
+function requireProject(root, project, command) {
+  const available = projectNames(root);
+  if (!project || !available.includes(project)) {
+    const list = available.length > 0 ? available.join(", ") : "(none)";
+    throw new Error(
+      `Unknown project ${project ?? "(missing)"}.\nHint: available projects: ${list}. Run "node scripts/wiki.mjs ${command} --help" for usage.`,
+    );
+  }
   return project;
 }
 
-function requireLane(lane) {
-  if (!lanes.includes(lane)) throw new Error("lane must be now, next, later, or parked");
+function requireLane(lane, command) {
+  if (!lanes.includes(lane)) {
+    throw new Error(`lane must be now, next, later, or parked.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
+  }
   return lane;
 }
 
-function requireChangeId(changeId) {
-  if (!changeId) throw new Error("Missing change id");
+function requireChangeId(changeId, command) {
+  if (!changeId) {
+    throw new Error(`Missing --change-id.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
+  }
   return changeId;
 }
 
-function requireSingleLine(value, label) {
-  if (!value || /[\]|\n\r]/.test(value)) throw new Error(`${label} must be a single line without ] or |`);
+function requireSingleLine(value, label, command) {
+  if (!value || /[\]|\n\r]/.test(value)) {
+    throw new Error(`${label} must be a single line without ] or |.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
+  }
   return value;
 }
 

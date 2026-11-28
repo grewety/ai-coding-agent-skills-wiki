@@ -20,12 +20,13 @@ Enable the local check once per clone:
 
 ```sh
 git config core.hooksPath .githooks
+node scripts/wiki.mjs doctor
 node scripts/wiki-check.mjs
 node scripts/wiki.mjs reconcile
 node scripts/wiki.mjs view
 ```
 
-`wiki.mjs` mints and moves briefs (`brief-new`, `brief-move`, `brief-ship`), writes monthly log entries (`log-new`), renders terminal views (`view`), and reconciles active `briefs/now/` against live git and GitHub (`reconcile`).
+`wiki.mjs` mints and moves briefs (`brief-new`, `brief-move`, `brief-ship` with `--dry-run` and `--expected-sha` CAS guards), writes monthly log entries (`log-new`), renders terminal views (`view`), reconciles active `briefs/now/` against live git and GitHub (`reconcile`), and runs a read-only environment/vault preflight (`doctor`). Run `node scripts/wiki.mjs <command> --help` for examples. `wiki-check.mjs` runs two-tier (`fail` / `warn`, or `--strict`) hygiene, wikilink/anchor, CLI-drift, adapter, and stale-brief validation.
 
 ## Structure
 

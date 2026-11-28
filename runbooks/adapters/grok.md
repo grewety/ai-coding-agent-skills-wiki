@@ -14,3 +14,11 @@ Grok Build has no one-shot `schedule` tool. `scheduler_create` repeats on an int
 2. When that line arrives, read the Driver pane, run `node scripts/wiki.mjs reconcile`, and either stop or start the next sleep monitor.
 3. Kill the monitor on a governance stop or on terminal completion. Do not leave the sleeper running.
 4. Read a Herdr pane with [[runbooks/adapters/herdr]]. Do not pass Herdr flags to a Grok tool.
+
+## Capabilities
+
+| Capability | Support |
+| :--- | :--- |
+| Role | Supervisor |
+| Reactive timer | Sleep `monitor` script (`ACTION_REQUIRED: driver check`) |
+| Pane control | Via [[runbooks/adapters/herdr]] |
