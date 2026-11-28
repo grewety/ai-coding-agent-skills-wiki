@@ -22,7 +22,8 @@ updated: 2026-11-27
 
 ## Standing Automatic Caps (No Operator Interrupt Needed)
 
-- **Diagnostic probes & bounded retries:** Local diagnostic probes `<= $0.25` and bounded Direct-CLI review retries up to **`$5.00` per change** are pre-authorized without interrupting the operator.
-- **Post-merge `sync-skills`:** Automatically included whenever the operator authorizes a merge or `finish` (no separate post-release `sync-skills` confirmation needed).
-- **Target operator touches per change:** Only 2 — exact frozen-plan Approval Card (`approve and run`) and `finish` publication authority (plus genuine goal/scope/safeguard or security/CI dispositions if encountered).
+- **Diagnostic probes & Direct-CLI reviews:** Local diagnostic probes (`<= $0.25` / `--probe`) and Direct-CLI planning, execution, closure, and PR-fix reviews up to **`$25.00` / 10 reviews per change** (matching `AGENTS.md` `openspec-low-touch: {}`) are pre-authorized without interrupting the operator, including sending sealed public-repo packets under the pinned `host.json`.
+- **Baseline-matching Hermes cautions:** During `finish`, if the local Hermes release scan produces **zero new findings** compared to `main` (finding-by-finding match after line-number shifts), accept the unchanged baseline cautions automatically without interrupting the operator; escalate immediately if any new finding appears.
+- **Post-merge `install:local --update`:** Automatically included whenever the operator authorizes a merge or `finish` (no separate post-release sync confirmation needed).
+- **Target operator touches per change:** Only 2 — exact frozen-plan Approval Card (`approve and run`) and `finish` publication authority (plus genuine goal/scope/safeguard or new security/CI findings if encountered).
 6. **Reconcile before dispatch:** Active briefs in `briefs/now/` own their live `github_issue`, `prs`, and `worktree_head` frontmatter. `node scripts/wiki.mjs reconcile` compares active briefs with live git and GitHub before any Driver command.
