@@ -7,9 +7,9 @@ change_id: delivery-speed-and-receipt-only-optin-01m8gvt1gk1tz8v96qytqztz0z
 github_issue: 92
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 55a61c6175272dc9dd4836e0e1891b50a3bd5589
-next_action: Monitor Codex Driver execution of refrozen plan 55a61c61 through candidate review
+stage: awaiting-budget-override
+worktree_head: 44c10f1d3915519c54d99edf18a385ac86340463
+next_action: Operator approval for 5-packet candidate review retry (+$12.50 / 5 invocations upper bound) on 44c10f1
 updated: 2026-11-28
 ---
 
