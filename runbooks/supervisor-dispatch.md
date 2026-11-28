@@ -17,7 +17,7 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
    - On wakeup, read the pane through the adapter and compare Git/GitHub with `node scripts/wiki.mjs reconcile`. Follow [[runbooks/pitfalls]] for worktree status during a Direct-CLI review.
    - If the Driver is still working, emit a **1-line progress update** and **immediately arm the next check** in the same turn.
    - Stop only for a **real governance gate** (numbered Decision Card, recommendation `1`) or **terminal completion**.
-3. **On terminal completion,** confirm the clean baseline, then update that project's `STATE.md`. Use `node scripts/wiki.mjs brief-ship` for the archive, `SHIPPED.md`, and `log.md` row. Change `hot.md` only when the project set or the open-decision pointer changes.
+3. **On terminal completion,** confirm the clean baseline, then run `node scripts/wiki.mjs brief-ship` to stamp and `git mv` the brief into `briefs/shipped/YYYY-MM/<change_id>.md`. Global Dataview boards (`TRAIN.md`, `index.md`, `hot.md`, `log.md`) update automatically with zero edits.
 
 ## 2. Driver Launch Hygiene
 
@@ -39,5 +39,5 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 - **Handle internally without interrupting the operator:**
   - Pane checks, Git/PR status, and local security scans of `main`
   - Verifying `receipt.json` SHA-256 and live GitHub Pages byte parity
-  - Updating `STATE.md`, `hot.md` when the index changes, `SHIPPED.md`, and `log.md`
+  - Updating the active brief's frontmatter (`stage`, `next_action`, `prs`, `worktree_head`) and running `brief-ship` on closeout
   - Closing finished Driver panes

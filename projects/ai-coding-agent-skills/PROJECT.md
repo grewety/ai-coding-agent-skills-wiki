@@ -25,4 +25,4 @@ updated: 2026-11-27
 - **Diagnostic probes & bounded retries:** Local diagnostic probes `<= $0.25` and bounded Direct-CLI review retries up to **`$5.00` per change** are pre-authorized without interrupting the operator.
 - **Post-merge `sync-skills`:** Automatically included whenever the operator authorizes a merge or `finish` (no separate post-release `sync-skills` confirmation needed).
 - **Target operator touches per change:** Only 2 — exact frozen-plan Approval Card (`approve and run`) and `finish` publication authority (plus genuine goal/scope/safeguard or security/CI dispositions if encountered).
-6. **Reconcile before dispatch:** `STATE.md` keeps a full `Baseline` SHA, an `Open GitHub State` line, and a `Worktree` flag. `node scripts/wiki.mjs reconcile` compares those lines with git and GitHub.
+6. **Reconcile before dispatch:** Active briefs in `briefs/now/` own their live `github_issue`, `prs`, and `worktree_head` frontmatter. `node scripts/wiki.mjs reconcile` compares active briefs with live git and GitHub before any Driver command.

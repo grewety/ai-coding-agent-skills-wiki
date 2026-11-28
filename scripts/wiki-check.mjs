@@ -52,25 +52,18 @@ export function checkVault(root) {
     if (file.endsWith(".md")) markdown.set(file, text);
   }
   for (const [file, text] of markdown) scanWikilinks(root, file, text, files, findings);
-  for (const project of projectNames(root)) checkProject(root, project, markdown, findings);
+  for (const project of projectNames(root)) checkProject(project, markdown, findings);
   checkLogs(markdown, findings);
   checkHot(markdown.get("hot.md"), findings);
   return findings;
 }
 
-function checkProject(root, project, markdown, findings) {
+function checkProject(project, markdown, findings) {
   const base = `projects/${project}`;
-  const required = ["PROJECT.md", "STATE.md", "TRAIN.md", "SHIPPED.md"];
+  const required = ["PROJECT.md", "TRAIN.md"];
   for (const name of required) {
     if (!markdown.has(`${base}/${name}`)) {
       findings.push(finding(`${base}/${name}`, 1, "missing-project-file", `Missing ${name}`));
-    }
-  }
-  const state = markdown.get(`${base}/STATE.md`);
-  if (state) {
-    const lines = lineCount(state);
-    if (lines > 40) {
-      findings.push(finding(`${base}/STATE.md`, lines, "state-budget", `STATE.md has ${lines} lines; limit is 40`));
     }
   }
   const train = markdown.get(`${base}/TRAIN.md`);
@@ -78,45 +71,22 @@ function checkProject(root, project, markdown, findings) {
     if (!train.includes(resumeLine(project))) {
       findings.push(finding(`${base}/TRAIN.md`, 1, "resume-line", "TRAIN.md is missing the stable resume line"));
     }
-    if (!train.includes(`![[projects/${project}/STATE]]`)) {
-      findings.push(finding(`${base}/TRAIN.md`, 1, "state-embed", "TRAIN.md is missing the STATE embed"));
-    }
     if (!train.includes("```dataview")) {
       findings.push(finding(`${base}/TRAIN.md`, 1, "dataview-board", "TRAIN.md must render lanes with dataview blocks"));
     }
+    if (!train.includes(`projects/${project}/briefs/shipped`)) {
+      findings.push(finding(`${base}/TRAIN.md`, 1, "shipped-section", "TRAIN.md must include a Shipped Dataview section"));
+    }
   }
   const projectFile = markdown.get(`${base}/PROJECT.md`);
-  let repo = null;
   if (projectFile) {
     try {
-      repo = parseFrontmatter(projectFile).data.repo ?? null;
+      parseFrontmatter(projectFile);
     } catch (error) {
       findings.push(finding(`${base}/PROJECT.md`, 1, "frontmatter", error.message));
     }
   }
-  if (repo && state) checkGitHubStateLines(base, state, findings);
   checkBriefs(project, markdown, findings);
-}
-
-function checkGitHubStateLines(base, state, findings) {
-  const baseline = state.match(/^- \*\*Baseline:\*\* `([0-9a-f]{40})`$/m);
-  if (!baseline) {
-    findings.push(finding(`${base}/STATE.md`, 1, "baseline", "Repo projects need a 40-character Baseline SHA"));
-  }
-  const open = state.match(/^- \*\*Open GitHub State:\*\* issues ([^;]+); pulls (.+)$/m);
-  if (!open || !isIdList(open[1]) || !isIdList(open[2])) {
-    findings.push(finding(`${base}/STATE.md`, 1, "github-state", "Open GitHub State must list issues and pulls"));
-  }
-  const worktree = state.match(/^- \*\*Worktree:\*\* (clean|dirty) \(`([0-9a-f]{40})`\)$/m);
-  if (!worktree) {
-    findings.push(finding(`${base}/STATE.md`, 1, "worktree", "Repo projects need a Worktree clean|dirty line"));
-  }
-}
-
-function isIdList(value) {
-  const text = value.trim();
-  if (text === "none") return true;
-  return text.split(/\s+/).every((part) => /^#\d+$/.test(part));
 }
 
 function checkBriefs(project, markdown, findings) {
@@ -217,12 +187,6 @@ function checkLogs(markdown, findings) {
       findings.push(finding(file, 1, "log-month-mismatch", `Log date ${data.date} does not match directory ${parts[0]}`));
     }
   }
-}
-
-function lineCount(text) {
-  if (text.length === 0) return 0;
-  const parts = text.split("\n");
-  return text.endsWith("\n") ? parts.length - 1 : parts.length;
 }
 
 function checkHot(text, findings) {

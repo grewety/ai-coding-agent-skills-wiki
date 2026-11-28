@@ -7,19 +7,19 @@ This repository is an operational Obsidian wiki. It is **not** a second task lis
 1. Read `hot.md` (cross-project index).
 2. Read `_meta/voice.md` (operator style and Decision Card format).
 3. Read `_meta/local.md` if present (gitignored local paths, host pins, and worker homes).
-4. Read every project `STATE.md` and `PROJECT.md` linked from `hot.md`.
+4. Read every project `PROJECT.md` and `TRAIN.md` linked from `hot.md`, plus any active briefs in `projects/<name>/briefs/now/`.
 5. Read `runbooks/supervisor-dispatch.md` before launching or monitoring any Driver pane.
-6. Run `node scripts/wiki.mjs reconcile` before dispatch. If it reports drift, update the affected `STATE.md` before any Driver command.
+6. Run `node scripts/wiki.mjs reconcile` before dispatch. If it reports drift against live git/GitHub, update the affected brief in `briefs/now/` before any Driver command.
 7. Read the matching file in `runbooks/adapters/` before the first Driver command.
 
 ## Standing Rules
 
 - **Mandatory reactive monitoring:** Whenever you launch or unblock a background Driver pane, immediately arm the one-shot reactive check from that harness adapter and keep chaining checks until a real governance stop or terminal completion. Never make the operator type `check in`.
 - **Escalation filter:** Handle routine diagnostics, status checks, and local security scans internally. Interrupt the operator **only** for real governance gates (goal/scope trade-offs, exact frozen-plan approval, paid external runs above configured automatic caps, security/CI dispositions, `finish` publication authority, or post-release `sync-skills`).
-- **Keep live state lean & conflict-free:** The live narrative belongs only in `projects/<name>/STATE.md` (< 40 lines). `hot.md` stays a short index (< 500 words). Briefs are self-contained files in directory-based lanes (`projects/<name>/briefs/{now,next,later,parked}/<change_id>.md`) moved via `git mv` without renaming; shipped briefs move into `projects/<name>/briefs/shipped/YYYY-MM/<change_id>.md`, and non-release activity notes live in `logs/YYYY-MM/YYYY-MM-DD-<slug>.md`. Global views (`index.md`, `TRAIN.md`, `SHIPPED.md`, `log.md`) are static Obsidian Dataview dashboards (terminal view: `node scripts/wiki.mjs view`). Prefer `node scripts/wiki.mjs brief-new`, `brief-move`, `brief-ship`, and `log-new`.
+- **Keep live state brief-owned & conflict-free:** Per-change live state (`status`, `stage`, `github_issue`, `prs`, `next_action`, `worktree_head`, `updated`) lives directly in each active brief's frontmatter under `projects/<name>/briefs/now/<change_id>.md`. `hot.md` stays a short Dataview index (< 500 words). Briefs move across directory-based lanes (`briefs/{now,next,later,parked}/<change_id>.md`) and into `briefs/shipped/YYYY-MM/<change_id>.md` via `git mv` without renaming; non-release activity notes live in `logs/YYYY-MM/YYYY-MM-DD-<slug>.md`. Global views (`index.md`, `hot.md`, `TRAIN.md`, `log.md`) are static Obsidian Dataview dashboards (terminal view: `node scripts/wiki.mjs view`). Prefer `node scripts/wiki.mjs brief-new`, `brief-move`, `brief-ship`, and `log-new`.
 - **OpenSpec identity alignment (mint-once-at-brief-creation):** Mint `<slug>-<lowercase-ulid>` **once** when creating a brief (`briefs/<lane>/<slug>-<ulid>.md`) so concurrent collaborators never collide. Never rename `<change_id>.md` when changing lanes or shipping; link to briefs via `[[<change_id>]]`. Prefer `node scripts/wiki.mjs brief-new`. When `/openspec-propose` runs from that brief, reuse the exact pre-minted `change_id` unchanged (never append a second suffix), bind `github_issue` at propose time, and always reference changes by full `<slug>-<ulid>` name.
 - **Public-repo hygiene:** Never commit machine-local absolute paths, usernames, personal cloud-workbook paths, credentials, or private host configs to tracked files. Keep machine-specific bindings in gitignored `_meta/local.md`. `node scripts/wiki-check.mjs` must pass before a commit.
-- **Self-improvement:** Append a process mistake to `projects/wiki/corrections.md`. Promote it into a brief only after an operator decision.
+- **Self-improvement:** Record a process mistake as a lightweight observation brief in `projects/wiki/briefs/later/` (`status: observation`). Promote it to `next` or `runbooks/pitfalls.md` only after an operator decision.
 
 ## Resume line
 

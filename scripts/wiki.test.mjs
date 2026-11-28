@@ -29,7 +29,6 @@ function vault() {
     mkdirSync(path.join(project, "briefs", lane), { recursive: true });
   }
   writeFileSync(path.join(project, "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrole: self-improvement\n---\n\n# Demo\n");
-  writeFileSync(path.join(project, "STATE.md"), "---\ntitle: Live State — demo\ntype: state\n---\n\n# Live State\n\n- **Active Change:** none\n");
   writeFileSync(path.join(project, "TRAIN.md"), [
     "---",
     "title: Train",
@@ -37,17 +36,12 @@ function vault() {
     "",
     resumeLine("demo"),
     "",
-    "![[projects/demo/STATE]]",
-    "",
     "## Now",
     "```dataview",
     'TABLE file.link FROM "projects/demo/briefs/now"',
     "```",
     "",
-  ].join("\n"));
-  writeFileSync(path.join(project, "SHIPPED.md"), [
-    "# Shipped",
-    "",
+    "## Shipped",
     "```dataview",
     'TABLE file.link FROM "projects/demo/briefs/shipped"',
     "```",
@@ -60,7 +54,7 @@ function rules(findings) {
   return findings.map((item) => item.rule);
 }
 
-test("passes a minimal vault and ignores machine-local notes", () => {
+test("passes a minimal 2-file-per-project vault and ignores machine-local notes", () => {
   const root = vault();
   mkdirSync(path.join(root, "_meta"));
   writeFileSync(path.join(root, "_meta", "local.md"), `home ${["", "home", "hidden"].join("/")}\n`);
@@ -95,21 +89,19 @@ test("fails closed on tracked home path, broken wikilink, and directory-vs-lane 
   rmSync(root, { recursive: true, force: true });
 });
 
-test("enforces the state and hot budgets", () => {
+test("enforces the hot word budget", () => {
   const root = vault();
-  writeFileSync(path.join(root, "projects", "demo", "STATE.md"), `${"line\n".repeat(41)}`);
   writeFileSync(path.join(root, "hot.md"), `${"word ".repeat(501)}\n`);
   const found = rules(checkVault(root));
-  assert.ok(found.includes("state-budget"));
   assert.ok(found.includes("hot-budget"));
   rmSync(root, { recursive: true, force: true });
 });
 
-test("brief-new, brief-move, brief-ship, and log-new use directory lanes without mutating global files", () => {
+test("brief-new, brief-move, brief-ship, and log-new touch zero global files", () => {
   const root = vault();
   const beforeIndex = readFileSync(path.join(root, "index.md"), "utf8");
+  const beforeHot = readFileSync(path.join(root, "hot.md"), "utf8");
   const beforeTrain = readFileSync(path.join(root, "projects", "demo", "TRAIN.md"), "utf8");
-  const beforeShipped = readFileSync(path.join(root, "projects", "demo", "SHIPPED.md"), "utf8");
   const beforeLog = readFileSync(path.join(root, "log.md"), "utf8");
 
   const created = spawnSync(process.execPath, [wiki, "brief-new", "--root", root, "--project", "demo", "--slug", "sample-brief", "--title", "Sample brief", "--lane", "now"], { encoding: "utf8" });
@@ -119,7 +111,6 @@ test("brief-new, brief-move, brief-ship, and log-new use directory lanes without
   assert.ok(existsSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`)));
   assert.deepEqual(rules(checkVault(root)), []);
 
-  // Commit so brief-move and brief-ship exercise real `git mv`.
   run("git", ["add", "-A"], root);
   run("git", ["commit", "-m", "add brief"], root);
 
@@ -143,19 +134,15 @@ test("brief-new, brief-move, brief-ship, and log-new use directory lanes without
   assert.ok(existsSync(path.join(root, "logs", "2026-11", "2026-11-28-audit-note.md")));
   assert.deepEqual(rules(checkVault(root)), []);
 
-  // Global dashboard files remained untouched across all mutations.
+  // Zero global files mutated across the entire lifecycle.
   assert.equal(readFileSync(path.join(root, "index.md"), "utf8"), beforeIndex);
+  assert.equal(readFileSync(path.join(root, "hot.md"), "utf8"), beforeHot);
   assert.equal(readFileSync(path.join(root, "projects", "demo", "TRAIN.md"), "utf8"), beforeTrain);
-  assert.equal(readFileSync(path.join(root, "projects", "demo", "SHIPPED.md"), "utf8"), beforeShipped);
   assert.equal(readFileSync(path.join(root, "log.md"), "utf8"), beforeLog);
-
-  const state = readFileSync(path.join(root, "projects", "demo", "STATE.md"), "utf8");
-  assert.match(state, /Active Change:\*\* none/);
-  assert.match(state, new RegExp(changeId));
   rmSync(root, { recursive: true, force: true });
 });
 
-test("reconcile compares baseline, GitHub, and the active worktree", () => {
+test("reconcile compares briefs/now directly against git and GitHub", () => {
   const root = vault();
   const repo = mkdtempSync(path.join(tmpdir(), "repo-"));
   run("git", ["init"], repo);
@@ -172,17 +159,23 @@ test("reconcile compares baseline, GitHub, and the active worktree", () => {
     "",
   ].join("\n"));
   writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/widget\n---\n\n# Demo\n");
-  writeFileSync(path.join(root, "projects", "demo", "STATE.md"), [
+  const changeId = "sample-brief-0123456789abcdefghjkmnpqrs";
+  writeFileSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`), [
     "---",
-    "title: Live State — demo",
-    "type: state",
+    "title: Sample",
+    "type: brief",
+    "project: demo",
+    "slug: sample-brief",
+    `change_id: ${changeId}`,
+    "github_issue: 77",
+    "prs: null",
+    `worktree_head: ${sha}`,
+    "lane: now",
+    "status: executing",
+    "updated: 2026-11-28",
     "---",
     "",
-    "# Live State",
-    "",
-    `- **Baseline:** \`${sha}\``,
-    "- **Open GitHub State:** issues #77; pulls none",
-    `- **Worktree:** clean (\`${sha}\`)`,
+    "# Sample",
     "",
   ].join("\n"));
   const bin = path.join(root, "bin");
@@ -200,7 +193,7 @@ test("reconcile compares baseline, GitHub, and the active worktree", () => {
     env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
   });
   assert.equal(drifted.status, 1);
-  assert.match(drifted.stdout, /worktree drift/);
+  assert.match(drifted.stdout, /primary checkout dirty/);
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });

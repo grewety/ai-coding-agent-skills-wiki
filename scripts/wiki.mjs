@@ -139,7 +139,6 @@ function briefShip(root, values) {
   text = upsertField(text, "updated", date);
   atomicWrite(source, text);
   moveFile(root, source, destination);
-  clearState(root, project, changeId);
 }
 
 function logNew(root, values) {
@@ -179,11 +178,12 @@ function renderView(root, selectedProject) {
       out.push(`## ${laneTitle[lane]} (${items.length})`);
       for (const item of items) {
         const issue = item.data.github_issue ? ` (#${item.data.github_issue})` : "";
-        out.push(`- ${item.data.change_id}${issue} [${item.data.status ?? "brief"}] — ${item.data.title ?? ""}`);
+        const stage = item.data.stage ? ` · ${item.data.stage}` : "";
+        out.push(`- ${item.data.change_id}${issue} [${item.data.status ?? "brief"}${stage}] — ${item.data.title ?? ""}`);
       }
     }
     const shipped = readShippedBriefs(root, project).slice(0, 5);
-    out.push(`## Recent Shipped (${shipped.length})`);
+    out.push(`## Shipped (${shipped.length} recent)`);
     for (const item of shipped) {
       out.push(`- ${item.data.shipped_date ?? item.data.updated ?? "?"} ${item.data.change_id} (${String(item.data.shipped_commit ?? "").slice(0, 8)}) — ${item.data.summary ?? item.data.title ?? ""}`);
     }
@@ -231,34 +231,48 @@ export function reconcile(root) {
   const projects = projectNames(root).filter((name) => parseFrontmatter(readText(projectFile(root, name, "PROJECT.md"))).data.repo);
   if (projects.length !== 1) throw new Error("reconcile expects exactly one project with repo frontmatter");
   const project = projects[0];
-  const state = readText(projectFile(root, project, "STATE.md"));
   const repo = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data.repo;
+  const active = readLaneBriefs(root, project, "now");
   const messages = [];
   let drift = false;
+
   const head = git(repoRoot, ["rev-parse", "HEAD"]).stdout.trim();
-  const baseline = state.match(/^- \*\*Baseline:\*\* `([0-9a-f]{40})`$/m)?.[1];
-  if (baseline !== head) {
+  const repoPorcelain = git(repoRoot, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
+  if (repoPorcelain) {
     drift = true;
-    messages.push(`${project} baseline drift: state ${baseline ?? "missing"} head ${head}`);
+    messages.push(`${project} primary checkout dirty at ${head}`);
+  }
+
+  const expectedIssues = new Set();
+  const expectedPulls = new Set();
+  for (const item of active) {
+    for (const id of idSet(item.data.github_issue)) expectedIssues.add(id);
+    for (const id of idSet(item.data.prs)) expectedPulls.add(id);
   }
   const issues = ghNumbers(repo, "issue");
   const pulls = ghNumbers(repo, "pr");
-  const open = state.match(/^- \*\*Open GitHub State:\*\* issues ([^;]+); pulls (.+)$/m);
-  if (!open || !sameSet(idSet(open[1]), issues) || !sameSet(idSet(open[2]), pulls)) {
+  if (!sameSet(expectedIssues, issues) || !sameSet(expectedPulls, pulls)) {
     drift = true;
-    messages.push(`${project} github drift: state issues ${show(idSet(open?.[1]))} pulls ${show(idSet(open?.[2]))}; github issues ${show(issues)} pulls ${show(pulls)}`);
+    messages.push(`${project} github drift: briefs/now issues ${show(expectedIssues)} pulls ${show(expectedPulls)}; github issues ${show(issues)} pulls ${show(pulls)}`);
   }
+
   if (worktree) {
     const wtHead = git(worktree, ["rev-parse", "HEAD"]).stdout.trim();
     const porcelain = git(worktree, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
     const flag = porcelain ? "dirty" : "clean";
-    const recorded = state.match(/^- \*\*Worktree:\*\* (clean|dirty) \(`([0-9a-f]{40})`\)$/m);
-    if (!recorded || recorded[1] !== flag || recorded[2] !== wtHead) {
+    const matched = active.find((item) => item.data.worktree_head === wtHead);
+    if (active.length === 0) {
       drift = true;
-      messages.push(`${project} worktree drift: state ${recorded?.[1] ?? "missing"} ${recorded?.[2] ?? "missing"} actual ${flag} ${wtHead}`);
+      messages.push(`${project} worktree drift: Active Worktree present (${flag} ${wtHead}) but briefs/now/ is empty`);
+    } else if (active.some((item) => item.data.worktree_head) && !matched) {
+      drift = true;
+      messages.push(`${project} worktree drift: actual ${flag} ${wtHead} does not match any briefs/now/ worktree_head`);
     }
   }
-  if (!drift) messages.push("reconcile ok");
+
+  if (!drift) {
+    messages.push(`reconcile ok (${project} main ${head.slice(0, 8)}; active ${active.length}; issues ${show(issues)}; pulls ${show(pulls)})`);
+  }
   return { drift, messages };
 }
 
@@ -270,8 +284,15 @@ function ghNumbers(repo, kind) {
 }
 
 function idSet(value) {
-  if (!value || value.trim() === "none") return new Set();
-  return new Set(value.trim().split(/\s+/).map((part) => Number(part.replace(/[^\d]/g, ""))));
+  if (value == null) return new Set();
+  const text = String(value).trim();
+  if (!text || text === "none" || text === "null") return new Set();
+  return new Set(
+    text
+      .split(/[\s,]+/)
+      .map((part) => Number(part.replace(/[^\d]/g, "")))
+      .filter((num) => Number.isInteger(num) && num > 0),
+  );
 }
 
 function sameSet(left, right) {
@@ -282,36 +303,6 @@ function sameSet(left, right) {
 
 function show(values) {
   return values.size ? [...values].sort((a, b) => a - b).join(",") : "none";
-}
-
-function clearState(root, project, changeId) {
-  const file = projectFile(root, project, "STATE.md");
-  const previous = readText(file);
-  const title = parseFrontmatter(previous).data.title ?? `Live State — ${project}`;
-  const keep = previous.split("\n").filter((line) =>
-    /^- \*\*Baseline:\*\* /.test(line) ||
-    /^- \*\*Open GitHub State:\*\* /.test(line) ||
-    /^- \*\*Worktree:\*\* /.test(line));
-  const role = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data.role;
-  const next = role === "self-improvement"
-    ? "Append process mistakes to `corrections.md`. Promote one only after an operator decision."
-    : "Choose the next item on TRAIN.md.";
-  atomicWrite(file, [
-    "---",
-    `title: ${title}`,
-    "type: state",
-    `updated: ${todayUtc()}`,
-    "---",
-    "",
-    "# Live State",
-    "",
-    "- **Active Change:** none",
-    "- **Stage:** idle",
-    `- **Last Shipped:** \`${changeId}\``,
-    `- **Next Action:** ${next}`,
-    ...keep,
-    "",
-  ].join("\n"));
 }
 
 function briefTemplate(project, changeId, slug, title, lane) {

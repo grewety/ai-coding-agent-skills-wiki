@@ -74,7 +74,7 @@ Almost every comparable tool is either a personal knowledge wiki **or** an ungua
 
 1. **Single task authority:** Refusing to duplicate `tasks.md` or OpenSpec internals inside the wiki eliminates the #1 source of agent confusion.
 2. **Mint-once-at-brief-creation ULID (`<slug>-<ulid>`):** Prevents brief/branch/archive collisions across collaborators without needing a central database or ticket server.
-3. **Ultra-lean fresh-session boot:** Replacing a 95 KB workbook with ~100 lines ([[AGENTS]] + [[hot]] + [[projects/ai-coding-agent-skills/STATE]]) is the highest-ROI context-engineering pattern here.
+3. **Ultra-lean fresh-session boot:** Replacing a 95 KB workbook with ~100 lines ([[AGENTS]] + [[hot]] + `projects/ai-coding-agent-skills/STATE.md`) is the highest-ROI context-engineering pattern here.
 4. **Clear human/agent governance split:** The Escalation Filter + numbered Decision Cards draw a sharp line between Driver plumbing and real Operator authority (scope, spend, security, publication).
 5. **Public/local boundary (`_meta/local.md`):** Designing for a public wiki with gitignored local bindings from day one is the right call.
 
@@ -83,8 +83,8 @@ Almost every comparable tool is either a personal knowledge wiki **or** an ungua
 ## 4. Weaknesses & Concrete Defects Observed
 
 1. **Multi-file state drift appeared immediately (even with ~12 files):**
-   - At evaluation time, [[hot]] and [[projects/ai-coding-agent-skills/STATE]] reported `#77` stopped at `approach-02` (`invalid-native-output`) in pane `w1:p2` (`done`) on baseline `9ae0bb27`, while gitignored `_meta/local.md` reported `#77` paused for reboot in pane `w1:p3` on `approach-03`.
-   - [[review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] noted hotfix PR `#78` (`cb37fa2`) had already shipped, while [[hot]], [[projects/ai-coding-agent-skills/STATE]], [[projects/ai-coding-agent-skills/SHIPPED]], and [[log]] still reported `9ae0bb27` and omitted `#78`.
+   - At evaluation time, [[hot]] and `STATE.md` reported `#77` stopped at `approach-02` (`invalid-native-output`) in pane `w1:p2` (`done`) on baseline `9ae0bb27`, while gitignored `_meta/local.md` reported `#77` paused for reboot in pane `w1:p3` on `approach-03`.
+   - [[review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] noted hotfix PR `#78` (`cb37fa2`) had already shipped, while [[hot]], `STATE.md`, `SHIPPED.md`, and [[log]] still reported `9ae0bb27` and omitted `#78`.
    - [[concepts/release-train-framework]] (Section 6) still listed completing `direct-cli-reviewer-simplification` (`#74`) as the current `Now` change, and [[projects/ai-coding-agent-skills/TRAIN]] still said "once `direct-cli-reviewer-simplification` lands" after it had already shipped.
    - [[concepts/release-train-framework]] (Section 3) still wrote `briefs/<slug>.md`, contradicting Section 4 (`briefs/<slug>-<ulid>.md`).
 
@@ -93,7 +93,7 @@ Almost every comparable tool is either a personal knowledge wiki **or** an ungua
    - `.gitignore` only excluded `workspace.json`, `workspace-mobile.json`, `graph.json`, and `.trash/`. Running `git add .` would commit full third-party plugin JS/WASM bundles (`native-powerpoint-doc-editor`, `dataview`, `editing-toolbar`, `editor-width-slider`, `Border` theme) and personal UI configs into a public repo.
    - No automated secret/path scanner existed to stop an agent from accidentally copying machine-local paths (home directories, Windows mount paths, cloud-workbook paths) or raw IPv4 addresses from `_meta/local.md` into a tracked file.
 
-3. **Structural duplication between [[hot]] and [[projects/ai-coding-agent-skills/STATE]]:**
+3. **Structural duplication between [[hot]] and `STATE.md`:**
    - ~80% of `hot.md` (15 lines) repeats `STATE.md` (13 lines) almost verbatim. Updating both manually on every stop doubles the chance of drift and breaks down once a second project is added.
 
 4. **Harness lock-in inside core control-plane docs:**
@@ -122,7 +122,7 @@ Prioritized to preserve the "plain Markdown, low friction" philosophy:
    - Budget enforcement: `STATE.md <= 40` lines, `hot.md <= 500` words.
 
 3. **Reconcile current drift and make the initial commit:**
-   Bring [[hot]], [[projects/ai-coding-agent-skills/STATE]], [[projects/ai-coding-agent-skills/SHIPPED]], [[log]], [[projects/ai-coding-agent-skills/TRAIN]], and [[concepts/release-train-framework]] into agreement with actual repo state.
+   Bring [[hot]], `STATE.md`, `SHIPPED.md`, [[log]], [[projects/ai-coding-agent-skills/TRAIN]], and [[concepts/release-train-framework]] into agreement with actual repo state.
 
 ### P1 — Before / Within the `delivery-operations` Skill Bundle (`#77`)
 

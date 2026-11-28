@@ -26,7 +26,7 @@ Make this vault fail closed before its first public commit, and give later proce
 3. Add `scripts/wiki.mjs` for `brief-new`, `brief-move`, `brief-ship`, and `reconcile`.
 4. Keep the live narrative in each `STATE.md`. Reduce `hot.md` to an index. Put the one-line resume prompt and a `STATE` embed on each `TRAIN.md`.
 5. Move harness command flags to `runbooks/adapters/` and promoted rules to `runbooks/pitfalls.md`.
-6. Open `projects/wiki/` with [[projects/wiki/corrections]] as the inbox.
+6. Open `projects/wiki/` with `projects/wiki/corrections.md` as the inbox (later unified into `briefs/later/` in [[decisions/004-dataview-directory-lanes]]).
 
 ## Hard Invariants
 - OpenSpec `tasks.md` in a target repository stays the only mutable product task list.
