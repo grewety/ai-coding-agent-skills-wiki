@@ -53,7 +53,6 @@ SORT updated DESC, file.name ASC
 TABLE WITHOUT ID
   shipped_date AS "Date",
   file.link AS "Change",
-  shipped_commit AS "Commit",
   summary AS "Summary"
 FROM "projects/wiki/briefs/shipped"
 WHERE type = "brief"

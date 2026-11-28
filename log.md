@@ -15,7 +15,6 @@ TABLE WITHOUT ID
   shipped_date AS "Date",
   project AS "Project",
   file.link AS "Change",
-  shipped_commit AS "Commit",
   summary AS "Summary"
 FROM "projects"
 WHERE type = "brief" AND lane = "shipped"
