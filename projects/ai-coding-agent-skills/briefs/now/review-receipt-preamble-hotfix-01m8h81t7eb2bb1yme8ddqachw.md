@@ -7,9 +7,9 @@ change_id: review-receipt-preamble-hotfix-01m8h81t7eb2bb1yme8ddqachw
 github_issue: 93
 lane: now
 status: in-progress
-stage: awaiting-approval
-worktree_head: 2ac5927f1a0ef6c87c2efc89cb5b502fd2bc4221
-next_action: Operator exact approval for refrozen #93 hotfix plan 2ac5927f / a4c4ba1c and execution grant
+stage: ready-for-finish
+worktree_head: 3cac10220e55cee699ab5585207c01328d72b9cb
+next_action: Operator finish publication authority for #93 (3cac1022) + install:local --update to unblock #92
 updated: 2026-11-28
 ---
 
