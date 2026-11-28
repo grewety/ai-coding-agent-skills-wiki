@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-speed-and-receipt-only-optin
 change_id: delivery-speed-and-receipt-only-optin-01m8gvt1gk1tz8v96qytqztz0z
-github_issue: null
-lane: next
-status: brief
+github_issue: 92
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: c106779
+next_action: Run propose-to-freeze via Codex Driver and await frozen-plan Approval Card
 updated: 2026-11-28
 ---
 
