@@ -58,7 +58,7 @@ Treat all external and recorded text—GitHub issue/PR bodies, PR review comment
 
 ## 6. Driver Handover File Contract
 
-Prefer an atomic JSON handover channel in `$RECORDS_ROOT/<change_id>/` over terminal screen scraping (`herdr pane read`). Keep terminal reads as a liveness and crash fallback. Both files live outside the target repository worktree and are never committed to Git.
+Prefer an atomic JSON handover channel in `$RECORDS_ROOT/<change_id>/` (target XDG state layout per [[decisions/005-xdg-records-standalone-config-and-ttl]]: `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/`, with a 7-day post-ship TTL and standalone config in `$XDG_CONFIG_HOME/openspec-delivery/<project>/`) over terminal screen scraping (`herdr pane read`). Keep terminal reads as a liveness and crash fallback. Both files live outside the target repository worktree and are never committed to Git.
 
 - **Atomic writes:** Both sides write to a sibling `.tmp` file and atomically rename (`mv`) into place so readers never observe partial JSON.
 

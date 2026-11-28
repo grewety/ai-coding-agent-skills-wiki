@@ -49,6 +49,7 @@ SORT project ASC, choice(lane = "now", 1, choice(lane = "next", 2, choice(lane =
 - [[decisions/002-lane-based-obsidian-release-train]] — Replace legacy workbooks and ticket friction with a lane-based Obsidian wiki
 - [[decisions/003-control-plane-hardening]] — One live narrative, checked mutations, and a promoted correction inbox
 - [[decisions/004-dataview-directory-lanes]] — Zero-conflict directory-based lanes, brief-owned live state, `YYYY-MM/` archives/logs, and Obsidian Dataview dashboards
+- [[decisions/005-xdg-records-standalone-config-and-ttl]] — XDG separation for standalone project config, per-change verification records with 7-day TTL, and ephemeral worktrees
 
 ## References
 - [[references/wiki-architecture-evaluation]] — Point-in-time architecture evaluation, ecosystem comparison, and hardening roadmap (2026-11-27)
