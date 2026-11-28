@@ -20,9 +20,10 @@ Eliminate the main latency and operator-interrupt bottlenecks observed during `#
 
 1. **Combine PR-fix delta lineage with checkbox-only child commits (`pr-fix-lineage.mjs` / `protected-finish.mjs`):**
    - Currently, fixing 1–3 small PR findings on top of a checkbox-only child commit forces a full 5–6 packet re-review instead of a 1-packet targeted delta review. Allow `pr-fix-lineage` to verify a targeted PR-fix commit whose parent is an accepted checkbox-only child of the reviewed implementation commit, preserving zero-waiver coverage and exact-head gates.
-2. **Grok Level 1 (`receipt-only`) Ergonomics & `--probe` Support:**
-   - Support normal host-auth (`HOME` pass-through, or explicit `XAI_API_KEY`) for `grok` under `receipt-only` so Grok Build session logins work without requiring a separate `XAI_API_KEY` env var.
-   - Extend `--probe` / `--probe-check` to support `grok` (and other `receipt-only` Direct-CLI clients) with strict timeout bounds (30s) even when a client lacks a native `--max-budget-usd` flag.
+2. **Multi-Client Reviewer Qualification (`claude` OAuth, `codex`, `pi`, `grok`) & `--probe` Support:**
+   - **Claude via OAuth (without `ANTHROPIC_API_KEY`):** Qualify `claude` using host-auth `HOME` pass-through with `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` explicitly unset (mandatory for Level 2 `whole-file-read` highest isolation).
+   - **Grok, Codex, and Pi under Level 1 (`receipt-only`):** Support normal host-auth (`HOME` pass-through, or explicit `XAI_API_KEY`) for `grok` under `receipt-only`, and extend `--probe` / `--probe-check` to `grok`, `codex`, and `pi` with strict 30s timeout bounds even when a client lacks a native `--max-budget-usd` flag.
+   - Note: `hermes` / `hermes-dev` remains Driver/Supervisor-only and excluded from Direct-CLI review until upstream supports standalone non-gateway turn settlement.
 3. **Repo Policy Opt-In (`AGENTS.md`) & Baseline Hermes Cautions:**
    - Opt `grewety/ai-coding-agent-skills/AGENTS.md` into `<!-- openspec-review-proof: receipt-only -->` so future changes can use `grok` (`packetConcurrency: 2–3`) directly.
    - Audit and remediate the baseline Hermes `skills-guard-v16` `caution` triggers in `autonomous-implementation-review` and `openspec-delivery` where safe without weakening security invariants.

@@ -18,9 +18,9 @@ Qualify `agy` (Antigravity CLI, e.g. Gemini 4 Neon) as a supported isolated impl
 
 ## Scope
 
-1. **AGY Implementer Adapter & Qualification (`run-implementer.mjs`):**
-   - Add an `agy` implementer adapter enforcing exact workspace root, exact-path write allowlist verification, process-tree settlement, and isolated session evidence (matching the `codex` exclusive worker contract).
-   - Document `agy` + `codex` dual-implementer selection in `docs/configurable-backends.md` and `docs/worker-runtime.md`.
+1. **AGY & Pi Implementer Adapters & Qualification (`run-implementer.mjs`):**
+   - Add `agy` (Gemini 4 Neon) and optionally `pi` implementer adapters enforcing exact workspace root, exact-path write allowlist verification, process-tree settlement, and isolated session evidence (matching the `codex` exclusive worker contract).
+   - Document `codex` + `agy` + `pi` implementer selection in `docs/configurable-backends.md` and `docs/worker-runtime.md` (keeping `hermes-dev` scoped to Driver/Supervisor).
 2. **Bounded Disjoint-File Parallel Fan-Out (Optional / Evaluated):**
    - Allow the Driver to dispatch 2–3 read/edit workers in parallel when their allowlisted file sets are strictly disjoint (e.g. `scripts/`, `docs/`, `tests/`), verifying zero path overlap before launch and settling all workers before staging.
 3. **Tests & Synchronized Docs/Version Bumps:**
