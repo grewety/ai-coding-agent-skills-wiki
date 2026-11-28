@@ -7,9 +7,9 @@ change_id: delivery-speed-and-receipt-only-optin-01m8gvt1gk1tz8v96qytqztz0z
 github_issue: 92
 lane: now
 status: in-progress
-stage: awaiting-budget-override
+stage: blocked-harness-framing
 worktree_head: 44c10f1d3915519c54d99edf18a385ac86340463
-next_action: Operator approval for 5-packet candidate review retry (+$12.50 / 5 invocations upper bound) on 44c10f1
+next_action: Operator decision on #89 zero-preamble framing regression (hotfix main vs retry 44c10f1)
 updated: 2026-11-28
 ---
 
