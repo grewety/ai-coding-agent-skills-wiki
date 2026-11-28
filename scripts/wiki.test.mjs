@@ -514,3 +514,93 @@ test("wiki.mjs doctor verifies hooks, local git paths, gh auth, adapters, and wi
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });
+
+test("wiki.mjs recap emits framed, token-capped active briefs and promoted pitfalls", () => {
+  const root = vault();
+  const changeId = "recap-demo-0123456789abcdefghjkmnpqrs";
+  writeFileSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`), [
+    "---",
+    "title: Recap Demo",
+    "type: brief",
+    "project: demo",
+    "slug: recap-demo",
+    `change_id: ${changeId}`,
+    "github_issue: 42",
+    "prs: 99",
+    "lane: now",
+    "status: executing",
+    "stage: implementing",
+    "next_action: Run verification suite",
+    "updated: 2026-11-28",
+    "---",
+    "",
+    "# Recap Demo",
+    "",
+  ].join("\n"));
+  mkdirSync(path.join(root, "runbooks"), { recursive: true });
+  writeFileSync(path.join(root, "runbooks", "pitfalls.md"), [
+    "---",
+    "title: Operational Pitfalls",
+    "type: runbook",
+    "updated: 2026-11-28",
+    "---",
+    "",
+    "# Operational Pitfalls",
+    "",
+    "1. Never copy machine-local paths into tracked files.",
+    "2. Use the harness adapter for command flags.",
+    "",
+  ].join("\n"));
+
+  const helpRecap = spawnSync(process.execPath, [wiki, "recap", "--help"], { encoding: "utf8" });
+  assert.equal(helpRecap.status, 0, helpRecap.stderr);
+  assert.match(helpRecap.stdout, /--max-chars/);
+
+  const res = spawnSync(process.execPath, [wiki, "recap", "--root", root, "--project", "demo"], { encoding: "utf8" });
+  assert.equal(res.status, 0, res.stderr);
+  assert.ok(res.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
+  assert.ok(res.stdout.trimEnd().endsWith("<!-- End recorded vault state -->"));
+  assert.match(res.stdout, new RegExp(`\\[demo\\] ${changeId} #42 pr:99`));
+  assert.match(res.stdout, /next: Run verification suite/);
+  assert.match(res.stdout, /1\. Never copy machine-local paths/);
+  assert.match(res.stdout, /2\. Use the harness adapter/);
+
+  // Tight --max-chars cap truncates cleanly while preserving untrusted-data framing
+  const capped = spawnSync(process.execPath, [wiki, "recap", "--root", root, "--max-chars", "240"], { encoding: "utf8" });
+  assert.equal(capped.status, 0, capped.stderr);
+  assert.ok(capped.stdout.trimEnd().length <= 240, `expected <= 240 chars, got ${capped.stdout.trimEnd().length}`);
+  assert.ok(capped.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
+  assert.ok(capped.stdout.trimEnd().endsWith("<!-- End recorded vault state -->"));
+  assert.match(capped.stdout, /truncated to 240 chars/);
+
+  // Invalid --max-chars fails with actionable hint
+  const badCap = spawnSync(process.execPath, [wiki, "recap", "--root", root, "--max-chars", "50"], { encoding: "utf8" });
+  assert.equal(badCap.status, 1);
+  assert.match(badCap.stderr, /Hint:/);
+
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("session-start-recap.sh injects recap on valid vault and stays silent on missing wiki.mjs", () => {
+  const hook = path.resolve("runbooks/adapters/session-start-recap.sh");
+  assert.ok(existsSync(hook));
+
+  // Valid vault (current repo root)
+  const ok = spawnSync("sh", [hook], {
+    encoding: "utf8",
+    env: { ...process.env, WIKI_ROOT: process.cwd(), WIKI_RECAP_PROJECT: "wiki" },
+  });
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.ok(ok.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
+  assert.ok(ok.stdout.trimEnd().endsWith("<!-- End recorded vault state -->"));
+
+  // Non-vault directory degrades silently with exit 0
+  const emptyDir = mkdtempSync(path.join(tmpdir(), "non-vault-"));
+  const silent = spawnSync("sh", [hook], {
+    encoding: "utf8",
+    env: { ...process.env, WIKI_ROOT: emptyDir },
+  });
+  assert.equal(silent.status, 0, silent.stderr);
+  assert.equal(silent.stdout, "");
+  rmSync(emptyDir, { recursive: true, force: true });
+});
