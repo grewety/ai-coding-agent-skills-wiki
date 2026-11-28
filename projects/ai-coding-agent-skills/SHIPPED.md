@@ -1,12 +1,30 @@
 ---
 title: Shipped Releases — ai-coding-agent-skills
 type: shipped
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Shipped Releases
 
-Compact index of completed changes. Full specs, receipts, and commit logs live in `openspec/changes/archive/` and Git history on [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills).
+Dynamic index of shipped changes rendered via [Obsidian Dataview](https://github.com/blacksmithgu/obsidian-dataview) from `projects/ai-coding-agent-skills/briefs/shipped/YYYY-MM/<change_id>.md`. Full specs, receipts, and commit logs live in `openspec/changes/archive/` and Git history on [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills).
+
+## Brief-Tracked Releases (Dataview)
+
+```dataview
+TABLE WITHOUT ID
+  shipped_date AS "Date",
+  file.link AS "Change",
+  github_issue AS "Issue",
+  prs AS "PRs",
+  shipped_commit AS "Commit",
+  receipt_sha256 AS "Receipt",
+  summary AS "Summary"
+FROM "projects/ai-coding-agent-skills/briefs/shipped"
+WHERE type = "brief"
+SORT shipped_date DESC, file.name DESC
+```
+
+## Pre-Wiki Historical Releases (Static Archive)
 
 | Date | Full Change Name (`<slug>-<ulid>`) | Issue | PRs | Main Commit | Receipt SHA-256 (prefix) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +43,3 @@ Compact index of completed changes. Full specs, receipts, and commit logs live i
 | 2026-11-22 | `upgrade-openspec-2-1-prerequisites-01m7zmrab0nw5t3fpmd0sm9tyw` | [#37](https://github.com/grewety/ai-coding-agent-skills/issues/37) | [#41](https://github.com/grewety/ai-coding-agent-skills/pull/41), [#42](https://github.com/grewety/ai-coding-agent-skills/pull/42) | `89476c06` | `dd05e88a` | OpenSpec `2.1.1` compatibility, Node `>=22.20.0`, 7-workflow noninteractive setup |
 | 2026-11-22 | `planning-gate-convergence-01m81n2ejqxmh656nxgppy5dne` | [#38](https://github.com/grewety/ai-coding-agent-skills/issues/38) | [#39](https://github.com/grewety/ai-coding-agent-skills/pull/39), [#40](https://github.com/grewety/ai-coding-agent-skills/pull/40) | `20a96ea7` | `7c36e690` | `charter-v1` planning convergence and bounded 3-cycle planning review gate |
 | 2026-11-21 | `transfer-repository-to-grewety-01m7wcqhgdd3ntk1bpww84a4sf` | [#25](https://github.com/grewety/ai-coding-agent-skills/issues/25) | [#31](https://github.com/grewety/ai-coding-agent-skills/pull/31) | `27a126d8` | — | Repository and Pages transfer to `grewety/ai-coding-agent-skills` |
-| 2026-11-27 | `release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh` | [#77](https://github.com/grewety/ai-coding-agent-skills/issues/77) | [#84](https://github.com/grewety/ai-coding-agent-skills/pull/84), [#85](https://github.com/grewety/ai-coding-agent-skills/pull/85) | `115db08d` | `6c274f5f` | Shipped release-train-supervisor and wiki-delivery-sync as opt-in delivery-operations bundle (151/151 Pages byte-matched; synced locally) |
-| 2026-11-28 | `operator-prompting-docs-01m8fezeakft1fhnsjxjp1md27` | [#86](https://github.com/grewety/ai-coding-agent-skills/issues/86) | [#87](https://github.com/grewety/ai-coding-agent-skills/pull/87), [#88](https://github.com/grewety/ai-coding-agent-skills/pull/88) | `eb95501b39a8446ae25888c5f72a24ebda484413` | `7dd11706c8e6e96ded05068e9b1f5a200581cbd982c28be4150821acb3be36f1` | Operator prompting craft, Codex ergonomics docs, and delivery-operations 1.0.1 alignment |
-| 2026-11-28 | `review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt` | [#89](https://github.com/grewety/ai-coding-agent-skills/issues/89) | [#90](https://github.com/grewety/ai-coding-agent-skills/pull/90), [#91](https://github.com/grewety/ai-coding-agent-skills/pull/91) | `c10677904bbfefd2cb9426a47e345fd905bb942a` | `8b24d696fbcf9fbcdd73de735d2fe9e1faf92df753fb447dc31a651347c474be` | Configurable Level 1/Level 2 Direct-CLI review proof levels, host-auth HOME pass-through, and --probe pre-flight |

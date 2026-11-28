@@ -1,6 +1,7 @@
 ---
 title: Change Brief — Stage 2 External Multi-Change Dispatcher
 type: brief
+project: ai-coding-agent-skills
 slug: multi-change-supervisor-dispatch
 change_id: multi-change-supervisor-dispatch-01m8ffwy0027aspc38bxsfzk4j
 github_issue: null

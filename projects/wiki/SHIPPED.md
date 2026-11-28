@@ -1,13 +1,20 @@
 ---
 title: Shipped Releases — wiki
 type: shipped
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Shipped Releases
 
-Applied control-plane changes. The git history of this vault is the audit trail.
+Applied control-plane changes rendered via [Obsidian Dataview](https://github.com/blacksmithgu/obsidian-dataview) from `projects/wiki/briefs/shipped/YYYY-MM/<change_id>.md`. The git history of this vault is the audit trail.
 
-| Date | Full Change Name (`<slug>-<ulid>`) | Issue | PRs | Main Commit | Receipt SHA-256 (prefix) | Summary |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-11-27 | `control-plane-hardening-01m8fcgdz7d9nj1a0g6vneckdx` | — | — | `wiki-initial` | `none` | Fail-closed checks, one live narrative, and the corrections inbox |
+```dataview
+TABLE WITHOUT ID
+  shipped_date AS "Date",
+  file.link AS "Change",
+  shipped_commit AS "Commit",
+  summary AS "Summary"
+FROM "projects/wiki/briefs/shipped"
+WHERE type = "brief"
+SORT shipped_date DESC, file.name DESC
+```

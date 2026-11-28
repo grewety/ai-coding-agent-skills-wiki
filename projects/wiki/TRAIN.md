@@ -1,7 +1,7 @@
 ---
 title: Release Train — wiki
 type: train
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Release Train
@@ -11,21 +11,40 @@ updated: 2026-11-27
 
 ![[projects/wiki/STATE]]
 
-Adapt the control plane here. Product delivery stays on [[projects/ai-coding-agent-skills/TRAIN]]. Observations start in [[projects/wiki/corrections]].
+Adapt the control plane here. Product delivery stays on [[projects/ai-coding-agent-skills/TRAIN]]. Observations start in [[projects/wiki/corrections]]. Terminal view: `node scripts/wiki.mjs view --project wiki`.
 
 ## Now (In Flight)
 
-None.
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", updated AS "Updated"
+FROM "projects/wiki/briefs/now"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```
 
 ## Next (Ready to Propose)
-- **[[projects/wiki/briefs/dataview-directory-lanes-01m8gr3m0ha8ycn29n1hzbddmz]]** — Dataview-Driven Self-Contained Briefs & Directory-Based Lanes
 
-None.
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", updated AS "Updated"
+FROM "projects/wiki/briefs/next"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```
 
 ## Later (Candidate Backlog)
 
-None.
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", updated AS "Updated"
+FROM "projects/wiki/briefs/later"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```
 
 ## Parked (Deferred / Optional)
 
-None.
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", updated AS "Updated"
+FROM "projects/wiki/briefs/parked"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```

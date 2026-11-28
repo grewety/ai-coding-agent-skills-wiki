@@ -1,14 +1,18 @@
 ---
 title: Change Brief — Control-plane hardening
 type: brief
+project: wiki
 slug: control-plane-hardening
 change_id: control-plane-hardening-01m8fcgdz7d9nj1a0g6vneckdx
 github_issue: null
-lane: archived
-status: archived
+prs: null
+lane: shipped
+status: shipped
+shipped_date: 2026-11-27
 updated: 2026-11-27
 shipped_commit: wiki-initial
 receipt_sha256: none
+summary: Fail-closed checks, one live narrative, and the corrections inbox
 ---
 
 # Change Brief: Control-plane hardening

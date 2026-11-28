@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
+  datePattern,
   lanes,
   markdownOutsideCode,
   parseFrontmatter,
@@ -13,6 +14,7 @@ import {
   slugPattern,
   ulidPattern,
   vaultRoot,
+  yearMonthPattern,
 } from "./lib.mjs";
 
 const hygieneRules = [
@@ -51,6 +53,7 @@ export function checkVault(root) {
   }
   for (const [file, text] of markdown) scanWikilinks(root, file, text, files, findings);
   for (const project of projectNames(root)) checkProject(root, project, markdown, findings);
+  checkLogs(markdown, findings);
   checkHot(markdown.get("hot.md"), findings);
   return findings;
 }
@@ -78,6 +81,9 @@ function checkProject(root, project, markdown, findings) {
     if (!train.includes(`![[projects/${project}/STATE]]`)) {
       findings.push(finding(`${base}/TRAIN.md`, 1, "state-embed", "TRAIN.md is missing the STATE embed"));
     }
+    if (!train.includes("```dataview")) {
+      findings.push(finding(`${base}/TRAIN.md`, 1, "dataview-board", "TRAIN.md must render lanes with dataview blocks"));
+    }
   }
   const projectFile = markdown.get(`${base}/PROJECT.md`);
   let repo = null;
@@ -89,7 +95,7 @@ function checkProject(root, project, markdown, findings) {
     }
   }
   if (repo && state) checkGitHubStateLines(base, state, findings);
-  checkBriefs(root, project, train, markdown, findings);
+  checkBriefs(project, markdown, findings);
 }
 
 function checkGitHubStateLines(base, state, findings) {
@@ -113,8 +119,9 @@ function isIdList(value) {
   return text.split(/\s+/).every((part) => /^#\d+$/.test(part));
 }
 
-function checkBriefs(root, project, train, markdown, findings) {
+function checkBriefs(project, markdown, findings) {
   const prefix = `projects/${project}/briefs/`;
+  const seen = new Map();
   for (const [file, text] of markdown) {
     if (!file.startsWith(prefix)) continue;
     let data;
@@ -124,31 +131,25 @@ function checkBriefs(root, project, train, markdown, findings) {
       findings.push(finding(file, 1, "frontmatter", error.message));
       continue;
     }
-    const archived = file.startsWith(`${prefix}archive/`);
-    validateBrief(file, data, archived, findings);
-    if (!train || !data.change_id) continue;
-    const link = `[[projects/${project}/briefs/${data.change_id}]]`;
-    const places = lanePlacements(train, link);
-    if (archived) {
-      if (places.length > 0) {
-        findings.push(finding(file, 1, "archived-on-train", "Archived brief is still linked from TRAIN.md"));
+    const rel = file.slice(prefix.length);
+    const parts = rel.split("/");
+    validateBrief(file, project, parts, data, findings);
+    if (data.change_id) {
+      if (seen.has(data.change_id)) {
+        findings.push(finding(file, 1, "duplicate-brief", `Duplicate change_id ${data.change_id} (also at ${seen.get(data.change_id)})`));
+      } else {
+        seen.set(data.change_id, file);
       }
-      continue;
-    }
-    if (places.length !== 1 || places[0] !== data.lane) {
-      findings.push(finding(
-        file,
-        1,
-        "lane-mismatch",
-        `Brief lane ${data.lane ?? "missing"} appears in TRAIN.md lanes [${places.join(", ")}]`,
-      ));
     }
   }
 }
 
-function validateBrief(file, data, archived, findings) {
+function validateBrief(file, project, parts, data, findings) {
   const slug = data.slug;
   const changeId = data.change_id;
+  if (data.project !== project) {
+    findings.push(finding(file, 1, "project-mismatch", `Brief project ${data.project ?? "missing"} must match ${project}`));
+  }
   if (typeof slug !== "string" || !slugPattern.test(slug)) {
     findings.push(finding(file, 1, "slug", "Brief slug must be lowercase kebab-case"));
   }
@@ -160,42 +161,62 @@ function validateBrief(file, data, archived, findings) {
   if (!ulidPattern.test(suffix)) {
     findings.push(finding(file, 1, "ulid", "change_id suffix must be a 26-character lowercase ULID"));
   }
-  const base = path.basename(file);
-  if (archived) {
-    if (data.status !== "archived") {
-      findings.push(finding(file, 1, "archive-status", "Archived briefs need status: archived"));
+  const base = parts[parts.length - 1];
+  if (base !== `${changeId}.md`) {
+    findings.push(finding(file, 1, "brief-name", "Brief filename must stay invariant and equal <change_id>.md"));
+  }
+  if (parts.length === 3 && parts[0] === "shipped") {
+    const ym = parts[1];
+    if (!yearMonthPattern.test(ym)) {
+      findings.push(finding(file, 1, "shipped-month", "Shipped briefs must live under briefs/shipped/YYYY-MM/<change_id>.md"));
     }
-    if (!/^\d{4}-\d{2}-\d{2}-/.test(base) || base.slice(11) !== `${changeId}.md`) {
-      findings.push(finding(file, 1, "archive-name", "Archive filename must be YYYY-MM-DD-<change_id>.md"));
+    if (data.lane !== "shipped" || data.status !== "shipped") {
+      findings.push(finding(file, 1, "shipped-status", "Shipped briefs need lane: shipped and status: shipped"));
     }
-    if (!data.shipped_commit || !data.receipt_sha256) {
-      findings.push(finding(file, 1, "archive-stamp", "Archived briefs need shipped_commit and receipt_sha256"));
+    if (!data.shipped_date || !datePattern.test(String(data.shipped_date))) {
+      findings.push(finding(file, 1, "shipped-date", "Shipped briefs need shipped_date: YYYY-MM-DD"));
+    } else if (String(data.shipped_date).slice(0, 7) !== ym) {
+      findings.push(finding(file, 1, "shipped-month-mismatch", `shipped_date ${data.shipped_date} does not match directory ${ym}`));
+    }
+    if (!data.shipped_commit || !data.receipt_sha256 || !data.summary) {
+      findings.push(finding(file, 1, "shipped-stamp", "Shipped briefs need shipped_commit, receipt_sha256, and summary"));
     }
     return;
   }
-  if (base !== `${changeId}.md`) {
-    findings.push(finding(file, 1, "brief-name", "Brief filename must equal change_id"));
+  if (parts.length === 2 && lanes.includes(parts[0])) {
+    const dirLane = parts[0];
+    if (data.lane !== dirLane) {
+      findings.push(finding(file, 1, "lane-mismatch", `Brief frontmatter lane ${data.lane ?? "missing"} does not match directory briefs/${dirLane}/`));
+    }
+    if (data.status === "shipped" || data.status === "archived") {
+      findings.push(finding(file, 1, "shipped-status", "Shipped briefs belong under briefs/shipped/YYYY-MM/"));
+    }
+    return;
   }
-  if (!lanes.includes(data.lane)) {
-    findings.push(finding(file, 1, "lane", "lane must be now, next, later, or parked"));
-  }
-  if (data.status === "archived") {
-    findings.push(finding(file, 1, "archive-status", "status archived belongs under briefs/archive/"));
-  }
+  findings.push(finding(file, 1, "brief-location", "Brief must live in briefs/{now,next,later,parked}/<change_id>.md or briefs/shipped/YYYY-MM/<change_id>.md"));
 }
 
-function lanePlacements(train, link) {
-  const found = [];
-  let lane = null;
-  for (const line of markdownOutsideCode(train)) {
-    const heading = line.match(/^##\s+(Now|Next|Later|Parked)\b/);
-    if (heading) {
-      lane = heading[1].toLowerCase();
+function checkLogs(markdown, findings) {
+  for (const [file, text] of markdown) {
+    if (!file.startsWith("logs/")) continue;
+    const parts = file.slice("logs/".length).split("/");
+    if (parts.length !== 2 || !yearMonthPattern.test(parts[0]) || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(parts[1])) {
+      findings.push(finding(file, 1, "log-location", "Log entries must live in logs/YYYY-MM/YYYY-MM-DD-<slug>.md"));
       continue;
     }
-    if (lane && line.includes(link)) found.push(lane);
+    let data;
+    try {
+      data = parseFrontmatter(text).data;
+    } catch (error) {
+      findings.push(finding(file, 1, "frontmatter", error.message));
+      continue;
+    }
+    if (data.type !== "log-entry" || !datePattern.test(String(data.date ?? "")) || !data.project || !data.summary) {
+      findings.push(finding(file, 1, "log-frontmatter", "Log entries need type: log-entry, date, project, and summary"));
+    } else if (String(data.date).slice(0, 7) !== parts[0]) {
+      findings.push(finding(file, 1, "log-month-mismatch", `Log date ${data.date} does not match directory ${parts[0]}`));
+    }
   }
-  return found;
 }
 
 function lineCount(text) {

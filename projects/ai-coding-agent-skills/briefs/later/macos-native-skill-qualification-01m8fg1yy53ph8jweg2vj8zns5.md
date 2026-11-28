@@ -1,6 +1,7 @@
 ---
 title: Change Brief — Native macOS Skill Qualification
 type: brief
+project: ai-coding-agent-skills
 slug: macos-native-skill-qualification
 change_id: macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5
 github_issue: null

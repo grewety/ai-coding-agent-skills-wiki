@@ -11,19 +11,40 @@ updated: 2026-11-28
 
 ![[projects/ai-coding-agent-skills/STATE]]
 
-Lane-based delivery queue. Create an item with `node scripts/wiki.mjs brief-new` (`briefs/<slug>-<ulid>.md`). On closeout, `node scripts/wiki.mjs brief-ship` archives it and appends [[projects/ai-coding-agent-skills/SHIPPED]].
+Directory-based delivery queue rendered via [Obsidian Dataview](https://github.com/blacksmithgu/obsidian-dataview) (terminal view: `node scripts/wiki.mjs view --project ai-coding-agent-skills`). Create briefs with `node scripts/wiki.mjs brief-new`, move lanes with `brief-move` (`git mv`), and close out with `brief-ship` (moves to `briefs/shipped/YYYY-MM/<change_id>.md` without renaming). See [[projects/ai-coding-agent-skills/SHIPPED]].
 
 ## Now (In Flight)
-- *(none — clean baseline at `c1067790`)*
+
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", github_issue AS "Issue", updated AS "Updated"
+FROM "projects/ai-coding-agent-skills/briefs/now"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```
 
 ## Next (Ready to Propose)
-- *(none — promote from Later when ready)*
+
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", github_issue AS "Issue", updated AS "Updated"
+FROM "projects/ai-coding-agent-skills/briefs/next"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```
 
 ## Later (Candidate Backlog)
-- **[[projects/ai-coding-agent-skills/briefs/orca-environment-support-01m8ggsavrc9d1cwypwche2wfr]]** — Orca Environment Support for Delivery Skills
-- **[[projects/ai-coding-agent-skills/briefs/macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5]]** — Native macOS Skill Qualification
-- **Direct-CLI Live Qualification Pass** — Live-qualify additional Direct-CLI reviewer backends (`codex`, `grok`, `pi`, `opencode`, `kilo`, `agy`) under the simplified Direct-CLI contract shipped as `direct-cli-reviewer-simplification-01m8deqc2446agfqswc0cb0gex`.
+
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", updated AS "Updated"
+FROM "projects/ai-coding-agent-skills/briefs/later"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```
 
 ## Parked (Deferred / Optional)
-- **[[projects/ai-coding-agent-skills/briefs/multi-change-supervisor-dispatch-01m8ffwy0027aspc38bxsfzk4j]]** — Stage 2 External Multi-Change Dispatcher; deferred until parallel dispatch is needed and single-change supervision is proven.
-- **Conditional Pre-Freeze Plan Approval** — Optional task-guided policy for pre-freeze grants (only if post-freeze single-card approval proves insufficient).
+
+```dataview
+TABLE WITHOUT ID file.link AS "Brief", status AS "Status", updated AS "Updated"
+FROM "projects/ai-coding-agent-skills/briefs/parked"
+WHERE type = "brief"
+SORT updated DESC, file.name ASC
+```

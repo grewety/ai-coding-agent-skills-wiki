@@ -1,11 +1,12 @@
 ---
 title: Change Brief — Dataview-Driven Self-Contained Briefs & Directory-Based Lanes
 type: brief
+project: wiki
 slug: dataview-directory-lanes
 change_id: dataview-directory-lanes-01m8gr3m0ha8ycn29n1hzbddmz
 github_issue: null
-lane: next
-status: brief
+lane: now
+status: executing
 updated: 2026-11-28
 ---
 

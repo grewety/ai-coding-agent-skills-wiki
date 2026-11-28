@@ -1,6 +1,7 @@
 ---
 title: Change Brief — Orca Environment Support for Delivery Skills
 type: brief
+project: ai-coding-agent-skills
 slug: orca-environment-support
 change_id: orca-environment-support-01m8ggsavrc9d1cwypwche2wfr
 github_issue: null

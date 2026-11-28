@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
   closeSync,
+  existsSync,
   mkdirSync,
   openSync,
   readdirSync,
@@ -15,6 +16,8 @@ import { fileURLToPath } from "node:url";
 
 export const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 export const ulidPattern = /^[0-9a-hjkmnp-tv-z]{26}$/;
+export const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+export const yearMonthPattern = /^\d{4}-\d{2}$/;
 export const lanes = ["now", "next", "later", "parked"];
 export const laneTitle = { now: "Now", next: "Next", later: "Later", parked: "Parked" };
 
@@ -30,7 +33,7 @@ export function resumeLine(project) {
 
 // Crockford ULID, same widths as change-name.mjs: 48-bit time, 80-bit entropy.
 export function generateChangeId(slug, timestamp = Date.now(), entropy = randomBytes(10)) {
-  if (!slugPattern.test(slug) || slug.length > 173 || slug === "archive") {
+  if (!slugPattern.test(slug) || slug.length > 173 || slug === "archive" || slug === "shipped" || lanes.includes(slug)) {
     throw new Error("Expected a lowercase kebab-case slug of 1-173 characters");
   }
   if (!Number.isSafeInteger(timestamp) || timestamp < 0 || timestamp > 0xffffffffffff) {
@@ -62,6 +65,20 @@ export function atomicWrite(file, content) {
   const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.tmp`);
   writeFileSync(tmp, content.endsWith("\n") ? content : `${content}\n`);
   renameSync(tmp, file);
+}
+
+export function moveFile(root, from, to) {
+  if (path.resolve(from) === path.resolve(to)) return;
+  if (existsSync(to)) throw new Error(`Destination already exists: ${path.relative(root, to)}`);
+  mkdirSync(path.dirname(to), { recursive: true });
+  const relFrom = path.relative(root, from);
+  const relTo = path.relative(root, to);
+  const tracked = git(root, ["ls-files", "--error-unmatch", "--", relFrom], { allowFailure: true });
+  if (tracked.status === 0) {
+    git(root, ["mv", "--", relFrom, relTo]);
+    return;
+  }
+  renameSync(from, to);
 }
 
 function pidAlive(pid) {
@@ -136,8 +153,17 @@ export function parseFrontmatter(text) {
   return { data, body: text.slice(end + 5) };
 }
 
+export function formatYamlScalar(value) {
+  if (value == null) return "null";
+  const text = String(value);
+  if (/[:#[\]{}&*!|>'"%@`,]/.test(text) || /^\s|\s$/.test(text)) {
+    return JSON.stringify(text);
+  }
+  return text;
+}
+
 export function upsertField(text, key, value) {
-  const rendered = value == null ? "null" : String(value);
+  const rendered = formatYamlScalar(value);
   const pattern = new RegExp(`^(${key}:\\s*).*$`, "m");
   if (pattern.test(text)) return text.replace(pattern, `$1${rendered}`);
   return text.replace(/\n---\n/, `\n${key}: ${rendered}\n---\n`);
@@ -145,6 +171,10 @@ export function upsertField(text, key, value) {
 
 export function todayUtc() {
   return new Date().toISOString().slice(0, 10);
+}
+
+export function monthUtc(date = todayUtc()) {
+  return date.slice(0, 7);
 }
 
 export function projectNames(root) {

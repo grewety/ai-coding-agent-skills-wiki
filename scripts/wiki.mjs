@@ -1,18 +1,22 @@
 #!/usr/bin/env node
-import { existsSync, unlinkSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
   atomicWrite,
+  datePattern,
   generateChangeId,
   git,
   lanes,
   laneTitle,
+  monthUtc,
+  moveFile,
   parseFrontmatter,
   projectNames,
   readText,
+  slugPattern,
   todayUtc,
   upsertField,
   vaultRoot,
@@ -22,7 +26,9 @@ import {
 const help = `Usage:
   node scripts/wiki.mjs brief-new --project <name> --slug <slug> --title <title> --lane <lane>
   node scripts/wiki.mjs brief-move --project <name> --change-id <id> --lane <lane>
-  node scripts/wiki.mjs brief-ship --project <name> --change-id <id> --summary <text> --commit <sha> [--receipt <sha>] [--issue <n>] [--prs <n,n>]
+  node scripts/wiki.mjs brief-ship --project <name> --change-id <id> --summary <text> --commit <sha> [--receipt <sha>] [--issue <n>] [--prs <n,n>] [--date YYYY-MM-DD]
+  node scripts/wiki.mjs log-new --project <name> --slug <slug> --summary <text> [--title <title>] [--date YYYY-MM-DD]
+  node scripts/wiki.mjs view [--project <name>]
   node scripts/wiki.mjs reconcile
 `;
 
@@ -42,6 +48,7 @@ function main() {
       receipt: { type: "string", default: "none" },
       issue: { type: "string" },
       prs: { type: "string" },
+      date: { type: "string" },
     },
   });
   const command = positionals[0];
@@ -62,6 +69,15 @@ function main() {
       console.log("brief-ship ok");
       return;
     }
+    if (command === "log-new") {
+      const rel = withLock(root, () => logNew(root, values));
+      console.log(rel);
+      return;
+    }
+    if (command === "view") {
+      console.log(renderView(root, values.project));
+      return;
+    }
     if (command === "reconcile") {
       const result = reconcile(root);
       for (const message of result.messages) console.log(message);
@@ -80,55 +96,128 @@ function main() {
 function briefNew(root, values) {
   const project = requireProject(root, values.project);
   const lane = requireLane(values.lane);
-  const title = requireTitle(values.title);
+  const title = requireSingleLine(values.title, "Title");
   const changeId = generateChangeId(values.slug);
-  const destination = briefPath(root, project, changeId);
+  const destination = activeBriefPath(root, project, lane, changeId);
   if (existsSync(destination)) throw new Error(`Brief already exists: ${changeId}`);
   atomicWrite(destination, briefTemplate(project, changeId, values.slug, title, lane));
-  const bullet = `- **[[${briefLink(project, changeId)}]]** — ${title}`;
-  insertUnderLane(projectFile(root, project, "TRAIN.md"), lane, bullet);
-  insertIndexBrief(path.join(root, "index.md"), project, changeId, title);
   return changeId;
 }
 
 function briefMove(root, values) {
   const project = requireProject(root, values.project);
   const lane = requireLane(values.lane);
-  const changeId = values["change-id"];
-  const source = briefPath(root, project, changeId);
-  if (!existsSync(source)) throw new Error(`Missing brief ${changeId}`);
-  atomicWrite(source, upsertField(upsertField(readText(source), "lane", lane), "updated", todayUtc()));
-  const train = projectFile(root, project, "TRAIN.md");
-  const { text, bullet } = takeLine(readText(train), `[[${briefLink(project, changeId)}]]`);
-  atomicWrite(train, text);
-  insertUnderLane(train, lane, bullet);
+  const changeId = requireChangeId(values["change-id"]);
+  const source = locateActiveBrief(root, project, changeId);
+  const destination = activeBriefPath(root, project, lane, changeId);
+  let text = readText(source);
+  text = upsertField(text, "project", project);
+  text = upsertField(text, "lane", lane);
+  text = upsertField(text, "updated", todayUtc());
+  atomicWrite(source, text);
+  moveFile(root, source, destination);
 }
 
 function briefShip(root, values) {
   const project = requireProject(root, values.project);
-  const changeId = values["change-id"];
-  const summary = requireTitle(values.summary);
+  const changeId = requireChangeId(values["change-id"]);
+  const summary = requireSingleLine(values.summary, "Summary");
   if (!values.commit) throw new Error("brief-ship requires --commit");
-  const source = briefPath(root, project, changeId);
-  if (!existsSync(source)) throw new Error(`Missing brief ${changeId}`);
-  const date = todayUtc();
+  const date = requireDate(values.date ?? todayUtc());
+  const source = locateActiveBrief(root, project, changeId);
+  const destination = shippedBriefPath(root, project, monthUtc(date), changeId);
   let text = readText(source);
-  text = upsertField(text, "status", "archived");
-  text = upsertField(text, "lane", "archived");
+  text = upsertField(text, "project", project);
+  text = upsertField(text, "lane", "shipped");
+  text = upsertField(text, "status", "shipped");
+  text = upsertField(text, "shipped_date", date);
   text = upsertField(text, "shipped_commit", values.commit);
   text = upsertField(text, "receipt_sha256", values.receipt || "none");
+  if (values.issue) text = upsertField(text, "github_issue", values.issue);
+  if (values.prs) text = upsertField(text, "prs", values.prs.split(",").map((p) => p.trim()).filter(Boolean).join(", "));
+  text = upsertField(text, "summary", summary);
   text = upsertField(text, "updated", date);
-  const archived = path.join(root, "projects", project, "briefs", "archive", `${date}-${changeId}.md`);
-  atomicWrite(archived, text);
-  unlinkSync(source);
-  const link = `[[${briefLink(project, changeId)}]]`;
-  const train = projectFile(root, project, "TRAIN.md");
-  atomicWrite(train, takeLine(readText(train), link).text);
-  const index = path.join(root, "index.md");
-  atomicWrite(index, takeLine(readText(index), link).text);
-  appendShipped(root, project, { date, changeId, summary, commit: values.commit, receipt: values.receipt || "none", issue: values.issue, prs: values.prs });
-  prependLog(path.join(root, "log.md"), `- **${date}** — Shipped \`${changeId}\` (${summary}).`);
+  atomicWrite(source, text);
+  moveFile(root, source, destination);
   clearState(root, project, changeId);
+}
+
+function logNew(root, values) {
+  const project = requireProject(root, values.project);
+  const slug = values.slug;
+  if (!slug || !slugPattern.test(slug)) throw new Error("Expected a lowercase kebab-case --slug");
+  const summary = requireSingleLine(values.summary, "Summary");
+  const title = requireSingleLine(values.title ?? summary, "Title");
+  const date = requireDate(values.date ?? todayUtc());
+  const rel = path.posix.join("logs", monthUtc(date), `${date}-${slug}.md`);
+  const destination = path.join(root, rel);
+  if (existsSync(destination)) throw new Error(`Log entry already exists: ${rel}`);
+  atomicWrite(destination, [
+    "---",
+    `title: ${title}`,
+    "type: log-entry",
+    `date: ${date}`,
+    `project: ${project}`,
+    `summary: ${summary}`,
+    "---",
+    "",
+    `# ${title}`,
+    "",
+    `- **${date}** — ${summary}`,
+    "",
+  ].join("\n"));
+  return rel;
+}
+
+function renderView(root, selectedProject) {
+  const targets = selectedProject ? [requireProject(root, selectedProject)] : projectNames(root);
+  const out = [];
+  for (const project of targets) {
+    out.push(`# ${project}`);
+    for (const lane of lanes) {
+      const items = readLaneBriefs(root, project, lane);
+      out.push(`## ${laneTitle[lane]} (${items.length})`);
+      for (const item of items) {
+        const issue = item.data.github_issue ? ` (#${item.data.github_issue})` : "";
+        out.push(`- ${item.data.change_id}${issue} [${item.data.status ?? "brief"}] — ${item.data.title ?? ""}`);
+      }
+    }
+    const shipped = readShippedBriefs(root, project).slice(0, 5);
+    out.push(`## Recent Shipped (${shipped.length})`);
+    for (const item of shipped) {
+      out.push(`- ${item.data.shipped_date ?? item.data.updated ?? "?"} ${item.data.change_id} (${String(item.data.shipped_commit ?? "").slice(0, 8)}) — ${item.data.summary ?? item.data.title ?? ""}`);
+    }
+    out.push("");
+  }
+  return out.join("\n").trimEnd();
+}
+
+function readLaneBriefs(root, project, lane) {
+  const dir = path.join(root, "projects", project, "briefs", lane);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+    .map((entry) => {
+      const file = path.join(dir, entry.name);
+      return { file, data: parseFrontmatter(readText(file)).data };
+    })
+    .sort((a, b) => String(b.data.updated ?? "").localeCompare(String(a.data.updated ?? "")) || a.file.localeCompare(b.file));
+}
+
+function readShippedBriefs(root, project) {
+  const base = path.join(root, "projects", project, "briefs", "shipped");
+  if (!existsSync(base)) return [];
+  const items = [];
+  for (const month of readdirSync(base, { withFileTypes: true })) {
+    if (!month.isDirectory()) continue;
+    const dir = path.join(base, month.name);
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+      const file = path.join(dir, entry.name);
+      items.push({ file, data: parseFrontmatter(readText(file)).data });
+    }
+  }
+  return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
 }
 
 export function reconcile(root) {
@@ -225,73 +314,12 @@ function clearState(root, project, changeId) {
   ].join("\n"));
 }
 
-function appendShipped(root, project, row) {
-  const projectText = readText(projectFile(root, project, "PROJECT.md"));
-  const repo = parseFrontmatter(projectText).data.repo;
-  const file = projectFile(root, project, "SHIPPED.md");
-  let text = readText(file);
-  if (!text.endsWith("\n")) text += "\n";
-  text += `| ${row.date} | \`${row.changeId}\` | ${githubCell(repo, "issues", row.issue)} | ${githubCell(repo, "pull", row.prs)} | \`${row.commit}\` | \`${row.receipt}\` | ${row.summary} |\n`;
-  atomicWrite(file, text);
-}
-
-function githubCell(repo, kind, value) {
-  if (!value || value === "none") return "—";
-  const numbers = String(value).split(",").map((part) => part.trim()).filter(Boolean);
-  if (!repo) return numbers.map((number) => `#${number}`).join(", ");
-  return numbers.map((number) => `[#${number}](https://github.com/${repo}/${kind}/${number})`).join(", ");
-}
-
-function prependLog(file, entry) {
-  const lines = readText(file).split("\n");
-  const index = lines.findIndex((line) => line.startsWith("- **"));
-  if (index < 0) throw new Error("log.md has no activity entries");
-  lines.splice(index, 0, entry);
-  atomicWrite(file, lines.join("\n"));
-}
-
-function insertUnderLane(file, lane, bullet) {
-  const lines = readText(file).split("\n");
-  const index = lines.findIndex((line) => new RegExp(`^##\\s+${laneTitle[lane]}\\b`).test(line));
-  if (index < 0) throw new Error(`Missing ${laneTitle[lane]} section`);
-  lines.splice(index + 1, 0, bullet);
-  atomicWrite(file, lines.join("\n"));
-}
-
-function insertIndexBrief(file, project, changeId, title) {
-  const lines = readText(file).split("\n");
-  let inProject = false;
-  let insertAt = -1;
-  for (let i = 0; i < lines.length; i += 1) {
-    const header = lines[i].match(/^- \*\*(.+)\*\*/);
-    if (header) {
-      if (inProject) break;
-      inProject = header[1] === project;
-      continue;
-    }
-    if (inProject && /Active\/Upcoming Briefs:/.test(lines[i])) {
-      insertAt = i + 1;
-      break;
-    }
-  }
-  if (insertAt < 0) throw new Error(`index.md has no Active/Upcoming Briefs list for ${project}`);
-  lines.splice(insertAt, 0, `    - [[${briefLink(project, changeId)}]] — ${title}`);
-  atomicWrite(file, lines.join("\n"));
-}
-
-function takeLine(text, token) {
-  const lines = text.split("\n");
-  const index = lines.findIndex((line) => line.includes(token));
-  if (index < 0) throw new Error(`Missing link ${token}`);
-  const [bullet] = lines.splice(index, 1);
-  return { text: lines.join("\n"), bullet };
-}
-
 function briefTemplate(project, changeId, slug, title, lane) {
   return [
     "---",
     `title: Change Brief — ${title}`,
     "type: brief",
+    `project: ${project}`,
     `slug: ${slug}`,
     `change_id: ${changeId}`,
     "github_issue: null",
@@ -315,13 +343,21 @@ function briefTemplate(project, changeId, slug, title, lane) {
   ].join("\n");
 }
 
-function briefLink(project, changeId) {
-  return `projects/${project}/briefs/${changeId}`;
+function activeBriefPath(root, project, lane, changeId) {
+  return path.join(root, "projects", project, "briefs", lane, `${changeId}.md`);
 }
 
-function briefPath(root, project, changeId) {
-  if (!changeId) throw new Error("Missing change id");
-  return path.join(root, "projects", project, "briefs", `${changeId}.md`);
+function shippedBriefPath(root, project, yearMonth, changeId) {
+  return path.join(root, "projects", project, "briefs", "shipped", yearMonth, `${changeId}.md`);
+}
+
+function locateActiveBrief(root, project, changeId) {
+  const matches = lanes
+    .map((lane) => activeBriefPath(root, project, lane, changeId))
+    .filter((file) => existsSync(file));
+  if (matches.length === 0) throw new Error(`Missing active brief ${changeId}`);
+  if (matches.length > 1) throw new Error(`Duplicate active brief ${changeId}`);
+  return matches[0];
 }
 
 function projectFile(root, project, name) {
@@ -338,9 +374,19 @@ function requireLane(lane) {
   return lane;
 }
 
-function requireTitle(title) {
-  if (!title || /[\]|\n\r]/.test(title)) throw new Error("Title must be a single line without ] or |");
-  return title;
+function requireChangeId(changeId) {
+  if (!changeId) throw new Error("Missing change id");
+  return changeId;
+}
+
+function requireSingleLine(value, label) {
+  if (!value || /[\]|\n\r]/.test(value)) throw new Error(`${label} must be a single line without ] or |`);
+  return value;
+}
+
+function requireDate(value) {
+  if (!datePattern.test(value)) throw new Error("date must be YYYY-MM-DD");
+  return value;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

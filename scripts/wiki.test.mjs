@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -18,12 +18,16 @@ function run(command, args, cwd) {
 function vault() {
   const root = mkdtempSync(path.join(tmpdir(), "wiki-"));
   run("git", ["init"], root);
+  run("git", ["config", "user.email", "t@example.com"], root);
+  run("git", ["config", "user.name", "Test"], root);
   writeFileSync(path.join(root, ".gitignore"), "_meta/local.md\n.obsidian/\n");
   writeFileSync(path.join(root, "hot.md"), "# Hot\n\nShort index.\n");
-  writeFileSync(path.join(root, "index.md"), "# Index\n\n## Projects\n- **demo**\n  - Active/Upcoming Briefs:\n");
-  writeFileSync(path.join(root, "log.md"), "# Activity Log\n\n- **2026-11-27** — Started.\n");
+  writeFileSync(path.join(root, "index.md"), "# Index\n\n```dataview\nTABLE file.link FROM \"projects\"\n```\n");
+  writeFileSync(path.join(root, "log.md"), "# Activity Log\n\n```dataview\nTABLE file.link FROM \"logs\"\n```\n");
   const project = path.join(root, "projects", "demo");
-  mkdirSync(path.join(project, "briefs"), { recursive: true });
+  for (const lane of ["now", "next", "later", "parked"]) {
+    mkdirSync(path.join(project, "briefs", lane), { recursive: true });
+  }
   writeFileSync(path.join(project, "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrole: self-improvement\n---\n\n# Demo\n");
   writeFileSync(path.join(project, "STATE.md"), "---\ntitle: Live State — demo\ntype: state\n---\n\n# Live State\n\n- **Active Change:** none\n");
   writeFileSync(path.join(project, "TRAIN.md"), [
@@ -36,19 +40,17 @@ function vault() {
     "![[projects/demo/STATE]]",
     "",
     "## Now",
-    "",
-    "## Next",
-    "",
-    "## Later",
-    "",
-    "## Parked",
+    "```dataview",
+    'TABLE file.link FROM "projects/demo/briefs/now"',
+    "```",
     "",
   ].join("\n"));
   writeFileSync(path.join(project, "SHIPPED.md"), [
     "# Shipped",
     "",
-    "| Date | Name | Issue | PRs | Main Commit | Receipt | Summary |",
-    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    "```dataview",
+    'TABLE file.link FROM "projects/demo/briefs/shipped"',
+    "```",
     "",
   ].join("\n"));
   return root;
@@ -66,45 +68,24 @@ test("passes a minimal vault and ignores machine-local notes", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test("fails closed on a tracked home path, a broken wikilink, and a lane mismatch", () => {
+test("fails closed on tracked home path, broken wikilink, and directory-vs-lane mismatch", () => {
   const root = vault();
   writeFileSync(path.join(root, "notes.md"), `${["", "home", "hidden"].join("/")}\n[[missing-page]]\n`);
   const changeId = "sample-brief-0123456789abcdefghjkmnpqrs";
-  writeFileSync(path.join(root, "projects", "demo", "briefs", `${changeId}.md`), [
+  writeFileSync(path.join(root, "projects", "demo", "briefs", "next", `${changeId}.md`), [
     "---",
     "title: Sample",
     "type: brief",
+    "project: demo",
     "slug: sample-brief",
     `change_id: ${changeId}`,
     "github_issue: null",
     "lane: now",
     "status: brief",
-    "updated: 2026-11-27",
+    "updated: 2026-11-28",
     "---",
     "",
     "# Sample",
-    "",
-  ].join("\n"));
-  const train = path.join(root, "projects", "demo", "TRAIN.md");
-  writeFileSync(train, `${read(train)}\n## Next\n- **[[projects/demo/briefs/${changeId}]]** — Sample\n`.replace("## Next\n", "## Next\n"));
-  // The fixture already has a Next heading. Put the link only under Next.
-  writeFileSync(train, [
-    "---",
-    "title: Train",
-    "---",
-    "",
-    resumeLine("demo"),
-    "",
-    "![[projects/demo/STATE]]",
-    "",
-    "## Now",
-    "",
-    "## Next",
-    `- **[[projects/demo/briefs/${changeId}]]** — Sample`,
-    "",
-    "## Later",
-    "",
-    "## Parked",
     "",
   ].join("\n"));
   const found = rules(checkVault(root));
@@ -124,20 +105,51 @@ test("enforces the state and hot budgets", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test("brief-new, brief-move, and brief-ship keep the train coherent", () => {
+test("brief-new, brief-move, brief-ship, and log-new use directory lanes without mutating global files", () => {
   const root = vault();
+  const beforeIndex = readFileSync(path.join(root, "index.md"), "utf8");
+  const beforeTrain = readFileSync(path.join(root, "projects", "demo", "TRAIN.md"), "utf8");
+  const beforeShipped = readFileSync(path.join(root, "projects", "demo", "SHIPPED.md"), "utf8");
+  const beforeLog = readFileSync(path.join(root, "log.md"), "utf8");
+
   const created = spawnSync(process.execPath, [wiki, "brief-new", "--root", root, "--project", "demo", "--slug", "sample-brief", "--title", "Sample brief", "--lane", "now"], { encoding: "utf8" });
   assert.equal(created.status, 0, created.stderr);
   const changeId = created.stdout.trim();
   assert.match(changeId, /^sample-brief-[0-9a-hjkmnp-tv-z]{26}$/);
+  assert.ok(existsSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`)));
   assert.deepEqual(rules(checkVault(root)), []);
+
+  // Commit so brief-move and brief-ship exercise real `git mv`.
+  run("git", ["add", "-A"], root);
+  run("git", ["commit", "-m", "add brief"], root);
+
   const moved = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "later"], { encoding: "utf8" });
   assert.equal(moved.status, 0, moved.stderr);
+  assert.ok(!existsSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`)));
+  assert.ok(existsSync(path.join(root, "projects", "demo", "briefs", "later", `${changeId}.md`)));
   assert.deepEqual(rules(checkVault(root)), []);
-  const shipped = spawnSync(process.execPath, [wiki, "brief-ship", "--root", root, "--project", "demo", "--change-id", changeId, "--summary", "Sample brief", "--commit", "abc1234", "--receipt", "none"], { encoding: "utf8" });
+
+  const viewed = spawnSync(process.execPath, [wiki, "view", "--root", root, "--project", "demo"], { encoding: "utf8" });
+  assert.equal(viewed.status, 0, viewed.stderr);
+  assert.match(viewed.stdout, new RegExp(`Later \\(1\\)[\\s\\S]*${changeId}`));
+
+  const shipped = spawnSync(process.execPath, [wiki, "brief-ship", "--root", root, "--project", "demo", "--change-id", changeId, "--summary", "Sample brief shipped", "--commit", "abc1234", "--receipt", "none", "--date", "2026-11-28"], { encoding: "utf8" });
   assert.equal(shipped.status, 0, shipped.stderr);
+  assert.ok(existsSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-11", `${changeId}.md`)));
   assert.deepEqual(rules(checkVault(root)), []);
-  const state = read(path.join(root, "projects", "demo", "STATE.md"));
+
+  const logged = spawnSync(process.execPath, [wiki, "log-new", "--root", root, "--project", "demo", "--slug", "audit-note", "--summary", "Audit completed", "--date", "2026-11-28"], { encoding: "utf8" });
+  assert.equal(logged.status, 0, logged.stderr);
+  assert.ok(existsSync(path.join(root, "logs", "2026-11", "2026-11-28-audit-note.md")));
+  assert.deepEqual(rules(checkVault(root)), []);
+
+  // Global dashboard files remained untouched across all mutations.
+  assert.equal(readFileSync(path.join(root, "index.md"), "utf8"), beforeIndex);
+  assert.equal(readFileSync(path.join(root, "projects", "demo", "TRAIN.md"), "utf8"), beforeTrain);
+  assert.equal(readFileSync(path.join(root, "projects", "demo", "SHIPPED.md"), "utf8"), beforeShipped);
+  assert.equal(readFileSync(path.join(root, "log.md"), "utf8"), beforeLog);
+
+  const state = readFileSync(path.join(root, "projects", "demo", "STATE.md"), "utf8");
   assert.match(state, /Active Change:\*\* none/);
   assert.match(state, new RegExp(changeId));
   rmSync(root, { recursive: true, force: true });
@@ -192,7 +204,3 @@ test("reconcile compares baseline, GitHub, and the active worktree", () => {
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });
-
-function read(file) {
-  return spawnSync("cat", [file], { encoding: "utf8" }).stdout;
-}

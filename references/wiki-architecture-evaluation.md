@@ -84,7 +84,7 @@ Almost every comparable tool is either a personal knowledge wiki **or** an ungua
 
 1. **Multi-file state drift appeared immediately (even with ~12 files):**
    - At evaluation time, [[hot]] and [[projects/ai-coding-agent-skills/STATE]] reported `#77` stopped at `approach-02` (`invalid-native-output`) in pane `w1:p2` (`done`) on baseline `9ae0bb27`, while gitignored `_meta/local.md` reported `#77` paused for reboot in pane `w1:p3` on `approach-03`.
-   - [[projects/ai-coding-agent-skills/briefs/archive/2026-11-28-review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] noted hotfix PR `#78` (`cb37fa2`) had already shipped, while [[hot]], [[projects/ai-coding-agent-skills/STATE]], [[projects/ai-coding-agent-skills/SHIPPED]], and [[log]] still reported `9ae0bb27` and omitted `#78`.
+   - [[review-proof-levels-policy-01m8evnwasn9sct0hwapqfchkt]] noted hotfix PR `#78` (`cb37fa2`) had already shipped, while [[hot]], [[projects/ai-coding-agent-skills/STATE]], [[projects/ai-coding-agent-skills/SHIPPED]], and [[log]] still reported `9ae0bb27` and omitted `#78`.
    - [[concepts/release-train-framework]] (Section 6) still listed completing `direct-cli-reviewer-simplification` (`#74`) as the current `Now` change, and [[projects/ai-coding-agent-skills/TRAIN]] still said "once `direct-cli-reviewer-simplification` lands" after it had already shipped.
    - [[concepts/release-train-framework]] (Section 3) still wrote `briefs/<slug>.md`, contradicting Section 4 (`briefs/<slug>-<ulid>.md`).
 
@@ -154,7 +154,7 @@ Currently [[concepts/release-train-framework]] mixes generic framework theory wi
 - Section 5 hardcodes a copy-paste prompt for `grewety/ai-coding-agent-skills` and lists 6 filenames.
 - Section 6 ("Packaging & Cutover Plan") hardcodes repo-specific cutover steps (`#74`, `#77`, legacy personal OneDrive folder) that drift quickly.
 
-Both should move out of `concepts/release-train-framework.md`. Keep `concepts/` 100% project-agnostic (at most a generic `<repo>` example in Section 5, and move Section 6's remaining cutover item into [[projects/ai-coding-agent-skills/briefs/archive/2026-11-27-release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh]] or [[projects/ai-coding-agent-skills/TRAIN]]).
+Both should move out of `concepts/release-train-framework.md`. Keep `concepts/` 100% project-agnostic (at most a generic `<repo>` example in Section 5, and move Section 6's remaining cutover item into [[release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh]] or [[projects/ai-coding-agent-skills/TRAIN]]).
 
 ### Why Putting the Raw 6-Line Prompt in `TRAIN.md` Is Only Half the Fix
 

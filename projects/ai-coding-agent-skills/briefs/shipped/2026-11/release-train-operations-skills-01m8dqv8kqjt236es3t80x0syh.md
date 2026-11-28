@@ -1,14 +1,18 @@
 ---
 title: Change Brief — Release Train Operations Skills
 type: brief
+project: ai-coding-agent-skills
 slug: release-train-operations-skills
 change_id: release-train-operations-skills-01m8dqv8kqjt236es3t80x0syh
 github_issue: 77
-lane: archived
-status: archived
+prs: "84, 85"
+lane: shipped
+status: shipped
+shipped_date: 2026-11-27
 updated: 2026-11-27
 shipped_commit: 115db08d
 receipt_sha256: 6c274f5f
+summary: Shipped release-train-supervisor and wiki-delivery-sync as opt-in delivery-operations bundle (151/151 Pages byte-matched; synced locally)
 ---
 
 # Change Brief: Release Train Operations Skills
