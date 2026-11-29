@@ -5,12 +5,17 @@ project: ai-coding-agent-skills
 slug: delivery-speed-and-receipt-only-optin
 change_id: delivery-speed-and-receipt-only-optin-01m8gvt1gk1tz8v96qytqztz0z
 github_issue: 92
-lane: now
-status: in-progress
-stage: ready-to-resume
-worktree_head: 44c10f1d3915519c54d99edf18a385ac86340463
-next_action: Unblocked by #93 (feb2137d) — operator decision to resume #92 candidate review (using installed 0.27.1 preamble fix) or rebase on main
+prs: "96, 97"
+lane: shipped
+status: shipped
+stage: closure-pr
+worktree_head: 7a8fa917b35df0d32f4a4c62e306046b29f48ce9
+next_action: PR #96 merged (38ac384a); Opus closure review passed with 0 findings on ee8cc338; closure PR #97 open and awaiting CI checks + merge + Pages parity + install:local --update in w1:pY
 updated: 2026-11-28
+shipped_date: 2026-11-28
+shipped_commit: 4267850126346d60d87bdd7aa5cd54352d891332
+receipt_sha256: 4541816b97bd5e3dec5df4d0d3e162983fc43dae6dedf73a0acd7eb39f121388
+summary: "Checkbox-child PR-fix delta lineage, multi-client reviewer auth/probes, receipt-only opt-in, and linked-worktree isolation (0.28.0 / 1.14.0; 152 Pages files byte-matched; synced locally)."
 ---
 
 # Change Brief: Delivery Speedups, PR-Fix Delta Lineage, and Receipt-Only Grok Policy
