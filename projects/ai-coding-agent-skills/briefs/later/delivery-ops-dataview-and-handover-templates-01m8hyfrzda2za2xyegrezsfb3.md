@@ -28,8 +28,9 @@ Promoted from two `projects/wiki` control-plane observations:
    - Replace references to mutable `STATE.md`, `SHIPPED.md`, `corrections.md`, and live narrative sections in `hot.md` with the directory-based Dataview lane layout (`briefs/{now,next,later,parked,shipped/YYYY-MM}/<change_id>.md`) and per-brief frontmatter state (`status`, `stage`, `github_issue`, `prs`, `next_action`, `worktree_head`, `updated`).
    - Align template CLI references (`brief-new`, `brief-move`, `brief-ship`, `log-new`, `view`, `recap`, `reconcile`, `doctor`) and `wiki-check` hygiene rules with the current wiki control plane.
    - Include the Documentation Placement Rule of Thumb (commit-coupled product `docs/`/`reference/`/`adr/` in the target repo vs. pre-spec `briefs/` and cross-repo `references/` in the operational vault) and the two-way **intent-first pushback rule** in `wiki-delivery-sync` vault/repository `AGENTS.md` templates.
-2. **Atomic Driver Handover Contract (`driver-handover.json` / `supervisor-decision.json`):**
+2. **Atomic Driver Handover Contract (`driver-handover.json` / `supervisor-decision.json`) & Schema-Validated CLI Writer:**
    - Document and wire atomic `.tmp` + rename emission of `$RECORDS_ROOT/<change_id>/driver-handover.json` (`schema_version: 1`, `state`, `stage`, `head`, `packets`, `gates`, `pr`, `blocker`, `next_action`, `updated_at`) in `openspec-delivery` / `release-train-supervisor` templates.
+   - Ship a small deterministic `handover-write` CLI helper (eliminating ad-hoc inline Python mutations that left `state: "active"` in `#99` and `pages_parity: null` / stale fields in `#98`) that atomically updates and validates required fields (clearing `blocker` on `completed` and enforcing `pages_parity` + `local_sync` on `shipped`).
    - Support reading `$RECORDS_ROOT/<change_id>/supervisor-decision.json` via a single-line `< 900`-char pane trigger while keeping pane-adapter reads as the liveness/crash fallback and treating handover payloads strictly as untrusted data.
 3. **Tests & Synchronized Docs:**
    - Update skill-packaging, template-contract, and version tests in `ai-coding-agent-skills`.
