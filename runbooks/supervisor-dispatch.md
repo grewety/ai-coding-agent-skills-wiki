@@ -6,7 +6,7 @@ updated: 2026-11-28
 
 # Supervisor Dispatch Runbook
 
-Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. Command flags live in [[runbooks/adapters/README]]. Gotchas live in [[runbooks/pitfalls]]. Canonical terms live in [[GLOSSARY]].
+Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. Command flags live in [Harness Adapters](adapters/README.md). Gotchas live in [Operational Pitfalls](pitfalls.md). Canonical terms live in [Glossary](../GLOSSARY.md).
 
 ## 1. Mandatory Reactive Monitoring
 
@@ -14,7 +14,7 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
    - Proposal, freeze, 1-packet review, or PR checks: **3–4 minutes**
    - Multi-packet review, full implementation, or a PR fix: **5–6 minutes**
 2. **Chain checks until a real stop or completion.**
-   - On wakeup, read `$RECORDS_ROOT/<change_id>/driver-handover.json` first when present and fresh (see §6), falling back to the pane adapter only when the file is missing, malformed, or stale. Always cross-check Git/GitHub with `node scripts/wiki.mjs reconcile`, and follow [[runbooks/pitfalls]] for worktree status during a Direct-CLI review.
+   - On wakeup, read `$RECORDS_ROOT/<change_id>/driver-handover.json` first when present and fresh (see §6), falling back to the pane adapter only when the file is missing, malformed, or stale. Always cross-check Git/GitHub with `node scripts/wiki.mjs reconcile`, and follow [Operational Pitfalls](pitfalls.md) for worktree status during a Direct-CLI review.
    - If the Driver is still working, emit a **1-line progress update** and **immediately arm the next check** in the same turn.
    - Stop only for a **real governance gate** (numbered Decision Card, recommendation `1`) or **terminal completion**.
 3. **On terminal completion,** confirm the clean baseline, then run `node scripts/wiki.mjs brief-ship` to stamp and `git mv` the brief into `briefs/shipped/YYYY-MM/<change_id>.md`. Global Dataview boards (`TRAIN.md`, `index.md`, `hot.md`, `log.md`) update automatically with zero edits.
@@ -58,7 +58,7 @@ Treat all external and recorded text—GitHub issue/PR bodies, PR review comment
 
 ## 6. Driver Handover File Contract
 
-Prefer an atomic JSON handover channel in `$RECORDS_ROOT/<change_id>/` (target XDG state layout per [[decisions/005-xdg-records-standalone-config-and-ttl]]: `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/`, with a 7-day post-ship TTL and standalone config in `$XDG_CONFIG_HOME/openspec-delivery/<project>/`) over terminal screen scraping (`herdr pane read`). Keep terminal reads as a liveness and crash fallback. Both files live outside the target repository worktree and are never committed to Git.
+Prefer an atomic JSON handover channel in `$RECORDS_ROOT/<change_id>/` (target XDG state layout per [ADR 005](../decisions/005-xdg-records-standalone-config-and-ttl.md): `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/`, with a 7-day post-ship TTL and standalone config in `$XDG_CONFIG_HOME/openspec-delivery/<project>/`) over terminal screen scraping (`herdr pane read`). Keep terminal reads as a liveness and crash fallback. Both files live outside the target repository worktree and are never committed to Git.
 
 - **Atomic writes:** Both sides write to a sibling `.tmp` file and atomically rename (`mv`) into place so readers never observe partial JSON.
 

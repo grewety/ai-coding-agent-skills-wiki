@@ -8,19 +8,19 @@ updated: 2026-11-29
 
 # Ecosystem Inspiration Analysis
 
-> **Reference snapshot (2026-11-28, updated 2026-11-29):** Follow-up comparison to [[references/wiki-architecture-evaluation]], evaluating `ai-coding-agent-skills` and `ai-coding-agent-skills-wiki` after ADR 003 and [[decisions/004-dataview-directory-lanes]] against five concrete repositories: `OthmanAdi/planning-with-files`, `mattpocock/skills`, `cursor-plugins`, `Ar9av/obsidian-wiki`, and `intent-driven-dev/intent-driven-template`.
+> **Reference snapshot (2026-11-28, updated 2026-11-29):** Follow-up comparison to [Wiki Architecture Evaluation](wiki-architecture-evaluation.md), evaluating `ai-coding-agent-skills` and `ai-coding-agent-skills-wiki` after ADR 003 and [ADR 004](../decisions/004-dataview-directory-lanes.md) against five concrete repositories: `OthmanAdi/planning-with-files`, `mattpocock/skills`, `cursor-plugins`, `Ar9av/obsidian-wiki`, and `intent-driven-dev/intent-driven-template`.
 
 ## 1. Status Since Initial Evaluation
 
-Nearly all P0 and P1 items from [[references/wiki-architecture-evaluation]] shipped under ADR 003 and ADR 004:
+Nearly all P0 and P1 items from [Wiki Architecture Evaluation](wiki-architecture-evaluation.md) shipped under ADR 003 and ADR 004:
 - Fail-closed public-repo hygiene, `.obsidian/` and `_meta/local.md` enforcement, and wikilink/frontmatter validation in `scripts/wiki-check.mjs`, `.githooks/pre-commit`, and GitHub Actions.
 - Zero-dependency Node ESM CLI (`scripts/wiki.mjs`) with `.wiki.lock` and atomic writes (`brief-new`, `brief-move`, `brief-ship`, `log-new`, `view`, `reconcile`).
 - Directory-based release-train lanes (`briefs/{now,next,later,parked,shipped/YYYY-MM}/<change_id>.md`) with invariant filenames, brief-owned live state, and static Obsidian Dataview dashboards—eliminating `STATE.md`, `SHIPPED.md`, `corrections.md`, and `hot.md` duplication.
-- Harness command sheets separated under [[runbooks/adapters/README]] and the 1-line resume trigger placed in each project's `TRAIN.md`.
+- Harness command sheets separated under [Harness Adapters](../runbooks/adapters/README.md) and the 1-line resume trigger placed in each project's `TRAIN.md`.
 
 ### Residual P0 Gaps Identified (2026-11-28)
 
-1. **Post-ADR-004 doc drift:** [[concepts/release-train-framework]] and [[concepts/operator-prompting-guide]] still referenced retired `STATE.md`, `SHIPPED.md`, `corrections.md`, and `briefs/archive/` paths; retired ADRs 002 and 003 lacked `superseded_by` links to [[decisions/004-dataview-directory-lanes]] (later removed from the active tree into Git history).
+1. **Post-ADR-004 doc drift:** [Release Train Framework](../concepts/release-train-framework.md) and [Operator Prompting Guide](../concepts/operator-prompting-guide.md) still referenced retired `STATE.md`, `SHIPPED.md`, `corrections.md`, and `briefs/archive/` paths; retired ADRs 002 and 003 lacked `superseded_by` links to [ADR 004](../decisions/004-dataview-directory-lanes.md) (later removed from the active tree into Git history).
 2. **CRLF frontmatter fragility:** `scripts/lib.mjs` `parseFrontmatter()` assumed LF-only (`---\n`), risking silent parse failures after Windows Obsidian edits.
 3. **Non-atomic `brief-move` / `brief-ship` failure window:** Writing updated frontmatter in place before `git mv` left mismatched `lane:` metadata if `git mv` failed.
 4. **Single-project `reconcile` cap and coarse git drift:** `scripts/wiki.mjs reconcile` errored if more than one project had `repo:` frontmatter and did not distinguish `ahead`, `behind`, `not_ancestor` (rebased), or `unavailable` checkouts.
@@ -42,14 +42,14 @@ Nearly all P0 and P1 items from [[references/wiki-architecture-evaluation]] ship
 ## 3. Prioritized Improvement Queue
 
 ### P0 — Applied Immediately (2026-11-28)
-- Reconciled [[concepts/release-train-framework]] and [[concepts/operator-prompting-guide]] with [[decisions/004-dataview-directory-lanes]]; stamped `superseded_by` on ADRs 002 and 003.
+- Reconciled [Release Train Framework](../concepts/release-train-framework.md) and [Operator Prompting Guide](../concepts/operator-prompting-guide.md) with [ADR 004](../decisions/004-dataview-directory-lanes.md); stamped `superseded_by` on ADRs 002 and 003.
 - Made `scripts/lib.mjs` CRLF-tolerant (`parseFrontmatter`, `upsertField`).
 - Added rollback-safe `brief-move` / `brief-ship` (plus idempotent same-lane `brief-move`) and multi-project, nuanced `reconcile` (`ahead` / `behind` / `not_ancestor` / `unavailable`) in `scripts/wiki.mjs`.
 
 ### P1 / P2 — Queued as Observations in `projects/wiki/briefs/later/`
 1. **`wiki.mjs doctor`, two-tier `wiki-check.mjs`, and `cli-for-agent` ergonomics:** Read-only setup preflight, `fail`/`warn` validator tiers (`#anchor`, CLI subcommand existence, adapter coverage, `superseded_by`, `>1 MB` guard, ambiguous stems, orphans, stale `now/`), `--help`/`--dry-run`/CAS `--expected-sha`.
-2. **Host Capability Matrix, `wiki.mjs recap`, and optional `SessionStart` hook:** Honest Tier 1/2/3 capability matrix in [[runbooks/adapters/README]], token-capped `recap` output with untrusted-data framing, and an opt-in silent-on-failure `SessionStart` hook template.
-3. **Control-Plane Glossary, Rejected-Concepts KB, and Prompting/Card Craft:** `GLOSSARY.md` (`_Avoid_` lists), `decisions/out-of-scope/` + 3-part ADR gate, `Merge Danger` + refer-by-name in Decision Cards, pre-propose frontier grilling + test seams + 5-step phase-boundary tree in [[concepts/operator-prompting-guide]], 3-strike diagnostic rule + untrusted-data boundary in [[runbooks/supervisor-dispatch]], and mechanical-vs-judgement `retro` audits of [[runbooks/pitfalls]].
+2. **Host Capability Matrix, `wiki.mjs recap`, and optional `SessionStart` hook:** Honest Tier 1/2/3 capability matrix in [Harness Adapters](../runbooks/adapters/README.md), token-capped `recap` output with untrusted-data framing, and an opt-in silent-on-failure `SessionStart` hook template.
+3. **Control-Plane Glossary, Rejected-Concepts KB, and Prompting/Card Craft:** `GLOSSARY.md` (`_Avoid_` lists), `decisions/out-of-scope/` + 3-part ADR gate, `Merge Danger` + refer-by-name in Decision Cards, pre-propose frontier grilling + test seams + 5-step phase-boundary tree in [Operator Prompting Guide](../concepts/operator-prompting-guide.md), 3-strike diagnostic rule + untrusted-data boundary in [Supervisor Dispatch](../runbooks/supervisor-dispatch.md), and mechanical-vs-judgement `retro` audits of [Operational Pitfalls](../runbooks/pitfalls.md).
 
 ---
 
@@ -68,7 +68,7 @@ Evaluated [`intent-driven-dev/intent-driven-template`](https://github.com/intent
    - **Highest-value technical asset in the template:** Synthesizing `.extracted/.../spec.feature` with strict 1:1 line fidelity (`line N` in `.feature` === `line N` in `spec.md`) and computing the delta-aware **effective spec** (`openspec/specs/` minus `MODIFIED`/`REMOVED` rules in active `openspec/changes/*/specs/`, plus active deltas, double-filtering `changes/archive/`) solves executable BDD on OpenSpec Markdown deltas cleanly across JavaScript (`cucumber-js`) and Python (`behave`).
    - **Required `openspec-delivery` reconciliation:** Drop `spec-as-source`'s separate "BDD Zone" uncommitted git-stash/commit rules. `openspec-delivery`'s cryptographic Freeze boundary already enforces plan-before-code separation, and its single-writer orchestrator owns commit batching under Goal-First and Task-Guided modes.
 3. **`openspec/config.yaml` rule hygiene for autonomous Drivers:**
-   - Never enable interactive `Must use grill-me skill` inside `openspec/config.yaml` `rules.proposal` on `propose-to-freeze` projects—it stalls unattended Driver planning runs. Keep frontier grilling pre-propose at the brief stage ([[concepts/operator-prompting-guide]]).
+   - Never enable interactive `Must use grill-me skill` inside `openspec/config.yaml` `rules.proposal` on `propose-to-freeze` projects—it stalls unattended Driver planning runs. Keep frontier grilling pre-propose at the brief stage ([Operator Prompting Guide](../concepts/operator-prompting-guide.md)).
 
 ### B) `.agents/` Skill & Role Salvage Matrix
 
@@ -78,10 +78,10 @@ Evaluated [`intent-driven-dev/intent-driven-template`](https://github.com/intent
 | **`gherkin-authoring`** | **Salvage (Fold)** | Fold its domain-language rules, Markdown-wrapper preservation, and step-keyword collision checks into the executable-specs skill references rather than shipping a tiny standalone skill. |
 | **`test-driven-development`** (`SKILL.md`, `best-practices.md`, `collaborators.md`) | **Salvage** | Clean, stack-agnostic guidance (~150 lines) against self-fulfilling tests, mocking owned internals instead of system boundaries, and horizontal test batching. Works cleanly inside `openspec-delivery` implementer runs. |
 | **`c4-diagrams`** (`SKILL.md`, `templates.md`) | **Salvage (Light / Fold)** | Useful design-phase companion enforcing portable plain Mermaid (`flowchart` / `sequenceDiagram` over brittle `C4Context`) and minimum-viable C4 levels; remove blocking interactive prompts when running inside unattended `propose-to-freeze`. |
-| **`architectural-decision-records`** (`SKILL.md`, MADR/Nygard/Y-statement templates) | **Salvage Selectively** | Keep MADR-minimal templates and immutable `Supersedes:` discipline for product `<repo>/adr/`; **remove self-mutating `preferences.md`** inside the skill folder (read style from `openspec/config.yaml` or `AGENTS.md`) and enforce the [[decisions/README]] 3-part ADR gate. |
-| **`grill-me`** | **Skip (Already Covered)** | Unmodified upstream `mattpocock/skills` copy (`skills-lock.json`); already integrated as Pre-Propose Frontier Grilling (`➡️` defaults) in [[concepts/operator-prompting-guide]] and native `/grill-me`. |
+| **`architectural-decision-records`** (`SKILL.md`, MADR/Nygard/Y-statement templates) | **Salvage Selectively** | Keep MADR-minimal templates and immutable `Supersedes:` discipline for product `<repo>/adr/`; **remove self-mutating `preferences.md`** inside the skill folder (read style from `openspec/config.yaml` or `AGENTS.md`) and enforce the [Architecture Decisions](../decisions/README.md) 3-part ADR gate. |
+| **`grill-me`** | **Skip (Already Covered)** | Unmodified upstream `mattpocock/skills` copy (`skills-lock.json`); already integrated as Pre-Propose Frontier Grilling (`➡️` defaults) in [Operator Prompting Guide](../concepts/operator-prompting-guide.md) and native `/grill-me`. |
 | **`adversarial-authoring`** (+ `adversarial-author` / `adversarial-reviewer`) | **Skip (Superseded)** | Superseded by `autonomous-implementation-review` Direct-CLI cross-model approach and candidate review with sealed packets and SHA-bound receipts; avoid tracking `*.council.md` sidecars inside `openspec/`. |
-| **`glossary`** | **Skip (Sidecar Bloat)** | Creates `*-glossary-reference.md` sidecars next to every artifact (`proposal`, `design`, `spec`, `adr`, `tasks`). Keep a single repo/vault [[GLOSSARY]] (`Term \| Canonical Meaning \| _Avoid_`) instead. |
+| **`glossary`** | **Skip (Sidecar Bloat)** | Creates `*-glossary-reference.md` sidecars next to every artifact (`proposal`, `design`, `spec`, `adr`, `tasks`). Keep a single repo/vault [Glossary](../GLOSSARY.md) (`Term \| Canonical Meaning \| _Avoid_`) instead. |
 | **`openspec-bulk-apply-change`** | **Skip (Reference Only)** | Worktree lifecycle and review gates are owned by `openspec-delivery` + `release-train-supervisor` (see parked `multi-change-supervisor-dispatch`); retain only its canonical `git rev-parse --show-toplevel` subagent root check idiom. |
 | **`openspec-git-discipline`** | **Reject (Conflicts)** | Requires merging unimplemented proposals to `main` before `apply`, directly breaking `openspec-delivery`'s clean-`main` `change/<slug>-<ulid>` `propose-to-freeze` branch workflow. |
 | **Stock `openspec-*` (9 skills) & `.agents/agents/*` (4 shims)** | **Ignore** | Upstream Fission-AI generated skills (already pinned separately) and 10-line role shims duplicated across `.claude/`, `.codex/`, `.opencode/`, and `.github/`. |

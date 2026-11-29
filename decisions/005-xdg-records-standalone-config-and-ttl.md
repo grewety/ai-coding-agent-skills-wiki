@@ -35,7 +35,7 @@ Separate runtime delivery artifacts by lifecycle across **Linux, macOS, and Wind
    - On Linux and macOS, enforce `0700`/`0600` POSIX mode bits (`stat.mode & 0o077`). On Windows (`win32`), where `chmod` mode bits are no-ops, verify paths resolve inside the current user's profile (`%USERPROFILE%`, `%APPDATA%`, `%LOCALAPPDATA%`) rather than failing on POSIX bits, and refuse UNC/public roots unless explicitly pinned.
    - Verify `git config core.longpaths=true` on Windows during `doctor` and worktree creation so `<slug>-<26-char-ulid>` paths under `%LOCALAPPDATA%` never fail the 260-character Win32 limit.
    - Use bounded `EPERM`/`EBUSY`/`EACCES` retry on atomic file renames on Windows so active file watchers (such as Obsidian or Windows Defender) do not abort state updates.
-4. **Per-change sharding:** Verification records are grouped under `changes/<change_id>/` (matching the invariant `<slug>-<ulid>` identity from [[decisions/004-dataview-directory-lanes]]) rather than flat timestamped siblings, so shipping and pruning operate on one deterministic directory per change.
+4. **Per-change sharding:** Verification records are grouped under `changes/<change_id>/` (matching the invariant `<slug>-<ulid>` identity from [ADR 004](004-dataview-directory-lanes.md)) rather than flat timestamped siblings, so shipping and pruning operate on one deterministic directory per change.
 5. **7-day post-ship TTL:**
    - Any change currently in `briefs/now/` or attached to an active Git worktree/branch is **protected** and never pruned.
    - Shipped/closed changes remain on disk for **7 days** after `shipped_date` to support post-release recovery and forensic checks, after which they are eligible for pruning.

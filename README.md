@@ -31,27 +31,48 @@ flowchart LR
   E --> S["4. Ship & Archive (You: Finish)"]
 ```
 
-- **Start here for your own projects (Linux, macOS, Windows + copy-paste AI setup prompts):** [[concepts/getting-started]]
-- **Deeper guides:** [[concepts/release-train-framework]] · [[concepts/operator-prompting-guide]] · [[GLOSSARY]]
+- **Start here for your own projects (Linux, macOS, Windows + copy-paste AI setup prompts):** [Getting Started](concepts/getting-started.md)
+- **Deeper guides:** [Release Train Framework](concepts/release-train-framework.md) · [Operator Prompting Guide](concepts/operator-prompting-guide.md) · [Glossary](GLOSSARY.md)
+
+---
+
+## Rule of Thumb: How the Separation Works
+
+Keep each artifact in the layer that matches its **versioning lifecycle**—using one question:
+
+> **"If someone checks out `<product-repo>` at commit `X` without this wiki—or changes product behavior in a PR—must this artifact exist there and update in the same commit?"**
+
+```mermaid
+flowchart TD
+  Q{"Must it travel with code at commit X?"}
+  Q -->|"Yes (code-coupled)"| Repo["Product Repo: openspec/, tasks.md, docs/, adr/, AGENTS.md"]
+  Q -->|"No, cross-repo planning or policy"| Wiki["Delivery Wiki: briefs/, decisions/, runbooks/, concepts/"]
+  Q -->|"No, machine-local or ephemeral"| Local["Untracked Local: _meta/local.md + OS XDG / AppData"]
+```
+
+- **Product Repo (`<product-repo>`):** Executable OpenSpec specs, active `tasks.md` *(sole task list)*, product `docs/`, repo `adr/`, and repo `AGENTS.md`.
+- **Delivery Wiki (`<wiki-repo>`):** Pre-spec 1-page `briefs/` (`now / next / later / parked / shipped`), cross-project `decisions/`, `runbooks/`, and `references/`.
+- **Machine-Local (`_meta/local.md` + OS config/state):** Local checkout paths, standalone reviewer configs (`~/.config` or `%APPDATA%`), and 7-day-TTL verification records (`~/.local/state` or `%LOCALAPPDATA%`).
+- **Intent-first exception:** Agents push back with a numbered Decision Card if a change blurs these boundaries *or* if a strict split adds pointless ceremony for a single-repo prototype or docs-only project. Full rules: [Documentation Placement Rule of Thumb](concepts/release-train-framework.md#documentation-placement-rule-of-thumb-product-repo-vs-operational-wiki) · [ADR 005 (OS Config & 7-Day TTL)](decisions/005-xdg-records-standalone-config-and-ttl.md).
 
 ---
 
 ## Quick Start: Set Up for Your Own Projects (via Your AI Agent)
 
-Do **not** fork this populated vault (it contains project history for `ai-coding-agent-skills`). Instead, install the companion skills from [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills) and paste the starter prompt from [[concepts/getting-started#3. Let Your AI Agent Set Everything Up (Copy-Paste Prompts)]] into Claude Code, Codex, Antigravity, or Hermes—for example:
+Do **not** fork this populated vault (it contains project history for `ai-coding-agent-skills`). Instead, install the companion skills from [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills) and paste a starter prompt from [Getting Started — Copy-Paste Prompts](concepts/getting-started.md#let-your-ai-agent-set-everything-up-copy-paste-prompts) into Claude Code, Codex, Antigravity, or Hermes—for example:
 
 ```text
 Use wiki-delivery-sync to set up a clean Obsidian Dataview delivery wiki at <PATH_TO_NEW_WIKI> for <PROJECT_SLUG> (<PATH_TO_REPO>, GitHub: <OWNER/REPO>). Preview all planned files first, keep machine-local paths strictly in gitignored _meta/local.md, and run wiki-check, doctor, and reconcile when done.
 ```
 
-See [[concepts/getting-started]] for **Stage 1** (single-repo OpenSpec), **Stage 2** (multi-project wiki), **Stage 3** (optional independent reviewer), and cross-platform Linux / macOS / Windows path conventions.
+See [Getting Started](concepts/getting-started.md) for **Stage 1** (single-repo OpenSpec), **Stage 2** (multi-project wiki), **Stage 3** (optional independent reviewer), and Linux / macOS / Windows path conventions.
 
 ---
 
 ## Working in This Repository
 
-1. **In Obsidian:** Open this folder as a vault with the **Dataview** community plugin enabled. Start from [[index]] or [[projects/ai-coding-agent-skills/TRAIN]].
-2. **In a fresh Supervisor session:** Paste the one-line resume prompt at the top of that project's `TRAIN.md`. [[AGENTS]] owns the boot read order.
+1. **In Obsidian or on GitHub:** Standard Markdown links work on GitHub; opening this folder in Obsidian with the **Dataview** plugin also renders live query tables in [Master Index](index.md) and [Release Train (`ai-coding-agent-skills`)](projects/ai-coding-agent-skills/TRAIN.md).
+2. **In a fresh Supervisor session:** Paste the one-line resume prompt at the top of that project's `TRAIN.md`. [AGENTS.md](AGENTS.md) owns the boot read order.
 3. **Machine-local overrides:** Keep local checkout paths, worker homes, and pinned host configs in `_meta/local.md` (gitignored).
 
 Enable local checks once per clone (Linux, macOS, or Windows; on Windows also set `git config --global core.longpaths true`):
@@ -66,11 +87,11 @@ node scripts/wiki.mjs view
 
 ## Vault Structure
 
-- [[concepts/getting-started]] — New-project onboarding guide & copy-paste AI setup prompts (Linux, macOS, Windows)
-- [[concepts/release-train-framework]] — Harness-neutral framework & repo-vs-wiki documentation boundary
-- [[concepts/operator-prompting-guide]] — 3–4 turn prompting, brief-writing craft, and escalation rules
-- [[index]] · [[hot]] · [[log]] · [[GLOSSARY]] · [[_meta/voice]] — Live Dataview dashboards, vocabulary, and Decision Card style
-- [[projects/ai-coding-agent-skills/TRAIN]] ([[projects/ai-coding-agent-skills/PROJECT]]) — Product release-train board & governance contract
-- [[projects/wiki/TRAIN]] ([[projects/wiki/PROJECT]]) — Control-plane self-improvement board
-- [[runbooks/supervisor-dispatch]] · [[runbooks/pitfalls]] · [[runbooks/adapters/README]] — Monitoring loop, pitfalls, and harness adapters
-- `decisions/` · `logs/YYYY-MM/` · `references/` — Durable ADRs, monthly activity notes, and architecture evaluations
+- [Getting Started](concepts/getting-started.md) — New-project onboarding guide, separation rule of thumb, & copy-paste AI setup prompts (Linux, macOS, Windows)
+- [Release Train Framework](concepts/release-train-framework.md) — Harness-neutral framework & repo-vs-wiki documentation boundary
+- [Operator Prompting Guide](concepts/operator-prompting-guide.md) — 3–4 turn prompting, brief-writing craft, and escalation rules
+- [Master Index](index.md) · [Hot Cache](hot.md) · [Activity Log](log.md) · [Glossary](GLOSSARY.md) · [Operator Voice](_meta/voice.md) — Dashboards, vocabulary, and Decision Card style
+- [Product Train (`ai-coding-agent-skills`)](projects/ai-coding-agent-skills/TRAIN.md) ([Project Contract](projects/ai-coding-agent-skills/PROJECT.md)) — Product release-train board & governance rules
+- [Wiki Train (`wiki`)](projects/wiki/TRAIN.md) ([Project Contract](projects/wiki/PROJECT.md)) — Control-plane self-improvement board
+- [Supervisor Dispatch](runbooks/supervisor-dispatch.md) · [Operational Pitfalls](runbooks/pitfalls.md) · [Harness Adapters](runbooks/adapters/README.md) — Monitoring loop, pitfalls, and harness command sheets
+- [Architecture Decisions](decisions/README.md) ([Out of Scope](decisions/out-of-scope/README.md)) · [References (`ecosystem-inspiration-analysis`)](references/ecosystem-inspiration-analysis.md)

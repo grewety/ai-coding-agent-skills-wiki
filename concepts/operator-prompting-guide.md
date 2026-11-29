@@ -7,7 +7,7 @@ updated: 2026-11-28
 
 # Operator Prompting & Brief-Writing Guide
 
-Practical craft for steering the [[concepts/release-train-framework]] with minimal friction: supply **intent and real decisions** (3–4 short prompts per change), write 1-page briefs that converge in planning review, and keep routine execution out of your inbox.
+Practical craft for steering the [Release Train Operational Framework](release-train-framework.md) with minimal friction: supply **intent and real decisions** (3–4 short prompts per change), write 1-page briefs that converge in planning review, and keep routine execution out of your inbox.
 
 ---
 
@@ -37,7 +37,7 @@ flowchart TD
 | **Approval Card** *(needs tweaks)* | `changes: <concrete feedback>` | Revises within scope, re-reviews, and shows a fresh Approval Card |
 | **Finish Card** | `finish` *(or `finish and sync`)* | Publishes PR, merges after CI, archives receipt, closes issue, cleans up (and syncs skills) |
 | **Waiting PR checkpoint** | `continue` | Re-checks the exact protected PR head and resumes closeout |
-| **Decision / Choice Card** | `1` *(or `2`–`4`)* | Applies your chosen trade-off (`1` is the recommended option per [[_meta/voice]]) |
+| **Decision / Choice Card** | `1` *(or `2`–`4`)* | Applies your chosen trade-off (`1` is the recommended option per [Operator Voice](../_meta/voice.md)) |
 
 ### Exceptions-Only Modifiers
 
@@ -54,7 +54,7 @@ State modifiers **only** when departing from standing defaults:
 | Host | Skill prefix | Notes |
 | :--- | :--- | :--- |
 | **Hermes / direct Claude Code** | `/openspec-*` | Use `/skill <name>` in Hermes if a built-in slash command collides |
-| **Codex CLI** | `$openspec-*` | `/` triggers Codex built-in TUI commands (see [[runbooks/adapters/codex]]) |
+| **Codex CLI** | `$openspec-*` | `/` triggers Codex built-in TUI commands (see [Codex Adapter](../runbooks/adapters/codex.md)) |
 | **Claude marketplace plugin** | `/openspec-development:openspec-*` | Plugin-qualified slash form |
 
 ---
@@ -79,14 +79,14 @@ Planning spirals happen when scope, failure alternatives, pinned facts, or pass 
 Before invoking `/openspec-propose` on an ambiguous brief, surface **only the unresolved frontier decisions**—one short question per open fork, with the recommended default marked `➡️`:
 
 - *Example:* `Storage format? ➡️ Plain Markdown frontmatter | SQLite sidecar`
-- Skip anything already settled by `PROJECT.md`, [[decisions/README]], or [[decisions/out-of-scope/README]].
+- Skip anything already settled by `PROJECT.md`, [Architecture Decisions](../decisions/README.md), or [Out of Scope](../decisions/out-of-scope/README.md).
 - Once the operator accepts the `➡️` defaults (or overrides one), fold the answers into the brief and run `/openspec-propose`.
 
 ---
 
 ## 3. What Runs Automatically vs. What Never Auto-Approves
 
-Routine bugs inside scope and budget never wake you up. The Supervisor and Driver only interrupt you for a real governance decision (see [[runbooks/supervisor-dispatch]]).
+Routine bugs inside scope and budget never wake you up. The Supervisor and Driver only interrupt you for a real governance decision (see [Supervisor Dispatch](../runbooks/supervisor-dispatch.md)).
 
 ```mermaid
 flowchart TD

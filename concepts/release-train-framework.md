@@ -16,7 +16,7 @@ Traditional ticket trackers (Jira, Linear, GitHub Projects) were built for human
 - Agents cannot read or update ticket boards cleanly without brittle API plumbing.
 - Historical closure comments bloat active planning views.
 
-Modeled on [`Ar9av/obsidian-wiki`](https://github.com/Ar9av/obsidian-wiki) with [`obsidian-dataview`](https://github.com/blacksmithgu/obsidian-dataview) (see [[decisions/004-dataview-directory-lanes]]), this framework treats **plain Git-tracked Markdown briefs as the source of truth, directory placement as the release-train state, Obsidian Dataview as the live dashboard, and Agent Skills as the maintenance layer**:
+Modeled on [`Ar9av/obsidian-wiki`](https://github.com/Ar9av/obsidian-wiki) with [`obsidian-dataview`](https://github.com/blacksmithgu/obsidian-dataview) (see [ADR 004](../decisions/004-dataview-directory-lanes.md)), this framework treats **plain Git-tracked Markdown briefs as the source of truth, directory placement as the release-train state, Obsidian Dataview as the live dashboard, and Agent Skills as the maintenance layer**:
 - **Zero-bloat fresh sessions:** A new AI session boots from `AGENTS.md`, `hot.md`, each project's `PROJECT.md` and `TRAIN.md`, and active briefs under `projects/<name>/briefs/now/`.
 - **Conflict-free directory lanes:** Work moves across `briefs/{now,next,later,parked}/<change_id>.md` and `briefs/shipped/YYYY-MM/<change_id>.md` via `git mv` without renaming `<change_id>.md` or mutating any shared global Markdown file.
 - **Git stays the audit trail:** Full specs, diffs, and receipts live in `openspec/changes/archive/` and Git history. Shipped briefs carry compact frontmatter stamps (`shipped_date`, `shipped_commit`, `receipt_sha256`, `summary`) rendered automatically in `TRAIN.md` and `log.md`, alongside durable ADRs in `decisions/`.
@@ -139,5 +139,5 @@ The `release-train-supervisor` skill can invoke the same loop directly; the one-
 Product delivery stays in `projects/<repo>/`. Control-plane adaptations stay in `projects/wiki/`:
 
 - Record a process mistake as a lightweight observation brief in `projects/wiki/briefs/later/<change_id>.md` (`status: observation`). Do not edit a runbook from the observation itself.
-- Promote an observation to `next` or into [[runbooks/pitfalls]] only after an operator decision.
+- Promote an observation to `next` or into [Operational Pitfalls](../runbooks/pitfalls.md) only after an operator decision.
 - Recurring file mutations go through `scripts/wiki.mjs` (advisory lock, atomic replace, `git mv`) so parallel worktrees never collide on shared files.

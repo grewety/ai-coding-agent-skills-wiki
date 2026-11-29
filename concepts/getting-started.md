@@ -11,7 +11,7 @@ A practical starter guide for **humans and AI coding agents** adopting spec-driv
 
 ---
 
-## 1. What This Is & Where the Value Is
+## What This Is & Where the Value Is
 
 Ad-hoc AI coding breaks down in two places: **context evaporates between chat sessions**, and **humans become full-time babysitters** reviewing unverified diffs and copying status across ticket boards.
 
@@ -36,30 +36,55 @@ flowchart LR
   S3 --> S4["4. Ship & Archive (You: Finish)"]
 ```
 
-- **Deep-dive architecture & boundaries:** [[concepts/release-train-framework]] · [[decisions/004-dataview-directory-lanes]]
-- **3–4 turn prompting & brief craft:** [[concepts/operator-prompting-guide]] · [[GLOSSARY]]
-- **Supervisor monitoring & harness adapters:** [[runbooks/supervisor-dispatch]] · [[runbooks/adapters/README]]
+- **Deep-dive architecture & boundaries:** [Release Train Framework](release-train-framework.md) · [ADR 004 (Dataview Directory Lanes)](../decisions/004-dataview-directory-lanes.md)
+- **3–4 turn prompting & brief craft:** [Operator Prompting Guide](operator-prompting-guide.md) · [Glossary](../GLOSSARY.md)
+- **Supervisor monitoring & harness adapters:** [Supervisor Dispatch](../runbooks/supervisor-dispatch.md) · [Harness Adapters](../runbooks/adapters/README.md)
 
 ---
 
-## 2. Cross-Platform Prerequisites & OS Paths
+## Rule of Thumb: How the Separation Works
+
+Why are there **product repositories**, a **delivery wiki**, and **OS-local directories** instead of putting everything in one folder? Because each artifact has a different **versioning and trust lifecycle**. Route any file by asking one question:
+
+> **"If a developer or Driver checks out `<product-repo>` at commit `X` without this wiki—or modifies product behavior in a PR—must this file exist there and update in lockstep with commit `X`?"**
+
+```mermaid
+flowchart TD
+  Ask{"Must it update in the same Git commit as product code?"}
+  Ask -->|"Yes"| InRepo["1. Product Repo (Git-tracked with code)"]
+  Ask -->|"No — cross-project planning or control policy"| InWiki["2. Delivery Wiki (Git-tracked across repos)"]
+  Ask -->|"No — machine paths, secrets, or run artifacts"| InOS["3. Local Host Only (Gitignored / OS XDG or AppData)"]
+```
+
+| Layer | What Lives Here | What Never Lives Here |
+| :--- | :--- | :--- |
+| **1. Product Repository** (`<product-repo>`) | `openspec/specs/`, active `openspec/changes/<change_id>/`, `tasks.md` *(sole mutable task list)*, commit-coupled `docs/`, product `adr/`, and repo `AGENTS.md`. | A second wiki runtime, cross-repo roadmaps, or machine-local host paths. |
+| **2. Delivery Wiki** (`<wiki-repo>`) | 1-page pre-spec `projects/<slug>/briefs/` (`now / next / later / parked / shipped`), cross-project `decisions/`, `runbooks/`, `concepts/`, and `references/`. | Duplicate `tasks.md` checklists, code-coupled API docs, or local filesystem paths. |
+| **3. Local Host Only** (`_meta/local.md` + OS XDG / `AppData`) | Gitignored `_meta/local.md` checkout pointers, standalone reviewer `host-configs/*.json` (permanent), per-change verification records (**7-day post-ship TTL**), and scratch worktrees. | Anything that needs to be shared in Git or committed to a public repo. |
+
+- **Two-way pushback rule (heuristic, not blind dogma):** An AI agent must stop with a numbered Decision Card (`1` recommended per [Operator Voice](../_meta/voice.md)) **both** when a draft leaks code-coupled docs/tasks into the wiki **and** when forcing a two-repo split contradicts your actual intent (such as a single-repo research spike or a docs-only repo).
+- **Full details:** [Documentation Placement Rule of Thumb](release-train-framework.md#documentation-placement-rule-of-thumb-product-repo-vs-operational-wiki) · [ADR 005 (Standalone Config & 7-Day TTL)](../decisions/005-xdg-records-standalone-config-and-ttl.md).
+
+---
+
+## Cross-Platform Prerequisites & OS Paths
 
 You do **not** need external databases, servers, or full-rig automation on Day 1.
 
 | Requirement | Linux | macOS | Windows |
 | :--- | :--- | :--- | :--- |
 | **Runtime** | Node `22.20.0+`, Git | Node `22.20.0+`, Git | Node `22.20.0+`, Git for Windows (`core.longpaths=true`) |
-| **Core CLI & Skills** | OpenSpec CLI `2.1.1+` + `grewety/ai-coding-agent-skills` (`openspec-development` & `delivery-operations`) | Same | Same |
+| **Core CLI & Skills** | OpenSpec CLI `2.1.1+` + [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills) (`openspec-development` & `delivery-operations`) | Same | Same |
 | **Optional UI & GitHub** | Obsidian (`Dataview` plugin), `gh` CLI | Same | Same |
 | **Standalone Config** | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `%APPDATA%\openspec-delivery\<project>\` |
 | **Records & 7d TTL** | `~/.local/state/openspec-delivery/<project>/` (`$XDG_STATE_HOME`) | `~/.local/state/openspec-delivery/<project>/` (`$XDG_STATE_HOME`) | `%LOCALAPPDATA%\openspec-delivery\<project>\state\` |
 | **Scratch Worktrees** | `~/.cache/openspec-delivery/<project>/worktrees/` (`$XDG_CACHE_HOME`) | `~/.cache/openspec-delivery/<project>/worktrees/` (`$XDG_CACHE_HOME`) | `%LOCALAPPDATA%\openspec-delivery\<project>\cache\worktrees\` |
 
-> **Windows one-time Git setting:** Run `git config --global core.longpaths true` once so `<slug>-<26-char-ulid>` worktrees under `%LOCALAPPDATA%` never hit the 260-character Win32 path limit. Full path lifecycle details live in [[decisions/005-xdg-records-standalone-config-and-ttl]].
+> **Windows one-time Git setting:** Run `git config --global core.longpaths true` once so `<slug>-<26-char-ulid>` worktrees under `%LOCALAPPDATA%` never hit the 260-character Win32 path limit. Full path lifecycle details live in [ADR 005](../decisions/005-xdg-records-standalone-config-and-ttl.md).
 
 ---
 
-## 3. Let Your AI Agent Set Everything Up (Copy-Paste Prompts)
+## Let Your AI Agent Set Everything Up (Copy-Paste Prompts)
 
 Install the companion skills in your preferred coding host (Claude Code / Claude Desktop, Codex CLI, Antigravity, or Hermes), then paste the prompt for the stage you want. Start with **Stage 1** or jump straight to **Stage 2** for multiple repositories.
 
@@ -88,7 +113,7 @@ Use wiki-delivery-sync to set up a clean Obsidian Dataview delivery wiki at <PAT
 
 Follow these rules strictly:
 1. Preview all planned directories and files for both the wiki root and any target repositories, and wait for my confirmation before writing.
-2. Scaffold directory-based Dataview lanes (projects/<slug>/briefs/{now,next,later,parked,shipped/}), TRAIN.md, PROJECT.md, hot.md, index.md, log.md, GLOSSARY.md, _meta/voice.md, projects/wiki/, scripts/, and .githooks/pre-commit.
+2. Scaffold directory-based Dataview lanes (projects/<slug>/briefs/{now,next,later,parked,shipped/}), TRAIN.md, PROJECT.md, hot.md, index.md, log.md, GLOSSARY.md, _meta/voice.md, projects/wiki/, scripts/, and .githooks/pre-commit, using standard GitHub-compatible relative Markdown links for static pages.
 3. Verify _meta/local.md and .obsidian/ are gitignored and untracked BEFORE writing any local filesystem paths into _meta/local.md. Never place machine-local paths in tracked files.
 4. Enable git config core.hooksPath .githooks (and verify core.longpaths=true on Windows), then run wiki-check, doctor, and reconcile and show me the results.
 ```
@@ -103,13 +128,13 @@ Use openspec-delivery setup to discover my installed CLI coding agents, preview 
 
 ---
 
-## 4. Onboarding Guardrails (For the AI Agent Executing Setup)
+## Onboarding Guardrails (For the AI Agent Executing Setup)
 
-When an operator pastes a prompt from Section 3, the executing agent **must** enforce these invariants:
+When an operator pastes a prompt above, the executing agent **must** enforce these invariants:
 
 1. **Preview before mutating:** Inspect target paths first; refuse symlinks at owned control-plane paths and preserve any existing `AGENTS.md`, `.gitignore`, or vault notes via an explicit diff/preview before writing.
 2. **Verify `_meta/local.md` ignore status before storing local paths:** Confirm `git check-ignore --quiet -- _meta/local.md` succeeds and `git ls-files -- _meta/local.md` is empty on every root before writing host paths.
-3. **Keep commit-coupled docs in the product repo:** Product `docs/`, `adr/`, and `openspec/` belong inside `<PATH_TO_REPO>`; pre-spec `briefs/` and cross-project `decisions/`/`runbooks/` belong in `<PATH_TO_NEW_WIKI>`. Push back with a numbered Decision Card (`1` recommended per [[_meta/voice]]) if a setup request blurs that split or conflicts with a docs-only / prototype repo's intent.
+3. **Apply the separation rule of thumb actively:** Keep commit-coupled `docs/`, `adr/`, and `openspec/` inside `<PATH_TO_REPO>`, and pre-spec `briefs/` plus cross-project `decisions/`/`runbooks/` in `<PATH_TO_NEW_WIKI>`. Push back with a numbered Decision Card (`1` recommended per [Operator Voice](../_meta/voice.md)) if a setup request blurs that split or conflicts with a docs-only / prototype repo's intent.
 4. **Verify health before declaring setup complete:** Run these checks in the new vault and report actual readback:
    ```sh
    git config core.hooksPath .githooks
@@ -121,11 +146,11 @@ When an operator pastes a prompt from Section 3, the executing agent **must** en
 
 ---
 
-## 5. First Day After Setup (3 Commands)
+## First Day After Setup (3 Commands)
 
-1. **Open `<PATH_TO_NEW_WIKI>` in Obsidian** and enable the community **Dataview** plugin (start at `index.md` or `projects/<slug>/TRAIN.md`).
+1. **Open `<PATH_TO_NEW_WIKI>` in Obsidian** and enable the community **Dataview** plugin (start at `index.md` or `projects/<slug>/TRAIN.md`), or browse the vault directly on GitHub.
 2. **Mint your first 1-page Change Brief** (mint `<slug>-<ulid>` once; never rename across lanes):
    ```sh
    node scripts/wiki.mjs brief-new --project <slug> --slug first-feature --title "First feature" --lane next
    ```
-3. **Start any fresh Supervisor session** by pasting the single resume line at the top of `projects/<slug>/TRAIN.md`—see [[concepts/operator-prompting-guide]] for the 2-touch reply vocabulary (`approve and run`, `finish`).
+3. **Start any fresh Supervisor session** by pasting the single resume line at the top of `projects/<slug>/TRAIN.md`—see [Operator Prompting Guide](operator-prompting-guide.md) for the 2-touch reply vocabulary (`approve and run`, `finish`).

@@ -6,17 +6,17 @@ updated: 2026-11-29
 
 # Harness Adapters
 
-`AGENTS.md` and [[runbooks/supervisor-dispatch]] name the duty. The file for the active harness names the command.
+`AGENTS.md` and [Supervisor Dispatch](../supervisor-dispatch.md) name the duty. The file for the active harness names the command.
 
 Read the supervisor adapter and, when the Driver sits in a separate pane host, the pane adapter before the first dispatch. If the harness has no file here, stop and add one. Do not invent flags.
 
 ## Adapter Sheets
 
-- [[runbooks/adapters/antigravity]] — Supervisor timer for the harness whose one-shot tool is `schedule`
-- [[runbooks/adapters/herdr]] — Pane host used with that Supervisor
-- [[runbooks/adapters/grok]] — Supervisor timer for Grok Build
-- [[runbooks/adapters/codex]] — Driver CLI ergonomics for Codex (`--approve-for-me`, `$` skills, Auto-review rules, sandbox gotchas)
-- [[runbooks/adapters/hermes]] — Profile separation (`-p <profile>`), governance overrides, and Direct-CLI vs. `irigate` review boundaries
+- [Antigravity](antigravity.md) — Supervisor timer for the harness whose one-shot tool is `schedule`
+- [Herdr](herdr.md) — Pane host used with that Supervisor
+- [Grok Build](grok.md) — Supervisor timer for Grok Build
+- [Codex CLI](codex.md) — Driver CLI ergonomics for Codex (`--approve-for-me`, `$` skills, Auto-review rules, sandbox gotchas)
+- [Hermes](hermes.md) — Profile separation (`-p <profile>`), governance overrides, and Direct-CLI vs. `irigate` review boundaries
 
 ## Host Capability Tiers
 
@@ -28,11 +28,11 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 
 | Harness | Tier | Role | Reactive one-shot timer | Pane control | Auto-approve | Lifecycle hooks (`SessionStart`) | Adapter |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Antigravity** | Tier 1 | Supervisor | Native `schedule` | Via [[runbooks/adapters/herdr]] | Host-managed | None (use `TRAIN.md` resume line) | [[runbooks/adapters/antigravity]] |
-| **Grok Build** | Tier 2 | Supervisor | Sleep `monitor` wrapper (`ACTION_REQUIRED: driver check`) | Via [[runbooks/adapters/herdr]] | Host-managed | None (use `TRAIN.md` resume line) | [[runbooks/adapters/grok]] |
-| **Codex CLI** | Tier 2 | Driver | None (driven by Supervisor) | Hosted in [[runbooks/adapters/herdr]] or standalone | `--approve-for-me` (Auto-review) | None (use `TRAIN.md` resume line) | [[runbooks/adapters/codex]] |
-| **Herdr** | Tier 2 | Pane host | None (paired with Supervisor) | Native `herdr tab` / `herdr pane` CLI | N/A (terminal host) | N/A | [[runbooks/adapters/herdr]] |
-| **Hermes** | Tier 2 | Interactive / executor / standalone `irigate` review | Unverified (manual `TRAIN.md` resume) | Hosted in [[runbooks/adapters/herdr]] or standalone | `--yolo` / `--accept-hooks` (profile-scoped) | Shell hooks (`hermes hooks`; unverified with recap) | [[runbooks/adapters/hermes]] |
+| **Antigravity** | Tier 1 | Supervisor | Native `schedule` | Via [Herdr](herdr.md) | Host-managed | None (use `TRAIN.md` resume line) | [antigravity.md](antigravity.md) |
+| **Grok Build** | Tier 2 | Supervisor | Sleep `monitor` wrapper (`ACTION_REQUIRED: driver check`) | Via [Herdr](herdr.md) | Host-managed | None (use `TRAIN.md` resume line) | [grok.md](grok.md) |
+| **Codex CLI** | Tier 2 | Driver | None (driven by Supervisor) | Hosted in [Herdr](herdr.md) or standalone | `--approve-for-me` (Auto-review) | None (use `TRAIN.md` resume line) | [codex.md](codex.md) |
+| **Herdr** | Tier 2 | Pane host | None (paired with Supervisor) | Native `herdr tab` / `herdr pane` CLI | N/A (terminal host) | N/A | [herdr.md](herdr.md) |
+| **Hermes** | Tier 2 | Interactive / executor / standalone `irigate` review | Unverified (manual `TRAIN.md` resume) | Hosted in [Herdr](herdr.md) or standalone | `--yolo` / `--accept-hooks` (profile-scoped) | Shell hooks (`hermes hooks`; unverified with recap) | [hermes.md](hermes.md) |
 | **Claude Code** | Tier 3 | Unadapted candidate | No native one-shot tool documented | External pane host required | Host permission modes (unadapted) | Native `SessionStart` hook (compatible with `session-start-recap.sh`) | Add before use |
 
 ## Optional `SessionStart` Recap Hook (Zero-Daemon)

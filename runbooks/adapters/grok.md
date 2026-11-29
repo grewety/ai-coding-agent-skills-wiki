@@ -13,7 +13,7 @@ Grok Build has no one-shot `schedule` tool. `scheduler_create` repeats on an int
    - Multi-packet review, implementation, or a PR fix: 300–360 seconds.
 2. When that line arrives, read the Driver pane, run `node scripts/wiki.mjs reconcile`, and either stop or start the next sleep monitor.
 3. Kill the monitor on a governance stop or on terminal completion. Do not leave the sleeper running.
-4. Read a Herdr pane with [[runbooks/adapters/herdr]]. Do not pass Herdr flags to a Grok tool.
+4. Read a Herdr pane with [Herdr](herdr.md). Do not pass Herdr flags to a Grok tool.
 
 ## Capabilities
 
@@ -21,4 +21,4 @@ Grok Build has no one-shot `schedule` tool. `scheduler_create` repeats on an int
 | :--- | :--- |
 | Role | Supervisor |
 | Reactive timer | Sleep `monitor` script (`ACTION_REQUIRED: driver check`) |
-| Pane control | Via [[runbooks/adapters/herdr]] |
+| Pane control | Via [Herdr](herdr.md) |

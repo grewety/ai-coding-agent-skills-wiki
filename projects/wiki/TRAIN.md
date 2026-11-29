@@ -9,7 +9,7 @@ updated: 2026-11-28
 > [!tip] Resume Supervisor
 > Act as Supervisor for projects/wiki per AGENTS.md. Reconcile live state, resume monitoring if work is in flight, or present the next Decision Card.
 
-Adapt the control plane here. Product delivery stays on [[projects/ai-coding-agent-skills/TRAIN]]. Process observations start as lightweight briefs in `briefs/later/` (`status: observation`) and are promoted to `next` only after an operator decision. Terminal view: `node scripts/wiki.mjs view --project wiki`.
+Adapt the control plane here. Product delivery stays on [ai-coding-agent-skills TRAIN](../ai-coding-agent-skills/TRAIN.md). Process observations start as lightweight briefs in `briefs/later/` (`status: observation`) and are promoted to `next` only after an operator decision. Terminal view: `node scripts/wiki.mjs view --project wiki`.
 
 ## Now (In Flight)
 

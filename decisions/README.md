@@ -6,7 +6,7 @@ updated: 2026-11-28
 
 # Architecture Decisions
 
-Durable architectural choices for the delivery control plane. Settled architectural "no"s live in [[decisions/out-of-scope/README]].
+Durable architectural choices for the delivery control plane. Settled architectural "no"s live in [Out of Scope](out-of-scope/README.md).
 
 ## 3-Part ADR Gate
 
@@ -22,7 +22,7 @@ If a change fails any of the three checks, record it in the brief or a monthly `
 
 *(Retired numbers `002` and `003` were superseded by ADR 004 and remain in Git history.)*
 
-- [[decisions/001-direct-cli-reviewer-simplification]] — Pivot from Tier A/B OS containment to a single Direct-CLI Independent Reviewer
-- [[decisions/004-dataview-directory-lanes]] — Zero-conflict directory-based lanes, brief-owned live state, `YYYY-MM/` archives/logs, and Obsidian Dataview dashboards
-- [[decisions/005-xdg-records-standalone-config-and-ttl]] — XDG separation for standalone project config, per-change verification records with 7-day TTL, and ephemeral worktrees
-- [[decisions/out-of-scope/README]] — Settled architectural "no"s and revisit triggers
+- [ADR 001 — Direct-CLI Reviewer Simplification](001-direct-cli-reviewer-simplification.md) — Pivot from Tier A/B OS containment to a single Direct-CLI Independent Reviewer
+- [ADR 004 — Dataview Directory Lanes](004-dataview-directory-lanes.md) — Zero-conflict directory-based lanes, brief-owned live state, `YYYY-MM/` archives/logs, and Obsidian Dataview dashboards
+- [ADR 005 — XDG Records, Standalone Config & 7-Day TTL](005-xdg-records-standalone-config-and-ttl.md) — XDG separation for standalone project config, per-change verification records with 7-day TTL, and ephemeral worktrees
+- [Out of Scope](out-of-scope/README.md) — Settled architectural "no"s and revisit triggers
