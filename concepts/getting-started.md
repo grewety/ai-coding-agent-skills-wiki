@@ -1,0 +1,131 @@
+---
+title: Getting Started — Multi-Project Setup & Agent Onboarding
+type: concept
+tags: [getting-started, onboarding, setup, cross-platform, release-train]
+updated: 2026-11-29
+---
+
+# Getting Started — Multi-Project Setup & Agent Onboarding
+
+A practical starter guide for **humans and AI coding agents** adopting spec-driven OpenSpec delivery and an Obsidian release-train wiki across a new set of projects on **Linux, macOS, or Windows**.
+
+---
+
+## 1. What This Is & Where the Value Is
+
+Ad-hoc AI coding breaks down in two places: **context evaporates between chat sessions**, and **humans become full-time babysitters** reviewing unverified diffs and copying status across ticket boards.
+
+This approach pairs two lightweight, Git-native layers that you can adopt one step at a time:
+
+- **In each product repository (`OpenSpec + Companion Skills`):** Specifications and `tasks.md` stay in Git next to the code. An isolated **Driver** worktree plans, implements, runs deterministic gates, and passes an **independent read-only AI review** before you inspect a PR—reducing routine delivery to **2 human decisions per change** (`Approve & Run` and `Finish`).
+- **Across your repositories (`Markdown Delivery Wiki`):** A Git-tracked Obsidian vault replaces Jira/Linear. Self-contained 1-page **Briefs** move across directory lanes (`now / next / later / parked / shipped/YYYY-MM`), Obsidian Dataview renders live dashboards with **zero merge conflicts**, and a **Supervisor** session resumes any project from a single line.
+
+```mermaid
+flowchart LR
+  Op["You (Operator)"] -->|"Intent + 2 Decisions"| Sup["Supervisor + Delivery Wiki (Obsidian)"]
+  Sup -->|"Dispatches & Monitors"| RepoA["Driver Worktree (Project A)"]
+  Sup -->|"Dispatches & Monitors"| RepoB["Driver Worktree (Project B)"]
+  RepoA -->|"Independent Check"| Rev["Read-Only Reviewer CLI"]
+  RepoB -->|"Independent Check"| Rev
+```
+
+```mermaid
+flowchart LR
+  S1["1. 1-Page Brief"] --> S2["2. Plan Freeze (You: Approve & Run)"]
+  S2 --> S3["3. Auto Build, Gates & Independent Review"]
+  S3 --> S4["4. Ship & Archive (You: Finish)"]
+```
+
+- **Deep-dive architecture & boundaries:** [[concepts/release-train-framework]] · [[decisions/004-dataview-directory-lanes]]
+- **3–4 turn prompting & brief craft:** [[concepts/operator-prompting-guide]] · [[GLOSSARY]]
+- **Supervisor monitoring & harness adapters:** [[runbooks/supervisor-dispatch]] · [[runbooks/adapters/README]]
+
+---
+
+## 2. Cross-Platform Prerequisites & OS Paths
+
+You do **not** need external databases, servers, or full-rig automation on Day 1.
+
+| Requirement | Linux | macOS | Windows |
+| :--- | :--- | :--- | :--- |
+| **Runtime** | Node `22.20.0+`, Git | Node `22.20.0+`, Git | Node `22.20.0+`, Git for Windows (`core.longpaths=true`) |
+| **Core CLI & Skills** | OpenSpec CLI `2.1.1+` + `grewety/ai-coding-agent-skills` (`openspec-development` & `delivery-operations`) | Same | Same |
+| **Optional UI & GitHub** | Obsidian (`Dataview` plugin), `gh` CLI | Same | Same |
+| **Standalone Config** | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `%APPDATA%\openspec-delivery\<project>\` |
+| **Records & 7d TTL** | `~/.local/state/openspec-delivery/<project>/` (`$XDG_STATE_HOME`) | `~/.local/state/openspec-delivery/<project>/` (`$XDG_STATE_HOME`) | `%LOCALAPPDATA%\openspec-delivery\<project>\state\` |
+| **Scratch Worktrees** | `~/.cache/openspec-delivery/<project>/worktrees/` (`$XDG_CACHE_HOME`) | `~/.cache/openspec-delivery/<project>/worktrees/` (`$XDG_CACHE_HOME`) | `%LOCALAPPDATA%\openspec-delivery\<project>\cache\worktrees\` |
+
+> **Windows one-time Git setting:** Run `git config --global core.longpaths true` once so `<slug>-<26-char-ulid>` worktrees under `%LOCALAPPDATA%` never hit the 260-character Win32 path limit. Full path lifecycle details live in [[decisions/005-xdg-records-standalone-config-and-ttl]].
+
+---
+
+## 3. Let Your AI Agent Set Everything Up (Copy-Paste Prompts)
+
+Install the companion skills in your preferred coding host (Claude Code / Claude Desktop, Codex CLI, Antigravity, or Hermes), then paste the prompt for the stage you want. Start with **Stage 1** or jump straight to **Stage 2** for multiple repositories.
+
+```mermaid
+flowchart TD
+  T1["Stage 1: Single Repo OpenSpec Setup (5 min)"] --> T2["Stage 2: Multi-Project Delivery Wiki (+5 min)"]
+  T2 --> T3["Stage 3: Optional Independent Reviewer & Harness Rig"]
+```
+
+### Stage 1 — Enable OpenSpec Delivery in a Single Repository (5 min)
+
+Use this when trying the workflow on one repository before creating a cross-project wiki:
+
+```text
+Use openspec-delivery to check my local prerequisites (Node 22.20+, Git, OpenSpec CLI, and Windows core.longpaths if on Windows) and prepare <PATH_TO_REPO> for Goal-First OpenSpec delivery. Inspect existing files first and show me a preview of any openspec/ initialization or AGENTS.md additions before writing anything.
+```
+
+### Stage 2 — Create a Multi-Project Delivery Wiki Vault (+5 min)
+
+Use this to set up a clean Obsidian Dataview control plane steering one or more repositories (never fork a populated project wiki—scaffold a fresh vault instead):
+
+```text
+Use wiki-delivery-sync to set up a clean Obsidian Dataview delivery wiki at <PATH_TO_NEW_WIKI> for these repositories:
+- <PROJECT_1_SLUG>: <PATH_TO_REPO_1> (GitHub: <OWNER/REPO_1>)
+- <PROJECT_2_SLUG>: <PATH_TO_REPO_2> (GitHub: <OWNER/REPO_2>)
+
+Follow these rules strictly:
+1. Preview all planned directories and files for both the wiki root and any target repositories, and wait for my confirmation before writing.
+2. Scaffold directory-based Dataview lanes (projects/<slug>/briefs/{now,next,later,parked,shipped/}), TRAIN.md, PROJECT.md, hot.md, index.md, log.md, GLOSSARY.md, _meta/voice.md, projects/wiki/, scripts/, and .githooks/pre-commit.
+3. Verify _meta/local.md and .obsidian/ are gitignored and untracked BEFORE writing any local filesystem paths into _meta/local.md. Never place machine-local paths in tracked files.
+4. Enable git config core.hooksPath .githooks (and verify core.longpaths=true on Windows), then run wiki-check, doctor, and reconcile and show me the results.
+```
+
+### Stage 3 — Add an Independent AI Reviewer & Low-Touch Supervision (Optional)
+
+Once Stages 1–2 work, add an automatic read-only reviewer (`claude`, `codex`, or `grok`) so routine implementation cycles self-verify before interrupting you:
+
+```text
+Use openspec-delivery setup to discover my installed CLI coding agents, preview a standalone Direct-CLI reviewer configuration for <PROJECT_SLUG> using <claude|codex|grok> in my OS config directory (outside the Git worktree and outside ephemeral verification records), and run a read-only --probe check after I confirm.
+```
+
+---
+
+## 4. Onboarding Guardrails (For the AI Agent Executing Setup)
+
+When an operator pastes a prompt from Section 3, the executing agent **must** enforce these invariants:
+
+1. **Preview before mutating:** Inspect target paths first; refuse symlinks at owned control-plane paths and preserve any existing `AGENTS.md`, `.gitignore`, or vault notes via an explicit diff/preview before writing.
+2. **Verify `_meta/local.md` ignore status before storing local paths:** Confirm `git check-ignore --quiet -- _meta/local.md` succeeds and `git ls-files -- _meta/local.md` is empty on every root before writing host paths.
+3. **Keep commit-coupled docs in the product repo:** Product `docs/`, `adr/`, and `openspec/` belong inside `<PATH_TO_REPO>`; pre-spec `briefs/` and cross-project `decisions/`/`runbooks/` belong in `<PATH_TO_NEW_WIKI>`. Push back with a numbered Decision Card (`1` recommended per [[_meta/voice]]) if a setup request blurs that split or conflicts with a docs-only / prototype repo's intent.
+4. **Verify health before declaring setup complete:** Run these checks in the new vault and report actual readback:
+   ```sh
+   git config core.hooksPath .githooks
+   node scripts/wiki-check.mjs
+   node scripts/wiki.mjs doctor
+   node scripts/wiki.mjs reconcile
+   node scripts/wiki.mjs view
+   ```
+
+---
+
+## 5. First Day After Setup (3 Commands)
+
+1. **Open `<PATH_TO_NEW_WIKI>` in Obsidian** and enable the community **Dataview** plugin (start at `index.md` or `projects/<slug>/TRAIN.md`).
+2. **Mint your first 1-page Change Brief** (mint `<slug>-<ulid>` once; never rename across lanes):
+   ```sh
+   node scripts/wiki.mjs brief-new --project <slug> --slug first-feature --title "First feature" --lane next
+   ```
+3. **Start any fresh Supervisor session** by pasting the single resume line at the top of `projects/<slug>/TRAIN.md`—see [[concepts/operator-prompting-guide]] for the 2-touch reply vocabulary (`approve and run`, `finish`).

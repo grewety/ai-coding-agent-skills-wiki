@@ -1,7 +1,7 @@
 ---
 title: Master Index
 type: index
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Master Index
@@ -9,6 +9,7 @@ updated: 2026-11-28
 Global navigation for this vault. Active and shipped briefs are collected dynamically via [Obsidian Dataview](https://github.com/blacksmithgu/obsidian-dataview) (or `node scripts/wiki.mjs view` in a terminal) so parallel worktrees never collide on this file.
 
 ## Control Plane
+- [[concepts/getting-started]] — Starter setup guide, basic architecture visuals, and copy-paste AI onboarding prompts (Linux, macOS, Windows)
 - [[GLOSSARY]] — Canonical control-plane vocabulary and `_Avoid_` synonym list
 - [[concepts/release-train-framework]] — Harness-neutral release-train guide
 - [[concepts/operator-prompting-guide]] — Short intent-first prompting, brief-writing craft, and escalation mental model
