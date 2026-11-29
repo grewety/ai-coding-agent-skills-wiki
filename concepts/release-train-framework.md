@@ -2,7 +2,7 @@
 title: Release Train Operational Framework
 type: concept
 tags: [framework, release-train, supervisor, obsidian-wiki]
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Release Train Operational Framework
@@ -98,6 +98,25 @@ flowchart LR
 - **Brief-owned live state:** Per-change live state lives only in `briefs/now/<change_id>.md`. Terminal and CI viewers use `node scripts/wiki.mjs view`.
 
 **Public-repo safety rule:** The wiki repository is public. Machine-local paths, local worker homes, and private host configs live only in gitignored `_meta/local.md`. Tracked files use portable placeholders (`$REPO_ROOT`, `$RECORDS_ROOT`). `node scripts/wiki-check.mjs` fails the commit when a tracked file breaks that rule.
+
+### Documentation Placement Rule of Thumb (Product Repo vs. Operational Wiki)
+
+Do not embed a second wiki runtime inside a product repository, and do not store code-coupled product documentation inside this operational vault. Route partially structured documentation by **versioning lifecycle** using one question:
+
+> **"If a developer or Driver checks out `<product-repo>` at commit `X` in an isolated worktree without this wiki, or changes product behavior in a PR, does this document need to exist there and update in lockstep with commit `X`?"**
+
+- **Yes → Keep it inside `<product-repo>`** as plain Markdown/Mermaid synchronized in the same PR before `finish`:
+  - `openspec/specs/` & `openspec/changes/<change_id>/` — executable behavioral contracts, active deltas, design, and `tasks.md`.
+  - `docs/` & `<domain>/reference/` — human domain walkthroughs, architecture primers, operational guides, coverage matrices, and technical contracts.
+  - `adr/` & root `AGENTS.md` — immutable product architecture decisions and self-contained contributor/verification rules.
+- **No → Keep it in this external operational wiki:**
+  - `projects/<repo>/briefs/{later,next,now}/` — pre-spec shaping, rough feature ideas, and in-flight release-train state (once shipped, durable product explanations graduate into `<product-repo>/docs/` and the brief retires untouched to `briefs/shipped/YYYY-MM/`).
+  - `references/`, `concepts/`, `decisions/`, `runbooks/`, & `logs/YYYY-MM/` — point-in-time ecosystem evaluations, cross-project syntheses, control-plane ADRs, Supervisor runbooks, and non-release activity notes.
+
+**Agent Pushback Rule (Boundary Drift & Intent Mismatch):**
+Treat this split as an active heuristic, not silent dogma. An AI coding agent must push back explicitly and present a numbered **Decision Card** (naming the concrete coupling or ceremony risk) in **both** directions:
+1. **Boundary drift:** When an operator prompt or Driver draft puts commit-coupled product docs, behavioral rules, or repo policies into the operational wiki—or embeds operational wiki machinery inside a product repo.
+2. **Rule-vs.-intent mismatch:** When applying this default two-root split mechanically **does not fit the operator's actual intent** (for example, a single-repo research/concept lab, a docs-only repository, or an exploratory cross-repo spike where creating `docs/` or `openspec/` premature structure adds pure friction). Surface the trade-off and let the operator choose the exception deliberately rather than silently misfiling notes or forcing an unhelpful layout.
 
 ---
 
