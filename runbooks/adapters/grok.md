@@ -1,24 +1,33 @@
 ---
 title: Grok Build Adapter
 type: runbook
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 # Grok Build Adapter
 
 Grok Build has no one-shot `schedule` tool. `scheduler_create` repeats on an interval and skips a run when the previous one is still going, so it is the wrong tool for this chain.
 
-1. In the same turn as the launch or unblock, start a `monitor` whose script sleeps for the interval and then prints one line: `ACTION_REQUIRED: driver check`.
-   - Proposal, freeze, one-packet review, or PR checks: 180–240 seconds.
-   - Multi-packet review, implementation, or a PR fix: 300–360 seconds.
-2. When that line arrives, read the Driver pane, run `node scripts/wiki.mjs reconcile`, and either stop or start the next sleep monitor.
-3. Kill the monitor on a governance stop or on terminal completion. Do not leave the sleeper running.
-4. Read a Herdr pane with [Herdr](herdr.md). Do not pass Herdr flags to a Grok tool.
+1. In the same turn as the launch or unblock, start a `monitor` whose script uses [Herdr](herdr.md) `herdr agent wait --timeout` as a fast-wakeup accelerator when the Driver is a recognized foreground Herdr agent, falling back to `sleep` for plain-terminal / unsupported Drivers, and then prints `ACTION_REQUIRED: driver check`:
+   - Proposal, freeze, one-packet review, or PR checks: `180–240` seconds (`180000–240000` ms).
+   - Multi-packet review, implementation, or a PR fix: `300–360` seconds (`300000–360000` ms).
+   ```sh
+   if herdr agent get <pane_id> >/dev/null 2>&1; then
+     herdr agent wait <pane_id> --timeout 240000 >/dev/null 2>&1 || true
+   else
+     sleep 240
+   fi
+   echo "ACTION_REQUIRED: driver check"
+   ```
+   (Skip the `herdr agent wait` branch and use `sleep` directly if the Driver is `agy` or `grok` running detached background tasks.)
+2. When `ACTION_REQUIRED: driver check` arrives, read `$RECORDS_ROOT/<change_id>/driver-handover.json` first (falling back to [Herdr](herdr.md) `herdr pane read`), run `node scripts/wiki.mjs reconcile`, and either stop or start the next monitor.
+3. Kill the monitor on a governance stop or on terminal completion. Do not leave the waiter/sleeper running.
+4. Control panes with [Herdr](herdr.md) or [Orca](orca.md). Do not pass Herdr or Orca flags to a Grok tool.
 
 ## Capabilities
 
 | Capability | Support |
 | :--- | :--- |
 | Role | Supervisor |
-| Reactive timer | Sleep `monitor` script (`ACTION_REQUIRED: driver check`) |
-| Pane control | Via [Herdr](herdr.md) |
+| Reactive timer | `monitor` wrapper (`herdr agent wait --timeout` fast path + `sleep` fallback → `ACTION_REQUIRED: driver check`) |
+| Pane control | Via [Herdr](herdr.md) or [Orca](orca.md) |

@@ -1,23 +1,35 @@
 ---
 title: Herdr Adapter
 type: runbook
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Herdr Adapter
 
-Pane host for a Driver session. Pair it with the Supervisor harness adapter.
+Pane and agent host for a Driver session (`herdr 0.9.5+`, requires `HERDR_ENV=1`). Pair it with the Supervisor harness adapter.
 
-1. `herdr pane run <pane_id> '<cmd>'` takes a positional pane id and no `--` before the command.
-2. Wait `sleep 1` after `herdr tab create`. Source the SSH agent environment from `_meta/local.md` and any env-secret file with `set -a; source …; set +a`. Inside double quotes, escape a skill command as `\$openspec-...`, and put `--` before the prompt. Then run `herdr pane read <pane_id>` and confirm the TUI launched.
-3. Once the change worktree exists, launch execution and `finish` in a fresh tab rooted in that worktree, with the records root and the repo root added as extra directories. Close idle tabs from completed phases.
-4. On each wakeup, read `$RECORDS_ROOT/<change_id>/driver-handover.json` first per [Supervisor Dispatch](../supervisor-dispatch.md#6-driver-handover-file-contract). Fall back to `herdr pane read <pane_id>` only when the handover file is missing, malformed, or `updated_at` is stale (or to verify pane liveness). Always cross-check `git --no-optional-locks -C "$WT" status -sb` and `gh pr view`.
-5. When relaying an operator decision, write `$RECORDS_ROOT/<change_id>/supervisor-decision.json` atomically and send only a 1-line trigger (`< 900` chars) via `herdr pane send-text` + `herdr pane send-keys <pane_id> enter` to avoid bracketed-paste Enter swallowing; confirm `• Working` via `herdr pane read <pane_id>`.
+1. **Check agent support before relying on `herdr agent *` ([Herdr Agents Docs](https://herdr.dev/tui/docs/agents/)):**
+   - Confirm Herdr recognizes the Driver with `herdr agent get <pane_id>` (and check `herdr integration status` when needed).
+   - **Integration boundaries:** `omp` and `mastracode` have **no** screen fallback—their state requires `herdr integration install omp|mastracode`. For `codex`, `claude`, `hermes`, `grok`, `antigravity-cli`, `cursor`, `copilot`, `devin`, `droid`, `qodercli`, `qwen`, and `letta`, `herdr integration install <target>` adds resumable session identity (using `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `HERMES_HOME`, etc. when set) while `working`/`idle`/`blocked` comes from Herdr's screen/OSC manifests.
+   - **Wrappers, nested `tmux`, and detached jobs:** Prefix host sandbox wrappers with `HERDR_AGENT=<kind>` so process detection is not masked, skip nested `tmux` inside Herdr (`HERDR_ENV != 1`), and do **not** rely on `herdr agent wait` for `agy` or `grok` Drivers whose background tasks outlive prompt `idle`. Unrecognized CLIs run normally as **plain terminals** (pane commands only).
+2. **Launch in a dedicated worktree tab:**
+   - Wait `sleep 1` after `herdr tab create`. Source the SSH agent environment from `_meta/local.md` and any env-secret file with `set -a; source …; set +a`. Once the change worktree exists, launch execution and `finish` in a fresh tab rooted in that worktree, with the records root and the repo root added as extra directories, and close idle tabs from completed phases.
+   - **Supported agent:** At an interactive shell prompt, prefer `herdr agent start <name> --kind <kind> --pane <pane_id> -- <agent-args...>` (waits up to 30s for interactive readiness).
+   - **Plain-terminal fallback:** Use `herdr pane run <pane_id> '<cmd>'` (positional pane id, no `--` before `<cmd>`; escape skill commands inside double quotes as `\$openspec-...` and put `--` before the prompt), then confirm startup with `herdr pane read <pane_id>`.
+3. **Relay prompts & operator decisions (`<= 650`-char 1-line trigger):**
+   - Write `$RECORDS_ROOT/<change_id>/supervisor-decision.json` (plus any detailed instruction file) atomically first per [Supervisor Dispatch](../supervisor-dispatch.md#6-driver-handover-file-contract).
+   - **Supported agent:** Submit the `<= 650`-char 1-line grant/trigger with `herdr agent prompt <pane_or_name> "<trigger>"`—honors live bracketed-paste mode, appends encoded `Enter`, and fails closed with `agent_blocked` before sending bytes if an approval/question dialog is active.
+   - **Plain-terminal fallback:** Use `herdr pane send-text` + `sleep 1` + `herdr pane send-keys <pane_id> enter`, and confirm `• Working` via `herdr pane read <pane_id>`.
+4. **Fast-wakeup status wait + mandatory timeout floor:**
+   - When `herdr agent get <pane_id>` confirms a supported foreground Driver (not `agy`/`grok` running detached jobs), block on `herdr agent wait <pane_or_name> --timeout <ms>` using the phase check window (`180000–240000` ms for fast phases; `300000–360000` ms for implementation or multi-packet review). **Never omit `--timeout`.**
+   - For unsupported plain-terminal Drivers, skip `herdr agent wait` and rely directly on the Supervisor's `180–360s` timeout floor.
+5. **Verify on wakeup (guard false-idle fallback):**
+   - Read `$RECORDS_ROOT/<change_id>/driver-handover.json` first. Fall back to `herdr pane read <pane_id>` (and `herdr agent explain <pane_id> --json` when checking `default_known_agent_idle_fallback`, since unrecognized approval dialogs fall back to `idle` on screen-manifest agents) whenever the handover file is missing, malformed, or stale, and before sending new input to an unexpected `idle` stop. Always cross-check `git --no-optional-locks -C "$WT" status -sb` and `gh pr view`. Never resend a prompt solely because a wait timed out.
 
 ## Capabilities
 
 | Capability | Support |
 | :--- | :--- |
-| Role | Pane host |
-| Reactive timer | None (paired with Supervisor adapter) |
-| Pane control | Native `herdr tab` / `herdr pane` CLI |
+| Role | Pane & agent host |
+| Reactive timer | Fast-wakeup `herdr agent wait --timeout` for supported agents (paired with Supervisor timeout floor) |
+| Pane control | Native `herdr tab` / `herdr pane` / `herdr agent` CLI |
