@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { renameWithRetry, resumeLine, sha256Hex } from "./lib.mjs";
 import { checkVault, MAX_MARKDOWN_BYTES } from "./wiki-check.mjs";
-import { doctor, extractPath } from "./wiki.mjs";
+import { doctor, extractPath, overlapCheck } from "./wiki.mjs";
 
 const wiki = path.resolve("scripts/wiki.mjs");
 const wikiCheck = path.resolve("scripts/wiki-check.mjs");
@@ -708,5 +708,305 @@ test("wiki-check validates GitHub-compatible relative Markdown links, anchors, o
   const bad = rules(checkVault(root));
   assert.ok(bad.includes("markdown-anchor"));
   assert.ok(bad.includes("markdown-link"));
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("reconcile and doctor support 2+ concurrent briefs/now with linked git worktrees and orphan detection", () => {
+  const root = vault();
+  const repo = mkdtempSync(path.join(tmpdir(), "multi-wt-repo-"));
+  const wtA = mkdtempSync(path.join(tmpdir(), "wt-a-"));
+  const wtB = mkdtempSync(path.join(tmpdir(), "wt-b-"));
+  rmSync(wtA, { recursive: true, force: true });
+  rmSync(wtB, { recursive: true, force: true });
+
+  run("git", ["init"], repo);
+  run("git", ["config", "user.email", "t@example.com"], repo);
+  run("git", ["config", "user.name", "Test"], repo);
+  writeFileSync(path.join(repo, "README.md"), "base\n");
+  run("git", ["add", "README.md"], repo);
+  run("git", ["commit", "-m", "base"], repo);
+
+  const idA = "alpha-feature-0123456789abcdefghjkmnpqrs";
+  const idB = "bravo-feature-0123456789abcdefghjkmnpqrt";
+  run("git", ["worktree", "add", "-b", `change/${idA}`, wtA], repo);
+  run("git", ["worktree", "add", "-b", `change/${idB}`, wtB], repo);
+
+  writeFileSync(path.join(wtA, "alpha.txt"), "alpha\n");
+  run("git", ["add", "alpha.txt"], wtA);
+  run("git", ["commit", "-m", "alpha freeze"], wtA);
+  const shaA = run("git", ["rev-parse", "HEAD"], wtA).trim();
+
+  writeFileSync(path.join(wtB, "bravo.txt"), "bravo\n");
+  run("git", ["add", "bravo.txt"], wtB);
+  run("git", ["commit", "-m", "bravo freeze"], wtB);
+  const shaB = run("git", ["rev-parse", "HEAD"], wtB).trim();
+
+  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/demo\n---\n\n# Demo\n");
+  mkdirSync(path.join(root, "_meta"));
+  // Auto-discovery via git worktree list --porcelain works even with no Active Worktree lines,
+  // and doctor validates multiple explicit Active Worktree bindings when present.
+  writeFileSync(
+    path.join(root, "_meta", "local.md"),
+    [
+      `- **Target Repository (\`$REPO_ROOT\`):** \`${repo}\``,
+      `- **Active Worktree 1:** \`${wtA}\``,
+      `- **Active Worktree 2:** \`${wtB}\``,
+      "",
+    ].join("\n"),
+  );
+
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`),
+    [
+      "---",
+      "title: Alpha",
+      "type: brief",
+      "project: demo",
+      "slug: alpha-feature",
+      `change_id: ${idA}`,
+      "github_issue: 101",
+      "prs: null",
+      `worktree_head: ${shaA}`,
+      "lane: now",
+      "status: active",
+      "updated: 2026-11-29",
+      "---",
+      "",
+      "# Alpha",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "now", `${idB}.md`),
+    [
+      "---",
+      "title: Bravo",
+      "type: brief",
+      "project: demo",
+      "slug: bravo-feature",
+      `change_id: ${idB}`,
+      "github_issue: 102",
+      "prs: null",
+      `worktree_head: ${shaB}`,
+      "lane: now",
+      "status: active",
+      "updated: 2026-11-29",
+      "---",
+      "",
+      "# Bravo",
+      "",
+    ].join("\n"),
+  );
+
+  const bin = path.join(root, "bin");
+  mkdirSync(bin);
+  writeFileSync(
+    path.join(bin, "gh"),
+    "#!/bin/sh\nif [ \"$1\" = \"auth\" ]; then exit 0; fi\nif [ \"$1\" = \"issue\" ]; then echo '[{\"number\":101},{\"number\":102}]'; exit 0; fi\necho '[]'\n",
+    { mode: 0o755 },
+  );
+  const env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` };
+
+  // Both concurrent worktrees reconcile cleanly (including when Active Worktree lines are omitted).
+  const docRes = spawnSync(process.execPath, [wiki, "doctor", "--root", root], { encoding: "utf8", env });
+  assert.equal(docRes.status, 0, docRes.stderr || docRes.stdout);
+  assert.match(docRes.stdout, /\[OK\] local:demo:worktree:1:/);
+  assert.match(docRes.stdout, /\[OK\] local:demo:worktree:2:/);
+
+  writeFileSync(path.join(root, "_meta", "local.md"), `- **Target Repository (\`$REPO_ROOT\`):** \`${repo}\`\n`);
+  const okRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8", env });
+  assert.equal(okRes.status, 0, okRes.stderr || okRes.stdout);
+  assert.match(okRes.stdout, /reconcile ok \(demo main [0-9a-f]{8}; active 2; issues 101,102; pulls none\)/);
+
+  // Advance only Bravo by 1 commit -> pinpoints Bravo as ahead 1 without false not_ancestor on Alpha.
+  writeFileSync(path.join(wtB, "bravo.txt"), "bravo v2\n");
+  run("git", ["add", "bravo.txt"], wtB);
+  run("git", ["commit", "-m", "bravo impl"], wtB);
+  const driftRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8", env });
+  assert.equal(driftRes.status, 1);
+  assert.match(driftRes.stdout, new RegExp(`demo worktree drift \\(ahead 1\\): ${idB}`));
+  assert.doesNotMatch(driftRes.stdout, new RegExp(idA));
+
+  // Remove Bravo's brief while its linked worktree still exists -> flags orphan_worktree.
+  rmSync(path.join(root, "projects", "demo", "briefs", "now", `${idB}.md`));
+  writeFileSync(
+    path.join(bin, "gh"),
+    "#!/bin/sh\nif [ \"$1\" = \"issue\" ]; then echo '[{\"number\":101}]'; exit 0; fi\necho '[]'\n",
+    { mode: 0o755 },
+  );
+  const orphanRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8", env });
+  assert.equal(orphanRes.status, 1);
+  assert.match(orphanRes.stdout, /orphan_worktree/);
+
+  run("git", ["worktree", "remove", "--force", wtA], repo);
+  run("git", ["worktree", "remove", "--force", wtB], repo);
+  rmSync(root, { recursive: true, force: true });
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test("overlap-check passes disjoint briefs and fails closed on path, skill, spec, dependency, and empty-scope conflicts", () => {
+  const root = vault();
+  const shippedId = "done-prereq-0123456789abcdefghjkmnpqrs";
+  const unshippedId = "pending-prereq-0123456789abcdefghjkmnpqrt";
+  const idA = "auth-slice-0123456789abcdefghjkmnpqrz";
+  const idB = "billing-slice-0123456789abcdefghjkmnpqrv";
+  const idOverlap = "auth-extra-0123456789abcdefghjkmnpqrw";
+  const idEmpty = "empty-brief-0123456789abcdefghjkmnpqrx";
+
+  mkdirSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-11"), { recursive: true });
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "shipped", "2026-11", `${shippedId}.md`),
+    [
+      "---",
+      "title: Done Prereq",
+      "type: brief",
+      "project: demo",
+      "slug: done-prereq",
+      `change_id: ${shippedId}`,
+      "lane: shipped",
+      "status: shipped",
+      "shipped_date: 2026-11-28",
+      "shipped_commit: abc1234",
+      "receipt_sha256: none",
+      "summary: Shipped prerequisite",
+      "updated: 2026-11-28",
+      "---",
+      "",
+      "# Done",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "later", `${unshippedId}.md`),
+    [
+      "---",
+      "title: Pending Prereq",
+      "type: brief",
+      "project: demo",
+      "slug: pending-prereq",
+      `change_id: ${unshippedId}`,
+      "lane: later",
+      "status: brief",
+      "updated: 2026-11-28",
+      "---",
+      "",
+      "## Scope",
+      "- Update `src/core/engine.mjs`.",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "next", `${idA}.md`),
+    [
+      "---",
+      "title: Auth Slice",
+      "type: brief",
+      "project: demo",
+      "slug: auth-slice",
+      `change_id: ${idA}`,
+      `depends_on: ${shippedId}`,
+      "scope_specs: auth-session",
+      "lane: next",
+      "status: brief",
+      "updated: 2026-11-29",
+      "---",
+      "",
+      "## Origin",
+      `Follows shipped [[${shippedId}]].`,
+      "",
+      "## Scope",
+      "- Edit `src/auth/login.mjs`, `skills/security/auth-skill/scripts/verify.mjs`, and `tests/auth.test.mjs`.",
+      "",
+      "## Non-Goals",
+      `- Replacing [[${idB}]] or [[${unshippedId}]].`,
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "next", `${idB}.md`),
+    [
+      "---",
+      "title: Billing Slice",
+      "type: brief",
+      "project: demo",
+      "slug: billing-slice",
+      `change_id: ${idB}`,
+      "scope_specs: billing-ledger",
+      "lane: next",
+      "status: brief",
+      "updated: 2026-11-29",
+      "---",
+      "",
+      "## Scope",
+      "- Edit `src/billing/invoice.mjs`, `skills/finance/billing-skill/scripts/charge.mjs`, and `tests/billing.test.mjs`.",
+      "",
+    ].join("\n"),
+  );
+
+  // Disjoint pair passes cleanly in both human and --json modes without mutating any file.
+  const okCli = spawnSync(process.execPath, [wiki, "overlap-check", "--root", root, "--project", "demo", idA, idB], { encoding: "utf8" });
+  assert.equal(okCli.status, 0, okCli.stderr || okCli.stdout);
+  assert.match(okCli.stdout, /overlap-check ok/);
+
+  const okJson = spawnSync(process.execPath, [wiki, "overlap-check", "--root", root, "--project", "demo", "--changes", `${idA},${idB}`, "--json"], { encoding: "utf8" });
+  assert.equal(okJson.status, 0, okJson.stderr);
+  const parsedOk = JSON.parse(okJson.stdout);
+  assert.equal(parsedOk.ok, true);
+  assert.deepEqual(parsedOk.conflicts, []);
+
+  // Overlapping brief triggers path_overlap, skill_overlap, spec_overlap, mutual_dependency, and unmet_prerequisite.
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "later", `${idOverlap}.md`),
+    [
+      "---",
+      "title: Auth Extra",
+      "type: brief",
+      "project: demo",
+      "slug: auth-extra",
+      `change_id: ${idOverlap}`,
+      "scope_specs: auth-session",
+      "lane: later",
+      "status: brief",
+      "updated: 2026-11-29",
+      "---",
+      "",
+      "## Scope",
+      `- Extend [[${idA}]] and [[${unshippedId}]] inside \`src/auth/\` and \`skills/security/auth-skill/scripts/token.mjs\`.`,
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "later", `${idEmpty}.md`),
+    [
+      "---",
+      "title: Empty",
+      "type: brief",
+      "project: demo",
+      "slug: empty-brief",
+      `change_id: ${idEmpty}`,
+      "lane: later",
+      "status: brief",
+      "updated: 2026-11-29",
+      "---",
+      "",
+      "## Scope",
+      "",
+    ].join("\n"),
+  );
+
+  const conflictRes = overlapCheck(root, { project: "demo", changeIds: [idA, idOverlap, idEmpty] });
+  assert.equal(conflictRes.ok, false);
+  const types = conflictRes.conflicts.map((c) => c.type);
+  assert.ok(types.includes("path_overlap"), `expected path_overlap in ${types}`);
+  assert.ok(types.includes("skill_overlap"), `expected skill_overlap in ${types}`);
+  assert.ok(types.includes("spec_overlap"), `expected spec_overlap in ${types}`);
+  assert.ok(types.includes("mutual_dependency"), `expected mutual_dependency in ${types}`);
+  assert.ok(types.includes("unmet_prerequisite"), `expected unmet_prerequisite in ${types}`);
+  assert.ok(types.includes("unknown_scope"), `expected unknown_scope in ${types}`);
+
+  const failCli = spawnSync(process.execPath, [wiki, "overlap-check", "--root", root, "--project", "demo", idA, idOverlap], { encoding: "utf8" });
+  assert.equal(failCli.status, 1);
+  assert.match(failCli.stdout, /overlap-check conflict/);
+
   rmSync(root, { recursive: true, force: true });
 });

@@ -17,9 +17,11 @@ import {
   parseFrontmatter,
   projectNames,
   readText,
+  scannedFiles,
   sha256Hex,
   slugPattern,
   todayUtc,
+  ulidPattern,
   upsertField,
   vaultRoot,
   wikiSubcommands,
@@ -38,6 +40,7 @@ Commands:
   view        Render a terminal summary of release-train lanes
   recap       Emit a compact, token-capped summary of active briefs/now/ and promoted pitfalls
   reconcile   Compare briefs/now/ against live git checkouts and GitHub issues/PRs
+  overlap-check  Verify 2+ candidate briefs have disjoint scopes, specs, and satisfied dependencies
   doctor      Run a read-only preflight across Node, git hooks, _meta/local.md, gh, adapters, and wiki-check
 
 Run "node scripts/wiki.mjs <command> --help" for detailed options and examples.
@@ -114,10 +117,24 @@ Example:
   node scripts/wiki.mjs reconcile [--root <dir>]
 
 Description:
-  Compare active briefs in briefs/now/ against live git checkouts, worktrees, and open GitHub issues/PRs.
+  Compare active briefs in briefs/now/ against live git checkouts, linked worktrees, and open GitHub issues/PRs.
 
 Example:
   node scripts/wiki.mjs reconcile`,
+
+  "overlap-check": `Usage:
+  node scripts/wiki.mjs overlap-check --project <name> <change_id_a> <change_id_b> [...] [--changes <ids>] [--json] [--root <dir>]
+
+Description:
+  Read-only Stage 2 preflight: verify that 2 or more active briefs have strictly disjoint target paths, capability specs, and no unmet or mutual dependencies before parallel Driver dispatch.
+
+Options:
+  --project <name>   Target project under projects/<name> (required)
+  --changes <ids>    Comma-separated <change_id> list (alternative to positional IDs)
+  --json             Emit structured JSON output
+
+Example:
+  node scripts/wiki.mjs overlap-check --project ai-coding-agent-skills brief-a-01... brief-b-01...`,
 
   doctor: `Usage:
   node scripts/wiki.mjs doctor [--root <dir>]
@@ -151,6 +168,8 @@ function main() {
         "dry-run": { type: "boolean", default: false },
         "expected-sha": { type: "string" },
         "max-chars": { type: "string" },
+        changes: { type: "string" },
+        json: { type: "boolean", default: false },
         help: { type: "boolean", short: "h", default: false },
       },
     });
@@ -232,6 +251,20 @@ function main() {
       const result = reconcile(root);
       for (const message of result.messages) console.log(message);
       if (result.drift) process.exitCode = 1;
+      return;
+    }
+    if (command === "overlap-check") {
+      const extraIds = values.changes
+        ? values.changes.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean)
+        : [];
+      const changeIds = [...positionals.slice(1), ...extraIds];
+      const result = overlapCheck(root, { project: values.project, changeIds });
+      if (values.json) {
+        console.log(JSON.stringify(result, null, 2));
+      } else {
+        console.log(renderOverlapCheck(result));
+      }
+      if (!result.ok) process.exitCode = 1;
       return;
     }
     if (command === "doctor") {
@@ -573,18 +606,19 @@ export function doctor(root, options = {}) {
       } else {
         checks.push({ name: `local:${project}:repo`, status: "ok", message: "Target Repository is a valid git checkout" });
       }
-      const worktree = findLocalBinding(local, "Active Worktree", project, repoProjects.length === 1 ? "" : null);
-      if (worktree) {
-        if (!existsSync(worktree) || git(worktree, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+      const worktrees = findLocalWorktreeBindings(local, project, repoProjects.length === 1, repoProjects);
+      worktrees.forEach((binding, index) => {
+        const checkName = worktrees.length === 1 ? `local:${project}:worktree` : `local:${project}:worktree:${index + 1}`;
+        if (!existsSync(binding.path) || git(binding.path, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
           checks.push({
-            name: `local:${project}:worktree`,
+            name: checkName,
             status: "fail",
             message: "Active Worktree path is missing or not a git worktree",
           });
         } else {
-          checks.push({ name: `local:${project}:worktree`, status: "ok", message: "Active Worktree is a valid git worktree" });
+          checks.push({ name: checkName, status: "ok", message: "Active Worktree is a valid git worktree" });
         }
-      }
+      });
     }
   }
 
@@ -667,17 +701,18 @@ export function reconcile(root) {
   let drift = false;
 
   for (const project of projects) {
-    const projectResult = reconcileProject(root, local, project, projects.length);
+    const projectResult = reconcileProject(root, local, project, projects);
     if (projectResult.drift) drift = true;
     messages.push(...projectResult.messages);
   }
   return { drift, messages };
 }
 
-function reconcileProject(root, local, project, totalProjects) {
+function reconcileProject(root, local, project, allRepoProjects) {
+  const totalProjects = allRepoProjects.length;
   const repo = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data.repo;
   const repoRoot = findLocalBinding(local, "Target Repository", project, totalProjects === 1 ? "$REPO_ROOT" : null);
-  const worktree = findLocalBinding(local, "Active Worktree", project, totalProjects === 1 ? "" : null);
+  const explicitWorktrees = findLocalWorktreeBindings(local, project, totalProjects === 1, allRepoProjects);
   const active = readLaneBriefs(root, project, "now");
   const messages = [];
   let drift = false;
@@ -718,24 +753,118 @@ function reconcileProject(root, local, project, totalProjects) {
     messages.push(`${project} github unavailable (${error.message})`);
   }
 
-  if (worktree) {
-    if (!existsSync(worktree) || git(worktree, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+  const resolvedRepoRoot = head !== null ? path.resolve(repoRoot) : null;
+  const pool = new Map();
+  let hadUnavailableWorktree = false;
+
+  for (const binding of explicitWorktrees) {
+    if (!existsSync(binding.path) || git(binding.path, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
       drift = true;
+      hadUnavailableWorktree = true;
       messages.push(`${project} worktree unavailable (missing or invalid git worktree)`);
-    } else {
-      const wtHead = git(worktree, ["rev-parse", "HEAD"]).stdout.trim();
-      const porcelain = git(worktree, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
-      const flag = porcelain ? "dirty" : "clean";
-      const matched = active.find((item) => item.data.worktree_head === wtHead);
-      if (active.length === 0) {
+      continue;
+    }
+    const resolved = path.resolve(binding.path);
+    const wtHead = git(binding.path, ["rev-parse", "HEAD"]).stdout.trim();
+    const porcelain = git(binding.path, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
+    const branchRes = git(binding.path, ["rev-parse", "--abbrev-ref", "HEAD"], { allowFailure: true });
+    const branch = branchRes.status === 0 && branchRes.stdout.trim() !== "HEAD" ? branchRes.stdout.trim() : null;
+    pool.set(resolved, {
+      path: binding.path,
+      resolvedPath: resolved,
+      head: wtHead,
+      branch,
+      flag: porcelain ? "dirty" : "clean",
+      explicit: true,
+      linked: resolvedRepoRoot !== null && resolved !== resolvedRepoRoot,
+      explicitChangeId: binding.changeId ?? extractChangeIdToken(branch || path.basename(binding.path)),
+    });
+  }
+
+  if (head !== null) {
+    for (const wt of discoverWorktrees(repoRoot)) {
+      if (wt.isPrimary) continue;
+      if (wt.prunable || !existsSync(wt.path) || git(wt.path, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
         drift = true;
-        messages.push(`${project} worktree drift: Active Worktree present (${flag} ${wtHead}) but briefs/now/ is empty`);
-      } else if (active.some((item) => item.data.worktree_head) && !matched) {
-        const expected = active.find((item) => item.data.worktree_head)?.data.worktree_head;
-        const relation = classifyCommitRelation(worktree, expected, wtHead);
-        drift = true;
-        messages.push(`${project} worktree drift (${relation}): actual ${flag} ${wtHead} does not match any briefs/now/ worktree_head`);
+        hadUnavailableWorktree = true;
+        messages.push(`${project} worktree unavailable (linked worktree missing or prunable)`);
+        continue;
       }
+      const resolved = path.resolve(wt.path);
+      if (pool.has(resolved)) {
+        const existing = pool.get(resolved);
+        existing.branch ??= wt.branch;
+        existing.linked = true;
+        existing.explicitChangeId ??= extractChangeIdToken(wt.branch || path.basename(wt.path));
+      } else {
+        const wtHead = git(wt.path, ["rev-parse", "HEAD"]).stdout.trim();
+        const porcelain = git(wt.path, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"]).stdout.trim();
+        pool.set(resolved, {
+          path: wt.path,
+          resolvedPath: resolved,
+          head: wtHead,
+          branch: wt.branch,
+          flag: porcelain ? "dirty" : "clean",
+          explicit: false,
+          linked: true,
+          explicitChangeId: extractChangeIdToken(wt.branch || path.basename(wt.path)),
+        });
+      }
+    }
+  }
+
+  const candidates = [...pool.values()];
+  if (active.length === 0) {
+    if (candidates.length > 0) {
+      const first = candidates[0];
+      drift = true;
+      messages.push(`${project} worktree drift: Active Worktree present (${first.flag} ${first.head}) but briefs/now/ is empty`);
+    }
+  } else {
+    const matchedPaths = new Set();
+    const briefMatches = new Map();
+    for (const item of active) {
+      const changeId = item.data.change_id;
+      const matches = candidates.filter((wt) => worktreeMatchesBrief(wt, changeId));
+      briefMatches.set(changeId, matches);
+      for (const wt of matches) matchedPaths.add(wt.resolvedPath);
+    }
+
+    const unmatchedBriefs = active.filter((item) => (briefMatches.get(item.data.change_id)?.length ?? 0) === 0);
+    const unmatchedExplicit = candidates.filter((wt) => wt.explicit && !matchedPaths.has(wt.resolvedPath));
+    if (unmatchedBriefs.length === 1 && unmatchedExplicit.length === 1) {
+      const onlyBrief = unmatchedBriefs[0];
+      const onlyWt = unmatchedExplicit[0];
+      briefMatches.set(onlyBrief.data.change_id, [onlyWt]);
+      matchedPaths.add(onlyWt.resolvedPath);
+    }
+
+    for (const item of active) {
+      const changeId = item.data.change_id;
+      const matches = briefMatches.get(changeId) ?? [];
+      const chosen = selectWorktreeForBrief(item.data, matches);
+      if (item.data.worktree_head) {
+        if (chosen) {
+          if (chosen.head !== item.data.worktree_head) {
+            const relation = classifyCommitRelation(chosen.path, item.data.worktree_head, chosen.head);
+            drift = true;
+            messages.push(
+              `${project} worktree drift (${relation}): ${changeId} actual ${chosen.flag} ${chosen.head} does not match briefs/now/ worktree_head ${item.data.worktree_head}`,
+            );
+          }
+        } else if (head && item.data.worktree_head !== head && !hadUnavailableWorktree) {
+          drift = true;
+          messages.push(
+            `${project} worktree drift (missing_worktree): ${changeId} declares worktree_head ${item.data.worktree_head} but no matching worktree found`,
+          );
+        }
+      }
+    }
+
+    for (const orphan of candidates.filter((wt) => wt.linked && !matchedPaths.has(wt.resolvedPath))) {
+      const label = orphan.branch || path.basename(orphan.path);
+      drift = true;
+      messages.push(`${project} worktree drift (orphan_worktree): linked worktree ${label} (${orphan.flag} ${orphan.head}) has no matching brief in briefs/now/`);
     }
   }
 
@@ -743,6 +872,604 @@ function reconcileProject(root, local, project, totalProjects) {
     messages.push(`reconcile ok (${project} main ${head.slice(0, 8)}; active ${active.length}; issues ${show(issues)}; pulls ${show(pulls)})`);
   }
   return { drift, messages };
+}
+
+export function discoverWorktrees(repoRoot) {
+  const res = git(repoRoot, ["worktree", "list", "--porcelain"], { allowFailure: true });
+  if (res.status !== 0) return [];
+  const resolvedPrimary = path.resolve(repoRoot);
+  const blocks = res.stdout.replace(/\r\n/g, "\n").trim().split(/\n\n+/).filter(Boolean);
+  const entries = [];
+  for (const block of blocks) {
+    let wtPath = null;
+    let head = null;
+    let branch = null;
+    let prunable = false;
+    for (const line of block.split("\n")) {
+      if (line.startsWith("worktree ")) wtPath = line.slice("worktree ".length).trim();
+      else if (line.startsWith("HEAD ")) head = line.slice("HEAD ".length).trim();
+      else if (line.startsWith("branch refs/heads/")) branch = line.slice("branch refs/heads/".length).trim();
+      else if (line.startsWith("prunable")) prunable = true;
+    }
+    if (!wtPath) continue;
+    entries.push({
+      path: wtPath,
+      head,
+      branch,
+      prunable,
+      isPrimary: path.resolve(wtPath) === resolvedPrimary,
+    });
+  }
+  return entries;
+}
+
+function worktreeMatchesBrief(wt, changeId) {
+  if (!changeId) return false;
+  if (wt.explicitChangeId === changeId) return true;
+  if (wt.branch === `change/${changeId}` || wt.branch === `closure/${changeId}` || wt.branch === changeId) return true;
+  if (wt.branch && wt.branch.endsWith(`/${changeId}`)) return true;
+  const base = path.basename(wt.path);
+  return base === changeId || base.endsWith(`--${changeId}`);
+}
+
+function selectWorktreeForBrief(data, matches) {
+  if (matches.length === 0) return null;
+  if (matches.length === 1) return matches[0];
+  if (data.worktree_head) {
+    const exact = matches.find((wt) => wt.head === data.worktree_head);
+    if (exact) return exact;
+  }
+  const stage = String(data.stage ?? "").toLowerCase();
+  const preferClosure = stage.includes("closure") || stage.includes("finish") || stage.includes("archive");
+  const preferredPrefix = preferClosure ? "closure/" : "change/";
+  return matches.find((wt) => wt.branch?.startsWith(preferredPrefix)) ?? matches[0];
+}
+
+function extractChangeIdToken(text) {
+  if (!text) return null;
+  const matches = [...String(text).matchAll(/\b([a-z][a-z0-9]*(?:-[a-z0-9]+)*-([0-9a-hjkmnp-tv-z]{26}))\b/g)];
+  for (const m of matches) {
+    if (ulidPattern.test(m[2])) return m[1];
+  }
+  return null;
+}
+
+function findLocalWorktreeBindings(local, project, allowUnscopedFallback, allRepoProjects = []) {
+  const lines = local.replace(/\r\n/g, "\n").split("\n").filter((line) => line.includes("Active Worktree"));
+  const scoped = lines.filter((line) => line.includes(`\`${project}\``));
+  let selected = scoped;
+  if (selected.length === 0 && allowUnscopedFallback) {
+    const otherProjects = allRepoProjects.filter((name) => name !== project);
+    selected = lines.filter((line) => !otherProjects.some((other) => line.includes(`\`${other}\``)));
+  }
+  const bindings = [];
+  for (const line of selected) {
+    const wtPath = extractPath(line);
+    if (!wtPath) continue;
+    bindings.push({
+      path: wtPath,
+      changeId: extractChangeIdToken(line) ?? extractChangeIdToken(path.basename(wtPath)),
+    });
+  }
+  return bindings;
+}
+
+const IGNORED_SCOPE_TOKENS = new Set([
+  "win32",
+  "darwin",
+  "linux",
+  "now",
+  "next",
+  "later",
+  "parked",
+  "shipped",
+  "brief",
+  "active",
+  "frozen",
+  "executing",
+  "implementing",
+  "observation",
+  "true",
+  "false",
+  "null",
+  "none",
+  "json",
+  "ok",
+  "fail",
+  "warn",
+  "working",
+  "ready",
+  "blocked",
+  "done",
+  "tasks.md",
+  "proposal.md",
+  "design.md",
+  "spec.md",
+  "SKILL.md",
+  "STATE.md",
+  "SHIPPED.md",
+  "corrections.md",
+  "driver-handover.json",
+  "supervisor-decision.json",
+  "host.json",
+  "receipt.json",
+  "status.json",
+  "result.json",
+  "report.md",
+  "request.md",
+]);
+
+const KNOWN_ROOT_FILES = new Set([
+  "AGENTS.md",
+  "README.md",
+  "GLOSSARY.md",
+  "package.json",
+  "hot.md",
+  "index.md",
+  "log.md",
+]);
+
+export function overlapCheck(root, options = {}) {
+  const project = requireProject(root, options.project, "overlap-check");
+  const ids = (options.changeIds ?? []).map((id) => String(id).trim()).filter(Boolean);
+  if (ids.length < 2) {
+    throw new Error(
+      'overlap-check requires at least 2 <change_id> arguments.\nHint: run "node scripts/wiki.mjs overlap-check --help" for usage.',
+    );
+  }
+  const seen = new Set();
+  for (const id of ids) {
+    if (seen.has(id)) {
+      throw new Error(`Duplicate change_id "${id}" passed to overlap-check.\nHint: pass 2 or more distinct brief IDs.`);
+    }
+    seen.add(id);
+  }
+
+  const repoContext = loadProjectRepoContext(root, project);
+  const shippedIds = new Set(readShippedBriefs(root, project).map((item) => item.data.change_id).filter(Boolean));
+  const activeLaneById = new Map();
+  for (const lane of lanes) {
+    for (const item of readLaneBriefs(root, project, lane)) {
+      if (item.data.change_id) activeLaneById.set(item.data.change_id, lane);
+    }
+  }
+
+  const candidateSet = new Set(ids);
+  const summaries = [];
+  const conflicts = [];
+
+  for (const changeId of ids) {
+    const file = locateActiveBrief(root, project, changeId);
+    const text = readText(file);
+    const { data, body } = parseFrontmatter(text);
+    const extracted = extractBriefScope(changeId, data, body, repoContext);
+    summaries.push({
+      changeId,
+      lane: data.lane ?? path.basename(path.dirname(file)),
+      paths: extracted.paths,
+      specs: extracted.specs,
+      dependencies: extracted.dependencies,
+    });
+
+    if (extracted.paths.length === 0 && extracted.specs.length === 0) {
+      conflicts.push({
+        type: "unknown_scope",
+        briefs: [changeId],
+        detail: `${changeId} declares no extractable scope paths or capability specs (fail-closed)`,
+      });
+    }
+
+    for (const dep of extracted.dependencies) {
+      if (dep.target === changeId) continue;
+      if (candidateSet.has(dep.target)) {
+        conflicts.push({
+          type: "mutual_dependency",
+          briefs: [changeId, dep.target],
+          detail: `${changeId} references parallel candidate ${dep.target} (${dep.source})`,
+        });
+      } else if (dep.explicit && !shippedIds.has(dep.target)) {
+        const lane = activeLaneById.get(dep.target);
+        conflicts.push({
+          type: "unmet_prerequisite",
+          briefs: [changeId, dep.target],
+          detail: `${changeId} depends_on unshipped brief ${dep.target}${lane ? ` (in briefs/${lane}/)` : ""}`,
+        });
+      } else if (!dep.explicit && activeLaneById.has(dep.target)) {
+        const lane = activeLaneById.get(dep.target);
+        conflicts.push({
+          type: "unmet_prerequisite",
+          briefs: [changeId, dep.target],
+          detail: `${changeId} references unshipped brief ${dep.target} in briefs/${lane}/ (${dep.source})`,
+        });
+      }
+    }
+  }
+
+  for (let i = 0; i < summaries.length; i += 1) {
+    for (let j = i + 1; j < summaries.length; j += 1) {
+      const left = summaries[i];
+      const right = summaries[j];
+      const sharedSkills = new Set();
+      for (const pathA of left.paths) {
+        const skillA = extractSkillPackage(pathA);
+        for (const pathB of right.paths) {
+          if (pathsOverlap(pathA, pathB)) {
+            conflicts.push({
+              type: "path_overlap",
+              briefs: [left.changeId, right.changeId],
+              leftPath: pathA,
+              rightPath: pathB,
+              detail: `${left.changeId} (${pathA}) overlaps ${right.changeId} (${pathB})`,
+            });
+          } else if (skillA && skillA === extractSkillPackage(pathB) && !sharedSkills.has(skillA)) {
+            sharedSkills.add(skillA);
+            conflicts.push({
+              type: "skill_overlap",
+              briefs: [left.changeId, right.changeId],
+              skill: skillA,
+              detail: `${left.changeId} and ${right.changeId} both modify skill package "${skillA}" (version/manifest collision)`,
+            });
+          }
+        }
+      }
+      for (const specA of left.specs) {
+        if (right.specs.includes(specA)) {
+          conflicts.push({
+            type: "spec_overlap",
+            briefs: [left.changeId, right.changeId],
+            spec: specA,
+            detail: `${left.changeId} and ${right.changeId} both modify capability spec "${specA}"`,
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    ok: conflicts.length === 0,
+    project,
+    briefs: summaries,
+    conflicts,
+  };
+}
+
+function renderOverlapCheck(result) {
+  const lines = [];
+  if (result.ok) {
+    const names = result.briefs.map((b) => b.changeId).join(", ");
+    lines.push(`overlap-check ok (${result.project}: ${result.briefs.length} briefs disjoint — ${names})`);
+  } else {
+    lines.push(`overlap-check conflict (${result.project}: ${result.conflicts.length} conflict(s) across ${result.briefs.length} briefs)`);
+  }
+  for (const brief of result.briefs) {
+    const pathText = brief.paths.length > 0 ? brief.paths.join(", ") : "(none)";
+    const specText = brief.specs.length > 0 ? ` | specs: ${brief.specs.join(", ")}` : "";
+    lines.push(`  - ${brief.changeId} [${brief.lane}]: paths: ${pathText}${specText}`);
+  }
+  for (const conflict of result.conflicts) {
+    lines.push(`  ! [${conflict.type}] ${conflict.detail}`);
+  }
+  return lines.join("\n");
+}
+
+function loadProjectRepoContext(root, project) {
+  const projFile = projectFile(root, project, "PROJECT.md");
+  const projData = existsSync(projFile) ? parseFrontmatter(readText(projFile)).data : {};
+  const repoProjects = projectNames(root).filter((name) => {
+    const f = projectFile(root, name, "PROJECT.md");
+    return existsSync(f) && parseFrontmatter(readText(f)).data.repo;
+  });
+
+  let repoRoot = null;
+  if (projData.repo) {
+    const localFile = path.join(root, "_meta", "local.md");
+    if (existsSync(localFile)) {
+      const local = readText(localFile);
+      repoRoot = findLocalBinding(local, "Target Repository", project, repoProjects.length === 1 ? "$REPO_ROOT" : null);
+    }
+  } else if (project === "wiki") {
+    repoRoot = root;
+  }
+
+  if (!repoRoot || !existsSync(repoRoot) || git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+    return { project, hasExternalRepo: Boolean(projData.repo), repoRoot: null, repoFiles: null, filesByBasename: new Map(), skillDirs: new Map(), topDirs: new Set(), worktrees: [] };
+  }
+
+  const ls = git(repoRoot, ["ls-files", "-z"], { allowFailure: true });
+  const files = ls.status === 0 ? ls.stdout.split("\0").filter(Boolean) : [];
+  const repoFiles = new Set(files);
+  const filesByBasename = new Map();
+  const skillDirs = new Map();
+  const topDirs = new Set();
+
+  for (const rel of files) {
+    const top = rel.split("/")[0];
+    if (top && rel.includes("/")) topDirs.add(top);
+    const base = path.posix.basename(rel);
+    if (!filesByBasename.has(base)) filesByBasename.set(base, []);
+    filesByBasename.get(base).push(rel);
+    const skillMatch = rel.match(/^(skills\/[^/]+\/([^/]+))\//);
+    if (skillMatch) skillDirs.set(skillMatch[2], skillMatch[1]);
+  }
+
+  return {
+    project,
+    hasExternalRepo: Boolean(projData.repo),
+    repoRoot,
+    repoFiles,
+    filesByBasename,
+    skillDirs,
+    topDirs,
+    worktrees: discoverWorktrees(repoRoot),
+  };
+}
+
+function extractBriefScope(changeId, data, body, repoContext) {
+  const pathSet = new Set();
+  const specSet = new Set();
+
+  if (data.scope_specs) {
+    for (const raw of String(data.scope_specs).split(",")) {
+      const clean = raw.trim();
+      if (clean) specSet.add(clean);
+    }
+  }
+
+  const openspec = readOpenSpecChangeScope(changeId, repoContext);
+  for (const p of openspec.paths) pathSet.add(p);
+  for (const s of openspec.specs) specSet.add(s);
+
+  if (data.scope_paths) {
+    for (const raw of String(data.scope_paths).split(",")) {
+      const norm = normalizeScopePath(raw);
+      if (norm) pathSet.add(norm);
+    }
+  } else if (openspec.paths.length === 0) {
+    const scopeSection = extractMarkdownSection(body, "Scope");
+    for (const span of extractBacktickSpans(scopeSection)) {
+      for (const resolved of resolveScopeToken(span, repoContext)) {
+        pathSet.add(resolved);
+      }
+      for (const cap of extractSpecNamesFromText(span)) {
+        specSet.add(cap);
+      }
+    }
+  }
+
+  for (const cap of extractSpecNamesFromText(extractMarkdownSection(body, "Scope"))) {
+    specSet.add(cap);
+  }
+
+  const dependencies = extractBriefDependencies(data, body);
+  return {
+    paths: collapseRedundantPaths([...pathSet]),
+    specs: [...specSet].sort(),
+    dependencies,
+  };
+}
+
+function readOpenSpecChangeScope(changeId, repoContext) {
+  if (!repoContext.repoRoot) return { paths: [], specs: [] };
+  const rootsToCheck = [];
+  for (const wt of repoContext.worktrees) {
+    if (worktreeMatchesBrief(wt, changeId) && existsSync(wt.path)) {
+      rootsToCheck.push(wt.path);
+    }
+  }
+  rootsToCheck.push(repoContext.repoRoot);
+
+  for (const candidateRoot of rootsToCheck) {
+    const changeDir = path.join(candidateRoot, "openspec", "changes", changeId);
+    if (!existsSync(changeDir)) continue;
+    const paths = [];
+    const specs = [];
+    const proposalFile = path.join(changeDir, "proposal.md");
+    if (existsSync(proposalFile)) {
+      const proposalText = readText(proposalFile);
+      const contractMatch = proposalText.match(/```openspec-goal-contract\s*\n([\s\S]*?)\n```/);
+      if (contractMatch) {
+        try {
+          const parsed = JSON.parse(contractMatch[1]);
+          if (Array.isArray(parsed.scope)) {
+            for (const item of parsed.scope) {
+              const norm = normalizeScopePath(item);
+              if (norm) paths.push(norm);
+            }
+          }
+        } catch {
+          // Ignore malformed draft Goal Contract JSON during read-only inspection.
+        }
+      }
+    }
+    const specsDir = path.join(changeDir, "specs");
+    if (existsSync(specsDir)) {
+      for (const entry of readdirSync(specsDir, { withFileTypes: true })) {
+        if (entry.isDirectory() && !entry.name.startsWith(".")) specs.push(entry.name);
+      }
+    }
+    return { paths, specs };
+  }
+  return { paths: [], specs: [] };
+}
+
+function extractMarkdownSection(body, headingName) {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const startRe = new RegExp(`^##\\s+${headingName}\\b`, "i");
+  let active = false;
+  let fenced = false;
+  const collected = [];
+  for (const line of lines) {
+    if (/^(```|~~~)/.test(line.trim())) {
+      fenced = !fenced;
+      if (active) collected.push(line);
+      continue;
+    }
+    if (!fenced && /^##\s+/.test(line)) {
+      if (active) break;
+      if (startRe.test(line)) active = true;
+      continue;
+    }
+    if (active) collected.push(line);
+  }
+  return collected.join("\n");
+}
+
+function extractBacktickSpans(text) {
+  const spans = [];
+  let fenced = false;
+  for (const line of text.split("\n")) {
+    if (/^(```|~~~)/.test(line.trim())) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) continue;
+    for (const match of line.matchAll(/`([^`\n]+)`/g)) {
+      spans.push(match[1].trim());
+    }
+  }
+  return spans;
+}
+
+function resolveScopeToken(rawSpan, repoContext) {
+  if (!rawSpan) return [];
+  let candidate = rawSpan.trim();
+  if (/\s/.test(candidate)) {
+    const parts = candidate.split(/\s+/);
+    if (parts[0] === "node" && parts[1]) {
+      candidate = parts[1];
+    } else if (/\.(?:mjs|cjs|js|ts|py|sh)$/.test(parts[0]) && /^[a-z0-9-]+$/i.test(parts[1] ?? "")) {
+      candidate = parts[0];
+    } else {
+      return [];
+    }
+  }
+
+  const hadTrailingSlash = /[/\\]$/.test(candidate.trim());
+  const norm = normalizeScopePath(candidate);
+  if (!norm) return [];
+  if (IGNORED_SCOPE_TOKENS.has(norm) || IGNORED_SCOPE_TOKENS.has(path.posix.basename(norm))) return [];
+  if (/(?:^|\/)(?:YYYY-MM(?:-DD)?|X\.Y\.Z)(?:\/|$)/.test(norm)) return [];
+
+  if (norm.includes("/")) {
+    const top = norm.split("/")[0];
+    if (
+      repoContext.hasExternalRepo &&
+      repoContext.repoFiles &&
+      (top === "briefs" || top === "logs") &&
+      !repoContext.topDirs.has(top)
+    ) {
+      return [];
+    }
+    return [norm];
+  }
+
+  if (hadTrailingSlash) {
+    if (!repoContext.repoFiles || repoContext.topDirs.has(norm)) return [norm];
+    return [];
+  }
+
+  if (KNOWN_ROOT_FILES.has(norm)) {
+    if (!repoContext.repoFiles || repoContext.repoFiles.has(norm)) return [norm];
+    return [];
+  }
+
+  if (repoContext.skillDirs.has(norm)) {
+    return [repoContext.skillDirs.get(norm)];
+  }
+
+  if (repoContext.filesByBasename.has(norm)) {
+    return repoContext.filesByBasename.get(norm);
+  }
+
+  if (!repoContext.repoFiles && /\.(?:mjs|cjs|js|ts|tsx|jsx|py|sh|rs|go)$/.test(norm)) {
+    return [norm];
+  }
+
+  return [];
+}
+
+function normalizeScopePath(raw) {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim().replace(/\\/g, "/");
+  if (!trimmed) return null;
+  if (/[\s<>"{}*?:=|]/.test(trimmed)) return null;
+  if (/^(?:[-$~%/]|[A-Za-z]:)/.test(trimmed)) return null;
+  const stripped = trimmed.replace(/^(?:\.\/)+/, "").replace(/\/+$/, "");
+  if (!stripped || stripped === "." || stripped === ".." || stripped.startsWith("../") || stripped.includes("/../")) {
+    return stripped === "." ? "." : null;
+  }
+  if (!/^[A-Za-z0-9._][A-Za-z0-9._/-]*$/.test(stripped)) return null;
+  if (/^\d+(?:\.\d+)*$/.test(stripped)) return null;
+  return stripped;
+}
+
+function extractSpecNamesFromText(text) {
+  const specs = new Set();
+  if (!text) return specs;
+  for (const m of text.matchAll(/\bopenspec\/specs\/([a-z0-9][a-z0-9-]*)(?:\/spec\.md|\b)/g)) {
+    specs.add(m[1]);
+  }
+  return specs;
+}
+
+function extractBriefDependencies(data, body) {
+  const deps = [];
+  const seen = new Set();
+  if (data.depends_on) {
+    for (const raw of String(data.depends_on).split(/[\s,]+/)) {
+      const target = raw.trim();
+      if (!target || seen.has(`explicit:${target}`)) continue;
+      seen.add(`explicit:${target}`);
+      deps.push({ target, explicit: true, source: "frontmatter depends_on" });
+    }
+  }
+
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  let currentHeading = "";
+  let fenced = false;
+  for (const line of lines) {
+    if (/^(```|~~~)/.test(line.trim())) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) continue;
+    const hMatch = line.match(/^##\s+(.+?)\s*#*$/);
+    if (hMatch) {
+      currentHeading = hMatch[1].trim().toLowerCase();
+      continue;
+    }
+    if (currentHeading.startsWith("non-goal") || currentHeading.includes("source")) continue;
+    for (const match of line.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)) {
+      const rawTarget = path.posix.basename(match[1].trim(), ".md");
+      const id = extractChangeIdToken(rawTarget);
+      if (!id || seen.has(`explicit:${id}`) || seen.has(`body:${id}`)) continue;
+      seen.add(`body:${id}`);
+      deps.push({ target: id, explicit: false, source: `section "${currentHeading || "body"}"` });
+    }
+  }
+  return deps;
+}
+
+function collapseRedundantPaths(paths) {
+  const sorted = [...new Set(paths)].sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const kept = [];
+  for (const candidate of sorted) {
+    if (kept.some((parent) => candidate === parent || parent === "." || candidate.startsWith(`${parent}/`))) {
+      continue;
+    }
+    kept.push(candidate);
+  }
+  return kept.sort();
+}
+
+export function pathsOverlap(left, right) {
+  if (left === "." || right === ".") return true;
+  return left === right || left.startsWith(`${right}/`) || right.startsWith(`${left}/`);
+}
+
+function extractSkillPackage(relPath) {
+  const m = relPath.match(/^(skills\/[^/]+\/[^/]+)(?:\/|$)/);
+  return m ? m[1] : null;
 }
 
 function findLocalBinding(local, label, project, fallbackMarker) {

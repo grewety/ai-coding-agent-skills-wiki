@@ -1,7 +1,7 @@
 ---
 title: Supervisor Dispatch Runbook
 type: runbook
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Supervisor Dispatch Runbook
@@ -103,3 +103,16 @@ Prefer an atomic JSON handover channel in `$RECORDS_ROOT/<change_id>/` (target X
 - **1-line pane trigger:** After writing `supervisor-decision.json` atomically, send only a single-line trigger (`< 900` chars) to the Driver pane:
   `Read $RECORDS_ROOT/<change_id>/supervisor-decision.json and continue.`
   (expanding `$RECORDS_ROOT` from `_meta/local.md` at dispatch time). This eliminates multi-line shell-escaping issues and `> 1024`-char TUI bracketed-paste Enter swallowing.
+
+## 7. Parallel Driver Slots & Multiplexed Supervision
+
+When supervising 2+ concurrent Driver sessions across disjoint changes (`briefs/now/<change_id>.md`):
+
+1. **Disjoint-scope preflight before launch:** Run `node scripts/wiki.mjs overlap-check --project <name> <change_id_a> <change_id_b> [...]` before dispatching a second Driver in the same repository. Proceed in parallel only when `overlap-check` exits `0` (disjoint file prefixes, disjoint capability specs, and zero unmet or mutual dependencies); otherwise sequence the changes.
+2. **Isolated worktrees & physical worker slots:**
+   - Give each Driver its own linked Git worktree (`change/<change_id>`), Driver pane, and per-change record directory (`$RECORDS_ROOT/<change_id>/`). `node scripts/wiki.mjs reconcile` discovers all linked worktrees via `git worktree list --porcelain` and validates each active brief's `worktree_head` independently.
+   - Because `run-implementer.mjs` reserves exclusive physical slots keyed by worker home (`implementer.slot === implementer.codexHome`), bind each concurrent Codex Driver to a distinct `0700` worker home in gitignored `_meta/local.md` (for example `codex-worker-home-1`, `codex-worker-home-2`) or pair heterogeneous backends (`codex` + `agy`) so concurrent Drivers never block on a shared slot lock.
+3. **Multiplexed reactive checks & per-change authority:**
+   - On each timer wakeup, read `$RECORDS_ROOT/<change_id>/driver-handover.json` for **every** brief in `briefs/now/` and run `node scripts/wiki.mjs reconcile`.
+   - If Driver A reaches a governance gate while Driver B is still `working`, emit Driver A's numbered Decision Card **and** immediately re-arm the reactive check for Driver B in the same turn. One change's stop never suspends authorized monitoring of another.
+   - Never share grants across changes: bind every `supervisor-decision.json` and 1-line pane trigger to a single `<change_id>` and target pane.

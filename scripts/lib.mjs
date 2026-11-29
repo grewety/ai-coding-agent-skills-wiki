@@ -20,7 +20,7 @@ export const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 export const yearMonthPattern = /^\d{4}-\d{2}$/;
 export const lanes = ["now", "next", "later", "parked"];
 export const laneTitle = { now: "Now", next: "Next", later: "Later", parked: "Parked" };
-export const wikiSubcommands = ["brief-new", "brief-move", "brief-ship", "log-new", "view", "recap", "reconcile", "doctor"];
+export const wikiSubcommands = ["brief-new", "brief-move", "brief-ship", "log-new", "view", "recap", "reconcile", "overlap-check", "doctor"];
 
 export function sha256Hex(content) {
   return createHash("sha256").update(content).digest("hex");
