@@ -677,3 +677,36 @@ test("cross-platform guards cover macOS/Windows hygiene, extractPath, win32 rena
   assert.equal(lpOk?.status, "ok");
   rmSync(winVault, { recursive: true, force: true });
 });
+
+test("wiki-check validates GitHub-compatible relative Markdown links, anchors, orphans, and adapter index", () => {
+  const root = vault();
+  mkdirSync(path.join(root, "concepts"), { recursive: true });
+  mkdirSync(path.join(root, "runbooks", "adapters"), { recursive: true });
+  writeFileSync(
+    path.join(root, "concepts", "guide.md"),
+    "---\ntitle: Guide\ntype: concept\n---\n\n# Guide\n\n## Separation Rule of Thumb\n\nSee [Index](../index.md).\n",
+  );
+  writeFileSync(
+    path.join(root, "runbooks", "adapters", "README.md"),
+    "---\ntitle: Adapters\ntype: runbook\n---\n\n# Adapters\n\n- [Sample](sample.md)\n",
+  );
+  writeFileSync(
+    path.join(root, "runbooks", "adapters", "sample.md"),
+    "---\ntitle: Sample\ntype: runbook\n---\n\n# Sample\n\n| Capability | Support |\n| :--- | :--- |\n| Role | Supervisor |\n| Reactive timer | schedule |\n| Pane control | cli |\n",
+  );
+  writeFileSync(
+    path.join(root, "README.md"),
+    "# Readme\n\n- [Guide](concepts/guide.md#separation-rule-of-thumb)\n- [Adapters](runbooks/adapters/README.md)\n",
+  );
+  assert.deepEqual(rules(checkVault(root)), []);
+
+  // Broken Markdown link and anchor fail closed
+  writeFileSync(
+    path.join(root, "README.md"),
+    "# Readme\n\n- [Bad Anchor](concepts/guide.md#missing-heading)\n- [Bad File](concepts/missing.md)\n- [Escapes](../outside.md)\n",
+  );
+  const bad = rules(checkVault(root));
+  assert.ok(bad.includes("markdown-anchor"));
+  assert.ok(bad.includes("markdown-link"));
+  rmSync(root, { recursive: true, force: true });
+});

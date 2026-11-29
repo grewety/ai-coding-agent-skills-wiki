@@ -614,8 +614,12 @@ export function doctor(root, options = {}) {
       .map((entry) => entry.name)
       .sort();
     const readmeText = readText(adaptersReadme);
-    const linked = [...readmeText.matchAll(/\[\[runbooks\/adapters\/([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)]
+    const wikiLinked = [...readmeText.matchAll(/\[\[runbooks\/adapters\/([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)]
       .map((m) => `${m[1].trim().replace(/\.md$/, "")}.md`);
+    const mdLinked = [...readmeText.matchAll(/\]\((?:\.\/)?(?:runbooks\/adapters\/)?([a-z0-9-]+)\.md(?:#[^)]*)?\)/g)]
+      .map((m) => `${m[1].trim()}.md`)
+      .filter((name) => name !== "README.md");
+    const linked = [...new Set([...wikiLinked, ...mdLinked])];
     const missing = linked.filter((name) => !existsSync(path.join(adaptersDir, name)));
     if (missing.length > 0) {
       checks.push({ name: "adapters", status: "fail", message: `Missing adapter file(s) linked from README.md: ${missing.join(", ")}` });

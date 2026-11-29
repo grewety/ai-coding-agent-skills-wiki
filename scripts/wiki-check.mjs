@@ -101,6 +101,7 @@ export function checkVault(root, options = {}) {
   const incomingLinks = new Map();
   for (const [file, text] of markdown) {
     scanWikilinks(root, file, text, files, headingsByFile, incomingLinks, findings);
+    scanMarkdownLinks(root, file, text, files, headingsByFile, incomingLinks, findings);
     scanCliSubcommands(file, text, findings);
     checkSupersededBy(root, file, text, files, incomingLinks, findings);
   }
@@ -267,7 +268,13 @@ function checkAdapters(markdown, findings) {
     if (indexText) {
       const stem = file.replace(/\.md$/, "");
       const base = path.basename(file, ".md");
-      if (!indexText.includes(`[[${stem}]]`) && !indexText.includes(`[[${stem}|`) && !indexText.includes(`[[${base}]]`)) {
+      const mdLinkRe = new RegExp(`\\]\\((?:\\./)?(?:runbooks/adapters/)?${escapeRegex(base)}\\.md(?:#[^)]*)?\\)`);
+      if (
+        !indexText.includes(`[[${stem}]]`) &&
+        !indexText.includes(`[[${stem}|`) &&
+        !indexText.includes(`[[${base}]]`) &&
+        !mdLinkRe.test(indexText)
+      ) {
         findings.push(
           fail(
             file,
@@ -435,6 +442,91 @@ function scanWikilinks(root, file, text, files, headingsByFile, incomingLinks, f
   });
 }
 
+function scanMarkdownLinks(root, file, text, files, headingsByFile, incomingLinks, findings) {
+  const lines = markdownOutsideCode(text);
+  const mdLinkRe = /!?\[[^\]]*\]\(([^)]+)\)/g;
+  lines.forEach((line, index) => {
+    for (const match of line.matchAll(mdLinkRe)) {
+      const rawSpec = match[1].trim().split(/\s+["']/)[0].trim();
+      if (!rawSpec) {
+        findings.push(fail(file, index + 1, "markdown-link", "Empty Markdown link target ()"));
+        continue;
+      }
+      if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(rawSpec)) continue;
+
+      const hashIndex = rawSpec.indexOf("#");
+      const rawPath = hashIndex >= 0 ? rawSpec.slice(0, hashIndex) : rawSpec;
+      const rawAnchor = hashIndex >= 0 ? rawSpec.slice(hashIndex + 1).trim() : null;
+      const decodedPath = safeDecodeUri(rawPath);
+      const decodedAnchor = rawAnchor ? safeDecodeUri(rawAnchor) : null;
+
+      if (!decodedPath && decodedAnchor) {
+        const headings = headingsByFile.get(file);
+        if (!headings || !matchesHeading(headings, decodedAnchor)) {
+          findings.push(fail(file, index + 1, "markdown-anchor", `Broken heading anchor (#${rawAnchor})`));
+        }
+        continue;
+      }
+
+      if (decodedPath.startsWith("/") || decodedPath.includes("\\")) {
+        findings.push(
+          fail(file, index + 1, "markdown-link", `Markdown link (${rawSpec}) must use relative forward-slash paths`),
+        );
+        continue;
+      }
+
+      const fromDir = path.posix.dirname(file);
+      const joined =
+        fromDir === "."
+          ? path.posix.normalize(decodedPath)
+          : path.posix.normalize(path.posix.join(fromDir, decodedPath));
+      if (joined === ".." || joined.startsWith("../")) {
+        findings.push(fail(file, index + 1, "markdown-link", `Markdown link (${rawSpec}) escapes vault root`));
+        continue;
+      }
+
+      const resolved = resolveRepoTarget(root, joined, files);
+      if (!resolved) {
+        findings.push(fail(file, index + 1, "markdown-link", `Broken Markdown link (${rawSpec})`));
+        continue;
+      }
+      if (resolved.endsWith(".md")) {
+        recordIncoming(incomingLinks, resolved, file);
+        if (decodedAnchor) {
+          const headings = headingsByFile.get(resolved);
+          if (!headings || !matchesHeading(headings, decodedAnchor)) {
+            findings.push(fail(file, index + 1, "markdown-anchor", `Broken heading anchor (${rawSpec})`));
+          }
+        }
+      }
+    }
+  });
+}
+
+function resolveRepoTarget(root, repoRelPath, files) {
+  const clean = repoRelPath.replace(/\/+$/, "");
+  if (files.includes(clean)) return clean;
+  const absolute = path.join(root, clean);
+  if (existsSync(absolute)) {
+    const stat = statSync(absolute);
+    if (stat.isFile()) return clean;
+    if (stat.isDirectory()) {
+      const readme = path.posix.join(clean, "README.md");
+      if (files.includes(readme) || existsSync(path.join(root, readme))) return readme;
+      return clean;
+    }
+  }
+  return null;
+}
+
+function safeDecodeUri(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 function resolveWikilinkTargets(root, target, files) {
   if (!target || target.startsWith("/") || target.split(/[\\/]/).includes("..")) return [];
   const relative = path.extname(target) ? target : `${target}.md`;
@@ -474,6 +566,7 @@ function extractHeadings(text) {
     headings.add(raw.toLowerCase());
     headings.add(plain.toLowerCase());
     headings.add(slugifyHeading(plain));
+    headings.add(githubSlugifyHeading(plain));
   }
   return headings;
 }
@@ -483,7 +576,8 @@ function matchesHeading(headings, anchor) {
   return (
     headings.has(anchor.trim().toLowerCase()) ||
     headings.has(clean.toLowerCase()) ||
-    headings.has(slugifyHeading(clean))
+    headings.has(slugifyHeading(clean)) ||
+    headings.has(githubSlugifyHeading(clean))
   );
 }
 
@@ -504,6 +598,14 @@ function slugifyHeading(text) {
     .replace(/[^\p{L}\p{N}\s-]/gu, "")
     .trim()
     .replace(/\s+/g, "-");
+}
+
+function githubSlugifyHeading(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}_ -]/gu, "")
+    .replace(/ /g, "-");
 }
 
 function escapeRegex(text) {
