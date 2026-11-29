@@ -28,16 +28,17 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
    - **Finish (`finish`):** Pre-bundle the `$0` CI checks, the local security scan plus operator-confirmed unchanged provider readback, the bounded deep-review credits, the `$0` CI-retry cap, and an explicit 1-packet closure review budget when the automatic ledger is near its cap.
    - **PR-fix delta reviews:** When authorizing a targeted PR-fix delta review where a 512 KiB spillover is plausible, pre-authorize up to 2 packets up front so spillover does not trigger a separate packet-count stop.
 
-## 3. Escalation Filter
+## 3. Escalation Filter (1-Touch Goal-Locked Autopilot)
 
 - **Escalate immediately (numbered Decision Card, option `1` recommended):**
-  - Goal/scope trade-offs, dropping a capability, or weakening a hard invariant
-  - Exact frozen-plan approval (`approve` / `approve and run`)
+  - Goal/scope trade-offs, dropping a capability, weakening a hard invariant, or material drift between a frozen `Goal Contract` and the operator-dispatched brief
   - Paid external runs exceeding configured automatic caps
-  - Real security or CI findings that need a code edit or an explicit PR-thread disposition. **Local-CLI Trust-Boundary Filter:** on local serverless CLI verifiers (`change-guard.mjs`, `protected-finish.mjs`), separate genuine logic/custody bugs (fix with regression tests) from inherent caller-supplied-argument objections (no external KMS/signing server) and recommend dispositioning and resolving the latter on first occurrence instead of chasing diminishing re-scans.
-  - `finish` publication authority and optional post-release `sync-skills`
+  - Real security or CI findings that cannot be fixed in-scope or need an explicit false-positive PR-thread disposition. **Local-CLI Trust-Boundary Filter:** on local serverless CLI verifiers (`change-guard.mjs`, `protected-finish.mjs`), separate genuine logic/custody bugs (fix with regression tests) from inherent caller-supplied-argument objections (no external KMS/signing server) and recommend dispositioning and resolving the latter on first occurrence instead of chasing diminishing re-scans.
+  - **`finish` publication authority** (the single routine operator gate per change once a brief is dispatched)
 - **Handle internally without interrupting the operator:**
-  - Pane checks, Git/PR status, and local security scans of `main`
+  - Pane checks, Git/PR status, multi-turn implementation continuations, and local security scans of `main` (including unchanged baseline Hermes v16 cautions)
+  - Intra-phase review framing/transport retries and Cycle-1 baseline `approach` resets within the project's automatic spend cap (`PROJECT.md`)
+  - **On-brief Frozen-Plan `approve and run` continuation:** when a frozen plan passes strict validation + `0`-finding `charter-v1` review with zero goal, scope, or invariant drift from the dispatched brief
   - Verifying `receipt.json` SHA-256 and live GitHub Pages byte parity
   - Updating the active brief's frontmatter (`stage`, `next_action`, `prs`, `worktree_head`) and running `brief-ship` on closeout
   - Closing finished Driver panes
