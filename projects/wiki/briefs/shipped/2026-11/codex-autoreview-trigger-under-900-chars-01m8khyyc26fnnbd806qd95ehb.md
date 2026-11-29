@@ -5,9 +5,13 @@ project: wiki
 slug: codex-autoreview-trigger-under-900-chars
 change_id: codex-autoreview-trigger-under-900-chars-01m8khyyc26fnnbd806qd95ehb
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-29
+shipped_date: 2026-11-29
+shipped_commit: 0e8a36f
+receipt_sha256: none
+summary: "Promoted <= 650-char Herdr trigger + explicit Auto-review grant + externalized instruction-file rule into runbooks/pitfalls.md (#10, #13) and runbooks/adapters/codex.md"
 ---
 
 # Observation: Codex Auto-Review Grant Placement vs. Herdr 900-Char Paste Limit

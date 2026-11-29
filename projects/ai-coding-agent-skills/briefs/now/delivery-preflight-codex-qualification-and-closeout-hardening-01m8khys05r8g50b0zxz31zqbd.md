@@ -5,8 +5,12 @@ project: ai-coding-agent-skills
 slug: delivery-preflight-codex-qualification-and-closeout-hardening
 change_id: delivery-preflight-codex-qualification-and-closeout-hardening-01m8khys05r8g50b0zxz31zqbd
 github_issue: null
-lane: later
-status: brief
+prs: null
+lane: now
+status: active
+stage: propose-to-freeze
+worktree_head: null
+next_action: Running propose-to-freeze in Codex Driver
 updated: 2026-11-29
 ---
 
