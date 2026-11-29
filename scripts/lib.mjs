@@ -65,11 +65,51 @@ export function readText(file) {
   return readFileSync(file, "utf8");
 }
 
-export function atomicWrite(file, content) {
+const WIN_RENAME_ERROR_CODES = new Set(["EPERM", "EBUSY", "EACCES"]);
+
+export function sleepSync(ms) {
+  if (ms <= 0) return;
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+export function renameWithRetry(
+  from,
+  to,
+  {
+    platform = process.platform,
+    renameImpl = renameSync,
+    unlinkImpl = unlinkSync,
+    sleepImpl = sleepSync,
+    maxRetries = 5,
+    baseDelayMs = 15,
+  } = {},
+) {
+  let attempt = 0;
+  while (true) {
+    try {
+      renameImpl(from, to);
+      return;
+    } catch (error) {
+      const transientWinLock = platform === "win32" && WIN_RENAME_ERROR_CODES.has(error?.code);
+      if (!transientWinLock || attempt >= maxRetries) {
+        try {
+          unlinkImpl(from);
+        } catch {
+          // Ignore cleanup errors when temporary file was already moved/removed.
+        }
+        throw error;
+      }
+      attempt += 1;
+      sleepImpl(baseDelayMs * attempt);
+    }
+  }
+}
+
+export function atomicWrite(file, content, options) {
   mkdirSync(path.dirname(file), { recursive: true });
   const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.tmp`);
   writeFileSync(tmp, content.endsWith("\n") ? content : `${content}\n`);
-  renameSync(tmp, file);
+  renameWithRetry(tmp, file, options);
 }
 
 export function moveFile(root, from, to) {

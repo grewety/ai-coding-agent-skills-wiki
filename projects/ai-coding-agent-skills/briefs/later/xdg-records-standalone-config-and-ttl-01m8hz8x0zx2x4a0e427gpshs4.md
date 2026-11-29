@@ -7,14 +7,14 @@ change_id: xdg-records-standalone-config-and-ttl-01m8hz8x0zx2x4a0e427gpshs4
 github_issue: null
 lane: later
 status: brief
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Change Brief: XDG Verification Records, Standalone Config, and 7-Day TTL Pruning
 
 ## Goal
 
-Adopt the XDG Base Directory layout (and Windows `%APPDATA%`/`%LOCALAPPDATA%` equivalents) across `openspec-delivery` and `autonomous-implementation-review` so durable project/reviewer configuration lives standalone under `$XDG_CONFIG_HOME`, ephemeral per-change verification records live under `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/` with a **7-day post-ship TTL**, and scratch linked worktrees live under `$XDG_CACHE_HOME/openspec-delivery/<project>/worktrees/` and are cleaned up on `finish`. **Fail-closed alternative:** honor explicit CLI/env path overrides (`--config`, `--records-root`, `OPENSPEC_DELIVERY_*`) and never prune any change directory that is still active in Git worktrees or lacks a verified shipped/expired timestamp.
+Adopt a deterministic cross-platform directory layout across **Linux, macOS, and Windows** (`XDG_*` on Linux/macOS with CLI-safe `~/.config`, `~/.local/state`, `~/.cache` defaults, and `%APPDATA%`/`%LOCALAPPDATA%` on Windows) across `openspec-delivery` and `autonomous-implementation-review` so durable project/reviewer configuration lives standalone under config, ephemeral per-change verification records live under state `changes/<change_id>/` with a **7-day post-ship TTL**, and scratch linked worktrees live under cache `worktrees/` and are cleaned up on `finish`. **Fail-closed alternative:** honor explicit CLI/env path overrides (`--config`, `--records-root`, `OPENSPEC_DELIVERY_*`) on every OS and never prune any change directory that is still active in Git worktrees or lacks a verified shipped/expired timestamp.
 
 ## Origin
 
@@ -22,22 +22,25 @@ Captures product implementation of wiki [[decisions/005-xdg-records-standalone-c
 
 ## Scope
 
-1. **Cross-Platform XDG Path Resolver (`openspec-delivery` / `autonomous-implementation-review`):**
-   - Resolve three distinct roots per `<project>`:
-     - **Config:** `$XDG_CONFIG_HOME/openspec-delivery/<project>/` (default `~/.config/...`; Windows `%APPDATA%\openspec-delivery\<project>\`), storing `host-configs/*.json` and standalone project delivery config with `0700`/`0600` permissions.
-     - **State (Verification Records):** `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/` (default `~/.local/state/...`; Windows `%LOCALAPPDATA%\openspec-delivery\<project>\state\changes\<change_id>\`) for approvals, gate bundles, review packets/receipts, `driver-handover.json`, `supervisor-decision.json`, and spend ledgers.
-     - **Cache (Scratch Worktrees):** `$XDG_CACHE_HOME/openspec-delivery/<project>/worktrees/` (default `~/.cache/...`; Windows `%LOCALAPPDATA%\openspec-delivery\<project>\cache\worktrees\`).
+1. **Cross-Platform Path Resolver (`linux` / `darwin` / `win32` in `openspec-delivery` & `autonomous-implementation-review`):**
+   - Resolve with strict precedence (`explicit CLI flag` → `OPENSPEC_DELIVERY_*` env → explicit `XDG_*` env → OS default) across three distinct roots per `<project>`:
+     - **Config:** `$XDG_CONFIG_HOME/openspec-delivery/<project>/` on Linux and macOS (default `~/.config/openspec-delivery/<project>/`, avoiding spaces in `Application Support`); `%APPDATA%\openspec-delivery\<project>\` on Windows (fallback `%USERPROFILE%\AppData\Roaming\...`).
+     - **State (Verification Records):** `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/` on Linux and macOS (default `~/.local/state/...`); `%LOCALAPPDATA%\openspec-delivery\<project>\state\changes\<change_id>\` on Windows (fallback `%USERPROFILE%\AppData\Local\...`).
+     - **Cache (Scratch Worktrees):** `$XDG_CACHE_HOME/openspec-delivery/<project>/worktrees/` on Linux and macOS (default `~/.cache/...`); `%LOCALAPPDATA%\openspec-delivery\<project>\cache\worktrees\` on Windows.
    - Refuse to store or default `host.json` inside the ephemeral state/records directory unless explicitly overridden by `--host-config`.
-2. **Per-Change Record Grouping & Automatic Worktree Cleanup:**
+2. **macOS & Windows Runtime Guards:**
+   - **Permissions:** Enforce `0700`/`0600` POSIX mode bits on Linux and macOS; on Windows (`win32`), skip no-op POSIX mode-bit checks and instead verify paths resolve within the current user's profile (`%USERPROFILE%`, `%APPDATA%`, `%LOCALAPPDATA%`) while rejecting UNC/public roots unless explicitly pinned.
+   - **Windows long paths & atomic renames:** Check `git config core.longpaths=true` on `win32` before creating `<slug>-<26-char-ulid>` worktrees under `%LOCALAPPDATA%`, and add bounded `EPERM`/`EBUSY`/`EACCES` retry on atomic `.tmp` renames when Windows file watchers hold transient handles.
+3. **Per-Change Record Grouping & Automatic Worktree Cleanup:**
    - Default all CLI outputs (`delivery-cli.mjs`, `review-candidate.mjs`, `protected-finish.mjs`, `change-guard.mjs`) to write inside `changes/<change_id>/` rather than flat timestamped siblings.
    - Remove temporary linked scratch worktrees automatically on `finish` closeout (while preserving the main checkout).
-3. **7-Day TTL Pruning (`delivery-cli.mjs prune`):**
+4. **7-Day TTL Pruning (`delivery-cli.mjs prune`):**
    - Add a `prune` subcommand with `--ttl-days 7` (default) and `--dry-run` that lists and removes expired `changes/<change_id>/` directories older than 7 days past closeout/mtime.
-   - Strictly protect any `<change_id>` with an active Git branch/worktree or unshipped status, and never touch `$XDG_CONFIG_HOME`.
-4. **Migration, Tests & Synchronized Docs:**
+   - Strictly protect any `<change_id>` with an active Git branch/worktree or unshipped status, and never touch the standalone config directory.
+5. **Migration, Tests & Synchronized Docs:**
    - Support backward-compatible discovery/warnings when legacy `$RECORDS_ROOT/host-configs/` paths are passed.
-   - Add positive and negative unit tests (path resolution across Linux/macOS/Windows, active-change prune protection, config isolation, `--dry-run`).
-   - Update `docs/openspec-workflow.md`, `docs/openspec-operator-runbook.md`, `skills/software-development/openspec-delivery/`, and `skills/software-development/autonomous-implementation-review/`.
+   - Add positive and negative unit tests (path resolution across Linux/macOS/Windows, Windows permission/longpath/rename guards, active-change prune protection, config isolation, `--dry-run`).
+   - Update `docs/openspec-workflow.md`, `docs/openspec-operator-runbook.md`, `skills/software-development/openspec-delivery/`, and `skills/autonomous-ai-agents/autonomous-implementation-review/`.
 
 ## Hard Invariants
 

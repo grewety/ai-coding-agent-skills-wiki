@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -509,7 +510,8 @@ function readShippedBriefs(root, project) {
   return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
 }
 
-export function doctor(root) {
+export function doctor(root, options = {}) {
+  const platform = options.platform ?? process.platform;
   const checks = [];
 
   // 1. Node version
@@ -521,7 +523,7 @@ export function doctor(root) {
     checks.push({ name: "node", status: "fail", message: `v${nodeVersion} (requires Node >= 20)` });
   }
 
-  // 2. git core.hooksPath
+  // 2. git core.hooksPath (and Windows core.longpaths)
   const hooks = git(root, ["config", "--get", "core.hooksPath"], { allowFailure: true });
   const hooksPath = hooks.stdout.trim();
   if (hooks.status === 0 && hooksPath === ".githooks") {
@@ -532,6 +534,19 @@ export function doctor(root) {
       status: "warn",
       message: `core.hooksPath is ${hooksPath || "unset"} (run: git config core.hooksPath .githooks)`,
     });
+  }
+  if (platform === "win32") {
+    const longpaths = git(root, ["config", "--get", "core.longpaths"], { allowFailure: true });
+    const lpValue = longpaths.stdout.trim().toLowerCase();
+    if (longpaths.status === 0 && lpValue === "true") {
+      checks.push({ name: "longpaths", status: "ok", message: "core.longpaths = true" });
+    } else {
+      checks.push({
+        name: "longpaths",
+        status: "warn",
+        message: `core.longpaths is ${lpValue || "unset"} on Windows (run: git config --global core.longpaths true)`,
+      });
+    }
   }
 
   // 3. _meta/local.md repo & worktree git paths
@@ -735,9 +750,16 @@ function findLocalBinding(local, label, project, fallbackMarker) {
   return fallbackLine ? extractPath(fallbackLine) : null;
 }
 
-function extractPath(line) {
-  const match = line.match(/:\*\*\s+`([^`]+)`/) ?? line.match(/`(\/[^`]+)`/);
-  return match ? match[1] : null;
+export function extractPath(line, homedir = os.homedir()) {
+  const match =
+    line.match(/:\*\*\s+`([^`]+)`/) ??
+    line.match(/`((?:\/|~[/\\]|[A-Za-z]:[/\\]|\\\\[^\\/`]+\\[^\\/`]+)[^`]*)`/);
+  if (!match) return null;
+  const raw = match[1];
+  if (raw.startsWith("~/") || raw.startsWith("~\\")) {
+    return path.join(homedir, raw.slice(2));
+  }
+  return raw;
 }
 
 function classifyCommitRelation(cwd, expectedHead, actualHead) {

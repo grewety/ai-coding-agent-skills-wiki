@@ -26,7 +26,8 @@ export const REQUIRED_ADAPTER_CAPABILITIES = ["Role", "Reactive timer", "Pane co
 const hygieneRules = [
   { rule: "home-path", re: /\/home\/[A-Za-z0-9._-]+/g },
   { rule: "mount-path", re: /\/mnt\/[a-z]\//g },
-  { rule: "users-path", re: /\/Users\/[A-Za-z0-9._-]+/g },
+  { rule: "users-path", re: /(?<![A-Za-z]:)\/Users\/[A-Za-z0-9._-]+/g },
+  { rule: "win-users-path", re: /\b[A-Za-z]:[\\/]Users[\\/][A-Za-z0-9][A-Za-z0-9._-]*/g },
   { rule: "onedrive-path", re: /OneDrive[\\/]/g },
   { rule: "ipv4", re: /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g },
   { rule: "secret", re: /(?:sk-|ghp_|github_pat_|AKIA|xox[baprs]-|AIza)[A-Za-z0-9_-]{8,}/g },

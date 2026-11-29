@@ -4,8 +4,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { resumeLine, sha256Hex } from "./lib.mjs";
+import { renameWithRetry, resumeLine, sha256Hex } from "./lib.mjs";
 import { checkVault, MAX_MARKDOWN_BYTES } from "./wiki-check.mjs";
+import { doctor, extractPath } from "./wiki.mjs";
 
 const wiki = path.resolve("scripts/wiki.mjs");
 const wikiCheck = path.resolve("scripts/wiki-check.mjs");
@@ -603,4 +604,76 @@ test("session-start-recap.sh injects recap on valid vault and stays silent on mi
   assert.equal(silent.status, 0, silent.stderr);
   assert.equal(silent.stdout, "");
   rmSync(emptyDir, { recursive: true, force: true });
+});
+
+test("cross-platform guards cover macOS/Windows hygiene, extractPath, win32 rename retry, and longpaths doctor", () => {
+  const root = vault();
+  const macLeak = ["", "Users", "alice", "src", "repo"].join("/");
+  const winBackslashLeak = ["C:", "Users", "alice", "AppData", "Local", "openspec-delivery"].join("\\");
+  const winSlashLeak = ["D:", "Users", "bob", "src", "repo"].join("/");
+  writeFileSync(
+    path.join(root, "leaks.md"),
+    `${macLeak}\n${winBackslashLeak}\n${winSlashLeak}\nPortable placeholders: %APPDATA%\\openspec-delivery and ~/.config/openspec-delivery\n`,
+  );
+  const findings = checkVault(root);
+  const leakRules = findings
+    .filter((item) => item.file === "leaks.md" && item.severity === "fail")
+    .map((item) => item.rule);
+  assert.deepEqual(leakRules, ["users-path", "win-users-path", "win-users-path"]);
+  rmSync(root, { recursive: true, force: true });
+
+  // extractPath handles Linux, macOS tilde, Windows drive letters, and UNC paths
+  assert.equal(extractPath("- **Target Repository:** `/srv/acme-api`"), "/srv/acme-api");
+  assert.equal(extractPath("Fallback `/Volumes/dev/acme`"), "/Volumes/dev/acme");
+  assert.equal(extractPath("Tilde `~/src/acme`", "/opt/profiles/dev"), path.join("/opt/profiles/dev", "src/acme"));
+  assert.equal(extractPath("Win drive `C:\\src\\acme-api`"), "C:\\src\\acme-api");
+  assert.equal(extractPath("Win slash `D:/work/acme-web`"), "D:/work/acme-web");
+  assert.equal(extractPath("UNC `\\\\wsl$\\Ubuntu\\src\\acme`"), "\\\\wsl$\\Ubuntu\\src\\acme");
+
+  // renameWithRetry retries transient EPERM/EBUSY on win32 and cleans up on exhaustion
+  let attempts = 0;
+  const delays = [];
+  renameWithRetry("from.tmp", "to.md", {
+    platform: "win32",
+    sleepImpl: (ms) => delays.push(ms),
+    renameImpl: () => {
+      attempts += 1;
+      if (attempts < 3) {
+        const err = new Error("busy");
+        err.code = attempts === 1 ? "EPERM" : "EBUSY";
+        throw err;
+      }
+    },
+  });
+  assert.equal(attempts, 3);
+  assert.deepEqual(delays, [15, 30]);
+
+  let unlinked = false;
+  assert.throws(
+    () =>
+      renameWithRetry("from.tmp", "to.md", {
+        platform: "linux",
+        unlinkImpl: () => {
+          unlinked = true;
+        },
+        renameImpl: () => {
+          const err = new Error("eperm on linux does not retry");
+          err.code = "EPERM";
+          throw err;
+        },
+      }),
+    /eperm on linux/,
+  );
+  assert.equal(unlinked, true);
+
+  // doctor checks core.longpaths on win32
+  const winVault = vault();
+  const warnRes = doctor(winVault, { platform: "win32" });
+  const lpWarn = warnRes.checks.find((c) => c.name === "longpaths");
+  assert.equal(lpWarn?.status, "warn");
+  run("git", ["config", "core.longpaths", "true"], winVault);
+  const okRes = doctor(winVault, { platform: "win32" });
+  const lpOk = okRes.checks.find((c) => c.name === "longpaths");
+  assert.equal(lpOk?.status, "ok");
+  rmSync(winVault, { recursive: true, force: true });
 });
