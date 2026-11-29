@@ -5,8 +5,12 @@ project: ai-coding-agent-skills
 slug: low-touch-ledger-and-rebase-hardening
 change_id: low-touch-ledger-and-rebase-hardening-01m8hrnp177pxdch1rj6zchnj9
 github_issue: null
-lane: next
-status: brief
+prs: null
+lane: now
+status: active
+stage: proposing
+worktree_head: null
+next_action: Creating dedicated worktree, binding GitHub issue, drafting Goal-First plan, and running charter-v1 approach review to Freeze
 updated: 2026-11-29
 ---
 
