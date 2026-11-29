@@ -1,7 +1,7 @@
 ---
 title: Operational Pitfalls
 type: runbook
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Operational Pitfalls
@@ -17,9 +17,10 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 7. On `invalid-native-output`, read the fixed-enum diagnostic reason before spending another full review budget.
 8. Use the harness adapter for command flags. Do not reuse one harness's flags in another.
 9. Record a process mistake as an observation brief in `projects/wiki/briefs/later/`. Change a runbook only after the operator promotes it.
-10. Keep `herdr pane send-text` payloads under 900 characters (prefer `supervisor-decision.json` plus a 1-line trigger per [Supervisor Dispatch](supervisor-dispatch.md#6-driver-handover-file-contract)). Longer pastes can trigger bracketed-paste mode (`[Pasted Content ...]`) and swallow a single `enter`; confirm `• Working` via `herdr pane read` and send a follow-up `enter` if needed.
+10. Keep `herdr pane send-text` payloads strictly `<= 650` characters (prefer `supervisor-decision.json` or an instruction file under `$RECORDS_ROOT/<change_id>/` plus a 1-line trigger per [Supervisor Dispatch](supervisor-dispatch.md#6-driver-handover-file-contract)). Longer pastes can trigger bracketed-paste mode (`[Pasted Content ...]`) and swallow a single `enter`; run `sleep 1`, `herdr pane send-keys <pane> enter`, and confirm `• Working` via `herdr pane read`.
 11. For multi-packet Direct-CLI reviews, prefer a strict zero-preamble reviewer config (such as pinned Opus 4.6, or Grok `receipt-only` when opted in; config paths in `_meta/local.md`) if a model drifts into prose `Verdict:` lines before `BEGIN_REVIEW_RECEIPT`.
 12. Enforce the project's standing automatic caps internally: run routine diagnostic probes (`<= $0.25`) and bounded Direct-CLI review retries within the cap declared in `PROJECT.md` (for example `$25.00` / 10 reviews) without interrupting the operator with a Decision Card.
+13. For Codex `--approve-for-me` Auto-review, place the concise explicit operator grant (exact USD cap, packet cap, and PR/merge/sync scope) directly in the `<= 650`-character 1-line pane trigger alongside the path to a dedicated instruction file under `$RECORDS_ROOT/<change_id>/` (written via file-writing tool, never heredoc); on-disk JSON files alone do not satisfy Auto-review for paid reviews or remote GitHub publication.
 
 ## Periodic Mechanical-vs-Judgement Audit
 
