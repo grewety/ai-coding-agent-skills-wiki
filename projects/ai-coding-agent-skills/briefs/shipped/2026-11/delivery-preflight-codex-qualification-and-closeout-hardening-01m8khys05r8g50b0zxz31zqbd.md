@@ -5,13 +5,17 @@ project: ai-coding-agent-skills
 slug: delivery-preflight-codex-qualification-and-closeout-hardening
 change_id: delivery-preflight-codex-qualification-and-closeout-hardening-01m8khys05r8g50b0zxz31zqbd
 github_issue: 104
-prs: null
-lane: now
-status: active
-stage: implementing
-worktree_head: c300f4d0ab6b14980e8c936380f065337014bb50
-next_action: Executing Goal-First implementation, gates, and exact-candidate review toward finish-ready
+prs: "105, 106"
+lane: shipped
+status: shipped
+stage: finishing
+worktree_head: 60a1a33e3344c1b4aca4bded1d4f7285dfe7a2cd
+next_action: Closure PR #106 open (Aikido Deep Review & push verify green, 0 threads); merging and verifying GitHub Pages parity
 updated: 2026-11-29
+shipped_date: 2026-11-29
+shipped_commit: c16be0daffe07e7aa08d1aefa1f7121718ff61e2
+receipt_sha256: 557714f65fc68c5edf7a956ca00ff7ac45abfe45c58461463b98a0d8f7898fd7
+summary: "Shipped Codex 0.172+ schema-4 qualification, replayDirectEditCustody, receiptSchemaVersion 2 correctionSha256, 0.12s delivery-preflight.mjs (49/50 files, <=65536B), stream-verified Hermes baseline diff, pr-watch --settle-all, and verify-pages-parity.mjs (137/137 live Pages parity; skills 0.29.1 / 1.14.4 / 1.19.1)."
 ---
 
 # Change Brief: Delivery Preflight, Codex Qualification, Hash-Bound Corrections, and Closeout Hardening

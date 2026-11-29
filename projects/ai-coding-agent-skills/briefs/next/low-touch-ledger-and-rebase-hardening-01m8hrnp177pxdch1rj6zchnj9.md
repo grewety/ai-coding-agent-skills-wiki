@@ -18,7 +18,8 @@ Achieve **1-touch Goal-Locked Autopilot** (`finish` publication as the single ro
 
 ## Scope
 
-1. **Opt-In Brief-Bound `propose-to-finish-ready` Mode (`delivery-policy.mjs` / `operator-records.mjs` / `openspec-delivery`):**
+1. **Opt-In Brief-Bound `propose-to-finish-ready` Mode & Root `incremental-v1` Adoption (`AGENTS.md` / `delivery-policy.mjs` / `operator-records.mjs`):**
+   - Enable `<!-- openspec-review-protocol: incremental-v1 -->` in root `AGENTS.md` (`#98` shipped the runtime, but root `AGENTS.md` never enabled the marker—causing `#104` to require a full 10-packet `$25`-locked re-review on a `+7/-8` line cosmetic import/indent fix instead of a 1-packet `localFix` delta review!).
    - Support `openspec-proposal: propose-to-finish-ready` (alongside `propose-to-freeze`) bound to a sealed brief digest (`goal`, allowed `scope`, `invariants`, `nonGoals`, and spend/execution ceiling).
    - When strict OpenSpec + metadata validation and `0`-finding `charter-v1` `approach` review pass and the frozen `Goal Contract` stays strictly within the brief's scope and invariants, create the plan-only Freeze commit, record brief-bound plan approval automatically, and continue directly into local implementation, gates, and exact-candidate review until `finish-ready`—stopping earlier only on Goal/Scope/Invariant drift or exhausted cap.
 2. **Actual-Cost Ledger Settlement & Automatic Framing-Retry / Baseline-Reset Sub-Allowance (`review-spend.mjs` / `openspec-low-touch`):**
@@ -27,8 +28,8 @@ Achieve **1-touch Goal-Locked Autopilot** (`finish` publication as the single ro
 3. **Content-Addressed Goal Contract Digest (`change-guard.mjs` / `delivery-cli.mjs`):**
    - Compute the approved Goal Contract digest from canonical plan content (`proposal.md`, `specs/`, `tasks.md`, gates, scope) rather than binding plan approval to the raw parent commit SHA.
    - Preserve exact-SHA binding for candidate reviews, gate runs, and `finish` verification, while allowing a clean rebase onto `main` with byte-identical Goal Contract content to inherit the existing plan approval without an extra operator interrupt.
-4. **Bounded Auto-Remediation for In-Scope PR Findings During `finish` (`protected-finish.mjs` / `openspec-delivery`):**
-   - Allow `openspec-low-touch` to pre-authorize 1 bounded local fix + regression-test + re-review cycle during `finish` for genuine in-scope logic/custody findings reported by CI or Aikido Deep Review (within the existing spend cap and frozen file scope).
+4. **Bounded Auto-Remediation for In-Scope PR Findings & Duplicate-Check Disambiguation During `finish` (`protected-finish.mjs` / `delegated-delivery.mjs`):**
+   - Allow `openspec-low-touch` to pre-authorize 1 bounded local fix + regression-test + re-review cycle during `finish` for genuine in-scope logic/custody findings reported by CI or Aikido Deep Review (within the existing spend cap and frozen file scope), and disambiguate duplicate GitHub check-run names (such as `push` + `pull_request` `verify` runs) by `detailsUrl` / run identity in `watchPullRequest`.
    - Keep mandatory immediate escalation for any finding that requires expanding frozen plan scope, weakens a security/verification safeguard, or appears to be a false positive requiring thread disposition.
 5. **Tests & Synchronized Docs:**
    - Add positive and negative tests for `propose-to-finish-ready` brief-bound auto-continuation vs. drift rejection, reservation-to-actual settlement, framing-retry/baseline-reset bounds, rebase-safe Goal Contract digest verification, and bounded PR auto-remediation boundaries.
