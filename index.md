@@ -51,3 +51,4 @@ SORT project ASC, choice(lane = "now", 1, choice(lane = "next", 2, choice(lane =
 
 ## References
 - [[references/wiki-architecture-evaluation]] — Point-in-time architecture evaluation, ecosystem comparison, and hardening roadmap (2026-11-27)
+- [[references/ecosystem-inspiration-analysis]] — Follow-up evaluation across 5 reference repos, including `intent-driven-template` & `.agents/` skill salvage (2026-11-29)
