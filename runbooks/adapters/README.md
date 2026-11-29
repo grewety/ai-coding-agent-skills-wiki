@@ -1,7 +1,7 @@
 ---
 title: Harness Adapters
 type: runbook
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Harness Adapters
@@ -16,6 +16,7 @@ Read the supervisor adapter and, when the Driver sits in a separate pane host, t
 - [[runbooks/adapters/herdr]] — Pane host used with that Supervisor
 - [[runbooks/adapters/grok]] — Supervisor timer for Grok Build
 - [[runbooks/adapters/codex]] — Driver CLI ergonomics for Codex (`--approve-for-me`, `$` skills, Auto-review rules, sandbox gotchas)
+- [[runbooks/adapters/hermes]] — Profile separation (`-p <profile>`), governance overrides, and Direct-CLI vs. `irigate` review boundaries
 
 ## Host Capability Tiers
 
@@ -31,8 +32,8 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 | **Grok Build** | Tier 2 | Supervisor | Sleep `monitor` wrapper (`ACTION_REQUIRED: driver check`) | Via [[runbooks/adapters/herdr]] | Host-managed | None (use `TRAIN.md` resume line) | [[runbooks/adapters/grok]] |
 | **Codex CLI** | Tier 2 | Driver | None (driven by Supervisor) | Hosted in [[runbooks/adapters/herdr]] or standalone | `--approve-for-me` (Auto-review) | None (use `TRAIN.md` resume line) | [[runbooks/adapters/codex]] |
 | **Herdr** | Tier 2 | Pane host | None (paired with Supervisor) | Native `herdr tab` / `herdr pane` CLI | N/A (terminal host) | N/A | [[runbooks/adapters/herdr]] |
+| **Hermes** | Tier 2 | Interactive / executor / standalone `irigate` review | Unverified (manual `TRAIN.md` resume) | Hosted in [[runbooks/adapters/herdr]] or standalone | `--yolo` / `--accept-hooks` (profile-scoped) | Shell hooks (`hermes hooks`; unverified with recap) | [[runbooks/adapters/hermes]] |
 | **Claude Code** | Tier 3 | Unadapted candidate | No native one-shot tool documented | External pane host required | Host permission modes (unadapted) | Native `SessionStart` hook (compatible with `session-start-recap.sh`) | Add before use |
-| **Hermes** | Tier 3 | Unadapted candidate | Unverified (add adapter before use) | External pane host required | Unverified | Unverified | Add before use |
 
 ## Optional `SessionStart` Recap Hook (Zero-Daemon)
 
