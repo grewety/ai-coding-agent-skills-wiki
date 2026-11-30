@@ -2,10 +2,20 @@
 title: Wiki self-improvement
 type: project
 role: self-improvement
+parallel_companions: runbooks/pitfalls.md, runbooks/adapters/README.md
+repo_visibility: public
 updated: 2026-11-27
 ---
 
 # Wiki self-improvement
+
+## Parallelism & Conflict Playbook
+
+| Hotspot Path | Collision Trigger | Deterministic Resolution Recipe | Post-Rebase Verification Gate |
+| --- | --- | --- | --- |
+| `runbooks/pitfalls.md` | Concurrent promotions append the same numbered slot | Rebase onto `origin/main` and renumber the incoming entry sequentially to `N+1`. | `node scripts/wiki-check.mjs --strict` |
+| `runbooks/adapters/README.md` | Concurrent adapter updates | Rebase onto `origin/main` and union-merge the table and routing bullets. | `node scripts/wiki-check.mjs --strict` and `node scripts/wiki.mjs doctor` |
+| `briefs/{now,next,later,shipped}` | Concurrent lane moves | Preserve each invariant `<slug>-<ulid>.md` filename across moves to prevent rename collisions. | Check the destination and invariant filename. |
 
 This project adapts the control plane while delivery is in flight. It is not a second task list for [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills).
 

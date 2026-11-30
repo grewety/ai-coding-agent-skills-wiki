@@ -8,6 +8,7 @@ import {
   lanes,
   markdownOutsideCode,
   parseFrontmatter,
+  projectPlaybook,
   projectNames,
   resumeLine,
   scannedFiles,
@@ -139,7 +140,13 @@ function checkProject(project, markdown, today, staleDays, findings) {
   const projectFile = markdown.get(`${base}/PROJECT.md`);
   if (projectFile) {
     try {
-      parseFrontmatter(projectFile);
+      const { data, companions, missing } = projectPlaybook(projectFile);
+      if (data.type === "project" && data.repo_visibility != null && !["public", "private", "local"].includes(data.repo_visibility)) {
+        findings.push(fail(`${base}/PROJECT.md`, 1, "project-schema", "repo_visibility must be public, private, or local"));
+      }
+      if (companions.length && missing.length) {
+        findings.push(fail(`${base}/PROJECT.md`, 1, "project-playbook", `Missing playbook entries for: ${missing.join(", ")}`));
+      }
     } catch (error) {
       findings.push(fail(`${base}/PROJECT.md`, 1, "frontmatter", error.message));
     }

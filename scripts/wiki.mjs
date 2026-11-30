@@ -15,6 +15,7 @@ import {
   monthUtc,
   moveFile,
   parseFrontmatter,
+  projectPlaybook,
   projectNames,
   readText,
   scannedFiles,
@@ -1026,6 +1027,11 @@ export function overlapCheck(root, options = {}) {
   }
 
   const repoContext = loadProjectRepoContext(root, project);
+  const profileFile = projectFile(root, project, "PROJECT.md");
+  const profile = existsSync(profileFile) ? projectPlaybook(readText(profileFile)) : { companions: [], missing: [] };
+  if (profile.missing.length) throw new Error(`[project-playbook] Missing playbook entries for: ${profile.missing.join(", ")}`);
+  const companions = new Set(profile.companions);
+  const sharedCompanions = new Set();
   const shippedIds = new Set(readShippedBriefs(root, project).map((item) => item.data.change_id).filter(Boolean));
   const activeLaneById = new Map();
   for (const lane of lanes) {
@@ -1047,16 +1053,22 @@ export function overlapCheck(root, options = {}) {
       changeId,
       lane: data.lane ?? path.basename(path.dirname(file)),
       paths: extracted.paths,
+      exclusivePaths: extracted.paths.filter((p) => !companions.has(p)),
+      companionPaths: extracted.paths.filter((p) => companions.has(p)),
+      readonlyScope: extracted.readonlyScope,
       specs: extracted.specs,
       dependencies: extracted.dependencies,
     });
 
-    if (extracted.paths.length === 0 && extracted.specs.length === 0) {
+    if (extracted.paths.length === 0 && extracted.specs.length === 0 && !extracted.readonlyScope) {
       conflicts.push({
         type: "unknown_scope",
         briefs: [changeId],
         detail: `${changeId} declares no extractable scope paths or capability specs (fail-closed)`,
       });
+    }
+    if (extracted.paths.length && extracted.paths.every((p) => companions.has(p))) {
+      conflicts.push({ type: "companion_only_scope", briefs: [changeId], detail: `${changeId} declares only parallel companions (fail-closed)` });
     }
 
     for (const dep of extracted.dependencies) {
@@ -1093,6 +1105,10 @@ export function overlapCheck(root, options = {}) {
       for (const pathA of left.paths) {
         const skillA = extractSkillPackage(pathA);
         for (const pathB of right.paths) {
+          if (pathA === pathB && companions.has(pathA)) {
+            sharedCompanions.add(pathA);
+            continue;
+          }
           if (pathsOverlap(pathA, pathB)) {
             conflicts.push({
               type: "path_overlap",
@@ -1130,6 +1146,7 @@ export function overlapCheck(root, options = {}) {
     project,
     briefs: summaries,
     conflicts,
+    sharedCompanions: [...sharedCompanions].sort(),
   };
 }
 
@@ -1137,7 +1154,11 @@ function renderOverlapCheck(result) {
   const lines = [];
   if (result.ok) {
     const names = result.briefs.map((b) => b.changeId).join(", ");
-    lines.push(`overlap-check ok (${result.project}: ${result.briefs.length} briefs disjoint — ${names})`);
+    if (result.sharedCompanions.length) {
+      lines.push(`overlap-check ok (with parallel_companions: ${result.sharedCompanions.join(", ")} — apply projects/${result.project}/PROJECT.md ## Parallelism & Conflict Playbook on rebase)`);
+    } else {
+      lines.push(`overlap-check ok (${result.project}: ${result.briefs.length} briefs disjoint — ${names})`);
+    }
   } else {
     lines.push(`overlap-check conflict (${result.project}: ${result.conflicts.length} conflict(s) across ${result.briefs.length} briefs)`);
   }
@@ -1219,12 +1240,14 @@ function extractBriefScope(changeId, data, body, repoContext) {
   for (const p of openspec.paths) pathSet.add(p);
   for (const s of openspec.specs) specSet.add(s);
 
-  if (data.scope_paths) {
+  const readonlyScope = /^none$/i.test(String(data.scope_paths ?? "").trim()) && pathSet.size === 0 && specSet.size === 0;
+  if (data.scope_paths && !readonlyScope) {
     for (const raw of String(data.scope_paths).split(",")) {
+      if (/^none$/i.test(raw.trim())) continue;
       const norm = normalizeScopePath(raw);
       if (norm) pathSet.add(norm);
     }
-  } else if (openspec.paths.length === 0) {
+  } else if (!data.scope_paths && openspec.paths.length === 0) {
     const scopeSection = extractMarkdownSection(body, "Scope");
     for (const span of extractBacktickSpans(scopeSection)) {
       for (const resolved of resolveScopeToken(span, repoContext)) {
@@ -1245,6 +1268,7 @@ function extractBriefScope(changeId, data, body, repoContext) {
     paths: collapseRedundantPaths([...pathSet]),
     specs: [...specSet].sort(),
     dependencies,
+    readonlyScope: readonlyScope && pathSet.size === 0 && specSet.size === 0,
   };
 }
 
@@ -1438,7 +1462,7 @@ function extractBriefDependencies(data, body) {
       currentHeading = hMatch[1].trim().toLowerCase();
       continue;
     }
-    if (currentHeading.startsWith("non-goal") || currentHeading.includes("source")) continue;
+    if (!/\bdependenc(?:y|ies)\b|\bprerequisite/i.test(currentHeading)) continue;
     for (const match of line.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)) {
       const rawTarget = path.posix.basename(match[1].trim(), ".md");
       const id = extractChangeIdToken(rawTarget);

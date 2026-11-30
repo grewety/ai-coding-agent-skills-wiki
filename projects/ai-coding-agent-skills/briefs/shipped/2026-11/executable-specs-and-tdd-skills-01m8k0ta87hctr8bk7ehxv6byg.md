@@ -4,10 +4,20 @@ type: brief
 project: ai-coding-agent-skills
 slug: executable-specs-and-tdd-skills
 change_id: executable-specs-and-tdd-skills-01m8k0ta87hctr8bk7ehxv6byg
-github_issue: null
-lane: later
-status: brief
-updated: 2026-11-29
+github_issue: 119
+lane: shipped
+status: shipped
+stage: finishing
+scope_paths: skills/software-development/openspec-spec-as-source, skills/software-development/test-driven-development, scripts, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/delivery-operations.md, openspec/specs/executable-specs-and-tdd, tests/executable-specs-and-tdd.test.mjs, tests/skills.test.mjs, tests/native-installation.test.mjs, tests/local-profile-installation.test.mjs, tests/well-known-skills.test.mjs, tests/fixture-durations.json, tests/publishing.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md
+scope_specs: executable-specs-and-tdd
+worktree_head: 0d7d7c9c26f310fa445e0c3bcfea761a7894c300
+next_action: Implementation PR #124 merged onto main; sealing Fixes #119 Archive Closure PR and verifying 9-package Pages parity
+updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 27035a688cd92f81a5965ae2c42b9f712f4a5d97
+receipt_sha256: 38a169d6b5335ca7acffa778e3e6f96793134fefb9118c70ba4903fc8ba8bf28
+prs: "124, 125"
+summary: "Packaged opt-in openspec-spec-as-source (JS/Python 1:1 line-fidelity Gherkin extraction & effective-spec composition) and test-driven-development skills in intent-driven-testing 1.0.0 bundle (9 total packages, 154/154 Pages parity, 6.53 USD settled)"
 ---
 
 # Change Brief: Package Opt-In `openspec-spec-as-source` & `test-driven-development` Skills

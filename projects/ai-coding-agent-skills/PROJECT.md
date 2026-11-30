@@ -2,10 +2,23 @@
 title: ai-coding-agent-skills — Project Profile
 type: project
 repo: grewety/ai-coding-agent-skills
-updated: 2026-11-27
+parallel_companions: .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+repo_visibility: public
+optional_checks: Aikido Security: Deep Review
+updated: 2026-11-30
 ---
 
 # `grewety/ai-coding-agent-skills`
+
+## Parallelism & Conflict Playbook
+
+| Hotspot Path | Collision Trigger | Deterministic Resolution Recipe | Post-Rebase Verification Gate |
+| --- | --- | --- | --- |
+| `.claude-plugin/marketplace.json`, `tests/claude-packaging.test.mjs`, `tests/well-known-skills.test.mjs` | Concurrent plugin/bundle version bumps or per-skill `.well-known/skills` file-inventory updates | Rebase onto `origin/main`, then union-merge the local bundle version/skills entry in `.claude-plugin/marketplace.json` and `tests/claude-packaging.test.mjs`, plus the local `expectedSkillNames` / per-skill `files` array entries in `tests/well-known-skills.test.mjs` without reverting sibling updates. | `node --test tests/claude-packaging.test.mjs tests/well-known-skills.test.mjs` and `npm run validate:openspec -- --require-issue` |
+| `README.md`, `AGENTS.md`, `skills/software-development/AGENTS.md`, `skills/autonomous-ai-agents/AGENTS.md`, `skills/delivery-operations/AGENTS.md`, `docs/delivery-operations.md`, `docs/openspec-installation.md`, `docs/claude-installation.md`, `docs/claude-reviewer.md`, `docs/worker-runtime.md`, `docs/openspec-workflow.md` | Concurrent catalog, bulk package-count phrase, or skill/bundle version-pin lines (including line 3 of `docs/claude-reviewer.md` vs. platform qualification sections) | Rebase onto `origin/main`, then re-apply the local skill version/summary row, paired version pin, or package-count update without reverting sibling adapter, qualification, or skill updates. | `npm test` and `npm run build` |
+| Dual copies of `low-touch-policy.mjs` | Changes to the `openspec-delivery` or `autonomous-implementation-review` low-touch policy | Keep exclusive unless explicitly sequenced; update both copies together. | Verify byte-identity of the two copies. |
+
+For public-repo `finish`, run the standing pre-PR `opengrep` SAST scan (`opengrep-cli scan --experimental --no-git-ignore --config "$HOME/.cache/aikido-mcp/opengrep_rules/rules"` directly on changed code paths, bypassing MCP `git ls-files` working-directory errors). Required PR check-run names are `verify` (`Verify skills` workflow on `pull_request` and `push`) and `Aikido Security: check code`; the optional `Aikido Security: Deep Review` check accepts `SUCCESS` or `SKIPPED` when `mergeStateStatus: CLEAN` and there are zero unresolved threads; `Publish skills` runs post-merge on `main` pushes (`pages-parity` verified after merge).
 
 - **Repository:** [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills)
 - **Published Site:** `https://grewety.github.io/ai-coding-agent-skills/`

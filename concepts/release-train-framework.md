@@ -141,6 +141,10 @@ The `release-train-supervisor` skill can invoke the same loop directly; the one-
 
 ## 6. Self-Improvement
 
+### Per-Project Parallelism & Conflict-Resolution Playbook Loop
+
+Capture a collision as an observation brief with `project`, `hotspot`, `collision`, and `verified_resolution`. An Operator Decision Card may promote a project-specific recipe to `projects/<name>/PROJECT.md` or a universal rule to `runbooks/pitfalls.md`. Propagate the template and overlap-check improvements downstream through `wiki-delivery-sync`; never silently promote an observation into policy.
+
 Product delivery stays in `projects/<repo>/`. Control-plane adaptations stay in `projects/wiki/`:
 
 - Record a process mistake as a lightweight observation brief in `projects/wiki/briefs/later/<change_id>.md` (`status: observation`). Do not edit a runbook from the observation itself.

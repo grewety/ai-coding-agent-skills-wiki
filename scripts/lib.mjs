@@ -199,6 +199,17 @@ export function parseFrontmatter(text) {
   return { data, body: normalized.slice(end + 5) };
 }
 
+export function projectPlaybook(text) {
+  const { data, body } = parseFrontmatter(text);
+  const companions = String(data.parallel_companions ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const section = body.match(/^##\s+Parallelism & Conflict Playbook\s*#*\s*$([\s\S]*?)(?=^#{1,2}\s|$(?![\s\S]))/m);
+  const missing = companions.filter((p) => {
+    const escaped = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return !section || !new RegExp(`(?<![A-Za-z0-9._/-])${escaped}(?![A-Za-z0-9._/-])`).test(section[1]);
+  });
+  return { data, companions, missing, hasSection: Boolean(section) };
+}
+
 export function formatYamlScalar(value) {
   if (value == null) return "null";
   const text = String(value);

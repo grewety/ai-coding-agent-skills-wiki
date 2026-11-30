@@ -973,6 +973,9 @@ test("overlap-check passes disjoint briefs and fails closed on path, skill, spec
       "## Scope",
       `- Extend [[${idA}]] and [[${unshippedId}]] inside \`src/auth/\` and \`skills/security/auth-skill/scripts/token.mjs\`.`,
       "",
+      "## Dependencies & Sequencing",
+      `- Requires [[${idA}]] and [[${unshippedId}]].`,
+      "",
     ].join("\n"),
   );
   writeFileSync(
@@ -1008,5 +1011,37 @@ test("overlap-check passes disjoint briefs and fails closed on path, skill, spec
   assert.equal(failCli.status, 1);
   assert.match(failCli.stdout, /overlap-check conflict/);
 
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("project playbooks govern shared companions and dependency sections", () => {
+  const root = vault();
+  const profile = path.join(root, "projects", "demo", "PROJECT.md");
+  const ids = ["alpha-slice-0123456789abcdefghjkmnpqrs", "bravo-slice-0123456789abcdefghjkmnpqrt"];
+  const brief = (id, fields, body = "") => writeFileSync(path.join(root, "projects", "demo", "briefs", "next", `${id}.md`), `---\ntitle: Slice\ntype: brief\nproject: demo\nchange_id: ${id}\nlane: next\n${fields}\n---\n\n${body}\n`);
+  const check = () => spawnSync(process.execPath, [wiki, "overlap-check", "--root", root, "--project", "demo", ...ids], { encoding: "utf8" });
+  writeFileSync(profile, "---\ntitle: Demo\ntype: project\nparallel_companions: README.md, manifest.json\nrepo_visibility: public\n---\n\n# Demo\n\n## Parallelism & Conflict Playbook\n\n`README.md` and `manifest.json`: rebase and verify.\n");
+  brief(ids[0], "scope_paths: src/a, README.md", `## Origin\n[[${ids[1]}]]\n## Sources\n[[${ids[1]}]]`);
+  brief(ids[1], "scope_paths: src/b, README.md");
+  let result = check();
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /with parallel_companions: README\.md/);
+  brief(ids[1], "scope_paths: src/a/file, README.md");
+  assert.match(check().stdout, /\[path_overlap\]/);
+  brief(ids[1], "scope_paths: README.md");
+  assert.match(check().stdout, /\[companion_only_scope\]/);
+  brief(ids[1], "scope_paths: NoNe");
+  result = check();
+  assert.equal(result.status, 0, result.stdout);
+  assert.doesNotMatch(result.stdout, /unknown_scope/);
+  brief(ids[1], `scope_paths: none\ndepends_on: ${ids[0]}`);
+  assert.match(check().stdout, /\[mutual_dependency\]/);
+  brief(ids[1], "scope_paths: none", `## Dependencies & Sequencing\n[[${ids[0]}]]`);
+  assert.match(check().stdout, /\[mutual_dependency\]/);
+  writeFileSync(profile, "---\ntitle: Demo\ntype: project\nparallel_companions: README.md, manifest.json\nrepo_visibility: invalid\n---\n\n# Demo\n\n## Parallelism & Conflict Playbook\n\n`README.md` only.\n");
+  const found = rules(checkVault(root));
+  assert.ok(found.includes("project-playbook"));
+  assert.ok(found.includes("project-schema"));
+  assert.match(check().stderr, /\[project-playbook\]/);
   rmSync(root, { recursive: true, force: true });
 });

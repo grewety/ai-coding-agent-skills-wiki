@@ -5,13 +5,18 @@ project: ai-coding-agent-skills
 slug: macos-native-skill-qualification
 change_id: macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5
 github_issue: 116
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: finishing
 scope_paths: docs/configurable-backends.md, docs/claude-reviewer.md, openspec/specs/macos-qualification
-worktree_head: 4214628870d08fcb91f390d82e6ec9dd3a1a6a8a
-next_action: Fast-forwarded onto #114 release 42146288; freezing qualification plan via clean Cycle-1 charter-v1 approach review while awaiting clean-host Node/OpenSpec provisioning choice
+worktree_head: 0c1f4e42cef925cbb3077932cf10d3140a95a9ad
+next_action: PRs #120 & #121 merged onto main (7e822cce) and Issue #116 CLOSED; completing final Pages parity readback before worktree retirement and brief-ship
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 7e822cce8d9f49c948323d9e0bfab13870d5125e
+receipt_sha256: 2a1c9ebab58a28606ff9ded7933039ee89af7988aa9ca64764e46d915b5dcf59
+prs: "120, 121"
+summary: "Qualified native Apple Silicon (arm64 macOS 26.7.3) companion skill install, build, workspace, and process-denial probes on release 42146288; recorded native test-suite tmpdir/platform findings and Scope 3 auth block (1.67 USD settled)"
 ---
 
 # Change Brief: Native macOS Skill Qualification

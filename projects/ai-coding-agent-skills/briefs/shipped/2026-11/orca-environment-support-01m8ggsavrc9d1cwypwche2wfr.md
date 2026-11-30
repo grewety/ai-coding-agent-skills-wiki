@@ -4,10 +4,20 @@ type: brief
 project: ai-coding-agent-skills
 slug: orca-environment-support
 change_id: orca-environment-support-01m8ggsavrc9d1cwypwche2wfr
-github_issue: null
-lane: later
-status: brief
-updated: 2026-11-28
+github_issue: 118
+prs: "122, 123"
+lane: shipped
+status: shipped
+stage: finishing
+scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, openspec/specs/contained-independent-review, tests/orca-environment-support.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_specs: release-train-supervision, contained-independent-review
+worktree_head: f610cf5beb9d0cae77523ca29bd3ea8d653d6c71
+next_action: Archive Closure PR #123 (Fixes #118) open and awaiting check settlement + merge onto main
+updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 76e6e2f080b1c3e0e414a9dd66d9d927267d1a3c
+receipt_sha256: 30ae5619bda9ccb168e20effbe5e742390c2d456cf0a9b2b382c4911f0d9bdd0
+summary: "Added portable Orca WSL2/macOS Driver adapter (orca-driver-adapter.mjs), fail-closed admission/reconciliation/monitoring/approval guards, 5 PR #122 Aikido Deep Review hardenings, and truthful host read-only inspection (8.20 USD settled)"
 ---
 
 # Change Brief — Orca Environment Support for Delivery Skills
