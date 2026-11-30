@@ -7,6 +7,9 @@ change_id: agy-implementer-qualification-01m8gvt1jgb0hjps603gqzqfcn
 github_issue: null
 lane: next
 status: brief
+depends_on: autopilot-direct-custody-and-pr-shift-left-01m8nema6ank17t6e64azwtd3c
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, docs, openspec/specs, tests
+scope_specs: exclusive-worker-runtime
 updated: 2026-11-28
 ---
 
