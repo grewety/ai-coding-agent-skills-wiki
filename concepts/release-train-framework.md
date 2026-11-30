@@ -23,13 +23,16 @@ Modeled on [`Ar9av/obsidian-wiki`](https://github.com/Ar9av/obsidian-wiki) with 
 
 ---
 
-## 2. Two-Role Operating Model
+## 2. Direct-Driver Operating Model
 
 | Role | Who / Where | Owns |
 | :--- | :--- | :--- |
 | **Operator (You)** | Human decision-maker | Product intent, scope/safety trade-offs, exact frozen-plan approval, paid-budget exceptions, `finish` publication authority, and post-release `sync-skills`. |
 | **Supervisor** | Interactive chat agent | Reads the wiki, reconciles live git/GitHub state, dispatches Driver panes, runs the reactive monitoring loop for the active harness, triages routine diagnostics, emits numbered Decision Cards on real gates, and keeps each active brief's frontmatter current. |
 | **Driver** | Autonomous coding agent in an isolated worktree | Executes the OpenSpec lifecycle (`propose → freeze → execute → verify → finish`), runs tests/gates, invokes independent reviewers, and makes local commits. |
+| **Independent Reviewer** | Fresh, read-only session in a separate workspace | Verifies frozen plans, candidates, and PR-fix deltas independently. |
+
+The three agent roles follow `Operator -> Supervisor -> Driver + Independent Reviewer`. Direct Drivers do not require `run-implementer.mjs` `codexHome` slot locks; those apply only to opt-in `exclusive` sub-workers.
 
 > **Single task authority:** OpenSpec `tasks.md` inside the target repository remains the sole mutable task list for an active change. Neither GitHub issues nor this wiki acts as a second task list.
 
@@ -112,6 +115,8 @@ Do not embed a second wiki runtime inside a product repository, and do not store
 - **No → Keep it in this external operational wiki:**
   - `projects/<repo>/briefs/{later,next,now}/` — pre-spec shaping, rough feature ideas, and in-flight release-train state (once shipped, durable product explanations graduate into `<product-repo>/docs/` and the brief retires untouched to `briefs/shipped/YYYY-MM/`).
   - `references/`, `concepts/`, `decisions/`, `runbooks/`, & `logs/YYYY-MM/` — point-in-time ecosystem evaluations, cross-project syntheses, control-plane ADRs, Supervisor runbooks, and non-release activity notes.
+
+External episodic agent memory (tools-only `/mcp/<repo-slug>/` or `wiki-shared`; see [[runbooks/adapters/README]]) never substitutes for commit-coupled `<product-repo>/docs/`, `<product-repo>/adr/`, `AGENTS.md`, or `openspec/specs/`.
 
 **Agent Pushback Rule (Boundary Drift & Intent Mismatch):**
 Treat this split as an active heuristic, not silent dogma. An AI coding agent must push back explicitly and present a numbered **Decision Card** (naming the concrete coupling or ceremony risk) in **both** directions:

@@ -10,9 +10,21 @@ updated: 2026-11-29
 
 Read the supervisor adapter and, when the Driver sits in a separate pane host, the pane adapter before the first dispatch. If the harness has no file here, stop and add one. Do not invent flags.
 
+## Knowledge Routing and External Memory
+
+Use three buckets for knowledge, with Hindsight access gated by role:
+
+1. **Commit-coupled contracts, architecture, and test invariants:** Keep these in Git-tracked `<repo>/AGENTS.md`, `<repo>/docs/`, `<repo>/adr/`, and `openspec/` (see [[concepts/release-train-framework]]). Use AST/graph tools such as `codebase-memory-mcp` and `ripgrep` for deterministic code structure.
+2. **Project-only episodic memory:** Debugging root causes, fixture quirks, and rejected spikes may use a Hindsight **Single-Bank URL Lock** at `<hindsight-origin>/mcp/<repo-slug>/`, in tools-only mode (`memory_mode: "tools"`, `auto_recall: false`, `auto_retain: false`). URL-path bank binding enforces per-repository isolation without relying on LLM `recall_tags` discipline.
+3. **Cross-project and toolchain insights:** Interactive Supervisor and shaping sessions in the operational wiki may mount the **Multi-Bank Root URL** `<hindsight-origin>/mcp/` with default `X-Bank-Id: wiki-shared`. Write to `wiki-shared` and explicitly recall with `bank_id: "<repo-slug>"` across projects in [[hot]]; promote settled rules to [[runbooks/pitfalls]] or [[decisions/README]].
+
+**Role gating:** Interactive pairing and Supervisor diagnostic triage may enable Hindsight in tools-only mode. Autonomous worktree Drivers, including `hermes-dev-exec` and headless Codex Drivers executing frozen OpenSpec plans, disable external memory so execution relies on frozen `openspec/` and repo docs without test-loop noise. Independent Reviewers, including `hermes-dev-review` and isolated Direct-CLI worker homes, must have zero memory plugins and zero `/mcp` memory mounts, preserving sealed-packet independence under [[decisions/001-direct-cli-reviewer-simplification]].
+
+Hindsight `retain`, `recall`, and `reflect` support explicit episodic recall. Dialectic user-persona inference with Honcho is rejected: it duplicates [[_meta/voice]] and risks softening fail-closed Decision Card stops. Concrete URLs, `HINDSIGHT_API_KEY`, and `.agents/plugins/local-memory/` belong only in gitignored host-local config or `_meta/local.md`; never ingest `_meta/local.md` into any memory bank.
+
 ## Adapter Sheets
 
-- [Antigravity](antigravity.md) — Supervisor timer (`schedule` floor + Herdr/Orca status fast-wakeup)
+- [Antigravity](antigravity.md) — Supervisor timer and AGY Driver CLI with Grok reviewer pairing
 - [Herdr](herdr.md) — Pane & agent host (`herdr agent wait --timeout` fast path + plain-terminal fallback)
 - [Orca](orca.md) — Native `orca orchestration` coordinator mailbox & `orca-cli` `tui-idle` terminal host
 - [Grok Build](grok.md) — Supervisor `monitor` (`herdr agent wait --timeout` fast path + `sleep` fallback)
@@ -29,7 +41,7 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 
 | Harness | Tier | Role | Reactive one-shot timer | Pane control | Auto-approve | Lifecycle hooks (`SessionStart`) | Adapter |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Antigravity** | Tier 1 | Supervisor | Native `schedule` (`TimerCondition: "any"` floor + Herdr/Orca fast-wait) | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed | None (use `TRAIN.md` resume line) | [antigravity.md](antigravity.md) |
+| **Antigravity** | Tier 1 | Supervisor / AGY Driver | Supervisor native `schedule` floor; Driver monitored by handover and floor | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed; Driver `--mode auto` | None (use `TRAIN.md` resume line) | [antigravity.md](antigravity.md) |
 | **Orca** | Tier 1 | Supervisor / Pane host | Native `orca orchestration` mailbox push + `terminal wait --for tui-idle --timeout-ms` | Native `ORCA worktree` / `terminal` / `orchestration` CLI | Per-agent (`--approve-for-me`, etc.) | Repo setup hooks (`--setup`) | [orca.md](orca.md) |
 | **Grok Build** | Tier 2 | Supervisor | `monitor` wrapper (`herdr agent wait --timeout` + `sleep` fallback) | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed | None (use `TRAIN.md` resume line) | [grok.md](grok.md) |
 | **Codex CLI** | Tier 2 | Driver | None (driven by Supervisor) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | `--approve-for-me` (Auto-review) | `SessionStart` (`hooks.json`) | [codex.md](codex.md) |

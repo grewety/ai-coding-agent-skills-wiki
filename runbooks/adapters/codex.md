@@ -19,6 +19,14 @@ Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such 
 4. **Network-blocked `gh` false-negative:** under network-blocked `workspace-write`, `gh auth status` falsely reports an invalid token in `hosts.yml`. Escalate outside the sandbox before diagnosing token failure.
 5. **Exact allowlists & read-only checks:** pass exact file paths in worker allowlists (a directory prefix is not a grant), and inspect worktrees with `git --no-optional-locks status -sb` during Direct-CLI reviews.
 6. **Auto-review grant placement (`<= 650`-char trigger):** Codex Auto-review requires explicit paid-review and remote-publication (`git push`, `gh pr create`, `gh pr merge`) grants in the live pane prompt rather than solely inside `supervisor-decision.json`. Write detailed multi-step instructions to a markdown file under `$RECORDS_ROOT/<change_id>/` (using the file-writing tool, never a heredoc) and send a single-line `<= 650`-character `herdr pane send-text` trigger containing only the concise operator grant (exact USD cap, packet cap, PR/merge/sync scope) plus that file path, followed by `sleep 1`, `herdr pane send-keys <pane> enter`, and `herdr pane read` confirming `• Working`.
+7. **Safe triggers and review workspace:** Single-quote one-line `herdr agent prompt` and `herdr pane send-text` triggers; write caps as `10 USD` or `30 USD` so shell expansion cannot corrupt them. Before `review-candidate.mjs --prepare`, bind `worker.identity.workspace` to a detached verification clone outside `$REPO_ROOT` and `$WT` (or use `--auto-detached-workspace` once shipped).
+8. **Non-destructive cleanup:** Never use `rm -rf` in a Driver session. Use `--out <tmp-dir>` for builds and follow [Operational Pitfalls](../pitfalls.md) to quarantine scratch files and remove linked worktrees safely.
+
+## Memory Scope and Role Gating
+
+Interactive repo pairing, including Claude Code `.mcp.json` or Codex project-scoped MCP configuration, uses the Hindsight Single-Bank endpoint `<hindsight-origin>/mcp/<repo-slug>/` in tools-only mode (`memory_mode: "tools"`, `auto_recall: false`, `auto_retain: false`), without per-turn auto-capture hooks. Headless autonomous worktree Drivers executing frozen OpenSpec plans disable external memory mounts. Isolated Direct-CLI Independent Reviewer worker homes forbid all memory plugins and `/mcp` memory mounts. See [[runbooks/adapters/README]].
+
+Concrete URLs, `HINDSIGHT_API_KEY`, and `.agents/plugins/local-memory/` belong only in gitignored host-local config or `_meta/local.md`; never ingest `_meta/local.md` into any memory bank.
 
 ## Capabilities
 

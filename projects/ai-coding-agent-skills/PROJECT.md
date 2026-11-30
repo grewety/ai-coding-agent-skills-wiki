@@ -19,6 +19,7 @@ updated: 2026-11-27
 3. **Single source of truth for tasks:** Native OpenSpec `tasks.md` inside `$REPO_ROOT` is the sole mutable task authority. GitHub issues/PRs and this wiki never act as a second task list.
 4. **Archive immutability:** `openspec/changes/archive/` and Git history preserve closed changes verbatim. Active documentation and code describe only the current design.
 5. **Synchronized documentation:** Any change to skill prerequisites, versions, installation routes, or workflows updates all affected current guides in the same change before completion.
+6. **Shift-left SAST:** When `skills/**` or `scripts/**` changes, run local `aikido_scan_paths` on a standalone snapshot with a real `.git` directory before the `finish-ready` Decision Card; a linked worktree `.git` pointer can make `opengrep` `git ls-files` exit `2`. Bundle any local-CLI SAST false-positive disposition into the single `finish` operator touch. Non-blocking bot replies on a commit whose required checks are all `SUCCESS` need no second interrupt unless they raise a new root defect.
 
 ## Standing Automatic Caps (No Operator Interrupt Needed)
 
@@ -27,4 +28,4 @@ updated: 2026-11-27
 - **Baseline-matching Hermes cautions:** During execution and `finish`, if the local Hermes release scan produces **zero new findings** compared to `main` (finding-by-finding match after line-number shifts), accept the unchanged baseline cautions automatically without interrupting the operator; escalate immediately if any new finding appears.
 - **Post-merge `install:local --update`:** Automatically included whenever the operator authorizes a merge or `finish` (no separate post-release sync confirmation needed).
 - **Target operator touches per change:** **1 (`finish` publication authority)** once a brief is dispatched (escalating earlier only on real goal/scope/invariant drift, cap exhaustion, or a new security/CI finding requiring disposition).
-6. **Reconcile before dispatch:** Active briefs in `briefs/now/` own their live `github_issue`, `prs`, and `worktree_head` frontmatter. `node scripts/wiki.mjs reconcile` compares active briefs with live git and GitHub before any Driver command.
+7. **Reconcile before dispatch:** Active briefs in `briefs/now/` own their live `github_issue`, `prs`, and `worktree_head` frontmatter. `node scripts/wiki.mjs reconcile` compares active briefs with live git and GitHub before any Driver command.

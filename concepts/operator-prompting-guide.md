@@ -20,7 +20,7 @@ flowchart TD
   u1["YOU: Resume Supervisor or /openspec-propose &lt;change-id&gt; &lt;goal&gt;"] --> a1["AUTO (Planning): Isolated worktree, draft plan, validation, independent plan review, routine fixes, plan-only freeze"]
   a1 --> s1{"HARD STOP — Approval Card (no code edited yet)"}
   s1 -->|"YOU: changes: ..."| a1
-  s1 -->|"YOU: approve and run"| a2["AUTO (Local Delivery): Implementer builds code and tests, full gates, independent read-only review, routine bug fixes, local commits"]
+  s1 -->|"YOU: approve and run"| a2["AUTO (Local Delivery): Driver builds code and tests, full gates, independent read-only review, routine bug fixes, local commits"]
   a2 --> s2{"HARD STOP — Finish Card (nothing pushed to GitHub)"}
   s2 -->|"YOU: finish or finish and sync"| a3["AUTO (Ship and Closeout): Push branch, open PR, CI, merge, archive and receipt PR, close issue, retire worktree, optional skill sync"]
   a3 --> s3(["HARD STOP — Done (never starts next change automatically)"])

@@ -5,9 +5,13 @@ project: wiki
 slug: direct-cli-review-workspace-separation
 change_id: direct-cli-review-workspace-separation-01m8m2gavdp5g8bqa9hn5m5zwx
 github_issue: null
-lane: later
-status: observation
-updated: 2026-11-29
+lane: shipped
+status: shipped
+updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 0762c5924e4934d46412e623e69274905ef0dd64
+receipt_sha256: none
+summary: "Promoted detached worker.identity.workspace rule into runbooks/pitfalls.md (#15) and runbooks/adapters/codex.md"
 ---
 
 # Observation: Set `worker.identity.workspace` to Detached Clone in Candidate Review Requests

@@ -22,6 +22,12 @@ Profile-scoped ergonomics and governance boundaries for Hermes CLI sessions (`he
    - **Unverified reactive Supervisor timer:** Do not run Hermes as an unattended reactive Supervisor until a one-shot wakeup route is live-qualified and documented here; use a Tier 1/2 Supervisor from [Harness Adapters](README.md) or the manual 1-line `TRAIN.md` resume fallback.
    - **Release security scanner is separate:** Target-repo `HERMES_SOURCE=<trusted-checkout> npm run test:security` invokes the Hermes package scanner from a source checkout and does not load `~/.hermes/profiles/`.
 
+## Hindsight Profile Bank Isolation
+
+The native Hindsight plugin (`$HERMES_HOME/hindsight/config.json`) binds one static `bank_id` per Hermes profile, not per `--in "$TARGET_DIR"` working directory. Enabling `auto_retain: true` on a shared `hermes-dev` profile would mix repositories in one bank. Keep `hermes-dev` tools-only (`memory_mode: "tools"`, `auto_recall: false`, `auto_retain: false`) pinned to `bank_id: "wiki-shared"`, or disable it with `hermes memory off` in favor of explicit repo-scoped `<hindsight-origin>/mcp/<repo-slug>/` routing.
+
+`hermes-dev-exec` Autonomous Drivers disable external memory; `hermes-dev-review` Independent Reviewers forbid all memory plugins and `/mcp` memory mounts. Concrete URLs, `HINDSIGHT_API_KEY`, and `.agents/plugins/local-memory/` belong only in gitignored host-local config or `_meta/local.md`; never ingest `_meta/local.md` into any memory bank. See [[runbooks/adapters/README]].
+
 ## Capabilities
 
 | Capability | Support |

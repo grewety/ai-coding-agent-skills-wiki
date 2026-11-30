@@ -4,13 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: autopilot-direct-custody-and-pr-shift-left
 change_id: autopilot-direct-custody-and-pr-shift-left-01m8nema6ank17t6e64azwtd3c
-github_issue: null
-lane: next
-status: brief
+github_issue: 114
+lane: now
+status: active
+stage: publishing
+worktree_head: 260bc2f33611e5c287dca77b2eaf5735fc9e0b3d
+next_action: Operator Option 1 finish authorized; pushing 260bc2f3, merging implementation PR + archive closure PR (Fixes #114), and verifying Pages parity + local skill sync
 depends_on: test-suite-in-process-speedup-and-hygiene-01m8ky0ahcn8q6yameqegxt4q2
-scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, docs, openspec/specs, tests
-scope_specs: openspec-integration, contained-independent-review, lossless-closeout-evidence
-updated: 2026-11-29
+scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs, openspec/specs, tests
+scope_specs: openspec-integration, contained-independent-review, lossless-closeout-evidence, delivery-preflight-and-parity
+updated: 2026-11-30
 ---
 
 # Change Brief: First-Class Direct-Edit Custody (`schemaVersion: 2`), Attachment Deduplication, Portable `pr-watch` & Pre-PR Aikido Shift-Left
@@ -40,10 +43,10 @@ Eliminate the largest remaining post-`#107` runtime and reliability friction poi
 2. **Detached Reviewer Workspace Automation, Non-Destructive Trash Quarantine (`mv` over `rm -rf`), Attachment Deduplication & Preflight Cost-Hold Readout (`autonomous-implementation-review` / `delivery-preflight.mjs`):**
    - In `review-candidate.mjs --prepare`: automatically deduplicate any `request.attachments` path already included in the candidate diff/packet inventory (emitting a machine-readable `deduplicatedAttachments` field instead of duplicating bytes across packets), and support `--auto-detached-workspace` (retiring superseded detached clones via non-destructive same-filesystem `fs.rename` to an `0700` `openspec-trash/obsolete-<change>-<ts>-*` staging folder rather than `rm -rf` so sandboxed Auto-review policies never block cleanup).
    - In `delivery-preflight.mjs`: report whether the pinned reviewer emits native cost telemetry (`costSettlement: "reported" | "retained-upper-bound"`) so `grok`/`agy` `maxBudgetUsd` sizing against `maxTotalUsd` is visible in `0.12s` preflight.
-3. **Portable `gh 2.x` `pr-watch`, GraphQL `reviewThreads` Readback & Pre-PR Shift-Left (`evidence-cli.mjs` / `docs/`):**
-   - Replace `gh api --paginate --slurp` in `evidence-cli.mjs` with `gh 2.45`-compatible `--paginate --jq '.check_runs[]'` NDJSON parsing (with regression coverage for multi-page check-run responses without `--slurp`).
+3. **Portable `gh 2.x` `pr-watch`, Optional `SKIPPED` Check Settlement, GraphQL `reviewThreads` Readback & Pre-PR Shift-Left (`evidence-cli.mjs` / `docs/`):**
+   - Replace `gh api --paginate --slurp` in `evidence-cli.mjs` with `gh 2.45`-compatible `--paginate --jq '.check_runs[]'` NDJSON parsing (with regression coverage for multi-page check-run responses without `--slurp`), and map `COMPLETED` / `SKIPPED` (and `NEUTRAL`) check conclusions deterministically (preserving fail-closed required-check enforcement while allowing optional checks such as `Aikido Security: Deep Review` on test-only or record-only PRs to settle without spurious `state: "unverified"`).
    - Include unresolved GraphQL `reviewThreads` (`totalUnresolved`, thread IDs, comment URLs, `isOutdated`, and commit OIDs) directly in `pr-watch` JSON output so check settlement and review-thread inspection happen in a single deterministic call.
-   - Add optional pre-PR local SAST/review hook support in `delivery-preflight.mjs` / `openspec-delivery` references so local scanners run before `gh pr create`.
+   - Add optional pre-PR local SAST/review hook support in `delivery-preflight.mjs` / `openspec-delivery` references so local scanners run before `gh pr create`, and synchronize `1.14.9` / `0.29.7` / `1.19.7` versions and current documentation across `SKILL.md`, `.claude-plugin/marketplace.json`, `README.md`, `AGENTS.md`, `skills/*/AGENTS.md`, and `docs/`.
 
 ## Hard Invariants
 

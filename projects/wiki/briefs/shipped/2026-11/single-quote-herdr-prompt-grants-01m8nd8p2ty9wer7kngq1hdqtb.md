@@ -5,9 +5,13 @@ project: wiki
 slug: single-quote-herdr-prompt-grants
 change_id: single-quote-herdr-prompt-grants-01m8nd8p2ty9wer7kngq1hdqtb
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 0762c5924e4934d46412e623e69274905ef0dd64
+receipt_sha256: none
+summary: "Promoted single-quote Herdr trigger and spelled-out USD rule into runbooks/pitfalls.md (#14) and runbooks/adapters/codex.md"
 ---
 
 # Observation: Single-quote `herdr agent prompt` triggers and spell out USD amounts

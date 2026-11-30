@@ -10,8 +10,9 @@ Canonical vocabulary for this wiki and its release-train workflows. Use the cano
 
 | Term | Canonical Meaning | _Avoid_ |
 | :--- | :--- | :--- |
-| **Supervisor** | Session reading this wiki, reconciling git/GitHub state, monitoring a Driver pane via reactive checks, and presenting numbered Decision Cards at real governance gates. | _orchestrator, meta-agent, manager bot_ |
-| **Driver** | Execution session running inside a target repository worktree that proposes, implements, verifies, and finishes an OpenSpec change. | _worker bot, coder, runner_ |
+| **Supervisor** | Session reading this wiki, reconciling git/GitHub state, monitoring a Driver pane via reactive checks, and presenting numbered Decision Cards at real governance gates. | _orchestrator, director, meta-agent, manager bot_ |
+| **Driver** | Execution session running inside a target repository worktree that proposes, implements, verifies, and finishes an OpenSpec change. | _orchestrator, director, implementer, worker bot, coder, runner_ |
+| **Independent Reviewer** | Fresh, read-only, separate-workspace reviewer session verifying frozen plans, candidates, and PR-fix deltas. | _self-review, co-author, inline linter_ |
 | **Brief** | Self-contained Markdown file at `projects/<name>/briefs/<lane>/<slug>-<ulid>.md` owning a single change's intent, scope, and live frontmatter state. | _ticket, story, spec, state file_ |
 | **Lane** | Directory-based release-train state (`now`, `next`, `later`, `parked`, `shipped/YYYY-MM`). Moving a file across lanes via `wiki.mjs brief-move` changes its state. | _column, backlog bucket, queue_ |
 | **Decision Card** | Crisp, numbered operator prompt (`1`–`4`, with `1` recommended) emitted only at real governance gates, naming items by title and ID (`<title> (#92)`). | _status dump, wall of text, escalation ping_ |

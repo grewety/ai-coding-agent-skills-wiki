@@ -5,9 +5,17 @@ project: wiki
 slug: external-memory-bank-isolation-and-role-gating
 change_id: external-memory-bank-isolation-and-role-gating-01m8kw39efxe0e5xyzm2qh6jkz
 github_issue: null
-lane: later
-status: brief
-updated: 2026-11-29
+lane: shipped
+status: shipped
+stage: finish-ready
+scope_paths: runbooks/adapters/hermes.md, runbooks/adapters/antigravity.md, runbooks/adapters/codex.md, runbooks/adapters/README.md, runbooks/pitfalls.md, decisions/out-of-scope/README.md, concepts/release-train-framework.md
+worktree_head: 0e8e9ce77b91f14f3c1dd8d996f57f8bf782da76
+next_action: Finish-ready at 0e8e9ce in /tmp/wiki-driver-memory; awaiting operator finish/ship authorization alongside Issue #114
+updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 0e8e9ce
+receipt_sha256: none
+summary: "Codified Hindsight multi-bank isolation, tools-only role gating, and adapter scoping rules"
 ---
 
 # Change Brief: External Agent Memory — Multi-Bank Isolation, Role Gating & Adapter Rules

@@ -29,6 +29,7 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
    - **Execution (`approve and run`):** Include any required pre-authorized worker home from `_meta/local.md`, and require exact file paths in worker allowlists.
    - **Finish (`finish`):** Pre-bundle the `$0` CI checks, the local security scan plus operator-confirmed unchanged provider readback, the bounded deep-review credits, the `$0` CI-retry cap, and an explicit 1-packet closure review budget when the automatic ledger is near its cap.
    - **PR-fix delta reviews:** When authorizing a targeted PR-fix delta review where a 512 KiB spillover is plausible, pre-authorize up to 2 packets up front so spillover does not trigger a separate packet-count stop.
+4. Before emitting the `finish-ready` Decision Card for changes to `skills/**` or `scripts/**`, run local `aikido_scan_paths` against a standalone snapshot with a real `.git` directory. A linked worktree's `.git` pointer can make `opengrep`'s `git ls-files` exit `2`. Bundle any local-CLI SAST false-positive disposition into the single `finish` operator touch.
 
 ## 3. Escalation Filter (1-Touch Goal-Locked Autopilot)
 
@@ -112,9 +113,9 @@ Prefer an atomic JSON handover channel in `$RECORDS_ROOT/<change_id>/` (target X
 When supervising 2+ concurrent Driver sessions across disjoint changes (`briefs/now/<change_id>.md`):
 
 1. **Disjoint-scope preflight before launch:** Run `node scripts/wiki.mjs overlap-check --project <name> <change_id_a> <change_id_b> [...]` before dispatching a second Driver in the same repository. Proceed in parallel only when `overlap-check` exits `0` (disjoint file prefixes, disjoint capability specs, and zero unmet or mutual dependencies); otherwise sequence the changes.
-2. **Isolated worktrees & physical worker slots:**
+2. **Isolated worktrees & optional worker slots:**
    - Give each Driver its own linked Git worktree (`change/<change_id>`), Driver pane/worker, and per-change record directory (`$RECORDS_ROOT/<change_id>/`). `node scripts/wiki.mjs reconcile` discovers all linked worktrees via `git worktree list --porcelain` and validates each active brief's `worktree_head` independently.
-   - Because `run-implementer.mjs` reserves exclusive physical slots keyed by worker home (`implementer.slot === implementer.codexHome`), bind each concurrent Codex Driver to a distinct `0700` worker home in gitignored `_meta/local.md` (for example `codex-worker-home-1`, `codex-worker-home-2`) or pair heterogeneous backends (`codex` + `agy`) so concurrent Drivers never block on a shared slot lock.
+   - The Direct-Driver model is `Operator -> Supervisor -> Driver + Independent Reviewer`; Direct Drivers do not require `run-implementer.mjs` slot locks. Only when opt-in `exclusive` sub-workers are used, `run-implementer.mjs` reserves physical slots keyed by worker home (`implementer.slot === implementer.codexHome`); bind concurrent sub-workers to distinct `0700` homes in gitignored `_meta/local.md` or use heterogeneous backends.
 3. **Multiplexed reactive checks & per-change authority:**
    - Arm per-Driver fast-wakeup status waits (`herdr agent wait --timeout`, `ORCA terminal wait --for tui-idle --timeout-ms`, or native [Orca](adapters/orca.md) multi-worker Run mailbox) alongside one shared `180–360s` timeout floor (`TimerCondition: "any"`). On each wakeup, read `$RECORDS_ROOT/<change_id>/driver-handover.json` for **every** brief in `briefs/now/` and run `node scripts/wiki.mjs reconcile`.
    - If Driver A reaches a governance gate while Driver B is still `working`, emit Driver A's numbered Decision Card **and** immediately re-arm the reactive check for Driver B in the same turn. One change's stop never suspends authorized monitoring of another.

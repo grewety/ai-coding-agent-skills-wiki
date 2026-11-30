@@ -5,9 +5,13 @@ project: wiki
 slug: move-to-obsolete-trash-over-rm-rf
 change_id: move-to-obsolete-trash-over-rm-rf-01m8nez0meda5e9dnm51b31d3n
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 0762c5924e4934d46412e623e69274905ef0dd64
+receipt_sha256: none
+summary: "Promoted mv-to-openspec-trash quarantine and --out build rules into runbooks/pitfalls.md (#16) and runbooks/adapters/herdr.md"
 ---
 
 # Observation: Prefer Non-Destructive `mv` to `obsolete-*` Trash Staging Over `rm -rf`
