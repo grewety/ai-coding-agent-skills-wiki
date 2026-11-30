@@ -4,14 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: low-touch-ledger-and-rebase-hardening
 change_id: low-touch-ledger-and-rebase-hardening-01m8hrnp177pxdch1rj6zchnj9
-github_issue: null
-prs: null
-lane: now
-status: active
-stage: proposing
-worktree_head: null
-next_action: Creating dedicated worktree, binding GitHub issue, drafting Goal-First plan, and running charter-v1 approach review to Freeze
-updated: 2026-11-29
+github_issue: 107
+prs: "108, 109"
+lane: shipped
+status: shipped
+stage: finishing
+worktree_head: 0084c5afceed9c24acf065e948dc77535e9a75b7
+next_action: Watching closure PR #109 checks (1-pkt closure review passed at $0.31) toward merge, #107 closure, and live GitHub Pages parity
+updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: eda0a643184713d4897631d752f535620e9e40b1
+receipt_sha256: d82f15db4ff0a7e9e9355149bf2bf36f60cc822c5863de27a4827345465ffefa
+summary: "Shipped propose-to-finish-ready autopilot, actual-cost review-ledger settlement, rebase-safe Goal Contract digests, bounded 1-cycle PR auto-remediation, and duplicate-check disambiguation (1.14.7 / 0.29.5 / 1.19.5)"
 ---
 
 # Change Brief: 1-Touch Autopilot (`propose-to-finish-ready`), Ledger Settlement, Rebase-Safe Plan Digests, and Bounded PR Auto-Remediation
