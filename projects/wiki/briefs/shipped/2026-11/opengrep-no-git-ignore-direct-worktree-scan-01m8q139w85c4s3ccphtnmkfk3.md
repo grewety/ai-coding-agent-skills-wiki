@@ -5,10 +5,14 @@ project: wiki
 slug: opengrep-no-git-ignore-direct-worktree-scan
 change_id: opengrep-no-git-ignore-direct-worktree-scan-01m8q139w85c4s3ccphtnmkfk3
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, projects/ai-coding-agent-skills/PROJECT.md
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 48a89aa
+receipt_sha256: none
+summary: "Promoted direct opengrep --experimental --no-git-ignore worktree SAST scan into pitfalls #21 and supervisor-dispatch"
 ---
 
 # Observation: Direct `opengrep --experimental --no-git-ignore` Worktree SAST Scan

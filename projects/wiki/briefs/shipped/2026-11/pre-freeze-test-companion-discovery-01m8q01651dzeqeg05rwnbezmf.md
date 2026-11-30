@@ -5,10 +5,14 @@ project: wiki
 slug: pre-freeze-test-companion-discovery
 change_id: pre-freeze-test-companion-discovery-01m8q01651dzeqeg05rwnbezmf
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, runbooks/supervisor-dispatch.md
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 48a89aa
+receipt_sha256: none
+summary: "Promoted pre-freeze test-companion grep into pitfalls #20 and supervisor-dispatch"
 ---
 
 # Observation: Pre-Freeze Discovery of Test-Coupled Version & Inventory Companions

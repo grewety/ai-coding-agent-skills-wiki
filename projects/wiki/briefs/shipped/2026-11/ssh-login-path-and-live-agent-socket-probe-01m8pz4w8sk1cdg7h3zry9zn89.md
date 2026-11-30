@@ -5,9 +5,13 @@ project: wiki
 slug: ssh-login-path-and-live-agent-socket-probe
 change_id: ssh-login-path-and-live-agent-socket-probe-01m8pz4w8sk1cdg7h3zry9zn89
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 48a89aa
+receipt_sha256: none
+summary: "Promoted remote SSH login PATH and live agent-socket probe into pitfalls #18 and supervisor-dispatch"
 ---
 
 # Observation: Probe Login `PATH` (`~/.local/bin`, `/opt/homebrew/bin`) and Live `~/.ssh/agent.socket` on Remote SSH Hosts

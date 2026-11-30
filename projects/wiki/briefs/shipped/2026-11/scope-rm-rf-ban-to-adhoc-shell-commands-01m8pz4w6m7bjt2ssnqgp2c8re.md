@@ -5,9 +5,13 @@ project: wiki
 slug: scope-rm-rf-ban-to-adhoc-shell-commands
 change_id: scope-rm-rf-ban-to-adhoc-shell-commands-01m8pz4w6m7bjt2ssnqgp2c8re
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 48a89aa
+receipt_sha256: none
+summary: "Promoted ad-hoc shell rm -r/rm -rf phrasing into pitfalls #16 and codex adapter #8"
 ---
 
 # Observation: Phrase `rm -rf` Ban as Ad-Hoc Shell `rm -r` / `rm -rf` Only

@@ -5,9 +5,13 @@ project: wiki
 slug: scope-hermes-safe-verdict-to-new-packages-plus-baseline
 change_id: scope-hermes-safe-verdict-to-new-packages-plus-baseline-01m8pzka1hr9k4cet49nkhkpzm
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 48a89aa
+receipt_sha256: none
+summary: "Promoted Hermes safe-verdict + addedFindings 0 baseline comparison into pitfalls #19"
 ---
 
 # Observation: Scope Hermes `safe`-Verdict Invariants to Newly Added Packages + `addedFindings: 0` Baseline Comparison

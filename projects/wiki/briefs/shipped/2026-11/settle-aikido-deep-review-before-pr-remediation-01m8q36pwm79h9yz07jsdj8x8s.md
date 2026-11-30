@@ -5,10 +5,14 @@ project: wiki
 slug: settle-aikido-deep-review-before-pr-remediation
 change_id: settle-aikido-deep-review-before-pr-remediation-01m8q36pwm79h9yz07jsdj8x8s
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, runbooks/supervisor-dispatch.md
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 48a89aa
+receipt_sha256: none
+summary: "Promoted pr-watch --settle-all Deep Review settlement rule into pitfalls #22 and supervisor-dispatch"
 ---
 
 # Observation: Settle `Aikido Security: Deep Review` to `COMPLETED` Before Batching PR Remediation
