@@ -1,7 +1,7 @@
 ---
 title: Supervisor Dispatch Runbook
 type: runbook
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Supervisor Dispatch Runbook
@@ -27,9 +27,11 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 2. Invoke `review-candidate.mjs` directly. Do not wrap it in a compound `set -e` script.
 3. Pre-bundle the grants the phase needs:
    - **Execution (`approve and run`):** Include any required pre-authorized worker home from `_meta/local.md`, and require exact file paths in worker allowlists.
-   - **Finish (`finish`):** Pre-bundle the `$0` CI checks, the local security scan plus operator-confirmed unchanged provider readback, the bounded deep-review credits, the `$0` CI-retry cap, and an explicit 1-packet closure review budget when the automatic ledger is near its cap.
+   - **Finish (`finish`):** Pre-bundle the `$0` CI checks, the local security scan plus operator-confirmed unchanged provider readback, the bounded deep-review credits, the `$0` CI-retry cap, and an explicit 1-packet closure review budget when the automatic ledger is near its cap. Always wait for `Aikido Security: Deep Review` and all other active PR checks to reach `COMPLETED` (`pr-watch --settle-all`) before reading `reviewThreads` or dispatching a PR remediation commit.
    - **PR-fix delta reviews:** When authorizing a targeted PR-fix delta review where a 512 KiB spillover is plausible, pre-authorize up to 2 packets up front so spillover does not trigger a separate packet-count stop.
-4. Before emitting the `finish-ready` Decision Card for changes to `skills/**` or `scripts/**`, run local `aikido_scan_paths` against a standalone snapshot with a real `.git` directory. A linked worktree's `.git` pointer can make `opengrep`'s `git ls-files` exit `2`. Bundle any local-CLI SAST false-positive disposition into the single `finish` operator touch.
+4. Before emitting the `finish-ready` Decision Card for changes to `skills/**` or `scripts/**`, run a shift-left SAST scan on modified scripts: if MCP `aikido_scan_paths` exits `2` (`Could not get files from git ls-files`) on a linked worktree, invoke the cached `opengrep-cli` binary directly with `scan --experimental --no-git-ignore --config "$HOME/.cache/aikido-mcp/opengrep_rules/rules" --json <changed-files...>` (or scan a standalone `.git` snapshot). Bundle any local-CLI SAST false-positive disposition into the single `finish` operator touch.
+5. Before sealing or dispatching any brief that modifies or adds files under `skills/**`, check `PROJECT.md` `parallel_companions` and grep `tests/` for literal package, version, and file-inventory assertions referencing the modified skill names so mechanical companions are included in `scope_paths` before freeze.
+6. Before dispatching remote-host SSH qualification Drivers, verify a live `SSH_AUTH_SOCK` (`ssh-add -l`, falling back from stale `agent-environment` files to the live socket in `_meta/local.md`) and probe remote binaries via a login shell (`zsh -lic` / `bash -lc`) plus `~/.local/bin` and `/opt/homebrew/bin`.
 
 ## 3. Escalation Filter (1-Touch Goal-Locked Autopilot)
 

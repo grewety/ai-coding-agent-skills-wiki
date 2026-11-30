@@ -4,10 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-ops-dataview-and-handover-templates
 change_id: delivery-ops-dataview-and-handover-templates-01m8hyfrzda2za2xyegrezsfb3
-github_issue: null
-lane: later
-status: brief
-updated: 2026-11-29
+github_issue: 127
+lane: now
+status: active
+stage: planning
+prs: []
+worktree_head: 27035a688cd92f81a5965ae2c42b9f712f4a5d97
+next_action: Propose, freeze, and implement Dataview vault templates and schema-validated handover-write helper
+scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, skills/software-development/openspec-delivery/references/operator-workflow.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, openspec/specs/delivery-wiki, tests/delivery-operations.test.mjs, tests/orca-environment-support.test.mjs, tests/operator-workflow.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_specs: release-train-supervision, delivery-wiki
+updated: 2026-11-30
 ---
 
 # Change Brief: Align `delivery-operations` Templates with Dataview Vault & Driver Handover Contract

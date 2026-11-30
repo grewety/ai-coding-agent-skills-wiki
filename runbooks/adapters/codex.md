@@ -1,7 +1,7 @@
 ---
 title: Codex CLI Adapter
 type: runbook
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Codex CLI Adapter
@@ -20,7 +20,8 @@ Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such 
 5. **Exact allowlists & read-only checks:** pass exact file paths in worker allowlists (a directory prefix is not a grant), and inspect worktrees with `git --no-optional-locks status -sb` during Direct-CLI reviews.
 6. **Auto-review grant placement (`<= 650`-char trigger):** Codex Auto-review requires explicit paid-review and remote-publication (`git push`, `gh pr create`, `gh pr merge`) grants in the live pane prompt rather than solely inside `supervisor-decision.json`. Write detailed multi-step instructions to a markdown file under `$RECORDS_ROOT/<change_id>/` (using the file-writing tool, never a heredoc) and send a single-line `<= 650`-character `herdr pane send-text` trigger containing only the concise operator grant (exact USD cap, packet cap, PR/merge/sync scope) plus that file path, followed by `sleep 1`, `herdr pane send-keys <pane> enter`, and `herdr pane read` confirming `• Working`.
 7. **Safe triggers and review workspace:** Single-quote one-line `herdr agent prompt` and `herdr pane send-text` triggers; write caps as `10 USD` or `30 USD` so shell expansion cannot corrupt them. Before `review-candidate.mjs --prepare`, bind `worker.identity.workspace` to a detached verification clone outside `$REPO_ROOT` and `$WT` (or use `--auto-detached-workspace` once shipped).
-8. **Non-destructive cleanup:** Never use `rm -rf` in a Driver session. Use `--out <tmp-dir>` for builds and follow [Operational Pitfalls](../pitfalls.md) to quarantine scratch files and remove linked worktrees safely.
+8. **Non-destructive cleanup:** Never invoke ad-hoc shell `rm -r` or `rm -rf` commands in a Driver session (repository scripts cleaning their own internal `fs.rmSync` staging directories inside disposable roots remain permitted). Use `--out <tmp-dir>` for builds and follow [Operational Pitfalls](../pitfalls.md) to quarantine scratch files and remove linked worktrees safely.
+9. **Safety-classifier hygiene & tainted-session replacement:** Instruct Drivers to verify SAST/path-traversal/TOCTOU behavior via static code inspection and deterministic unit mocks rather than writing active exploit or filesystem race-condition PoC scripts. If OpenAI's cyber-safety classifier fires (`ⓘ This content can't be shown ... You can choose a rewrite to start a new chat`), pressing `Escape` dismisses the modal visually **but** leaves the session history tainted so subsequent prompts re-trigger the modal. Quarantine any scratch PoC file, close the tainted tab (`herdr tab close <tab_id>`), and start a fresh Codex Driver session with `--approve-for-me --add-dir "$CHANGE_RECORDS" --add-dir "$REPO_ROOT"` (never passing sandbox-bypass flags), resuming from the retained records on disk.
 
 ## Memory Scope and Role Gating
 

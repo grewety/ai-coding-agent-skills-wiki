@@ -7,7 +7,10 @@ change_id: xdg-records-standalone-config-and-ttl-01m8hz8x0zx2x4a0e427gpshs4
 github_issue: null
 lane: later
 status: brief
-updated: 2026-11-29
+depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n
+scope_paths: docs/openspec-operator-runbook.md, docs/openspec-workflow.md, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery, openspec/specs/openspec-integration, tests/xdg-records.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_specs: openspec-integration
+updated: 2026-11-30
 ---
 
 # Change Brief: XDG Verification Records, Standalone Config, and 7-Day TTL Pruning

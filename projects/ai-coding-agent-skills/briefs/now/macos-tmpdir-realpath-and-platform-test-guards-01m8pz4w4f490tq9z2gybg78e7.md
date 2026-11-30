@@ -4,12 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: macos-tmpdir-realpath-and-platform-test-guards
 change_id: macos-tmpdir-realpath-and-platform-test-guards-01m8pz4w4f490tq9z2gybg78e7
-github_issue: null
-lane: next
-status: brief
+github_issue: 126
+lane: now
+status: active
+stage: planning
+prs: []
+worktree_head: 27035a688cd92f81a5965ae2c42b9f712f4a5d97
+next_action: Propose, freeze, and implement native macOS test-suite portability (0 failures on arm64 under /tmp and /private/tmp)
 depends_on: macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5
-scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, docs/configurable-backends.md, docs/claude-reviewer.md, openspec/specs/macos-qualification, tests
-scope_specs: macos-qualification, exclusive-worker-runtime, openspec-integration
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, docs/configurable-backends.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/claude-installation.md, docs/worker-runtime.md, docs/openspec-workflow.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/macos-qualification, openspec/specs/exclusive-worker-runtime, tests/agent-setup.test.mjs, tests/bounded-worker.test.mjs, tests/delivery-preflight.test.mjs, tests/delivery-runtime-setup.mjs, tests/direct-edit-custody-fixtures.mjs, tests/gate-capture.test.mjs, tests/git-fixture-template.mjs, tests/implementer-claims.test.mjs, tests/implementer-runtime.test.mjs, tests/implementer-sandbox.test.mjs, tests/item55-pr-fix-lineage.test.mjs, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/openspec-integration.test.mjs, tests/planning-boundary.test.mjs, tests/protected-finish.test.mjs, tests/review-command-fixture.mjs, tests/review-direct-fixture.mjs, tests/review-direct.test.mjs, tests/review-incremental.test.mjs, tests/run-implementer.test.mjs, tests/terminal-adapters.test.mjs, tests/test-shards.mjs, tests/worker-handoff.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/fixture-durations.json
+scope_specs: macos-qualification, exclusive-worker-runtime
 updated: 2026-11-30
 ---
 
@@ -28,8 +32,8 @@ Bring the full `npm test` suite (`703` tests) to **100% pass (`0` failures)** on
 
 ## Scope
 
-1. **Canonicalize Disposable Temp Paths (`realpathSync.native` / `realpathSync`):**
-   - Normalize temporary workspace, clone, and test fixture roots created from `os.tmpdir()` / `TMPDIR` across test helpers and workspace/containment path comparators (`git-environment.mjs`, `evidence-retention.mjs`, and `tests/` helpers) so macOS `/var/folders/...` -> `/private/var/folders/...` and `/tmp` -> `/private/tmp` symlinks never cause false `separate()` or checkout-root mismatches.
+1. **Canonicalize Disposable Temp Fixture Roots (`realpathSync.native` / `realpathSync` in `tests/`):**
+   - Normalize temporary workspace, clone, and test fixture roots created from `os.tmpdir()` / `TMPDIR` across the affected `tests/` helpers and test files (leaving `openspec-delivery`'s strict canonical-path rejection invariant intact, since all `93` `/tmp`-only failures already passed under canonical `/private/tmp` in `#116`) so macOS `/var/folders/...` -> `/private/var/folders/...` and `/tmp` -> `/private/tmp` symlinks never cause false fixture-setup mismatches.
 2. **Platform-Aware Test Gating for Linux-Only `bounded-worker` Suites (`tests/`):**
    - Gate Linux-only `bounded-worker` integration tests with `{ skip: process.platform !== 'linux' && 'bounded-worker requires Linux' }`, while adding explicit cross-platform unit tests proving `bounded-worker` deterministically refuses `darwin` and `win32` with an actionable error message and zero partial state.
 3. **Re-Verify on Designated Apple Silicon macOS Runner & Update Qualification Matrix:**

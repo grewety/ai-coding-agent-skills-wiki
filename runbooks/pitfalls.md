@@ -1,7 +1,7 @@
 ---
 title: Operational Pitfalls
 type: runbook
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Operational Pitfalls
@@ -23,9 +23,14 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 13. For Codex `--approve-for-me` Auto-review, place the concise explicit operator grant (exact USD cap, packet cap, and PR/merge/sync scope) directly in the `<= 650`-character 1-line pane trigger alongside the path to a dedicated instruction file under `$RECORDS_ROOT/<change_id>/` (written via file-writing tool, never heredoc); on-disk JSON files alone do not satisfy Auto-review for paid reviews or remote GitHub publication.
 14. Single-quote every one-line `herdr agent prompt` or `herdr pane send-text` trigger and spell caps as `10 USD` or `30 USD` to prevent shell expansion of dollar amounts.
 15. Before `review-candidate.mjs --prepare`, bind `worker.identity.workspace` to a detached verification clone outside `$REPO_ROOT` and `$WT` (or use `--auto-detached-workspace` once available).
-16. Never use `rm -rf` in Driver sessions: build with `--out <tmp-dir>` and quarantine obsolete scratch files or clones with `mv <path> ${TMPDIR:-/tmp}/openspec-trash/obsolete-<slug>-<utc-ts>-<name>` in a `0700` directory on the same filesystem; for linked worktrees move untracked and ignored files out first, then use `git worktree remove` without `--force`, never raw-move the worktree root.
-
+16. Never invoke ad-hoc shell `rm -r` or `rm -rf` commands in Driver sessions (repository scripts such as `npm test`, `npm run build --out`, and `install:local` cleaning their own internal `fs.rmSync` staging subdirectories inside disposable roots remain permitted): build with `--out <tmp-dir>` and quarantine obsolete scratch files or clones with `mv <path> ${TMPDIR:-/tmp}/openspec-trash/obsolete-<slug>-<utc-ts>-<name>` in a `0700` directory on the same filesystem; for linked worktrees move untracked and ignored files out first, then use `git worktree remove` without `--force`, never raw-move the worktree root.
 17. **Scope full-suite V8 coverage-parity runs to test-suite refactors:** Include serial baseline-to-candidate V8 coverage-parity runs in Driver instructions only when the frozen Goal Contract explicitly governs equivalent test-suite refactoring (target-repo `AGENTS.md` Verification). Carrying parity into standard feature or custody changes burns ~20+ minutes across baseline, draft, and candidate runs and can trigger spurious ~`0.01%` serial-vs.-sharded branch deltas even when all Goal Contract gates (`npm test`) pass.
+18. Before dispatching remote-host SSH qualification Drivers, verify a live `SSH_AUTH_SOCK` (`ssh-add -l`, falling back from stale `agent-environment` files to the live agent socket in `_meta/local.md`) and probe remote binaries via a login shell (`zsh -lic` / `bash -lc`) plus `~/.local/bin` and `/opt/homebrew/bin`.
+19. Phrase Hermes `skills-guard` Goal Contract invariants as `verdict: safe` (`0` findings) on newly added skill packages plus `addedFindings: 0` against the `main` baseline across the full repository, rather than requiring zero cautions on pre-existing baseline packages.
+20. Before sealing or freezing any brief that modifies or adds files under `skills/**`, inspect `PROJECT.md` `parallel_companions` and grep `tests/` for literal package, version, and file-inventory assertions referencing the modified skill names so coupled test/doc companions are included in `scope_paths` up front.
+21. When MCP `aikido_scan_paths` exits `2` (`Could not get files from git ls-files`) on linked worktrees, run the cached `opengrep-cli` binary directly with `scan --experimental --no-git-ignore --config "$HOME/.cache/aikido-mcp/opengrep_rules/rules" --json <changed-files...>` to scan worktree files in `< 2s` without temporary clones.
+22. Wait for `Aikido Security: Deep Review` and all other active PR review checks to reach `COMPLETED` (`pr-watch --settle-all`) before reading GraphQL `reviewThreads` or dispatching a PR remediation batch, avoiding split commits across streaming inline comments.
+23. Never write active exploit or filesystem race-condition PoC scripts in Codex Drivers (verify SAST/TOCTOU behavior via static inspection and deterministic unit mocks); if OpenAI's safety classifier triggers (`ⓘ This content can't be shown`), quarantine any scratch script, close the tainted tab, and start a fresh `--approve-for-me` Driver session from retained records.
 
 ## Periodic Mechanical-vs-Judgement Audit
 

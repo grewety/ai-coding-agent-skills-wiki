@@ -7,7 +7,10 @@ change_id: intent-driven-adr-schema-support-01m8k0ta6123fgh24asbwhad3p
 github_issue: null
 lane: later
 status: brief
-updated: 2026-11-29
+depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n
+scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/planning-inventory.mjs, skills/software-development/openspec-delivery/references, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, docs/openspec-workflow.md, docs/openspec-installation.md, docs/claude-installation.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/openspec-integration, tests/openspec-metadata.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_specs: openspec-integration
+updated: 2026-11-30
 ---
 
 # Change Brief: Downstream `intent-driven` ADR Schema & Design References in `openspec-delivery`
