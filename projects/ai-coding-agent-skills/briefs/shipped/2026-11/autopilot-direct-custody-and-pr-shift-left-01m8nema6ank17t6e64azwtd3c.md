@@ -5,15 +5,20 @@ project: ai-coding-agent-skills
 slug: autopilot-direct-custody-and-pr-shift-left
 change_id: autopilot-direct-custody-and-pr-shift-left-01m8nema6ank17t6e64azwtd3c
 github_issue: 114
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: publishing
-worktree_head: 260bc2f33611e5c287dca77b2eaf5735fc9e0b3d
-next_action: Operator Option 1 finish authorized; pushing 260bc2f3, merging implementation PR + archive closure PR (Fixes #114), and verifying Pages parity + local skill sync
+prs: "115, 117"
+worktree_head: 28ea8aa6ca744937d5183dfbcc2ecc4ca9b73ee6
+next_action: Implementation PR #115 merged (e27bdbb); watching 100% record-only Archive Closure PR #117 (Aikido check code passed, 0 threads) + Pages parity
 depends_on: test-suite-in-process-speedup-and-hygiene-01m8ky0ahcn8q6yameqegxt4q2
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs, openspec/specs, tests
 scope_specs: openspec-integration, contained-independent-review, lossless-closeout-evidence, delivery-preflight-and-parity
 updated: 2026-11-30
+shipped_date: 2026-11-30
+shipped_commit: 42146288
+receipt_sha256: 384457d2658414c6bed0b038eb5343d24e22a2e777ff4968125ee4489cbd7485
+summary: "Shipped schemaVersion 2 direct-edit custody, attachment dedup, and portable pr-watch (12.15 USD settled)"
 ---
 
 # Change Brief: First-Class Direct-Edit Custody (`schemaVersion: 2`), Attachment Deduplication, Portable `pr-watch` & Pre-PR Aikido Shift-Left

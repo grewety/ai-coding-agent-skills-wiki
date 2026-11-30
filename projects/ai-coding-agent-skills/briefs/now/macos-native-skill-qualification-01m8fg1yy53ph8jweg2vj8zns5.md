@@ -4,10 +4,14 @@ type: brief
 project: ai-coding-agent-skills
 slug: macos-native-skill-qualification
 change_id: macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5
-github_issue: null
-lane: later
-status: brief
-updated: 2026-11-27
+github_issue: 116
+lane: now
+status: active
+stage: proposing
+scope_paths: docs/configurable-backends.md, docs/claude-reviewer.md, openspec/specs/macos-qualification
+worktree_head: 4214628870d08fcb91f390d82e6ec9dd3a1a6a8a
+next_action: Fast-forwarded onto #114 release 42146288; freezing qualification plan via clean Cycle-1 charter-v1 approach review while awaiting clean-host Node/OpenSpec provisioning choice
+updated: 2026-11-30
 ---
 
 # Change Brief: Native macOS Skill Qualification
