@@ -22,13 +22,15 @@ Fold four empirically proven supervision lessons from [[delivery-preflight-codex
 Consolidates and promotes:
 - [[single-quote-herdr-prompt-grants-01m8nd8p2ty9wer7kngq1hdqtb]] (`$10` in double-quoted `herdr agent prompt` expanded `$1` -> `""`, displaying `<=0/4 pkts` to Codex Auto-review).
 - [[direct-cli-review-workspace-separation-01m8m2gavdp5g8bqa9hn5m5zwx]] (`worker.identity.workspace` must point to a detached verification clone separate from `$WT` before `--prepare`).
+- [[move-to-obsolete-trash-over-rm-rf-01m8nez0meda5e9dnm51b31d3n]] (`rm -rf` is rejected by `--approve-for-me` Auto-review when untracked files exist; non-destructive `mv` to `openspec-trash/obsolete-*` + `--out` builds avoid destructive deletes).
 - Live `#107` findings on `aikido_scan_paths` (`opengrep` `git ls-files` fails inside linked Git worktrees whose `.git` file points outside `root`) and `grok` `receipt-only` ledger sizing (`costControl: "external-bound-required"` retains `maxBudgetUsd × packets`, so `$1.00`/pkt host configs fit 3× more packets under `$30.00` caps than `$2.50`/pkt configs).
 
 ## Scope
 
-1. **Promote Two Observations into `runbooks/pitfalls.md` & Archive Observations:**
+1. **Promote Three Observations into `runbooks/pitfalls.md` & `runbooks/adapters/codex.md`, then Archive Observations:**
    - Single-quote all `herdr agent prompt` / `herdr pane send-text` 1-line triggers (`'...'`) and write currency caps as `10 USD` / `75 USD` (never `$10` inside double quotes).
    - Always bind `worker.identity.workspace` in `review-candidate.mjs` requests to a detached verification clone outside `$REPO_ROOT` and `$WT` before `--prepare`.
+   - Never run `rm -rf` inside Driver sessions: prefer `--out <tmp-dir>` for site/distribution builds, quarantine obsolete scratch clones/untracked files via `mv <path> ${TMPDIR:-/tmp}/openspec-trash/obsolete-<slug>-<ts>-<name>` (`0700`, same filesystem), and `mv` untracked files out of linked worktrees before `git worktree remove` (never raw-`mv` a linked worktree root).
 2. **Add `agy` Driver CLI Guidance to `runbooks/adapters/antigravity.md` & Grok Reviewer Sizing (`runbooks/adapters/README.md`, `herdr.md`):**
    - Extend `runbooks/adapters/antigravity.md` (currently Supervisor-only) with Driver CLI flags (`agy --mode auto --add-dir ... -i`), monitoring via `driver-handover.json` + Supervisor `180–360s` `schedule` timeout floor (not `herdr agent wait`, since `agy` background tasks outlive prompt `idle`), and pairing `agy` (`google`) with `grok` (`xai`, `proofLevel: "receipt-only"`, `packetConcurrency: 3`, `maxBudgetUsd: 1.0`) for full provider independence within the `$30.00` automatic cap.
 3. **Pre-PR Local Aikido SAST Worktree Note (`runbooks/supervisor-dispatch.md`):**
