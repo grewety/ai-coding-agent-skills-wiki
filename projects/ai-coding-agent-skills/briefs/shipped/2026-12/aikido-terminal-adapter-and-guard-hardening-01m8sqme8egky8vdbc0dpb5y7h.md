@@ -5,13 +5,18 @@ project: ai-coding-agent-skills
 slug: aikido-terminal-adapter-and-guard-hardening
 change_id: aikido-terminal-adapter-and-guard-hardening-01m8sqme8egky8vdbc0dpb5y7h
 github_issue: 142
-lane: now
-status: in_progress
-stage: implementing
-worktree_head: 2342212
-next_action: Phase 2 implementation (gpt-6.2-sol) & candidate --prepare
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "#152, #156"
+worktree_head: 6a796a3
+next_action: Wait for PR #152 checks + Aikido Deep Review to settle, then squash-merge and archive
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs, tests/terminal-adapters.test.mjs
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: 6e29c7a
+receipt_sha256: none
+summary: "Hardened terminal-adapters.mjs descendant lifecycle/quiescence, bounded stdout/stderr capture, and symlink-safe transport writes (closes #142, #144, terminal-adapters #143)"
 ---
 
 # Change Brief: Aikido Terminal Adapter Hardening (#142, #143, #144)
