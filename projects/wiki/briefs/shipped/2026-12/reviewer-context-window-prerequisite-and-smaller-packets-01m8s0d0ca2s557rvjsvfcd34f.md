@@ -5,10 +5,14 @@ project: wiki
 slug: reviewer-context-window-prerequisite-and-smaller-packets
 change_id: reviewer-context-window-prerequisite-and-smaller-packets-01m8s0d0ca2s557rvjsvfcd34f
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, runbooks/supervisor-dispatch.md
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: abc4ec7
+receipt_sha256: none
+summary: "Promoted >=128k reviewer context-window prerequisite to pitfalls #28 and supervisor-dispatch"
 ---
 
 # Observation: Declare `>= 128k` Reviewer Context-Window Prerequisite & Configurable Smaller Packet Caps

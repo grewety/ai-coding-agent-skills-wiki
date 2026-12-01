@@ -5,8 +5,12 @@ project: ai-coding-agent-skills
 slug: token-oriented-review-budget-and-unlimited-mode
 change_id: token-oriented-review-budget-and-unlimited-mode-01m8s36wafh7342yy72h6hbhd1
 github_issue: null
-lane: later
-status: brief
+lane: now
+status: in-progress
+stage: proposing
+prs: []
+worktree_head: 60daaa403fff422f3f4a6d036205c62731b92ba8
+next_action: Phase 1 propose + prepare approach-01 (codex gpt-6.1-terra)
 updated: 2026-12-01
 ---
 

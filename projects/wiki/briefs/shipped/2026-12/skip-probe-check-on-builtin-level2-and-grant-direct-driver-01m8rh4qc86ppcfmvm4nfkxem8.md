@@ -5,10 +5,14 @@ project: wiki
 slug: skip-probe-check-on-builtin-level2-and-grant-direct-driver
 change_id: skip-probe-check-on-builtin-level2-and-grant-direct-driver-01m8rh4qc86ppcfmvm4nfkxem8
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, runbooks/supervisor-dispatch.md
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: abc4ec7
+receipt_sha256: none
+summary: "Promoted skip --probe-check on built-in Level-2 & Direct-Driver grant to pitfalls #27 and supervisor-dispatch"
 ---
 
 # Observation: Skip `--probe-check` on Built-In Level-2 Configs & Pre-Grant Direct-Driver Edits

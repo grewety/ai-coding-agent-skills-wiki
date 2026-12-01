@@ -5,10 +5,14 @@ project: wiki
 slug: charter-v1-readonly-boundary-and-clean-observations
 change_id: charter-v1-readonly-boundary-and-clean-observations-01m8rh4qa42c47ksexwgwpm2d1
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, runbooks/supervisor-dispatch.md
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: abc4ec7
+receipt_sha256: none
+summary: "Promoted charter-v1 read-only boundary & threshold alignment to pitfalls #25 and supervisor-dispatch"
 ---
 
 # Observation: Include Read-Only Sandbox Boundary in `charter-v1` Approach Reviews

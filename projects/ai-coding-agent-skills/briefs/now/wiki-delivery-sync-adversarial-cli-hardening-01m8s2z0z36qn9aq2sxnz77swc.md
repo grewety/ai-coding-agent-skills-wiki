@@ -5,8 +5,12 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-adversarial-cli-hardening
 change_id: wiki-delivery-sync-adversarial-cli-hardening-01m8s2z0z36qn9aq2sxnz77swc
 github_issue: null
-lane: later
-status: brief
+lane: now
+status: in-progress
+stage: proposing
+prs: []
+worktree_head: 60daaa403fff422f3f4a6d036205c62731b92ba8
+next_action: Phase 1 propose + prepare approach-01 (codex gpt-6.1-terra)
 updated: 2026-12-01
 ---
 

@@ -5,10 +5,14 @@ project: wiki
 slug: codex-network-escalation-and-phase1-packet-budget
 change_id: codex-network-escalation-and-phase1-packet-budget-01m8rh4q8405ydw8t5r713vp2p
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, runbooks/adapters/codex.md
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: abc4ec7
+receipt_sha256: none
+summary: "Promoted Codex network escalation & 10 USD Phase 1 budget to pitfalls #26 and adapters/codex"
 ---
 
 # Observation: Escalate Codex Sandbox for Direct-CLI Reviews & Size Phase 1 Grants for Worst-Case Reservation
