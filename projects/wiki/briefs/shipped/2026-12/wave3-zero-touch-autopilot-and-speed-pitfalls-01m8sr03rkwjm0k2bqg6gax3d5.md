@@ -5,10 +5,14 @@ project: wiki
 slug: wave3-zero-touch-autopilot-and-speed-pitfalls
 change_id: wave3-zero-touch-autopilot-and-speed-pitfalls-01m8sr03rkwjm0k2bqg6gax3d5
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: projects/ai-coding-agent-skills/PROJECT.md, runbooks/pitfalls.md, runbooks/supervisor-dispatch.md, runbooks/adapters/codex.md
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: d36ff58
+receipt_sha256: none
+summary: "Promoted Wave 3 zero-touch autopilot, schemaVersion 4 flat-rate reviewer default, zero-pause Phase 1 ceilings, and Supervisor-owned GitHub publication rules"
 ---
 
 # Observation: Wave 3 Zero-Touch Autopilot, Unlimited Budget & Parallel Speed Rules
