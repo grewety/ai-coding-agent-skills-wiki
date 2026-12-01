@@ -13,15 +13,23 @@ updated: 2026-12-01
 # Change Brief: Wiki Delivery Sync Adversarial Local-CLI Hardening
 
 ## Goal
-Harden four local-CLI edge cases in `skills/delivery-operations/wiki-delivery-sync/scripts/` deferred from Issue `#133` (`[[starter-vault-scaffolder-and-onboarding-guide-01m8kdw9z0gexgz5gxfarpajpj]]`, PR `#134`, operator decision `I1`).
+Harden local-CLI edge cases in `skills/delivery-operations/wiki-delivery-sync/scripts/` deferred from Issue `#133` (`[[starter-vault-scaffolder-and-onboarding-guide-01m8kdw9z0gexgz5gxfarpajpj]]`, PR `#134`, operator decisions `I1` and `J1`).
 
 ## Scope
-- `skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs`: bind `init` to its collision-checked snapshot and `upgrade` to verified manifest + source hashes under `.wiki-scaffold.lock` so concurrent user edits cannot be overwritten.
+- `skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs`:
+  1. Bind `init` to its collision-checked snapshot and `upgrade` to verified manifest + source hashes under `.wiki-scaffold.lock` so concurrent user edits cannot be overwritten.
+  2. Compare effective host + `owner/name` together when checking repository uniqueness so one vault can register two distinct providers with the same `owner/name`.
+  3. Preserve customized `PROJECT.md` and `TRAIN.md` bytes when migrating a hostless legacy binding to a host-qualified private binding.
+  4. Validate `repository_host` whenever the property is present (reject explicit `null`/empty instead of falling back to `github.com`).
 - `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs`:
   1. Require `PROJECT.md` and cross-check its identity against any existing private binding in `_meta/local.md` before allowing a vault-only scope check (preventing a deleted `repository:` field from bypassing native proposal inspection).
   2. Inspect all distinct matching verified worktrees for a change and reject conflicting proposal evidence (or require an explicitly selected authoritative worktree) so Git inventory order cannot hide a conflict.
+  3. Include each declared `scope_specs` capability's canonical `openspec/specs/<capability>/` directory in path-overlap comparisons so a spec-only brief conflicts with an explicit path edit to that spec.
+- `skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs`:
+  1. Pass the verified host through `ghNumbers` / remote queries using a host-qualified repository selector (and leave verification pending for unsupported providers).
+  2. Track verified checkout availability separately from primary-branch `HEAD` so an unborn primary branch still enumerates linked worktrees and flags `worktree_head` drift.
 - `skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs`: validate enumerated `projects/` directory names against the single-component project-key grammar before accepting them (preventing POSIX directory names with literal backslashes from resolving to nested paths).
-- `tests/delivery-operations.test.mjs`: add focused regression coverage for all four hardening cases.
+- `tests/delivery-operations.test.mjs`: add focused regression coverage for all deferred hardening cases.
 
 ## Hard Invariants
 - Keep every script in `skills/delivery-operations/wiki-delivery-sync/scripts/` `<= 55,000` bytes.
