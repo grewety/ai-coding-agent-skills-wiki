@@ -5,14 +5,18 @@ project: ai-coding-agent-skills
 slug: aikido-change-guard-and-worker-test-hardening
 change_id: aikido-change-guard-and-worker-test-hardening-01m8sr03mfrck8zv5cpkehh58e
 github_issue: 143
-lane: now
-status: in_progress
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: "#154"
+prs: "#154, #155"
 worktree_head: be614ab
 next_action: Wait for PR #154 checks + Aikido Deep Review to settle, then squash-merge and archive
 scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, tests/bounded-worker.test.mjs, tests/change-guard.test.mjs
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: ddc823a
+receipt_sha256: none
+summary: "Hardened change-guard cleanliness/ignored-dependency gate and inventory bounds, and fixed bounded-worker.test.mjs CI flake (closes #140, #143)"
 ---
 
 # Change Brief: Aikido Change-Guard Hardening and Bounded-Worker Test Determinism
