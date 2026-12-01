@@ -5,16 +5,20 @@ project: ai-coding-agent-skills
 slug: wave-planner-and-zero-prompt-dispatch
 change_id: wave-planner-and-zero-prompt-dispatch-01m8rcp6dqjpyb0byb8hshr1xb
 github_issue: 149
-lane: now
-status: in_progress
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: "#153"
+prs: "#153, #157"
 worktree_head: d89707d
 next_action: Wait for PR #153 checks + Aikido Deep Review to settle, then squash-merge and archive
 depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n, starter-vault-scaffolder-and-onboarding-guide-01m8kdw9z0gexgz5gxfarpajpj
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki, openspec/specs/release-train-supervision, docs/delivery-operations.md, docs/getting-started.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: db5a73e
+receipt_sha256: none
+summary: "Implemented read-only wiki.mjs wave-plan and release-train-supervisor Zero-Prompt Wave Decision Card (closes #149)"
 ---
 
 # Change Brief: Wave Planner & Zero-Prompt Parallel Dispatch
