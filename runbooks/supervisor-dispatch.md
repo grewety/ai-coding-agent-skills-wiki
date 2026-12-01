@@ -1,7 +1,7 @@
 ---
 title: Supervisor Dispatch Runbook
 type: runbook
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Supervisor Dispatch Runbook
@@ -26,7 +26,7 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 1. Launch execution and `finish` from a fresh session rooted in the change worktree. Confirm the pane actually started before arming the timer.
 2. Invoke `review-candidate.mjs` directly. Do not wrap it in a compound `set -e` script.
 3. Pre-bundle the grants the phase needs:
-   - **Execution (`approve and run`):** Include any required pre-authorized worker home from `_meta/local.md`, and require exact file paths in worker allowlists.
+   - **Execution (`approve and run`):** Include any required pre-authorized worker home from `_meta/local.md`, require exact file paths in worker allowlists, pre-bundle `max_packets: 10` within the standing `20 USD` Phase 2 / `30 USD` project caps for multi-group changes, and pass only repository-relative gate commands (`npm test`, `npm run build`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`) to `gate-capture.mjs` while running local SAST (`opengrep-cli`) and `skills-guard` baseline comparisons as separate retained sidecar checks under `$RECORDS_ROOT/<change_id>/`.
    - **Finish (`finish`):** Pre-bundle the `$0` CI checks, the local security scan plus operator-confirmed unchanged provider readback, the bounded deep-review credits, the `$0` CI-retry cap, and an explicit 1-packet closure review budget when the automatic ledger is near its cap. Always wait for `Aikido Security: Deep Review` and all other active PR checks to reach `COMPLETED` (`pr-watch --settle-all`) before reading `reviewThreads` or dispatching a PR remediation commit.
    - **PR-fix delta reviews:** When authorizing a targeted PR-fix delta review where a 512 KiB spillover is plausible, pre-authorize up to 2 packets up front so spillover does not trigger a separate packet-count stop.
 4. Before emitting the `finish-ready` Decision Card for changes to `skills/**` or `scripts/**`, run a shift-left SAST scan on modified scripts: if MCP `aikido_scan_paths` exits `2` (`Could not get files from git ls-files`) on a linked worktree, invoke the cached `opengrep-cli` binary directly with `scan --experimental --no-git-ignore --config "$HOME/.cache/aikido-mcp/opengrep_rules/rules" --json <changed-files...>` (or scan a standalone `.git` snapshot). Bundle any local-CLI SAST false-positive disposition into the single `finish` operator touch.

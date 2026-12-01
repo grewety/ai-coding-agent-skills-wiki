@@ -1,7 +1,7 @@
 ---
 title: Operational Pitfalls
 type: runbook
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Operational Pitfalls
@@ -31,6 +31,7 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 21. When MCP `aikido_scan_paths` exits `2` (`Could not get files from git ls-files`) on linked worktrees, run the cached `opengrep-cli` binary directly with `scan --experimental --no-git-ignore --config "$HOME/.cache/aikido-mcp/opengrep_rules/rules" --json <changed-files...>` to scan worktree files in `< 2s` without temporary clones.
 22. Wait for `Aikido Security: Deep Review` and all other active PR review checks to reach `COMPLETED` (`pr-watch --settle-all`) before reading GraphQL `reviewThreads` or dispatching a PR remediation batch, avoiding split commits across streaming inline comments.
 23. Never write active exploit or filesystem race-condition PoC scripts in Codex Drivers (verify SAST/TOCTOU behavior via static inspection and deterministic unit mocks); if OpenAI's safety classifier triggers (`ⓘ This content can't be shown`), quarantine any scratch script, close the tainted tab, and start a fresh `--approve-for-me` Driver session from retained records.
+24. Pass only repository-relative gate commands (`npm test`, `npm run build`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`) into `gate-capture.mjs` so tracked `schemaVersion: 2` `evidence/receipt.json` stays free of private host paths; run local SAST (`opengrep-cli`) and `skills-guard` baseline comparisons separately as retained sidecar checks under `$RECORDS_ROOT/<change_id>/`, and pre-bundle `max_packets: 10` within the standing `20 USD` / `30 USD` caps for multi-group Phase 2 dispatches.
 
 ## Periodic Mechanical-vs-Judgement Audit
 
