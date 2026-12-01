@@ -34,8 +34,9 @@ Captures product implementation of wiki [[decisions/005-xdg-records-standalone-c
 2. **macOS & Windows Runtime Guards:**
    - **Permissions:** Enforce `0700`/`0600` POSIX mode bits on Linux and macOS; on Windows (`win32`), skip no-op POSIX mode-bit checks and instead verify paths resolve within the current user's profile (`%USERPROFILE%`, `%APPDATA%`, `%LOCALAPPDATA%`) while rejecting UNC/public roots unless explicitly pinned.
    - **Windows long paths & atomic renames:** Check `git config core.longpaths=true` on `win32` before creating `<slug>-<26-char-ulid>` worktrees under `%LOCALAPPDATA%`, and add bounded `EPERM`/`EBUSY`/`EACCES` retry on atomic `.tmp` renames when Windows file watchers hold transient handles.
-3. **Per-Change Record Grouping & Non-Destructive Scratch Quarantine (`trash/obsolete-*`):**
+3. **Per-Change Record Grouping, Ephemeral Detached Checkouts & Non-Destructive Scratch Quarantine (`trash/obsolete-*`):**
    - Default all CLI outputs (`delivery-cli.mjs`, `review-candidate.mjs`, `protected-finish.mjs`, `change-guard.mjs`) to write inside `changes/<change_id>/` rather than flat timestamped siblings.
+   - Stage ephemeral detached gate-capture and review workspaces (`review-workspace-*`, `child-gate-checkout`, `node_modules`) under `$XDG_CACHE_HOME/openspec-delivery/<project>/worktrees/` and quarantine/prune them immediately after SHA-256 evidence sealing (keeping only compact JSON/report receipts in `changes/<change_id>/`, preventing GB-scale per-change record bloat).
    - Quarantine obsolete scratch directories and untracked temporary files on `finish` closeout by renaming (`fs.rename`) into `$XDG_CACHE_HOME/openspec-delivery/<project>/trash/obsolete-<change_id>-<ts>-*` (same-filesystem move instead of destructive `rm -rf`, detaching linked Git worktrees cleanly via `git worktree remove` after moving untracked files out).
 4. **7-Day TTL Pruning (`delivery-cli.mjs prune`):**
    - Add a `prune` subcommand with `--ttl-days 7` (default) and `--dry-run` that lists and expires both `changes/<change_id>/` and `trash/obsolete-*` directories older than 7 days past closeout/mtime.

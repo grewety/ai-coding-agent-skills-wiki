@@ -21,7 +21,8 @@ Replace USD-based review spend caps and reservations in `autonomous-implementati
   - Introduce a simple budget config:
     - `budgetMode: "tokens" | "unlimited"`
     - When `"tokens"`: track and enforce total token usage (input + output + reasoning tokens) per run and per change, with a clear fallback/estimation or packet-count circuit breaker when a CLI client omits token telemetry.
-    - When `"unlimited"`: skip token/cost caps entirely while keeping an optional **max packets / max review rounds** circuit breaker so non-converging remediation loops still pause for operator review.
+    - When `"unlimited"`: skip token/cost caps entirely while keeping an optional **max packets / max review rounds** circuit breaker (defaulting to a 2-round convergence guard that recommends a cross-family second opinion or operator Decision Card instead of looping indefinitely on one reviewer).
+  - Harden `review-candidate.mjs` / `review-direct-receipt.mjs` against out-of-packet path citations: instruct reviewer prompts to cite only assigned packet paths, and record out-of-packet notes as non-fatal warnings rather than aborting remaining packets with `receipt-invalid`.
 - `skills/delivery-operations/openspec-delivery/` and shared `low-touch-policy.mjs`: align policy and documentation with token / unlimited budgets and remove USD cap boilerplate from Driver prompts and handover schemas.
 - `openspec/specs/` and unit tests: update specs, fixtures, and regression tests for `tokens` mode, `unlimited` mode, missing-telemetry handling, and max-rounds circuit-breaking.
 
