@@ -7,9 +7,9 @@ change_id: aikido-change-guard-and-worker-test-hardening-01m8sr03mfrck8zv5cpkehh
 github_issue: 143
 lane: now
 status: in_progress
-stage: proposing
-worktree_head: e03410f
-next_action: Phase 1 proposal & approach-review --prepare
+stage: implementing
+worktree_head: b1781b2
+next_action: Phase 2 implementation (gpt-6.2-sol) & candidate --prepare
 scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, tests/bounded-worker.test.mjs, tests/change-guard.test.mjs
 updated: 2026-12-01
 ---

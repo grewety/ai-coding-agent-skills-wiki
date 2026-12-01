@@ -7,9 +7,9 @@ change_id: aikido-terminal-adapter-and-guard-hardening-01m8sqme8egky8vdbc0dpb5y7
 github_issue: 142
 lane: now
 status: in_progress
-stage: proposing
-worktree_head: e03410f
-next_action: Phase 1 proposal & approach-review --prepare
+stage: implementing
+worktree_head: 2342212
+next_action: Phase 2 implementation (gpt-6.2-sol) & candidate --prepare
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs, tests/terminal-adapters.test.mjs
 updated: 2026-12-01
 ---
