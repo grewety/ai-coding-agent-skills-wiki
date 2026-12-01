@@ -1,5 +1,5 @@
 ---
-title: Change Brief — Aikido Terminal Adapter, Change-Guard, and Publish-Workflow Hardening
+title: Change Brief — Aikido Terminal Adapter Hardening (#142, #143, #144)
 type: brief
 project: ai-coding-agent-skills
 slug: aikido-terminal-adapter-and-guard-hardening
@@ -7,33 +7,30 @@ change_id: aikido-terminal-adapter-and-guard-hardening-01m8sqme8egky8vdbc0dpb5y7
 github_issue: null
 lane: next
 status: brief
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs, tests/terminal-adapters.test.mjs
 updated: 2026-12-01
 ---
 
-# Change Brief: Aikido Terminal Adapter, Change-Guard, and Publish-Workflow Hardening
+# Change Brief: Aikido Terminal Adapter Hardening (#142, #143, #144)
 
 ## Goal
-Harden `terminal-adapters.mjs`, `change-guard.mjs`, and `.github/workflows/publish-skills.yml` to resolve all 4 genuine Aikido `ai_pentest` security issues (`#140`, `#142`, `#143`, `#144`) in one cohesive Wave 4 change.
+Harden `skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs` to close Aikido security issues `#142` (detached descendant lifecycle), `#143` (unbounded worker stdout/stderr capture), and `#144` (worker-controlled transport symlinks) with deterministic regression tests.
 
 ## Scope
 - `skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs`:
-  1. **Detached descendant lifecycle (`#142`, Aikido `1151615162`):** Launch worker attempts in an identity-bound process group/session (or Windows job object), terminate the complete owned process tree on completion/timeout/violation, and verify quiescence before `publishResult` and `readHandoff` (fail closed if ownership or quiescence cannot be verified).
-  2. **Bounded stdout/stderr capture (`#143`, Aikido `1151615159`):** Enforce explicit byte limits on worker stdout/stderr capture buffers and fail closed / truncate deterministically when exceeded so a worker cannot exhaust orchestrator memory or disk.
+  1. **Detached descendant lifecycle (`#142`, Aikido `1151615162`):** Launch worker attempts in an identity-bound process group/session (or Windows job object), terminate the complete owned tree on completion, timeout, or violation, and perform positive quiescence verification before `publishResult` and `readHandoff` (fail closed if ownership or quiescence cannot be verified).
+  2. **Bounded stdout/stderr capture (`#143`, Aikido `1151615159`):** Enforce explicit byte caps on worker stdout/stderr capture buffers and fail closed or truncate deterministically when exceeded so a worker cannot exhaust orchestrator memory or disk.
   3. **Symlink-safe transport captures (`#144`, Aikido `1151615150`):** Canonicalize and enforce `O_NOFOLLOW` / realpath base-directory checks on every transport capture write so worker-controlled symlinks cannot redirect host writes outside the approved capture root.
-- `skills/software-development/openspec-delivery/scripts/change-guard.mjs`:
-  1. **Cleanliness gate vs. ignored dependency files (`#140`, Aikido `1151615165`):** Detect or reject gitignored executable/dependency overrides (such as stray local `node_modules` / untracked ignored files) that could bypass the cleanliness gate during shared verification.
-  2. **Bounded planning inventory reads (`#143`, Aikido `1151615147`):** Enforce explicit file-count and byte-size bounds when reading contributor-controlled planning inventories in `guard-worker`.
-- `.github/workflows/publish-skills.yml`:
-  1. **Action SHA-pin audit (`#140`, Aikido `1151615154`):** Verify every third-party GitHub Action in `publish-skills.yml` is pinned by full 40-character commit SHA (update any mutable tag/ref and confirm `tests/ci-supply-chain.test.mjs` covers it).
-- `tests/` and `openspec/specs/`: add focused regression tests for process-tree teardown, stdout/stderr buffer limits, transport symlink rejection, `change-guard.mjs` ignored-dependency + inventory bounds, and `publish-skills.yml` SHA pinning.
+- `tests/terminal-adapters.test.mjs` (plus any mechanical companion version pins per `PROJECT.md` `parallel_companions`): add focused regression tests covering process-tree termination/quiescence, stdout/stderr byte bounds, and transport symlink rejection.
 
 ## Hard Invariants
-- Keep `autonomous-implementation-review` and `openspec-delivery` within the 50-file package ceiling and `<= 55,000` bytes per core script.
-- Preserve cross-platform (`linux`, `darwin`, `win32`) behavior and zero-finding `opengrep` status.
+- Keep `autonomous-implementation-review` within the 50-file package ceiling and `terminal-adapters.mjs` `<= 55,000` bytes.
+- Preserve cross-platform (`linux`, `darwin`, `win32`) behavior and zero-finding `opengrep` status on changed code (`addedFindings: 0` vs `main`).
 - Preserve fail-closed behavior whenever ownership, quiescence, buffer limits, or path boundaries cannot be verified.
 
 ## Non-Goals
-- No changes to the 8 local-CLI SAST false positives (`#141`, Aikido group `61649335`), which were already ignored in Aikido and closed under operator decision `G1`.
+- No changes to `change-guard.mjs` (`[[aikido-change-guard-and-worker-test-hardening-01m8sr03mfrck8zv5cpkehh58e]]`) or `.github/workflows/publish-skills.yml` (`[[publish-skills-action-pinning-audit-01m8sr03pg7y6wdpamxgtwndbh]]`).
+- No changes to local-CLI SAST false positives (`#141`, already ignored and closed).
 
 ## Done Looks Like
-- All 4 open Aikido issues (`#140`, `#142`, `#143`, `#144`) are closed via the merged PR and archive closure PR with focused regression tests and zero new security findings.
+- Issues `#142`, `#144`, and the `terminal-adapters.mjs` portion of `#143` are resolved with focused regression tests and passing repository gates (`npm test`, `npm run build`, strict OpenSpec, `opengrep` 0 new findings).

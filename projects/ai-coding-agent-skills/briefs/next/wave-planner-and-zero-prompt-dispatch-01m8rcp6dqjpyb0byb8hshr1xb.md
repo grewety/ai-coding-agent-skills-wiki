@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: wave-planner-and-zero-prompt-dispatch
 change_id: wave-planner-and-zero-prompt-dispatch-01m8rcp6dqjpyb0byb8hshr1xb
 github_issue: null
-lane: later
+lane: next
 status: brief
 depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n, starter-vault-scaffolder-and-onboarding-guide-01m8kdw9z0gexgz5gxfarpajpj
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki, openspec/specs/release-train-supervision, docs/delivery-operations.md, docs/getting-started.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
