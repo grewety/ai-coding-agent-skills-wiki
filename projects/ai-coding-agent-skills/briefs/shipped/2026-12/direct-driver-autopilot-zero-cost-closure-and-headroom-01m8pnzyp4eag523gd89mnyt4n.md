@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: direct-driver-autopilot-zero-cost-closure-and-headroom
 change_id: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n
 github_issue: 132
-lane: now
-status: in-flight
+lane: shipped
+status: shipped
 stage: candidate-verification
 worktree_head: ef8d9d809853d89818c6ac8efd3d075a79299c59
 next_action: Exact-candidate 4 gates, sidecars, and detached candidate review on ef8d9d80 in w1:p25
@@ -14,6 +14,11 @@ depends_on: autopilot-direct-custody-and-pr-shift-left-01m8nema6ank17t6e64azwtd3
 scope_paths: AGENTS.md, README.md, .claude-plugin/marketplace.json, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, docs/openspec-workflow.md, docs/openspec-operator-runbook.md, docs/openspec-review-configuration.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/configurable-backends.md, docs/worker-runtime.md, docs/delivery-operations.md, openspec/specs/openspec-integration, openspec/specs/openspec-planning-and-freeze, openspec/specs/openspec-protected-finish, openspec/specs/lossless-closeout-evidence, openspec/specs/contained-independent-review, openspec/specs/delivery-preflight-and-parity, openspec/specs/exclusive-worker-runtime, openspec/specs/release-train-supervision, tests/agent-setup.test.mjs, tests/approach-convergence.test.mjs, tests/claude-packaging.test.mjs, tests/delivery-preflight.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/delivery-runtime-setup.mjs, tests/delivery-runtime.test.mjs, tests/delivery-status.test.mjs, tests/direct-edit-custody-fixtures.mjs, tests/documentation.test.mjs, tests/evidence-retention.test.mjs, tests/external-verification.test.mjs, tests/fixture-durations.json, tests/gate-capture.test.mjs, tests/implementer-claims.test.mjs, tests/implementer-observations.test.mjs, tests/implementer-runtime.test.mjs, tests/implementer-sandbox.test.mjs, tests/item55-finish-credits.test.mjs, tests/item55-pr-fix-lineage.test.mjs, tests/item55-review-concurrency.test.mjs, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/openspec-metadata.test.mjs, tests/openspec-orchestration-core.test.mjs, tests/openspec-policy.test.mjs, tests/openspec-references.test.mjs, tests/openspec-routing.test.mjs, tests/openspec-worker-continuation.test.mjs, tests/operator-workflow.test.mjs, tests/orchestration-corrections.test.mjs, tests/planning-boundary.test.mjs, tests/protected-finish.test.mjs, tests/review-candidate.test.mjs, tests/review-command-fixture.mjs, tests/review-direct-fixture.mjs, tests/review-direct.test.mjs, tests/review-incremental.test.mjs, tests/run-implementer.test.mjs, tests/terminal-adapters.test.mjs, tests/test-shards.mjs, tests/well-known-skills.test.mjs, tests/worker-handoff.test.mjs
 scope_specs: openspec-integration, openspec-planning-and-freeze, openspec-protected-finish, lossless-closeout-evidence, contained-independent-review, delivery-preflight-and-parity, exclusive-worker-runtime, release-train-supervision
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: 60daaa4
+receipt_sha256: none
+prs: "136, 137"
+summary: "Shipped Direct-Driver autopilot, deterministic zero-cost closure, agy native-home reviewer + pinned fallback, rebase review inheritance, and 49/50 + <=55KB/<=45KB headroom (PR #136 at 38741f7, Pages parity 164/164, closure PR #137 at 60daaa4, Issue #132 closed)."
 ---
 
 # Change Brief: 3-Role Direct-Driver Consolidation, `propose-to-finish-ready` Default, Deterministic `$0` Closure & Cap Headroom
