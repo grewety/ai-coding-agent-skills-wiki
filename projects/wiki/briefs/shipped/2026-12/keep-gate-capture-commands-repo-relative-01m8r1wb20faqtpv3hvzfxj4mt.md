@@ -5,10 +5,14 @@ project: wiki
 slug: keep-gate-capture-commands-repo-relative
 change_id: keep-gate-capture-commands-repo-relative-01m8r1wb20faqtpv3hvzfxj4mt
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 scope_paths: runbooks/pitfalls.md, runbooks/supervisor-dispatch.md
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: 3cafc12
+receipt_sha256: none
+summary: "Promoted repo-relative gate-capture commands and multi-group max_packets: 10 pre-bundling into pitfalls #24 and supervisor-dispatch"
 ---
 
 # Observation: Keep `gate-capture.mjs` Commands Repo-Relative for Schema-2 Receipts

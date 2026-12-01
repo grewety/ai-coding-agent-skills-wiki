@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: starter-vault-scaffolder-and-onboarding-guide
 change_id: starter-vault-scaffolder-and-onboarding-guide-01m8kdw9z0gexgz5gxfarpajpj
-github_issue: null
-lane: next
-status: brief
+github_issue: 133
+lane: now
+status: in-flight
+stage: proposing
+worktree_head: 22745b85128579454bda6be4b0d3d6514314884a
+next_action: Phase 1 propose-to-freeze in Herdr w1 Driver 2
 depends_on: delivery-ops-dataview-and-handover-templates-01m8hyfrzda2za2xyegrezsfb3
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, scripts/build-distribution.mjs, scripts/AGENTS.md, docs/getting-started.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/delivery-wiki, tests/delivery-operations.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki
