@@ -5,16 +5,20 @@ project: ai-coding-agent-skills
 slug: macos-tmpdir-realpath-and-platform-test-guards
 change_id: macos-tmpdir-realpath-and-platform-test-guards-01m8pz4w4f490tq9z2gybg78e7
 github_issue: 126
-lane: now
-status: active
-stage: finish-ready
-prs: []
+lane: shipped
+status: shipped
+stage: finishing
+prs: "130, 131"
 worktree_head: 1bd54e58eb0e5a98136d765db66ffdf7f601a540
-next_action: Operator finish publication authorization (PR, CI/Aikido checks, merge, Pages parity, and brief-ship)
+next_action: Rebase onto b917342a, refresh macOS witness + candidate review, and merge Implementation PR + Closure PR (Fixes #126)
 depends_on: macos-native-skill-qualification-01m8fg1yy53ph8jweg2vj8zns5
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts, skills/autonomous-ai-agents/autonomous-implementation-review/references/review-candidate.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, docs/configurable-backends.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/claude-installation.md, docs/worker-runtime.md, docs/openspec-workflow.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/macos-qualification, openspec/specs/exclusive-worker-runtime, openspec/specs/contained-independent-review, tests/agent-setup.test.mjs, tests/bounded-worker.test.mjs, tests/delivery-preflight.test.mjs, tests/delivery-runtime-setup.mjs, tests/direct-edit-custody-fixtures.mjs, tests/gate-capture.test.mjs, tests/git-fixture-template.mjs, tests/implementer-claims.test.mjs, tests/implementer-runtime.test.mjs, tests/implementer-sandbox.test.mjs, tests/item55-pr-fix-lineage.test.mjs, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/openspec-integration.test.mjs, tests/planning-boundary.test.mjs, tests/protected-finish.test.mjs, tests/review-command-fixture.mjs, tests/review-direct-fixture.mjs, tests/review-direct.test.mjs, tests/review-git-safety.test.mjs, tests/review-incremental.test.mjs, tests/run-implementer.test.mjs, tests/terminal-adapters.test.mjs, tests/test-shards.mjs, tests/worker-handoff.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/fixture-durations.json
 scope_specs: macos-qualification, exclusive-worker-runtime, contained-independent-review
-updated: 2026-11-30
+updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: 22745b85128579454bda6be4b0d3d6514314884a
+receipt_sha256: 7c610be203f037b177c27c4d255ef35eb4a0fe34187ba36feb35237af22cceaf
+summary: "Shipped native Apple Silicon macOS full-suite portability (667 pass, 0 fail, 38 Linux-only skips under both /tmp and /private/tmp; 720 pass on Linux) and XNU original-child no-fork Direct-CLI supervision fix (156/156 Pages parity, 12.18 USD settled)"
 ---
 
 # Change Brief: Native macOS Test-Suite Portability (`/private/tmp` Realpath & Platform Worker Guards)
