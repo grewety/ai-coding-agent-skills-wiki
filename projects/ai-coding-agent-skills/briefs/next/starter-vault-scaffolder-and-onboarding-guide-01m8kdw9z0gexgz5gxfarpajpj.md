@@ -5,9 +5,12 @@ project: ai-coding-agent-skills
 slug: starter-vault-scaffolder-and-onboarding-guide
 change_id: starter-vault-scaffolder-and-onboarding-guide-01m8kdw9z0gexgz5gxfarpajpj
 github_issue: null
-lane: later
+lane: next
 status: brief
-updated: 2026-11-29
+depends_on: delivery-ops-dataview-and-handover-templates-01m8hyfrzda2za2xyegrezsfb3
+scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, scripts/build-distribution.mjs, scripts/AGENTS.md, docs/getting-started.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/delivery-wiki, tests/delivery-operations.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_specs: delivery-wiki
+updated: 2026-12-01
 ---
 
 # Change Brief: Starter Vault Scaffolder, Multi-Project Bootstrap & Dual-Audience Onboarding Guide
@@ -18,7 +21,7 @@ Package the executable Dataview vault runtime (`lib.mjs`, `wiki.mjs`, `wiki-chec
 
 ## Dependencies & Sequencing
 
-- Builds on [[delivery-ops-dataview-and-handover-templates-01m8hyfrzda2za2xyegrezsfb3]] (Dataview lane templates) and [[xdg-records-standalone-config-and-ttl-01m8hz8x0zx2x4a0e427gpshs4]] (cross-platform standalone config & records paths across Linux, macOS, and Windows).
+- Builds on [[delivery-ops-dataview-and-handover-templates-01m8hyfrzda2za2xyegrezsfb3]] (Dataview lane templates, shipped at `b917342a`). Accepts explicit `$REPO_ROOT` and `$RECORDS_ROOT` paths across Linux, macOS, and Windows in gitignored `_meta/local.md` without blocking on future XDG default path resolution in `openspec-delivery`.
 - Upstreamed from the live prototype in [[concepts/getting-started]] and `projects/wiki` (`scripts/wiki.mjs`, `scripts/wiki-check.mjs`).
 
 ## Scope
