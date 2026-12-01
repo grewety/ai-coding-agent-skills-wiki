@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: publish-skills-action-pinning-audit
 change_id: publish-skills-action-pinning-audit-01m8sr03pg7y6wdpamxgtwndbh
-github_issue: null
-lane: next
-status: brief
+github_issue: 140
+lane: now
+status: in_progress
+stage: proposing
+worktree_head: e03410f
+next_action: Phase 1 proposal & approach-review --prepare
 scope_paths: .github/workflows/publish-skills.yml, tests/ci-supply-chain.test.mjs
 updated: 2026-12-01
 ---

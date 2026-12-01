@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: aikido-terminal-adapter-and-guard-hardening
 change_id: aikido-terminal-adapter-and-guard-hardening-01m8sqme8egky8vdbc0dpb5y7h
-github_issue: null
-lane: next
-status: brief
+github_issue: 142
+lane: now
+status: in_progress
+stage: proposing
+worktree_head: e03410f
+next_action: Phase 1 proposal & approach-review --prepare
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs, tests/terminal-adapters.test.mjs
 updated: 2026-12-01
 ---

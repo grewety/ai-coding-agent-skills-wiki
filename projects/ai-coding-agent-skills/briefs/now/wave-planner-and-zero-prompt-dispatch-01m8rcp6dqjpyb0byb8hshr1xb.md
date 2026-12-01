@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-planner-and-zero-prompt-dispatch
 change_id: wave-planner-and-zero-prompt-dispatch-01m8rcp6dqjpyb0byb8hshr1xb
-github_issue: null
-lane: next
-status: brief
+github_issue: 149
+lane: now
+status: in_progress
+stage: proposing
+worktree_head: e03410f
+next_action: Phase 1 proposal & approach-review --prepare
 depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n, starter-vault-scaffolder-and-onboarding-guide-01m8kdw9z0gexgz5gxfarpajpj
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki, openspec/specs/release-train-supervision, docs/delivery-operations.md, docs/getting-started.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
@@ -26,12 +29,12 @@ Eliminate the need for operators to remember or manually compose multi-line para
 ## Scope
 
 1. **Deterministic Wave Planner (`wiki.mjs wave-plan` in `wiki-delivery-sync`):**
-   - Add `node scripts/wiki.mjs wave-plan [--project <name>] [--max-drivers <n>] [--json]` supporting `--help` and read-only execution.
+   - Add `wiki.mjs wave-plan [--project <name>] [--max-drivers <n>] [--json]` supporting `--help` and read-only execution.
    - Inspect all `briefs/next/` for the target project (filtering out briefs with unmet `depends_on` against `briefs/shipped/`), compute pairwise `overlap-check` compatibility (respecting `PROJECT.md` `parallel_companions`), and rank maximal disjoint wave candidates (plus any promotable `projects/wiki/briefs/later/` `status: observation` briefs that can run in parallel as a wiki track).
    - Explain each candidate wave concisely: included `change_id`s, shared `parallel_companions` requiring rebase playbook handling, and why excluded `next` briefs were deferred (unmet dependency, overlapping `scope_paths`/`scope_specs`, or missing scope).
    - Emit an optional copy-paste wave prompt snippet (`--emit-prompt`) for operators who want to inspect or forward the exact dispatch text.
 2. **Zero-Prompt Wave Decision Card in `release-train-supervisor`:**
-   - Update `skills/delivery-operations/release-train-supervisor/SKILL.md` so that on *"plan the next wave"* or when resuming a Supervisor with `0` active briefs in `briefs/now/`, the Supervisor runs `node scripts/wiki.mjs wave-plan --json` and presents a concise numbered Decision Card:
+   - Update `skills/delivery-operations/release-train-supervisor/SKILL.md` so that on *"plan the next wave"* or when resuming a Supervisor with `0` active briefs in `briefs/now/`, the Supervisor runs `wiki.mjs wave-plan --json` and presents a concise numbered Decision Card:
      - `1` (Recommended): Launch the top disjoint parallel wave (plus any wiki observation promotion track) under 1-Touch Goal-Locked Autopilot.
      - `2`: Launch only the top single brief sequentially.
      - `3`: Inspect/adjust wave selection.
@@ -53,6 +56,6 @@ Eliminate the need for operators to remember or manually compose multi-line para
 
 ## Done Looks Like
 
-- `node scripts/wiki.mjs wave-plan --project <name>` deterministically identifies disjoint parallel waves and explains exclusions in both human and `--json` formats.
+- `wiki.mjs wave-plan --project <name>` deterministically identifies disjoint parallel waves and explains exclusions in both human and `--json` formats.
 - Resuming a Supervisor with an empty `briefs/now/` (or saying *"plan the next wave"*) presents a 1-digit Decision Card that launches a multi-Driver wave without the operator remembering any prompt syntax.
 - All repository gates and independent candidate review pass with `0` findings.

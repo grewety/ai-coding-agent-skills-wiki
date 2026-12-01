@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: aikido-change-guard-and-worker-test-hardening
 change_id: aikido-change-guard-and-worker-test-hardening-01m8sr03mfrck8zv5cpkehh58e
-github_issue: null
-lane: next
-status: brief
+github_issue: 143
+lane: now
+status: in_progress
+stage: proposing
+worktree_head: e03410f
+next_action: Phase 1 proposal & approach-review --prepare
 scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, tests/bounded-worker.test.mjs, tests/change-guard.test.mjs
 updated: 2026-12-01
 ---
