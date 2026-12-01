@@ -1,7 +1,7 @@
 ---
 title: Codex CLI Adapter
 type: runbook
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Codex CLI Adapter
@@ -15,8 +15,8 @@ Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such 
    - `--approve-for-me` (or **Approve for me** in desktop permissions) keeps the workspace sandbox active while routing eligible approval requests to Codex Auto-review. The operator still owns exact-plan approval, `finish`, and paid overrides.
    - Use `/status` inside the CLI to confirm active writable roots. Protected `.git` metadata writes, network calls, and paths outside writable roots still route through Auto-review.
 2. **Use `$` for skill commands:** invoke `$openspec-propose`, `$openspec-next`, and `$openspec-delivery` (`/` triggers Codex built-in TUI commands). Inside double-quoted shell strings, escape as `\$openspec-...` and place `--` before the prompt.
-3. **Avoid heredocs, shell redirects, and compound `set -e` wrappers:** Codex Auto-review evaluates complex shell scripts as whole invocations, defeating prefix allow-rules. Prefer `apply_patch` for edits inside writable roots and invoke `node .../review-candidate.mjs` directly (see [Operational Pitfalls](../pitfalls.md)).
-4. **Network-blocked `gh` false-negative:** under network-blocked `workspace-write`, `gh auth status` falsely reports an invalid token in `hosts.yml`. Escalate outside the sandbox before diagnosing token failure.
+3. **No shell heredocs, redirects, or compound `set -e` wrappers:** Never emit shell heredocs (`<<EOF` / `<<'EOF'`) or compound `set -e` scripts in Codex Driver sessions—Codex Auto-review evaluates complex shell scripts as whole invocations, defeating prefix allow-rules. Use `apply_patch`, file-writing tools, or small Node scripts / temp files for multiline JSON/Markdown writes, and invoke `node .../review-candidate.mjs` directly (see [Operational Pitfalls](../pitfalls.md)).
+4. **Network-blocked sandbox escalation (`gh` & `review-candidate.mjs`):** under network-blocked `workspace-write` (`codex-linux-sandbox`), `gh auth status` falsely reports an invalid token in `hosts.yml` and `review-candidate.mjs` fails with `0` bytes captured (`client-failed`). Always request network escalation outside `codex-linux-sandbox` via Auto-review for `gh` calls and `review-candidate.mjs --run`, and size Phase 1 approach-review grants to cover worst-case per-packet reservation (`10 USD` for `max_packets: 3` at `2.50 USD`/packet).
 5. **Exact allowlists & read-only checks:** pass exact file paths in worker allowlists (a directory prefix is not a grant), and inspect worktrees with `git --no-optional-locks status -sb` during Direct-CLI reviews.
 6. **Auto-review grant placement (`<= 650`-char trigger):** Codex Auto-review requires explicit paid-review and remote-publication (`git push`, `gh pr create`, `gh pr merge`) grants in the live pane prompt rather than solely inside `supervisor-decision.json`. Write detailed multi-step instructions to a markdown file under `$RECORDS_ROOT/<change_id>/` (using the file-writing tool, never a heredoc) and send a single-line `<= 650`-character `herdr pane send-text` trigger containing only the concise operator grant (exact USD cap, packet cap, PR/merge/sync scope) plus that file path, followed by `sleep 1`, `herdr pane send-keys <pane> enter`, and `herdr pane read` confirming `• Working`.
 7. **Safe triggers and review workspace:** Single-quote one-line `herdr agent prompt` and `herdr pane send-text` triggers; write caps as `10 USD` or `30 USD` so shell expansion cannot corrupt them. Before `review-candidate.mjs --prepare`, bind `worker.identity.workspace` to a detached verification clone outside `$REPO_ROOT` and `$WT` (or use `--auto-detached-workspace` once shipped).
