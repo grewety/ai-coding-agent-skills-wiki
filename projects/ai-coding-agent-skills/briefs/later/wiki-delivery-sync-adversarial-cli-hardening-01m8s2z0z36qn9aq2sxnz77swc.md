@@ -29,6 +29,8 @@ Harden local-CLI edge cases in `skills/delivery-operations/wiki-delivery-sync/sc
   1. Pass the verified host through `ghNumbers` / remote queries using a host-qualified repository selector (and leave verification pending for unsupported providers).
   2. Track verified checkout availability separately from primary-branch `HEAD` so an unborn primary branch still enumerates linked worktrees and flags `worktree_head` drift.
 - `skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs`: validate enumerated `projects/` directory names against the single-component project-key grammar before accepting them (preventing POSIX directory names with literal backslashes from resolving to nested paths).
+- `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs`: report tracked symlinks as structured `unsafe-path` findings inside `checkVault` rather than throwing immediately before remaining checks complete (deferred Low Aikido thread from PR `#134`, `K1`).
+- Documentation version references: synchronize remaining `1.2.0` example version strings for `delivery-operations` / `wiki-delivery-sync` with the current package version (deferred Low Aikido thread from PR `#134`, `K1`).
 - `tests/delivery-operations.test.mjs`: add focused regression coverage for all deferred hardening cases.
 
 ## Hard Invariants
