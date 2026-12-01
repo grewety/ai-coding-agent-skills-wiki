@@ -39,9 +39,17 @@ flowchart TD
 | **Waiting PR checkpoint** | `continue` | Re-checks the exact protected PR head and resumes closeout |
 | **Decision / Choice Card** | `1` *(or `2`–`4`)* | Applies your chosen trade-off (`1` is the recommended option per [Operator Voice](../_meta/voice.md)) |
 
-### Minimum Working Prompt — Parallel Wave
+### Minimum Working Prompts — Sequential vs. Parallel Wave
 
-For a single sequential change, paste the 1-line resume prompt from `projects/<name>/TRAIN.md`. To dispatch 2+ disjoint briefs concurrently under 1-Touch Goal-Locked Autopilot and [Multiplexed Parallel Supervision](../runbooks/supervisor-dispatch.md#7-parallel-driver-slots--multiplexed-supervision), paste this minimal wave prompt—standing rules (`AGENTS.md`, `PROJECT.md`, harness adapters, and [Operational Pitfalls](../runbooks/pitfalls.md)) are already loaded from disk:
+Use these reference prompts when starting a fresh Supervisor session (standing rules in `AGENTS.md`, `PROJECT.md`, harness adapters, and [Operational Pitfalls](../runbooks/pitfalls.md) are loaded automatically from disk):
+
+**Sequential (single change — also pinned at the top of `projects/<name>/TRAIN.md`):**
+
+```text
+Act as Supervisor for projects/<name> per AGENTS.md. Reconcile live state, resume monitoring if work is in flight, or present the next Decision Card.
+```
+
+**Parallel Wave (2+ disjoint briefs under 1-Touch Goal-Locked Autopilot and [Multiplexed Parallel Supervision](../runbooks/supervisor-dispatch.md#7-parallel-driver-slots--multiplexed-supervision)):**
 
 ```text
 Act as Release-Train Supervisor for projects/<name> (and projects/wiki) per AGENTS.md under 1-Touch Goal-Locked Autopilot and Multiplexed Parallel Supervision (runbooks/supervisor-dispatch.md §7).
@@ -49,7 +57,7 @@ Reconcile live state, verify overlap-check, and launch these disjoint briefs in 
 Monitor reactively, auto-relay on-brief freeze-ready continuations internally, and interrupt me only at verified finish-ready or a real governance gate.
 ```
 
-Append wave-only exceptions (such as reopening an existing issue or overriding a reviewer config for one wave) on a short extra bullet only when needed.
+Append wave-only exceptions (such as reopening an existing issue or overriding a reviewer config for one wave) on a short extra bullet only when needed. *(Planned ergonomics: [[wave-planner-and-zero-prompt-dispatch-01m8rcp6dqjpyb0byb8hshr1xb]] will let the Supervisor analyze `briefs/next/` and propose parallel waves via a 1-digit Decision Card so you do not need to compose the parallel prompt manually.)*
 
 ### Exceptions-Only Modifiers
 
