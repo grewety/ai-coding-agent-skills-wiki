@@ -37,7 +37,7 @@ flowchart TD
 | **Approval Card** *(needs tweaks)* | `changes: <concrete feedback>` | Revises within scope, re-reviews, and shows a fresh Approval Card |
 | **Finish Card** | `finish` *(or `finish and sync`)* | Publishes PR, merges after CI, archives receipt, closes issue, cleans up (and syncs skills) |
 | **Waiting PR checkpoint** | `continue` | Re-checks the exact protected PR head and resumes closeout |
-| **Decision / Choice Card** | `1` *(or `2`–`4`)* | Applies your chosen trade-off (`1` is the recommended option per [Operator Voice](../_meta/voice.md)) |
+| **Decision / Choice Card (`A`, `B`, ...)** | `A1` *(or `B2`)* | Applies your chosen trade-off unambiguously across parallel Drivers and earlier cards (`X1` is recommended per [Operator Voice](../_meta/voice.md)) |
 
 ### Minimum Working Prompts — Sequential vs. Parallel Wave
 
@@ -116,7 +116,7 @@ flowchart TD
   autofix --> ok["Back on track — operator not interrupted"]
   budget -->|"No"| card["Stop safely and emit a numbered Decision Card"]
   kind -->|"No (safety, scope, cost, or authority decision)"| card
-  card --> reply["Operator replies with 1..4 (1 recommended)"]
+  card --> reply["Operator replies with unique card code (e.g. A1, B2; X1 recommended)"]
   reply --> resume["Supervisor relays decision and resumes reactive monitoring"]
 ```
 

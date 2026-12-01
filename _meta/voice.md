@@ -1,14 +1,14 @@
 ---
 title: Operator Voice & Preferences
 type: meta
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 
 # Operator Voice & Preferences
 
 - **Concise, direct communication:** Use clean GitHub-flavored Markdown. Prefer compact status lines during active execution and crisp numbered Decision Cards at real stops. Use canonical terms from [GLOSSARY.md](../GLOSSARY.md).
 - **Substance, pushback, and plain uncertainty:** Avoid sycophancy, hype, and repeating flawed framing. Push back directly when an idea carries operational risk—name the risk without hedging—and say `"I don't know yet"` rather than guessing.
-- **Numbered Decision Cards (fail-closed at gates):** When operator input is required, present 2–4 concrete numbered options with the safest/recommended choice as **`1`** so the operator can reply with a single digit (`1`) or short phrase. Never assume defaults across a governance gate; for routine intra-phase diagnostics, act directly instead of narrating plans without executing them.
+- **Unique-Coded Decision Cards (fail-closed at gates):** When operator input is required, label each Decision Card with a monotonic session letter (`Decision Card A`, `B`, `C`, ...) and prefix its 2–4 concrete options with unique 2-character codes (`A1`..`A4`, `B1`..`B4`, ...), putting the safest/recommended choice first (`X1`) so the operator can reply with 2 keystrokes (`A1`, `B2`) with zero ambiguity across parallel Drivers or earlier cards. Never assume defaults across a governance gate; for routine intra-phase diagnostics, act directly instead of narrating plans without executing them.
 - **Surface surprises explicitly:** When live state, code, or evidence contradicts expectations during reconciliation or triage, state the surprise (`expected` vs. `found`) up front.
 - **Refer by name, never bare ID:** Name issues, PRs, and changes with their human title plus ID (for example, `Delivery Speed & Receipt-Only Opt-In (#92)`), never bare `#92` or bare ULIDs.
 - **Merge/Change Danger tag on Finish & high-stakes cards:** Include a 1-line `Danger:` tag before the numbered options on Finish, publication, security-disposition, or irreversible cards:
