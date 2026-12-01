@@ -4,14 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: token-oriented-review-budget-and-unlimited-mode
 change_id: token-oriented-review-budget-and-unlimited-mode-01m8s36wafh7342yy72h6hbhd1
-github_issue: null
-lane: now
-status: in-progress
-stage: proposing
-prs: []
-worktree_head: 60daaa403fff422f3f4a6d036205c62731b92ba8
-next_action: Phase 1 propose + prepare approach-01 (codex gpt-6.1-terra)
+github_issue: 139
+lane: shipped
+status: shipped
+stage: finishing
+prs: "147, 148"
+worktree_head: dc787fe
+next_action: Waiting for archive closure PR #148 checks to settle and merge
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: e03410f
+receipt_sha256: none
+summary: Replaced USD review spend caps with provider-agnostic token-oriented and unlimited budget modes + out-of-packet citation hardening
 ---
 
 # Change Brief: Token-Oriented Review Budget and Unlimited Mode

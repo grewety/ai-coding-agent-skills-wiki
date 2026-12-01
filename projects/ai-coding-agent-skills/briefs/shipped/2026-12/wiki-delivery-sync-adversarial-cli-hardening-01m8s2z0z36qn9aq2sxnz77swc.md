@@ -4,14 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-adversarial-cli-hardening
 change_id: wiki-delivery-sync-adversarial-cli-hardening-01m8s2z0z36qn9aq2sxnz77swc
-github_issue: null
-lane: now
-status: in-progress
-stage: proposing
-prs: []
-worktree_head: 60daaa403fff422f3f4a6d036205c62731b92ba8
-next_action: Phase 1 propose + prepare approach-01 (codex gpt-6.1-terra)
+github_issue: 138
+lane: shipped
+status: shipped
+stage: finishing
+prs: "145, 146"
+worktree_head: e4de1dd
+next_action: Waiting for archive closure PR #146 checks to settle and merge
 updated: 2026-12-01
+shipped_date: 2026-12-01
+shipped_commit: 48722e0
+receipt_sha256: none
+summary: "Hardened wiki-delivery-sync local-CLI edge cases (scaffold.mjs, wiki-overlap.mjs, wiki.mjs, lib.mjs, wiki-check.mjs) + 32/32 tests"
 ---
 
 # Change Brief: Wiki Delivery Sync Adversarial Local-CLI Hardening
