@@ -1,0 +1,34 @@
+---
+title: Change Brief — Delivery Docs, Spec Wording, and Edge-Case Cleanup
+type: brief
+project: ai-coding-agent-skills
+slug: delivery-docs-spec-wording-and-edge-case-cleanup
+change_id: delivery-docs-spec-wording-and-edge-case-cleanup-01m8s9psn0h5yskardzp5dkj2g
+github_issue: null
+lane: later
+status: brief
+updated: 2026-12-01
+---
+
+# Change Brief: Delivery Docs, Spec Wording, and Edge-Case Cleanup
+
+## Goal
+Clean up documentation wording, cross-spec consistency notes, and secondary reviewer edge cases deferred from Issue `#132` (`[[direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n]]`, operator decision `N1`).
+
+## Scope
+- `docs/openspec-operator-runbook.md` (lines 29, 162): clarify rebase review-inheritance reporting and prevent non-archive code changes from routing through record-only closure instructions.
+- `README.md` (line 465): align Hermes delivery example with direct Driver delivery rather than an unconditional fresh implementer session.
+- `docs/claude-installation.md` (line 221): include the `delivery-operations` bundle in maintainer verification commands.
+- `openspec/specs/openspec-integration/spec.md` (line 30) & `openspec/specs/lossless-closeout-evidence/spec.md` (line 107): reconcile merge-readiness rebase recognition and deterministic closure provenance wording across requirements, preserving explicit reviewer checklist obligations for non-qualifying closures.
+- `skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md` (line 91) & `skills/software-development/openspec-delivery/references/delivery-policy.md` (line 193): clarify integrated-parent authorization check before direct source edits and reconcile writer instructions for direct Drivers.
+- `skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs` (line 414) & `review-preflight.mjs` (line 55): support whole-file coverage proof for assigned empty regular files in Claude adapter, and surface mixed-model execution explicitly in run-level reviewer metadata.
+
+## Hard Invariants
+- Keep `openspec-delivery` and `autonomous-implementation-review` within the 50-file package ceiling and `<= 55,000` bytes per core script.
+- Keep all promoted specs `<= 45,000` bytes.
+
+## Non-Goals
+- No changes to the review budget model (tracked separately in `[[token-oriented-review-budget-and-unlimited-mode-01m8s36wafh7342yy72h6hbhd1]]`).
+
+## Done Looks Like
+- All deferred documentation, spec-consistency, and adapter edge-case items are resolved with focused tests and passing repository gates.
