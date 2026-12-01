@@ -30,6 +30,7 @@ Hindsight `retain`, `recall`, and `reflect` support explicit episodic recall. Di
 - [Grok Build](grok.md) — Supervisor `monitor` (`herdr agent wait --timeout` fast path + `sleep` fallback)
 - [Codex CLI](codex.md) — Driver CLI ergonomics for Codex (`--approve-for-me`, `$` skills, Auto-review rules, sandbox gotchas)
 - [Hermes](hermes.md) — Profile separation (`-p <profile>`), governance overrides, and Direct-CLI vs. `irigate` review boundaries
+- [[references/agent-model-routing]] — Role-based agent & model routing across subscription CLIs and token-priced gateways
 
 ## Host Capability Tiers
 
