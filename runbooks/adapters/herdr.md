@@ -1,7 +1,7 @@
 ---
 title: Herdr Adapter
 type: runbook
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 
 # Herdr Adapter
@@ -13,7 +13,7 @@ Pane and agent host for a Driver session (`herdr 0.9.5+`, requires `HERDR_ENV=1`
    - **Integration boundaries:** `omp` and `mastracode` have **no** screen fallback—their state requires `herdr integration install omp|mastracode`. For `codex`, `claude`, `hermes`, `grok`, `antigravity-cli`, `cursor`, `copilot`, `devin`, `droid`, `qodercli`, `qwen`, and `letta`, `herdr integration install <target>` adds resumable session identity (using `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `HERMES_HOME`, etc. when set) while `working`/`idle`/`blocked` comes from Herdr's screen/OSC manifests.
    - **Wrappers, nested `tmux`, and detached jobs:** Prefix host sandbox wrappers with `HERDR_AGENT=<kind>` so process detection is not masked, skip nested `tmux` inside Herdr (`HERDR_ENV != 1`), and do **not** rely on `herdr agent wait` for `agy` or `grok` Drivers whose background tasks outlive prompt `idle`. Unrecognized CLIs run normally as **plain terminals** (pane commands only).
 2. **Launch in a dedicated worktree tab:**
-   - Wait `sleep 1` after `herdr tab create`. Source the SSH agent environment from `_meta/local.md` and any env-secret file with `set -a; source …; set +a`. Once the change worktree exists, launch execution and `finish` in a fresh tab rooted in that worktree, with the records root and the repo root added as extra directories, and close idle tabs from completed phases.
+   - Create background Driver tabs with `herdr tab create --workspace <ws> --cwd "$WT" --label <label> --no-focus` (never steal focus from the operator's active pane) and wait `sleep 1`. Source the SSH agent environment from `_meta/local.md` and any env-secret file with `set -a; source …; set +a`. Once the change worktree exists, launch execution and `finish` in a fresh tab rooted in that worktree, with the records root and the repo root added as extra directories, and close idle tabs from completed phases.
    - **Supported agent:** At an interactive shell prompt, prefer `herdr agent start <name> --kind <kind> --pane <pane_id> -- <agent-args...>` (waits up to 30s for interactive readiness).
    - **Plain-terminal fallback:** Use `herdr pane run <pane_id> '<cmd>'` (positional pane id, no `--` before `<cmd>`; escape skill commands inside double quotes as `\$openspec-...` and put `--` before the prompt), then confirm startup with `herdr pane read <pane_id>`.
 3. **Relay prompts & operator decisions (`<= 650`-char 1-line trigger):**

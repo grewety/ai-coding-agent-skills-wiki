@@ -2,7 +2,7 @@
 title: Operator Prompting & Brief-Writing Guide
 type: concept
 tags: [prompting, briefs, operator, release-train]
-updated: 2026-11-28
+updated: 2026-12-01
 ---
 
 # Operator Prompting & Brief-Writing Guide
@@ -38,6 +38,18 @@ flowchart TD
 | **Finish Card** | `finish` *(or `finish and sync`)* | Publishes PR, merges after CI, archives receipt, closes issue, cleans up (and syncs skills) |
 | **Waiting PR checkpoint** | `continue` | Re-checks the exact protected PR head and resumes closeout |
 | **Decision / Choice Card** | `1` *(or `2`–`4`)* | Applies your chosen trade-off (`1` is the recommended option per [Operator Voice](../_meta/voice.md)) |
+
+### Minimum Working Prompt — Parallel Wave
+
+For a single sequential change, paste the 1-line resume prompt from `projects/<name>/TRAIN.md`. To dispatch 2+ disjoint briefs concurrently under 1-Touch Goal-Locked Autopilot and [Multiplexed Parallel Supervision](../runbooks/supervisor-dispatch.md#7-parallel-driver-slots--multiplexed-supervision), paste this minimal wave prompt—standing rules (`AGENTS.md`, `PROJECT.md`, harness adapters, and [Operational Pitfalls](../runbooks/pitfalls.md)) are already loaded from disk:
+
+```text
+Act as Release-Train Supervisor for projects/<name> (and projects/wiki) per AGENTS.md under 1-Touch Goal-Locked Autopilot and Multiplexed Parallel Supervision (runbooks/supervisor-dispatch.md §7).
+Reconcile live state, verify overlap-check, and launch these disjoint briefs in parallel: <change_id_1>, <change_id_2> (plus any promoted wiki observations).
+Monitor reactively, auto-relay on-brief freeze-ready continuations internally, and interrupt me only at verified finish-ready or a real governance gate.
+```
+
+Append wave-only exceptions (such as reopening an existing issue or overriding a reviewer config for one wave) on a short extra bullet only when needed.
 
 ### Exceptions-Only Modifiers
 
@@ -102,7 +114,7 @@ flowchart TD
 
 **Things that NEVER auto-approve (always human-only):**
 - Goal or hard-invariant trade-offs, dropping a required capability, or weakening a test, security check, or safeguard
-- Exact frozen-plan approval (`approve` / `approve and run`)
+- Frozen-plan approval (`approve` / `approve and run`) whenever the frozen `Goal Contract` drifts from the dispatched brief's goal, scope, or invariants (on-brief plans passing strict validation + `0`-finding `charter-v1` review auto-continue under 1-Touch Goal-Locked Autopilot)
 - Paid external runs above configured automatic caps, explicit per-run overrides, temporary tunnels, or external QA
 - Real security or CI findings requiring a code edit or an explicit PR-thread disposition
 - `finish`, remote pushes, PR merges, or issue closure
