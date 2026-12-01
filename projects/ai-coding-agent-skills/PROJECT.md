@@ -5,7 +5,7 @@ repo: grewety/ai-coding-agent-skills
 parallel_companions: .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 repo_visibility: public
 optional_checks: Aikido Security: Deep Review
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # `grewety/ai-coding-agent-skills`
@@ -38,6 +38,7 @@ For public-repo `finish`, run the standing pre-PR `opengrep` SAST scan (`opengre
 
 - **Diagnostic probes, Direct-CLI reviews & deterministic recoveries:** Local diagnostic probes (`<= $0.25` / `--probe`), Direct-CLI planning, execution, closure, and PR-fix reviews, and deterministic same-goal review recoveries (such as Cycle-1 baseline resets on `invalid-receipt`) up to **`$30.00` / 12 reviews per change** are pre-authorized without interrupting the operator, including sending sealed public-repo packets under the pinned `host.json`.
 - **On-brief Frozen-Plan auto-continuation (`approve and run`):** When an operator-dispatched brief has explicit `Goal`, `Scope`, and `Hard Invariants`, and the frozen `Goal Contract` passes `openspec validate --strict` + `0`-finding `charter-v1` review without expanding scope, dropping a requested deliverable, or weakening an invariant, the Supervisor relays `approve and run` into local execution automatically without emitting a Frozen-Plan Approval Card.
+- **Zero-Babysitting Automatic 2-Round Cross-Family Escalation:** When the flat-rate primary reviewer (`codex` `gpt-6.2-astra` via `schemaVersion: 4` `codex-astra-unlimited.json`, `maxRounds: 2`) reaches 2 candidate rounds without converging and there is **zero goal/scope/invariant drift**, the Supervisor automatically applies the `Local-CLI Trust-Boundary Filter` (fixing genuine functional bugs and recording dispositions for theoretical local-CLI TOCTOU/ACL nitpicks) and runs a `$0`-marginal-cost cross-family second opinion via `agy --model claude-opus-5-5-medium --mode plan --disable-slash-commands` without emitting a Decision Card.
 - **Baseline-matching Hermes cautions:** During execution and `finish`, if the local Hermes release scan produces **zero new findings** compared to `main` (finding-by-finding match after line-number shifts), accept the unchanged baseline cautions automatically without interrupting the operator; escalate immediately if any new finding appears.
 - **Post-merge `install:local --update`:** Automatically included whenever the operator authorizes a merge or `finish` (no separate post-release sync confirmation needed).
 - **Target operator touches per change:** **1 (`finish` publication authority)** once a brief is dispatched (escalating earlier only on real goal/scope/invariant drift, cap exhaustion, or a new security/CI finding requiring disposition).
