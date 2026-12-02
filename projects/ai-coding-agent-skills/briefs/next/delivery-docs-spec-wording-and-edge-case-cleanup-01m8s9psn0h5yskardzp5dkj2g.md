@@ -5,9 +5,12 @@ project: ai-coding-agent-skills
 slug: delivery-docs-spec-wording-and-edge-case-cleanup
 change_id: delivery-docs-spec-wording-and-edge-case-cleanup-01m8s9psn0h5yskardzp5dkj2g
 github_issue: null
-lane: later
+lane: next
 status: brief
-updated: 2026-12-01
+scope_paths: docs/openspec-operator-runbook.md, docs/claude-installation.md, README.md, AGENTS.md, .claude-plugin/marketplace.json, openspec/specs/openspec-integration, openspec/specs/lossless-closeout-evidence, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_specs: openspec-integration, lossless-closeout-evidence
+depends_on: xdg-records-standalone-config-and-ttl-01m8hz8x0zx2x4a0e427gpshs4
+updated: 2026-12-02
 ---
 
 # Change Brief: Delivery Docs, Spec Wording, and Edge-Case Cleanup

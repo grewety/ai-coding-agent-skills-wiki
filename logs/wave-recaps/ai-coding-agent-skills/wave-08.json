@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-08",
+  "date": "2026-12-02",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "wave-08/verification.json",
+    "sha256": "34edcf86010553c6ec77fc50d631df87d5650384972948242db826a8b13e9c39"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "wave-08/friction.json",
+      "sha256": "a01060d85f7ae2c8655ccb0be53fb38be87912225894da16ada5b3f18ea5c234"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m8t0t30080ztve5t117wy663",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "wave-08/friction.json",
+        "sha256": "a01060d85f7ae2c8655ccb0be53fb38be87912225894da16ada5b3f18ea5c234"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m8t0t30080ztve5t117wy663",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "wave-08/friction.json",
+        "sha256": "a01060d85f7ae2c8655ccb0be53fb38be87912225894da16ada5b3f18ea5c234"
+      }
+    }
+  ]
+}

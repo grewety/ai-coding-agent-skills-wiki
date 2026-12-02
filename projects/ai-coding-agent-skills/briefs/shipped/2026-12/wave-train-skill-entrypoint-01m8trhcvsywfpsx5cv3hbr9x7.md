@@ -4,15 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-skill-entrypoint
 change_id: wave-train-skill-entrypoint-01m8trhcvsywfpsx5cv3hbr9x7
-github_issue: null
-lane: next
-status: brief
+github_issue: 174
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "175, 176"
+worktree_head: 41c42e1f48b74cd0349b22e705b629307dc0cd11
+next_action: "Settle PR #175 checks and reviewThreads, then squash-merge and archive"
 track: loop-improvement
 priority: 10
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-operations, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-operations
 depends_on: none
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: b296de0
+receipt_sha256: none
+summary: "Added short-invocation wave-train skill entrypoint (/release-train-supervisor wave-train, $release-train-supervisor wave-train, plugin-namespaced form), fail-closed override validation and reciprocal association checks, wave-train.pause support, minimal TRAIN.md starter pointers, and synchronized docs/specs/tests (PRs #175, #176)"
 ---
 
 # Change Brief: Short-Invocation Wave-Train Skill Entrypoint
