@@ -4,13 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-docs-spec-wording-and-edge-case-cleanup
 change_id: delivery-docs-spec-wording-and-edge-case-cleanup-01m8s9psn0h5yskardzp5dkj2g
-github_issue: null
-lane: next
-status: brief
+github_issue: 183
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "184, 185"
+worktree_head: 3ea3730f9eed814ab9c7701a6d78c8075240369a
+next_action: "Waiting for PR #184 checks to settle (verify, Aikido check code, Aikido Deep Review)"
 scope_paths: docs/openspec-operator-runbook.md, docs/claude-installation.md, README.md, AGENTS.md, .claude-plugin/marketplace.json, openspec/specs/openspec-integration, openspec/specs/lossless-closeout-evidence, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-integration, lossless-closeout-evidence
 depends_on: xdg-records-standalone-config-and-ttl-01m8hz8x0zx2x4a0e427gpshs4
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: a05d34d997395678e12f0f9ec81d896e24f907a5
+receipt_sha256: none
+summary: "Resolved deferred delivery docs, spec wording, reviewer edge cases (empty regular files, mixed-model metadata, agy native-home fresh conversation), mechanical companion tightening, and schema-3 operator-waived closure receipt validation (openspec-delivery 1.21.0, autonomous-implementation-review 0.35.0; PRs #184, #185)"
 ---
 
 # Change Brief: Delivery Docs, Spec Wording, and Edge-Case Cleanup
