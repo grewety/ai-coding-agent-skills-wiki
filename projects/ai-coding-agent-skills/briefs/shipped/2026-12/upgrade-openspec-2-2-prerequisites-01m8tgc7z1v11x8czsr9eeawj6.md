@@ -5,16 +5,20 @@ project: ai-coding-agent-skills
 slug: upgrade-openspec-2-2-prerequisites
 change_id: upgrade-openspec-2-2-prerequisites-01m8tgc7z1v11x8czsr9eeawj6
 github_issue: 171
-lane: now
-status: in-progress
-stage: proposing
-prs: []
-worktree_head: 47488f0c
-next_action: Seal brief with integrated token budget and complete Phase 1 freeze + approach review
-scope_paths: skills/software-development/openspec-delivery, skills/software-development/openspec-next, docs/openspec-installation.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-operator-tutorial.md, docs/claude-installation.md, docs/configurable-backends.md, openspec/specs/openspec-integration, tests/openspec-cli-compatibility.mjs, tests/delivery-runtime-setup.mjs, tests/agent-setup.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md
+lane: shipped
+status: shipped
+stage: archiving
+prs: "172, 173"
+worktree_head: 6323085b
+next_action: Watch archive PR #173 checks, squash-merge, install:local --update, brief-ship, and wave-recap
+scope_paths: skills/software-development/openspec-delivery, skills/software-development/openspec-next, docs/openspec-installation.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-operator-tutorial.md, docs/claude-installation.md, docs/configurable-backends.md, docs/worker-runtime.md, openspec/specs/openspec-integration, tests/openspec-cli-compatibility.mjs, tests/delivery-runtime-setup.mjs, tests/agent-setup.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md
 scope_specs: openspec-integration
 depends_on: none
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: 2f38194
+receipt_sha256: 6323085
+summary: "Qualified @fission-ai/openspec 2.2.0 in isolated /tmp probes, defined /openspec router governance boundaries and global ~/.agents/skills update warning, and synchronized pins/docs/tests (PRs #172, #173)"
 ---
 
 # Change Brief: Upgrade OpenSpec 2.2.0 Prerequisites & `/openspec` Router Compatibility
