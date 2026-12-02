@@ -9,6 +9,7 @@ lane: next
 status: brief
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/openspec-next, docs/openspec-installation.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-operator-tutorial.md, docs/claude-installation.md, docs/configurable-backends.md, openspec/specs/openspec-integration, tests/openspec-cli-compatibility.mjs, tests/delivery-runtime-setup.mjs, tests/agent-setup.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md
 scope_specs: openspec-integration
+depends_on: none
 updated: 2026-12-02
 ---
 
