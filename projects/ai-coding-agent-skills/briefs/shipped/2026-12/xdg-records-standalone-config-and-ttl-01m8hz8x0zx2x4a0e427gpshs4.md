@@ -4,14 +4,22 @@ type: brief
 project: ai-coding-agent-skills
 slug: xdg-records-standalone-config-and-ttl
 change_id: xdg-records-standalone-config-and-ttl-01m8hz8x0zx2x4a0e427gpshs4
-github_issue: null
-lane: next
-status: brief
+github_issue: 177
+lane: shipped
+status: shipped
+stage: finishing
+prs: "179, 182"
+worktree_head: 2ebd02d411539fb3862494f2be3d5522976ed05d
+next_action: "Rebased onto main (4002c42) and Aikido thread resolved; waiting for PR #179 checks"
 priority: 20
 depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n
 scope_paths: docs/openspec-operator-runbook.md, docs/openspec-workflow.md, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery, openspec/specs/openspec-integration, tests/xdg-records.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-integration
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: 9d973f63756fd288fb2601616154ae0327e0dcdc
+receipt_sha256: none
+summary: "Cross-platform XDG/Windows standalone config, per-change state, cache worktree/quarantine staging, and 7-day TTL pruning (openspec-delivery 1.20.0, autonomous-implementation-review 0.34.0)"
 ---
 
 # Change Brief: XDG Verification Records, Standalone Config, and 7-Day TTL Pruning

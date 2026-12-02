@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-09",
+  "date": "2026-12-02",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "wave-09/verification.json",
+    "sha256": "98038a6261fa1cf636bc31cfc7d48c19b36c69ca32d83c1f4b4e68415be17485"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "wave-09/friction.json",
+      "sha256": "1f99c301aa0550f19b0ce8833ecf79a410638c476c96a9f1e8b5b1212dae0d6f"
+    },
+    "receipt_retries": 1,
+    "counts": {
+      "receipt_retry": 1,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-receipt-retry-01m8t0t300t8gnh15z4a5bc3vp",
+      "slug": "wave-receipt-retry",
+      "kind": "receipt_retry",
+      "count": 1,
+      "evidence": {
+        "source": "wave-09/friction.json",
+        "sha256": "1f99c301aa0550f19b0ce8833ecf79a410638c476c96a9f1e8b5b1212dae0d6f"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Investigate the cause of receipt retries."
+    },
+    {
+      "change_id": "wave-cli-error-01m8t0t300snvc4hgspnek63s9",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "wave-09/friction.json",
+        "sha256": "1f99c301aa0550f19b0ce8833ecf79a410638c476c96a9f1e8b5b1212dae0d6f"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-receipt-retry-01m8t0t300t8gnh15z4a5bc3vp",
+      "kind": "receipt_retry",
+      "count": 1,
+      "evidence": {
+        "source": "wave-09/friction.json",
+        "sha256": "1f99c301aa0550f19b0ce8833ecf79a410638c476c96a9f1e8b5b1212dae0d6f"
+      }
+    },
+    {
+      "change_id": "wave-cli-error-01m8t0t300snvc4hgspnek63s9",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "wave-09/friction.json",
+        "sha256": "1f99c301aa0550f19b0ce8833ecf79a410638c476c96a9f1e8b5b1212dae0d6f"
+      }
+    }
+  ]
+}

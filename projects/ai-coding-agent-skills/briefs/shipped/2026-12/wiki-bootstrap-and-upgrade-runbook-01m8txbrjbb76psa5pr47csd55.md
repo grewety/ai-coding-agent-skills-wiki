@@ -4,15 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-bootstrap-and-upgrade-runbook
 change_id: wiki-bootstrap-and-upgrade-runbook-01m8txbrjbb76psa5pr47csd55
-github_issue: null
-lane: next
-status: brief
+github_issue: 178
+lane: shipped
+status: shipped
+stage: finishing
+prs: "180, 181"
+worktree_head: 8551bff6caa9955f9b0b70ee9b9e7cb4a6c4d9a2
+next_action: "Waiting for PR #180 checks and Aikido Deep Review to settle"
 track: feature
 priority: 10
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 depends_on: none
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: 4002c42e24055666e15cc8b635231e3a47f77707
+receipt_sha256: none
+summary: "Packaged agent-executable Bootstrap & Migration Runbook, secret-free baseline provenance persistence, and user-facing bootstrap/upgrade prompts (wiki-delivery-sync 1.6.0)"
 ---
 
 # Change Brief: Wiki Bootstrap & Baseline-Tracked Upgrade Runbook
