@@ -5,9 +5,13 @@ project: wiki
 slug: fix-race-condition-tests-immediately
 change_id: fix-race-condition-tests-immediately-01m8tm7n5zwgt2przaj1xra0ed
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: 425c692
+receipt_sha256: 425c692
+summary: "Promoted CI race-condition root-cause fix rule into runbooks/pitfalls.md (#35)"
 ---
 
 # Observation Brief: Fix Race-Condition Test Failures Immediately
