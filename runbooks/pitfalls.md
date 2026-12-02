@@ -43,6 +43,7 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 33. **Supervisor-owned GitHub publication & closure:** Once `finish` (or pre-authorized wave-finish) is granted, have the Supervisor run `git rebase origin/main` (union-merging `parallel_companions`), `gh pr create`, `pr-watch`, `gh pr merge --squash`, `openspec archive`, and `brief-ship` directly rather than delegating `gh` calls into sandboxed Codex tabs; spawn a fresh `codex -m gpt-6.2-sol` tab only when a PR needs code remediation.
 34. **Verify YAML frontmatter after `openspec archive`:** Immediately check any newly created promoted capability spec under `openspec/specs/<capability>/spec.md` after `openspec archive` to confirm required YAML frontmatter (`title`, `status`, `version`, `updated`) is present before running `npm run validate:openspec -- --require-issue`.
 35. **Fix race-condition test failures immediately instead of retrying CI:** When the same CI test fails twice (especially on a timeout or polling race), inspect its root cause immediately and fix the race rather than burning CI rerun roundtrips.
+36. **Successor-owned Supervisor retirement on rotation:** Pass `prior_supervisor_tab` / `prior_supervisor_pane` in the rotation handover and have the verified 0%-context successor close the retired Supervisor tab (`herdr tab close <prior_supervisor_tab>`) only after `herdr agent get` confirms it is `idle`/`done`, preventing orphaned Supervisor clients without risking self-close before successor startup.
 
 ## Periodic Mechanical-vs-Judgement Audit
 

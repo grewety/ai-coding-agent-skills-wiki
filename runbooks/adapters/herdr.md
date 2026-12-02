@@ -26,6 +26,9 @@ Pane and agent host for a Driver session (`herdr 0.9.5+`, requires `HERDR_ENV=1`
    - For `agy` Drivers, use the handover file and timeout floor even if prompt idle is detected; see [Antigravity](antigravity.md) for Driver launch and independent Grok reviewer sizing.
 5. **Verify on wakeup (guard false-idle fallback):**
    - Read `$RECORDS_ROOT/<change_id>/driver-handover.json` first. Fall back to `herdr pane read <pane_id>` (and `herdr agent explain <pane_id> --json` when checking `default_known_agent_idle_fallback`, since unrecognized approval dialogs fall back to `idle` on screen-manifest agents) whenever the handover file is missing, malformed, or stale, and before sending new input to an unexpected `idle` stop. Always cross-check `git --no-optional-locks -C "$WT" status -sb` and `gh pr view`. Never resend a prompt solely because a wait timed out.
+6. **Successor-owned Supervisor retirement (0%-context rotation):**
+   - When rotating to a fresh 0%-context successor Supervisor tab, include `prior_supervisor_tab` and `prior_supervisor_pane` in the private handover JSON and let the prior Supervisor finish its final turn normally without self-closing.
+   - Once the successor boots, reconciles live state, and confirms via `herdr agent get <prior_supervisor_pane>` that the prior Supervisor is `idle`/`done`, the successor closes the retired tab with `herdr tab close <prior_supervisor_tab>` so at most one Supervisor client remains open. Leave the final tab open when the train halts with no successor.
 
 ## Capabilities
 
