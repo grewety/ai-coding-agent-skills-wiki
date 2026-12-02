@@ -4,13 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave5-friction-reduction-and-headroom-recovery
 change_id: wave5-friction-reduction-and-headroom-recovery-01m8tegp23n4mn1cdnj4jheg1r
-github_issue: null
-lane: next
-status: brief
+github_issue: 165
+lane: shipped
+status: shipped
+stage: pr-open
+prs: "166, 167"
+worktree_head: 27f74b9
+next_action: Wait for PR #166 checks (verify + Aikido check code + Deep Review) to settle
 track: loop-improvement
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, docs/openspec-workflow.md, docs/claude-reviewer.md, openspec/specs/openspec-protected-finish, openspec/specs/contained-independent-review, tests/delivery-preflight.test.mjs, tests/review-candidate.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-protected-finish, contained-independent-review
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: cbeda26
+receipt_sha256: none
+summary: "Recovered openspec-delivery headroom (46/50 files, change-guard.mjs 48,952 B), added 1-command review-candidate.mjs --admit, pr-watch --settle-all, and archive spec YAML frontmatter safeguard"
 ---
 
 # Change Brief: Wave 5 Friction Reduction, Admission Helper, and `openspec-delivery` Headroom Recovery

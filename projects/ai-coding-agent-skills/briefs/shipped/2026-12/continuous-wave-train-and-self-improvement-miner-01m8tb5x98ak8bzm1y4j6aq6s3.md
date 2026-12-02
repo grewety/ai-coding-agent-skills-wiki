@@ -4,13 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: continuous-wave-train-and-self-improvement-miner
 change_id: continuous-wave-train-and-self-improvement-miner-01m8tb5x98ak8bzm1y4j6aq6s3
-github_issue: null
-lane: next
-status: brief
+github_issue: 164
+lane: shipped
+status: shipped
+stage: pr-open
+prs: "168, 169"
+worktree_head: d1e17b9
+next_action: Wait for PR #168 checks (verify + Aikido check code + Deep Review) to settle
 track: loop-improvement
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, docs/delivery-operations.md, docs/getting-started.md, openspec/specs/delivery-wiki, openspec/specs/release-train-supervision, tests/delivery-operations.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/delivery-operations/AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: 47488f0
+receipt_sha256: none
+summary: "Added bounded Wave-Train grant + atomic wave claims, read-only wave-recap Friction Miner with two-tier governance, priority-aware wave-plan + handover emission, scope_paths/appdata-path fixes, and 0%-context Supervisor rotation across Herdr, Orca, and Antigravity"
 ---
 
 # Change Brief: Continuous Zero-Touch Wave-Train & Self-Improvement Miner
