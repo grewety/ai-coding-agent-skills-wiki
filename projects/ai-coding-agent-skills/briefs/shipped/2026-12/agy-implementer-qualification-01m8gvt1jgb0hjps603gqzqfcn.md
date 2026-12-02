@@ -4,13 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: agy-implementer-qualification
 change_id: agy-implementer-qualification-01m8gvt1jgb0hjps603gqzqfcn
-github_issue: null
-lane: next
-status: brief
+github_issue: 158
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "160, 161"
+next_action: Waiting for PR #160 checks (verify + Aikido check code + Aikido Deep Review) to settle
+worktree_head: c6b528cc51650bb36863dea99b56a6fa6d3bcd23
 depends_on: autopilot-direct-custody-and-pr-shift-left-01m8nema6ank17t6e64azwtd3c
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, docs/configurable-backends.md, docs/worker-runtime.md, openspec/specs/exclusive-worker-runtime, tests/agent-setup.test.mjs, tests/agy-implementer.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: exclusive-worker-runtime
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: 60c5f08
+receipt_sha256: none
+summary: Qualified isolated single-worker AGY implementer route alongside Codex in exclusive-worker-runtime
 ---
 
 # Change Brief: Qualify AGY (Gemini 4 Neon) Implementer & Parallel Worker Fan-Out

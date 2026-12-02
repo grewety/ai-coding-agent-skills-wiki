@@ -4,13 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: intent-driven-adr-schema-support
 change_id: intent-driven-adr-schema-support-01m8k0ta6123fgh24asbwhad3p
-github_issue: null
-lane: next
-status: brief
+github_issue: 159
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "162, 163"
+next_action: Waiting for PR #162 checks (verify + Aikido check code + Aikido Deep Review) to settle
+worktree_head: eb8053583aaf1595d213ee026931d86944344084
 depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n
-scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/planning-inventory.mjs, skills/software-development/openspec-delivery/references, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, docs/openspec-workflow.md, docs/openspec-installation.md, docs/claude-installation.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/openspec-integration, tests/openspec-metadata.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
-scope_specs: openspec-integration
+scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/adr-guard.mjs, skills/software-development/openspec-delivery/scripts/planning-inventory.mjs, skills/software-development/openspec-delivery/references, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-installation.md, docs/claude-installation.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/openspec-integration, openspec/specs/intent-driven-adr, tests/openspec-metadata.test.mjs, tests/intent-driven-adr.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_specs: openspec-integration, intent-driven-adr
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: a958381
+receipt_sha256: none
+summary: "Added downstream intent-driven ADR schema custody (adr-guard.mjs, planning-inventory.mjs) and folded portable ADR/C4/state-projection references in openspec-delivery"
 ---
 
 # Change Brief: Downstream `intent-driven` ADR Schema & Design References in `openspec-delivery`
