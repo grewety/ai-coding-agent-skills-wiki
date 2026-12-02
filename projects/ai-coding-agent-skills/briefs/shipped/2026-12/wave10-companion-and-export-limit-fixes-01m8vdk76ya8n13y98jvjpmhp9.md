@@ -4,13 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave10-companion-and-export-limit-fixes
 change_id: wave10-companion-and-export-limit-fixes-01m8vdk76ya8n13y98jvjpmhp9
-github_issue: null
-lane: next
-status: brief
+github_issue: 186
+lane: shipped
+status: shipped
+stage: archiving
+prs: "187, 188"
+worktree_head: edd4271d2a8d5e8c77cc18272193e7cdc88acd5c
+next_action: Watching archive PR #188 checks before squash merge and closeout
 scope_paths: AGENTS.md, README.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-operator-runbook.md, docs/openspec-workflow.md, docs/worker-runtime.md, skills/autonomous-ai-agents/autonomous-implementation-review, openspec/specs/contained-independent-review, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/review-direct.test.mjs
 scope_specs: contained-independent-review
 depends_on: none
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: dc2316c7
+receipt_sha256: none
+summary: "Added docs/worker-runtime.md to AGENTS.md openspec-mechanical-companions with packaging guard, raised Direct-CLI whole-file export cap to 128 KiB (131,072 B) with boundary + offline --verify tests, and synced autonomous-implementation-review 0.36.0 / autonomous-orchestration 1.26.0 (PRs #187, #188)"
 ---
 
 # Change Brief: Wave 10 Friction Fixes: Mechanical Companion List and Direct-CLI 64 KiB Export Limit
