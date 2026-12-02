@@ -5,9 +5,13 @@ project: wiki
 slug: wave5-session-friction-observations
 change_id: wave5-session-friction-observations-01m8tegp5c21x5a8d8n3sfnpa0
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-12-02
+shipped_date: 2026-12-02
+shipped_commit: 0fca389
+receipt_sha256: none
+summary: "Promoted Herdr sleep 2, WSL2 direct orca.exe fast path, and archive frontmatter pitfall into runbooks"
 ---
 
 # Observation Brief: Wave 5 Session Friction Observations
