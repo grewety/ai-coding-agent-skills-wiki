@@ -1,7 +1,7 @@
 ---
 title: Orca Adapter
 type: runbook
-updated: 2026-11-29
+updated: 2026-12-02
 ---
 
 # Orca Adapter
@@ -14,7 +14,7 @@ Resolve `ORCA` once per session and reuse that exact executable:
 
 1. If `ORCA_CLI_COMMAND` is set (managed WSL sessions), use its value.
 2. Else if `ORCA_DEV_REPO_ROOT` is set, use `orca-dev`.
-3. Else on Linux/WSL outside an Orca-managed terminal, use `orca-ide` (never run bare `orca` there—it resolves to the GNOME screen reader).
+3. Else on Linux/WSL outside an Orca-managed terminal, use `orca-ide` (never run bare `orca` there—it resolves to the GNOME screen reader). On WSL2, if the `orca-ide` PowerShell bridge stalls, invoke Windows `orca.exe` directly over WSL2 interop as the fast path (and launch the Windows Orca GUI app detached if `runtime_unavailable` is returned).
 4. Otherwise, use `orca`.
 
 Before issuing commands, load the running binary's version-matched reference:

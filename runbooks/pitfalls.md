@@ -1,7 +1,7 @@
 ---
 title: Operational Pitfalls
 type: runbook
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Operational Pitfalls
@@ -41,6 +41,7 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 31. **Flat-rate `schemaVersion: 4` unlimited reviewer default:** Use `schemaVersion: 4` `codex-astra-unlimited.json` (`budgetMode: "unlimited"` / schema-4 accounting, `maxRounds: 2`, `gpt-6.2-astra`) on flat-rate `codex` subscription for primary reviews and `agy` `claude-opus-5-5-medium` for cross-family second opinions; never default to pay-as-you-go `ANTHROPIC_API_KEY` configs (`claude-opus-p2.json`).
 32. **Zero-pause Phase 1 brief-seal ceilings & uncommitted drafts:** Always embed standing brief-seal ceilings (`maxMinutes: 120`, `budgetMode: "unlimited"` or `maxTotalUsd: 30 USD` / `maxReviews: 12`) in `phase1-instructions.md`, and keep Phase 1 drafts uncommitted on `main` until `delivery-cli.mjs proposal` freezes and commits once (pre-freeze draft commits fail with `Draft HEAD differs from integrated parent`).
 33. **Supervisor-owned GitHub publication & closure:** Once `finish` (or pre-authorized wave-finish) is granted, have the Supervisor run `git rebase origin/main` (union-merging `parallel_companions`), `gh pr create`, `pr-watch`, `gh pr merge --squash`, `openspec archive`, and `brief-ship` directly rather than delegating `gh` calls into sandboxed Codex tabs; spawn a fresh `codex -m gpt-6.2-sol` tab only when a PR needs code remediation.
+34. **Verify YAML frontmatter after `openspec archive`:** Immediately check any newly created promoted capability spec under `openspec/specs/<capability>/spec.md` after `openspec archive` to confirm required YAML frontmatter (`title`, `status`, `version`, `updated`) is present before running `npm run validate:openspec -- --require-issue`.
 
 ## Periodic Mechanical-vs-Judgement Audit
 
