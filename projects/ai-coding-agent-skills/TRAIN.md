@@ -9,6 +9,9 @@ updated: 2026-11-28
 > [!tip] Resume Supervisor
 > Act as Supervisor for projects/ai-coding-agent-skills per AGENTS.md. Reconcile live state, resume monitoring if work is in flight, or present the next Decision Card.
 
+> [!tip] Start Wave-Train (Bounded Zero-Touch)
+> Act as Wave-Train Supervisor for projects/ai-coding-agent-skills (max_waves: 3, max_wall_hours: 6, auto_promote: true) per AGENTS.md.
+
 Directory-based delivery board rendered via [Obsidian Dataview](https://github.com/blacksmithgu/obsidian-dataview) (terminal view: `node scripts/wiki.mjs view --project ai-coding-agent-skills`). Per-change live state (`status`, `stage`, `github_issue`, `prs`, `next_action`) lives directly inside each brief's frontmatter. Use `node scripts/wiki.mjs brief-new`, `brief-move`, and `brief-ship` (`git mv` across lanes without renaming `<change_id>.md`).
 
 ## Now (In Flight)

@@ -29,3 +29,16 @@ This repository is an operational Obsidian wiki. It is **not** a second task lis
 ```text
 Act as Supervisor for projects/<name> per AGENTS.md. Reconcile live state, resume monitoring if work is in flight, or present the next Decision Card.
 ```
+
+## Bounded Wave-Train Defaults (Opt-In)
+
+When the operator explicitly launches a bounded Zero-Touch Wave-Train using the 1-line prompt below (no authority is implied without that operator grant), apply these standing defaults unless overridden in the prompt:
+
+- **Bounds:** `max_waves: 3`, `max_wall_hours: 6`, `auto_promote_loop_improvements: true`.
+- **Kill-switch pause file:** `$RECORDS_ROOT/wave-train.pause` (expanding `$RECORDS_ROOT` from `_meta/local.md`; halt cleanly before claiming or dispatching if present).
+- **Wave startup:** Reconcile live state (`node scripts/wiki.mjs reconcile --online`), promote any queued operational observations in `projects/wiki/briefs/later/` into `runbooks/pitfalls.md` when `auto_promote_loop_improvements: true`, and run `node scripts/wiki.mjs wave-plan --project <name> --emit-handover --json`.
+- **Between waves:** Run end-of-wave `node scripts/wiki.mjs wave-recap` Friction Mining, rotate to a 0%-context successor Supervisor when `waves_remaining > 0` and eligible work remains in `next/`, and halt cleanly on pause file, `waves_remaining == 0`, empty `next/`, or any real governance stop (goal/scope/invariant drift or unresolvable CI/security failure).
+
+```text
+Act as Wave-Train Supervisor for projects/<name> (max_waves: 3, max_wall_hours: 6, auto_promote: true) per AGENTS.md.
+```

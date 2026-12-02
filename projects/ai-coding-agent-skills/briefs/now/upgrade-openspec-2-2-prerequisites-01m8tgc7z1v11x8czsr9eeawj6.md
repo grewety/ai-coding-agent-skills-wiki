@@ -4,13 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: upgrade-openspec-2-2-prerequisites
 change_id: upgrade-openspec-2-2-prerequisites-01m8tgc7z1v11x8czsr9eeawj6
-github_issue: null
+github_issue: 171
 lane: now
 status: in-progress
 stage: proposing
 prs: []
-worktree_head: null
-next_action: Phase 1 propose and freeze
+worktree_head: 47488f0c
+next_action: Seal brief with integrated token budget and complete Phase 1 freeze + approach review
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/openspec-next, docs/openspec-installation.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-operator-tutorial.md, docs/claude-installation.md, docs/configurable-backends.md, openspec/specs/openspec-integration, tests/openspec-cli-compatibility.mjs, tests/delivery-runtime-setup.mjs, tests/agent-setup.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md
 scope_specs: openspec-integration
 depends_on: none
