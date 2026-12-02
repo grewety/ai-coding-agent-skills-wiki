@@ -24,7 +24,6 @@ Clean up documentation wording, cross-spec consistency notes, and secondary revi
 - `skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs` (lines 94, 414) & `review-preflight.mjs` (line 55): support whole-file coverage proof for assigned empty regular files in Claude adapter, surface mixed-model execution explicitly in run-level reviewer metadata, and prove fresh-conversation creation on `agy` `native-home` review launches (deferred Medium Aikido thread from PR `#136`, `O1`).
 - `skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs` (line 164): tighten mechanical companion version-line substitution to discovered assertion lines and expected old/new package metadata (deferred Medium Aikido thread from PR `#136`, `O1`).
 - `skills/software-development/openspec-delivery/scripts/change-guard.mjs` & closure receipt schema: add a first-class `operator-waived-closure-receipt` schema with mandatory inline `deferredItems[]` provenance so operator-waived closures pass `change-guard` and Aikido Deep Review cleanly with zero threads.
-- Flaky CI teardown test (`surviving-descendants` 250 ms grace window): widen or make deterministic the bounded-worker teardown grace window so shared GitHub Actions runners do not flake.
 
 ## Hard Invariants
 - Keep `openspec-delivery` and `autonomous-implementation-review` within the 50-file package ceiling and `<= 55,000` bytes per core script.

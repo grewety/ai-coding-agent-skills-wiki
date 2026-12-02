@@ -23,9 +23,9 @@ Separate runtime delivery artifacts by lifecycle across **Linux, macOS, and Wind
 
 | Concern | Linux & macOS (`darwin` CLI-safe default) | Windows (`win32`) | Lifecycle / TTL |
 | :--- | :--- | :--- | :--- |
-| **Standalone Project Config** (`host-configs/*.json`, reviewer profiles) | `$XDG_CONFIG_HOME/openspec-delivery/<project>/` (default `~/.config/openspec-delivery/<project>/`, `0700`/`0600`) | `%APPDATA%\openspec-delivery\<project>\` (fallback `%USERPROFILE%\AppData\Roaming\...`) | **Permanent** — operator-owned, never pruned |
-| **Verification Records** (approvals, gate bundles, review packets/receipts, handover JSONs, spend ledger) | `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/` (default `~/.local/state/openspec-delivery/<project>/changes/<change_id>/`) | `%LOCALAPPDATA%\openspec-delivery\<project>\state\changes\<change_id>\` (fallback `%USERPROFILE%\AppData\Local\...`) | **Active:** never pruned · **Shipped:** **7-day TTL** for recovery, then prune |
-| **Scratch / Linked Worktrees** | `$XDG_CACHE_HOME/openspec-delivery/<project>/worktrees/` (default `~/.cache/openspec-delivery/<project>/worktrees/`) | `%LOCALAPPDATA%\openspec-delivery\<project>\cache\worktrees\` (fallback `%USERPROFILE%\AppData\Local\...`) | **Active change only** — removed on `finish` / `brief-ship` |
+| **Standalone Project Config** (`host-configs/*.json`, reviewer profiles) | `$XDG_CONFIG_HOME/openspec-delivery/<project>/` (default `~/.config/openspec-delivery/<project>/`, `0700`/`0600`) | `%APPDATA%\openspec-delivery\<project>\` (fallback under `%USERPROFILE%` roaming profile) | **Permanent** — operator-owned, never pruned |
+| **Verification Records** (approvals, gate bundles, review packets/receipts, handover JSONs, spend ledger) | `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/` (default `~/.local/state/openspec-delivery/<project>/changes/<change_id>/`) | `%LOCALAPPDATA%\openspec-delivery\<project>\state\changes\<change_id>\` (fallback under `%USERPROFILE%` local profile) | **Active:** never pruned · **Shipped:** **7-day TTL** for recovery, then prune |
+| **Scratch / Linked Worktrees** | `$XDG_CACHE_HOME/openspec-delivery/<project>/worktrees/` (default `~/.cache/openspec-delivery/<project>/worktrees/`) | `%LOCALAPPDATA%\openspec-delivery\<project>\cache\worktrees\` (fallback under `%USERPROFILE%` local profile) | **Active change only** — removed on `finish` / `brief-ship` |
 
 ### Rules
 

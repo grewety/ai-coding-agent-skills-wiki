@@ -4,8 +4,10 @@ import {
   closeSync,
   existsSync,
   mkdirSync,
+  lstatSync,
   openSync,
   readdirSync,
+  realpathSync,
   readFileSync,
   renameSync,
   unlinkSync,
@@ -15,12 +17,31 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-export const ulidPattern = /^[0-9a-hjkmnp-tv-z]{26}$/;
+export const ulidPattern = /^[0-7][0-9a-hjkmnp-tv-z]{25}$/;
 export const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 export const yearMonthPattern = /^\d{4}-\d{2}$/;
 export const lanes = ["now", "next", "later", "parked"];
 export const laneTitle = { now: "Now", next: "Next", later: "Later", parked: "Parked" };
-export const wikiSubcommands = ["brief-new", "brief-move", "brief-ship", "log-new", "view", "recap", "reconcile", "overlap-check", "doctor"];
+export const wikiSubcommands = ["init", "project-add", "upgrade", "brief-new", "brief-move", "brief-ship", "log-new", "view", "recap", "reconcile", "overlap-check", "wave-plan", "doctor"];
+
+export function validCalendarDate(value) {
+  if (typeof value !== "string" || !datePattern.test(value)) return false;
+  const timestamp = Date.parse(`${value}T00:00:00Z`);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
+}
+
+export function validChangeId(id) {
+  return typeof id === "string" && slugPattern.test(id.slice(0, -27)) && id.at(-27) === "-" && ulidPattern.test(id.slice(-26));
+}
+
+export function matchesBriefIdentity({ file, data }, project, lane) {
+  return data.type === "brief" && validChangeId(data.change_id) && data.project === project && data.lane === lane &&
+    data.slug === data.change_id.slice(0, -27) && path.basename(file) === `${data.change_id}.md`;
+}
+
+export function briefIdClaims({ file, data }) {
+  return new Set([data.change_id, path.basename(file, ".md")].filter(validChangeId));
+}
 
 export function sha256Hex(content) {
   return createHash("sha256").update(content).digest("hex");
@@ -107,12 +128,32 @@ export function renameWithRetry(
 
 export function atomicWrite(file, content, options) {
   mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.tmp`);
-  writeFileSync(tmp, content.endsWith("\n") ? content : `${content}\n`);
+  const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${randomBytes(12).toString("hex")}.tmp`);
+  writeFileSync(tmp, content.endsWith("\n") ? content : `${content}\n`, { flag: "wx" });
   renameWithRetry(tmp, file, options);
 }
 
+export function projectRepository(data, project) {
+  const repo = data.repo ?? data.repository ?? null;
+  if ((data.repo && data.repository && data.repo !== data.repository) || (data.project_key && data.project_key !== project)) throw new Error("Contradictory project identity");
+  return repo;
+}
+
+export function safeVaultPath(root, relative) {
+  const canonicalRoot = path.resolve(root);
+  if (realpathSync(canonicalRoot) !== canonicalRoot || path.isAbsolute(relative) || relative.split(/[\\/]/).some((part) => !part || part === "." || part === "..")) throw new Error("Unsafe vault path");
+  let current = canonicalRoot;
+  for (const part of relative.split(/[\\/]/)) {
+    current = path.join(current, part);
+    try { if (lstatSync(current).isSymbolicLink()) throw Object.assign(new Error("Symbolic link in vault path"), { code: "WIKI_SYMLINK" }); }
+    catch (error) { if (error.code !== "ENOENT") throw error; }
+  }
+  return current;
+}
+
 export function moveFile(root, from, to) {
+  safeVaultPath(root, path.relative(root, from));
+  safeVaultPath(root, path.relative(root, to));
   if (path.resolve(from) === path.resolve(to)) return;
   if (existsSync(to)) throw new Error(`Destination already exists: ${path.relative(root, to)}`);
   mkdirSync(path.dirname(to), { recursive: true });
@@ -142,6 +183,7 @@ export function withLock(root, fn) {
     fd = openSync(lock, "wx");
   } catch (error) {
     if (error.code !== "EEXIST") throw error;
+    if (lstatSync(lock).isSymbolicLink()) throw new Error("Unsafe wiki lock");
     const pid = Number(readText(lock));
     if (!Number.isInteger(pid) || pid <= 0 || pidAlive(pid)) {
       throw new Error("Another wiki mutation holds .wiki.lock");
@@ -162,8 +204,8 @@ export function withLock(root, fn) {
   }
 }
 
-export function git(cwd, args, { allowFailure = false } = {}) {
-  const result = spawnSync("git", args, { cwd, encoding: "utf8" });
+export function git(cwd, args, { allowFailure = false, maxBuffer = 1024 * 1024 } = {}) {
+  const result = spawnSync("git", args, { cwd, encoding: "utf8", maxBuffer });
   if (result.error) throw result.error;
   if (result.status !== 0 && !allowFailure) {
     throw new Error((result.stderr || result.stdout || `git ${args.join(" ")} failed`).trim());
@@ -172,8 +214,18 @@ export function git(cwd, args, { allowFailure = false } = {}) {
 }
 
 export function scannedFiles(root) {
-  const result = git(root, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]);
-  return result.stdout.split("\0").filter(Boolean).sort();
+  // Staged metadata adds up to 74 bytes to each filename record, including
+  // SHA-256 object IDs. Preserve the old filename inventory's 1 MiB capacity.
+  const index = git(root, ["ls-files", "-z", "--stage"], { maxBuffer: 64 * 1024 * 1024 }).stdout.split("\0").filter(Boolean);
+  const others = git(root, ["ls-files", "-z", "--others", "--exclude-standard"]).stdout.split("\0").filter(Boolean);
+  const files = new Set(others);
+  const indexedSymlinks = new Set();
+  for (const entry of index) {
+    const file = entry.slice(entry.indexOf("\t") + 1);
+    files.add(file);
+    if (entry.startsWith("120000 ")) indexedSymlinks.add(file);
+  }
+  return { files: [...files].sort(), indexedSymlinks };
 }
 
 export function parseFrontmatter(text) {
@@ -186,6 +238,7 @@ export function parseFrontmatter(text) {
     if (!line.trim()) continue;
     const match = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
     if (!match) throw new Error(`Malformed frontmatter line: ${line}`);
+    if (Object.hasOwn(data, match[1])) throw new Error(`Duplicate frontmatter key: ${match[1]}`);
     let value = match[2].trim();
     if (value === "null" || value === "~" || value === "") value = null;
     else if (
@@ -235,15 +288,21 @@ export function monthUtc(date = todayUtc()) {
   return date.slice(0, 7);
 }
 
-export function projectNames(root) {
-  const base = path.join(root, "projects");
+export function projectNames(root, onInvalid = (name) => { throw new Error(`Invalid project directory name: ${name}`); }) {
+  const base = safeVaultPath(root, "projects");
   try {
     return readdirSync(base, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
       .map((entry) => entry.name)
+      .filter((name) => {
+        if (slugPattern.test(name)) return true;
+        onInvalid(name);
+        return false;
+      })
       .sort();
-  } catch {
-    return [];
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
   }
 }
 

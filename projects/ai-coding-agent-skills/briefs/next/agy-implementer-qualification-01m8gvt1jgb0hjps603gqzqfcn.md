@@ -8,9 +8,9 @@ github_issue: null
 lane: next
 status: brief
 depends_on: autopilot-direct-custody-and-pr-shift-left-01m8nema6ank17t6e64azwtd3c
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, docs, openspec/specs, tests
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, docs/configurable-backends.md, docs/worker-runtime.md, openspec/specs/exclusive-worker-runtime, tests/agent-setup.test.mjs, tests/agy-implementer.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: exclusive-worker-runtime
-updated: 2026-11-28
+updated: 2026-12-02
 ---
 
 # Change Brief: Qualify AGY (Gemini 4 Neon) Implementer & Parallel Worker Fan-Out

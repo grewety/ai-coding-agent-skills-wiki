@@ -27,8 +27,8 @@ Captures product implementation of wiki [[decisions/005-xdg-records-standalone-c
 
 1. **Cross-Platform Path Resolver (`linux` / `darwin` / `win32` in `openspec-delivery` & `autonomous-implementation-review`):**
    - Resolve with strict precedence (`explicit CLI flag` → `OPENSPEC_DELIVERY_*` env → explicit `XDG_*` env → OS default) across three distinct roots per `<project>`:
-     - **Config:** `$XDG_CONFIG_HOME/openspec-delivery/<project>/` on Linux and macOS (default `~/.config/openspec-delivery/<project>/`, avoiding spaces in `Application Support`); `%APPDATA%\openspec-delivery\<project>\` on Windows (fallback `%USERPROFILE%\AppData\Roaming\...`).
-     - **State (Verification Records):** `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/` on Linux and macOS (default `~/.local/state/...`); `%LOCALAPPDATA%\openspec-delivery\<project>\state\changes\<change_id>\` on Windows (fallback `%USERPROFILE%\AppData\Local\...`).
+     - **Config:** `$XDG_CONFIG_HOME/openspec-delivery/<project>/` on Linux and macOS (default `~/.config/openspec-delivery/<project>/`, avoiding spaces in `Application Support`); `%APPDATA%\openspec-delivery\<project>\` on Windows (fallback under `%USERPROFILE%` roaming profile).
+     - **State (Verification Records):** `$XDG_STATE_HOME/openspec-delivery/<project>/changes/<change_id>/` on Linux and macOS (default `~/.local/state/...`); `%LOCALAPPDATA%\openspec-delivery\<project>\state\changes\<change_id>\` on Windows (fallback under `%USERPROFILE%` local profile).
      - **Cache (Scratch Worktrees):** `$XDG_CACHE_HOME/openspec-delivery/<project>/worktrees/` on Linux and macOS (default `~/.cache/...`); `%LOCALAPPDATA%\openspec-delivery\<project>\cache\worktrees\` on Windows.
    - Refuse to store or default `host.json` inside the ephemeral state/records directory unless explicitly overridden by `--host-config`.
 2. **macOS & Windows Runtime Guards:**
