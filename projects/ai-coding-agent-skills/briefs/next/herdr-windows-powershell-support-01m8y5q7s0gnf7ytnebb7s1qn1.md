@@ -37,6 +37,15 @@ Auditing this vault and a live Windows PowerShell (`pwsh`) Herdr host (`herdr 0.
    - Core Herdr pane/agent commands (`herdr tab create --cwd ... --no-focus`, `herdr agent start`, `herdr agent prompt`, `herdr agent wait --timeout`, `herdr pane run/send-text/send-keys/read`, `herdr integration status`) have not been live-qualified on Windows ConPTY + PowerShell.
    - *(Companion wiki note: the optional `SessionStart` recap wrapper `runbooks/adapters/session-start-recap.sh` lives exclusively in `ai-coding-agent-skills-wiki`, not in `grewety/ai-coding-agent-skills`; its `sh`-free direct `node scripts/wiki.mjs recap` replacement is tracked for companion wiki closeout.)*
 
+## Preparation & Execution Notes
+
+- **No requirement to stay inside the Herdr Windows client:** Implementation, documentation, and offline `win32` unit/fixture tests can run from Orca, Windows Terminal, Antigravity, Linux, or macOS without Herdr running.
+- **How to prepare for the bounded live Windows qualification pass:**
+  - Start a standalone `herdr` server on the Windows host so `%APPDATA%\herdr\herdr.sock` (or `$env:HERDR_SOCKET_PATH`) is live. Running inside a Herdr desktop (`herdr-core`) pane alone is **not** sufficient because `herdr-core` panes expose only `HC_TERMINAL_SOCKET` and leave `HERDR_ENV` unset (`herdr tab list` exits `1` with `server_not_running`).
+  - Drive `herdr.exe` from an **unsandboxed** Windows `pwsh` session (for example, via Orca or Windows Terminal); workspace-sandboxed agent shells get `Access denied` launching `%USERPROFILE%\.herdr\...\herdr.exe` or connecting to `%APPDATA%\herdr\herdr.sock`.
+  - Any inside-pane checks (`HERDR_ENV=1`, `HERDR_PANE_ID`, `handover-write.mjs --report-herdr`) run automatically inside the tab created by `herdr tab create`.
+- **Open question to verify during live prep:** Confirm whether standalone `herdr 0.9.5` on Windows supports starting its server headless/detached or requires an open interactive `herdr` TUI window to keep `%APPDATA%\herdr\herdr.sock` alive, and record the verified prerequisite in the adapter docs.
+
 ## Scope
 
 1. **Windows Herdr Runtime & Socket/Pipe Discovery Contract:**

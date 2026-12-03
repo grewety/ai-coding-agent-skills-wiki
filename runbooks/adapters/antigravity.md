@@ -1,7 +1,7 @@
 ---
 title: Antigravity Adapter
 type: runbook
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # Antigravity Adapter
@@ -30,6 +30,14 @@ Antigravity (`agy`) stores Artifacts, `scratch/`, and `transcript.jsonl` under `
 Launch in the change worktree with the required writable directories, for example `agy --mode auto --add-dir <records-dir> --add-dir <repo-dir> -i`. Monitor `driver-handover.json` with the Supervisor's `180–360s` `schedule` timeout floor; `herdr agent wait` prompt idle alone is not completion because AGY background tasks can outlive a turn.
 
 For cross-provider independence, pair an `agy` Driver (`google`) with a `grok` reviewer (`xai`) configured with `proofLevel: "receipt-only"`, `packetConcurrency: 3`, and `maxBudgetUsd: 1.0`. With `costControl: "external-bound-required"`, the ledger retains `maxBudgetUsd × packets`; size the packet count within the project's `30 USD` automatic cap.
+
+## Windows Sandbox & Commit Ergonomics
+
+On native Windows (`win32`), Antigravity's standard sandbox confines writes to the active workspace and blocks `.git/index.lock` writes, sibling-repository Git reads (such as `node scripts/wiki.mjs reconcile` against `$REPO_ROOT`), and external runtime sockets (`%APPDATA%\orca\orca-runtime.json`, `%APPDATA%\herdr\herdr.sock`).
+
+- Keep read-only vault checks (`node scripts/wiki-check.mjs --strict`, `node scripts/wiki.mjs view`, `git status`, `git diff`) inside the sandbox; run only the single mutating or cross-root command outside the sandbox in a clean, prefix-matchable shape (`git add -- ...`, `git commit -F <scratch-file>`).
+- Verify `git config user.name` and `git config user.email` inside the sandbox before starting a commit sequence so missing author identity never interrupts mid-batch.
+- Avoid over-splitting cohesive brief-only wiki updates into many tiny approval-gated batches, and never let a parallel agent write untracked files into the same wiki checkout during commits (`.githooks/pre-commit` scans all untracked vault files). For parallel runtime testing (e.g., Orca + Herdr on Windows), use separate local clones and isolated `OPENSPEC_DELIVERY_RECORDS_ROOT` / `OPENSPEC_DELIVERY_CACHE_ROOT` directories.
 
 ## Capabilities
 

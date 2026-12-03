@@ -1,7 +1,7 @@
 ---
 title: Operational Pitfalls
 type: runbook
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Operational Pitfalls
@@ -44,6 +44,8 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 34. **Verify YAML frontmatter after `openspec archive`:** Immediately check any newly created promoted capability spec under `openspec/specs/<capability>/spec.md` after `openspec archive` to confirm required YAML frontmatter (`title`, `status`, `version`, `updated`) is present before running `npm run validate:openspec -- --require-issue`.
 35. **Fix race-condition test failures immediately instead of retrying CI:** When the same CI test fails twice (especially on a timeout or polling race), inspect its root cause immediately and fix the race rather than burning CI rerun roundtrips.
 36. **Successor-owned Supervisor retirement on rotation:** Pass `prior_supervisor_tab` / `prior_supervisor_pane` in the rotation handover and have the verified 0%-context successor close the retired Supervisor tab (`herdr tab close <prior_supervisor_tab>`) only after `herdr agent get` confirms it is `idle`/`done`, preventing orphaned Supervisor clients without risking self-close before successor startup.
+37. **Verify Git identity & minimize Windows approval-gated commit splits:** Before staging a commit sequence on a fresh host, verify `git config user.name` and `user.email` are set, keep unsandboxed `git add` / `git commit` invocations single-binary and prefix-matchable, and avoid over-splitting cohesive brief-only additions across excessive manual-approval batches.
+38. **Isolate concurrent runtimes & wiki working trees on Windows:** Because `.githooks/pre-commit` (`wiki-check.mjs`) scans all untracked files in the vault and `wiki.mjs reconcile` scans every linked worktree on `$REPO_ROOT`, never run two concurrent runtimes (such as Orca and Herdr) against the same clone or wiki working tree during active mutations—use separate local clones and isolated `OPENSPEC_DELIVERY_RECORDS_ROOT` / `OPENSPEC_DELIVERY_CACHE_ROOT` overrides for parallel runtime testing.
 
 ## Periodic Mechanical-vs-Judgement Audit
 
