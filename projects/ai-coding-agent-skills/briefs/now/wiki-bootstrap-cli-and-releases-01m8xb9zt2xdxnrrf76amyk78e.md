@@ -4,13 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-bootstrap-cli-and-releases
 change_id: wiki-bootstrap-cli-and-releases-01m8xb9zt2xdxnrrf76amyk78e
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 189
+lane: now
+status: in-progress
+stage: proposing
 prs: []
-worktree_head: ""
-next_action: Ready for OpenSpec proposal and implementation
+worktree_head: "dc2316c7d1699fbed5cf53fd7b3ab835ae51d088"
+next_action: Proposing and preparing approach review in isolated worktree
 scope_paths: scripts/build-distribution.mjs, scripts/build-release-notes.mjs, scripts/installers, packages/delivery-wiki-cli, .github/workflows, skills/delivery-operations/wiki-delivery-sync, docs/getting-started.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs
 depends_on: none
 updated: 2026-12-03
