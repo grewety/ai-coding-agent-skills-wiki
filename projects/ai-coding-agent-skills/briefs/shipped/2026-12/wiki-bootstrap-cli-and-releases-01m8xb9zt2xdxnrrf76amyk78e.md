@@ -5,15 +5,19 @@ project: ai-coding-agent-skills
 slug: wiki-bootstrap-cli-and-releases
 change_id: wiki-bootstrap-cli-and-releases-01m8xb9zt2xdxnrrf76amyk78e
 github_issue: 189
-lane: now
-status: in-progress
-stage: proposing
-prs: []
-worktree_head: "dc2316c7d1699fbed5cf53fd7b3ab835ae51d088"
-next_action: Proposing and preparing approach review in isolated worktree
+lane: shipped
+status: shipped
+stage: finishing
+prs: "190, 191"
+worktree_head: "5d51e7b"
+next_action: Watching archive closure PR #191 checks before tagging v1.7.0
 scope_paths: scripts/build-distribution.mjs, scripts/build-release-notes.mjs, scripts/installers, packages/delivery-wiki-cli, .github/workflows, skills/delivery-operations/wiki-delivery-sync, docs/getting-started.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs
 depends_on: none
 updated: 2026-12-03
+shipped_date: 2026-12-03
+shipped_commit: c76ec80b0d7a27b5305e9f726688a86c2566e341
+receipt_sha256: none
+summary: "Hosted curl/irm bootstrap installers, @grewety/delivery-wiki npx CLI, deterministic v1.7.0 GitHub Release workflow, and single-owner docs overhaul"
 ---
 
 # Change Brief: One-Liner Wiki Bootstrap (curl/irm & npx) and Versioned Releases
