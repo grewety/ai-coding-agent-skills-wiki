@@ -1,7 +1,7 @@
 ---
 title: Harness Adapters
 type: runbook
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # Harness Adapters
@@ -43,7 +43,7 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 | Harness | Tier | Role | Reactive one-shot timer | Pane control | Auto-approve | Lifecycle hooks (`SessionStart`) | Adapter |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Antigravity** | Tier 1 | Supervisor / AGY Driver | Supervisor native `schedule` floor; Driver monitored by handover and floor | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed; Driver `--mode auto` | None (use `TRAIN.md` resume line) | [antigravity.md](antigravity.md) |
-| **Orca** | Tier 1 | Supervisor / Pane host | Native `orca orchestration` mailbox push + `terminal wait --for tui-idle --timeout-ms` | Native `ORCA worktree` / `terminal` / `orchestration` CLI | Per-agent (`--approve-for-me`, etc.) | Repo setup hooks (`--setup`) | [orca.md](orca.md) |
+| **Orca** | Tier 1 *(WSL2/macOS; native Windows pending live qualification)* | Supervisor / Pane host | Native `orca orchestration` mailbox push + `terminal wait --for tui-idle --timeout-ms` | Native `ORCA worktree` / `terminal` / `orchestration` CLI | Per-agent (`--approve-for-me`, etc.) | Repo setup hooks (`--setup`) | [orca.md](orca.md) |
 | **Grok Build** | Tier 2 | Supervisor | `monitor` wrapper (`herdr agent wait --timeout` + `sleep` fallback) | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed | None (use `TRAIN.md` resume line) | [grok.md](grok.md) |
 | **Codex CLI** | Tier 2 | Driver | None (driven by Supervisor) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | `--approve-for-me` (Auto-review) | `SessionStart` (`hooks.json`) | [codex.md](codex.md) |
 | **Herdr** | Tier 2 | Pane & agent host | `herdr agent wait --timeout` fast path (paired with Supervisor floor) | Native `herdr tab` / `herdr pane` / `herdr agent` CLI | N/A (terminal host) | Agent restore integrations (`herdr integration`) | [herdr.md](herdr.md) |

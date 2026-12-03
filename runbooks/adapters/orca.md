@@ -1,7 +1,7 @@
 ---
 title: Orca Adapter
 type: runbook
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Orca Adapter
@@ -24,19 +24,24 @@ ORCA skills get orchestration
 ORCA skills get orca-cli
 ```
 
-Prefer `--json` on CLI calls.
+Prefer `--json` on CLI calls. On native Windows inside workspace-sandboxed harnesses (such as [Antigravity](antigravity.md)), `ORCA --help` and `ORCA skills get ...` stay sandboxed, while runtime-connecting commands (`status`, `repo`, `worktree`, `terminal`, `orchestration`) require unsandboxed execution to reach `%APPDATA%\orca\orca-runtime.json` (otherwise they fail with `runtime_unavailable`).
 
 ## 2. Mode A — Native `orca orchestration` Supervised Workers (Supervisor Inside Orca)
 
 When the Supervisor session itself runs inside Orca, use Orca's coordinator/worker mailbox instead of timer polling or terminal scraping:
 
 1. **Create a Run & start the Driver worker:**
-   ```text
-   ORCA orchestration run-create --objective "<change_id>"
-   ORCA orchestration task-create --spec "<self-contained phase brief + allowed scope + handover path>"
-   ORCA orchestration worker-start --task <task_id> --worktree new-top-level --repo id:<repoId> --name <change_id> --agent codex --keep-open
-   ```
-   (Use `--worktree current` or an existing worktree selector when the change worktree already exists.)
+   - **Same-project fast path (Orca 1.4.251+):** `ORCA orchestration worker-start` creates an implicit run and omits `--repo` when targeting the current repository:
+     ```text
+     ORCA orchestration worker-start --spec "<self-contained phase brief + allowed scope + handover path>" --worktree current --name <change_id> --agent codex --keep-open
+     ```
+   - **Explicit multi-task or cross-repo run:**
+     ```text
+     ORCA orchestration run-create --objective "<change_id>"
+     ORCA orchestration task-create --spec "<self-contained phase brief + allowed scope + handover path>"
+     ORCA orchestration worker-start --task <task_id> --worktree new-top-level --repo id:<repoId> --name <change_id> --agent codex --keep-open
+     ```
+   - On Windows PowerShell (`pwsh`), quote group addresses (`--to "@all"`) and prefer explicit `--task-id` / `--dispatch-id` flags over raw `--payload` JSON.
 2. **End your turn immediately—never poll:**
    - Do **not** run watch scripts calling `ORCA orchestration check` (a script's plain `check` consumes unread coordinator mail so Orca cannot wake you).
    - Orca automatically wakes the Supervisor on:
@@ -71,4 +76,4 @@ When an external Supervisor (such as [Antigravity](antigravity.md) or [Grok Buil
 | :--- | :--- |
 | Role | Supervisor coordinator (`orca orchestration`) & worktree/terminal host (`orca-cli`) |
 | Reactive timer | Native `orca orchestration` mailbox push wakeups; `ORCA terminal wait --for tui-idle --timeout-ms` fast path + Supervisor timeout floor |
-| Pane control | Native `ORCA worktree` / `ORCA agent` / `ORCA terminal` / `ORCA orchestration` CLI |
+| Pane control | Native `ORCA worktree` / `ORCA agent` / `ORCA terminal` / `ORCA orchestration` CLI *(WSL2/macOS verified; native Windows Mode A push wakeups and Mode B pending live qualification)* |

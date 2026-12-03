@@ -25,6 +25,7 @@ updated: 2026-12-03
    - `node --test scripts/wiki.test.mjs` fails 6 tests on native Windows: 4 `reconcile`/`doctor` tests fail with `Private bindings have an unsupported or ambiguous format` on Windows temp paths, `session-start-recap.sh` fails without `sh` on native PowerShell `PATH`, and `cross-platform guards` fails because `appdata-path` matches alongside `win-users-path`.
    - Separate from Orca CLI itself, `node scripts/wiki.mjs brief-new` fails with `EPERM` on `.wiki.lock` inside the Windows sandbox (succeeds outside sandbox).
 
-## Candidate Action (Awaiting Operator Promotion)
+## Candidate Action (Partially Promoted, 2026-12-03)
 
-Promote into `runbooks/adapters/orca.md`, `runbooks/adapters/antigravity.md`, `runbooks/adapters/README.md`, and a follow-up `projects/wiki` fix brief for Windows `wiki.test.mjs` parity once the operator decides.
+- **Promoted (2026-12-03):** Items 1–2 promoted into `runbooks/adapters/orca.md`, `runbooks/adapters/antigravity.md`, and `runbooks/adapters/README.md`.
+- **Remaining:** Item 3 (6 native-Windows `scripts/wiki.test.mjs` failures + `.wiki.lock` sandbox `EPERM`) stays open for Wave 1 companion wiki closeout (paired with [[cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed]]) and native-Windows Orca live qualification closeout ([[windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby]]).

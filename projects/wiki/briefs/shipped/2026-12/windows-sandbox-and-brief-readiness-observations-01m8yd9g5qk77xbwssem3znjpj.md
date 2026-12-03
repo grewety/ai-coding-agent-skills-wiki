@@ -5,9 +5,13 @@ project: wiki
 slug: windows-sandbox-and-brief-readiness-observations
 change_id: windows-sandbox-and-brief-readiness-observations-01m8yd9g5qk77xbwssem3znjpj
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-12-03
+shipped_date: 2026-12-03
+shipped_commit: a473176
+receipt_sha256: none
+summary: "Promoted Windows sandbox ergonomics into antigravity.md and pitfalls #37-#38; folded brief-readiness lint into cross-os-reliability"
 ---
 
 # Observation Brief: Windows Sandbox Commit Friction and Early Brief-Readiness Observations
