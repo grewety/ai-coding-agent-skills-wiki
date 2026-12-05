@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-windows-and-doctor-reliability
 change_id: wiki-delivery-sync-windows-and-doctor-reliability-01m92hfvyddzkjtesx1hrhjrhw
 github_issue: 199
-prs: none
+prs: "#206"
 lane: now
 status: in-progress
-stage: proposing
-worktree_head: 90a35e3c
-next_action: Phase 1 propose-to-freeze via Orca Codex Driver
+stage: finishing
+worktree_head: d5863eef31c24e2db7914a7f2a1e8bde39b08db0
+next_action: Merge PR #206 after 3-OS CI passes, archive #199, sync wiki runtime, and brief-ship
 priority: 10
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli, openspec/specs/delivery-wiki, CHANGELOG.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
