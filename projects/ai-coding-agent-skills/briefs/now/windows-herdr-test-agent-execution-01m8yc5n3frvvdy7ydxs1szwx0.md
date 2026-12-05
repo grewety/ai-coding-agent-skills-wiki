@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: windows-herdr-test-agent-execution
 change_id: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 github_issue: 217
-prs: none
+prs: 218
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: ff13b7f
-next_action: Phase 2 implementing dual regular+test Windows Herdr profiles, bounded live hc.exe qualification, gates, and candidate review on claude-opus-5-5
+stage: pr-open
+worktree_head: aff0acf
+next_action: Monitoring PR #218 3-OS CI and Aikido checks for zero-touch merge, archive, and companion wiki closeout
 priority: 5
 depends_on: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby, herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/herdr-selection.test.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
