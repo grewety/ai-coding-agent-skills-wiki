@@ -5,9 +5,13 @@ project: wiki
 slug: wave1-cross-os-operational-observations
 change_id: wave1-cross-os-operational-observations-01m92dmysq1hc231djshx9hraz
 github_issue: null
-lane: later
-status: observation
+lane: shipped
+status: shipped
 updated: 2026-12-05
+shipped_date: 2026-12-05
+shipped_commit: bea0478
+receipt_sha256: none
+summary: "Promoted Wave 1 observations (parallel_companions CHANGELOG/release-notes + pitfalls #39-#43); product items 2 & 4 scoped in Wave 1 reliability brief"
 ---
 
 # Operational Observations (Wave 1, 2026-12-03 – 2026-12-05)
