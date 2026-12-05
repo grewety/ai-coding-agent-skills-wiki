@@ -9,7 +9,7 @@ prs: "#220"
 lane: now
 status: in-progress
 stage: pr-open
-worktree_head: c59e85b
+worktree_head: a4c62cb
 next_action: Watch PR #220 3-OS full-suite CI (ubuntu/macos/windows) and Aikido, squash-merge, open archive PR (closes #216), install:local, brief-ship, Wave 3 wave-recap + pitfalls pruning, launch Wave 4
 priority: 7
 depends_on: cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed, ci-efficiency-and-security-scanner-reliability-01m92hftve4qtptd0c239q9d3n, delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g, herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1, upgrade-openspec-2-3-prerequisites-01m8yfr4tw952dynqesd0byapg
