@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-05-w1",
+  "date": "2026-12-05",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-05-w1-verification.json",
+    "sha256": "009ff619ac639e3ebf362a234eba5df172638b8ccdacdfc3f208195431bc0da8"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-05-w1-friction.json",
+      "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+    },
+    "receipt_retries": 5,
+    "counts": {
+      "receipt_retry": 5,
+      "cli_error": 5,
+      "schema_error": 3,
+      "shell_startup_race": 3,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-receipt-retry-01m91r08005qdk4rxjc90mvsys",
+      "slug": "wave-receipt-retry",
+      "kind": "receipt_retry",
+      "count": 5,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Investigate the cause of receipt retries."
+    },
+    {
+      "change_id": "wave-cli-error-01m91r0800v2cbvk0m6z34s68c",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 5,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-schema-error-01m91r080099p7eykcw4sd72jq",
+      "slug": "wave-schema-error",
+      "kind": "schema_error",
+      "count": 3,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Add a targeted fixture for the schema error."
+    },
+    {
+      "change_id": "wave-shell-startup-race-01m91r08003z6rg7ksp3j8918h",
+      "slug": "wave-shell-startup-race",
+      "kind": "shell_startup_race",
+      "count": 3,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify shell readiness before sending a request."
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m91r0800n5eczcssgdq1qn40",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-receipt-retry-01m91r08005qdk4rxjc90mvsys",
+      "kind": "receipt_retry",
+      "count": 5,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      }
+    },
+    {
+      "change_id": "wave-cli-error-01m91r0800v2cbvk0m6z34s68c",
+      "kind": "cli_error",
+      "count": 5,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      }
+    },
+    {
+      "change_id": "wave-schema-error-01m91r080099p7eykcw4sd72jq",
+      "kind": "schema_error",
+      "count": 3,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      }
+    },
+    {
+      "change_id": "wave-shell-startup-race-01m91r08003z6rg7ksp3j8918h",
+      "kind": "shell_startup_race",
+      "count": 3,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      }
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m91r0800n5eczcssgdq1qn40",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-05-w1-friction.json",
+        "sha256": "e1bdc2f7ec88482279df4e4654c50d1d903b2e3cfe3fe7fb97589583da23e1cf"
+      }
+    }
+  ]
+}
