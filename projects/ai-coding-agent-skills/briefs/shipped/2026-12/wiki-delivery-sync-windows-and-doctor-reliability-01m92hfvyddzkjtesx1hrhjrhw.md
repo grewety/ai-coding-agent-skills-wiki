@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-windows-and-doctor-reliability
 change_id: wiki-delivery-sync-windows-and-doctor-reliability-01m92hfvyddzkjtesx1hrhjrhw
 github_issue: 199
-prs: "#206, #207"
-lane: now
-status: in-progress
+prs: "206, 207"
+lane: shipped
+status: shipped
 stage: archiving
 worktree_head: 26a6881
 next_action: Merge archive PR #207 after 3-OS CI passes, retire worktree/worker, and brief-ship
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli, openspec/specs/delivery-wiki, CHANGELOG.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-05
+shipped_date: 2026-12-05
+shipped_commit: b7b3cbf
+receipt_sha256: none
+summary: "Canonicalized Windows 8.3 short paths with mount-point refusal in scaffold.mjs, replaced offline gh false warnings with offline-skipped reporting and --online help parity, fixed category AGENTS.md readiness-lint overlap, and synced wiki runtime."
 ---
 
 # Change Brief: Wiki Delivery-Sync Windows 8.3 Path and Offline Doctor Reliability
