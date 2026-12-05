@@ -2,10 +2,10 @@
 title: ai-coding-agent-skills — Project Profile
 type: project
 repo: grewety/ai-coding-agent-skills
-parallel_companions: .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+parallel_companions: .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 repo_visibility: public
 optional_checks: Aikido Security: Deep Review
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 # `grewety/ai-coding-agent-skills`
@@ -14,7 +14,7 @@ updated: 2026-12-01
 
 | Hotspot Path | Collision Trigger | Deterministic Resolution Recipe | Post-Rebase Verification Gate |
 | --- | --- | --- | --- |
-| `.claude-plugin/marketplace.json`, `tests/claude-packaging.test.mjs`, `tests/well-known-skills.test.mjs` | Concurrent plugin/bundle version bumps or per-skill `.well-known/skills` file-inventory updates | Rebase onto `origin/main`, then union-merge the local bundle version/skills entry in `.claude-plugin/marketplace.json` and `tests/claude-packaging.test.mjs`, plus the local `expectedSkillNames` / per-skill `files` array entries in `tests/well-known-skills.test.mjs` without reverting sibling updates. | `node --test tests/claude-packaging.test.mjs tests/well-known-skills.test.mjs` and `npm run validate:openspec -- --require-issue` |
+| `.claude-plugin/marketplace.json`, `CHANGELOG.md`, `tests/claude-packaging.test.mjs`, `tests/well-known-skills.test.mjs`, `tests/release-notes.test.mjs` | Concurrent plugin/bundle version bumps, release-note entries, or per-skill `.well-known/skills` file-inventory updates | Rebase onto `origin/main`, then union-merge the local bundle version/skills entry in `.claude-plugin/marketplace.json`, `CHANGELOG.md`, `tests/claude-packaging.test.mjs`, `tests/release-notes.test.mjs`, plus the local `expectedSkillNames` / per-skill `files` array entries in `tests/well-known-skills.test.mjs` without reverting sibling updates. | `node --test tests/claude-packaging.test.mjs tests/well-known-skills.test.mjs tests/release-notes.test.mjs` and `npm run validate:openspec -- --require-issue` |
 | `README.md`, `AGENTS.md`, `skills/software-development/AGENTS.md`, `skills/autonomous-ai-agents/AGENTS.md`, `skills/delivery-operations/AGENTS.md`, `docs/delivery-operations.md`, `docs/openspec-installation.md`, `docs/claude-installation.md`, `docs/claude-reviewer.md`, `docs/worker-runtime.md`, `docs/openspec-workflow.md` | Concurrent catalog, bulk package-count phrase, or skill/bundle version-pin lines (including line 3 of `docs/claude-reviewer.md` vs. platform qualification sections) | Rebase onto `origin/main`, then re-apply the local skill version/summary row, paired version pin, or package-count update without reverting sibling adapter, qualification, or skill updates. | `npm test` and `npm run build` |
 | Dual copies of `low-touch-policy.mjs` | Changes to the `openspec-delivery` or `autonomous-implementation-review` low-touch policy | Keep exclusive unless explicitly sequenced; update both copies together. | Verify byte-identity of the two copies. |
 

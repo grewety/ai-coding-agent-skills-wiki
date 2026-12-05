@@ -1,7 +1,7 @@
 ---
 title: Operational Pitfalls
 type: runbook
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Operational Pitfalls
@@ -46,6 +46,11 @@ One rule per entry. Add a rule here only after an operator promotes an observati
 36. **Successor-owned Supervisor retirement on rotation:** Pass `prior_supervisor_tab` / `prior_supervisor_pane` in the rotation handover and have the verified 0%-context successor close the retired Supervisor tab (`herdr tab close <prior_supervisor_tab>`) only after `herdr agent get` confirms it is `idle`/`done`, preventing orphaned Supervisor clients without risking self-close before successor startup.
 37. **Verify Git identity & minimize Windows approval-gated commit splits:** Before staging a commit sequence on a fresh host, verify `git config user.name` and `user.email` are set, keep unsandboxed `git add` / `git commit` invocations single-binary and prefix-matchable, and avoid over-splitting cohesive brief-only additions across excessive manual-approval batches.
 38. **Isolate concurrent runtimes & wiki working trees on Windows:** Because `.githooks/pre-commit` (`wiki-check.mjs`) scans all untracked files in the vault and `wiki.mjs reconcile` scans every linked worktree on `$REPO_ROOT`, never run two concurrent runtimes (such as Orca and Herdr) against the same clone or wiki working tree during active mutations—use separate local clones and isolated `OPENSPEC_DELIVERY_RECORDS_ROOT` / `OPENSPEC_DELIVERY_CACHE_ROOT` overrides for parallel runtime testing.
+39. **Avoid Windows Codex `--add-dir` on NTFS owner-private directories:** Never pass `--add-dir` pointing at the `host.json` config root or sealed records root on native Windows—Codex stamps its Windows sandbox SID onto `--add-dir` targets, breaking `openspec-delivery` `privatePath()` owner-only NTFS ACL checks.
+40. **Disable Codex startup update modals in Driver panes:** Launch `codex` Driver panes with `-c check_for_update_on_startup=false` so startup self-update dialogs never hijack the first prompt submission.
+41. **Verify Hermes `skills-guard` baseline parity before `finish-ready`:** Run `PYTHONPATH="$HERMES_SOURCE" HERMES_SOURCE="$HERMES_SOURCE" python3 -B scripts/check-skill-security.py` (or `HERMES_SOURCE=... npm run test:security` once `sys.path` resolution is fixed) before `finish-ready` to catch dynamic `process.env[variable]` (`node_process_env`) regressions that flip `verdict: safe` packages to `caution`, and avoid dynamic bracket indexing on `process.env`.
+42. **Size multi-round review ledgers for multi-packet diffs:** Multi-file feature diffs exceeding `320 KB` produce 5–6 candidate packets per round; ensure `maxPackets` headroom covers Phase 1 plus 2 full candidate rounds (or uses signed `maxPackets` extension once available).
+43. **Enforce static-only tool denial on `agy` cross-family delta reviews:** When running `agy --print --mode plan --disable-slash-commands` for fast cross-family delta verification, pass `--settings` denying `command(*)` (and explicitly forbid shell execution in the prompt) so `agy` does not spawn a redundant 5-minute `npm test` run inside the print timeout.
 
 ## Periodic Mechanical-vs-Judgement Audit
 
