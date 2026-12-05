@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: windows-herdr-test-agent-execution
 change_id: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
-github_issue: null
-lane: next
-status: brief
+github_issue: 217
+prs: none
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: 457c9d7
+next_action: Phase 1 Driver proposing, freezing, and running charter-v1 approach review on claude-opus-5-5
 priority: 5
 depends_on: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby, herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/herdr-selection.test.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
