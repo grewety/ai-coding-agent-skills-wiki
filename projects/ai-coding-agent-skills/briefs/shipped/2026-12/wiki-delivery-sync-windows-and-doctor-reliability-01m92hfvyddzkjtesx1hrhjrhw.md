@@ -28,7 +28,7 @@ summary: "Canonicalized Windows 8.3 short paths with mount-point refusal in scaf
 
 Fix the two remaining native-Windows and preflight-ergonomics reliability defects in `wiki-delivery-sync` and `@grewety/delivery-wiki`—canonicalizing Windows 8.3 short paths in `scaffold.mjs` `inspectBoundRepository()` via `realpathSync.native(...)`, and replacing the false-alarm offline `gh unavailable or unauthenticated (not requested)` warning in `wiki.mjs doctor` with truthful offline-skipped reporting plus `--online` `--help` parity—so Windows bindings and offline preflight checks behave predictably without false alarms.
 
-*(Supersedes [[wiki-doctor-offline-gh-warning-01m8y8hy5brj3whfvc83bgc70x]] and splits the `wiki-delivery-sync` reliability work out of [[delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g]] so it executes in parallel with CI, review-reliability, and Windows Orca briefs.)*
+*(Supersedes `wiki-doctor-offline-gh-warning-01m8y8hy5brj3whfvc83bgc70x` [removed via delete-on-supersede; preserved in Git history] and splits the `wiki-delivery-sync` reliability work out of [[delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g]] so it executes in parallel with CI, review-reliability, and Windows Orca briefs.)*
 
 ## Empirical Baseline
 

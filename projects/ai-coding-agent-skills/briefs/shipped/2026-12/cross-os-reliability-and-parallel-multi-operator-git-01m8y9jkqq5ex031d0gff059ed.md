@@ -56,7 +56,7 @@ Auditing both `grewety/ai-coding-agent-skills` and `grewety/ai-coding-agent-skil
 
 ## Relationship to Existing Briefs
 
-- **Supersedes and expands** the narrower parked candidate [[multi-operator-reconcile-and-ticket-sync-01m8y79d532knt17qt9msxd44y]], moving multi-operator parallel Git coordination from "deferred/parked" to a first-class architectural capability alongside multi-OS CI and Windows runtime reliability.
+- **Supersedes and expands** the narrower superseded candidate `multi-operator-reconcile-and-ticket-sync-01m8y79d532knt17qt9msxd44y` (removed via delete-on-supersede; preserved in Git history), moving multi-operator parallel Git coordination from "deferred/parked" to a first-class architectural capability alongside multi-OS CI and Windows runtime reliability.
 - **Execution sequence (1 of 3):** Runs first (`depends_on: none`) before [[windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby]] (2 of 3) and [[herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1]] (3 of 3), so multi-OS CI (`ubuntu-latest`, `macos-latest`, `windows-latest`) and Windows core script fixes guard both subsequent runtime PRs automatically.
 
 ## Scope
