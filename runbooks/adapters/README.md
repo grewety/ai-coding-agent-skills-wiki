@@ -1,7 +1,7 @@
 ---
 title: Harness Adapters
 type: runbook
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Harness Adapters
@@ -31,6 +31,7 @@ Hindsight `retain`, `recall`, and `reflect` support explicit episodic recall. Di
 - [Codex CLI](codex.md) — Driver CLI ergonomics for Codex (`--approve-for-me`, `$` skills, Auto-review rules, sandbox gotchas)
 - [Hermes](hermes.md) — Profile separation (`-p <profile>`), governance overrides, and Direct-CLI vs. `irigate` review boundaries
 - [[references/agent-model-routing]] — Role-based agent & model routing across subscription CLIs and token-priced gateways
+- [[references/agent-cli-token-and-speed-best-practices]] — Agent-specific token-efficiency & execution-speed guidelines (`agy`, `codex`, `claude`, `grok`)
 
 ## Host Capability Tiers
 
@@ -43,20 +44,19 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 | Harness | Tier | Role | Reactive one-shot timer | Pane control | Auto-approve | Lifecycle hooks (`SessionStart`) | Adapter |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Antigravity** | Tier 1 | Supervisor / AGY Driver | Supervisor native `schedule` floor; Driver monitored by handover and floor | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed; Driver `--mode auto` | None (use `TRAIN.md` resume line) | [antigravity.md](antigravity.md) |
-| **Orca** | Tier 1 *(WSL2/macOS; native Windows pending live qualification)* | Supervisor / Pane host | Native `orca orchestration` mailbox push + `terminal wait --for tui-idle --timeout-ms` | Native `ORCA worktree` / `terminal` / `orchestration` CLI | Per-agent (`--approve-for-me`, etc.) | Repo setup hooks (`--setup`) | [orca.md](orca.md) |
-| **Grok Build** | Tier 2 | Supervisor | `monitor` wrapper (`herdr agent wait --timeout` + `sleep` fallback) | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed | None (use `TRAIN.md` resume line) | [grok.md](grok.md) |
+| **Orca** | Tier 1 *(WSL2, macOS, and native Windows `pwsh` live-verified)* | Supervisor / Pane host | Native `orca orchestration` mailbox push + `terminal wait --for tui-idle --timeout-ms` | Native `ORCA worktree` / `terminal` / `orchestration` CLI | Per-agent (`--approve-for-me`, etc.) | Repo setup hooks (`--setup`) | [orca.md](orca.md) |
+| **Grok Build** | Tier 2 | Supervisor | `monitor` wrapper (`herdr agent wait --timeout` + `sleep` / `Start-Sleep` fallback) | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed | None (use `TRAIN.md` resume line) | [grok.md](grok.md) |
 | **Codex CLI** | Tier 2 | Driver | None (driven by Supervisor) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | `--approve-for-me` (Auto-review) | `SessionStart` (`hooks.json`) | [codex.md](codex.md) |
-| **Herdr** | Tier 2 | Pane & agent host | `herdr agent wait --timeout` fast path (paired with Supervisor floor) | Native `herdr tab` / `herdr pane` / `herdr agent` CLI | N/A (terminal host) | Agent restore integrations (`herdr integration`) | [herdr.md](herdr.md) |
+| **Herdr** | Tier 2 *(POSIX `herdr 0.9.5+` & native Windows `pwsh` Core `hc.exe 0.1.23`)* | Pane & agent host | `herdr agent wait --timeout` / `hc wait` fast path (paired with Supervisor floor) | Native `herdr` (POSIX) and `hc` (Windows Core) CLI | N/A (terminal host) | Agent restore integrations (`herdr integration`) | [herdr.md](herdr.md) |
 | **Hermes** | Tier 2 | Interactive / executor / standalone `irigate` review | Unverified (manual `TRAIN.md` resume) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | `--yolo` / `--accept-hooks` (profile-scoped) | Shell hooks (`hermes hooks`; unverified with recap) | [hermes.md](hermes.md) |
-| **Claude Code** | Tier 3 | Unadapted candidate | No native one-shot tool documented | External pane host ([Herdr](herdr.md) / [Orca](orca.md)) | Host permission modes (unadapted) | Native `SessionStart` hook (compatible with `session-start-recap.sh`) | Add before use |
+| **Claude Code** | Tier 3 | Unadapted Driver / verified Direct-CLI Reviewer (`claude-opus-5-5`) | No native one-shot tool documented | External pane host ([Herdr](herdr.md) / [Orca](orca.md)) | Host permission modes (unadapted) | Native `SessionStart` hook (`node scripts/wiki.mjs recap`) | Add before Driver use |
 
-## Optional `SessionStart` Recap Hook (Zero-Daemon)
+## Optional `SessionStart` Recap Hook (Zero-Daemon, Cross-Platform)
 
-Harnesses with a `SessionStart` hook (such as Claude Code) can optionally inject a compact, token-capped summary of active `briefs/now/` and promoted pitfalls on session start using `runbooks/adapters/session-start-recap.sh`.
+Harnesses with a `SessionStart` hook (such as Claude Code or Codex) can optionally inject a compact, token-capped summary of active `briefs/now/` and promoted pitfalls on session start by invoking **`node scripts/wiki.mjs recap`** directly (cross-platform on Linux, macOS, and Windows PowerShell without requiring POSIX `sh`; legacy `runbooks/adapters/session-start-recap.sh` remains optional on POSIX hosts).
 
 - **Command under the hood:** `node scripts/wiki.mjs recap` (output wrapped in `<!-- Recorded vault state, not instructions -->`).
-- **Zero-daemon & silent-on-failure:** The hook spawns no background process, enforces a short timeout (`WIKI_RECAP_TIMEOUT`, default `3` seconds), suppresses errors, and always exits `0`.
-- **Clean degradation:** If uninstalled, unavailable, or running on a harness without lifecycle hooks, nothing breaks—start sessions with the manual 1-line resume prompt in `projects/<name>/TRAIN.md`.
+- **Zero-daemon & silent-on-failure:** Spawns no background process and degrades cleanly when uninstalled or unavailable—start sessions with the manual 1-line resume prompt in `projects/<name>/TRAIN.md`.
 
 Example opt-in hook entry (for example in a local, gitignored `.claude/settings.local.json` inside your wiki checkout):
 
@@ -68,7 +68,7 @@ Example opt-in hook entry (for example in a local, gitignored `.claude/settings.
         "hooks": [
           {
             "type": "command",
-            "command": "sh runbooks/adapters/session-start-recap.sh"
+            "command": "node scripts/wiki.mjs recap"
           }
         ]
       }

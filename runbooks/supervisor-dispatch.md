@@ -1,12 +1,12 @@
 ---
 title: Supervisor Dispatch Runbook
 type: runbook
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 # Supervisor Dispatch Runbook
 
-Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. Command flags live in [Harness Adapters](adapters/README.md). Gotchas live in [Operational Pitfalls](pitfalls.md). Canonical terms live in [Glossary](../GLOSSARY.md).
+Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. Command flags live in [Harness Adapters](adapters/README.md). Gotchas live in [Operational Pitfalls](pitfalls.md). Per-agent token-efficiency and speed rules live in [[references/agent-cli-token-and-speed-best-practices]]. Canonical terms live in [Glossary](../GLOSSARY.md).
 
 ## 1. Mandatory Reactive Monitoring
 
@@ -24,7 +24,7 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 ## 2. Driver Launch Hygiene
 
 1. Launch execution and `finish` from a fresh session rooted in the change worktree. Confirm the pane actually started before arming the timer.
-2. Invoke `review-candidate.mjs` directly (no compound `set -e` wrappers or shell heredocs). Default to flat-rate `schemaVersion: 4` `codex-astra-unlimited.json` (`budgetMode: "unlimited"` / schema-4 accounting, `maxRounds: 2`, `gpt-6.2-astra`) for primary reviews and `agy` `claude-opus-5-5-medium` for cross-family second opinions—never default to pay-as-you-go `ANTHROPIC_API_KEY` configs (`claude-opus-p2.json`). Do not run `--probe-check` against built-in qualified Level-2 production reviewer configs (`--probe-check` is for bounded `30s`/`$0.01` probe configs only). Require `>= 128k` effective context window when selecting Direct-CLI reviewer models for standard `65 KB` packets (or use smaller configurable packet caps for smaller-context/slower-reasoning models). After Driver `--prepare`, have the Supervisor write and offline-check (`review-candidate.mjs --check`) `admission.json` and `cost-control.json` directly before relaying `--run`.
+2. Invoke `review-candidate.mjs` directly (no compound `set -e` wrappers or shell heredocs). Default to flat-rate `schemaVersion: 4` Direct-CLI reviews (`claude-opus-5-5` primary on host OAuth with `agy` `claude-opus-5-5-medium` → `gemini-4-carbon-medium` as cross-family fallback, or `codex` `gpt-6.2-astra` backup; machine-specific host configs live in `_meta/local.md`)—never default to pay-as-you-go `ANTHROPIC_API_KEY` configs (`claude-opus-p2.json`). Do not run `--probe-check` against built-in qualified Level-2 production reviewer configs (`--probe-check` is for bounded `30s`/`$0.01` probe configs only). Require `>= 128k` effective context window when selecting Direct-CLI reviewer models for standard `65 KB` packets (or use smaller configurable packet caps for smaller-context/slower-reasoning models). After Driver `--prepare`, have the Supervisor write and offline-check (`review-candidate.mjs --check`) `admission.json` and `cost-control.json` directly before relaying `--run`.
 3. Pre-bundle the grants the phase needs:
    - **Planning (`propose` / `approach`):** Embed standing brief-seal ceilings (`maxMinutes: 120`, `budgetMode: "unlimited"` or `maxTotalUsd: 30 USD` / `maxReviews: 12`) in `phase1-instructions.md` and keep Phase 1 drafts uncommitted until `delivery-cli.mjs proposal` freezes and commits once. Size Phase 1 approach-review grants to cover worst-case per-packet reservation (`10 USD` for `max_packets: 3` at `2.50 USD`/packet when using USD accounting, or `budgetMode: "unlimited"` / schema-4 accounting), include `"Read-only sandbox cannot execute shell commands or rehash external files"` in `charter.boundaries`, and align minor measurable thresholds between brief and delta specs before re-reviewing after a `packet-proof` JSON schema error.
    - **Execution (`approve and run`):** Include any required pre-authorized worker home from `_meta/local.md`, include explicit Direct-Driver (`schemaVersion: 2`) edit authorization on any repo parent predating Direct-Driver consolidation, require exact file paths in worker allowlists, pre-bundle `max_packets: 10` (or `budgetMode: "unlimited"` under `schemaVersion: 4`) within the standing `20 USD` Phase 2 / `30 USD` project caps for multi-group changes, and pass only repository-relative gate commands (`npm test`, `npm run build`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`) to `gate-capture.mjs` while running local SAST (`opengrep-cli`) and `skills-guard` baseline comparisons as separate retained sidecar checks under `$RECORDS_ROOT/<change_id>/`.

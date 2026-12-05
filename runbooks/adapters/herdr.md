@@ -1,12 +1,12 @@
 ---
 title: Herdr Adapter
 type: runbook
-updated: 2026-12-02
+updated: 2026-12-05
 ---
 
 # Herdr Adapter
 
-Pane and agent host for a Driver session (`herdr 0.9.5+`, requires `HERDR_ENV=1`). Pair it with the Supervisor harness adapter.
+Pane and agent host for a Driver session: POSIX standalone **`herdr` (`0.9.5+`, requires `HERDR_ENV=1`)** and native-Windows PowerShell 7+ (`pwsh`) **Herdr Core (`hc.exe` `0.1.23`, live-verified)** over the Windows named pipe (`HC_SCOPE`, `HC_TERMINAL_ID`, `HC_TERMINAL_SOCKET`). Pair it with the Supervisor harness adapter.
 
 1. **Check agent support before relying on `herdr agent *` ([Herdr Agents Docs](https://herdr.dev/tui/docs/agents/)):**
    - Confirm Herdr recognizes the Driver with `herdr agent get <pane_id>` (and check `herdr integration status` when needed).
@@ -29,11 +29,15 @@ Pane and agent host for a Driver session (`herdr 0.9.5+`, requires `HERDR_ENV=1`
 6. **Successor-owned Supervisor retirement (0%-context rotation):**
    - When rotating to a fresh 0%-context successor Supervisor tab, include `prior_supervisor_tab` and `prior_supervisor_pane` in the private handover JSON and let the prior Supervisor finish its final turn normally without self-closing.
    - Once the successor boots, reconciles live state, and confirms via `herdr agent get <prior_supervisor_pane>` that the prior Supervisor is `idle`/`done`, the successor closes the retired tab with `herdr tab close <prior_supervisor_tab>` so at most one Supervisor client remains open. Leave the final tab open when the train halts with no successor.
+7. **Native Windows PowerShell 7+ (`pwsh`) — Herdr Core (`hc.exe` `0.1.23`) vs. Standalone (`herdr.exe`):**
+   - **Verified primary Windows route (`hc.exe` `0.1.23`):** Herdr Desktop runs `herdr-core` over `\\.\pipe\herdr-core-<user>-default.sock` and exports `HC_SCOPE`, `HC_TERMINAL_ID`, and `HC_TERMINAL_SOCKET` (leaving `HERDR_ENV` unset). Use exact-pinned `hc.exe` commands (`hc server status`, `hc ls`, `hc run --bg --name <name> --cwd "<path>" ...`, `hc send`, `hc keys`, `hc wait`, `hc read`, `hc get`, `hc kill`, `hc rm`), verify retained `coreId`/`coreVersion`/`pid`/`created_ms`/`directoryId` identity before and after readback, pass `codex --no-daemon` when launching Codex inside `hc`, and never run `hc server stop` or `restart` against an operator's live core.
+   - **PowerShell quoting & environment rules:** Use `$env:VAR = '...'` (never POSIX `set -a; source` or inline `VAR=val cmd`), single-quote 1-line triggers (`<= 650` chars, spelling caps as `10 USD` / `30 USD` so `$` stays literal), use Windows OpenSSH Agent pipe (`\\.\pipe\openssh-ssh-agent`) and `$env:TEMP` / owner-private local state paths instead of `${TMPDIR:-/tmp}`, and keep stdout/stderr separated when parsing JSON under non-interactive `pwsh` (guarding Starship `TERM=dumb` banners).
+   - **Legacy Windows standalone (`herdr.exe` `0.9.5`):** Remains read-only/fail-closed on Windows (`server_not_running` against a `herdr-core`-only session); never silently switch adapters or spawn untracked panes on discovery mismatch.
 
 ## Capabilities
 
 | Capability | Support |
 | :--- | :--- |
-| Role | Pane & agent host |
-| Reactive timer | Fast-wakeup `herdr agent wait --timeout` for supported agents (paired with Supervisor timeout floor) |
-| Pane control | Native `herdr tab` / `herdr pane` / `herdr agent` CLI |
+| Role | Pane & agent host (POSIX `herdr 0.9.5+`; native Windows `pwsh` Herdr Core `hc.exe 0.1.23`) |
+| Reactive timer | Fast-wakeup `herdr agent wait --timeout` / `hc wait` (paired with Supervisor timeout floor) |
+| Pane control | Native `herdr tab`/`pane`/`agent` (POSIX) and `hc run`/`send`/`keys`/`read`/`kill`/`rm` (Windows Core) |

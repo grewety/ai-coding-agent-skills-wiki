@@ -3,12 +3,12 @@ title: Role-Based Agent & Model Routing Reference
 type: reference
 tags: [architecture, routing, agents, models, release-train, subscriptions]
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 # Role-Based Agent & Model Routing Reference
 
-> **Purpose:** Cross-project guide for selecting agent + model combinations by task type (orchestration, coding, independent review, and special/overflow tasks) across subscription-backed CLIs and token-priced gateways. Machine-specific model pins, host configs, and credential locations stay in gitignored `_meta/local.md`.
+> **Purpose:** Cross-project guide for selecting agent + model combinations by task type (orchestration, coding, independent review, and special/overflow tasks) across subscription-backed CLIs and token-priced gateways. Machine-specific model pins, host configs, and credential locations stay in gitignored `_meta/local.md`. For per-agent token-efficiency and execution-speed practices (`agy`, `codex`, `claude`, `grok`), see [[references/agent-cli-token-and-speed-best-practices]].
 
 ## 1. Billing Tier Separation
 

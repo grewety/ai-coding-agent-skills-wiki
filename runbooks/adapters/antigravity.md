@@ -1,12 +1,12 @@
 ---
 title: Antigravity Adapter
 type: runbook
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Antigravity Adapter
 
-Arm the proven one-shot `schedule` timeout floor in the same turn as every launch or unblock, and pair it with a background native status waiter when [Herdr](herdr.md) or [Orca](orca.md) supports the Driver:
+Arm the proven one-shot `schedule` timeout floor in the same turn as every launch or unblock, and pair it with a background native status waiter when [Herdr](herdr.md) or [Orca](orca.md) supports the Driver (for `@` file targeting, `/compact`, `/btw`, `/effort`, and static `--print` speed/token rules, see [[references/agent-cli-token-and-speed-best-practices]]):
 
 - **Timeout floor (`schedule`):**
   - Proposal, freeze, one-packet review, or PR checks: `180–240` seconds.
