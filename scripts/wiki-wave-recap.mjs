@@ -107,6 +107,51 @@ function candidate(record, kind, count, evidence, isGovernance) {
   };
 }
 
+const maxPitfallsTarget = 15;
+
+function auditPitfalls(root, project) {
+  let text;
+  try {
+    text = readRegular(safeVaultPath(root, "runbooks/pitfalls.md")).toString("utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      return { active_count: 0, target_max: maxPitfallsTarget, untracked_count: 0, shipped_fix_links: [], needs_pruning: false };
+    }
+    throw error;
+  }
+  const shippedIds = new Set();
+  for (const name of new Set([project, "wiki"])) {
+    try {
+      for (const brief of readShippedBriefs(root, name)) {
+        for (const id of briefIdClaims(brief)) shippedIds.add(id);
+      }
+    } catch {
+      // Project directory may not exist in minimal test vaults.
+    }
+  }
+  let active_count = 0;
+  let untracked_count = 0;
+  const shippedFixSet = new Set();
+  for (const match of text.matchAll(/^\d+\.\s+(.+)$/gm)) {
+    active_count += 1;
+    const rule = match[1];
+    const fixMatches = [...rule.matchAll(/\[fix:\s*\[\[([^\]|]+)(?:\|[^\]]+)?\]\]\]/g)];
+    const hasExternal = /\[external\]/.test(rule);
+    if (!hasExternal && fixMatches.length === 0) untracked_count += 1;
+    for (const fm of fixMatches) {
+      if (shippedIds.has(fm[1].trim())) shippedFixSet.add(fm[1].trim());
+    }
+  }
+  const shipped_fix_links = [...shippedFixSet].sort();
+  return {
+    active_count,
+    target_max: maxPitfallsTarget,
+    untracked_count,
+    shipped_fix_links,
+    needs_pruning: active_count > maxPitfallsTarget || untracked_count > 0 || shipped_fix_links.length > 0,
+  };
+}
+
 export function auditWave(root, { project, evidenceRoot, waveRecord }) {
   requireProject(root, project, "wave-recap");
   if (!path.isAbsolute(evidenceRoot ?? "")) throw new Error("An absolute --evidence-root is required");
@@ -122,8 +167,9 @@ export function auditWave(root, { project, evidenceRoot, waveRecord }) {
     .map(([kind, count]) => candidate(record, kind, count, friction.evidence, Object.hasOwn(governance, kind)));
   const provisional_hints = candidates.filter(({ status }) => status === "brief")
     .map(({ change_id, kind, count, evidence }) => ({ change_id, kind, count, evidence }));
+  const pitfalls_audit = auditPitfalls(root, project);
   return { schema_version: 1, project, wave_id: record.wave_id, date: record.date, state: record.state,
-    authority: "none", evidence, friction, candidates, provisional_hints };
+    authority: "none", evidence, friction, candidates, provisional_hints, pitfalls_audit };
 }
 
 function laterBrief(recap, item) {

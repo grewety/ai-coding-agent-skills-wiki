@@ -126,3 +126,13 @@ When supervising 2+ concurrent Driver sessions across disjoint changes (`briefs/
    - Arm per-Driver fast-wakeup status waits (`herdr agent wait --timeout`, `ORCA terminal wait --for tui-idle --timeout-ms`, or native [Orca](adapters/orca.md) multi-worker Run mailbox) alongside one shared `180–360s` timeout floor (`TimerCondition: "any"`). On each wakeup, read `$RECORDS_ROOT/<change_id>/driver-handover.json` for **every** brief in `briefs/now/` and run `node scripts/wiki.mjs reconcile`.
    - If Driver A reaches a governance gate while Driver B is still `working`, emit Driver A's numbered Decision Card **and** immediately re-arm the reactive check for Driver B in the same turn. One change's stop never suspends authorized monitoring of another.
    - Never share grants across changes: bind every `supervisor-decision.json` and 1-line trigger to a single `<change_id>` and target pane/dispatch.
+
+## 8. Friction-to-Brief Loop & Pitfalls Pruning (Default)
+
+Every wave closes with a mandatory friction-elimination and pitfalls-hygiene pass so the framework gets structurally more reliable and responsive instead of accumulating prose workarounds:
+
+1. **Always turn recap friction and fixable pitfalls into briefs:** Run `node scripts/wiki.mjs wave-recap --project <name> --evidence-root <abs-dir> --wave-record <rel-json> --write-recap --write-briefs` at the end of every wave. Consolidate recurring operational friction (`cli_error`, `schema_error`, `receipt_retry`, `shell_startup_race`, `headroom_near_miss`, `overlap_collision`) and any fixable open entries in [Operational Pitfalls](pitfalls.md) into concrete, actionable engineering briefs under `projects/<name>/briefs/later/` (or `projects/wiki/briefs/later/` for control-plane tooling).
+2. **Keep [Operational Pitfalls](pitfalls.md) minimal (`<= 15` active rules):** Revisit `runbooks/pitfalls.md` during every `wave-recap` and immediately whenever a fix brief ships:
+   - Delete every rule whose root cause is now enforced in code, CLI defaults, automated checks, or shipped docs.
+   - Tag every remaining temporary workaround with `[fix: [[<change_id>]]]` pointing to the open brief that will eliminate it (and `[external]` only for genuinely unfixable vendor/OS constraints).
+   - Inspect the `pitfalls_audit` summary emitted by `wave-recap`: if `needs_pruning: true` (`active_count > 15`) or `untracked_count > 0`, mint/link the missing fix brief and prune before closing the wave.

@@ -1060,3 +1060,50 @@ test("project playbooks govern shared companions and dependency sections", () =>
   assert.match(check().stderr, /\[project-playbook\]/);
   rmSync(root, { recursive: true, force: true });
 });
+
+test("wave-recap audits runbooks/pitfalls.md size, untracked rules, and prunable shipped fix links", () => {
+  const root = vault();
+  const evidenceRoot = mkdtempSync(path.join(canonicalTmp(), "wave-evidence-"));
+  const shippedId = "shipped-fix-0123456789abcdefghjkmnpqrs";
+  mkdirSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-12"), { recursive: true });
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "shipped", "2026-12", `${shippedId}.md`),
+    `---\ntitle: Shipped Fix\ntype: brief\nproject: demo\nslug: shipped-fix\nchange_id: ${shippedId}\nlane: shipped\nstatus: shipped\nshipped_date: 2026-12-05\nshipped_commit: abc1234\nreceipt_sha256: none\nsummary: Shipped fix\nupdated: 2026-12-05\n---\n\n# Shipped Fix\n`,
+  );
+  mkdirSync(path.join(root, "runbooks"), { recursive: true });
+  writeFileSync(
+    path.join(root, "runbooks", "pitfalls.md"),
+    [
+      "---",
+      "title: Operational Pitfalls",
+      "type: runbook",
+      "updated: 2026-12-05",
+      "---",
+      "",
+      "# Operational Pitfalls",
+      "",
+      "1. `[external]` Vendor quirk.",
+      `2. \`[fix: [[${shippedId}]]]\` Already shipped workaround.`,
+      "3. Untracked prose rule with no tag.",
+      "",
+    ].join("\n"),
+  );
+  const frictionBytes = `${JSON.stringify({ schema_version: 1, project: "demo", wave_id: "wave-1", complete: true, events: ["cli_error"] })}\n`;
+  writeFileSync(path.join(evidenceRoot, "friction.json"), frictionBytes);
+  const frictionSha = spawnSync(process.execPath, ["-e", "const c=require('crypto'),f=require('fs');process.stdout.write(c.createHash('sha256').update(f.readFileSync(process.argv[1])).digest('hex'))", path.join(evidenceRoot, "friction.json")], { encoding: "utf8" }).stdout;
+  writeFileSync(
+    path.join(evidenceRoot, "verification.json"),
+    `${JSON.stringify({ schema_version: 1, project: "demo", wave_id: "wave-1", date: "2026-12-05", state: "completed", friction_log: { source: "friction.json", sha256: frictionSha } })}\n`,
+  );
+  const res = spawnSync(process.execPath, [wiki, "wave-recap", "--root", root, "--project", "demo", "--evidence-root", evidenceRoot, "--wave-record", "verification.json", "--write-recap", "--write-briefs"], { encoding: "utf8" });
+  assert.equal(res.status, 0, res.stderr || res.stdout);
+  const parsed = JSON.parse(res.stdout);
+  assert.equal(parsed.pitfalls_audit.active_count, 3);
+  assert.equal(parsed.pitfalls_audit.target_max, 15);
+  assert.equal(parsed.pitfalls_audit.untracked_count, 1);
+  assert.deepEqual(parsed.pitfalls_audit.shipped_fix_links, [shippedId]);
+  assert.equal(parsed.pitfalls_audit.needs_pruning, true);
+  assert.equal(parsed.candidates.length, 1);
+  rmSync(root, { recursive: true, force: true });
+  rmSync(evidenceRoot, { recursive: true, force: true });
+});
