@@ -5,17 +5,21 @@ project: ai-coding-agent-skills
 slug: windows-orca-adapter-and-live-verification
 change_id: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby
 github_issue: 200
-prs: none
-lane: now
-status: in-progress
-stage: proposing
-worktree_head: 90a35e3c
-next_action: Phase 1 propose-to-freeze via Orca Codex Driver
+prs: "201, 203"
+lane: shipped
+status: shipped
+stage: finishing
+worktree_head: 28d94b1d2f65dea6d16c513dddcfd42da87435f8
+next_action: Waiting for PR #201 3-OS CI and Aikido checks to settle before merge and archive
 priority: 10
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/orca-environment-support.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
 depends_on: cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed
 updated: 2026-12-05
+shipped_date: 2026-12-05
+shipped_commit: 5a472b41b559134a7ae6eabb734fc807259f2b15
+receipt_sha256: none
+summary: "Fixed native Windows win32/PATHEXT/realpathSync.native Orca resolution, 1.4.251 nested receipt parsing, --surface terminal/--retry-launch, capability-gated wait, fail-closed shellFree=true, and live native-Windows Orca pilot (release-train-supervisor 1.5.0)"
 ---
 
 # Change Brief: Windows Orca Driver Adapter Fixes and Live Verification
