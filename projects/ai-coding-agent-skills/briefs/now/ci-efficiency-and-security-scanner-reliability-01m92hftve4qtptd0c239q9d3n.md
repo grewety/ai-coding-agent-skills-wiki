@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-efficiency-and-security-scanner-reliability
 change_id: ci-efficiency-and-security-scanner-reliability-01m92hftve4qtptd0c239q9d3n
-github_issue: null
-lane: next
-status: brief
+github_issue: 197
+prs: none
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: 90a35e3c
+next_action: Phase 1 propose-to-freeze via Orca Codex Driver
 priority: 10
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, scripts/check-skill-security.py, openspec/specs/ci-supply-chain, tests/ci-supply-chain.test.mjs, tests/security_scan_test.py

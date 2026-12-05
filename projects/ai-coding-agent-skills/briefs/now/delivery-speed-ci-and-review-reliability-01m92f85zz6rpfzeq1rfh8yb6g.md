@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-speed-ci-and-review-reliability
 change_id: delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g
-github_issue: null
-lane: next
-status: brief
+github_issue: 198
+prs: none
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: 90a35e3c
+next_action: Phase 1 propose-to-freeze via Orca Codex Driver
 priority: 10
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-workflow.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-review.test.mjs, tests/low-touch-delivery.test.mjs, tests/review-direct.test.mjs, tests/agent-setup.test.mjs, tests/pr-watch.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

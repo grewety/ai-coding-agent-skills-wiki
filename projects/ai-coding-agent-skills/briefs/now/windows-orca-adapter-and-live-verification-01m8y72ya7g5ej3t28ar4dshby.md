@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: windows-orca-adapter-and-live-verification
 change_id: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby
-github_issue: null
-lane: next
-status: brief
+github_issue: 200
+prs: none
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: 90a35e3c
+next_action: Phase 1 propose-to-freeze via Orca Codex Driver
 priority: 10
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/orca-environment-support.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
