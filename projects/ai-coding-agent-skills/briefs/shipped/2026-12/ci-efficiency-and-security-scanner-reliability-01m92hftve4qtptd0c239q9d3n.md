@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-efficiency-and-security-scanner-reliability
 change_id: ci-efficiency-and-security-scanner-reliability-01m92hftve4qtptd0c239q9d3n
 github_issue: 197
-prs: "#204, #205"
-lane: now
-status: in-progress
+prs: "204, 205"
+lane: shipped
+status: shipped
 stage: archiving
 worktree_head: 87d514d
 next_action: Merge archive PR #205 after 3-OS CI passes, retire worktree/worker, and brief-ship
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, scripts/check-skill-security.py, openspec/specs/ci-supply-chain, tests/ci-supply-chain.test.mjs, tests/security_scan_test.py
 scope_specs: ci-supply-chain
 updated: 2026-12-05
+shipped_date: 2026-12-05
+shipped_commit: 3180b2b
+receipt_sha256: none
+summary: "Deduplicated PR CI runs via main-only push and non-main concurrency cancellation, and isolated HERMES_SOURCE sys.path imports in check-skill-security.py."
 ---
 
 # Change Brief: CI Efficiency and Security Scanner Reliability
