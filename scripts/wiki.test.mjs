@@ -1107,3 +1107,38 @@ test("wave-recap audits runbooks/pitfalls.md size, untracked rules, and prunable
   rmSync(root, { recursive: true, force: true });
   rmSync(evidenceRoot, { recursive: true, force: true });
 });
+
+test("wiki-check and doctor flag pitfalls budget overflow, untagged rules, and shipped fix links", () => {
+  const root = vault();
+  const shippedId = "shipped-pitfall-fix-0123456789abcdefghjkmnpqrs";
+  mkdirSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-12"), { recursive: true });
+  mkdirSync(path.join(root, "runbooks"), { recursive: true });
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "shipped", "2026-12", `${shippedId}.md`),
+    `---\ntitle: Shipped Pitfall Fix\ntype: brief\nproject: demo\nslug: shipped-pitfall-fix\nchange_id: ${shippedId}\nlane: shipped\nstatus: shipped\nshipped_date: 2026-12-05\nshipped_commit: abc1234\nreceipt_sha256: none\nsummary: Shipped fix\nupdated: 2026-12-05\n---\n\n# Shipped\n`,
+  );
+  // Clean pitfalls passes with 0 pitfalls-* findings and doctor [OK]
+  writeFileSync(
+    path.join(root, "runbooks", "pitfalls.md"),
+    "---\ntitle: Operational Pitfalls\ntype: runbook\nupdated: 2026-12-05\n---\n\n# Operational Pitfalls\n\n1. `[external]` Vendor quirk.\n",
+  );
+  assert.deepEqual(checkVault(root).filter((f) => f.rule.startsWith("pitfalls-")), []);
+  const okDoc = doctor(root);
+  assert.equal(okDoc.checks.find((c) => c.name === "pitfalls")?.status, "ok");
+
+  // Overflow (>15), untagged rule, and shipped fix link emit warn-tier findings and doctor [WARN]
+  const overflowLines = Array.from({ length: 14 }, (_, idx) => `${idx + 1}. \`[external]\` Rule ${idx + 1}.`);
+  overflowLines.push(`15. \`[fix: [[${shippedId}]]]\` Prunable shipped workaround.`);
+  overflowLines.push("16. Untagged prose rule.");
+  writeFileSync(
+    path.join(root, "runbooks", "pitfalls.md"),
+    `---\ntitle: Operational Pitfalls\ntype: runbook\nupdated: 2026-12-05\n---\n\n# Operational Pitfalls\n\n${overflowLines.join("\n")}\n`,
+  );
+  const pitfallRules = checkVault(root).filter((f) => f.rule.startsWith("pitfalls-")).map((f) => f.rule);
+  assert.ok(pitfallRules.includes("pitfalls-budget"));
+  assert.ok(pitfallRules.includes("pitfalls-untracked"));
+  assert.ok(pitfallRules.includes("pitfalls-shipped-fix"));
+  const warnDoc = doctor(root);
+  assert.equal(warnDoc.checks.find((c) => c.name === "pitfalls")?.status, "warn");
+  rmSync(root, { recursive: true, force: true });
+});

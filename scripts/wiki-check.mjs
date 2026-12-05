@@ -142,6 +142,7 @@ export function checkVault(root, options = {}) {
     checkProject(project, markdown, today, staleDays, findings);
   }
   checkAdapters(markdown, findings);
+  checkPitfalls(markdown, findings);
   checkLogs(markdown, findings);
   checkHot(markdown.get("hot.md"), findings);
   checkOrphans(markdown, incomingLinks, findings);
@@ -273,6 +274,82 @@ function validateBrief(file, project, parts, data, today, staleDays, findings) {
     return;
   }
   findings.push(fail(file, 1, "brief-location", "Brief must live in briefs/{now,next,later,parked}/<change_id>.md or briefs/shipped/YYYY-MM/<change_id>.md"));
+}
+
+const MAX_PITFALLS_BUDGET = 15;
+
+export function inspectPitfallsMarkdown(markdown) {
+  const text = markdown.get("runbooks/pitfalls.md");
+  if (!text) {
+    return { present: false, activeCount: 0, targetMax: MAX_PITFALLS_BUDGET, untrackedLines: [], shippedFixMatches: [] };
+  }
+  const shippedIds = new Set();
+  for (const [file, content] of markdown) {
+    const m = file.match(/^projects\/[^/]+\/briefs\/shipped\/\d{4}-\d{2}\/([^/]+)\.md$/);
+    if (!m) continue;
+    shippedIds.add(m[1]);
+    try {
+      const id = parseFrontmatter(content).data.change_id;
+      if (id) shippedIds.add(String(id).trim());
+    } catch {
+      // Malformed frontmatter is reported separately.
+    }
+  }
+  let activeCount = 0;
+  const untrackedLines = [];
+  const shippedFixMatches = [];
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].match(/^\d+\.\s+(.+)$/);
+    if (!match) continue;
+    activeCount += 1;
+    const rule = match[1];
+    const fixMatches = [...rule.matchAll(/\[fix:\s*\[\[([^\]|]+)(?:\|[^\]]+)?\]\]\]/g)];
+    const hasExternal = /\[external\]/.test(rule);
+    if (!hasExternal && fixMatches.length === 0) {
+      untrackedLines.push(i + 1);
+    }
+    for (const fm of fixMatches) {
+      const id = fm[1].trim();
+      if (shippedIds.has(id)) shippedFixMatches.push({ line: i + 1, id });
+    }
+  }
+  return { present: true, activeCount, targetMax: MAX_PITFALLS_BUDGET, untrackedLines, shippedFixMatches };
+}
+
+function checkPitfalls(markdown, findings) {
+  const audit = inspectPitfallsMarkdown(markdown);
+  if (!audit.present) return;
+  if (audit.activeCount > audit.targetMax) {
+    findings.push(
+      warn(
+        "runbooks/pitfalls.md",
+        1,
+        "pitfalls-budget",
+        `runbooks/pitfalls.md has ${audit.activeCount} active rules (target <= ${audit.targetMax}); convert fixable pitfalls into briefs and prune`,
+      ),
+    );
+  }
+  for (const line of audit.untrackedLines) {
+    findings.push(
+      warn(
+        "runbooks/pitfalls.md",
+        line,
+        "pitfalls-untracked",
+        "Pitfall rule must be tagged [external] or [fix: [[<change_id>]]]",
+      ),
+    );
+  }
+  for (const item of audit.shippedFixMatches) {
+    findings.push(
+      warn(
+        "runbooks/pitfalls.md",
+        item.line,
+        "pitfalls-shipped-fix",
+        `Linked fix brief ${item.id} has shipped; prune this workaround`,
+      ),
+    );
+  }
 }
 
 function checkAdapters(markdown, findings) {

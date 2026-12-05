@@ -925,6 +925,22 @@ export function doctor(root, options = {}) {
     }
   }
 
+  // 6. Operational pitfalls budget & pruning audit
+  const pitfallsFile = safeVaultPath(root, "runbooks/pitfalls.md");
+  if (existsSync(pitfallsFile)) {
+    const pitfallsFindings = checkVault(root).filter((item) => item.file === "runbooks/pitfalls.md" && item.rule.startsWith("pitfalls-"));
+    const activeRules = readPromotedPitfalls(root).length;
+    if (pitfallsFindings.length === 0) {
+      checks.push({ name: "pitfalls", status: "ok", message: `${activeRules} active rule(s) (budget <= 15, all tagged, 0 shipped-fix)` });
+    } else {
+      checks.push({
+        name: "pitfalls",
+        status: "warn",
+        message: `${activeRules} active rule(s); ${pitfallsFindings.length} pruning warning(s): ${pitfallsFindings.map((f) => `${f.rule}@L${f.line}`).join(", ")}`,
+      });
+    }
+  }
+
   // 6. wiki-check
   const findings = checkVault(root);
   const failures = findings.filter((item) => item.severity === "fail");
