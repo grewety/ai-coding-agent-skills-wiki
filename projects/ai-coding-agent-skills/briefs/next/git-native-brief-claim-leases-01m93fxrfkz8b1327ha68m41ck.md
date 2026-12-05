@@ -32,7 +32,7 @@ Let independent operators on different machines run parallel briefs over the int
 7. **Offline-by-default preserved:** claim acquisition and claim verification are explicit online operations; local `reconcile`, `doctor`, and `overlap-check` keep making zero network calls.
 8. **Tests, spec delta & companion sync:** deterministic tests for the two-machine race (exactly one promotion succeeds), long-running `now` renewal across TTL boundaries, expired-claim steal gating, foreign-claim refusal on promote/park/ship, dependency-blocked claims, and offline behavior; `openspec/specs/delivery-wiki` delta; `docs/delivery-operations.md` and `SKILL.md` updates; `packages/delivery-wiki-cli/` plus mechanical companions per `PROJECT.md` `parallel_companions`; companion closeout syncs this wiki's `scripts/` copies.
 
-**Sequencing:** `depends_on` *Running AI Agents Inside Herdr on Windows* (#217) because both changes touch `docs/delivery-operations.md` and `tests/delivery-operations.test.mjs`.
+**Sequencing (operator-confirmed):** keep `depends_on` *Running AI Agents Inside Herdr on Windows* (#217) — both changes touch `docs/delivery-operations.md` and `tests/delivery-operations.test.mjs`. #217 is stamped `shipped` while PRs #218/#219 are still open (`stage: pr-open`), so this brief stays blocked until #217 has **publication evidence** (declared PRs merged, `shipped_commit` on the target default branch) — not merely the shipped stamp.
 
 ## Hard Invariants
 
