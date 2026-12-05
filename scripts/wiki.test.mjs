@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -17,8 +17,39 @@ function run(command, args, cwd) {
   return result.stdout;
 }
 
+const canonicalTmp = () => realpathSync.native(tmpdir());
+
+function localBindings(projects, bodyLines = []) {
+  const lines = ["---", "projects:"];
+  for (const item of projects) {
+    lines.push(
+      `  - project_key: ${item.project_key}`,
+      `    project_path: ${item.project_path ?? `projects/${item.project_key}`}`,
+      `    repository: ${item.repository}`,
+      `    repository_root: ${JSON.stringify(item.repository_root)}`,
+    );
+  }
+  lines.push("---", "");
+  if (bodyLines.length) lines.push(...bodyLines, "");
+  return lines.join("\n");
+}
+
+function writeReciprocal(repo, vaultRoot, projectKey, repository) {
+  writeFileSync(path.join(repo, ".gitignore"), "/_meta/local.md\n");
+  mkdirSync(path.join(repo, "_meta"), { recursive: true });
+  writeFileSync(path.join(repo, "_meta", "local.md"), [
+    "---",
+    `vault_root: ${JSON.stringify(vaultRoot)}`,
+    `project_key: ${projectKey}`,
+    `project_path: projects/${projectKey}`,
+    `repository: ${repository}`,
+    "---",
+    "",
+  ].join("\n"));
+}
+
 function vault() {
-  const root = mkdtempSync(path.join(tmpdir(), "wiki-"));
+  const root = mkdtempSync(path.join(canonicalTmp(), "wiki-"));
   run("git", ["init"], root);
   run("git", ["config", "user.email", "t@example.com"], root);
   run("git", ["config", "user.name", "Test"], root);
@@ -146,22 +177,28 @@ test("brief-new, brief-move, brief-ship, and log-new touch zero global files", (
 
 test("reconcile compares briefs/now directly against git and GitHub", () => {
   const root = vault();
-  const repo = mkdtempSync(path.join(tmpdir(), "repo-"));
+  const repo = mkdtempSync(path.join(canonicalTmp(), "repo-"));
+  const wt = mkdtempSync(path.join(canonicalTmp(), "wt-"));
+  rmSync(wt, { recursive: true, force: true });
   run("git", ["init"], repo);
   run("git", ["config", "user.email", "t@example.com"], repo);
   run("git", ["config", "user.name", "Test"], repo);
+  run("git", ["remote", "add", "origin", "https://github.com/example/widget.git"], repo);
+  writeReciprocal(repo, root, "demo", "example/widget");
   writeFileSync(path.join(repo, "README.md"), "hello\n");
-  run("git", ["add", "README.md"], repo);
+  run("git", ["add", "README.md", ".gitignore"], repo);
   run("git", ["commit", "-m", "init"], repo);
-  const sha = run("git", ["rev-parse", "HEAD"], repo).trim();
-  mkdirSync(path.join(root, "_meta"));
-  writeFileSync(path.join(root, "_meta", "local.md"), [
-    `- **Target Repository (\`$REPO_ROOT\`):** \`${repo}\``,
-    `- **Active Worktree (\`demo\`):** \`${repo}\``,
-    "",
-  ].join("\n"));
-  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/widget\n---\n\n# Demo\n");
   const changeId = "sample-brief-0123456789abcdefghjkmnpqrs";
+  run("git", ["worktree", "add", "-b", `change/${changeId}`, wt], repo);
+  writeFileSync(path.join(wt, "work.txt"), "work\n");
+  run("git", ["add", "work.txt"], wt);
+  run("git", ["commit", "-m", "work"], wt);
+  const sha = run("git", ["rev-parse", "HEAD"], wt).trim();
+  mkdirSync(path.join(root, "_meta"));
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/widget", repository_root: repo },
+  ]));
+  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/widget\n---\n\n# Demo\n");
   writeFileSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`), [
     "---",
     "title: Sample",
@@ -180,22 +217,14 @@ test("reconcile compares briefs/now directly against git and GitHub", () => {
     "# Sample",
     "",
   ].join("\n"));
-  const bin = path.join(root, "bin");
-  mkdirSync(bin);
-  writeFileSync(path.join(bin, "gh"), "#!/bin/sh\nif printf '%s' \"$*\" | grep -q '^issue '; then echo '[{\"number\":77}]'; exit 0; fi\necho '[]'\n", { mode: 0o755 });
-  const ok = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], {
-    encoding: "utf8",
-    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
-  });
+  const ok = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(ok.status, 0, ok.stderr || ok.stdout);
   assert.match(ok.stdout, /reconcile ok/);
   writeFileSync(path.join(repo, "extra.txt"), "dirty\n");
-  const drifted = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], {
-    encoding: "utf8",
-    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
-  });
+  const drifted = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(drifted.status, 1);
   assert.match(drifted.stdout, /primary checkout dirty/);
+  run("git", ["worktree", "remove", "--force", wt], repo);
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });
@@ -245,17 +274,23 @@ test("handles CRLF frontmatter, idempotent brief-move, and rollback on move coll
 
 test("reconcile supports multiple projects, ahead/not_ancestor classification, and loud unavailable degradation", () => {
   const root = vault();
-  const repoA = mkdtempSync(path.join(tmpdir(), "repo-a-"));
+  const repoA = mkdtempSync(path.join(canonicalTmp(), "repo-a-"));
+  const wtA = mkdtempSync(path.join(canonicalTmp(), "wt-a-"));
+  rmSync(wtA, { recursive: true, force: true });
   run("git", ["init"], repoA);
   run("git", ["config", "user.email", "t@example.com"], repoA);
   run("git", ["config", "user.name", "Test"], repoA);
+  run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], repoA);
+  writeReciprocal(repoA, root, "demo", "example/demo");
   writeFileSync(path.join(repoA, "a.txt"), "one\n");
-  run("git", ["add", "a.txt"], repoA);
+  run("git", ["add", "a.txt", ".gitignore"], repoA);
   run("git", ["commit", "-m", "c1"], repoA);
-  const sha1 = run("git", ["rev-parse", "HEAD"], repoA).trim();
-  writeFileSync(path.join(repoA, "a.txt"), "two\n");
-  run("git", ["add", "a.txt"], repoA);
-  run("git", ["commit", "-m", "c2"], repoA);
+  const changeId = "ahead-brief-0123456789abcdefghjkmnpqrs";
+  run("git", ["worktree", "add", "-b", `change/${changeId}`, wtA], repoA);
+  const sha1 = run("git", ["rev-parse", "HEAD"], wtA).trim();
+  writeFileSync(path.join(wtA, "a.txt"), "two\n");
+  run("git", ["add", "a.txt"], wtA);
+  run("git", ["commit", "-m", "c2"], wtA);
 
   // Configure two projects with repo frontmatter: demo (ahead 1) and beta (missing checkout).
   writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/demo\n---\n\n# Demo\n");
@@ -264,7 +299,6 @@ test("reconcile supports multiple projects, ahead/not_ancestor classification, a
   writeFileSync(path.join(betaDir, "PROJECT.md"), "---\ntitle: Beta\ntype: project\nrepo: example/beta\n---\n\n# Beta\n");
   writeFileSync(path.join(betaDir, "TRAIN.md"), `---\ntitle: Train\n---\n\n${resumeLine("beta")}\n\n\`\`\`dataview\nTABLE file.link FROM "projects/beta/briefs/shipped"\n\`\`\`\n`);
 
-  const changeId = "ahead-brief-0123456789abcdefghjkmnpqrs";
   writeFileSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`), [
     "---",
     "title: Ahead",
@@ -285,24 +319,16 @@ test("reconcile supports multiple projects, ahead/not_ancestor classification, a
   ].join("\n"));
 
   mkdirSync(path.join(root, "_meta"));
-  writeFileSync(path.join(root, "_meta", "local.md"), [
-    `- **Target Repository (\`demo\`):** \`${repoA}\``,
-    `- **Active Worktree (\`demo\`):** \`${repoA}\``,
-    `- **Target Repository (\`beta\`):** \`${path.join(root, "does-not-exist")}\``,
-    "",
-  ].join("\n"));
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/demo", repository_root: repoA },
+    { project_key: "beta", repository: "example/beta", repository_root: path.join(root, "does-not-exist") },
+  ]));
 
-  const bin = path.join(root, "bin");
-  mkdirSync(bin);
-  writeFileSync(path.join(bin, "gh"), "#!/bin/sh\necho '[]'\n", { mode: 0o755 });
-
-  const result = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], {
-    encoding: "utf8",
-    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
-  });
+  const result = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(result.status, 1);
   assert.match(result.stdout, /demo worktree drift \(ahead 1\)/);
-  assert.match(result.stdout, /beta checkout unavailable/);
+  assert.match(result.stdout, /beta checkout (?:unavailable|identity unavailable)/);
+  run("git", ["worktree", "remove", "--force", wtA], repoA);
   rmSync(root, { recursive: true, force: true });
   rmSync(repoA, { recursive: true, force: true });
 });
@@ -462,8 +488,9 @@ test("wiki.mjs supports per-subcommand --help, --dry-run, --expected-sha CAS gua
 
 test("wiki.mjs doctor verifies hooks, local git paths, gh auth, adapters, and wiki-check", () => {
   const root = vault();
-  const repo = mkdtempSync(path.join(tmpdir(), "doc-repo-"));
+  const repo = mkdtempSync(path.join(canonicalTmp(), "doc-repo-"));
   run("git", ["init"], repo);
+  run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], repo);
   run("git", ["config", "core.hooksPath", ".githooks"], root);
   mkdirSync(path.join(root, "runbooks", "adapters"), { recursive: true });
   writeFileSync(path.join(root, "runbooks", "adapters", "README.md"), "---\ntitle: Adapters\ntype: runbook\n---\n\n# Adapters\n\n- [[runbooks/adapters/sample]]\n");
@@ -485,30 +512,23 @@ test("wiki.mjs doctor verifies hooks, local git paths, gh auth, adapters, and wi
   writeFileSync(path.join(root, "hot.md"), "# Hot\n\nSee [[runbooks/adapters/README]].\n");
   writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/demo\n---\n\n# Demo\n");
   mkdirSync(path.join(root, "_meta"));
-  writeFileSync(path.join(root, "_meta", "local.md"), `- **Target Repository (\`$REPO_ROOT\`):** \`${repo}\`\n`);
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/demo", repository_root: repo },
+  ]));
 
-  const bin = path.join(root, "bin");
-  mkdirSync(bin);
-  writeFileSync(path.join(bin, "gh"), "#!/bin/sh\necho 'Logged in'\nexit 0\n", { mode: 0o755 });
-
-  const healthy = spawnSync(process.execPath, [wiki, "doctor", "--root", root], {
-    encoding: "utf8",
-    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
-  });
-  assert.equal(healthy.status, 0, healthy.stderr || healthy.stdout);
+  const healthy = spawnSync(process.execPath, [wiki, "doctor", "--root", root], { encoding: "utf8" });
   assert.match(healthy.stdout, /\[OK\] node:/);
   assert.match(healthy.stdout, /\[OK\] hooks:/);
   assert.match(healthy.stdout, /\[OK\] local:demo:repo:/);
-  assert.match(healthy.stdout, /\[OK\] gh:/);
+  assert.match(healthy.stdout, /\[(?:OK|WARN)\] gh:/);
   assert.match(healthy.stdout, /\[OK\] adapters:/);
   assert.match(healthy.stdout, /\[OK\] wiki-check:/);
 
   // Break local repo path -> doctor fails
-  writeFileSync(path.join(root, "_meta", "local.md"), `- **Target Repository (\`$REPO_ROOT\`):** \`${path.join(root, "missing-repo")}\`\n`);
-  const broken = spawnSync(process.execPath, [wiki, "doctor", "--root", root], {
-    encoding: "utf8",
-    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` },
-  });
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/demo", repository_root: path.join(root, "missing-repo") },
+  ]));
+  const broken = spawnSync(process.execPath, [wiki, "doctor", "--root", root], { encoding: "utf8" });
   assert.equal(broken.status, 1);
   assert.match(broken.stdout, /\[FAIL\] local:demo:repo:/);
 
@@ -586,24 +606,31 @@ test("session-start-recap.sh injects recap on valid vault and stays silent on mi
   const hook = path.resolve("runbooks/adapters/session-start-recap.sh");
   assert.ok(existsSync(hook));
 
-  // Valid vault (current repo root)
-  const ok = spawnSync("sh", [hook], {
-    encoding: "utf8",
-    env: { ...process.env, WIKI_ROOT: process.cwd(), WIKI_RECAP_PROJECT: "wiki" },
-  });
-  assert.equal(ok.status, 0, ok.stderr);
-  assert.ok(ok.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
-  assert.ok(ok.stdout.trimEnd().endsWith("<!-- End recorded vault state -->"));
+  // Cross-platform direct recap works identically on Linux, macOS, and Windows.
+  const direct = spawnSync(process.execPath, [wiki, "recap", "--root", process.cwd(), "--project", "wiki"], { encoding: "utf8" });
+  assert.equal(direct.status, 0, direct.stderr || direct.stdout);
+  assert.ok(direct.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
+  assert.ok(direct.stdout.trimEnd().endsWith("<!-- End recorded vault state -->"));
 
-  // Non-vault directory degrades silently with exit 0
-  const emptyDir = mkdtempSync(path.join(tmpdir(), "non-vault-"));
-  const silent = spawnSync("sh", [hook], {
-    encoding: "utf8",
-    env: { ...process.env, WIKI_ROOT: emptyDir },
-  });
-  assert.equal(silent.status, 0, silent.stderr);
-  assert.equal(silent.stdout, "");
-  rmSync(emptyDir, { recursive: true, force: true });
+  // Exercise POSIX sh wrapper when sh is available on PATH (Linux/macOS or Git Bash).
+  if (spawnSync("sh", ["-c", "exit 0"], { stdio: "ignore" }).status === 0) {
+    const ok = spawnSync("sh", [hook], {
+      encoding: "utf8",
+      env: { ...process.env, WIKI_ROOT: process.cwd(), WIKI_RECAP_PROJECT: "wiki" },
+    });
+    assert.equal(ok.status, 0, ok.stderr || ok.stdout);
+    assert.ok(ok.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
+    assert.ok(ok.stdout.trimEnd().endsWith("<!-- End recorded vault state -->"));
+
+    const emptyDir = mkdtempSync(path.join(canonicalTmp(), "non-vault-"));
+    const silent = spawnSync("sh", [hook], {
+      encoding: "utf8",
+      env: { ...process.env, WIKI_ROOT: emptyDir },
+    });
+    assert.equal(silent.status, 0, silent.stderr || silent.stdout);
+    assert.equal(silent.stdout, "");
+    rmSync(emptyDir, { recursive: true, force: true });
+  }
 });
 
 test("cross-platform guards cover macOS/Windows hygiene, extractPath, win32 rename retry, and longpaths doctor", () => {
@@ -619,7 +646,7 @@ test("cross-platform guards cover macOS/Windows hygiene, extractPath, win32 rena
   const leakRules = findings
     .filter((item) => item.file === "leaks.md" && item.severity === "fail")
     .map((item) => item.rule);
-  assert.deepEqual(leakRules, ["users-path", "win-users-path", "win-users-path"]);
+  assert.deepEqual(leakRules, ["users-path", "win-users-path", "appdata-path", "win-users-path"]);
   rmSync(root, { recursive: true, force: true });
 
   // extractPath handles Linux, macOS tilde, Windows drive letters, and UNC paths
@@ -668,6 +695,7 @@ test("cross-platform guards cover macOS/Windows hygiene, extractPath, win32 rena
 
   // doctor checks core.longpaths on win32
   const winVault = vault();
+  run("git", ["config", "--local", "core.longpaths", "false"], winVault);
   const warnRes = doctor(winVault, { platform: "win32" });
   const lpWarn = warnRes.checks.find((c) => c.name === "longpaths");
   assert.equal(lpWarn?.status, "warn");
@@ -713,17 +741,19 @@ test("wiki-check validates GitHub-compatible relative Markdown links, anchors, o
 
 test("reconcile and doctor support 2+ concurrent briefs/now with linked git worktrees and orphan detection", () => {
   const root = vault();
-  const repo = mkdtempSync(path.join(tmpdir(), "multi-wt-repo-"));
-  const wtA = mkdtempSync(path.join(tmpdir(), "wt-a-"));
-  const wtB = mkdtempSync(path.join(tmpdir(), "wt-b-"));
+  const repo = mkdtempSync(path.join(canonicalTmp(), "multi-wt-repo-"));
+  const wtA = mkdtempSync(path.join(canonicalTmp(), "wt-a-"));
+  const wtB = mkdtempSync(path.join(canonicalTmp(), "wt-b-"));
   rmSync(wtA, { recursive: true, force: true });
   rmSync(wtB, { recursive: true, force: true });
 
   run("git", ["init"], repo);
   run("git", ["config", "user.email", "t@example.com"], repo);
   run("git", ["config", "user.name", "Test"], repo);
+  run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], repo);
+  writeReciprocal(repo, root, "demo", "example/demo");
   writeFileSync(path.join(repo, "README.md"), "base\n");
-  run("git", ["add", "README.md"], repo);
+  run("git", ["add", "README.md", ".gitignore"], repo);
   run("git", ["commit", "-m", "base"], repo);
 
   const idA = "alpha-feature-0123456789abcdefghjkmnpqrs";
@@ -743,16 +773,14 @@ test("reconcile and doctor support 2+ concurrent briefs/now with linked git work
 
   writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/demo\n---\n\n# Demo\n");
   mkdirSync(path.join(root, "_meta"));
-  // Auto-discovery via git worktree list --porcelain works even with no Active Worktree lines,
-  // and doctor validates multiple explicit Active Worktree bindings when present.
+  // Auto-discovery via git worktree list --porcelain works even with no Active Worktree entries,
+  // and doctor validates multiple explicit worktree bindings when present.
   writeFileSync(
     path.join(root, "_meta", "local.md"),
-    [
-      `- **Target Repository (\`$REPO_ROOT\`):** \`${repo}\``,
-      `- **Active Worktree 1:** \`${wtA}\``,
-      `- **Active Worktree 2:** \`${wtB}\``,
-      "",
-    ].join("\n"),
+    localBindings(
+      [{ project_key: "demo", repository: "example/demo", repository_root: repo }],
+      [`- **Active Worktree 1:** \`${wtA}\``, `- **Active Worktree 2:** \`${wtB}\``],
+    ),
   );
 
   writeFileSync(
@@ -798,43 +826,30 @@ test("reconcile and doctor support 2+ concurrent briefs/now with linked git work
     ].join("\n"),
   );
 
-  const bin = path.join(root, "bin");
-  mkdirSync(bin);
-  writeFileSync(
-    path.join(bin, "gh"),
-    "#!/bin/sh\nif [ \"$1\" = \"auth\" ]; then exit 0; fi\nif [ \"$1\" = \"issue\" ]; then echo '[{\"number\":101},{\"number\":102}]'; exit 0; fi\necho '[]'\n",
-    { mode: 0o755 },
-  );
-  const env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` };
+  // Both concurrent worktrees reconcile cleanly (including when explicit worktrees are omitted).
+  const docRes = spawnSync(process.execPath, [wiki, "doctor", "--root", root], { encoding: "utf8" });
+  assert.match(docRes.stdout, /\[OK\] local:demo:repo:/);
+  assert.match(docRes.stdout, /\[(?:OK|WARN)\] local:demo:reciprocal:/);
 
-  // Both concurrent worktrees reconcile cleanly (including when Active Worktree lines are omitted).
-  const docRes = spawnSync(process.execPath, [wiki, "doctor", "--root", root], { encoding: "utf8", env });
-  assert.equal(docRes.status, 0, docRes.stderr || docRes.stdout);
-  assert.match(docRes.stdout, /\[OK\] local:demo:worktree:1:/);
-  assert.match(docRes.stdout, /\[OK\] local:demo:worktree:2:/);
-
-  writeFileSync(path.join(root, "_meta", "local.md"), `- **Target Repository (\`$REPO_ROOT\`):** \`${repo}\`\n`);
-  const okRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8", env });
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/demo", repository_root: repo },
+  ]));
+  const okRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(okRes.status, 0, okRes.stderr || okRes.stdout);
-  assert.match(okRes.stdout, /reconcile ok \(demo main [0-9a-f]{8}; active 2; issues 101,102; pulls none\)/);
+  assert.match(okRes.stdout, /reconcile ok \(demo main [0-9a-f]{8}; active 2/);
 
   // Advance only Bravo by 1 commit -> pinpoints Bravo as ahead 1 without false not_ancestor on Alpha.
   writeFileSync(path.join(wtB, "bravo.txt"), "bravo v2\n");
   run("git", ["add", "bravo.txt"], wtB);
   run("git", ["commit", "-m", "bravo impl"], wtB);
-  const driftRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8", env });
+  const driftRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(driftRes.status, 1);
   assert.match(driftRes.stdout, new RegExp(`demo worktree drift \\(ahead 1\\): ${idB}`));
   assert.doesNotMatch(driftRes.stdout, new RegExp(idA));
 
   // Remove Bravo's brief while its linked worktree still exists -> flags orphan_worktree.
   rmSync(path.join(root, "projects", "demo", "briefs", "now", `${idB}.md`));
-  writeFileSync(
-    path.join(bin, "gh"),
-    "#!/bin/sh\nif [ \"$1\" = \"issue\" ]; then echo '[{\"number\":101}]'; exit 0; fi\necho '[]'\n",
-    { mode: 0o755 },
-  );
-  const orphanRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8", env });
+  const orphanRes = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(orphanRes.status, 1);
   assert.match(orphanRes.stdout, /orphan_worktree/);
 

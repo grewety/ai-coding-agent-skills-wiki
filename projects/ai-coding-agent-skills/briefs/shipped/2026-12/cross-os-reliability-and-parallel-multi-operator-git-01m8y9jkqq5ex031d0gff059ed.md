@@ -4,13 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: cross-os-reliability-and-parallel-multi-operator-git
 change_id: cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed
-github_issue: null
-lane: next
-status: brief
+github_issue: 194
+prs: "#195, #196"
+lane: shipped
+status: shipped
+stage: pr-remediating-k1
+worktree_head: 71293ddf
+next_action: "Fixing scripts/installers/install.ps1 (-TotalCount 1, Operator K1) + scaffold.mjs/bootstrap.mjs Windows 8.3 realpathSync.native canonicalization"
 depends_on: none
-scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, .gitattributes, scripts/install-local-skills.mjs, skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli, openspec/specs/delivery-wiki, openspec/specs/release-train-supervision, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/test-shards.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/local-update-integration.mjs, tests/native-installation.test.mjs
+scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, .gitattributes, scripts/install-local-skills.mjs, scripts/installers/install.ps1, skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli, openspec/specs/delivery-wiki, openspec/specs/release-train-supervision, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/test-shards.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/local-update-integration.mjs, tests/native-installation.test.mjs, CHANGELOG.md, tests/release-notes.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
-updated: 2026-12-03
+updated: 2026-12-05
+shipped_date: 2026-12-05
+shipped_commit: 90a35e3c0741d5c5f80ad05755d03d6456861581
+receipt_sha256: none
+summary: "3-OS CI matrix, .gitattributes LF determinism, Windows freeze/wave-train/8.3/install.ps1 fixes, and multi-operator reconcile/overlap-check (wiki-delivery-sync 1.8.0)"
 ---
 
 # Change Brief: Cross-OS Reliability, Multi-OS CI, and Parallel Multi-Operator Git Architecture
@@ -28,6 +36,7 @@ Auditing both `grewety/ai-coding-agent-skills` and `grewety/ai-coding-agent-skil
    - No repository `.gitattributes` enforces deterministic LF line endings (`* text=auto eol=lf`), risking CRLF drift on Windows that breaks shell scripts (`.githooks/pre-commit`) and raw-byte SHA-256 parity checks in `starterFiles()`, `runtime-manifest.json`, and `tests/well-known-skills.test.mjs`.
    - `tests/test-shards.mjs` isolates `HOME`, `TMPDIR`, `GIT_CONFIG_NOSYSTEM=1`, and `GIT_CONFIG_GLOBAL` only on `process.platform === "linux"`, leaving macOS and Windows test runs exposed to host Git settings (`core.autocrlf`, `commit.gpgsign`, global hooks).
 2. **Confirmed native-Windows runtime bugs in core delivery-operations scripts:**
+   - `skills/software-development/openspec-delivery` (`change-guard.mjs` / `delivery-cli.mjs`) compares native `path.relative()` backslash paths (`openspec\changes\...\proposal.md`) against POSIX-slash `planning-inventory.json` / `validation.json` keys on `win32`, causing `delivery-cli.mjs proposal` to fail closed with `NATIVE_VALIDATION_PENDING` even after native strict and metadata validation pass (live-verified on 2026-12-03 during `#194` Phase 1).
    - `skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs` (`syncDirectory()`, lines 117–121) executes `openSync(directory, "r")` + `fsyncSync(dir)`, which throws `EISDIR`/`EPERM` on `win32`—breaking every Wave-Train `claimWave()` and `settleWave()` call on Windows.
    - `skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs` (`publish()`, line 148) calls bare `renameSync(temporary, filename)` without Windows `EPERM`/`EBUSY`/`EACCES` retry (unlike `lib.mjs` and `agent-configuration.mjs`), risking transient failures under Windows Defender or file indexers.
    - `skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs` (`moveFile()`, line 173) calls bare `renameSync(from, to)` for untracked files instead of `renameWithRetry()`.
@@ -57,6 +66,7 @@ Auditing both `grewety/ai-coding-agent-skills` and `grewety/ai-coding-agent-skil
    - Add `.gitattributes` enforcing LF line endings (`* text=auto eol=lf`) for source, scripts, Markdown, JSON, and hooks so byte-exact packaging and SHA-256 manifest checks are identical across Linux, macOS, and Windows.
    - Update `tests/test-shards.mjs` so non-Linux (`darwin` and `win32`) runs also execute with isolated neutral Git configuration (`GIT_CONFIG_NOSYSTEM=1`, empty `GIT_CONFIG_GLOBAL`) and private scratch homes rather than inheriting host Git defaults.
 2. **Native-Windows Fixes in Core Delivery & Supervision Scripts:**
+   - Fix `skills/software-development/openspec-delivery` (`change-guard.mjs` / `delivery-cli.mjs`) to normalize `win32` relative planning/workspace paths to POSIX forward slashes when matching `planning-inventory.json` and `validation.json` keys so native Windows `delivery-cli.mjs proposal` freeze succeeds cleanly (with deterministic `win32` unit/fixture regression tests and synchronized `openspec-mechanical-companions` updates).
    - Fix `skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs` `syncDirectory()` to handle `win32` cleanly (where directory `openSync(..., "r")` + `fsyncSync` is unsupported) while preserving POSIX directory fsync on Linux/macOS and atomic hard-link `claimWave()`/`settleWave()` semantics on all three OSes.
    - Add bounded Windows `EPERM`/`EBUSY`/`EACCES` rename retry to `handover-write.mjs` `publish()` and `wiki-delivery-sync/scripts/lib.mjs` `moveFile()`.
    - Normalize canonical path comparisons on `win32` (drive-letter case and separator normalization while preserving strict symlink/junction refusal) in `scaffold.mjs` (`verifyRoot`, `verifyBoundRepository`) and `wiki.mjs` (`verifyRegisteredWorktree`, `discoverWorktrees`), and distinguish `EPERM`/`EACCES` access/sandbox blocks from genuine remote URL identity mismatches in `reconcile` diagnostics.

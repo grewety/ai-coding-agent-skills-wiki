@@ -1,0 +1,57 @@
+---
+title: Change Brief — Full Legacy Test-Suite Windows and macOS Portability
+type: brief
+project: ai-coding-agent-skills
+slug: legacy-test-suite-windows-macos-portability
+change_id: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9
+github_issue: null
+lane: next
+status: brief
+depends_on: cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed
+scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, tests/test-shards.mjs, tests/
+scope_specs: none
+updated: 2026-12-04
+---
+
+# Change Brief: Full Legacy Test-Suite Windows and macOS Portability
+
+## Goal
+
+Eliminate the remaining pre-existing Linux/POSIX-only assumptions in legacy `openspec-delivery`, `autonomous-implementation-review`, and test fixture suites so the **complete** `npm test` suite (not only `--portable`) runs green across `ubuntu-latest`, `macos-latest`, and `windows-latest` in GitHub Actions CI.
+
+## Empirical Baseline (Observed on PR #195 Live 3-OS Runners, 2026-12-04)
+
+Running the full test suite on `macos-latest` and `windows-latest` during [[cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed]] (#194) identified the exact remaining legacy portability gaps outside Wave 1's scope:
+
+1. **`macos-latest` (1 pre-existing failure out of 618 observed tests):**
+   - `tests/low-touch-delivery.test.mjs:751` (`candidate export includes custom artifacts and omits reserved vault preimages and postimages`): `resolveInstalledExecutable("python3")` in `agent-discovery.mjs` failed with `Trusted native executable unavailable for python3` on GitHub's `macos-latest` runner.
+2. **`windows-latest` (136 pre-existing legacy failures across out-of-scope modules):**
+   - **Leading-`/` canonical repository-root checks (`34x`):** `finish-closeout`, `intent-driven-adr`, and legacy `openspec-delivery` helpers reject Windows drive-letter paths with `Expected an absolute canonical repository-root path`.
+   - **Hardcoded `/usr/bin/git` (`20x`):** Legacy `low-touch-delivery.test.mjs` / `review-inputs.mjs` fixtures spawn `/usr/bin/git` directly instead of resolving `git` portably on `win32`.
+   - **Windows `tmpdir` NTFS ACL `privatePath()` rejections (`22x`):** Legacy tests (`agent-setup.test.mjs`, `low-touch-review.test.mjs`, `implementer-sandbox.test.mjs`, `delivery-runtime.test.mjs`, `xdg-records.test.mjs`) create synthetic scratch directories under `os.tmpdir()` without owner-private NTFS ACLs, triggering `Expected a private host-owned review ledger directory`, `Setup requires an existing private, user-owned host directory`, and `Operator records must be owner-private`.
+   - **POSIX directory `fsync` (`5x`):** Legacy `openspec-delivery` / `autonomous-implementation-review` scripts call directory `fsync` without a `win32` branch (`EPERM: operation not permitted, fsync`).
+   - **POSIX-only absolute path / `tar` / shell-stub helpers (`~55x`):** `terminal-adapters.mjs` (`Unsafe absolute path` on Windows drive letters, reached by `tests/documentation.test.mjs:385`), `tests/publishing.test.mjs:15` (GNU `tar -cf C:\...` needs `--force-local` or POSIX path), `tests/git-environment.test.mjs` (`Ambiguous Git environment aliases: PATH`), `tests/gate-capture.test.mjs`, and `tests/implementer-*.test.mjs`.
+
+## Scope
+
+1. Fix `agent-discovery.mjs` / `review-direct-fixture.mjs` so `python3` discovery works cleanly on `macos-latest` runners without weakening executable trust checks.
+2. Replace POSIX-only leading-`/` path checks, hardcoded `/usr/bin/git` spawns, and unguarded POSIX directory `fsync` calls across `openspec-delivery` and `autonomous-implementation-review` with portable `path.isAbsolute()` / `win32`-aware custody helpers while preserving fail-closed symlink/junction and containment invariants.
+3. Add a deterministic Windows owner-private scratch-directory helper for test fixtures (using explicit NTFS owner-only ACLs or portable fixture overrides where appropriate) so `privatePath()` custody tests exercise real Windows permissions instead of failing on inherited `TEMP` ACLs.
+4. Fix `tests/publishing.test.mjs` (`tar --force-local` / portable archive path) and `tests/git-environment.test.mjs` case-insensitive Windows `PATH`/`Path` handling, and keep `openspec-delivery` / `autonomous-implementation-review` shared modules byte-identical and within Hermes 50-file limits.
+5. Expand `.github/workflows/ci.yml` so `macos-latest` and `windows-latest` graduate from `--portable` to the complete `npm test` suite (skipping only genuinely Linux-kernel-only tests such as `/proc/self/fd` or Linux subreaper probes with explicit platform skip reasons), and update `.github/AGENTS.md` and synchronized mechanical companions.
+
+## Hard Invariants
+
+- **Zero weakening of security or custody guards:** `privatePath()`, symlink/junction refusal, executable trust verification, and review containment remain fail-closed on Linux, macOS, and Windows.
+- **50-file Hermes package cap & byte-identity:** Shared scripts between `openspec-delivery` and `autonomous-implementation-review` stay byte-identical and both packages remain `<= 50` files with `addedFindings: 0` under Hermes `skills-guard`.
+- **Fast CI runtimes:** Keep all three OS matrix jobs comfortably under `timeout-minutes: 20` using bounded parallel fixture execution.
+
+## Non-Goals
+
+- Running live paid LLM CLI calls or requiring Linux kernel features (`/proc/self/fd`, `PR_SET_CHILD_SUBREAPER`) on Windows/macOS runners.
+- Replacing Orca or Herdr runtime adapters (tracked in [[windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby]] and [[herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1]]).
+
+## Done Looks Like
+
+- `.github/workflows/ci.yml` runs the complete test inventory on `ubuntu-latest`, `macos-latest`, and `windows-latest` with zero unexpected failures and all three jobs + aggregate `verify` green under `timeout-minutes: 20`.
+- All repository gates (`npm test`, `npm run build`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`) pass with zero new Hermes `skills-guard` or Opengrep SAST findings.

@@ -11,14 +11,14 @@ superseded_by: "[[cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkq
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Change Brief: Multi-Operator Reconcile Scoping and Git/Ticket Activity Sync
 
 ## Superseded Notice
 
-Superseded by [[cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed]] (`briefs/next/`), which elevates multi-operator parallel Git coordination (including both local `missing_worktree` scoping and `reconcile --online` GitHub set-equality fixes) into an active deliverable alongside multi-OS CI and native-Windows runtime hardening.
+Superseded and delivered by [[cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed]] (shipped 2026-12-05 via [#194](https://github.com/grewety/ai-coding-agent-skills/issues/194), PR #195, and archive PR #196), which implemented scoped local/online `reconcile` (`--change-id`, `--owner` / `WIKI_OPERATOR`, `owner` frontmatter), `overlap-check --online`, multi-OS CI, and native-Windows runtime hardening in `wiki-delivery-sync` `1.8.0`. Retained in `parked/` with `status: superseded` to preserve historical wikilinks.
 
 ## Activation Trigger (Historical — Superseded)
 
