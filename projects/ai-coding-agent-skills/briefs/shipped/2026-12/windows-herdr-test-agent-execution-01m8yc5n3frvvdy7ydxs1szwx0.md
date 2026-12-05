@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: windows-herdr-test-agent-execution
 change_id: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 github_issue: 217
-prs: 218
-lane: now
-status: in-progress
+prs: "218, 219"
+lane: shipped
+status: shipped
 stage: pr-open
 worktree_head: aff0acf
 next_action: Monitoring PR #218 3-OS CI and Aikido checks for zero-touch merge, archive, and companion wiki closeout
@@ -16,6 +16,10 @@ depends_on: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshb
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/herdr-selection.test.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
 updated: 2026-12-05
+shipped_date: 2026-12-05
+shipped_commit: 5fdbdfa
+receipt_sha256: none
+summary: "Implemented dual regular worktree-bound multiplexer and strict-isolation test profiles for native Windows PowerShell Herdr Core hc.exe 0.1.23 with descriptor-based O_NOFOLLOW custody, live regular claude/codex and test-isolation qualification, synced herdr.md adapter, and archived cleanly."
 ---
 
 # Change Brief: Running AI Agents Inside Herdr on Windows (Regular Multiplexer & Isolated Testing)
