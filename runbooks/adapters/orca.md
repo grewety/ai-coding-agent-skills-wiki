@@ -1,7 +1,7 @@
 ---
 title: Orca Adapter
 type: runbook
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Orca Adapter
@@ -38,10 +38,11 @@ When the Supervisor session itself runs inside Orca, use Orca's coordinator/work
    - **Explicit multi-task or cross-repo run:**
      ```text
      ORCA orchestration run-create --objective "<change_id>"
-     ORCA orchestration task-create --spec "<self-contained phase brief + allowed scope + handover path>"
+     ORCA orchestration task-create --spec "<short <= 500-char pointer to phase brief file on disk>"
      ORCA orchestration worker-start --task <task_id> --worktree new-top-level --repo id:<repoId> --name <change_id> --agent codex --keep-open
      ```
-   - On Windows PowerShell (`pwsh`), quote group addresses (`--to "@all"`) and prefer explicit `--task-id` / `--dispatch-id` flags over raw `--payload` JSON.
+   - **Short `--spec` / `--body` rule (Windows/Codex TUI):** Never pass multi-KB `--spec-file` bodies directly into `worker-start` or `orchestration send` — Codex TUI collapses large pastes into `[Pasted Content N chars]` and can swallow the submit Enter (`outcome_unknown` in `draft`). Always write the detailed phase brief to `$RECORDS_ROOT/changes/<change_id>/phase-brief.md` first and pass a short (`<= 500`-char) 1-line `--spec` / `--body` pointing to that file path. If a pasted draft stalls, inspect via `ORCA terminal read --terminal <handle> --screen` and send a bare `ORCA terminal send --terminal <handle> --enter`.
+   - On Windows PowerShell (`pwsh`), quote group addresses (`--to "@all"`) and prefer explicit `--task-id` / `--dispatch-id` flags over raw `--payload` JSON. To release a settled worker, run `ORCA orchestration worker-stop --dispatch <dispatch_id>` (no `--run` flag).
 2. **End your turn immediately—never poll:**
    - Do **not** run watch scripts calling `ORCA orchestration check` (a script's plain `check` consumes unread coordinator mail so Orca cannot wake you).
    - Orca automatically wakes the Supervisor on:
@@ -63,9 +64,9 @@ When an external Supervisor (such as [Antigravity](antigravity.md) or [Grok Buil
      ```text
      ORCA terminal send --terminal <handle> --text "<trigger>" --enter --wait-submit 10 --json
      ```
-   - Confirm `turn_started` (refuses with `agent_prompt_blocked` if an approval/trust menu is active; on ambiguous transport failure, retry only with `--retry-request <id>`, never a blind duplicate send).
+   - Confirm `turn_started` (refuses with `agent_prompt_blocked` if an approval/trust menu is active; on ambiguous transport failure, retry only with `--retry-request <requestId>` from the failed JSON envelope's `requestId` / `mutation.requestId`, never a blind duplicate send).
 2. **Fast-wakeup status wait + mandatory timeout floor:**
-   - **Supported TUI agents (`claude`, `codex`, `gemini`, `omp`, `pi`, `grok`):** Run a background `ORCA terminal wait --terminal <handle> --for tui-idle --timeout-ms <180000..360000> --json` (or `ORCA worktree ps --agent-wait --json`) paired with the Supervisor's `180–360s` timeout floor. Always pass `--timeout-ms`.
+   - **Supported TUI agents (`claude`, `codex`, `gemini`, `omp`, `pi`, `grok`):** Run a background `ORCA terminal wait --terminal <handle> --for tui-idle --timeout-ms <180000..360000> --json` (or `ORCA worktree ps --agent-wait --json`; if `agentWait` is `null`, fall back cleanly to `terminal wait` + Supervisor timeout floor) paired with the Supervisor's `180–360s` timeout floor. Always pass `--timeout-ms`.
    - **Unsupported plain-terminal CLIs:** Skip `--for tui-idle` and use `ORCA terminal wait --terminal <handle> --for exit --timeout-ms <180000..360000> --json` or the Supervisor's `180–360s` timeout floor directly.
 3. **Inspect & verify on wakeup:**
    - Read `$RECORDS_ROOT/<change_id>/driver-handover.json` first; fall back to `ORCA terminal read --terminal <handle> --screen --json` (use `--screen` for live TUI frames, `--cursor` for paged log history) and always cross-check `node scripts/wiki.mjs reconcile`.
@@ -76,4 +77,4 @@ When an external Supervisor (such as [Antigravity](antigravity.md) or [Grok Buil
 | :--- | :--- |
 | Role | Supervisor coordinator (`orca orchestration`) & worktree/terminal host (`orca-cli`) |
 | Reactive timer | Native `orca orchestration` mailbox push wakeups; `ORCA terminal wait --for tui-idle --timeout-ms` fast path + Supervisor timeout floor |
-| Pane control | Native `ORCA worktree` / `ORCA agent` / `ORCA terminal` / `ORCA orchestration` CLI *(WSL2/macOS verified; native Windows Mode A push wakeups and Mode B pending live qualification)* |
+| Pane control | Native `ORCA worktree` / `ORCA agent` / `ORCA terminal` / `ORCA orchestration` CLI *(WSL2, macOS, and native Windows `1.4.251` Mode A push wakeups + Mode B verified)* |

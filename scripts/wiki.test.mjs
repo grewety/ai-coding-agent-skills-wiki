@@ -520,7 +520,7 @@ test("wiki.mjs doctor verifies hooks, local git paths, gh auth, adapters, and wi
   assert.match(healthy.stdout, /\[OK\] node:/);
   assert.match(healthy.stdout, /\[OK\] hooks:/);
   assert.match(healthy.stdout, /\[OK\] local:demo:repo:/);
-  assert.match(healthy.stdout, /\[(?:OK|WARN)\] gh:/);
+  assert.match(healthy.stdout, /\[SKIP\] gh: Skipped offline\. Use --online to check GitHub authentication\./);
   assert.match(healthy.stdout, /\[OK\] adapters:/);
   assert.match(healthy.stdout, /\[OK\] wiki-check:/);
 
