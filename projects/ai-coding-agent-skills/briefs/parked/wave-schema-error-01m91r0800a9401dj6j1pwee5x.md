@@ -5,8 +5,9 @@ project: ai-coding-agent-skills
 slug: wave-schema-error
 change_id: wave-schema-error-01m91r0800a9401dj6j1pwee5x
 github_issue: null
-lane: later
-status: brief
+lane: parked
+status: superseded
+superseded_by: "[[pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj]]"
 gate: full-delivery
 track: loop-improvement
 updated: 2026-12-05
@@ -27,3 +28,7 @@ Verify the evidence and establish concrete scope before promotion.
 ## Hard Invariants
 
 Preserve all applicable approvals, independent review, CI and security gates.
+
+## Superseded Notice
+
+Consolidated into [[pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj]].

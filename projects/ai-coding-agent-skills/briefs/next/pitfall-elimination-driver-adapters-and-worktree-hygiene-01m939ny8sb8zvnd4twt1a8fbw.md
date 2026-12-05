@@ -6,9 +6,9 @@ slug: pitfall-elimination-driver-adapters-and-worktree-hygiene
 change_id: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 github_issue: null
 prs: none
-lane: later
+lane: next
 status: brief
-priority: 6
+priority: 10
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/herdr-selection.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision

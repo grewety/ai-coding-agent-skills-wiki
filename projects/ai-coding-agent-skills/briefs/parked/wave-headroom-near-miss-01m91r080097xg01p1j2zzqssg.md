@@ -5,8 +5,9 @@ project: ai-coding-agent-skills
 slug: wave-headroom-near-miss
 change_id: wave-headroom-near-miss-01m91r080097xg01p1j2zzqssg
 github_issue: null
-lane: later
-status: brief
+lane: parked
+status: superseded
+superseded_by: "[[pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj]]"
 gate: full-delivery
 track: loop-improvement
 updated: 2026-12-05
@@ -27,3 +28,7 @@ Verify the evidence and establish concrete scope before promotion.
 ## Hard Invariants
 
 Preserve all applicable approvals, independent review, CI and security gates.
+
+## Superseded Notice
+
+Consolidated into [[pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj]].

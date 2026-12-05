@@ -6,10 +6,10 @@ slug: windows-herdr-implementer-runtime-multiplexing
 change_id: windows-herdr-implementer-runtime-multiplexing-01m939hvt215m4r9vv7nvxkceq
 github_issue: null
 prs: none
-lane: later
+lane: next
 status: brief
-priority: 5
-depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9, windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
+priority: 8
+depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9, windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0, pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, docs/worker-runtime.md, docs/delivery-operations.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/herdr-pane-state.test.mjs, tests/herdr-lifecycle-watch.test.mjs, tests/implementer-runtime.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-integration
 updated: 2026-12-05

@@ -5,8 +5,9 @@ project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01m91r0800jg4q03bwsfrd1dzh
 github_issue: null
-lane: later
-status: brief
+lane: parked
+status: superseded
+superseded_by: "[[pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw]]"
 gate: full-delivery
 track: loop-improvement
 updated: 2026-12-05
@@ -27,3 +28,7 @@ Verify the evidence and establish concrete scope before promotion.
 ## Hard Invariants
 
 Preserve all applicable approvals, independent review, CI and security gates.
+
+## Superseded Notice
+
+Consolidated into [[pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw]].

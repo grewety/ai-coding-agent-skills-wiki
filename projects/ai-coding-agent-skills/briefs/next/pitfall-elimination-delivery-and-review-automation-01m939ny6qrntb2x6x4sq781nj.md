@@ -6,9 +6,9 @@ slug: pitfall-elimination-delivery-and-review-automation
 change_id: pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj
 github_issue: null
 prs: none
-lane: later
+lane: next
 status: brief
-priority: 6
+priority: 10
 depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, scripts/check-skill-security.py, docs/claude-reviewer.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, tests/gate-capture.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-integration
@@ -36,6 +36,8 @@ Consolidates and engineers out historical pitfalls `#1`, `#3`, `#15`, `#24`, `#2
    - Reject non-repo-relative paths inside `gate-capture.mjs` up front with an actionable diagnostic (preventing host-path leaks into tracked `evidence/receipt.json`), and resolve `HERMES_SOURCE` cleanly in `scripts/check-skill-security.py` / `npm run test:security` so pre-finish `skills-guard` baseline parity (`addedFindings: 0`, catching dynamic `process.env[k]`) works in one command on Windows, macOS, and Linux.
 5. **Direct-CLI `claude` & `agy` ergonomics encoded in helpers:**
    - Encode `claude` host-OAuth config guidance/validation (omitting `"authentication"` on Windows `hostAuthClients` to avoid `privatePath(USERPROFILE)` rejection) and `agy` static-only cross-family review invocation (`--model <m> --mode plan --disable-slash-commands --settings <readonly> "--print=<prompt>"`) in setup/adapter helpers with offline regression tests.
+6. **Targeted-first TDD & bounded-output speed defaults (`openspec-delivery` / `autonomous-implementation-review`):**
+   - Codify targeted-first, full-suite-once test execution (`node --test tests/<affected>.test.mjs` during iterations, full `npm test` once before candidate freeze), output tail bounding, and `apply_patch` micro-diffs directly inside `openspec-delivery` and `autonomous-implementation-review` skill guidance.
 
 ## Hard Invariants
 
