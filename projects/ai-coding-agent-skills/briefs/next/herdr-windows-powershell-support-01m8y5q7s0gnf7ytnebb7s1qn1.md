@@ -7,10 +7,11 @@ change_id: herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1
 github_issue: null
 lane: next
 status: brief
-depends_on: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby
-scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/terminal-adapters.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr-pane-state.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr_lifecycle_watch.mjs, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/terminal-adapters.test.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs
+priority: 8
+depends_on: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby, delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g
+scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/terminal-adapters.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr-pane-state.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr_lifecycle_watch.mjs, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/terminal-adapters.test.mjs, tests/herdr-pane-state.test.mjs, tests/herdr-lifecycle-watch.test.mjs, tests/herdr-selection.test.mjs, tests/delivery-operations.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Change Brief: Herdr Support and Verification on Windows PowerShell

@@ -7,10 +7,10 @@ change_id: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m
 github_issue: null
 lane: next
 status: brief
-depends_on: cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed
-scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, tests/test-shards.mjs, tests/
-scope_specs: none
-updated: 2026-12-04
+priority: 7
+depends_on: cross-os-reliability-and-parallel-multi-operator-git-01m8y9jkqq5ex031d0gff059ed, ci-efficiency-and-security-scanner-reliability-01m92hftve4qtptd0c239q9d3n, delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g, herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1, upgrade-openspec-2-3-prerequisites-01m8yfr4tw952dynqesd0byapg
+scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, tests/test-shards.mjs, tests/agent-setup.test.mjs, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/implementer-sandbox.test.mjs, tests/implementer-claims.test.mjs, tests/implementer-observations.test.mjs, tests/implementer-runtime.test.mjs, tests/implementer-runtime-fixtures.mjs, tests/delivery-runtime.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/xdg-records.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs, tests/git-environment.test.mjs, tests/gate-capture.test.mjs, tests/intent-driven-adr.test.mjs, tests/protected-finish.test.mjs, tests/review-direct-fixture.mjs, tests/review-direct.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+updated: 2026-12-05
 ---
 
 # Change Brief: Full Legacy Test-Suite Windows and macOS Portability

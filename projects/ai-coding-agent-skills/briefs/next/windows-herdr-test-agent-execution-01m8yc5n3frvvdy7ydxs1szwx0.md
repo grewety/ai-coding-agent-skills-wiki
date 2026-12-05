@@ -7,10 +7,11 @@ change_id: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 github_issue: null
 lane: next
 status: brief
-depends_on: herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1
-scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/terminal-adapters.md, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/terminal-adapters.test.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs
+priority: 5
+depends_on: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby, herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1
+scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/herdr-selection.test.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Change Brief: Running AI Agents Inside Herdr for Windows Testing
@@ -54,7 +55,7 @@ Running AI agents inside Herdr on Windows for testing introduces concrete operat
    - Add offline deterministic tests covering Windows Herdr test-agent preflight (`HERDR_ENV` vs. `HC_TERMINAL_SOCKET`, `server_not_running`), isolated env, home, and scratch path construction on `win32`, agent-mode routing (recognized `herdr agent *` vs. plain-terminal / detached-job fallback), JSON output parsing under stderr noise, and guaranteed teardown on error/timeout.
    - Execute a bounded live verification pass on native Windows (`win32` + `pwsh` + pinned `herdr 0.9.5+`) running real test agents inside isolated Herdr tabs—proving at least one Herdr-recognized agent (e.g., `codex`) and one detached-job or plain-terminal agent (e.g., `agy` or `grok`) through launch, prompt delivery, bounded execution/observation, transcript/handover capture, and clean tab teardown, recording pinned versions and results in private verification records.
 4. **Synchronized Skills, Docs & Companion Wiki Closeout:**
-   - Update `skills/delivery-operations/release-train-supervisor/`, `skills/autonomous-ai-agents/autonomous-implementation-review/references/terminal-adapters.md` (in place, without adding new files), `docs/delivery-operations.md`, `docs/worker-runtime.md`, and required `PROJECT.md` `parallel_companions` so the Windows Herdr test-agent workflow and per-agent qualification matrix are documented truthfully.
+   - Update `skills/delivery-operations/release-train-supervisor/`, `docs/delivery-operations.md`, `docs/worker-runtime.md`, and required `PROJECT.md` `parallel_companions` so the Windows Herdr test-agent workflow and per-agent qualification matrix are documented truthfully (keeping `autonomous-implementation-review` untouched here because base Windows Herdr adapter references are already updated in [[herdr-windows-powershell-support-01m8y5q7s0gnf7ytnebb7s1qn1]], allowing this change to run in parallel with [[legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9]]).
    - **Companion wiki closeout (separate repository `ai-coding-agent-skills-wiki`):** Mirror verified Windows Herdr test-agent runbook guidance and any newly discovered Windows ConPTY/Herdr quirks into `runbooks/adapters/herdr.md`, `runbooks/adapters/README.md`, and `runbooks/pitfalls.md`.
 
 ## Hard Invariants

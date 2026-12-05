@@ -5,15 +5,20 @@ project: ai-coding-agent-skills
 slug: wiki-doctor-offline-gh-warning
 change_id: wiki-doctor-offline-gh-warning-01m8y8hy5brj3whfvc83bgc70x
 github_issue: null
-lane: later
-status: brief
+lane: parked
+status: superseded
+superseded_by: "[[wiki-delivery-sync-windows-and-doctor-reliability-01m92hfvyddzkjtesx1hrhjrhw]]"
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli, openspec/specs/delivery-wiki, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Change Brief: Clarify Offline GitHub Check Warning in `wiki.mjs doctor`
+
+## Superseded Notice
+
+Folded into [[wiki-delivery-sync-windows-and-doctor-reliability-01m92hfvyddzkjtesx1hrhjrhw]] so both `wiki-delivery-sync` reliability fixes (`scaffold.mjs` Windows 8.3 `realpathSync.native` canonicalization and offline `doctor` `gh` reporting + `--help` parity) ship together in one parallel Wave 2 brief without duplicating skill-package scope. Retained in `parked/` with `status: superseded` to preserve historical wikilinks.
 
 ## Goal
 

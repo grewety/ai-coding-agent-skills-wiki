@@ -7,10 +7,11 @@ change_id: upgrade-openspec-2-3-prerequisites-01m8yfr4tw952dynqesd0byapg
 github_issue: null
 lane: next
 status: brief
-depends_on: none
+priority: 6
+depends_on: delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/openspec-next, skills/software-development/AGENTS.md, scripts/build-release-notes.mjs, docs/openspec-installation.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-operator-tutorial.md, docs/openspec-operator-runbook.md, docs/claude-installation.md, docs/configurable-backends.md, docs/worker-runtime.md, openspec/specs/openspec-integration, tests/openspec-cli-compatibility.mjs, tests/openspec-cli-lifecycle.mjs, tests/delivery-runtime-setup.mjs, tests/agent-setup.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md
 scope_specs: openspec-integration
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Change Brief: Upgrade OpenSpec 2.3.0 Prerequisites and Lifecycle Actions Compatibility
