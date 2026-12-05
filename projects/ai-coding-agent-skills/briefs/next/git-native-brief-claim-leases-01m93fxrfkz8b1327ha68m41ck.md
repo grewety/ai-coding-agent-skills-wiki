@@ -106,3 +106,4 @@ Give cooperating operators on different machines a claim mechanism the Git host 
 
 - Consolidates and supersedes `protected-claims-ledger-branch-01m93nt4n0ge09d954je3msb1t` (deleted via delete-on-supersede; preserved in Git history).
 - Incorporates three independent reviews: `claude` `claude-opus-5-5` (sealed tool-free packet), `codex` `gpt-6.2-astra` (read-only, repo-verified), and `agy` `gemini-4-hydrogen-high` (read-only, repo-verified), plus a hosted probe transcript on github.com.
+- **Verification record:** [[2026-12-05-claim-lease-verification-record]] holds the full probe transcripts (non-branch refs unprotectable; live protected-ledger results), the three review verdicts and finding counts, and the verified repository facts with `file:line` citations — read it before re-deriving any of them.
