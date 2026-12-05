@@ -5,16 +5,20 @@ project: ai-coding-agent-skills
 slug: delivery-speed-ci-and-review-reliability
 change_id: delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g
 github_issue: 198
-prs: none
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 60ee60d758161c39c60c502a04404af43828ac36
-next_action: Phase 2 implementation, gates, and candidate review
+prs: "208, 209"
+lane: shipped
+status: shipped
+stage: archiving
+worktree_head: d0239b6
+next_action: Merge archive PR #209 after 3-OS CI passes, retire worktree/worker, and brief-ship
 priority: 10
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-workflow.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-review.test.mjs, tests/low-touch-delivery.test.mjs, tests/review-direct.test.mjs, tests/agent-setup.test.mjs, tests/pr-watch.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 updated: 2026-12-05
+shipped_date: 2026-12-05
+shipped_commit: d27356a
+receipt_sha256: none
+summary: "Added cumulative review packet extensions, fixed token-mode brief-continue, stabilized cross-shell admission roots, added Windows Job Object shim discovery, enforced static agy command denial, and aligned pr-watch --repo."
 ---
 
 # Change Brief: Delivery Speed and Review Reliability Improvements
