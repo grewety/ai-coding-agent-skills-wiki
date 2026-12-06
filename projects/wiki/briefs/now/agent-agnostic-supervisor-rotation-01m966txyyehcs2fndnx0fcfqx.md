@@ -5,7 +5,7 @@ project: wiki
 slug: agent-agnostic-supervisor-rotation
 change_id: agent-agnostic-supervisor-rotation-01m966txyyehcs2fndnx0fcfqx
 github_issue: null
-lane: next
+lane: now
 status: brief
 priority: 40
 depends_on: none
