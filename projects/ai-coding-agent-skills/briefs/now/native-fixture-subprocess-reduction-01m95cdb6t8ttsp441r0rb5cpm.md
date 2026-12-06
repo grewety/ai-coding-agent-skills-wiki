@@ -9,10 +9,10 @@ lane: now
 status: in-progress
 stage: proposing
 worktree_head: fad6d97
-next_action: Wave 6A Phase 1 proposing in Codex Driver (Orca)
+next_action: Wave 6A Phase 1 revision under operator E1 scope expansion (adding production Git-inspection batching in openspec-delivery/scripts/)
 priority: 10
 depends_on: none
-scope_paths: tests/item55-pr-fix-lineage.test.mjs, tests/protected-finish.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/delivery-runtime-setup.mjs, tests/review-direct.test.mjs, tests/review-direct-fixture.mjs, tests/git-fixture-template.mjs
+scope_paths: skills/software-development/openspec-delivery/scripts/, tests/item55-pr-fix-lineage.test.mjs, tests/protected-finish.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/delivery-runtime-setup.mjs, tests/review-direct.test.mjs, tests/review-direct-fixture.mjs, tests/git-fixture-template.mjs
 scope_specs: native-delivery-portability
 updated: 2026-12-06
 ---
@@ -21,12 +21,18 @@ updated: 2026-12-06
 
 ## Goal
 
-Reduce per-fixture subprocess spawns on the native runners by calling
-already-exported functions in process, while keeping real-process CLI smoke
-coverage for every packaged entrypoint.
+Reduce per-fixture and verification subprocess spawns on the native runners —
+both by eliminating redundant per-file/per-commit `git` subprocess loops in
+production verification scripts under
+`skills/software-development/openspec-delivery/scripts/` (9,277 of 9,342
+observed Git launches in the heaviest Windows fixture — operator Decision Card
+**E1**, 2026-12-06) and by calling already-exported functions in process in the
+heaviest native test suites — while keeping real-process CLI smoke coverage for
+every packaged entrypoint and identical cryptographic/custody verification.
 
 ## Scope
 
+- `skills/software-development/openspec-delivery/scripts/` — batch redundant per-file/per-commit `git` subprocess launches (e.g., via `git ls-tree`, `git cat-file --batch`, `git rev-list`, single-pass status/diff queries) with zero weakening of custody, exact-head, symlink, or forged-gate verification.
 - Fixture setup and the heaviest native suites (`item55-pr-fix-lineage`, `protected-finish`, `delivery-runtime`, `review-direct`) plus their tests.
 - Retained positive and negative real-process CLI assertions for each packaged entrypoint.
 - Baseline and candidate macOS and Windows timings on the same runner class.
