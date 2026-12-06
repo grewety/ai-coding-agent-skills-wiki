@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: shared-agents-skills-single-install
 change_id: shared-agents-skills-single-install-01m95hkf38m7mrt910702mp5rx
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/259
-prs: none
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/261
 lane: now
 status: in-progress
-stage: implementing
-next_action: Phase 2 local implementation in w10a-259 (frozen plan a6121796)
-worktree_head: a61217967f9c200ce34dd72e9c96478b40d465b5
+stage: pr-open
+next_action: Monitoring PR #261 CI/Aikido checks at 1367da6d
+worktree_head: 1367da6d958025b985c18ff7167443ce9abfd68f
 priority: 10
 depends_on: none
 scope_paths: scripts/install-local-skills.mjs, scripts/AGENTS.md, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-installation.md, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/documentation.test.mjs
