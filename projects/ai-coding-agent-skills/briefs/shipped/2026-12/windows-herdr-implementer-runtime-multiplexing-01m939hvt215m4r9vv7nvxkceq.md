@@ -6,8 +6,8 @@ slug: windows-herdr-implementer-runtime-multiplexing
 change_id: windows-herdr-implementer-runtime-multiplexing-01m939hvt215m4r9vv7nvxkceq
 github_issue: 229
 prs: none
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: proposing
 worktree_head: e3fbe52
 next_action: Wave 5A dispatched in parallel with Wave 5B (#230) on Orca; Phase 1 proposal, frozen plan, and claude-opus-5-5 charter review in flight
@@ -16,6 +16,10 @@ depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, docs/worker-runtime.md, docs/delivery-operations.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/herdr-pane-state.test.mjs, tests/herdr-lifecycle-watch.test.mjs, tests/implementer-runtime.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-integration
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: bc1ffcc
+receipt_sha256: none
+summary: "Shipped Windows Herdr Core Multiplexer Support for Implementer Runtime (#229) via PR #234 (a4259e9) and Archive PR #235 (bc1ffcc); passed full 3-OS CI + Aikido."
 ---
 
 # Change Brief: Windows Herdr Core Multiplexer Support for Implementer Runtime
