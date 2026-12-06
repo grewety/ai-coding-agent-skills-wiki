@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-docs-and-archive-fast-path
 change_id: ci-docs-and-archive-fast-path-01m95pv34eg36ch8dkx71zttwt
-github_issue: null
-lane: next
-status: brief
+github_issue: 242
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: ef45fb3
+next_action: Wave 7A Phase 1 proposal and charter-v1 readiness review (merge first so Wave 7B archive PR uses fast path)
 priority: 10
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, tests/ci-supply-chain.test.mjs
