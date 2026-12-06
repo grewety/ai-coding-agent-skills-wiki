@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: fix-supervisor-state-read-order-race
 change_id: fix-supervisor-state-read-order-race-01m96d6r3qywp9yyyms4kz09bw
 github_issue: null
-lane: later
+lane: next
 status: brief
 priority: 12
 depends_on: none
