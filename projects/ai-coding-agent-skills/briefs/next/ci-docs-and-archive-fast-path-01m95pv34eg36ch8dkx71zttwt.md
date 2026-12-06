@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-docs-and-archive-fast-path
 change_id: ci-docs-and-archive-fast-path-01m95pv34eg36ch8dkx71zttwt
 github_issue: null
-lane: later
+lane: next
 status: brief
-priority: 9
+priority: 10
 depends_on: windows-defender-process-exclusions-01m95cdb2me0nt916edxptjkr5
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, tests/ci-supply-chain.test.mjs
 scope_specs: ci-supply-chain
