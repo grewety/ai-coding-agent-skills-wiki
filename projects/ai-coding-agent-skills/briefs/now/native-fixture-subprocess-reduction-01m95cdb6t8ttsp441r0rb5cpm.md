@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: native-fixture-subprocess-reduction
 change_id: native-fixture-subprocess-reduction-01m95cdb6t8ttsp441r0rb5cpm
-github_issue: null
-lane: next
-status: brief
+github_issue: 237
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: fad6d97
+next_action: Wave 6A Phase 1 proposing in Codex Driver (Orca)
 priority: 10
 depends_on: none
 scope_paths: tests/item55-pr-fix-lineage.test.mjs, tests/protected-finish.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/delivery-runtime-setup.mjs, tests/review-direct.test.mjs, tests/review-direct-fixture.mjs, tests/git-fixture-template.mjs

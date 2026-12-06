@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: windows-defender-process-exclusions
 change_id: windows-defender-process-exclusions-01m95cdb2me0nt916edxptjkr5
-github_issue: null
-lane: next
-status: brief
+github_issue: 238
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: fad6d97
+next_action: Wave 6B Phase 1 proposing in Codex Driver (Orca)
 priority: 10
 depends_on: none
 scope_paths: .github/workflows/ci.yml, tests/ci-supply-chain.test.mjs
