@@ -9,8 +9,8 @@ lane: now
 status: in-progress
 stage: pr-open
 prs: [252]
-worktree_head: 686c6bb
-next_action: Monitor PR #252 3-OS CI + Aikido and verify hosted windows-latest selects RUNNER_TEMP with >=5% speedup (Task 2.1)
+worktree_head: c09d218
+next_action: Monitor PR #252 (c09d218, I1 pass) 3-OS CI + Aikido and verify hosted windows-latest RUNNER_TEMP selection & >=5% speedup (or drop honestly if rejected/no gain)
 priority: 10
 depends_on: none
 scope_paths: tests/test-shards.mjs, tests/native-test-scheduling.test.mjs
