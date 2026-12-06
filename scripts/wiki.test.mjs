@@ -1142,3 +1142,110 @@ test("wiki-check and doctor flag pitfalls budget overflow, untagged rules, and s
   assert.equal(warnDoc.checks.find((c) => c.name === "pitfalls")?.status, "warn");
   rmSync(root, { recursive: true, force: true });
 });
+
+test("brief-move and brief-ship restage moved destinations with zero unstaged RM diff", () => {
+  const root = vault();
+  const created = spawnSync(
+    process.execPath,
+    [wiki, "brief-new", "--root", root, "--project", "demo", "--slug", "restage-check", "--title", "Restage Check", "--lane", "now"],
+    { encoding: "utf8" },
+  );
+  assert.equal(created.status, 0, created.stderr);
+  const changeId = created.stdout.trim();
+  const nowRel = `projects/demo/briefs/now/${changeId}.md`;
+  const nextRel = `projects/demo/briefs/next/${changeId}.md`;
+  const shippedRel = `projects/demo/briefs/shipped/2026-12/${changeId}.md`;
+
+  run("git", ["add", "-A"], root);
+  run("git", ["commit", "-m", "commit initial brief"], root);
+
+  const moved = spawnSync(
+    process.execPath,
+    [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "next"],
+    { encoding: "utf8" },
+  );
+  assert.equal(moved.status, 0, moved.stderr);
+  assert.equal(run("git", ["diff", "--name-only"], root).trim(), "");
+  assert.equal(run("git", ["status", "--porcelain"], root).trimEnd(), `R  ${nowRel} -> ${nextRel}`);
+  run("git", ["commit", "-m", "move brief to next"], root);
+  assert.match(run("git", ["show", `HEAD:${nextRel}`], root), /^lane: next$/m);
+
+  const shipped = spawnSync(
+    process.execPath,
+    [wiki, "brief-ship", "--root", root, "--project", "demo", "--change-id", changeId, "--summary", "Shipped cleanly", "--commit", "abc1234", "--receipt", "none", "--date", "2026-12-06"],
+    { encoding: "utf8" },
+  );
+  assert.equal(shipped.status, 0, shipped.stderr);
+  assert.equal(run("git", ["diff", "--name-only"], root).trim(), "");
+  assert.equal(run("git", ["status", "--porcelain"], root).trimEnd(), `R  ${nextRel} -> ${shippedRel}`);
+  run("git", ["commit", "-m", "ship brief"], root);
+  const shippedHead = run("git", ["show", `HEAD:${shippedRel}`], root);
+  assert.match(shippedHead, /^lane: shipped$/m);
+  assert.match(shippedHead, /^status: shipped$/m);
+  assert.match(shippedHead, /^summary: Shipped cleanly$/m);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test("reconcile treats wip/* linked worktrees as informational while failing on orphaned change/* or archive/* worktrees", () => {
+  const root = vault();
+  const repo = mkdtempSync(path.join(canonicalTmp(), "repo-wip-"));
+  const wipWt = mkdtempSync(path.join(canonicalTmp(), "wt-wip-"));
+  const changeWt = mkdtempSync(path.join(canonicalTmp(), "wt-chg-"));
+  const archiveWt = mkdtempSync(path.join(canonicalTmp(), "wt-arch-"));
+  rmSync(wipWt, { recursive: true, force: true });
+  rmSync(changeWt, { recursive: true, force: true });
+  rmSync(archiveWt, { recursive: true, force: true });
+
+  run("git", ["init"], repo);
+  run("git", ["config", "user.email", "t@example.com"], repo);
+  run("git", ["config", "user.name", "Test"], repo);
+  run("git", ["remote", "add", "origin", "https://github.com/example/widget.git"], repo);
+  writeReciprocal(repo, root, "demo", "example/widget");
+  writeFileSync(path.join(repo, "README.md"), "hello\n");
+  run("git", ["add", "README.md", ".gitignore"], repo);
+  run("git", ["commit", "-m", "init"], repo);
+
+  run("git", ["worktree", "add", "-b", "wip/ci-runner-pilot", wipWt], repo);
+  mkdirSync(path.join(root, "_meta"));
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/widget", repository_root: repo },
+  ]));
+  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/widget\n---\n\n# Demo\n");
+
+  // With briefs/now/ empty, a wip/* worktree passes reconcile cleanly as informational.
+  const emptyNowWip = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(emptyNowWip.status, 0, emptyNowWip.stderr || emptyNowWip.stdout);
+  assert.match(emptyNowWip.stdout, /non-brief worktree \(wip\): wip\/ci-runner-pilot/);
+  assert.match(emptyNowWip.stdout, /reconcile ok/);
+
+  // Adding an active brief + matching change/* worktree also passes alongside wip/*.
+  const idA = "wip-sibling-0123456789abcdefghjkmnpqrs";
+  run("git", ["worktree", "add", "-b", `change/${idA}`, changeWt], repo);
+  const shaA = run("git", ["rev-parse", "HEAD"], changeWt).trim();
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`),
+    `---\ntitle: Sibling\ntype: brief\nproject: demo\nslug: wip-sibling\nchange_id: ${idA}\ngithub_issue: 11\nprs: null\nworktree_head: ${shaA}\nlane: now\nstatus: active\nupdated: 2026-12-06\n---\n\n# Sibling\n`,
+  );
+  const activeWithWip = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(activeWithWip.status, 0, activeWithWip.stderr || activeWithWip.stdout);
+  assert.match(activeWithWip.stdout, /non-brief worktree \(wip\): wip\/ci-runner-pilot/);
+  assert.match(activeWithWip.stdout, /reconcile ok \(demo main [0-9a-f]{8}; active 1\)/);
+
+  // Orphaned archive/* worktree still fails reconcile with orphan_worktree.
+  run("git", ["worktree", "add", "-b", "archive/stale-closure", archiveWt], repo);
+  const orphanArchive = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(orphanArchive.status, 1);
+  assert.match(orphanArchive.stdout, /orphan_worktree.*archive\/stale-closure/);
+
+  // With briefs/now/ empty and an orphaned change/* worktree alongside wip/*, reconcile still fails.
+  rmSync(path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`));
+  run("git", ["worktree", "remove", "--force", archiveWt], repo);
+  const orphanChangeEmptyNow = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(orphanChangeEmptyNow.status, 1);
+  assert.match(orphanChangeEmptyNow.stdout, /Active Worktree present .* but briefs\/now\/ is empty/);
+
+  run("git", ["worktree", "remove", "--force", wipWt], repo);
+  run("git", ["worktree", "remove", "--force", changeWt], repo);
+  rmSync(root, { recursive: true, force: true });
+  rmSync(repo, { recursive: true, force: true });
+});

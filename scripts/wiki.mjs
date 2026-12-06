@@ -588,6 +588,11 @@ function updateAndMove(root, source, destination, original, updatedText, checkRe
   }});
   try {
     moveFile(root, source, destination, {source:staged,beforeAttempt:checkRevision});
+    const relTo = path.relative(root, destination);
+    if (git(root, ["ls-files", "--error-unmatch", "--", relTo], { allowFailure: true }).status === 0) {
+      checkRevision();
+      git(root, ["add", "--", relTo]);
+    }
   } catch (error) {
     try {
       atomicWrite(source, original.bytes, {beforeAttempt() { checkSource(staged); }});
@@ -1140,9 +1145,16 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   }
 
   const candidates = [...pool.values()];
+  const isNonBriefWip = (wt) =>
+    wt.linked && !wt.explicit && typeof wt.branch === "string" && wt.branch.startsWith("wip/") && wt.changeIds.length === 0;
+  const wipWorktrees = candidates.filter(isNonBriefWip);
+  const briefCandidates = candidates.filter((wt) => !isNonBriefWip(wt));
+  for (const wip of wipWorktrees) {
+    messages.push(`${project} non-brief worktree (wip): ${wip.branch} (${wip.flag} ${wip.head ?? "unborn HEAD"})`);
+  }
   if (active.length === 0) {
-    if (candidates.length > 0) {
-      const first = candidates[0];
+    if (briefCandidates.length > 0) {
+      const first = briefCandidates[0];
       drift = true;
       messages.push(`${project} worktree drift: Active Worktree present (${first.flag} ${first.head}) but briefs/now/ is empty`);
     }
@@ -1151,13 +1163,13 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
     const briefMatches = new Map();
     for (const item of active) {
       const changeId = item.data.change_id;
-      const matches = candidates.filter((wt) => worktreeMatchesBrief(wt, changeId));
+      const matches = briefCandidates.filter((wt) => worktreeMatchesBrief(wt, changeId));
       briefMatches.set(changeId, matches);
       for (const wt of matches) matchedPaths.add(wt.resolvedPath);
     }
 
     const unmatchedBriefs = active.filter((item) => (briefMatches.get(item.data.change_id)?.length ?? 0) === 0);
-    const unmatchedExplicit = candidates.filter((wt) => wt.explicit && !wt.changeIds.length && !matchedPaths.has(wt.resolvedPath));
+    const unmatchedExplicit = briefCandidates.filter((wt) => wt.explicit && !wt.changeIds.length && !matchedPaths.has(wt.resolvedPath));
     if (!scoped && unmatchedBriefs.length === 1 && unmatchedExplicit.length === 1) {
       const onlyBrief = unmatchedBriefs[0];
       const onlyWt = unmatchedExplicit[0];
@@ -1183,7 +1195,7 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
       }
     }
 
-    for (const orphan of candidates.filter((wt) => wt.linked && !matchedPaths.has(wt.resolvedPath))) {
+    for (const orphan of briefCandidates.filter((wt) => wt.linked && !matchedPaths.has(wt.resolvedPath))) {
       const label = orphan.branch || path.basename(orphan.path);
       drift = true;
       messages.push(`${project} worktree drift (orphan_worktree): linked worktree ${label} (${orphan.flag} ${orphan.head}) has no matching brief in briefs/now/`);
