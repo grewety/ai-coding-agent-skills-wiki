@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-06-w6",
+  "date": "2026-12-06",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-06-w6-verification.json",
+    "sha256": "3b1d390af839059e98db3fb3bff2e807c9806c525c9886b38d76b2db6fe17cf2"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-06-w6-friction.json",
+      "sha256": "5820a660119ceb9fcfa818ee3f9afb305a298a73da16822d1f6ca4db6f9bb3c4"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 2
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01m94acz00g30t4a7pyvsfd2k7",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w6-friction.json",
+        "sha256": "5820a660119ceb9fcfa818ee3f9afb305a298a73da16822d1f6ca4db6f9bb3c4"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-governance-observation-01m94acz00je6ksyt29h6586s6",
+      "slug": "wave-governance-observation",
+      "kind": "governance_observation",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w6-friction.json",
+        "sha256": "5820a660119ceb9fcfa818ee3f9afb305a298a73da16822d1f6ca4db6f9bb3c4"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the prospective governance change."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01m94acz00g30t4a7pyvsfd2k7",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w6-friction.json",
+        "sha256": "5820a660119ceb9fcfa818ee3f9afb305a298a73da16822d1f6ca4db6f9bb3c4"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  }
+}
