@@ -8,7 +8,7 @@ github_issue: null
 lane: next
 status: brief
 priority: 10
-depends_on: windows-defender-process-exclusions-01m95cdb2me0nt916edxptjkr5
+depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, tests/ci-supply-chain.test.mjs
 scope_specs: ci-supply-chain
 updated: 2026-12-06
