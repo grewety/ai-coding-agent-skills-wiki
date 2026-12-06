@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: pitfall-elimination-driver-adapters-and-worktree-hygiene
 change_id: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 github_issue: 223
-prs: none
+prs: "#225"
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 6414da0
-next_action: Phase 2 approved (zero-touch) on frozen 6414da0; implementing driver adapter/Orca/Herdr/worktree pitfall eliminations, full gates, Hermes parity, and exact-candidate review on claude-opus-5-5
+stage: pr-open
+worktree_head: 26e7deb
+next_action: PR #225 open at 26e7deb after passing Windows + WSL Linux npm test, strict OpenSpec, Hermes safe parity, 4 claude-opus-5-5 rounds, and independent agy static delta audit (PASS, 0 blocking); watching 3-OS CI + Aikido before squash-merge and archive PR
 priority: 10
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/herdr-selection.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

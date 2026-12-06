@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: pitfall-elimination-delivery-and-review-automation
 change_id: pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj
 github_issue: 222
-prs: none
+prs: "#224"
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 3f55226
-next_action: Phase 2 approved (zero-touch) on frozen 3f55226; implementing 6 delivery/review pitfall eliminations, full gates, Hermes parity, and exact-candidate review on claude-opus-5-5
+stage: pr-open
+worktree_head: 78d55ec
+next_action: PR #224 open at 78d55ec after passing Windows npm test, strict OpenSpec, Hermes/Opengrep parity, 5-packet claude-opus-5-5 review, and independent agy static delta re-audit (0 blocking); watching 3-OS CI + Aikido before squash-merge and archive PR
 priority: 10
 depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, scripts/check-skill-security.py, docs/claude-reviewer.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, tests/gate-capture.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
