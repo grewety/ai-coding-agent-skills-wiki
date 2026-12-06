@@ -12,7 +12,7 @@ priority: 10
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/herdr-selection.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Change Brief: Eliminate Driver Adapter, Orca/Herdr & Worktree Hygiene Pitfalls in Code
@@ -23,12 +23,13 @@ Move recurring Driver-dispatch, Orca/Herdr terminal lifecycle, Codex startup, an
 
 ## Pitfalls & Recap Friction Absorbed (Prune on Ship)
 
-Consolidates and engineers out historical pitfalls `#10`, `#13`, `#14`, `#16`, `#20`, `#21`, `#22`, `#37`, `#39`, `#40`, `#44`, `#46`, `#47`, `#50` plus Wave 1–2 `wave-cli-error` and `wave-shell-startup-race` friction:
+Consolidates and engineers out historical pitfalls `#10`, `#13`, `#14`, `#16`, `#20`, `#21`, `#22`, `#37`, `#39`, `#40`, `#44`, `#46`, `#47`, `#50` plus Wave 1–3 `wave-cli-error` (`wave-cli-error-01m94acz00kyky311tmg6fgbsd`) and `wave-shell-startup-race` friction:
 
 1. **Short-pointer dispatch & `--keep-open` terminal reuse (`orca-driver-adapter.mjs` & Herdr helpers):**
    - Automatically write long phase briefs to `$RECORDS_ROOT/changes/<change_id>/` and send only a single-line `<= 500`-char pointer (single-quoted, `$`-safe) so Codex/TUI bracketed paste never swallows Enter.
-   - Automatically omit creation-only flags (`--repo`, `--name`, `--agent`) when reusing a settled Orca `--keep-open` terminal on an existing linked worktree, and fail fast if a caller passes `--add-dir` pointing at an owner-private Windows config/records root.
+   - Automatically omit creation-only flags (`--repo`, `--name`, `--agent`) when reusing a settled Orca `--keep-open` terminal on an existing linked worktree, encode exact `orca orchestration reply --id <msg_id> --run <run_id> --body` vs `orca orchestration send --run <run_id> --to <term_handle> --dispatch-id <ctx_id> --subject --body` command builders (eliminating Wave 3 Orca flag mismatch retries), and fail fast if a caller passes `--add-dir` pointing at an owner-private Windows config/records root.
    - Inject `-c check_for_update_on_startup=false` by default on Codex Driver launches so startup update modals never hijack the first prompt.
+   - Use descriptor-based `openSync(..., O_NOFOLLOW)` + `fstatSync` + `readSync`/`writeSync` on any dynamic file I/O in `release-train-supervisor` scripts (eliminating Aikido SAST file-inclusion findings observed in Wave 3 `#217`).
 2. **Deterministic teardown & worktree cleanup:**
    - Provide a single idempotent retire helper that executes `orca orchestration worker-stop --dispatch <id>` + `orca terminal close --terminal <h>` followed by `orca worktree rm --worktree "path:<wt>" --json` (removing worktrees cleanly from both Orca Desktop and Git, falling back to `git worktree remove` on non-Orca hosts; or `hc kill` + `hc rm` on Herdr Core), preventing Windows PTY `Permission denied` and stale Orca sidebar entries, and uses safe quarantine moves rather than ad-hoc `rm -rf`.
 3. **Shift-left SAST, `pr-watch --settle-all`, and verified-email squash merges:**

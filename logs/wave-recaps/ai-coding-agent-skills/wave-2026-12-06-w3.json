@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-06-w3",
+  "date": "2026-12-06",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-06-w3-verification.json",
+    "sha256": "cccd487e8588b2acfdbee4b56170443586a97aba280670e955392d4b103be2a9"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-06-w3-friction.json",
+      "sha256": "e931c6647a1cd74d0394e03bb424ff9d9f3af893388b464c8d06469fcbc2b17d"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 2,
+      "schema_error": 2,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 2,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m94acz00kyky311tmg6fgbsd",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w3-friction.json",
+        "sha256": "e931c6647a1cd74d0394e03bb424ff9d9f3af893388b464c8d06469fcbc2b17d"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-schema-error-01m94acz000xycg34re1evgac1",
+      "slug": "wave-schema-error",
+      "kind": "schema_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w3-friction.json",
+        "sha256": "e931c6647a1cd74d0394e03bb424ff9d9f3af893388b464c8d06469fcbc2b17d"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Add a targeted fixture for the schema error."
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m94acz001ekcmhan30k12na1",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w3-friction.json",
+        "sha256": "e931c6647a1cd74d0394e03bb424ff9d9f3af893388b464c8d06469fcbc2b17d"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m94acz00kyky311tmg6fgbsd",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w3-friction.json",
+        "sha256": "e931c6647a1cd74d0394e03bb424ff9d9f3af893388b464c8d06469fcbc2b17d"
+      }
+    },
+    {
+      "change_id": "wave-schema-error-01m94acz000xycg34re1evgac1",
+      "kind": "schema_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w3-friction.json",
+        "sha256": "e931c6647a1cd74d0394e03bb424ff9d9f3af893388b464c8d06469fcbc2b17d"
+      }
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m94acz001ekcmhan30k12na1",
+      "kind": "headroom_near_miss",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w3-friction.json",
+        "sha256": "e931c6647a1cd74d0394e03bb424ff9d9f3af893388b464c8d06469fcbc2b17d"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 12,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [
+      "legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9"
+    ],
+    "needs_pruning": true
+  }
+}

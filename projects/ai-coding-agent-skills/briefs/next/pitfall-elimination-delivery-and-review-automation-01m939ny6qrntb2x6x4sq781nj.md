@@ -12,7 +12,7 @@ priority: 10
 depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, scripts/check-skill-security.py, docs/claude-reviewer.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, tests/gate-capture.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-integration
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Change Brief: Eliminate Delivery & Direct-CLI Review Pitfalls in Code
@@ -23,13 +23,14 @@ Convert recurring operational pitfalls and Wave 1–2 `wave-recap` friction (`sc
 
 ## Pitfalls & Recap Friction Absorbed (Prune on Ship)
 
-Consolidates and engineers out historical pitfalls `#1`, `#3`, `#15`, `#24`, `#25`, `#29`, `#34`, `#41`, `#42`, `#43`, `#48`, `#49`, `#51` plus Wave 1–2 `wave-schema-error`, `wave-cli-error`, and `wave-headroom-near-miss` stubs:
+Consolidates and engineers out historical pitfalls `#1`, `#3`, `#15`, `#24`, `#25`, `#29`, `#34`, `#41`, `#42`, `#43`, `#48`, `#49`, `#51` plus Wave 1–3 `wave-schema-error` (`wave-schema-error-01m94acz000xycg34re1evgac1`), `wave-cli-error`, and `wave-headroom-near-miss` (`wave-headroom-near-miss-01m94acz001ekcmhan30k12na1`) stubs:
 
 1. **Auto-scaffolded review admission & cost control (`review-candidate.mjs --prepare`):**
    - Automatically generate schema-valid `admission.json` and `cost-control.json` from `host.json` + repository `AGENTS.md` integrated token caps (`maxTotalTokens`, `maxRounds`, `maxPackets`), eliminating hand-authored admission schema retries and `headroom_near_miss` surprises.
    - Default `review-candidate.mjs --prepare` to detached verification workspace creation (`--auto-detached-workspace` by default) and always pass `--no-optional-locks` on internal read-only `git status` probes so `contentSha256` never drifts mid-review.
-2. **Default `charter-v1` sandbox boundary & automatic `maxPackets` sizing:**
-   - Automatically include `"Read-only sandbox cannot execute shell commands or rehash external files"` in generated `charter-v1` approach-review charters, and compute minimum required `maxPackets` headroom from candidate diff size before opening a multi-round ledger.
+2. **Default `charter-v1` sandbox boundary, `maxPackets` sizing, & `host-path-redaction` accuracy:**
+   - Automatically include `"Read-only sandbox cannot execute shell commands or rehash external files"` in generated `charter-v1` approach-review charters, and compute minimum required `maxPackets` headroom from candidate diff size (avoiding `19/20` ledger exhaustion observed in Wave 3 `#216`) before opening a multi-round ledger.
+   - Ensure `host-path-redaction` in `review-inputs.mjs` distinguishes tracked synthetic test-fixture strings from real operator host paths so multi-packet candidate exports do not false-fail on Windows test diffs (observed in Wave 3 `#216` Packet 5).
 3. **Post-archive spec frontmatter guard (`openspec archive` helper / `delivery-cli.mjs`):**
    - Automatically verify and inject required YAML frontmatter (`title`, `status`, `version`, `updated`) on newly created `openspec/specs/<capability>/spec.md` files during archive/closeout so `npm run validate:openspec -- --require-issue` never fails on fresh capability specs.
 4. **Repository-relative `gate-capture.mjs` & automatic Hermes `skills-guard` baseline parity:**
