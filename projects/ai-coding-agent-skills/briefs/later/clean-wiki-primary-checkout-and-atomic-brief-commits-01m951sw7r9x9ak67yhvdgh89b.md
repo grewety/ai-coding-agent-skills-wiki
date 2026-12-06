@@ -37,9 +37,10 @@ Consolidates Wave 4 `wave-recap` findings (`wave-governance-observation-01m94acz
 2. **Separate high-churn runtime telemetry from tracked Git briefs (`$RECORDS_ROOT` + live `reconcile`):**
    - Keep tracked `briefs/now/<change_id>.md` mutations restricted to **durable lifecycle transitions** (claiming into `now/` with `github_issue` bound, lane moves, and `brief-ship` — typically 2 Git touches per change instead of 8–10).
    - Store high-frequency ephemeral telemetry (`worktree_head`, intermediate PR pushes, CI check progress, active Orca/Herdr run handles, `next_action` progress notes) in private untracked `$RECORDS_ROOT/changes/<change_id>/runtime-state.json` (written via descriptor-confined atomic `record-io.mjs`), and surface it in `node scripts/wiki.mjs view` and `reconcile --online` alongside live Git/GitHub state without dirtying tracked wiki files.
-3. **Clean-primary / linked-worktree wiki workflow (`wiki-delivery-sync` & `release-train-supervisor` docs + preflight):**
+3. **Clean-primary / linked-worktree wiki workflow & fail-closed wave-startup guard (`wiki-delivery-sync` & `release-train-supervisor` docs + preflight):**
    - Document and support running parallel wiki mutations in a linked Git worktree of the wiki repo (leaving the primary wiki checkout permanently clean as a `main` mirror, matching the target-repository model).
    - Ensure `wiki.mjs doctor` and `reconcile` recognize linked wiki worktrees cleanly (using `git rev-parse --git-common-dir` / `--show-toplevel`) without false-failing on `extensions.worktreeConfig` or reciprocal pointer checks.
+   - Add a fail-closed clean-primary-checkout preflight to `wiki.mjs reconcile` and `wiki.mjs wave-plan` that verifies `git status --porcelain` is empty in **both** the target product repository's primary `main` checkout and the operational wiki's primary checkout (and flags stale/orphaned worktrees) before allowing a new wave to claim or dispatch.
 
 ## Hard Invariants
 
@@ -59,3 +60,4 @@ Consolidates Wave 4 `wave-recap` findings (`wave-governance-observation-01m94acz
 - `wiki.mjs brief-new`, `brief-move`, `brief-ship`, and `log-new` support atomic `--commit` (`git commit --only`) with deterministic cross-OS tests proving unrelated dirty files are never swept and the checkout is clean immediately after each transition.
 - Ephemeral runtime progress (`worktree_head`, CI/PR status, active run handles) writes to private `$RECORDS_ROOT/changes/<change_id>/runtime-state.json` and merges cleanly into `wiki.mjs view` / `reconcile`, reducing tracked wiki edits to durable lane transitions only.
 - Linked Git worktrees of the wiki repo pass `wiki.mjs doctor`, `wiki.mjs reconcile`, and `wiki-check.mjs --strict`, enabling parallel wiki work with zero dirty-primary collisions.
+- `wiki.mjs reconcile` and `wiki.mjs wave-plan` fail closed with an actionable diagnostic whenever either the product primary `main` checkout or the wiki primary checkout has uncommitted or untracked changes before a wave starts.
