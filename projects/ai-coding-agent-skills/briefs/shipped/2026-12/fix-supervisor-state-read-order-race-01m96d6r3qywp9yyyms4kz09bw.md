@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: fix-supervisor-state-read-order-race
 change_id: fix-supervisor-state-read-order-race-01m96d6r3qywp9yyyms4kz09bw
 github_issue: 253
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: proposing
-prs: none
+prs: "255, 256"
 worktree_head: 5cfed04
 next_action: Wave 9A Phase 1 planning + charter-v1 review in Orca worktree change/fix-supervisor-state-read-order-race-01m96d6r3qywp9yyyms4kz09bw
 priority: 12
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-supervisor.mjs, tests/implementer-runtime.test.mjs
 scope_specs: exclusive-worker-runtime
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: 08b4f63
+receipt_sha256: none
+summary: "Read all seven supervisor state files sequentially in reverse causal order in implementer-supervisor.mjs, add deterministic regression coverage, and bump autonomous-implementation-review 0.37.5 / autonomous-orchestration 1.27.6"
 ---
 
 # Change Brief: Fix Reverse-Causal Read Race in `implementer-supervisor.mjs` `supervisorState()`
