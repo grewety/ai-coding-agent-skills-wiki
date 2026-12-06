@@ -1343,6 +1343,11 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
       "",
     ].join("\n"),
   );
+  const futureMs = Date.now() + 2 * 3600_000;
+  const plusOne = new Date(futureMs + 3600_000).toISOString().replace("Z", "+01:00");
+  const expectedUtc = new Date(futureMs).toISOString();
+  const pastIso = new Date(Date.now() - 60_000).toISOString();
+
   const emitted = spawnSync(
     process.execPath,
     [
@@ -1355,10 +1360,20 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
       "--emit-rotation",
       "--handover-file",
       "waves/wave9/handover.md",
+      "--rotation-file",
+      "waves/wave9/rotation-prompt.md",
       "--deadline",
-      "2026-12-07T09:47+01:00",
+      plusOne,
       "--waves-remaining",
       "2",
+      "--max-wall-hours",
+      "12",
+      "--auto-promote",
+      "true",
+      "--hold",
+      "Hold A",
+      "--hold",
+      "Hold B",
       "--pause-file",
       "state/wave-train.pause",
     ],
@@ -1366,10 +1381,46 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
   );
   assert.equal(emitted.status, 0, emitted.stderr);
   assert.match(emitted.stdout, /Act as Zero-Touch Wave-Train Supervisor for demo/);
+  assert.match(emitted.stdout, /waves\/wave9\/rotation-prompt\.md/);
   assert.match(emitted.stdout, /waves\/wave9\/handover\.md/);
-  assert.match(emitted.stdout, /deadline 2026-12-07T09:47\+01:00; waves remaining 2/);
+  assert.ok(emitted.stdout.includes(`deadline ${expectedUtc}; waves_remaining 2; max_wall_hours 12; auto_promote true; holds: Hold A | Hold B.`));
   assert.match(emitted.stdout, /state\/wave-train\.pause/);
   assert.match(emitted.stdout, new RegExp(changeId));
+
+  const pointerOut = spawnSync(
+    process.execPath,
+    [
+      wiki,
+      "wave-plan",
+      "--root",
+      root,
+      "--project",
+      "demo",
+      "--emit-rotation",
+      "--pointer",
+      "--handover-file",
+      "waves/wave9/handover.md",
+      "--rotation-file",
+      "waves/wave9/rotation-prompt.md",
+      "--deadline",
+      plusOne,
+      "--waves-remaining",
+      "2",
+      "--max-wall-hours",
+      "12",
+      "--auto-promote",
+      "true",
+      "--pause-file",
+      "state/wave-train.pause",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(pointerOut.status, 0, pointerOut.stderr);
+  const pointerLine = pointerOut.stdout.trimEnd();
+  assert.ok(pointerLine.length <= 500, `expected <= 500 chars, got ${pointerLine.length}`);
+  assert.ok(!pointerLine.includes("\n"), "pointer output must be single-line");
+  assert.match(pointerLine, /waves\/wave9\/rotation-prompt\.md/);
+  assert.match(pointerLine, /waves\/wave9\/handover\.md/);
 
   const asJson = spawnSync(
     process.execPath,
@@ -1383,19 +1434,46 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
 
   const badFlag = spawnSync(
     process.execPath,
-    [wiki, "wave-plan", "--root", root, "--project", "demo", "--deadline", "2026-12-07T09:47+01:00"],
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--deadline", expectedUtc],
     { encoding: "utf8" },
   );
   assert.equal(badFlag.status, 1);
   assert.match(badFlag.stderr, /require --emit-rotation/);
 
-  const badWaves = spawnSync(
+  const badPointerFlag = spawnSync(
     process.execPath,
-    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--waves-remaining=-1"],
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--pointer"],
     { encoding: "utf8" },
   );
-  assert.equal(badWaves.status, 1);
-  assert.match(badWaves.stderr, /non-negative integer/);
+  assert.equal(badPointerFlag.status, 1);
+  assert.match(badPointerFlag.stderr, /require --emit-rotation/);
+
+  for (const badWave of ["0", "-1"]) {
+    const badWaves = spawnSync(
+      process.execPath,
+      [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", `--waves-remaining=${badWave}`],
+      { encoding: "utf8" },
+    );
+    assert.equal(badWaves.status, 1);
+    assert.match(badWaves.stderr, /positive integer/);
+  }
+
+  const expiredDeadline = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--deadline", pastIso],
+    { encoding: "utf8" },
+  );
+  assert.equal(expiredDeadline.status, 1);
+  assert.match(expiredDeadline.stderr, /already expired/);
+
+  const badControl = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--hold", "ok\n# injected"],
+    { encoding: "utf8" },
+  );
+  assert.equal(badControl.status, 1);
+  assert.match(badControl.stderr, /control characters or newlines/);
+
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });

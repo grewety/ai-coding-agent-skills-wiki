@@ -9,7 +9,7 @@ lane: now
 status: brief
 priority: 40
 depends_on: none
-scope_paths: runbooks/supervisor-dispatch.md, runbooks/adapters/README.md, runbooks/adapters/antigravity.md, runbooks/adapters/orca.md, runbooks/adapters/codex.md, scripts/wiki.mjs
+scope_paths: runbooks/supervisor-dispatch.md, runbooks/adapters/README.md, runbooks/adapters/antigravity.md, runbooks/adapters/orca.md, runbooks/adapters/codex.md, scripts/wiki.mjs, scripts/wiki-wave.mjs, scripts/wiki.test.mjs
 updated: 2026-12-06
 ---
 

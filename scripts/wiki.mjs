@@ -177,12 +177,13 @@ Example:
   node scripts/wiki.mjs overlap-check --project ai-coding-agent-skills brief-a-01... brief-b-01...`,
 
   "wave-plan": `Usage:
-  node scripts/wiki.mjs wave-plan [--project <name>] [--max-drivers <n>] [--readiness-lint] [--json] [--emit-prompt | --emit-handover | --emit-rotation] [--handover-file <path>] [--deadline <iso>] [--waves-remaining <n>] [--pause-file <path>] [--root <dir>]
+  node scripts/wiki.mjs wave-plan [--project <name>] [--max-drivers <n>] [--readiness-lint] [--json] [--emit-prompt | --emit-handover | --emit-rotation] [--handover-file <path>] [--rotation-file <path>] [--deadline <iso>] [--waves-remaining <n>] [--max-wall-hours <n>] [--auto-promote <true|false>] [--hold <text>] [--pause-file <path>] [--pointer] [--root <dir>]
 
 Plan from open next briefs. The default driver limit is 3. Use --emit-prompt
 for an advisory Decision Card, or combine it with --json to include the card
 in the JSON result. Use --emit-handover for compact advisory JSON. Use
---emit-rotation to emit a deterministic 0%-context successor handover prompt.
+--emit-rotation to emit a deterministic 0%-context successor handover prompt
+(add --pointer for a single-line <= 500-char terminal launcher pointer).
 Provide --project, --evidence-root and --wave-record to include audited
 friction hints. Planning performs no writes or launches.`,
 
@@ -242,8 +243,13 @@ function main() {
         "emit-handover": { type: "boolean" },
         "emit-rotation": { type: "boolean", default: false },
         "handover-file": { type: "string" },
+        "rotation-file": { type: "string" },
+        pointer: { type: "boolean", default: false },
         deadline: { type: "string" },
         "waves-remaining": { type: "string" },
+        "max-wall-hours": { type: "string" },
+        "auto-promote": { type: "string" },
+        hold: { type: "string", multiple: true },
         "pause-file": { type: "string" },
         "evidence-root": { type: "string" },
         "wave-record": { type: "string" },
@@ -267,7 +273,8 @@ function main() {
   const optionNames = tokens.filter(({ kind }) => kind === "option").map(({ name }) => name);
   const waveOption = optionNames.find((name) => [
     "max-drivers", "emit-prompt", "emit-handover", "emit-rotation",
-    "handover-file", "deadline", "waves-remaining", "pause-file",
+    "handover-file", "rotation-file", "pointer", "deadline",
+    "waves-remaining", "max-wall-hours", "auto-promote", "hold", "pause-file",
   ].includes(name));
   if (waveOption && command !== "wave-plan") {
     console.error(`--${waveOption} is only supported by wave-plan.`);
@@ -399,7 +406,8 @@ function main() {
       if (positionals.length !== 1) throw new Error("wave-plan takes no positional arguments. Use --help for usage.");
       const supported = new Set([
         "project", "root", "max-drivers", "json", "emit-prompt", "emit-handover", "emit-rotation",
-        "handover-file", "deadline", "waves-remaining", "pause-file",
+        "handover-file", "rotation-file", "pointer", "deadline", "waves-remaining",
+        "max-wall-hours", "auto-promote", "hold", "pause-file",
         "wave-record", "evidence-root", "readiness-lint",
       ]);
       if (optionNames.some((name) => !supported.has(name))) {
@@ -409,8 +417,12 @@ function main() {
       if (emitFlags.length > 1) {
         throw new Error("Select at most one of --emit-handover, --emit-prompt, and --emit-rotation.");
       }
-      if (["handover-file", "deadline", "waves-remaining", "pause-file"].some((name) => values[name] !== undefined) && !values["emit-rotation"]) {
-        throw new Error("--handover-file, --deadline, --waves-remaining, and --pause-file require --emit-rotation.");
+      const rotationOnlyFlags = [
+        "handover-file", "rotation-file", "pointer", "deadline",
+        "waves-remaining", "max-wall-hours", "auto-promote", "hold", "pause-file",
+      ];
+      if (rotationOnlyFlags.some((name) => optionNames.includes(name)) && !values["emit-rotation"]) {
+        throw new Error("Rotation flags (--handover-file, --rotation-file, --pointer, --deadline, --waves-remaining, --max-wall-hours, --auto-promote, --hold, --pause-file) require --emit-rotation.");
       }
       const result = planWave(root, { project: values.project, maxDrivers: values["max-drivers"], readinessLint: values["readiness-lint"] });
       if (values["emit-handover"]) {
@@ -421,19 +433,77 @@ function main() {
         return;
       }
       if (values["emit-rotation"]) {
-        if (values["waves-remaining"] !== undefined && !/^(?:0|[1-9]\d*)$/.test(values["waves-remaining"])) {
-          throw new Error("Expected --waves-remaining to be a non-negative integer.");
+        const cleanRotationString = (value, flag, maxLength = Infinity) => {
+          if (value === undefined) return undefined;
+          for (let i = 0; i < value.length; i += 1) {
+            const code = value.charCodeAt(i);
+            if (code < 0x20 || code === 0x7f) {
+              throw new Error(`Expected ${flag} not to contain ASCII control characters or newlines.`);
+            }
+          }
+          if (!value.trim()) throw new Error(`Expected ${flag} not to be empty.`);
+          if (value.length > maxLength) throw new Error(`Expected ${flag} to be <= ${maxLength} characters.`);
+          return value;
+        };
+        const cleanProject = cleanRotationString(values.project, "--project");
+        const cleanHandoverFile = cleanRotationString(values["handover-file"], "--handover-file");
+        const cleanRotationFile = cleanRotationString(values["rotation-file"], "--rotation-file");
+        const cleanPauseFile = cleanRotationString(values["pause-file"], "--pause-file");
+        const rawDeadline = cleanRotationString(values.deadline, "--deadline");
+        const cleanMaxWallHours = cleanRotationString(values["max-wall-hours"], "--max-wall-hours");
+        const cleanAutoPromote = cleanRotationString(values["auto-promote"], "--auto-promote");
+        const cleanHolds = (values.hold ?? []).map((item) => cleanRotationString(item, "--hold", 240));
+        if (values["waves-remaining"] !== undefined && !/^[1-9]\d*$/.test(values["waves-remaining"])) {
+          throw new Error("Expected --waves-remaining to be a positive integer (>= 1); halt wave train when waves_remaining reaches 0.");
+        }
+        let normalizedDeadline;
+        if (rawDeadline !== undefined) {
+          const isoPattern = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(?:Z|([+-])(\d{2}):?(\d{2}))$/;
+          const match = rawDeadline.match(isoPattern);
+          if (!match || !validCalendarDate(match[1])) {
+            throw new Error("Expected --deadline to be a valid ISO-8601 timestamp with timezone offset or Z.");
+          }
+          const hour = Number(match[2]);
+          const minute = Number(match[3]);
+          const second = match[4] ? Number(match[4]) : 0;
+          const tzHour = match[6] ? Number(match[6]) : 0;
+          const tzMinute = match[7] ? Number(match[7]) : 0;
+          if (hour > 23 || minute > 59 || second > 59 || tzHour > 23 || tzMinute > 59) {
+            throw new Error("Expected --deadline to have valid ISO-8601 time components.");
+          }
+          const deadlineMs = Date.parse(rawDeadline);
+          if (!Number.isFinite(deadlineMs)) {
+            throw new Error("Expected --deadline to be a valid ISO-8601 timestamp.");
+          }
+          if (deadlineMs <= Date.now()) {
+            throw new Error("Expected --deadline to be in the future; deadline already expired (halt wave train).");
+          }
+          normalizedDeadline = new Date(deadlineMs).toISOString();
+        }
+        if (
+          cleanMaxWallHours !== undefined
+          && (!/^(?:0?\.\d+|[1-9]\d*(?:\.\d+)?)$/.test(cleanMaxWallHours) || !Number.isFinite(Number(cleanMaxWallHours)) || Number(cleanMaxWallHours) <= 0)
+        ) {
+          throw new Error("Expected --max-wall-hours to be a positive number.");
+        }
+        if (cleanAutoPromote !== undefined && !["true", "false"].includes(cleanAutoPromote)) {
+          throw new Error('Expected --auto-promote to be "true" or "false".');
         }
         const recap = evidenceOption && auditWave(root, {
           project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
         });
         const handover = waveHandover(result, recap);
         const rotationPrompt = renderRotationPrompt(handover, {
-          project: values.project,
-          handoverFile: values["handover-file"],
-          deadline: values.deadline,
+          project: cleanProject,
+          handoverFile: cleanHandoverFile,
+          rotationFile: cleanRotationFile,
+          pointer: values.pointer,
+          deadline: normalizedDeadline,
           wavesRemaining: values["waves-remaining"],
-          pauseFile: values["pause-file"],
+          maxWallHours: cleanMaxWallHours,
+          autoPromote: cleanAutoPromote,
+          holds: cleanHolds,
+          pauseFile: cleanPauseFile,
         });
         if (values.json) {
           console.log(JSON.stringify({ handover, rotation_prompt: rotationPrompt }, null, 2));

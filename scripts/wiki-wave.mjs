@@ -286,16 +286,33 @@ export function waveHandover(result, recap) {
 export function renderRotationPrompt(handover, options = {}) {
   const project = options.project ?? handover.project ?? "all-projects";
   const handoverFile = options.handoverFile ?? "<handover-file>";
+  const rotationFile = options.rotationFile ?? "<rotation-file>";
   const pauseFile = options.pauseFile ?? "<pause-file>";
   const deadline = options.deadline ?? "<deadline-iso>";
   const wavesRemaining = options.wavesRemaining ?? "<waves-remaining>";
+  const maxWallHours = options.maxWallHours ?? "<max-wall-hours>";
+  const autoPromote = options.autoPromote ?? "false";
+  const holds = Array.isArray(options.holds) ? options.holds.filter(Boolean) : [];
+  if (options.pointer) {
+    const pointerParts = [
+      `Supervise ${project} from ${rotationFile} (handover: ${handoverFile};`,
+      `deadline: ${deadline}; waves: ${wavesRemaining}; max_wall_h: ${maxWallHours};`,
+      `auto_promote: ${autoPromote}; pause: ${pauseFile}).`,
+    ];
+    const joined = pointerParts.join(" ");
+    if (joined.length <= 500) return joined;
+    const compact = `Supervise ${project} via ${rotationFile} (handover ${handoverFile}; deadline ${deadline}; waves ${wavesRemaining}; pause ${pauseFile}).`;
+    return compact.length <= 500
+      ? compact
+      : `Supervise ${project}: read ${rotationFile} & ${handoverFile}; pause check ${pauseFile}.`.slice(0, 500);
+  }
   const mode = handover.recommendation?.mode ?? "empty";
   const briefs = (handover.recommendation?.briefs ?? []).map((b) => `${b.project}/${b.changeId}`);
   const lines = [
     `Act as Zero-Touch Wave-Train Supervisor for ${project} per AGENTS.md (fresh 0%-context successor session).`,
     "1. Perform fresh-session startup per AGENTS.md (hot.md, _meta/voice.md, _meta/local.md, PROJECT.md/TRAIN.md, runbooks/supervisor-dispatch.md, matching runbooks/adapters/, and `node scripts/wiki.mjs reconcile --online`).",
-    `2. Read the complete advisory wave handover at ${handoverFile} and re-verify clean primary checkouts plus zero stray worktrees before claiming.`,
-    `3. Carried bounds (monotonic — NEVER reset): deadline ${deadline}; waves remaining ${wavesRemaining}. Check kill-switch pause file ${pauseFile} before every claim/dispatch (halt cleanly if present).`,
+    `2. Read the complete rotation prompt at ${rotationFile} and advisory wave handover at ${handoverFile}; re-verify clean primary checkouts plus zero stray worktrees before claiming.`,
+    `3. Carried bounds (monotonic — NEVER reset): deadline ${deadline}; waves_remaining ${wavesRemaining}; max_wall_hours ${maxWallHours}; auto_promote ${autoPromote}; holds: ${holds.length ? holds.join(" | ") : "none"}. Check kill-switch pause file ${pauseFile} before every claim/dispatch (halt cleanly if present).`,
     `4. Advisory wave recommendation (${mode}): ${briefs.length ? briefs.join(", ") : "none (inspect next/ and observations)"}. Run overlap-check and reconcile before launch.`,
     "5. At the next clean wave boundary, rotate to a fresh 0%-context successor session per runbooks/supervisor-dispatch.md (never self-inject /compact or retire before successor startup is verified).",
   ];
