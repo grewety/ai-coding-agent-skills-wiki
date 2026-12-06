@@ -7,9 +7,10 @@ change_id: native-scratch-fast-volume-01m95cdbahqp9ea1s0vxqzy3q2
 github_issue: 249
 lane: now
 status: in-progress
-stage: reviewed-ready
-worktree_head: c177a48
-next_action: Ready for sequenced rebase & single PR push immediately after Wave 8A PR #250 + archive merge (claude-opus-5-5 PASS 0 findings on c177a48)
+stage: pr-open
+prs: [252]
+worktree_head: 686c6bb
+next_action: Monitor PR #252 3-OS CI + Aikido and verify hosted windows-latest selects RUNNER_TEMP with >=5% speedup (Task 2.1)
 priority: 10
 depends_on: none
 scope_paths: tests/test-shards.mjs, tests/native-test-scheduling.test.mjs
