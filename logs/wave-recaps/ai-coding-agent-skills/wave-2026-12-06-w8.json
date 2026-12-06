@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-06-w8",
+  "date": "2026-12-06",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-06-w8-verification.json",
+    "sha256": "0151a0c587aee388535c1da39959606b32d116ea4d02eece6c848ec00e9de60f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-06-w8-friction.json",
+      "sha256": "59efe8d4cead5c0d4d58704c11d48ab73f7cc0f7d77389a2039e5076a191e543"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 1,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 1,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-shell-startup-race-01m94acz000sze2c9cgx1w7taz",
+      "slug": "wave-shell-startup-race",
+      "kind": "shell_startup_race",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w8-friction.json",
+        "sha256": "59efe8d4cead5c0d4d58704c11d48ab73f7cc0f7d77389a2039e5076a191e543"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify shell readiness before sending a request."
+    },
+    {
+      "change_id": "wave-ci-failure-01m94acz00bgzey791a2psznmj",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w8-friction.json",
+        "sha256": "59efe8d4cead5c0d4d58704c11d48ab73f7cc0f7d77389a2039e5076a191e543"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-security-finding-01m94acz00w36whcksyhapfjvx",
+      "slug": "wave-security-finding",
+      "kind": "security_finding",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w8-friction.json",
+        "sha256": "59efe8d4cead5c0d4d58704c11d48ab73f7cc0f7d77389a2039e5076a191e543"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded security finding."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-shell-startup-race-01m94acz000sze2c9cgx1w7taz",
+      "kind": "shell_startup_race",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w8-friction.json",
+        "sha256": "59efe8d4cead5c0d4d58704c11d48ab73f7cc0f7d77389a2039e5076a191e543"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  }
+}
