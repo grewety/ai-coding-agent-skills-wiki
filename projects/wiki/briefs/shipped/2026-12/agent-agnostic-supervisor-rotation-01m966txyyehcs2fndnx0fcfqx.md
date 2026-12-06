@@ -5,12 +5,16 @@ project: wiki
 slug: agent-agnostic-supervisor-rotation
 change_id: agent-agnostic-supervisor-rotation-01m966txyyehcs2fndnx0fcfqx
 github_issue: null
-lane: now
-status: brief
+lane: shipped
+status: shipped
 priority: 40
 depends_on: none
 scope_paths: runbooks/supervisor-dispatch.md, runbooks/adapters/README.md, runbooks/adapters/antigravity.md, runbooks/adapters/orca.md, runbooks/adapters/codex.md, scripts/wiki.mjs, scripts/wiki-wave.mjs, scripts/wiki.test.mjs
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: a38d54b
+receipt_sha256: none
+summary: "Add agent-agnostic successor rotation protocol, adapter rotation sections, and wave-plan --emit-rotation pointer helper; verified live at Wave 9->10 rotation"
 ---
 
 # Change Brief: Agent-Agnostic Supervisor Session Rotation & Per-Agent Adapters
