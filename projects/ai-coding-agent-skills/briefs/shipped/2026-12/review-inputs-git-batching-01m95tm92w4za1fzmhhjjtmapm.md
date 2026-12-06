@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: review-inputs-git-batching
 change_id: review-inputs-git-batching-01m95tm92w4za1fzmhhjjtmapm
 github_issue: 243
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [246]
+prs: "246, 247"
 worktree_head: 876b1b9
 next_action: Monitoring PR #246 (876b1b9, macOS core.precomposeunicode fix + claude-opus-5-5 PASS 0 findings) -> merge & fast-path archive (~24s!)
 priority: 10
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/review-direct.test.mjs, tests/review-git-safety.test.mjs, tests/review-incremental.test.mjs
 scope_specs: contained-independent-review
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: 27981b2
+receipt_sha256: dc738a0
+summary: "Shipped portable cat-file --batch and AsyncLocalStorage invocation-local immutable snapshots in autonomous-implementation-review (worker-handoff.mjs + review-inputs.mjs, 0.37.4 / autonomous-orchestration 1.27.5; PR #246 dc738a0, fast-path archive PR #247 27981b2 verified in 27s): cut forged-gate review-inputs.mjs Git launches 2,154 -> 672 (-68.8%), Direct-CLI 436 -> 127 (-70.9%), targeted Windows V8 coverage up across all 3 metrics, and hosted windows-latest hit a new record low of 16m18s (-37% vs pre-Wave 6 median)."
 ---
 
 # Change Brief: Batch Immutable Git Reads in autonomous-implementation-review (review-inputs.mjs)
