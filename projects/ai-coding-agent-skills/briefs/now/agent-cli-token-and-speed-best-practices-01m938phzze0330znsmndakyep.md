@@ -4,14 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: agent-cli-token-and-speed-best-practices
 change_id: agent-cli-token-and-speed-best-practices-01m938phzze0330znsmndakyep
-github_issue: null
-lane: next
-status: brief
+github_issue: 230
+prs: none
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: e3fbe52
+next_action: Wave 5B dispatched in parallel with Wave 5A (#229) on Orca; Phase 1 proposal, frozen plan, and claude-opus-5-5 charter review in flight
 priority: 8
 depends_on: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-operator-runbook.md, docs/claude-reviewer.md, AGENTS.md, README.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Change Brief: Agent-Specific Token Efficiency and Execution Speed Best Practices
