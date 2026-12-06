@@ -7,9 +7,10 @@ change_id: review-inputs-git-batching-01m95tm92w4za1fzmhhjjtmapm
 github_issue: 243
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 252f176
-next_action: Wave 7B Phase 2 implementing (charter-v1 PASS 0 findings) -> local Review-Before-Push claude-opus-5-5 -> PR
+stage: pr-open
+prs: [246]
+worktree_head: 3a58ddf
+next_action: Monitoring PR #246 (3-OS CI + Aikido) after local claude-opus-5-5 PASS (0 findings) and -68.8% Git launch cut -> merge & fast-path archive (~24s!)
 priority: 10
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/review-direct.test.mjs, tests/review-git-safety.test.mjs, tests/review-incremental.test.mjs
