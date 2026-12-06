@@ -1,0 +1,68 @@
+---
+title: Change Brief — Read-Only Direct-CLI Review Runner and Archive Frontmatter Automation
+type: brief
+project: ai-coding-agent-skills
+slug: readonly-review-cli-and-archive-automation
+change_id: readonly-review-cli-and-archive-automation-01m95pv375eh3s2hk2pnp7bf2e
+github_issue: null
+lane: later
+status: brief
+priority: 7
+depends_on: none
+scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, tests/
+scope_specs: contained-independent-review, openspec-protected-finish
+updated: 2026-12-06
+---
+
+# Change Brief: Read-Only Direct-CLI Review Runner and Archive Frontmatter Automation
+
+## Goal
+
+Eliminate recurring review and archive-closeout friction observed during Waves
+4–5 and PR #231/#236:
+1. Provide a deterministic, read-only Direct-CLI exact-candidate review helper
+   that delivers zero-coverage-limitation reviews without Windows `argv`
+   overflow, tool-permission rejections, or WSL worktree `.git` path errors.
+2. Automate `openspec archive` closeout so newly promoted
+   `openspec/specs/<capability>/spec.md` files automatically receive required
+   `metadata_version: 1` / `artifact: spec` / `capability: <name>` YAML
+   frontmatter and already-promoted specs automatically select `--skip-specs`.
+
+## Scope
+
+- Read-only Direct-CLI review invocation helper in `openspec-delivery`:
+  - Pipes prompts via `stdin` (`shell: false`) to avoid Win32 32 KB `CreateProcessW` limits.
+  - Configures strict read-only tool allowlists (`Read,Glob,Grep,Bash` with
+    `Edit,Write,NotebookEdit` disallowed and explicit single-command guidance so
+    `dontAsk` permission matchers never reject `VAR=...;` prefixes).
+  - Detects WSL-registered worktree `.git` files on Windows and supplies
+    normalized `--git-dir` / `--work-tree` arguments automatically.
+  - Verifies clean post-review `git status --porcelain` and writes structured
+    review receipts (`session_id`, `total_cost_usd`, `verdict`, `findings`,
+    `coverage_limitations`).
+- Archive closeout helper in `openspec-delivery`:
+  - Auto-detects whether delta spec requirements are already promoted in
+    `openspec/specs/<capability>/spec.md` (selecting `--skip-specs` when
+    already promoted) and injects required YAML frontmatter whenever
+    `openspec archive` creates a new main spec file.
+- Focused unit tests covering stdin piping, WSL `.git` pointer detection,
+  archive frontmatter insertion, and `--skip-specs` detection.
+
+## Hard Invariants
+
+- Independent review MUST remain strictly read-only (zero repo writes; fail
+  closed if `git status --porcelain` changes during review).
+- No relaxation of `openspec validate --all --strict` or
+  `npm run validate:openspec -- --require-issue`.
+
+## Non-Goals
+
+- Changing review governance caps or removing cross-family review requirements.
+- Modifying `.github/workflows/ci.yml`.
+
+## Done Looks Like
+
+- One command runs a read-only exact-candidate Direct-CLI review on Windows or
+  POSIX worktrees and returns a structured receipt with zero tool-denial retries.
+- Archive closeout produces a `validate:openspec`-clean promoted spec on the
+  first pass without manual frontmatter patching.
