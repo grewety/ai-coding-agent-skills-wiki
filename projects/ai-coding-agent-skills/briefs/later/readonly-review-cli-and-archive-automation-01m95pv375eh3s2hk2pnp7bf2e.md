@@ -30,16 +30,17 @@ Eliminate recurring review and archive-closeout friction observed during Waves
 
 ## Scope
 
-- Read-only Direct-CLI review invocation helper in `openspec-delivery`:
-  - Pipes prompts via `stdin` (`shell: false`) to avoid Win32 32 KB `CreateProcessW` limits.
-  - Configures strict read-only tool allowlists (`Read,Glob,Grep,Bash` with
-    `Edit,Write,NotebookEdit` disallowed and explicit single-command guidance so
-    `dontAsk` permission matchers never reject `VAR=...;` prefixes).
+- Read-only Direct-CLI review invocation helper in `openspec-delivery` / `autonomous-implementation-review` (respecting existing package file ceilings by integrating into existing CLI entrypoints rather than adding unconstrained files):
+  - Resolves the reviewer CLI cross-platform (`claude.exe` on `win32`, `claude` on POSIX, configurable `--model` and cross-family provider) and pipes prompts via `stdin` (`shell: false`) to avoid Win32 32 KB `CreateProcessW` limits.
+  - Configures strict read-only tool allowlists (`--output-format json --tools Read,Glob,Grep,Bash --disallowedTools Edit,Write,NotebookEdit --permission-mode dontAsk --allowedTools Read Glob Grep "Bash(git *)" "Bash(node *)" "Bash(openspec *)" "Bash(npm run validate:openspec *)"`) and injects explicit single-command guidance (no `VAR=...;` prefixes, no `cd ... &&`, no `&&`/`;` chains) so `dontAsk` permission matchers never reject read-only commands.
   - Detects WSL-registered worktree `.git` files on Windows and supplies
     normalized `--git-dir` / `--work-tree` arguments automatically.
   - Verifies clean post-review `git status --porcelain` and writes structured
-    review receipts (`session_id`, `total_cost_usd`, `verdict`, `findings`,
-    `coverage_limitations`).
+    review receipts (`session_id`, `num_turns`, `total_cost_usd`, `is_error`,
+    `verdict`, `findings`, `coverage_limitations`).
+  - Documents the exact single-command invocation in `SKILL.md` so any fresh
+    coding agent can invoke read-only exact-candidate reviews directly without
+    reinventing a scratch wrapper script.
 - Archive closeout helper in `openspec-delivery`:
   - Auto-detects whether delta spec requirements are already promoted in
     `openspec/specs/<capability>/spec.md` (selecting `--skip-specs` when
