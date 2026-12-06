@@ -7,10 +7,10 @@ change_id: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8
 github_issue: 223
 prs: "#225"
 lane: now
-status: in-progress
+status: blocked
 stage: pr-open
-worktree_head: 26e7deb
-next_action: PR #225 open at 26e7deb after passing Windows + WSL Linux npm test, strict OpenSpec, Hermes safe parity, 4 claude-opus-5-5 rounds, and independent agy static delta audit (PASS, 0 blocking); watching 3-OS CI + Aikido before squash-merge and archive PR
+worktree_head: 69e2c49
+next_action: PR #225 passed 100% 3-OS CI (ubuntu/macos/windows) + verify + Aikido check code, but merge is blocked by 1 unresolved Aikido medium review thread on record-io.mjs:108 (genuine security false-positive disposition gate; awaiting operator Decision Card A before resolving thread, updating branch onto 76e814a, and merging)
 priority: 10
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/herdr-selection.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

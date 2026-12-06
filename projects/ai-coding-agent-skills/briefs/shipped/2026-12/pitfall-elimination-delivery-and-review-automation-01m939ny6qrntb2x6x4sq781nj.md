@@ -5,17 +5,21 @@ project: ai-coding-agent-skills
 slug: pitfall-elimination-delivery-and-review-automation
 change_id: pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj
 github_issue: 222
-prs: "#224"
-lane: now
-status: in-progress
-stage: pr-open
-worktree_head: 78d55ec
-next_action: PR #224 open at 78d55ec after passing Windows npm test, strict OpenSpec, Hermes/Opengrep parity, 5-packet claude-opus-5-5 review, and independent agy static delta re-audit (0 blocking); watching 3-OS CI + Aikido before squash-merge and archive PR
+prs: "#224, #226"
+lane: shipped
+status: shipped
+stage: archiving
+worktree_head: cf1c9ab
+next_action: Implementation PR #224 squash-merged at cf1c9ab (3-OS CI + Aikido 100% green); Archive PR #226 (Closes #222) open for 3-OS CI before squash-merge and brief-ship
 priority: 10
 depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, scripts/check-skill-security.py, docs/claude-reviewer.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, tests/gate-capture.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: openspec-integration
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: 76e814a
+receipt_sha256: none
+summary: "Shipped Eliminate Delivery & Direct-CLI Review Pitfalls in Code (#222) via PR #224 (cf1c9ab) and Archive PR #226 (76e814a); passed full 3-OS CI + Aikido."
 ---
 
 # Change Brief: Eliminate Delivery & Direct-CLI Review Pitfalls in Code
