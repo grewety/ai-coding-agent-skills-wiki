@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-git-topology-and-tree-consolidation
 change_id: delivery-git-topology-and-tree-consolidation-01m95tm9574vfgkywfc8dmx6a6
-github_issue: null
-lane: next
-status: brief
+github_issue: 248
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: 27981b2
+next_action: Wave 8A Phase 1 proposal and charter-v1 readiness review (sequenced PR push after 8B or first-to-finish to avoid strict-branch reruns)
 priority: 10
 depends_on: native-fixture-subprocess-reduction-01m95cdb6t8ttsp441r0rb5cpm
 scope_paths: skills/software-development/openspec-delivery/scripts/git-environment.mjs, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/change-workspace.mjs, skills/software-development/openspec-delivery/SKILL.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/change-guard.test.mjs, tests/delivery-preflight.test.mjs, tests/git-environment.test.mjs
