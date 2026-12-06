@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-docs-and-archive-fast-path
 change_id: ci-docs-and-archive-fast-path-01m95pv34eg36ch8dkx71zttwt
 github_issue: 242
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [244]
+prs: "244, 245"
 worktree_head: 20e237b
 next_action: Monitoring PR #244 (3-OS CI + Aikido) after local claude-opus-5-5 PASS (0 findings) -> merge first before Wave 7B archive
 priority: 10
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, tests/ci-supply-chain.test.mjs
 scope_specs: ci-supply-chain
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: 79b9110
+receipt_sha256: bf6316a
+summary: "Shipped fail-closed docs/archive CI fast path in .github/workflows/ci.yml (PR #244 bf6316a, archive PR #245 79b9110): live archive PR #245 verified end-to-end in ~24s (classify 6s + Verify documentation and OpenSpec 14s + verify 4s vs ~25m44s previously, 64x faster) while preserving full 3-OS matrix on code/workflow PRs and all pushes to main."
 ---
 
 # Change Brief: CI Fast Path for OpenSpec Archive and Docs-Only PRs
