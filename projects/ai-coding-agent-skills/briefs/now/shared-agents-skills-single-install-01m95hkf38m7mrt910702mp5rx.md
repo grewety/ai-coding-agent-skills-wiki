@@ -8,9 +8,9 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/259
 prs: none
 lane: now
 status: in-progress
-stage: proposing
-next_action: Phase 1 OpenSpec planning + charter-v1 review in w10a-259
-worktree_head: 89ff5a04fa3db0f18a5d7935e02d6b4f64e2dd55
+stage: implementing
+next_action: Phase 2 local implementation in w10a-259 (frozen plan a6121796)
+worktree_head: a61217967f9c200ce34dd72e9c96478b40d465b5
 priority: 10
 depends_on: none
 scope_paths: scripts/install-local-skills.mjs, scripts/AGENTS.md, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-installation.md, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/documentation.test.mjs

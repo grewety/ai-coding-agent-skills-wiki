@@ -8,9 +8,9 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/260
 prs: none
 lane: now
 status: in-progress
-stage: proposing
-next_action: Phase 1 OpenSpec planning + charter-v1 review in w10b-260
-worktree_head: 89ff5a04fa3db0f18a5d7935e02d6b4f64e2dd55
+stage: implementing
+next_action: Phase 2 local implementation in w10b-260 (frozen plan e24d2929)
+worktree_head: e24d2929e6756a7669a70c40386564889e5201a4
 priority: 8
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, docs/delivery-operations.md, openspec/specs/delivery-wiki/spec.md, tests/delivery-operations.test.mjs, packages/delivery-wiki-cli/
