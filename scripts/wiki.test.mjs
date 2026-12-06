@@ -1431,6 +1431,7 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
   const parsed = JSON.parse(asJson.stdout);
   assert.equal(parsed.handover.project, "demo");
   assert.match(parsed.rotation_prompt, /Zero-Touch Wave-Train Supervisor/);
+  assert.match(parsed.rotation_prompt, /auto_promote <auto-promote>/);
 
   const badFlag = spawnSync(
     process.execPath,
@@ -1448,6 +1449,37 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
   assert.equal(badPointerFlag.status, 1);
   assert.match(badPointerFlag.stderr, /require --emit-rotation/);
 
+  const missingPointerFiles = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--pointer", "--rotation-file", "waves/r.md"],
+    { encoding: "utf8" },
+  );
+  assert.equal(missingPointerFiles.status, 1);
+  assert.match(missingPointerFiles.stderr, /paired with --rotation-file, --handover-file, and --pause-file/);
+
+  const longPointer = spawnSync(
+    process.execPath,
+    [
+      wiki,
+      "wave-plan",
+      "--root",
+      root,
+      "--project",
+      "demo",
+      "--emit-rotation",
+      "--pointer",
+      "--rotation-file",
+      `${"a".repeat(260)}/rotation.md`,
+      "--handover-file",
+      `${"b".repeat(260)}/handover.md`,
+      "--pause-file",
+      "state/wave-train.pause",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(longPointer.status, 1);
+  assert.match(longPointer.stderr, /<= 500 characters/);
+
   for (const badWave of ["0", "-1"]) {
     const badWaves = spawnSync(
       process.execPath,
@@ -1458,6 +1490,32 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
     assert.match(badWaves.stderr, /positive integer/);
   }
 
+  for (const badHours of ["0", "-1", "abc"]) {
+    const resHours = spawnSync(
+      process.execPath,
+      [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", `--max-wall-hours=${badHours}`],
+      { encoding: "utf8" },
+    );
+    assert.equal(resHours.status, 1);
+    assert.match(resHours.stderr, /positive number/);
+  }
+
+  const badAutoPromote = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--auto-promote", "yes"],
+    { encoding: "utf8" },
+  );
+  assert.equal(badAutoPromote.status, 1);
+  assert.match(badAutoPromote.stderr, /"true" or "false"/);
+
+  const badDate = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--deadline", "2027-02-30T09:00Z"],
+    { encoding: "utf8" },
+  );
+  assert.equal(badDate.status, 1);
+  assert.match(badDate.stderr, /valid ISO-8601 timestamp/);
+
   const expiredDeadline = spawnSync(
     process.execPath,
     [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--deadline", pastIso],
@@ -1466,13 +1524,26 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
   assert.equal(expiredDeadline.status, 1);
   assert.match(expiredDeadline.stderr, /already expired/);
 
-  const badControl = spawnSync(
+  const longHold = spawnSync(
     process.execPath,
-    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--hold", "ok\n# injected"],
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--hold", "x".repeat(241)],
     { encoding: "utf8" },
   );
-  assert.equal(badControl.status, 1);
-  assert.match(badControl.stderr, /control characters or newlines/);
+  assert.equal(longHold.status, 1);
+  assert.match(longHold.stderr, /<= 240 characters/);
+
+  for (const [flag, badVal] of [
+    ["--hold", "ok\n# injected"],
+    ["--handover-file", "waves/bad\npath.md"],
+  ]) {
+    const badControl = spawnSync(
+      process.execPath,
+      [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", flag, badVal],
+      { encoding: "utf8" },
+    );
+    assert.equal(badControl.status, 1);
+    assert.match(badControl.stderr, /control characters or newlines/);
+  }
 
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });

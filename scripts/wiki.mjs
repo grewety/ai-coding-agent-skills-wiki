@@ -489,6 +489,9 @@ function main() {
         if (cleanAutoPromote !== undefined && !["true", "false"].includes(cleanAutoPromote)) {
           throw new Error('Expected --auto-promote to be "true" or "false".');
         }
+        if (values.pointer && (!cleanRotationFile || !cleanHandoverFile || !cleanPauseFile)) {
+          throw new Error("Expected --pointer to be paired with --rotation-file, --handover-file, and --pause-file.");
+        }
         const recap = evidenceOption && auditWave(root, {
           project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
         });

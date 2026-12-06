@@ -291,7 +291,7 @@ export function renderRotationPrompt(handover, options = {}) {
   const deadline = options.deadline ?? "<deadline-iso>";
   const wavesRemaining = options.wavesRemaining ?? "<waves-remaining>";
   const maxWallHours = options.maxWallHours ?? "<max-wall-hours>";
-  const autoPromote = options.autoPromote ?? "false";
+  const autoPromote = options.autoPromote ?? "<auto-promote>";
   const holds = Array.isArray(options.holds) ? options.holds.filter(Boolean) : [];
   if (options.pointer) {
     const pointerParts = [
@@ -302,9 +302,10 @@ export function renderRotationPrompt(handover, options = {}) {
     const joined = pointerParts.join(" ");
     if (joined.length <= 500) return joined;
     const compact = `Supervise ${project} via ${rotationFile} (handover ${handoverFile}; deadline ${deadline}; waves ${wavesRemaining}; pause ${pauseFile}).`;
-    return compact.length <= 500
-      ? compact
-      : `Supervise ${project}: read ${rotationFile} & ${handoverFile}; pause check ${pauseFile}.`.slice(0, 500);
+    if (compact.length <= 500) return compact;
+    const shortest = `Supervise ${project}: read ${rotationFile} & ${handoverFile}; pause check ${pauseFile}.`;
+    if (shortest.length <= 500) return shortest;
+    throw new Error("Expected --pointer output to be <= 500 characters; shorten --rotation-file, --handover-file, or --pause-file.");
   }
   const mode = handover.recommendation?.mode ?? "empty";
   const briefs = (handover.recommendation?.briefs ?? []).map((b) => `${b.project}/${b.changeId}`);
