@@ -5,8 +5,11 @@ project: wiki
 slug: brief-ship-restage-and-wip-worktree-reconcile
 change_id: brief-ship-restage-and-wip-worktree-reconcile-01m95pv39szm2gpzs4m1xgs10t
 github_issue: null
-lane: next
-status: brief
+lane: now
+status: active
+stage: implementing
+worktree_head: 1586ac4
+next_action: Wave 9C-1 implementing brief-ship/brief-move restage + wip/* reconcile classification in linked wiki worktree
 priority: 6
 depends_on: none
 scope_paths: scripts/wiki.mjs, scripts/wiki-check.mjs, tests/

@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: publish-roundtrip-and-batched-archive-reduction
 change_id: publish-roundtrip-and-batched-archive-reduction-01m95xdwkxcrrwmwv7e7cb0k30
-github_issue: null
-lane: next
-status: brief
+github_issue: 254
+lane: now
+status: active
+stage: proposing
+prs: none
+worktree_head: 5cfed04
+next_action: Wave 9B Phase 1 planning + charter-v1 review in Orca worktree change/publish-roundtrip-and-batched-archive-reduction-01m95xdwkxcrrwmwv7e7cb0k30
 priority: 10
 depends_on: ci-docs-and-archive-fast-path-01m95pv34eg36ch8dkx71zttwt
 scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, docs/delivery-operations.md, docs/openspec-workflow.md, tests/documentation.test.mjs, tests/delivery-operations.test.mjs

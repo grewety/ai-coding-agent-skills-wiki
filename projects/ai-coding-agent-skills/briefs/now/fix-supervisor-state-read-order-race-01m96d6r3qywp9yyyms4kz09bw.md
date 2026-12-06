@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-supervisor-state-read-order-race
 change_id: fix-supervisor-state-read-order-race-01m96d6r3qywp9yyyms4kz09bw
-github_issue: null
-lane: next
-status: brief
+github_issue: 253
+lane: now
+status: active
+stage: proposing
+prs: none
+worktree_head: 5cfed04
+next_action: Wave 9A Phase 1 planning + charter-v1 review in Orca worktree change/fix-supervisor-state-read-order-race-01m96d6r3qywp9yyyms4kz09bw
 priority: 12
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-supervisor.mjs, tests/implementer-runtime.test.mjs
