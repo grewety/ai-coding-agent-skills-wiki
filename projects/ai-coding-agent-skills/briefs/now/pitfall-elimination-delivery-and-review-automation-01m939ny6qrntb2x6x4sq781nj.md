@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: pitfall-elimination-delivery-and-review-automation
 change_id: pitfall-elimination-delivery-and-review-automation-01m939ny6qrntb2x6x4sq781nj
-github_issue: null
+github_issue: 222
 prs: none
-lane: next
-status: brief
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: c980ba2
+next_action: Phase 1 OpenSpec proposal, strict validation, freeze commit, and 0-finding charter-v1 Direct-CLI review on claude-opus-5-5 (Orca run_d6cdee2b6188)
 priority: 10
 depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, scripts/check-skill-security.py, docs/claude-reviewer.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, tests/gate-capture.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

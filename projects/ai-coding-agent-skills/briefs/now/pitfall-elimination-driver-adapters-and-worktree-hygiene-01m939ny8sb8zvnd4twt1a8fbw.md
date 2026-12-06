@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: pitfall-elimination-driver-adapters-and-worktree-hygiene
 change_id: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
-github_issue: null
+github_issue: 223
 prs: none
-lane: next
-status: brief
+lane: now
+status: in-progress
+stage: proposing
+worktree_head: c980ba2
+next_action: Phase 1 OpenSpec proposal, strict validation, freeze commit, and 0-finding charter-v1 Direct-CLI review on claude-opus-5-5 (Orca run_d6cdee2b6188)
 priority: 10
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/herdr-selection.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
