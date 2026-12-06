@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-06-w7",
+  "date": "2026-12-06",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-06-w7-verification.json",
+    "sha256": "92c9a14c959dc56f6c96647f13fb92330b5dea1ad0dde65f1d75b9d73ce058b5"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-06-w7-friction.json",
+      "sha256": "ef57b58962c14bc7109216ee074a1d464b641fa6bb164d3e07b3d3fda32bf050"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 1
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01m94acz006ys2ze61k2gq3pya",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w7-friction.json",
+        "sha256": "ef57b58962c14bc7109216ee074a1d464b641fa6bb164d3e07b3d3fda32bf050"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-ci-failure-01m94acz00619ps68m3gyywwfs",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w7-friction.json",
+        "sha256": "ef57b58962c14bc7109216ee074a1d464b641fa6bb164d3e07b3d3fda32bf050"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-governance-observation-01m94acz00fr1t426sffhptyae",
+      "slug": "wave-governance-observation",
+      "kind": "governance_observation",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w7-friction.json",
+        "sha256": "ef57b58962c14bc7109216ee074a1d464b641fa6bb164d3e07b3d3fda32bf050"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the prospective governance change."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01m94acz006ys2ze61k2gq3pya",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w7-friction.json",
+        "sha256": "ef57b58962c14bc7109216ee074a1d464b641fa6bb164d3e07b3d3fda32bf050"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  }
+}
