@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-06-w9",
+  "date": "2026-12-06",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-06-w9-verification.json",
+    "sha256": "4c290c37fe5f248fd9ada43fee49747fd3e220952b40cb6787956ef56b1b3174"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-06-w9-friction.json",
+      "sha256": "08609a0f8673fccd4a2e921ffad5da9be1633acf294ea45a322075870db95902"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  }
+}
