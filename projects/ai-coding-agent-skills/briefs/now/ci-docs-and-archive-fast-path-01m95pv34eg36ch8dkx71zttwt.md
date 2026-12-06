@@ -7,9 +7,9 @@ change_id: ci-docs-and-archive-fast-path-01m95pv34eg36ch8dkx71zttwt
 github_issue: 242
 lane: now
 status: in-progress
-stage: proposing
-worktree_head: ef45fb3
-next_action: Wave 7A Phase 1 proposal and charter-v1 readiness review (merge first so Wave 7B archive PR uses fast path)
+stage: implementing
+worktree_head: 3986b7d
+next_action: Wave 7A Phase 2 implementing (charter-v1 PASS 0 findings) -> local Review-Before-Push claude-opus-5-5 -> PR & merge first
 priority: 10
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, tests/ci-supply-chain.test.mjs
