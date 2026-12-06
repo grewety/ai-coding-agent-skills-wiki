@@ -5,8 +5,8 @@ project: wiki
 slug: brief-ship-restage-and-wip-worktree-reconcile
 change_id: brief-ship-restage-and-wip-worktree-reconcile-01m95pv39szm2gpzs4m1xgs10t
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 1586ac4
 next_action: Wave 9C-1 implementing brief-ship/brief-move restage + wip/* reconcile classification in linked wiki worktree
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki.mjs, scripts/wiki-check.mjs, tests/
 scope_specs: delivery-wiki
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: b86ac21
+receipt_sha256: none
+summary: "Fix brief-ship/brief-move restage (lib.mjs moveFile + wiki.mjs updateAndMove) and classify non-brief wip/* worktrees cleanly in reconcile (22/22 wiki tests pass, claude-opus-5-5 PASS 0 findings)"
 ---
 
 # Change Brief: Restage Moved Briefs in brief-ship/brief-move and Clarify WIP Worktree Drift
