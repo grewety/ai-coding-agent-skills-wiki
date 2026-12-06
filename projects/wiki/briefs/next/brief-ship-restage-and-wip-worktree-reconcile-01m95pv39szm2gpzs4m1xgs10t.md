@@ -5,7 +5,7 @@ project: wiki
 slug: brief-ship-restage-and-wip-worktree-reconcile
 change_id: brief-ship-restage-and-wip-worktree-reconcile-01m95pv39szm2gpzs4m1xgs10t
 github_issue: null
-lane: later
+lane: next
 status: brief
 priority: 6
 depends_on: none
