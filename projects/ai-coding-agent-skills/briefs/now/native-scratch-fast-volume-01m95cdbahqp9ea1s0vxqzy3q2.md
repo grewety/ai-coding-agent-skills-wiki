@@ -7,9 +7,9 @@ change_id: native-scratch-fast-volume-01m95cdbahqp9ea1s0vxqzy3q2
 github_issue: 249
 lane: now
 status: in-progress
-stage: proposing
-worktree_head: 27981b2
-next_action: Wave 8B Phase 1 proposal and charter-v1 readiness review (sequenced PR push to avoid strict-branch reruns)
+stage: implementing
+worktree_head: f3c7f68
+next_action: Wave 8B Phase 2 implementation (charter-v1 PASS 0 findings on f3c7f68; local Review-Before-Push before sequenced PR push)
 priority: 10
 depends_on: none
 scope_paths: tests/test-shards.mjs, tests/native-test-scheduling.test.mjs
