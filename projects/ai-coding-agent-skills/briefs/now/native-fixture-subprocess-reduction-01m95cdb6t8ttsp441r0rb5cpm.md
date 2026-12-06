@@ -12,7 +12,7 @@ worktree_head: fad6d97
 next_action: Wave 6A Phase 1 revision under operator E1 scope expansion (adding production Git-inspection batching in openspec-delivery/scripts/)
 priority: 10
 depends_on: none
-scope_paths: skills/software-development/openspec-delivery/scripts/, tests/item55-pr-fix-lineage.test.mjs, tests/protected-finish.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/delivery-runtime-setup.mjs, tests/review-direct.test.mjs, tests/review-direct-fixture.mjs, tests/git-fixture-template.mjs
+scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/item55-pr-fix-lineage.test.mjs, tests/protected-finish.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/delivery-runtime-setup.mjs, tests/review-direct.test.mjs, tests/review-direct-fixture.mjs, tests/git-fixture-template.mjs
 scope_specs: native-delivery-portability
 updated: 2026-12-06
 ---
