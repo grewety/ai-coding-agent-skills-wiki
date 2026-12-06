@@ -5,15 +5,19 @@ project: ai-coding-agent-skills
 slug: native-test-runner-concurrency
 change_id: native-test-runner-concurrency-01m9533wfzbg818cq6wemhw5v7
 github_issue: 227
-prs: "231"
-lane: now
-status: in-progress
+prs: "231, 236"
+lane: shipped
+status: shipped
 stage: finishing
-worktree_head: 7e4c420
-next_action: Obtain the independent exact-candidate review of 7e4c420, then hand the merge of pull request #231 to the operator's finish touch
+worktree_head: 68aa932
+next_action: Shipped via PR #231 (4d9d4cb) and archive/closure PR #236 (fad6d97, closes #227); worktree retired
 scope_paths: tests/test-shards.mjs, tests/native-test-scheduling.test.mjs, .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md
 scope_specs: native-test-scheduling
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: fad6d97
+receipt_sha256: none
+summary: "Merged PR #231 (4d9d4cb) and closure/archive PR #236 (fad6d97, closes #227); promoted openspec/specs/native-test-scheduling/spec.md after zero-finding independent claude-opus-5-5 review."
 ---
 
 # Change Brief: Speed Up macOS and Windows CI — Native Test Runner Concurrency
@@ -66,11 +70,12 @@ concurrency is not creditable on the hosted runners.
 
 ## Current state
 
-- Branch head `7e4c420` pushed; pull request #231 open, retitled to the delivered scope, and green on every required check.
-- Local gates green on the exact candidate: `npm test` 1001 tests / 991 passed / 0 failed, `npm run build`, `openspec validate --all --strict` 18 passed, `npm run validate:openspec -- --require-issue` ok.
-- Plan artifacts aligned with the delivered design; task 1.1 recorded done, task 2.1 (retained evidence and independent review) still open.
-- Follow-up briefs own the remaining speed levers: `windows-defender-process-exclusions`, `native-fixture-subprocess-reduction`, `native-scratch-fast-volume`. The manual runner benchmark workstream has no wiki brief.
+- **Shipped & archived (`2026-12-06`):**
+  - Implementation PR #231 final verified head `68aa932` passed GitHub Actions `Verify skills` (`run 47646672682`: ubuntu 1m44s, macOS 22m29s, Windows 18m26s, `verify` 3s), Aikido Security `check code` (`scan 286741951`, 0 review threads), and independent read-only `claude-opus-5-5` exact-candidate review (`6f1378de-dcc5-426b-b941-f3f5ad6c04d2`, `Verdict: No findings`, `Findings: []`, `Coverage limitations: []`); squash-merged as `4d9d4cb`.
+  - Record-only closure/archive PR #236 (`064b36c`, CI run `47649552011` + Aikido green) promoted `openspec/specs/native-test-scheduling/spec.md`, checked off Task `2.1`, archived to `openspec/changes/archive/2026-12-06-native-test-runner-concurrency-01m94yp3g6kc3q2mdc2ytbz775/`, squash-merged as `fad6d97`, and closed Issue #227.
+  - Dedicated worktree retired cleanly.
+- Follow-up briefs own the remaining speed levers: `windows-defender-process-exclusions`, `native-fixture-subprocess-reduction`, `native-scratch-fast-volume`.
 
 ## Next action
 
-Independent exact-candidate review of `7e4c420`, then the operator's `finish` merge of pull request #231.
+None — shipped and archived. Proceed to follow-up GitHub Actions test-acceleration briefs.
