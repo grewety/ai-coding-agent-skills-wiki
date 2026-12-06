@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: publish-roundtrip-and-batched-archive-reduction
 change_id: publish-roundtrip-and-batched-archive-reduction-01m95xdwkxcrrwmwv7e7cb0k30
 github_issue: 254
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: proposing
-prs: none
+prs: "257, 258"
 worktree_head: 5cfed04
 next_action: Wave 9B Phase 1 planning + charter-v1 review in Orca worktree change/publish-roundtrip-and-batched-archive-reduction-01m95xdwkxcrrwmwv7e7cb0k30
 priority: 10
@@ -16,6 +16,10 @@ depends_on: ci-docs-and-archive-fast-path-01m95pv34eg36ch8dkx71zttwt
 scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, docs/delivery-operations.md, docs/openspec-workflow.md, tests/documentation.test.mjs, tests/delivery-operations.test.mjs
 scope_specs: openspec-protected-finish, release-train-supervision
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: 0c2944e
+receipt_sha256: none
+summary: "Enforce local exact-candidate Review-Before-Push, serialized PR rebase sequencing, and batched wave closure/archive rules across openspec-delivery (1.23.6) and release-train-supervisor (1.8.1)"
 ---
 
 # Change Brief: Reduce CI Publish Roundtrips via Local Pre-Push Review Gate and Batched Wave Closeout
