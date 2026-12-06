@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: shared-agents-skills-single-install
 change_id: shared-agents-skills-single-install-01m95hkf38m7mrt910702mp5rx
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/259
+prs: none
 lane: now
-status: brief
+status: in-progress
+stage: proposing
+next_action: Phase 1 OpenSpec planning + charter-v1 review in w10a-259
+worktree_head: 89ff5a04fa3db0f18a5d7935e02d6b4f64e2dd55
 priority: 10
 depends_on: none
 scope_paths: scripts/install-local-skills.mjs, scripts/AGENTS.md, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-installation.md, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/documentation.test.mjs
