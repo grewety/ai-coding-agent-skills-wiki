@@ -586,13 +586,9 @@ function updateAndMove(root, source, destination, original, updatedText, checkRe
     checkRevision();
     checkSource(original);
   }});
+  let gitMoved = false;
   try {
-    moveFile(root, source, destination, {source:staged,beforeAttempt:checkRevision});
-    const relTo = path.relative(root, destination);
-    if (git(root, ["ls-files", "--error-unmatch", "--", relTo], { allowFailure: true }).status === 0) {
-      checkRevision();
-      git(root, ["add", "--", relTo]);
-    }
+    gitMoved = moveFile(root, source, destination, {source:staged,beforeAttempt:checkRevision}) === true;
   } catch (error) {
     try {
       atomicWrite(source, original.bytes, {beforeAttempt() { checkSource(staged); }});
@@ -600,6 +596,14 @@ function updateAndMove(root, source, destination, original, updatedText, checkRe
       throw new Error(`Brief move could not be rolled back safely. Reconcile source and destination (${rollbackError.message})`, {cause:error});
     }
     throw error;
+  }
+  if (gitMoved) {
+    const relTo = path.relative(root, destination);
+    try {
+      git(root, ["add", "--", relTo]);
+    } catch (error) {
+      throw new Error(`Brief moved to ${relTo} but could not be staged; run "git add -- ${relTo}" (${error.message})`, { cause: error });
+    }
   }
 }
 

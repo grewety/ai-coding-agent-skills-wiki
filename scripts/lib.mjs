@@ -228,7 +228,7 @@ export function sameNativePath(left, right, paths = path) {
 export function moveFile(root, from, to, options) {
   safeVaultPath(root, path.relative(root, from));
   safeVaultPath(root, path.relative(root, to));
-  if (sameNativePath(from, to)) return;
+  if (sameNativePath(from, to)) return false;
   if (existsSync(to)) throw new Error(`Destination already exists: ${path.relative(root, to)}`);
   mkdirSync(path.dirname(to), { recursive: true });
   const relFrom = path.relative(root, from);
@@ -245,13 +245,14 @@ export function moveFile(root, from, to, options) {
   if (tracked.status === 0) {
     beforeAttempt();
     git(root, ["mv", "--", relFrom, relTo]);
-    return;
+    return true;
   }
   renameWithRetry(from, to, {
     ...options,
     cleanupSource: false,
     beforeAttempt,
   });
+  return false;
 }
 
 function pidAlive(pid) {

@@ -1159,6 +1159,15 @@ test("brief-move and brief-ship restage moved destinations with zero unstaged RM
   run("git", ["add", "-A"], root);
   run("git", ["commit", "-m", "commit initial brief"], root);
 
+  // Tracked same-lane brief-move is a no-op and stages nothing.
+  const sameLane = spawnSync(
+    process.execPath,
+    [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "now"],
+    { encoding: "utf8" },
+  );
+  assert.equal(sameLane.status, 0, sameLane.stderr);
+  assert.equal(run("git", ["diff", "--cached", "--name-only"], root).trim(), "");
+
   const moved = spawnSync(
     process.execPath,
     [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "next"],
@@ -1183,6 +1192,24 @@ test("brief-move and brief-ship restage moved destinations with zero unstaged RM
   assert.match(shippedHead, /^lane: shipped$/m);
   assert.match(shippedHead, /^status: shipped$/m);
   assert.match(shippedHead, /^summary: Shipped cleanly$/m);
+
+  // Previously untracked briefs stay untracked across brief-move.
+  const untrackedCreated = spawnSync(
+    process.execPath,
+    [wiki, "brief-new", "--root", root, "--project", "demo", "--slug", "untracked-brief", "--title", "Untracked Brief", "--lane", "now"],
+    { encoding: "utf8" },
+  );
+  assert.equal(untrackedCreated.status, 0, untrackedCreated.stderr);
+  const untrackedId = untrackedCreated.stdout.trim();
+  const untrackedNextRel = `projects/demo/briefs/next/${untrackedId}.md`;
+  const untrackedMove = spawnSync(
+    process.execPath,
+    [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", untrackedId, "--lane", "next"],
+    { encoding: "utf8" },
+  );
+  assert.equal(untrackedMove.status, 0, untrackedMove.stderr);
+  assert.equal(run("git", ["ls-files", "--", untrackedNextRel], root).trim(), "");
+  assert.equal(run("git", ["status", "--porcelain", "--", untrackedNextRel], root).trim(), `?? ${untrackedNextRel}`);
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -1192,9 +1219,12 @@ test("reconcile treats wip/* linked worktrees as informational while failing on 
   const wipWt = mkdtempSync(path.join(canonicalTmp(), "wt-wip-"));
   const changeWt = mkdtempSync(path.join(canonicalTmp(), "wt-chg-"));
   const archiveWt = mkdtempSync(path.join(canonicalTmp(), "wt-arch-"));
-  rmSync(wipWt, { recursive: true, force: true });
-  rmSync(changeWt, { recursive: true, force: true });
-  rmSync(archiveWt, { recursive: true, force: true });
+  const featureWt = mkdtempSync(path.join(canonicalTmp(), "wt-feat-"));
+  const wipIdWt = mkdtempSync(path.join(canonicalTmp(), "wt-wipid-"));
+  const otherChangeWt = mkdtempSync(path.join(canonicalTmp(), "wt-ochg-"));
+  for (const dir of [wipWt, changeWt, archiveWt, featureWt, wipIdWt, otherChangeWt]) {
+    rmSync(dir, { recursive: true, force: true });
+  }
 
   run("git", ["init"], repo);
   run("git", ["config", "user.email", "t@example.com"], repo);
@@ -1236,10 +1266,34 @@ test("reconcile treats wip/* linked worktrees as informational while failing on 
   const orphanArchive = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(orphanArchive.status, 1);
   assert.match(orphanArchive.stdout, /orphan_worktree.*archive\/stale-closure/);
+  run("git", ["worktree", "remove", "--force", archiveWt], repo);
+
+  // Linked worktree on a non-wip, non-change branch (e.g. feature/stray) fails as orphan_worktree.
+  run("git", ["worktree", "add", "-b", "feature/stray", featureWt], repo);
+  const orphanFeature = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(orphanFeature.status, 1);
+  assert.match(orphanFeature.stdout, /orphan_worktree.*feature\/stray/);
+  run("git", ["worktree", "remove", "--force", featureWt], repo);
+
+  // A wip/<change_id> branch carries a brief identity, so it is NOT exempted as wip.
+  const idWip = "wip-tracked-0123456789abcdefghjkmnpqrt";
+  run("git", ["worktree", "add", "-b", `wip/${idWip}`, wipIdWt], repo);
+  const orphanWipId = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(orphanWipId.status, 1);
+  assert.doesNotMatch(orphanWipId.stdout, new RegExp(`non-brief worktree \\(wip\\): wip/${idWip}`));
+  assert.match(orphanWipId.stdout, new RegExp(`orphan_worktree.*wip/${idWip}`));
+  run("git", ["worktree", "remove", "--force", wipIdWt], repo);
+
+  // An orphaned change/* worktree alongside an active matched brief still fails with orphan_worktree.
+  const idOther = "extra-change-0123456789abcdefghjkmnpqrv";
+  run("git", ["worktree", "add", "-b", `change/${idOther}`, otherChangeWt], repo);
+  const orphanChangeActive = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(orphanChangeActive.status, 1);
+  assert.match(orphanChangeActive.stdout, new RegExp(`orphan_worktree.*change/${idOther}`));
+  run("git", ["worktree", "remove", "--force", otherChangeWt], repo);
 
   // With briefs/now/ empty and an orphaned change/* worktree alongside wip/*, reconcile still fails.
   rmSync(path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`));
-  run("git", ["worktree", "remove", "--force", archiveWt], repo);
   const orphanChangeEmptyNow = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(orphanChangeEmptyNow.status, 1);
   assert.match(orphanChangeEmptyNow.stdout, /Active Worktree present .* but briefs\/now\/ is empty/);
