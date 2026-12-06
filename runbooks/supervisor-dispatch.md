@@ -136,3 +136,18 @@ Every wave closes with a mandatory friction-elimination and pitfalls-hygiene pas
    - Delete every rule whose root cause is now enforced in code, CLI defaults, automated checks, or shipped docs.
    - Tag every remaining temporary workaround with `[fix: [[<change_id>]]]` pointing to the open brief that will eliminate it (and `[external]` only for genuinely unfixable vendor/OS constraints).
    - Inspect the `pitfalls_audit` summary emitted by `wave-recap`: if `needs_pruning: true` (`active_count > 15`) or `untracked_count > 0`, mint/link the missing fix brief and prune before closing the wave.
+
+
+## 9. Agent-Agnostic Successor-Session Rotation
+
+Between bounded Wave-Train waves, rotate to a **fresh 0%-context successor Supervisor session** rather than injecting user-only `/compact` slash commands or continuing inside a saturated context window:
+
+1. **Pre-rotation gate:** Confirm **both** the target product repository's primary `main` checkout and this wiki's primary checkout are 100% clean (`git status --porcelain` empty, zero stray linked worktrees), commit the wave recap (`wave-recap --write-recap --write-briefs`) and durable handover (`wave-plan --emit-handover`), and verify `$RECORDS_ROOT/wave-train.pause` does not exist.
+2. **Carry bounds monotonically (NEVER reset):** Carry forward the exact original wall-clock UTC deadline, decremented `waves_remaining`, pause-file path, and any active operator holds/authorizations verbatim. Generate the deterministic successor prompt from the same verified helper:
+   ```text
+   node scripts/wiki.mjs wave-plan --project <name> --emit-rotation --handover-file <path> --deadline <iso-utc> --waves-remaining <n> --pause-file <path>
+   ```
+3. **Launch -> Verify Startup -> Retire (fail-closed order):**
+   - **Launch fresh session:** Start a brand-new 0%-context session via the matching adapter in [Harness Adapters](adapters/README.md) (never `--resume`, `--continue`, or self-injected `/compact`). For terminal-based CLIs, pass only a short `<= 500`-char pointer to the disk handover file to prevent TUI paste truncation.
+   - **Verify startup before retiring:** Read back the new session's live state (`RUN_STATE_RUNNING` or observed active turn start and prompt ingestion) before closing or archiving the predecessor. If launch or verification fails, keep the predecessor active, halt rotation, and notify the operator.
+   - **Retire predecessor cleanly:** Only after successor turn start is verified, archive/close the predecessor session (`UpdateConversation` `archived: true` for Antigravity, or pane close after exit for generic terminal harnesses).

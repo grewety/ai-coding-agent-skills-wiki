@@ -283,6 +283,25 @@ export function waveHandover(result, recap) {
   };
 }
 
+export function renderRotationPrompt(handover, options = {}) {
+  const project = options.project ?? handover.project ?? "all-projects";
+  const handoverFile = options.handoverFile ?? "<handover-file>";
+  const pauseFile = options.pauseFile ?? "<pause-file>";
+  const deadline = options.deadline ?? "<deadline-iso>";
+  const wavesRemaining = options.wavesRemaining ?? "<waves-remaining>";
+  const mode = handover.recommendation?.mode ?? "empty";
+  const briefs = (handover.recommendation?.briefs ?? []).map((b) => `${b.project}/${b.changeId}`);
+  const lines = [
+    `Act as Zero-Touch Wave-Train Supervisor for ${project} per AGENTS.md (fresh 0%-context successor session).`,
+    "1. Perform fresh-session startup per AGENTS.md (hot.md, _meta/voice.md, _meta/local.md, PROJECT.md/TRAIN.md, runbooks/supervisor-dispatch.md, matching runbooks/adapters/, and `node scripts/wiki.mjs reconcile --online`).",
+    `2. Read the complete advisory wave handover at ${handoverFile} and re-verify clean primary checkouts plus zero stray worktrees before claiming.`,
+    `3. Carried bounds (monotonic — NEVER reset): deadline ${deadline}; waves remaining ${wavesRemaining}. Check kill-switch pause file ${pauseFile} before every claim/dispatch (halt cleanly if present).`,
+    `4. Advisory wave recommendation (${mode}): ${briefs.length ? briefs.join(", ") : "none (inspect next/ and observations)"}. Run overlap-check and reconcile before launch.`,
+    "5. At the next clean wave boundary, rotate to a fresh 0%-context successor session per runbooks/supervisor-dispatch.md (never self-inject /compact or retire before successor startup is verified).",
+  ];
+  return lines.join("\n");
+}
+
 export function renderWavePlan(result, { prompt = false } = {}) {
   const { recommendation, topSingle, excluded, observations, observationDiagnostics } = result;
   const label = (brief) => `${brief.project}/${brief.changeId ?? (brief.filename ? JSON.stringify(brief.filename) : "(unresolved brief)")}`;

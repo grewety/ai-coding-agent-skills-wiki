@@ -71,6 +71,15 @@ When an external Supervisor (such as [Antigravity](antigravity.md) or [Grok Buil
 3. **Inspect & verify on wakeup:**
    - Read `$RECORDS_ROOT/<change_id>/driver-handover.json` first; fall back to `ORCA terminal read --terminal <handle> --screen --json` (use `--screen` for live TUI frames, `--cursor` for paged log history) and always cross-check `node scripts/wiki.mjs reconcile`.
 
+## 4. Successor-Session Rotation (Generic Harness Fallback)
+
+When rotating a CLI-based Wave-Train Supervisor inside Orca per [Supervisor Dispatch §9](../supervisor-dispatch.md#9-agent-agnostic-successor-session-rotation):
+
+1. Write the full wave handover to `$RECORDS_ROOT/waves/<wave>/handover.md` and generate the deterministic prompt (`node scripts/wiki.mjs wave-plan --project <name> --emit-rotation ...`).
+2. Launch a fresh 0%-context Supervisor session in the wiki primary checkout (never `--resume` or `--continue`) using `ORCA agent launch --agent <agent> --worktree current --prompt "<short <= 500-char pointer to handover.md>" --json` (or `ORCA terminal create --worktree current` followed by starting the agent CLI and `ORCA terminal send --terminal <new_handle> --text "<short pointer>" --enter --wait-submit 10 --json`).
+3. Verify turn start and prompt ingestion via `ORCA terminal read --terminal <new_handle> --screen --json` (guarding against TUI paste-draft stalls with a bare `--enter` if needed) **before** retiring the predecessor.
+4. Once the successor is confirmed working, exit cleanly (or close the retired pane via `ORCA terminal close --terminal <old_handle> --json`).
+
 ## Capabilities
 
 | Capability | Support |

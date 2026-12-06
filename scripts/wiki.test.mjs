@@ -1303,3 +1303,99 @@ test("reconcile treats wip/* linked worktrees as informational while failing on 
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });
+
+test("wave-plan --emit-rotation renders deterministic successor handover prompt and guards rotation flags", () => {
+  const root = vault();
+  const repo = mkdtempSync(path.join(canonicalTmp(), "repo-rot-"));
+  run("git", ["init"], repo);
+  run("git", ["config", "user.email", "t@example.com"], repo);
+  run("git", ["config", "user.name", "Test"], repo);
+  run("git", ["remote", "add", "origin", "https://github.com/example/widget.git"], repo);
+  writeReciprocal(repo, root, "demo", "example/widget");
+  writeFileSync(path.join(repo, "README.md"), "hello\n");
+  run("git", ["add", "README.md", ".gitignore"], repo);
+  run("git", ["commit", "-m", "init"], repo);
+  mkdirSync(path.join(root, "_meta"));
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/widget", repository_root: repo },
+  ]));
+  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/widget\n---\n\n# Demo\n");
+
+  const changeId = "rotation-ready-0123456789abcdefghjkmnpqrs";
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "next", `${changeId}.md`),
+    [
+      "---",
+      "title: Rotation Ready",
+      "type: brief",
+      "project: demo",
+      "slug: rotation-ready",
+      `change_id: ${changeId}`,
+      "github_issue: null",
+      "lane: next",
+      "status: brief",
+      "depends_on: none",
+      "scope_paths: scripts/wiki.mjs",
+      "updated: 2026-12-06",
+      "---",
+      "",
+      "# Rotation Ready",
+      "",
+    ].join("\n"),
+  );
+  const emitted = spawnSync(
+    process.execPath,
+    [
+      wiki,
+      "wave-plan",
+      "--root",
+      root,
+      "--project",
+      "demo",
+      "--emit-rotation",
+      "--handover-file",
+      "waves/wave9/handover.md",
+      "--deadline",
+      "2026-12-07T09:47+01:00",
+      "--waves-remaining",
+      "2",
+      "--pause-file",
+      "state/wave-train.pause",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(emitted.status, 0, emitted.stderr);
+  assert.match(emitted.stdout, /Act as Zero-Touch Wave-Train Supervisor for demo/);
+  assert.match(emitted.stdout, /waves\/wave9\/handover\.md/);
+  assert.match(emitted.stdout, /deadline 2026-12-07T09:47\+01:00; waves remaining 2/);
+  assert.match(emitted.stdout, /state\/wave-train\.pause/);
+  assert.match(emitted.stdout, new RegExp(changeId));
+
+  const asJson = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--json"],
+    { encoding: "utf8" },
+  );
+  assert.equal(asJson.status, 0, asJson.stderr);
+  const parsed = JSON.parse(asJson.stdout);
+  assert.equal(parsed.handover.project, "demo");
+  assert.match(parsed.rotation_prompt, /Zero-Touch Wave-Train Supervisor/);
+
+  const badFlag = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--deadline", "2026-12-07T09:47+01:00"],
+    { encoding: "utf8" },
+  );
+  assert.equal(badFlag.status, 1);
+  assert.match(badFlag.stderr, /require --emit-rotation/);
+
+  const badWaves = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--emit-rotation", "--waves-remaining=-1"],
+    { encoding: "utf8" },
+  );
+  assert.equal(badWaves.status, 1);
+  assert.match(badWaves.stderr, /non-negative integer/);
+  rmSync(root, { recursive: true, force: true });
+  rmSync(repo, { recursive: true, force: true });
+});

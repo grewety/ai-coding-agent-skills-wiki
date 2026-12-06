@@ -31,6 +31,14 @@ Interactive repo pairing, including Claude Code `.mcp.json` or Codex project-sco
 
 Concrete URLs, `HINDSIGHT_API_KEY`, and `.agents/plugins/local-memory/` belong only in gitignored host-local config or `_meta/local.md`; never ingest `_meta/local.md` into any memory bank.
 
+## Successor-Session Rotation
+
+When rotating a Codex CLI Supervisor session at a clean wave boundary per [Supervisor Dispatch §9](../supervisor-dispatch.md#9-agent-agnostic-successor-session-rotation):
+
+1. Launch a **fresh non-resumed** Codex session rooted in `$WIKI_ROOT` (`codex --approve-for-me -C "$WIKI_ROOT" --add-dir "$RECORDS_ROOT"`) via the active pane host ([Orca](orca.md) or [Herdr](herdr.md))—never pass `resume` or inject `/compact`.
+2. Pass only a single-line `<= 500`-character pointer referencing the disk handover file (`$RECORDS_ROOT/waves/<wave>/handover.md`) so Codex TUI never collapses the prompt into `[Pasted Content N chars]` and swallows Enter.
+3. Read back the new pane (`ORCA terminal read --screen --json` or `herdr pane read`) to confirm active prompt ingestion (`• Working`) before closing or retiring the predecessor session. Future Tier 1/2 adapters (such as Claude Code once promoted from Tier 3 in [README.md](README.md)) follow the same fresh-launch, pointer-delivery, turn-start-verification, and post-verification retirement contract.
+
 ## Capabilities
 
 | Capability | Support |
