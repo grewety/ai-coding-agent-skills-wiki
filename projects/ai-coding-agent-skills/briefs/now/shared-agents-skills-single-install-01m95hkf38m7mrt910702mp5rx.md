@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: shared-agents-skills-single-install
 change_id: shared-agents-skills-single-install-01m95hkf38m7mrt910702mp5rx
 github_issue: null
-lane: next
+lane: now
 status: brief
 priority: 10
 depends_on: none

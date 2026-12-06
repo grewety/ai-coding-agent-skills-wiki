@@ -6,13 +6,13 @@ slug: git-native-brief-claim-leases
 change_id: git-native-brief-claim-leases-01m93fxrfkz8b1327ha68m41ck
 github_issue: null
 prs: none
-lane: next
+lane: now
 status: brief
 priority: 8
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, docs/delivery-operations.md, openspec/specs/delivery-wiki/spec.md, tests/delivery-operations.test.mjs, packages/delivery-wiki-cli/
 scope_specs: delivery-wiki
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Change Brief: Git-Native Cross-Machine Brief Claim Leases (Protected Ledger Branch)
