@@ -17,7 +17,7 @@ scope_specs: native-delivery-portability
 updated: 2026-12-06
 shipped_date: 2026-12-06
 shipped_commit: ef45fb3
-receipt_sha256: 36574e5
+receipt_sha256: none
 prs: "240, 241"
 summary: "Shipped portable cat-file --batch and invocation-local immutable Git snapshot in openspec-delivery/scripts/ plus fixture spawn reductions (PR #240 36574e5, archive PR #241 ef45fb3, openspec-delivery 1.23.4): local Windows heaviest test dropped 9,342 -> 6,684 Git launches (-28.45%) and 332.1s -> 233.6s (-29.66%), hosted windows-latest dropped to 17m47s (new record low, -31.3% vs median)."
 ---

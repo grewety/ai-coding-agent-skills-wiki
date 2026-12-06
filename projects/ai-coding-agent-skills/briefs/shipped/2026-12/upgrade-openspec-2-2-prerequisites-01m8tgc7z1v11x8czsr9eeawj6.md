@@ -17,7 +17,7 @@ depends_on: none
 updated: 2026-12-02
 shipped_date: 2026-12-02
 shipped_commit: 2f38194
-receipt_sha256: 6323085
+receipt_sha256: none
 summary: "Qualified @fission-ai/openspec 2.2.0 in isolated /tmp probes, defined /openspec router governance boundaries and global ~/.agents/skills update warning, and synchronized pins/docs/tests (PRs #172, #173)"
 ---
 

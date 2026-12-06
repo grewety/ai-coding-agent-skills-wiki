@@ -18,7 +18,7 @@ scope_specs: ci-supply-chain
 updated: 2026-12-06
 shipped_date: 2026-12-06
 shipped_commit: 79b9110
-receipt_sha256: bf6316a
+receipt_sha256: none
 summary: "Shipped fail-closed docs/archive CI fast path in .github/workflows/ci.yml (PR #244 bf6316a, archive PR #245 79b9110): live archive PR #245 verified end-to-end in ~24s (classify 6s + Verify documentation and OpenSpec 14s + verify 4s vs ~25m44s previously, 64x faster) while preserving full 3-OS matrix on code/workflow PRs and all pushes to main."
 ---
 

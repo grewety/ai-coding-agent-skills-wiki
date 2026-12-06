@@ -11,7 +11,7 @@ status: shipped
 shipped_date: 2026-11-27
 updated: 2026-11-27
 shipped_commit: 115db08d
-receipt_sha256: 6c274f5f
+receipt_sha256: none
 summary: Shipped release-train-supervisor and wiki-delivery-sync as opt-in delivery-operations bundle (151/151 Pages byte-matched; synced locally)
 ---
 

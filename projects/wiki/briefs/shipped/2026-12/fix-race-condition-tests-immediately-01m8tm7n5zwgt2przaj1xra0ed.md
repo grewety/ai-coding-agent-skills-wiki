@@ -10,7 +10,7 @@ status: shipped
 updated: 2026-12-02
 shipped_date: 2026-12-02
 shipped_commit: 425c692
-receipt_sha256: 425c692
+receipt_sha256: none
 summary: "Promoted CI race-condition root-cause fix rule into runbooks/pitfalls.md (#35)"
 ---
 
