@@ -26,6 +26,8 @@ Keep the primary operational wiki checkout permanently clean so parallel agents,
 
 Editing tracked `projects/<name>/briefs/now/<change_id>.md` files directly in the primary wiki working tree for intermediate runtime updates (`stage`, `worktree_head`, `prs`, `next_action`) leaves the primary checkout dirty between CI polls and Driver steps. Higher-level worktree guards (Orca Desktop, IDE/agent workspace branchers, and dirty-tree preflight checks) refuse to create new worktrees from a dirty checkout, blocking parallel work on the wiki repository.
 
+Consolidates Wave 4 `wave-recap` findings (`wave-governance-observation-01m94acz00afrfm3a8xr2skmfj`, `wave-cli-error-01m94acz00zt07vqgykjwpw1qc`, `wave-ci-failure-01m94acz00ax1a2csvc4egmd95`, `wave-security-finding-01m94acz00ckhjzg6vtzgxkxxt`; the Wave 4 CI elevated-`TokenOwner` and strict-security-report issues were already resolved in `#222`/`#223`).
+
 ## Scope
 
 1. **Atomic path-scoped `--commit` in `wiki-delivery-sync` (`scripts/wiki.mjs`):**

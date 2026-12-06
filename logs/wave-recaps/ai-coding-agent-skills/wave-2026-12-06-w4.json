@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-06-w4",
+  "date": "2026-12-06",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-06-w4-verification.json",
+    "sha256": "a329b7845f0f6bf18a860506742134adabfcc7cc511baabfb28900dc58749756"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-06-w4-friction.json",
+      "sha256": "5082751697e8fffe8756e703c665870942e1a8b6ee1d8f640fe92a234d3fc19e"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 2,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 2,
+      "governance_observation": 1
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m94acz00zt07vqgykjwpw1qc",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w4-friction.json",
+        "sha256": "5082751697e8fffe8756e703c665870942e1a8b6ee1d8f640fe92a234d3fc19e"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-ci-failure-01m94acz00ax1a2csvc4egmd95",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w4-friction.json",
+        "sha256": "5082751697e8fffe8756e703c665870942e1a8b6ee1d8f640fe92a234d3fc19e"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-security-finding-01m94acz00ckhjzg6vtzgxkxxt",
+      "slug": "wave-security-finding",
+      "kind": "security_finding",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w4-friction.json",
+        "sha256": "5082751697e8fffe8756e703c665870942e1a8b6ee1d8f640fe92a234d3fc19e"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded security finding."
+    },
+    {
+      "change_id": "wave-governance-observation-01m94acz00afrfm3a8xr2skmfj",
+      "slug": "wave-governance-observation",
+      "kind": "governance_observation",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w4-friction.json",
+        "sha256": "5082751697e8fffe8756e703c665870942e1a8b6ee1d8f640fe92a234d3fc19e"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the prospective governance change."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m94acz00zt07vqgykjwpw1qc",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-06-w4-friction.json",
+        "sha256": "5082751697e8fffe8756e703c665870942e1a8b6ee1d8f640fe92a234d3fc19e"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 9,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [
+      "pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw"
+    ],
+    "needs_pruning": true
+  }
+}

@@ -6,8 +6,8 @@ slug: pitfall-elimination-driver-adapters-and-worktree-hygiene
 change_id: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 github_issue: 223
 prs: "#225, #228"
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: archiving
 worktree_head: 5d5b4e9
 next_action: Implementation PR #225 squash-merged at 5d5b4e9 (3-OS CI + Aikido 100% green); Archive PR #228 (Closes #223) open for 3-OS CI before squash-merge, brief-ship, Wave 4 wave-recap + pitfalls pruning, and parallel Wave 5 dispatch
@@ -16,6 +16,10 @@ depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/delivery-operations.test.mjs, tests/herdr-selection.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: e3fbe52
+receipt_sha256: none
+summary: "Shipped Eliminate Driver Adapter, Orca/Herdr & Worktree Hygiene Pitfalls in Code (#223) via PR #225 (5d5b4e9) and Archive PR #228 (e3fbe52); passed full 3-OS CI + Aikido."
 ---
 
 # Change Brief: Eliminate Driver Adapter, Orca/Herdr & Worktree Hygiene Pitfalls in Code
