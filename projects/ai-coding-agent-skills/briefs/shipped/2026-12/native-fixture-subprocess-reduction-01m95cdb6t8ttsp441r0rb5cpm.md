@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: native-fixture-subprocess-reduction
 change_id: native-fixture-subprocess-reduction-01m95cdb6t8ttsp441r0rb5cpm
 github_issue: 237
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: proposing
 worktree_head: fad6d97
 next_action: Wave 6A Phase 1 revision under operator E1 scope expansion (adding production Git-inspection batching in openspec-delivery/scripts/)
@@ -15,6 +15,11 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/item55-pr-fix-lineage.test.mjs, tests/protected-finish.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-runtime-fixtures.mjs, tests/delivery-runtime-setup.mjs, tests/review-direct.test.mjs, tests/review-direct-fixture.mjs, tests/git-fixture-template.mjs
 scope_specs: native-delivery-portability
 updated: 2026-12-06
+shipped_date: 2026-12-06
+shipped_commit: ef45fb3
+receipt_sha256: 36574e5
+prs: "240, 241"
+summary: "Shipped portable cat-file --batch and invocation-local immutable Git snapshot in openspec-delivery/scripts/ plus fixture spawn reductions (PR #240 36574e5, archive PR #241 ef45fb3, openspec-delivery 1.23.4): local Windows heaviest test dropped 9,342 -> 6,684 Git launches (-28.45%) and 332.1s -> 233.6s (-29.66%), hosted windows-latest dropped to 17m47s (new record low, -31.3% vs median)."
 ---
 
 # Change Brief: Reduce Fixture Subprocess Spawns on Native Runners
