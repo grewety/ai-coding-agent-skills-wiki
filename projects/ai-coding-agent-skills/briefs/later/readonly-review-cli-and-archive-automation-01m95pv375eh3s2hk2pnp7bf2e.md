@@ -9,7 +9,7 @@ lane: later
 status: brief
 priority: 7
 depends_on: none
-scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, tests/
+scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, tests/
 scope_specs: contained-independent-review, openspec-protected-finish
 updated: 2026-12-06
 ---
@@ -30,17 +30,27 @@ Eliminate recurring review and archive-closeout friction observed during Waves
 
 ## Scope
 
-- Read-only Direct-CLI review invocation helper in `openspec-delivery` / `autonomous-implementation-review` (respecting existing package file ceilings by integrating into existing CLI entrypoints rather than adding unconstrained files):
-  - Resolves the reviewer CLI cross-platform (`claude.exe` on `win32`, `claude` on POSIX, configurable `--model` and cross-family provider) and pipes prompts via `stdin` (`shell: false`) to avoid Win32 32 KB `CreateProcessW` limits.
-  - Configures strict read-only tool allowlists (`--output-format json --tools Read,Glob,Grep,Bash --disallowedTools Edit,Write,NotebookEdit --permission-mode dontAsk --allowedTools Read Glob Grep "Bash(git *)" "Bash(node *)" "Bash(openspec *)" "Bash(npm run validate:openspec *)"`) and injects explicit single-command guidance (no `VAR=...;` prefixes, no `cd ... &&`, no `&&`/`;` chains) so `dontAsk` permission matchers never reject read-only commands.
+- Multi-agent Read-Only Direct-CLI worktree review runner built on the existing
+  `review-direct-adapters.mjs` adapter table (respecting existing package file
+  ceilings by integrating into existing CLI entrypoints rather than adding
+  unconstrained files):
+  - Supports multiple coding-agent CLIs out of the box (not Claude-only) with
+    cross-platform binary resolution (`*.exe` on `win32`, native binary on
+    POSIX), configurable `--client` / `--model`, cross-family pairing, and
+    `stdin` / `file` prompt transport (`shell: false`) to avoid Win32 32 KB
+    `CreateProcessW` limits:
+    - **Claude Code (`claude`):** `--output-format json --tools Read,Glob,Grep,Bash --disallowedTools Edit,Write,NotebookEdit --permission-mode dontAsk --allowedTools Read Glob Grep "Bash(git *)" "Bash(node *)" "Bash(openspec *)" "Bash(npm run validate:openspec *)"` plus single-command prompt guidance (no `VAR=...;`, `cd ... &&`, or `&&`/`;` chains).
+    - **Codex (`codex`):** non-interactive `exec --sandbox read-only --ephemeral --json --model <model> -` (with approval disabled per `review-direct-adapters.mjs`, using the OS-enforced read-only sandbox so read-only `git`/`node`/`openspec` checks run safely).
+    - **Extensible adapter table (`grok`, `agy`, `opencode`, `kilo`, etc.):** Reuses and extends `review-direct-adapters.mjs` read-only tool allowlists / plan-mode settings and env isolation so every supported agent has a documented, tested worktree read-only invocation.
   - Detects WSL-registered worktree `.git` files on Windows and supplies
     normalized `--git-dir` / `--work-tree` arguments automatically.
   - Verifies clean post-review `git status --porcelain` and writes structured
-    review receipts (`session_id`, `num_turns`, `total_cost_usd`, `is_error`,
-    `verdict`, `findings`, `coverage_limitations`).
-  - Documents the exact single-command invocation in `SKILL.md` so any fresh
-    coding agent can invoke read-only exact-candidate reviews directly without
-    reinventing a scratch wrapper script.
+    review receipts (`client`, `model`, `session_id`, `num_turns`,
+    `total_cost_usd`, `is_error`, `verdict`, `findings`,
+    `coverage_limitations`).
+  - Documents the exact single-command multi-agent invocation in `SKILL.md` so
+    any fresh AI coding agent can run cross-family read-only reviews directly
+    without reinventing a scratch wrapper script.
 - Archive closeout helper in `openspec-delivery`:
   - Auto-detects whether delta spec requirements are already promoted in
     `openspec/specs/<capability>/spec.md` (selecting `--skip-specs` when
