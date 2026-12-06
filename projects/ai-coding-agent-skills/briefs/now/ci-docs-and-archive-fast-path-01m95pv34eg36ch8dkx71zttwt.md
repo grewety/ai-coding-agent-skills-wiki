@@ -7,9 +7,10 @@ change_id: ci-docs-and-archive-fast-path-01m95pv34eg36ch8dkx71zttwt
 github_issue: 242
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 3986b7d
-next_action: Wave 7A Phase 2 implementing (charter-v1 PASS 0 findings) -> local Review-Before-Push claude-opus-5-5 -> PR & merge first
+stage: pr-open
+prs: [244]
+worktree_head: 20e237b
+next_action: Monitoring PR #244 (3-OS CI + Aikido) after local claude-opus-5-5 PASS (0 findings) -> merge first before Wave 7B archive
 priority: 10
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, tests/ci-supply-chain.test.mjs
