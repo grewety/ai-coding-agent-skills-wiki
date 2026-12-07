@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: windows-ci-shard-rebalance-and-headroom-parity
 change_id: windows-ci-shard-rebalance-and-headroom-parity-01m999fn25qe0j7r880rj0f4e7
-github_issue: null
-lane: next
-status: ready
+github_issue: 284
+lane: now
+status: active
+stage: implementing
+worktree_head: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
+prs: []
+next_action: "Wave 15 Driver implementation in progress"
 track: loop-improvement
 priority: 85
 depends_on: none

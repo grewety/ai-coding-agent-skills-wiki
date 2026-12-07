@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: reviewer-package-headroom-relief
 change_id: reviewer-package-headroom-relief-01m993ak6vsvrbbpr34ex6de5y
-github_issue: null
-lane: next
-status: ready
+github_issue: 286
+lane: now
+status: active
+stage: implementing
+worktree_head: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
+prs: []
+next_action: "Wave 15 Driver implementation in progress"
 track: loop-improvement
 priority: 75
 depends_on: none

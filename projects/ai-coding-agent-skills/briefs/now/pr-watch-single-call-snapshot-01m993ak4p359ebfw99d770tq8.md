@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-single-call-snapshot
 change_id: pr-watch-single-call-snapshot-01m993ak4p359ebfw99d770tq8
-github_issue: null
-lane: next
-status: ready
+github_issue: 285
+lane: now
+status: active
+stage: implementing
+worktree_head: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
+prs: []
+next_action: "Wave 15 Driver implementation in progress"
 track: loop-improvement
 priority: 80
 depends_on: none
