@@ -5,13 +5,17 @@ project: wiki
 slug: wiki-brief-readiness-and-headroom-linter
 change_id: wiki-brief-readiness-and-headroom-linter-01m993akhhk116nts2c41g03r7
 github_issue: null
-lane: next
-status: ready
+lane: shipped
+status: shipped
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: scripts/wiki-check.mjs, scripts/wiki-overlap.mjs, scripts/wiki-wave.mjs
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: f9e6aa354e3c8d484bf7ae58352c8f7e4d54e43a
+receipt_sha256: none
+summary: Added depends_on/title/priority checks to wiki-check and parallelReadiness + local headroomAlerts to wave-plan --readiness-lint
 ---
 
 # Change Brief: Automated Cap-Pressure and Scope-Disjointness Linter in `wiki-check` and `wave-plan`
