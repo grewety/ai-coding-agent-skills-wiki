@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: clean-wiki-primary-checkout-and-atomic-brief-commits
 change_id: clean-wiki-primary-checkout-and-atomic-brief-commits-01m951sw7r9x9ak67yhvdgh89b
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/265
-prs: none
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/267
 lane: now
 status: in-progress
-stage: reviewed-awaiting-rebase
-next_action: Passed claude-opus-5-5 review R2 (PASS, 5bc9412); holding push to rebase onto PR #266 after Decision Card L
-worktree_head: 5bc94123c15f08d56f5ba9e7fab0eb02e11ccf6b
+stage: pr-open
+next_action: Monitoring PR #267 CI/Aikido checks at 4dc4e537
+worktree_head: 4dc4e53796812438d23bc3027d2091901d820126
 priority: 9
 depends_on: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/delivery-operations.test.mjs, tests/delivery-operations-workflows.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

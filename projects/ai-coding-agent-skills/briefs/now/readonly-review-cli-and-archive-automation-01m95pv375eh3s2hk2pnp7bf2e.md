@@ -8,9 +8,9 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/264
 prs: https://github.com/grewety/ai-coding-agent-skills/pull/266
 lane: now
 status: in-progress
-stage: pr-open
-next_action: All 3 OS + Aikido PASS on PR #266 (dec60f6); awaiting operator reply to Decision Card L (1 low Aikido thread)
-worktree_head: dec60f6e99289c2251fcd9ac6b1b2b6f5d394970
+stage: merged-pending-archive
+next_action: PR #266 merged (35213d4); awaiting PR #267 merge for batched Wave 11 archive PR
+worktree_head: 35213d4af153c7d5f0f545f9ebc3a5bac7d52e2e
 priority: 7
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, tests/
