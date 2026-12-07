@@ -1,7 +1,7 @@
 ---
 title: Antigravity Adapter
 type: runbook
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 # Antigravity Adapter
@@ -44,7 +44,7 @@ On native Windows (`win32`), Antigravity's standard sandbox confines writes to t
 At each clean Wave-Train boundary per [Supervisor Dispatch §9](../supervisor-dispatch.md#9-agent-agnostic-successor-session-rotation), rotate cleanly to a **visible foreground session** so the operator can always monitor progress and answer Decision Cards directly (never inject `/compact` or keystrokes into the retiring session):
 
 1. Generate the deterministic handover payload via `node scripts/wiki.mjs wave-plan --project <name> --emit-rotation --pointer --handover-file <path> --rotation-file <path> --deadline <iso-utc> --waves-remaining <n> --pause-file <path>` and verify clean primary checkouts plus absent pause file.
-2. **When running inside Orca or Herdr (REQUIRED foreground path):** Launch the successor `agy` CLI inside a **new visible foreground pane** (for example `orca terminal create --title "Wave N+1 Supervisor"` + `orca terminal switch`, or a foreground `herdr` pane) running interactive `agy` in the wiki workspace, verify the TUI is ready and ingests the `<= 500`-char `--pointer` handover prompt, and only then retire the predecessor pane. **Do NOT use hidden background `ConversationService/CreateConversation` when Orca or Herdr is active** — background conversations are invisible in Orca/Herdr (hiding Decision Cards from the operator) and inherit the predecessor's `ORCA_TERMINAL_ID`.
+2. **When running inside Orca or Herdr (REQUIRED foreground path):** Launch the successor `agy` CLI inside a **new visible foreground pane** (for example `orca terminal create --title "Wave N+1 Supervisor" --focus` or a foreground `herdr` pane) running interactive `agy` in the wiki workspace, verify the TUI is ready and ingests the `<= 500`-char `--pointer` handover prompt, and only then retire the predecessor pane. **Zero-touch / Wave-Train YOLO rule:** whenever zero-touch / Wave-Train mode is enabled, **ALWAYS start `agy` in YOLO mode with `--dangerously-skip-permissions`** (for example `agy --dangerously-skip-permissions -i "<pointer>"`) so cross-repo `git`, `gh`, `orca`, and verification commands execute unattended without interactive tool-approval prompts. **Do NOT use hidden background `ConversationService/CreateConversation` when Orca or Herdr is active** — background conversations are invisible in Orca/Herdr (hiding Decision Cards from the operator) and inherit the predecessor's `ORCA_TERMINAL_ID`.
 3. **Headless / non-pane fallback only (`ConversationService`):** Only when no Orca/Herdr foreground host exists (and explicitly authorized for headless operation), call `POST http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/CreateConversation` (`Content-Type: application/json`, `Connect-Protocol-Version: 1`, `x-antigravity-csrf-token: $ANTIGRAVITY_CSRF_TOKEN`), verify `GetConversation` reports `state.runState === "RUN_STATE_RUNNING"`, and retire cleanly.
 
 ## Capabilities
