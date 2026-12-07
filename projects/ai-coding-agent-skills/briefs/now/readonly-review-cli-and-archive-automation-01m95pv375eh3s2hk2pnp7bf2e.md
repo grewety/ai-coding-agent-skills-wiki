@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: readonly-review-cli-and-archive-automation
 change_id: readonly-review-cli-and-archive-automation-01m95pv375eh3s2hk2pnp7bf2e
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/264
-prs: none
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/266
 lane: now
 status: in-progress
-stage: implementing
-next_action: Phase 1+2 local propose and implementation in w11a-264 (Codex Driver)
-worktree_head: 42899bb886ef028ec2cb3e88b81f31775c30dcac
+stage: pr-open
+next_action: Monitoring PR #266 CI/Aikido checks at 76fc8c08
+worktree_head: 76fc8c08622a2f3201992a38aff12ad54a2d5f81
 priority: 7
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, tests/
