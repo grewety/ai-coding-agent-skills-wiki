@@ -4,11 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-windows-review-supervisor-rundown-and-watchdog
 change_id: fix-windows-review-supervisor-rundown-and-watchdog-01m97gb854ghf5n874avxhq6ey
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/269
 prs: none
-lane: next
-status: brief
-stage: shaping
+lane: now
+status: in-progress
+stage: implementing
+next_action: Phase 1+2 local propose and implementation in w12a-269 (Codex Driver)
+worktree_head: 5ccbe00c0070c2bb11e234a752f5e474f3849632
 priority: 10
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/software-development/openspec-delivery/scripts/review-direct-supervisor.py, skills/software-development/openspec-delivery/scripts/review-direct-supervisor.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs

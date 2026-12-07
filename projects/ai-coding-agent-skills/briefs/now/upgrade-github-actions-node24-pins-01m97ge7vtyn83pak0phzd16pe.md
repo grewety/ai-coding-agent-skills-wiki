@@ -4,11 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: upgrade-github-actions-node24-pins
 change_id: upgrade-github-actions-node24-pins-01m97ge7vtyn83pak0phzd16pe
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/270
 prs: none
-lane: next
-status: brief
-stage: shaping
+lane: now
+status: in-progress
+stage: implementing
+next_action: Phase 1+2 local propose and implementation in w12b-270 (Codex Driver)
+worktree_head: 5ccbe00c0070c2bb11e234a752f5e474f3849632
 priority: 9
 depends_on: none
 scope_paths: .github/workflows/publish-skills.yml, .github/workflows/release.yml, tests/publishing.test.mjs
