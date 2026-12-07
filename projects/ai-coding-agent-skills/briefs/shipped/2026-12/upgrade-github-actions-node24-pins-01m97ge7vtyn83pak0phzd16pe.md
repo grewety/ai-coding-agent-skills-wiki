@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: upgrade-github-actions-node24-pins
 change_id: upgrade-github-actions-node24-pins-01m97ge7vtyn83pak0phzd16pe
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/270
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/271
-lane: now
-status: in-progress
+github_issue: 270
+prs: "271, 273"
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 next_action: PR #271 merged (f56186a); awaiting PR #272 merge for batched Wave 12 archive PR
 worktree_head: f56186a4918e6ee89d0a8f57e8d3d82bc3059688
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: .github/workflows/publish-skills.yml, .github/workflows/release.yml, tests/publishing.test.mjs
 scope_specs: none
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 0a5720e2913e58fb457ba90b0e2346867e799e31
+receipt_sha256: none
+summary: "Upgraded full-SHA GitHub Actions pins in publish-skills.yml and release.yml to verified Node.js 24 releases; verified zero Node.js 20 deprecation warnings on Publish skills run 47886244457 (PR #271 f56186a, archived in PR #273 0a5720e, Issue #270 closed)."
 ---
 
 # Change Brief: Upgrade GitHub Actions Workflow Pins to Node.js 24 Releases
