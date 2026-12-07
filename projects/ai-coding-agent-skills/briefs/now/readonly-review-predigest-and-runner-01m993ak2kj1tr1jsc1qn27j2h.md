@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: readonly-review-predigest-and-runner
 change_id: readonly-review-predigest-and-runner-01m993ak2kj1tr1jsc1qn27j2h
 github_issue: 279
+prs: 280
 lane: now
 status: in_progress
-stage: implementing
-worktree_head: a59ecb9ffe362544b58742b48dc1e196fd824f88
-next_action: Driver implementing canonical read-only review runner with pre-digest in linked worktree
+stage: pr-checks
+worktree_head: d818f6b44557887f5a829c52db767b132dea8278
+next_action: Watching PR #280 CI + Aikido checks
 track: loop-improvement
 priority: 85
 depends_on: none
