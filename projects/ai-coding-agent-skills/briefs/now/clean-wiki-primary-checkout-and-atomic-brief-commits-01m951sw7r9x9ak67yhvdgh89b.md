@@ -8,9 +8,9 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/265
 prs: none
 lane: now
 status: in-progress
-stage: implementing
-next_action: Phase 1+2 local propose and implementation in w11b-265 (Codex Driver)
-worktree_head: 42899bb886ef028ec2cb3e88b81f31775c30dcac
+stage: reviewed-awaiting-rebase
+next_action: Passed claude-opus-5-5 review R2 (PASS, 5bc9412); holding push to rebase onto PR #266 after Decision Card L
+worktree_head: 5bc94123c15f08d56f5ba9e7fab0eb02e11ccf6b
 priority: 9
 depends_on: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/delivery-operations.test.mjs, tests/delivery-operations-workflows.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
