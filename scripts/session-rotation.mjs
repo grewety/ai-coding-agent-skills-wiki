@@ -14,6 +14,26 @@ export const DEFAULT_SOFT_LINES = 250;
 export const DEFAULT_HARD_LINES = 450;
 
 const COMPACTION_RE = /<CONTEXT_SUMMARY>|"type"\s*:\s*"compaction"|"event"\s*:\s*"context_compaction"|"context_compacted"\s*:\s*true/i;
+
+function detectCompaction(text) {
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try {
+      const obj = JSON.parse(trimmed);
+      if (obj?.type === "compaction" || obj?.event === "context_compaction" || obj?.context_compacted === true) {
+        return true;
+      }
+      if (typeof obj?.text === "string" && obj.text.includes("<CONTEXT_SUMMARY>")) return true;
+      if ((obj?.role === "system" || obj?.role === "user") && typeof obj?.content === "string" && obj.content.includes("<CONTEXT_SUMMARY>")) {
+        return true;
+      }
+    } catch {
+      if (COMPACTION_RE.test(trimmed)) return true;
+    }
+  }
+  return false;
+}
 const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Touch|agy|codex|claude|grok|hermes/i;
 const FORBIDDEN_FLAGS = new Set(["--resume", "--continue", "/compact", "ConversationService/CreateConversation"]);
 export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "claude", "claude-code", "grok", "grok-build", "hermes"]);
@@ -73,7 +93,7 @@ export function checkSessionSize(options = {}) {
       measuredBytes = stat.size;
       const text = readFileSync(resolved, "utf8");
       measuredLines = text.length === 0 ? 0 : text.split(/\r?\n/).filter(Boolean).length;
-      compacted = COMPACTION_RE.test(text);
+      compacted = detectCompaction(text);
     }
   }
 

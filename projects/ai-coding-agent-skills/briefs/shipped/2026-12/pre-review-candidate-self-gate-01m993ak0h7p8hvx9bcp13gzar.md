@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: pre-review-candidate-self-gate
 change_id: pre-review-candidate-self-gate-01m993ak0h7p8hvx9bcp13gzar
 github_issue: 278
-prs: 282
-lane: now
-status: in_progress
+prs: "280, 281, 282, 283"
+lane: shipped
+status: shipped
 stage: archive-pending
 worktree_head: 6d802fbd2a6f4c4c293340a55e381d480a8a4f58
 next_action: PR #282 merged at 6d802fb; pending Wave 14 combined archive PR
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/check-candidate.mjs, tests/check-candidate.test.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/preflight-gates.md
 scope_specs: delivery-preflight-automation
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
+receipt_sha256: none
+summary: "Single Local Pre-Review Candidate Self-Gate (check:candidate)"
 ---
 
 # Change Brief: Single Local Pre-Review Candidate Self-Gate (`check:candidate`)

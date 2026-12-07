@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: windows-ci-parallel-sharding
 change_id: windows-ci-parallel-sharding-01m993ajyjzdf4jgbfj2vs0c13
 github_issue: 277
-prs: 281
-lane: now
-status: in_progress
+prs: "280, 281, 282, 283"
+lane: shipped
+status: shipped
 stage: archive-pending
 worktree_head: d79e84073d9bc3a45bb283ef2b054541d024d490
 next_action: PR #281 merged at d79e8407; pending Wave 14 combined archive PR
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, scripts/test-shard.mjs, package.json
 scope_specs: native-test-scheduling
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
+receipt_sha256: none
+summary: Shard and Accelerate Windows CI Verification
 ---
 
 # Change Brief: Shard and Accelerate Windows CI Verification

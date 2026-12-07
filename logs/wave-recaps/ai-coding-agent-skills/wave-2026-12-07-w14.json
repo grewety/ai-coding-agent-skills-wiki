@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-07-w14",
+  "date": "2026-12-07",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-07-w14-verification.json",
+    "sha256": "3d7b3e52ef4ddbd9ce9270f3fda0ef8fe7ed525d9459d24b0544ff7e110151c6"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-07-w14-friction.json",
+      "sha256": "a7161982e2b8896c760b1fd2a360a7aa58eb22439f33403cc013b1de6f528250"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 14 cut Windows CI from 25m32s down to 11m28s-14m28s (2.2x faster) and macOS CI from 13m00s down to 6m35s-10m20s. Next bottleneck: windows-latest shard 2/3 (688-868s) vs shard 1/3 (143-167s) imbalance; rebalancing Windows shard weights or 4 balanced shards will bring Windows CI under 7 minutes.",
+    "preventable_roundtrips": "Each Wave 14 PR hit 1 preventable Ubuntu/macOS test failure: PR #281 missed tests/publishing.test.mjs matrix.os assertion, PR #282 hit tests/delivery-preflight.test.mjs 49-file headroom cap on openspec-delivery, and PR #280 hit Ubuntu /opt/hostedtoolcache and macOS Homebrew git trust checks. Minted a speed-first follow-up brief to enforce declared 49-file headroom in check:candidate and rebalance Windows shards.",
+    "token_efficiency": "Deterministic R1 pre-digest + focused R2 delta follow-ups with claude-opus-5-5 dropped R1 to 59s-2m02s ($0.46-$0.53, 5-12 turns) and R2 delta to 26s-42s ($0.23-$0.37, 5-6 turns) across all 3 PRs. Fixed transcript.jsonl JSONL compaction false-positive in scripts/session-rotation.mjs.",
+    "unexpected_footguns": "First-time Codex worktree launch required 1 enter on trust prompt; orca terminal wait --for tui-idle timed out on active Codex TUI panes so git rev-list/status was used; Windows git worktree remove logged Permission denied on emptied dir after junction unlink (requiring Remove-Item + git worktree prune); Unix trustedHostPath rejected /opt/hostedtoolcache and Homebrew /opt/homebrew/bin/git.",
+    "headroom_pressure": "wave-plan --readiness-lint headroom probe confirmed autonomous-implementation-review at 50/50 files (review-preflight.mjs 54988/55000 B, SKILL.md 6451/6500 chars), openspec-delivery at 49/49 declared headroom, and 4 specs >98% of 45 KB. reviewer-package-headroom-relief is prioritized for Wave 15.",
+    "unnecessary_interruptions": "Zero unnecessary Decision Cards emitted across 3 wiki briefs, 3 Wave 14 product PRs (#280, #281, #282), and combined fast-path archive PR #283.",
+    "plan_overhaul_actions": "Shipped all 3 wiki control-plane briefs (session-rotation, wave-close, readiness/headroom linter), pruned shipped depends_on links in briefs/next/, fixed session-rotation.mjs compaction JSONL parsing, and minted windows-ci-shard-rebalance-and-headroom-parity (priority 85) alongside Wave 15 parallel candidates."
+  }
+}

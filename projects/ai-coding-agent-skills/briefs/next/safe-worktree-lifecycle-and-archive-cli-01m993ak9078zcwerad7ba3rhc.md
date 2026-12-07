@@ -9,7 +9,7 @@ lane: next
 status: ready
 track: loop-improvement
 priority: 70
-depends_on: pre-review-candidate-self-gate-01m993ak0h7p8hvx9bcp13gzar
+depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, skills/software-development/openspec-delivery/scripts/archive-change.mjs
 scope_specs: openspec-protected-finish
 updated: 2026-12-07

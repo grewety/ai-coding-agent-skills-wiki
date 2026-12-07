@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: readonly-review-predigest-and-runner
 change_id: readonly-review-predigest-and-runner-01m993ak2kj1tr1jsc1qn27j2h
 github_issue: 279
-prs: 280
-lane: now
-status: in_progress
+prs: "280, 281, 282, 283"
+lane: shipped
+status: shipped
 stage: pr-checks
 worktree_head: 75f713f03e90317b163f6054ba90cbe407b32819
 next_action: Watching rebased PR #280 sharded CI + Aikido checks on 6d802fb
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs, docs/claude-reviewer.md
 scope_specs: worktree-readonly-review
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
+receipt_sha256: none
+summary: Canonical Read-Only Review Runner with Deterministic Pre-Digest and Delta Follow-Ups
 ---
 
 # Change Brief: Canonical Read-Only Review Runner with Deterministic Pre-Digest and Delta Follow-Ups
