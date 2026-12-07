@@ -5,13 +5,17 @@ project: wiki
 slug: supervisor-context-monitor-and-visible-pane-rotation
 change_id: supervisor-context-monitor-and-visible-pane-rotation-01m993j50kkp7r0t217gvq5gxv
 github_issue: null
-lane: next
-status: ready
+lane: shipped
+status: shipped
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs, runbooks/adapters/antigravity.md
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: cc391dff05a1c319b97460f3d7b2d95893889a97
+receipt_sha256: none
+summary: "Added scripts/session-rotation.mjs (check/rotate) with visible-pane verification, zero-touch YOLO agy launch, and unit tests"
 ---
 
 # Change Brief: Supervisor Session-Size Monitor and New-Visible-Pane Rotation Helper
