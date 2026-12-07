@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { briefIdClaims, fileSnapshot, git, lanes, matchesBriefIdentity, parseFrontmatter, projectRepository, projectPlaybook, readText, safeVaultPath, sha256Hex, validCalendarDate, validChangeId } from "./lib.mjs";
@@ -554,6 +554,108 @@ function loadProjectRepoContext(root, project) {
     worktrees: discoverWorktrees(repoRoot),
     common: gitAbsolutePath(repoRoot, "--git-common-dir"),
   };
+}
+
+function walkFilesRelative(dir, base = dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkFilesRelative(abs, base, out);
+    else if (entry.isFile()) out.push(path.relative(base, abs).replaceAll("\\", "/"));
+  }
+  return out;
+}
+
+export function probeRepoHeadroom(root, project) {
+  let repoRoot = null;
+  try {
+    const context = loadProjectRepoContext(root, project);
+    repoRoot = context.repoRoot;
+  } catch {
+    return [];
+  }
+  if (!repoRoot || !existsSync(repoRoot)) return [];
+
+  const alerts = [];
+  const skillsRoot = path.join(repoRoot, "skills");
+  if (existsSync(skillsRoot) && lstatSync(skillsRoot).isDirectory()) {
+    for (const catEntry of readdirSync(skillsRoot, { withFileTypes: true })) {
+      if (!catEntry.isDirectory()) continue;
+      const catDir = path.join(skillsRoot, catEntry.name);
+      for (const skillEntry of readdirSync(catDir, { withFileTypes: true })) {
+        if (!skillEntry.isDirectory()) continue;
+        const skillDir = path.join(catDir, skillEntry.name);
+        const skillRel = `skills/${catEntry.name}/${skillEntry.name}`;
+        const files = walkFilesRelative(skillDir);
+        if (files.length >= 46) {
+          alerts.push({
+            project,
+            kind: "skill_file_cap",
+            path: skillRel,
+            value: files.length,
+            limit: 50,
+            pct: Math.round((files.length / 50) * 100),
+            detail: `${skillRel} has ${files.length}/50 files (>= 46 threshold)`,
+          });
+        }
+        const skillMd = path.join(skillDir, "SKILL.md");
+        if (skillEntry.name === "autonomous-implementation-review" && existsSync(skillMd)) {
+          const chars = readFileSync(skillMd, "utf8").length;
+          if (chars >= 5800) {
+            alerts.push({
+              project,
+              kind: "skill_md_chars",
+              path: `${skillRel}/SKILL.md`,
+              value: chars,
+              limit: 6500,
+              pct: Math.round((chars / 6500) * 100),
+              detail: `${skillRel}/SKILL.md is ${chars}/6500 chars (>= 5800 threshold)`,
+            });
+          }
+        }
+        const scriptsDir = path.join(skillDir, "scripts");
+        if (existsSync(scriptsDir) && lstatSync(scriptsDir).isDirectory()) {
+          for (const scriptFile of walkFilesRelative(scriptsDir)) {
+            if (!scriptFile.endsWith(".mjs")) continue;
+            const size = statSync(path.join(scriptsDir, scriptFile)).size;
+            if (size >= 49500) {
+              alerts.push({
+                project,
+                kind: "script_bytes",
+                path: `${skillRel}/scripts/${scriptFile}`,
+                value: size,
+                limit: 55000,
+                pct: Math.round((size / 55000) * 100),
+                detail: `${skillRel}/scripts/${scriptFile} is ${size}/55000 bytes (>= 49500 threshold)`,
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const specsRoot = path.join(repoRoot, "openspec", "specs");
+  if (existsSync(specsRoot) && lstatSync(specsRoot).isDirectory()) {
+    for (const specEntry of readdirSync(specsRoot, { withFileTypes: true })) {
+      if (!specEntry.isDirectory()) continue;
+      const specFile = path.join(specsRoot, specEntry.name, "spec.md");
+      if (!existsSync(specFile)) continue;
+      const size = statSync(specFile).size;
+      if (size >= 38250) {
+        alerts.push({
+          project,
+          kind: "spec_bytes",
+          path: `openspec/specs/${specEntry.name}/spec.md`,
+          value: size,
+          limit: 45000,
+          pct: Math.round((size / 45000) * 100),
+          detail: `openspec/specs/${specEntry.name}/spec.md is ${size}/45000 bytes (>= 38250 threshold)`,
+        });
+      }
+    }
+  }
+
+  return alerts.sort((a, b) => b.pct - a.pct || a.path.localeCompare(b.path));
 }
 
 export function lintNextBriefs(root, project) {

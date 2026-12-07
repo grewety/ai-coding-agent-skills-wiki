@@ -1,7 +1,7 @@
 import path from "node:path";
 import { briefIdClaims, lanes, matchesBriefIdentity, projectNames, validCalendarDate, validChangeId } from "./lib.mjs";
 import { locateActiveBrief, readLaneBriefs, readShippedBriefs, requireProject } from "./wiki.mjs";
-import { createOverlapCheck, lintNextBriefs } from "./wiki-overlap.mjs";
+import { createOverlapCheck, lintNextBriefs, probeRepoHeadroom } from "./wiki-overlap.mjs";
 
 const openStatuses = new Set(["brief", "ready"]);
 const incompleteScope = new Set(["unknown_scope", "companion_only_scope", "unresolved_scope"]);
@@ -197,6 +197,7 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
   const eligible = [];
   const excluded = [];
   const readiness = [];
+  const headroomAlerts = [];
   let nextCount = 0;
   for (const name of projects) {
     if (readinessLint) {
@@ -205,6 +206,7 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
       } catch (error) {
         readiness.push({ project: name, message: diagnostic(error) });
       }
+      headroomAlerts.push(...probeRepoHeadroom(root, name));
     }
     let next;
     try {
@@ -220,6 +222,24 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
     if (next.length) assessProject(root, name, next, eligible, excluded);
   }
   eligible.sort((a, b) => rank(a.brief, b.brief));
+  const parallelReadiness = [];
+  if (readinessLint) {
+    const topSlice = eligible.slice(0, Math.min(eligible.length, 6));
+    for (let i = 0; i < topSlice.length; i += 1) {
+      for (let j = i + 1; j < topSlice.length; j += 1) {
+        const left = topSlice[i];
+        const right = topSlice[j];
+        const check = comparePair(left, right);
+        parallelReadiness.push({
+          pair: [left.brief.changeId, right.brief.changeId],
+          parallel: Boolean(check.ok),
+          ...(check.ok
+            ? { sharedCompanions: check.sharedCompanions ?? [] }
+            : { reasons: (check.conflicts ?? []).map((c) => c.detail) }),
+        });
+      }
+    }
+  }
   const recommendation = recommend(eligible, excluded, limit, nextCount);
   const decouplingHints = [];
   for (const { brief, blockers } of excluded) {
@@ -236,7 +256,7 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
     topSingle: eligible[0]?.brief ?? null,
     excluded: excluded.sort((a, b) => rank(a.brief, b.brief)),
     decouplingHints,
-    ...(readinessLint && { readiness }),
+    ...(readinessLint && { readiness, parallelReadiness, headroomAlerts }),
     ...readObservations(root),
   };
 }
@@ -325,6 +345,7 @@ export function renderWavePlan(result, { prompt = false } = {}) {
   const label = (brief) => `${brief.project}/${brief.changeId ?? (brief.filename ? JSON.stringify(brief.filename) : "(unresolved brief)")}`;
   const lines = [prompt ? "# Zero-Prompt Wave Decision Card" : "# Wave plan"];
   for (const warning of result.readiness ?? []) lines.push(`Readiness (${warning.project}) — ${warning.message}`);
+  for (const alert of result.headroomAlerts ?? []) lines.push(`Headroom (${alert.project}) — ${alert.detail}`);
   if (topSingle) {
     const pick = recommendation.briefs.map(label).join(", ");
     lines.push(prompt ? `1. Recommended ${recommendation.mode} wave — ${pick}` : `Recommended ${recommendation.mode} wave — ${pick}`);

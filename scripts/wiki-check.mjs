@@ -189,6 +189,10 @@ function checkProject(project, markdown, today, staleDays, findings) {
 function checkBriefs(project, markdown, today, staleDays, findings) {
   const prefix = `projects/${project}/briefs/`;
   const seen = new Map();
+  const activeIds = new Set();
+  const shippedIds = new Set();
+  const parsedBriefs = [];
+
   for (const [file, text] of markdown) {
     if (!file.startsWith(prefix)) continue;
     let data;
@@ -200,8 +204,13 @@ function checkBriefs(project, markdown, today, staleDays, findings) {
     }
     const rel = file.slice(prefix.length);
     const parts = rel.split("/");
-    validateBrief(file, project, parts, data, today, staleDays, findings);
+    parsedBriefs.push({ file, parts, data });
     if (data.change_id) {
+      if (parts.length === 3 && parts[0] === "shipped") {
+        shippedIds.add(String(data.change_id).trim());
+      } else if (parts.length === 2 && lanes.includes(parts[0])) {
+        activeIds.add(String(data.change_id).trim());
+      }
       if (seen.has(data.change_id)) {
         findings.push(fail(file, 1, "duplicate-brief", `Duplicate change_id ${data.change_id} (also at ${seen.get(data.change_id)})`));
       } else {
@@ -209,11 +218,24 @@ function checkBriefs(project, markdown, today, staleDays, findings) {
       }
     }
   }
+
+  for (const { file, parts, data } of parsedBriefs) {
+    validateBrief(file, project, parts, data, today, staleDays, findings, { activeIds, shippedIds });
+  }
 }
 
-function validateBrief(file, project, parts, data, today, staleDays, findings) {
+function validateBrief(file, project, parts, data, today, staleDays, findings, { activeIds = new Set(), shippedIds = new Set() } = {}) {
   const slug = data.slug;
   const changeId = data.change_id;
+  if (typeof data.title === "string" && /^\s*Change Brief\s+[—-]\s+Change Brief\s+[—-]/i.test(data.title)) {
+    findings.push(fail(file, 1, "duplicate-title-prefix", `Duplicate "Change Brief —" title prefix in "${data.title}"`));
+  }
+  if (data.priority !== undefined && data.priority !== null && String(data.priority).trim() !== "") {
+    const rawPrio = String(data.priority).trim();
+    if (!/^\d+$/.test(rawPrio) || !Number.isSafeInteger(Number(rawPrio))) {
+      findings.push(fail(file, 1, "invalid-priority", `Malformed priority "${rawPrio}"; expected a non-negative integer`));
+    }
+  }
   if (data.project !== project) {
     findings.push(fail(file, 1, "project-mismatch", `Brief project ${data.project ?? "missing"} must match ${project}`));
   }
@@ -257,6 +279,19 @@ function validateBrief(file, project, parts, data, today, staleDays, findings) {
     }
     if (data.status === "shipped" || data.status === "archived") {
       findings.push(fail(file, 1, "shipped-status", "Shipped briefs belong under briefs/shipped/YYYY-MM/"));
+    }
+    if ((dirLane === "now" || dirLane === "next") && data.depends_on && !/^none$/i.test(String(data.depends_on).trim())) {
+      const deps = String(data.depends_on)
+        .split(/[\s,]+/)
+        .map((item) => item.trim())
+        .filter(Boolean);
+      for (const dep of deps) {
+        if (shippedIds.has(dep)) {
+          findings.push(warn(file, 1, "shipped-depends-on", `depends_on ${dep} has already shipped; prune it to depends_on: none`));
+        } else if (!activeIds.has(dep)) {
+          findings.push(fail(file, 1, "broken-depends-on", `depends_on references unknown or deleted brief "${dep}"`));
+        }
+      }
     }
     if (dirLane === "now" && data.updated && datePattern.test(String(data.updated)) && datePattern.test(today)) {
       const ageDays = Math.floor((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${data.updated}T00:00:00Z`)) / 86400000);

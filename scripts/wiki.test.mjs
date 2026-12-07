@@ -1627,3 +1627,81 @@ test("wiki.mjs wave-close supports dry-run, real closeout with 7-question retros
   rmSync(root, { recursive: true, force: true });
   rmSync(evidenceRoot, { recursive: true, force: true });
 });
+
+test("wiki-check validates depends_on, duplicate title prefix, and priority; wave-plan reports parallelReadiness and headroomAlerts", () => {
+  const root = vault();
+  const shippedId = "shipped-dep-0123456789abcdefghjkmnpqrs";
+  mkdirSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-12"), { recursive: true });
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "shipped", "2026-12", `${shippedId}.md`),
+    `---\ntitle: Shipped Dep\ntype: brief\nproject: demo\nslug: shipped-dep\nchange_id: ${shippedId}\nlane: shipped\nstatus: shipped\nshipped_date: 2026-12-07\nshipped_commit: abc1234\nreceipt_sha256: none\nsummary: Done\nupdated: 2026-12-07\n---\n\n# Shipped Dep\n`,
+  );
+
+  const badId = "bad-meta-0123456789abcdefghjkmnpqrt";
+  mkdirSync(path.join(root, "projects", "demo", "briefs", "next"), { recursive: true });
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "next", `${badId}.md`),
+    `---\ntitle: Change Brief — Change Brief — Duplicate Prefix\ntype: brief\nproject: demo\nslug: bad-meta\nchange_id: ${badId}\nlane: next\nstatus: ready\npriority: high\ndepends_on: missing-brief-0123456789abcdefghjkmnpqrv, ${shippedId}\nupdated: 2026-12-07\n---\n\n# Bad\n`,
+  );
+  const findings = checkVault(root);
+  const rules = findings.map((f) => `${f.severity}:${f.rule}`);
+  assert.ok(rules.includes("fail:duplicate-title-prefix"), `missing duplicate-title-prefix in ${rules}`);
+  assert.ok(rules.includes("fail:invalid-priority"), `missing invalid-priority in ${rules}`);
+  assert.ok(rules.includes("fail:broken-depends-on"), `missing broken-depends-on in ${rules}`);
+  assert.ok(rules.includes("warn:shipped-depends-on"), `missing shipped-depends-on in ${rules}`);
+
+  const repo = mkdtempSync(path.join(tmpdir(), "wiki-headroom-repo-"));
+  run("git", ["init", "-b", "main"], repo);
+  run("git", ["config", "user.name", "Test"], repo);
+  run("git", ["config", "user.email", "test@example.com"], repo);
+  run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], repo);
+  const skillDir = path.join(repo, "skills", "cat", "demo-skill");
+  mkdirSync(path.join(skillDir, "scripts"), { recursive: true });
+  for (let i = 0; i < 47; i += 1) writeFileSync(path.join(skillDir, `f${i}.txt`), "ok\n");
+  writeFileSync(path.join(skillDir, "scripts", "big.mjs"), "x".repeat(50_000));
+  mkdirSync(path.join(repo, "openspec", "specs", "demo-cap"), { recursive: true });
+  writeFileSync(path.join(repo, "openspec", "specs", "demo-cap", "spec.md"), "y".repeat(39_000));
+  writeFileSync(path.join(repo, "a.js"), "export const a = 1;\n");
+  writeFileSync(path.join(repo, "b.js"), "export const b = 2;\n");
+  run("git", ["add", "-A"], repo);
+  run("git", ["commit", "-m", "init"], repo);
+
+  writeFileSync(
+    path.join(root, "projects", "demo", "PROJECT.md"),
+    "---\ntitle: Demo\ntype: project\nrepo: example/demo\nupdated: 2026-12-07\n---\n\n# Demo\n",
+  );
+  mkdirSync(path.join(root, "_meta"), { recursive: true });
+  writeFileSync(
+    path.join(root, "_meta", "local.md"),
+    localBindings([{ project_key: "demo", project_path: "projects/demo", repository: "example/demo", repository_root: repo }]),
+  );
+  rmSync(path.join(root, "projects", "demo", "briefs", "next", `${badId}.md`));
+  const idA = "alpha-0123456789abcdefghjkmnpqrx";
+  const idB = "beta-0123456789abcdefghjkmnpqry";
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "next", `${idA}.md`),
+    `---\ntitle: Alpha\ntype: brief\nproject: demo\nslug: alpha\nchange_id: ${idA}\nlane: next\nstatus: ready\npriority: 90\ndepends_on: none\nscope_paths: a.js\nupdated: 2026-12-07\n---\n\n# Alpha\n`,
+  );
+  writeFileSync(
+    path.join(root, "projects", "demo", "briefs", "next", `${idB}.md`),
+    `---\ntitle: Beta\ntype: brief\nproject: demo\nslug: beta\nchange_id: ${idB}\nlane: next\nstatus: ready\npriority: 80\ndepends_on: none\nscope_paths: b.js\nupdated: 2026-12-07\n---\n\n# Beta\n`,
+  );
+
+  const planRes = spawnSync(
+    process.execPath,
+    [wiki, "wave-plan", "--root", root, "--project", "demo", "--readiness-lint", "--json"],
+    { encoding: "utf8" },
+  );
+  assert.equal(planRes.status, 0, planRes.stderr || planRes.stdout);
+  const planJson = JSON.parse(planRes.stdout);
+  assert.equal(planJson.parallelReadiness.length, 1);
+  assert.equal(planJson.parallelReadiness[0].parallel, true);
+  const alertKinds = planJson.headroomAlerts.map((a) => a.kind);
+  assert.ok(alertKinds.includes("skill_file_cap"));
+  assert.ok(alertKinds.includes("script_bytes"));
+  assert.ok(alertKinds.includes("spec_bytes"));
+  assert.ok(planJson.headroomAlerts.every((a) => !path.isAbsolute(a.path)));
+
+  rmSync(root, { recursive: true, force: true });
+  rmSync(repo, { recursive: true, force: true });
+});
