@@ -1,0 +1,481 @@
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { atomicWrite, vaultRoot } from "./lib.mjs";
+
+export const DEFAULT_THRESHOLD_PCT = 65;
+export const DEFAULT_REQUIRED_PCT = 80;
+export const DEFAULT_SOFT_BYTES = 1_500_000;
+export const DEFAULT_HARD_BYTES = 2_500_000;
+export const DEFAULT_SOFT_LINES = 250;
+export const DEFAULT_HARD_LINES = 450;
+
+const COMPACTION_RE = /<CONTEXT_SUMMARY>|"type"\s*:\s*"compaction"|"event"\s*:\s*"context_compaction"|"context_compacted"\s*:\s*true/i;
+const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Touch|agy|codex|claude/i;
+const FORBIDDEN_FLAGS = new Set(["--resume", "--continue", "/compact", "ConversationService/CreateConversation"]);
+
+const usage = `Usage:
+  node scripts/session-rotation.mjs check [--transcript <path>] [--used-pct <n>] [--threshold-pct <n>] [--soft-bytes <n>] [--hard-bytes <n>] [--json]
+  node scripts/session-rotation.mjs rotate --project <name> --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude] [--zero-touch <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
+`;
+
+function defaultRunner(command, args, options = {}) {
+  const res = spawnSync(command, args, {
+    encoding: "utf8",
+    shell: false,
+    timeout: options.timeoutMs ?? 30_000,
+    cwd: options.cwd,
+    env: options.env ?? process.env,
+  });
+  return {
+    status: res.status ?? (res.error ? 1 : 0),
+    stdout: res.stdout ?? "",
+    stderr: res.stderr ?? (res.error ? res.error.message : ""),
+    error: res.error ?? null,
+  };
+}
+
+export function checkSessionSize(options = {}) {
+  const thresholdPct = Number(options.thresholdPct ?? DEFAULT_THRESHOLD_PCT);
+  const requiredPct = Number(options.requiredPct ?? DEFAULT_REQUIRED_PCT);
+  const softBytes = Number(options.softBytes ?? DEFAULT_SOFT_BYTES);
+  const hardBytes = Number(options.hardBytes ?? DEFAULT_HARD_BYTES);
+  const softLines = Number(options.softLines ?? DEFAULT_SOFT_LINES);
+  const hardLines = Number(options.hardLines ?? DEFAULT_HARD_LINES);
+
+  if (!Number.isFinite(thresholdPct) || thresholdPct <= 0 || thresholdPct > 100) {
+    throw new Error("Expected --threshold-pct to be a number between 1 and 100.");
+  }
+
+  let usedPct = null;
+  if (options.usedPct !== undefined && options.usedPct !== null && options.usedPct !== "") {
+    const parsed = Number(options.usedPct);
+    if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) {
+      throw new Error("Expected --used-pct to be a number between 0 and 100.");
+    }
+    usedPct = parsed;
+  }
+
+  let transcriptPresent = false;
+  let measuredBytes = 0;
+  let measuredLines = 0;
+  let compacted = false;
+
+  if (options.transcript) {
+    const resolved = path.resolve(options.transcript);
+    if (existsSync(resolved)) {
+      transcriptPresent = true;
+      const stat = statSync(resolved);
+      measuredBytes = stat.size;
+      const text = readFileSync(resolved, "utf8");
+      measuredLines = text.length === 0 ? 0 : text.split(/\r?\n/).filter(Boolean).length;
+      compacted = COMPACTION_RE.test(text);
+    }
+  }
+
+  const reasons = [];
+  let status = "ok";
+
+  if (compacted) {
+    status = "rotate_required";
+    reasons.push("Context compaction detected in session transcript.");
+  }
+  if (usedPct !== null) {
+    if (usedPct >= requiredPct) {
+      status = "rotate_required";
+      reasons.push(`Context utilization ${usedPct}% >= hard ceiling ${requiredPct}%.`);
+    } else if (usedPct >= thresholdPct) {
+      if (status !== "rotate_required") status = "rotate_recommended";
+      reasons.push(`Context utilization ${usedPct}% >= rotation threshold ${thresholdPct}%.`);
+    }
+  }
+  if (transcriptPresent) {
+    if (measuredBytes >= hardBytes) {
+      status = "rotate_required";
+      reasons.push(`Transcript size ${measuredBytes} B >= hard ceiling ${hardBytes} B.`);
+    } else if (measuredBytes >= softBytes) {
+      if (status !== "rotate_required") status = "rotate_recommended";
+      reasons.push(`Transcript size ${measuredBytes} B >= soft threshold ${softBytes} B.`);
+    }
+    if (measuredLines >= hardLines) {
+      status = "rotate_required";
+      reasons.push(`Transcript lines ${measuredLines} >= hard ceiling ${hardLines}.`);
+    } else if (measuredLines >= softLines) {
+      if (status !== "rotate_required") status = "rotate_recommended";
+      reasons.push(`Transcript lines ${measuredLines} >= soft threshold ${softLines}.`);
+    }
+  }
+
+  return {
+    status,
+    shouldRotate: status !== "ok",
+    reason: reasons.length > 0 ? reasons.join(" ") : "Session size within healthy bounds.",
+    thresholdPct,
+    usedPct,
+    compacted,
+    measuredBytes,
+    measuredLines,
+    transcriptPresent,
+  };
+}
+
+export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, pointer, wikiRoot }) {
+  if (!pointer || typeof pointer !== "string" || !pointer.trim()) {
+    throw new Error("A non-empty rotation pointer is required.");
+  }
+  if (pointer.length > 500) {
+    throw new Error(`Rotation pointer exceeds 500 characters (${pointer.length}).`);
+  }
+  if (/[\r\n]/.test(pointer)) {
+    throw new Error("Rotation pointer must be a single line.");
+  }
+  const safeQuote = (val) => `'${String(val).replaceAll("'", "''")}'`;
+  let args;
+  if (agent === "agy") {
+    args = zeroTouch
+      ? ["agy", "--dangerously-skip-permissions", "-i", pointer]
+      : ["agy", "-i", pointer];
+  } else if (agent === "codex") {
+    args = ["codex", "--approve-for-me", "-C", wikiRoot, "--", pointer];
+  } else if (agent === "claude") {
+    args = zeroTouch
+      ? ["claude", "--dangerously-skip-permissions", pointer]
+      : ["claude", pointer];
+  } else {
+    throw new Error(`Unsupported rotation agent "${agent}". Expected agy, codex, or claude.`);
+  }
+  for (const token of args) {
+    if (FORBIDDEN_FLAGS.has(token)) {
+      throw new Error(`Forbidden rotation token "${token}" detected.`);
+    }
+  }
+  const commandString = args.map((token, idx) => (idx === 0 || /^[A-Za-z0-9_.:/-]+$/.test(token) ? token : safeQuote(token))).join(" ");
+  return { agent, zeroTouch, args, commandString };
+}
+
+function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) {
+  const st = runner("git", ["-C", dir, "status", "--porcelain"]);
+  if (st.status !== 0) {
+    throw new Error(`Failed to inspect ${label} Git status: ${st.stderr.trim() || "unknown error"}`);
+  }
+  if (st.stdout.trim() !== "") {
+    throw new Error(`${label} checkout is dirty; commit or clean before rotating.`);
+  }
+  if (checkWorktrees) {
+    const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"]);
+    if (wt.status !== 0) {
+      throw new Error(`Failed to inspect ${label} worktrees: ${wt.stderr.trim() || "unknown error"}`);
+    }
+    const count = wt.stdout.split(/\r?\n/).filter((line) => line.startsWith("worktree ")).length;
+    if (count > 1) {
+      throw new Error(`${label} still has ${count - 1} linked worktree(s); retire them before rotating.`);
+    }
+  }
+}
+
+export function executeRotation(options = {}, runner = defaultRunner) {
+  if (options.background) {
+    throw new Error("Hidden background rotation (ConversationService) is forbidden when a visible pane adapter is active.");
+  }
+  const adapter = options.adapter ?? "orca";
+  if (!["orca", "herdr"].includes(adapter)) {
+    throw new Error(`Unsupported pane adapter "${adapter}". Expected orca or herdr.`);
+  }
+  const agent = options.agent ?? "agy";
+  const zeroTouch = options.zeroTouch !== false;
+  const wikiRoot = path.resolve(options.wikiRoot ?? vaultRoot());
+  const project = options.project;
+  const wave = options.wave;
+  const recordsRoot = options.recordsRoot;
+  const deadline = options.deadline;
+  const wavesRemaining = Number(options.wavesRemaining);
+  const maxWallHours = options.maxWallHours ?? "6";
+  const autoPromote = options.autoPromote ?? "true";
+  const dryRun = Boolean(options.dryRun);
+  const title = options.title ?? `Supervisor ${wave ?? "next"}`;
+
+  if (!project) throw new Error("Missing --project for rotate.");
+  if (!wave || !/^[a-z0-9][a-z0-9._-]*$/i.test(wave)) throw new Error("Missing or invalid --wave identifier.");
+  if (!recordsRoot || !path.isAbsolute(recordsRoot)) throw new Error("An absolute --records-root is required.");
+  if (!deadline || !Number.isFinite(Date.parse(deadline)) || Date.parse(deadline) <= Date.now()) {
+    throw new Error("Expected --deadline to be a valid future ISO-8601 UTC timestamp (halt wave train if expired).");
+  }
+  if (!Number.isInteger(wavesRemaining) || wavesRemaining < 1) {
+    throw new Error("Expected --waves-remaining to be an integer >= 1 (halt wave train when 0).");
+  }
+
+  const pauseFile = options.pauseFile ?? path.join(recordsRoot, "wave-train.pause");
+  if (existsSync(pauseFile)) {
+    return {
+      ok: false,
+      halted: true,
+      safeToRetirePredecessor: false,
+      reason: "Kill-switch pause file is present; halting cleanly without rotating.",
+    };
+  }
+
+  if (!options.skipCleanCheck) {
+    checkCleanGitRepo(wikiRoot, "wiki", runner);
+    if (options.repoRoot) {
+      checkCleanGitRepo(path.resolve(options.repoRoot), "product", runner, { checkWorktrees: true });
+    }
+  }
+
+  const waveDir = path.join(recordsRoot, "waves", wave);
+  const handoverFile = path.join(waveDir, "handover.md");
+  const rotationFile = path.join(waveDir, "rotation-prompt.md");
+
+  const wavePlanBaseArgs = [
+    path.join(wikiRoot, "scripts", "wiki.mjs"),
+    "wave-plan",
+    "--project", project,
+    "--emit-rotation",
+    "--handover-file", handoverFile,
+    "--rotation-file", rotationFile,
+    "--deadline", deadline,
+    "--waves-remaining", String(wavesRemaining),
+    "--max-wall-hours", String(maxWallHours),
+    "--auto-promote", String(autoPromote),
+    "--pause-file", pauseFile,
+  ];
+  const fullRes = runner(process.execPath, [...wavePlanBaseArgs, "--json"], { cwd: wikiRoot });
+  if (fullRes.status !== 0) {
+    throw new Error(`wave-plan --emit-rotation failed: ${fullRes.stderr.trim() || fullRes.stdout.trim()}`);
+  }
+  const ptrRes = runner(process.execPath, [...wavePlanBaseArgs, "--pointer"], { cwd: wikiRoot });
+  if (ptrRes.status !== 0) {
+    throw new Error(`wave-plan --emit-rotation --pointer failed: ${ptrRes.stderr.trim() || ptrRes.stdout.trim()}`);
+  }
+
+  const fullPayload = JSON.parse(fullRes.stdout);
+  const pointer = ptrRes.stdout.trim();
+  const launch = buildAgentLaunchCommand({ agent, zeroTouch, pointer, wikiRoot });
+
+  if (dryRun) {
+    return {
+      ok: true,
+      dryRun: true,
+      adapter,
+      agent,
+      zeroTouch,
+      title,
+      handoverFile,
+      rotationFile,
+      pointer,
+      launchCommand: launch.commandString,
+      safeToRetirePredecessor: false,
+    };
+  }
+
+  mkdirSync(waveDir, { recursive: true });
+  atomicWrite(handoverFile, `${JSON.stringify(fullPayload.handover, null, 2)}\n`);
+  atomicWrite(rotationFile, `${fullPayload.rotation_prompt}\n`);
+
+  let newHandle = null;
+  let screenText = "";
+
+  if (adapter === "orca") {
+    const useSplit = options.layout === "split" && Boolean(options.currentTerminal);
+    const createArgs = useSplit
+      ? ["terminal", "split", "--terminal", options.currentTerminal, "--command", launch.commandString, "--json"]
+      : ["terminal", "create", "--worktree", `path:${wikiRoot.replaceAll("\\", "/")}`, "--title", title, "--command", launch.commandString, "--focus", "--json"];
+    const created = runner("orca", createArgs, { cwd: wikiRoot });
+    if (created.status !== 0) {
+      return {
+        ok: false,
+        safeToRetirePredecessor: false,
+        reason: `Failed to open new visible Orca pane: ${created.stderr.trim() || created.stdout.trim()}`,
+      };
+    }
+    try {
+      const parsed = JSON.parse(created.stdout);
+      newHandle = parsed?.result?.handle ?? parsed?.result?.terminal?.handle ?? null;
+    } catch {
+      newHandle = null;
+    }
+    if (!newHandle) {
+      return {
+        ok: false,
+        safeToRetirePredecessor: false,
+        reason: "Orca pane launch returned no terminal handle; keeping predecessor active.",
+      };
+    }
+    if (useSplit) {
+      runner("orca", ["terminal", "set-pane-title", "--terminal", newHandle, "--title", title, "--json"], { cwd: wikiRoot });
+    }
+
+    const readRes = runner("orca", ["terminal", "read", "--terminal", newHandle, "--screen", "--json"], { cwd: wikiRoot });
+    if (readRes.status !== 0) {
+      return {
+        ok: false,
+        newHandle,
+        safeToRetirePredecessor: false,
+        reason: `Failed to read back new visible pane ${newHandle}: ${readRes.stderr.trim()}`,
+      };
+    }
+    try {
+      const parsedRead = JSON.parse(readRes.stdout);
+      screenText = String(parsedRead?.result?.text ?? parsedRead?.result?.screen ?? parsedRead?.result?.content ?? readRes.stdout);
+    } catch {
+      screenText = readRes.stdout;
+    }
+  } else {
+    const splitRes = runner("herdr", ["pane", "split", "--cwd", wikiRoot], { cwd: wikiRoot });
+    if (splitRes.status !== 0 || !splitRes.stdout.trim()) {
+      return {
+        ok: false,
+        safeToRetirePredecessor: false,
+        reason: `Failed to open new visible Herdr pane: ${splitRes.stderr.trim()}`,
+      };
+    }
+    newHandle = splitRes.stdout.trim().split(/\s+/)[0];
+    const sendRes = runner("herdr", ["pane", "send-text", newHandle, launch.commandString], { cwd: wikiRoot });
+    if (sendRes.status !== 0) {
+      return {
+        ok: false,
+        newHandle,
+        safeToRetirePredecessor: false,
+        reason: `Failed to send launch command to Herdr pane ${newHandle}: ${sendRes.stderr.trim()}`,
+      };
+    }
+    runner("herdr", ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot });
+    const readRes = runner("herdr", ["pane", "read", newHandle], { cwd: wikiRoot });
+    if (readRes.status !== 0) {
+      return {
+        ok: false,
+        newHandle,
+        safeToRetirePredecessor: false,
+        reason: `Failed to verify Herdr pane ${newHandle}: ${readRes.stderr.trim()}`,
+      };
+    }
+    screenText = readRes.stdout;
+  }
+
+  const verified = ACTIVE_TURN_RE.test(screenText);
+  if (!verified) {
+    return {
+      ok: false,
+      adapter,
+      newHandle,
+      safeToRetirePredecessor: false,
+      reason: "New visible pane did not confirm active turn startup; keeping predecessor alive.",
+    };
+  }
+
+  return {
+    ok: true,
+    adapter,
+    agent,
+    zeroTouch,
+    newHandle,
+    title,
+    handoverFile,
+    rotationFile,
+    pointer,
+    launchCommand: launch.commandString,
+    safeToRetirePredecessor: true,
+  };
+}
+
+function main() {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args: process.argv.slice(2),
+      allowPositionals: true,
+      options: {
+        transcript: { type: "string" },
+        "used-pct": { type: "string" },
+        "threshold-pct": { type: "string" },
+        "soft-bytes": { type: "string" },
+        "hard-bytes": { type: "string" },
+        project: { type: "string" },
+        wave: { type: "string" },
+        "records-root": { type: "string" },
+        deadline: { type: "string" },
+        "waves-remaining": { type: "string" },
+        "max-wall-hours": { type: "string" },
+        "auto-promote": { type: "string" },
+        "pause-file": { type: "string" },
+        adapter: { type: "string" },
+        agent: { type: "string" },
+        "zero-touch": { type: "string" },
+        "current-terminal": { type: "string" },
+        layout: { type: "string" },
+        title: { type: "string" },
+        "repo-root": { type: "string" },
+        "wiki-root": { type: "string" },
+        background: { type: "boolean", default: false },
+        "dry-run": { type: "boolean", default: false },
+        json: { type: "boolean", default: false },
+        help: { type: "boolean", short: "h", default: false },
+      },
+    });
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+    return;
+  }
+
+  const { positionals, values } = parsed;
+  const subcommand = positionals[0];
+  if (values.help || !subcommand) {
+    console.log(usage.trimEnd());
+    if (!values.help) process.exitCode = 1;
+    return;
+  }
+
+  try {
+    if (subcommand === "check") {
+      const result = checkSessionSize({
+        transcript: values.transcript,
+        usedPct: values["used-pct"],
+        thresholdPct: values["threshold-pct"],
+        softBytes: values["soft-bytes"],
+        hardBytes: values["hard-bytes"],
+      });
+      if (values.json) console.log(JSON.stringify(result, null, 2));
+      else console.log(`${result.status}: ${result.reason}`);
+      return;
+    }
+    if (subcommand === "rotate") {
+      const zeroTouch = values["zero-touch"] === undefined ? true : values["zero-touch"] !== "false";
+      const result = executeRotation({
+        project: values.project,
+        wave: values.wave,
+        recordsRoot: values["records-root"],
+        deadline: values.deadline,
+        wavesRemaining: values["waves-remaining"],
+        maxWallHours: values["max-wall-hours"],
+        autoPromote: values["auto-promote"],
+        pauseFile: values["pause-file"],
+        adapter: values.adapter,
+        agent: values.agent,
+        zeroTouch,
+        currentTerminal: values["current-terminal"],
+        layout: values.layout,
+        title: values.title,
+        repoRoot: values["repo-root"],
+        wikiRoot: values["wiki-root"],
+        background: values.background,
+        dryRun: values["dry-run"],
+      });
+      if (values.json) console.log(JSON.stringify(result, null, 2));
+      else console.log(result.ok ? `rotate ok (${result.dryRun ? "dry-run" : result.newHandle})` : `rotate blocked: ${result.reason}`);
+      if (!result.ok) process.exitCode = 1;
+      return;
+    }
+    console.error(`Unknown subcommand "${subcommand}".\n${usage.trimEnd()}`);
+    process.exitCode = 1;
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
