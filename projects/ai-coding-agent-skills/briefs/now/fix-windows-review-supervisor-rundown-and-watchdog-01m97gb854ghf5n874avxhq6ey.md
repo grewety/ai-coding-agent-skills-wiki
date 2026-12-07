@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: fix-windows-review-supervisor-rundown-and-watchdog
 change_id: fix-windows-review-supervisor-rundown-and-watchdog-01m97gb854ghf5n874avxhq6ey
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/269
-prs: none
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/272
 lane: now
 status: in-progress
-stage: reviewed-awaiting-rebase
-next_action: Passed live claude-opus-5-5 review R1 (PASS, 0 code findings, c29f355); holding push to rebase onto PR #271
-worktree_head: c29f3550e652ed8cc790cee7150fd0b5cdbb9fbf
+stage: pr-open
+next_action: Monitoring PR #272 CI/Aikido checks at f82a07f3
+worktree_head: f82a07f3f2f3dc962203387db6609007578fc53e
 priority: 10
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-discovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/software-development/openspec-delivery/scripts/agent-discovery.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs

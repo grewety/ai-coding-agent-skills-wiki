@@ -8,9 +8,9 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/270
 prs: https://github.com/grewety/ai-coding-agent-skills/pull/271
 lane: now
 status: in-progress
-stage: pr-open
-next_action: Monitoring PR #271 CI/Aikido checks at ed76ecdf
-worktree_head: ed76ecdf94a257b3f704c65e26b424f281b72754
+stage: merged-pending-archive
+next_action: PR #271 merged (f56186a); awaiting PR #272 merge for batched Wave 12 archive PR
+worktree_head: f56186a4918e6ee89d0a8f57e8d3d82bc3059688
 priority: 9
 depends_on: none
 scope_paths: .github/workflows/publish-skills.yml, .github/workflows/release.yml, tests/publishing.test.mjs
