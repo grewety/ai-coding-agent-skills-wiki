@@ -13,7 +13,7 @@ priority: 9
 depends_on: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/delivery-operations.test.mjs, tests/delivery-operations-workflows.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Change Brief: Clean Wiki Primary Checkout, Atomic Brief Commits & Off-Git Runtime Telemetry
@@ -41,6 +41,8 @@ Consolidates Wave 4 `wave-recap` findings (`wave-governance-observation-01m94acz
    - Document and support running parallel wiki mutations in a linked Git worktree of the wiki repo (leaving the primary wiki checkout permanently clean as a `main` mirror, matching the target-repository model).
    - Ensure `wiki.mjs doctor` and `reconcile` recognize linked wiki worktrees cleanly (using `git rev-parse --git-common-dir` / `--show-toplevel`) without false-failing on `extensions.worktreeConfig` or reciprocal pointer checks.
    - Add a fail-closed clean-primary-checkout preflight to `wiki.mjs reconcile` and `wiki.mjs wave-plan` that verifies `git status --porcelain` is empty in **both** the target product repository's primary `main` checkout and the operational wiki's primary checkout (and flags stale/orphaned worktrees) before allowing a new wave to claim or dispatch.
+4. **Windows private-ACL test-fixture isolation (`tests/delivery-operations.test.mjs`, `tests/delivery-operations-wave-train.mjs`):**
+   - On Windows developer hosts where local sandbox tools (such as Codex AppContainer/restricted sandbox SIDs) add extra Allow ACEs to `%TEMP%`, `mkdtemp(path.join(tmpdir(), ...))` inherits those non-owner ACEs and causes `verifyPrivateDirectory` tests to false-fail (`Windows directory custody is unverified`). Add a deterministic Windows test-fixture helper that locks temporary test `records` directories to owner + `SYSTEM` + `Administrators` (inheritance disabled) so tests are immune to host `%TEMP%` ACL pollution without weakening production `verifyPrivateDirectory` checks.
 
 ## Hard Invariants
 

@@ -5,17 +5,17 @@ project: ai-coding-agent-skills
 slug: git-native-brief-claim-leases
 change_id: git-native-brief-claim-leases-01m93fxrfkz8b1327ha68m41ck
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/260
-prs: none
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/262
 lane: now
 status: in-progress
-stage: implementing
-next_action: Phase 2 local implementation in w10b-260 (frozen plan e24d2929)
-worktree_head: e24d2929e6756a7669a70c40386564889e5201a4
+stage: pr-open
+next_action: Monitoring PR #262 CI/Aikido checks at 0d10ea29
+worktree_head: 0d10ea29b3cffcc70ca2e875ad1f92d1db6a5a77
 priority: 8
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, docs/delivery-operations.md, openspec/specs/delivery-wiki/spec.md, tests/delivery-operations.test.mjs, packages/delivery-wiki-cli/
 scope_specs: delivery-wiki
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Change Brief: Git-Native Cross-Machine Brief Claim Leases (Protected Ledger Branch)

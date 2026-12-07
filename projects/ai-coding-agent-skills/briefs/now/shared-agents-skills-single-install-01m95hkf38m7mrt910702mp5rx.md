@@ -8,13 +8,13 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/259
 prs: https://github.com/grewety/ai-coding-agent-skills/pull/261
 lane: now
 status: in-progress
-stage: pr-open
-next_action: Monitoring PR #261 CI/Aikido checks at 1367da6d
-worktree_head: 1367da6d958025b985c18ff7167443ce9abfd68f
+stage: merged-pending-archive
+next_action: PR #261 merged (2b7b2ff); awaiting PR #262 merge for batched Wave 10 archive PR
+worktree_head: 2b7b2ff7846c7da749988f387ca7822025b361d2
 priority: 10
 depends_on: none
 scope_paths: scripts/install-local-skills.mjs, scripts/AGENTS.md, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-installation.md, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/documentation.test.mjs
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Change Brief: Install Skills Once via Shared ~/.agents/skills
