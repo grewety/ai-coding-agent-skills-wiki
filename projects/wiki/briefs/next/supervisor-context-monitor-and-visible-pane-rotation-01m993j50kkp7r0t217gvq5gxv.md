@@ -33,19 +33,19 @@ Observed during Waves 10–13:
    - `rotate`: executes the fail-closed visible-pane rotation sequence:
      1. Verifies clean primary checkouts and pause-file absence,
      2. Generates deterministic `handover.md`, `rotation-prompt.md`, and `<= 500`-char `--pointer` outside Git under `$RECORDS_ROOT/waves/<wave>/`,
-     3. Opens a **new visible pane** via the active adapter (`orca terminal split` or `orca terminal create --focus` + `orca terminal set-pane-title` / `herdr pane split`), launches a fresh 0%-context foreground agent CLI inside that new pane (never `--resume`, `--continue`, `/compact`, or hidden background APIs; when agent is `agy` and zero-touch / Wave-Train mode is enabled, **always** pass `--dangerously-skip-permissions` YOLO mode), and submits the pointer with `-i` or `--wait-submit`,
+     3. Opens a **new visible pane** via the active adapter (`orca terminal split` or `orca terminal create --focus` + `orca terminal set-pane-title` / `herdr pane split`), launches a fresh 0%-context foreground agent CLI inside that new pane (never `--resume`, `--continue`, `/compact`, or hidden background APIs; when zero-touch / Wave-Train mode is enabled, **always** pass the CLI's YOLO mode flag: `agy --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`, or `claude --dangerously-skip-permissions`), and submits the pointer with `-i` / positional prompt or `--wait-submit`,
      4. Reads back the new visible pane (`orca terminal read --screen`) to verify active turn startup **before** signaling safe predecessor retirement.
 2. Add deterministic unit tests in `scripts/session-rotation.test.mjs` with mocked transcript files and mocked Orca/Herdr CLI subprocesses covering:
    - Threshold detection (`< 65%` ok, `>= 65%` rotate, post-compaction rotate),
    - Fail-closed behavior when new-pane turn-start verification fails (keeps predecessor alive),
    - Refusal to call hidden background conversation APIs,
-   - Zero-touch `agy` launches automatically include `--dangerously-skip-permissions` (YOLO mode).
+   - Zero-touch Supervisor launches automatically include the CLI's YOLO flag (`agy --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`, `claude --dangerously-skip-permissions`).
 3. Update `runbooks/adapters/antigravity.md` to document the visible-pane foreground rotation contract and explicitly forbid hidden background rotation when Orca/Herdr is active.
 
 ## Hard Invariants
 
 - Never launches hidden background sessions when Orca/Herdr is active — successor MUST run in a new visible pane.
-- When launching `agy` in zero-touch / Wave-Train mode, ALWAYS include `--dangerously-skip-permissions` (YOLO mode).
+- When launching a Supervisor in zero-touch / Wave-Train mode, ALWAYS include the CLI's YOLO mode flag (`agy --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`, or `claude --dangerously-skip-permissions`).
 - Never retires the predecessor before verifying live turn startup in the new visible pane.
 - Never commits machine-local absolute paths, transcript paths, or `$RECORDS_ROOT` values to Git (`wiki-check --strict` passes).
 

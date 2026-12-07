@@ -1,7 +1,7 @@
 ---
 title: Harness Adapters
 type: runbook
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 # Harness Adapters
@@ -43,13 +43,13 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 
 | Harness | Tier | Role | Reactive one-shot timer | Pane control | Auto-approve | Lifecycle hooks (`SessionStart`) | Rotation adapter | Adapter |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Antigravity** | Tier 1 | Supervisor / AGY Driver | Supervisor native `schedule` floor; Driver monitored by handover and floor | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed; Driver `--mode auto` | None (use `TRAIN.md` resume line) | Native `ConversationService` (`CreateConversation` + `GetConversation` + `UpdateConversation`) | [antigravity.md](antigravity.md) |
+| **Antigravity** | Tier 1 | Supervisor / AGY Driver | Supervisor native `schedule` floor; Driver monitored by handover and floor | Via [Herdr](herdr.md) or [Orca](orca.md) | Zero-touch Supervisor: `--dangerously-skip-permissions`; Driver: `--mode auto` | None (use `TRAIN.md` resume line) | New visible Orca/Herdr pane (`agy --dangerously-skip-permissions` when zero-touch); headless fallback `ConversationService` | [antigravity.md](antigravity.md) |
 | **Orca** | Tier 1 *(WSL2, macOS, and native Windows `pwsh` live-verified)* | Supervisor / Pane host | Native `orca orchestration` mailbox push + `terminal wait --for tui-idle --timeout-ms` | Native `ORCA worktree` / `terminal` / `orchestration` CLI | Per-agent (`--approve-for-me`, etc.) | Repo setup hooks (`--setup`) | Generic fresh pane + `terminal send --wait-submit` + `--screen` check | [orca.md](orca.md) |
 | **Grok Build** | Tier 2 | Supervisor | `monitor` wrapper (`herdr agent wait --timeout` + `sleep` / `Start-Sleep` fallback) | Via [Herdr](herdr.md) or [Orca](orca.md) | Host-managed | None (use `TRAIN.md` resume line) | Generic fresh pane fallback ([supervisor-dispatch.md](../supervisor-dispatch.md#9-agent-agnostic-successor-session-rotation)) | [grok.md](grok.md) |
-| **Codex CLI** | Tier 2 | Driver / Supervisor CLI | None (driven by Supervisor) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | `--approve-for-me` (Auto-review) | `SessionStart` (`hooks.json`) | Fresh non-resumed CLI + `<= 500`-char handover pointer | [codex.md](codex.md) |
+| **Codex CLI** | Tier 2 | Driver / Supervisor CLI | None (driven by Supervisor) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | Driver: `--approve-for-me`; Zero-touch Supervisor: `--dangerously-bypass-approvals-and-sandbox` | `SessionStart` (`hooks.json`) | Fresh non-resumed CLI in new visible pane + `<= 500`-char handover pointer | [codex.md](codex.md) |
 | **Herdr** | Tier 2 *(POSIX `herdr 0.9.5+` & native Windows `pwsh` Core `hc.exe 0.1.23`)* | Pane & agent host | `herdr agent wait --timeout` / `hc wait` fast path (paired with Supervisor floor) | Native `herdr` (POSIX) and `hc` (Windows Core) CLI | N/A (terminal host) | Agent restore integrations (`herdr integration`) | Fresh pane host (`herdr pane`) fallback | [herdr.md](herdr.md) |
 | **Hermes** | Tier 2 | Interactive / executor / standalone `irigate` review | Unverified (manual `TRAIN.md` resume) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | `--yolo` / `--accept-hooks` (profile-scoped) | Shell hooks (`hermes hooks`; unverified with recap) | Unadapted (manual `TRAIN.md` resume) | [hermes.md](hermes.md) |
-| **Claude Code** | Tier 3 | Unadapted Driver / verified Direct-CLI Reviewer (`claude-opus-5-5`) | No native one-shot tool documented | External pane host ([Herdr](herdr.md) / [Orca](orca.md)) | Host permission modes (unadapted) | Native `SessionStart` hook (`node scripts/wiki.mjs recap`) | Add `claude-code.md` (generic fresh CLI + handover pointer) before Supervisor/Driver use | Add before Driver use |
+| **Claude Code** | Tier 3 | Unadapted Driver / verified Direct-CLI Reviewer (`claude-opus-5-5`) | No native one-shot tool documented | External pane host ([Herdr](herdr.md) / [Orca](orca.md)) | Zero-touch Supervisor: `--dangerously-skip-permissions` | Native `SessionStart` hook (`node scripts/wiki.mjs recap`) | Fresh non-resumed CLI in new visible pane (`claude --dangerously-skip-permissions` when zero-touch) + handover pointer | Add before Driver use |
 
 ## Optional `SessionStart` Recap Hook (Zero-Daemon, Cross-Platform)
 
