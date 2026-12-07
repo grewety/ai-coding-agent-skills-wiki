@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: windows-ci-parallel-sharding
 change_id: windows-ci-parallel-sharding-01m993ajyjzdf4jgbfj2vs0c13
-github_issue: null
-lane: next
-status: ready
+github_issue: 277
+lane: now
+status: in_progress
+stage: implementing
+worktree_head: a59ecb9ffe362544b58742b48dc1e196fd824f88
+next_action: Driver implementing parallel CI test sharding in linked worktree
 track: loop-improvement
 priority: 95
 depends_on: none

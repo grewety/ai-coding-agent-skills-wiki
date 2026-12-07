@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: pre-review-candidate-self-gate
 change_id: pre-review-candidate-self-gate-01m993ak0h7p8hvx9bcp13gzar
-github_issue: null
-lane: next
-status: ready
+github_issue: 278
+lane: now
+status: in_progress
+stage: implementing
+worktree_head: a59ecb9ffe362544b58742b48dc1e196fd824f88
+next_action: Driver implementing check:candidate pre-review self-gate in linked worktree
 track: loop-improvement
 priority: 90
 depends_on: none
