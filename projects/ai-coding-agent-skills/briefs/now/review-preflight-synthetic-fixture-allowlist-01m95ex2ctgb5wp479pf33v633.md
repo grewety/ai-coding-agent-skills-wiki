@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: review-preflight-synthetic-fixture-allowlist
 change_id: review-preflight-synthetic-fixture-allowlist-01m95ex2ctgb5wp479pf33v633
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/274
-prs: none
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/275
 lane: now
 status: in-progress
-stage: implementing
-next_action: Phase 1+2 local propose and implementation in w13-274 (Codex Driver)
-worktree_head: 0a5720e2913e58fb457ba90b0e2346867e799e31
+stage: pr-open
+next_action: Monitor PR #275 3-OS CI and Aikido; squash-merge and run fast-path archive PR once green
+worktree_head: 0e6afaedaca5c93b5a612f72142e7632e935e8e9
 priority: 9
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
