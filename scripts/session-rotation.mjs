@@ -14,12 +14,13 @@ export const DEFAULT_SOFT_LINES = 250;
 export const DEFAULT_HARD_LINES = 450;
 
 const COMPACTION_RE = /<CONTEXT_SUMMARY>|"type"\s*:\s*"compaction"|"event"\s*:\s*"context_compaction"|"context_compacted"\s*:\s*true/i;
-const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Touch|agy|codex|claude/i;
+const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Touch|agy|codex|claude|grok|hermes/i;
 const FORBIDDEN_FLAGS = new Set(["--resume", "--continue", "/compact", "ConversationService/CreateConversation"]);
+export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "claude", "claude-code", "grok", "grok-build", "hermes"]);
 
 const usage = `Usage:
   node scripts/session-rotation.mjs check [--transcript <path>] [--used-pct <n>] [--threshold-pct <n>] [--soft-bytes <n>] [--hard-bytes <n>] [--json]
-  node scripts/session-rotation.mjs rotate --project <name> --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude] [--zero-touch <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
+  node scripts/session-rotation.mjs rotate --project <name> --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
 `;
 
 function defaultRunner(command, args, options = {}) {
@@ -122,7 +123,7 @@ export function checkSessionSize(options = {}) {
   };
 }
 
-export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, pointer, wikiRoot }) {
+export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, pointer, wikiRoot, profile }) {
   if (!pointer || typeof pointer !== "string" || !pointer.trim()) {
     throw new Error("A non-empty rotation pointer is required.");
   }
@@ -134,18 +135,35 @@ export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, point
   }
   const safeQuote = (val) => `'${String(val).replaceAll("'", "''")}'`;
   let args;
+  let deliverPointerViaPane = false;
   if (agent === "agy") {
     args = zeroTouch
       ? ["agy", "--dangerously-skip-permissions", "-i", pointer]
       : ["agy", "-i", pointer];
   } else if (agent === "codex") {
-    args = ["codex", "--approve-for-me", "-C", wikiRoot, "--", pointer];
-  } else if (agent === "claude") {
+    args = zeroTouch
+      ? ["codex", "--dangerously-bypass-approvals-and-sandbox", "-C", wikiRoot, "--", pointer]
+      : ["codex", "--approve-for-me", "-C", wikiRoot, "--", pointer];
+  } else if (agent === "claude" || agent === "claude-code") {
     args = zeroTouch
       ? ["claude", "--dangerously-skip-permissions", pointer]
       : ["claude", pointer];
+  } else if (agent === "grok" || agent === "grok-build") {
+    args = zeroTouch
+      ? ["grok", "--always-approve", "--cwd", wikiRoot, pointer]
+      : ["grok", "--cwd", wikiRoot, pointer];
+  } else if (agent === "hermes") {
+    if (!profile || typeof profile !== "string" || !profile.trim()) {
+      throw new Error('Hermes rotation requires an explicit --profile <name> (fail-closed).');
+    }
+    args = zeroTouch
+      ? ["hermes", "-p", profile.trim(), "chat", "--in", wikiRoot, "--yolo", "--accept-hooks"]
+      : ["hermes", "-p", profile.trim(), "chat", "--in", wikiRoot];
+    deliverPointerViaPane = true;
   } else {
-    throw new Error(`Unsupported rotation agent "${agent}". Expected agy, codex, or claude.`);
+    throw new Error(
+      `No live-verified rotation/YOLO launch specification is registered for agent "${agent}" (fail-closed). Verified agents: agy, codex, claude, grok, hermes.`,
+    );
   }
   for (const token of args) {
     if (FORBIDDEN_FLAGS.has(token)) {
@@ -153,7 +171,7 @@ export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, point
     }
   }
   const commandString = args.map((token, idx) => (idx === 0 || /^[A-Za-z0-9_.:/-]+$/.test(token) ? token : safeQuote(token))).join(" ");
-  return { agent, zeroTouch, args, commandString };
+  return { agent, zeroTouch, args, commandString, deliverPointerViaPane };
 }
 
 function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) {
@@ -252,7 +270,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
 
   const fullPayload = JSON.parse(fullRes.stdout);
   const pointer = ptrRes.stdout.trim();
-  const launch = buildAgentLaunchCommand({ agent, zeroTouch, pointer, wikiRoot });
+  const launch = buildAgentLaunchCommand({ agent, zeroTouch, pointer, wikiRoot, profile: options.profile });
 
   if (dryRun) {
     return {
@@ -318,7 +336,10 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     }
     try {
       const parsedRead = JSON.parse(readRes.stdout);
-      screenText = String(parsedRead?.result?.text ?? parsedRead?.result?.screen ?? parsedRead?.result?.content ?? readRes.stdout);
+      const tail = parsedRead?.result?.terminal?.tail;
+      screenText = Array.isArray(tail)
+        ? tail.join("\n")
+        : String(parsedRead?.result?.text ?? parsedRead?.result?.screen ?? parsedRead?.result?.content ?? readRes.stdout);
     } catch {
       screenText = readRes.stdout;
     }
@@ -402,6 +423,7 @@ function main() {
         "pause-file": { type: "string" },
         adapter: { type: "string" },
         agent: { type: "string" },
+        profile: { type: "string" },
         "zero-touch": { type: "string" },
         "current-terminal": { type: "string" },
         layout: { type: "string" },
@@ -454,6 +476,7 @@ function main() {
         pauseFile: values["pause-file"],
         adapter: values.adapter,
         agent: values.agent,
+        profile: values.profile,
         zeroTouch,
         currentTerminal: values["current-terminal"],
         layout: values.layout,

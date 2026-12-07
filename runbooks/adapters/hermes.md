@@ -1,7 +1,7 @@
 ---
 title: Hermes Adapter
 type: runbook
-updated: 2026-11-29
+updated: 2026-12-07
 ---
 
 # Hermes Adapter
@@ -19,7 +19,7 @@ Profile-scoped ergonomics and governance boundaries for Hermes CLI sessions (`he
    - `hermes-dev-review` (**Standalone read-only `irigate` review only**): Uses file-read/search tools and deferred `mcp__irigate__git__*` read-only Git tools (`tool_describe` / `hermes_tool_search`) returning `Verdict: pass | findings`.
 3. **Boundaries with Direct-CLI review and Supervisor monitoring:**
    - **Not a Direct-CLI packet reviewer:** Under [ADR 001](../../decisions/001-direct-cli-reviewer-simplification.md), Direct-CLI review dispatch for `hermes` is blocked because `hermes chat` delegates to a gateway outside the supervised process tree, and `hermes-dev-review`'s bare `Verdict:` output conflicts with Direct-CLI's required 5-line `BEGIN_REVIEW_RECEIPT` / `END_REVIEW_RECEIPT` frame. Keep `hermes-dev-review` strictly for ad-hoc interactive/`irigate` audits.
-   - **Unverified reactive Supervisor timer:** Do not run Hermes as an unattended reactive Supervisor until a one-shot wakeup route is live-qualified and documented here; use a Tier 1/2 Supervisor from [Harness Adapters](README.md) or the manual 1-line `TRAIN.md` resume fallback.
+   - **Unverified reactive Supervisor timer & zero-touch YOLO flags:** Do not run Hermes as an unattended reactive Supervisor until a one-shot wakeup route is live-qualified and documented here; use a Tier 1/2 Supervisor from [Harness Adapters](README.md) or the manual 1-line `TRAIN.md` resume fallback. Once qualified for zero-touch Wave-Train supervision, launch the profile-scoped Hermes Supervisor in YOLO mode (`hermes -p <profile> chat --in "$WIKI_ROOT" --yolo --accept-hooks`) inside a new visible pane; keep standalone `hermes-dev-review` strictly read-only (never `--yolo`).
    - **Release security scanner is separate:** Target-repo `HERMES_SOURCE=<trusted-checkout> npm run test:security` invokes the Hermes package scanner from a source checkout and does not load `~/.hermes/profiles/`.
 
 ## Hindsight Profile Bank Isolation

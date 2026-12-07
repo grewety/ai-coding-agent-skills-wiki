@@ -47,25 +47,61 @@ test("checkSessionSize detects <65% ok, >=65% rotate_recommended, >=80% rotate_r
   });
 });
 
-test("buildAgentLaunchCommand always adds --dangerously-skip-permissions for zero-touch agy and forbids resume/compact", () => {
-  const launch = buildAgentLaunchCommand({
-    agent: "agy",
-    zeroTouch: true,
-    pointer: "Supervise wiki from rotation.md",
-    wikiRoot: "/tmp/wiki",
-  });
-  assert.ok(launch.args.includes("--dangerously-skip-permissions"));
-  assert.ok(!launch.args.includes("--resume"));
-  assert.ok(!launch.args.includes("--continue"));
-  assert.ok(!launch.commandString.includes("/compact"));
+test("buildAgentLaunchCommand applies verified YOLO flags across agy, codex, claude, grok, hermes and fails closed on unverified clients", () => {
+  const ptr = "Supervise wiki from rotation.md";
+  const agyYolo = buildAgentLaunchCommand({ agent: "agy", zeroTouch: true, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.ok(agyYolo.args.includes("--dangerously-skip-permissions"));
+  assert.ok(!agyYolo.args.includes("--resume"));
+  assert.ok(!agyYolo.args.includes("--continue"));
+  assert.ok(!agyYolo.commandString.includes("/compact"));
 
-  const interactive = buildAgentLaunchCommand({
-    agent: "agy",
-    zeroTouch: false,
-    pointer: "Supervise wiki from rotation.md",
+  const agyInteractive = buildAgentLaunchCommand({ agent: "agy", zeroTouch: false, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.ok(!agyInteractive.args.includes("--dangerously-skip-permissions"));
+
+  const codexYolo = buildAgentLaunchCommand({ agent: "codex", zeroTouch: true, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.ok(codexYolo.args.includes("--dangerously-bypass-approvals-and-sandbox"));
+  assert.ok(!codexYolo.args.includes("--approve-for-me"));
+
+  const codexInteractive = buildAgentLaunchCommand({ agent: "codex", zeroTouch: false, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.ok(codexInteractive.args.includes("--approve-for-me"));
+  assert.ok(!codexInteractive.args.includes("--dangerously-bypass-approvals-and-sandbox"));
+
+  const claudeYolo = buildAgentLaunchCommand({ agent: "claude", zeroTouch: true, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.ok(claudeYolo.args.includes("--dangerously-skip-permissions"));
+
+  const claudeAlias = buildAgentLaunchCommand({ agent: "claude-code", zeroTouch: true, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.equal(claudeAlias.args[0], "claude");
+  assert.ok(claudeAlias.args.includes("--dangerously-skip-permissions"));
+
+  const grokYolo = buildAgentLaunchCommand({ agent: "grok", zeroTouch: true, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.ok(grokYolo.args.includes("--always-approve"));
+
+  const grokInteractive = buildAgentLaunchCommand({ agent: "grok-build", zeroTouch: false, pointer: ptr, wikiRoot: "/tmp/wiki" });
+  assert.equal(grokInteractive.args[0], "grok");
+  assert.ok(!grokInteractive.args.includes("--always-approve"));
+
+  const hermesYolo = buildAgentLaunchCommand({
+    agent: "hermes",
+    profile: "hermes-dev",
+    zeroTouch: true,
+    pointer: ptr,
     wikiRoot: "/tmp/wiki",
   });
-  assert.ok(!interactive.args.includes("--dangerously-skip-permissions"));
+  assert.ok(hermesYolo.args.includes("--yolo"));
+  assert.ok(hermesYolo.args.includes("--accept-hooks"));
+  assert.equal(hermesYolo.deliverPointerViaPane, true);
+
+  assert.throws(
+    () => buildAgentLaunchCommand({ agent: "hermes", zeroTouch: true, pointer: ptr, wikiRoot: "/tmp/wiki" }),
+    /profile/i,
+  );
+
+  for (const unverified of ["pi", "opencode", "gemini", "kilo"]) {
+    assert.throws(
+      () => buildAgentLaunchCommand({ agent: unverified, zeroTouch: true, pointer: ptr, wikiRoot: "/tmp/wiki" }),
+      /fail-closed/i,
+    );
+  }
 });
 
 test("executeRotation refuses hidden background conversation APIs", () => {
