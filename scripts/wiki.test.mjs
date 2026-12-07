@@ -1548,3 +1548,82 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
 });
+
+test("wiki.mjs wave-close supports dry-run, real closeout with 7-question retrospective, and backwards compatibility", () => {
+  const root = vault();
+  const evidenceRoot = mkdtempSync(path.join(tmpdir(), "wiki-wave-close-"));
+  const created = spawnSync(
+    process.execPath,
+    [wiki, "brief-new", "--root", root, "--project", "demo", "--slug", "close-me", "--title", "Close Me", "--lane", "now"],
+    { encoding: "utf8" },
+  );
+  assert.equal(created.status, 0, created.stderr);
+  const changeId = created.stdout.trim();
+  run("git", ["add", "-A"], root);
+  run("git", ["commit", "-m", "commit initial brief"], root);
+
+  const retroFile = path.join(evidenceRoot, "retro.json");
+  writeFileSync(
+    retroFile,
+    JSON.stringify({
+      speed_critical_path: "Windows CI took 25m; sharded to 3 parallel jobs.",
+      preventable_roundtrips: "Added check:candidate pre-review self-gate.",
+      token_efficiency: "Injected deterministic pre-digest into R1 reviews.",
+      unexpected_footguns: "Codex worktree trust prompt required one-time enter.",
+      headroom_pressure: "openspec-delivery reached 50/50 files.",
+      unnecessary_interruptions: "Zero rubber-stamp Decision Cards emitted.",
+      plan_overhaul_actions: "Prioritized headroom relief in next wave.",
+    }),
+    "utf8",
+  );
+
+  // Dry run mutates nothing
+  const dry = spawnSync(
+    process.execPath,
+    [
+      wiki, "wave-close", "--root", root, "--project", "demo", "--wave-id", "wave-2026-12-07-w99",
+      "--evidence-root", evidenceRoot, "--ship", changeId, "--commit", "abc1234", "--prs", "277",
+      "--date", "2026-12-07", "--retro-file", retroFile, "--dry-run",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(dry.status, 0, dry.stderr || dry.stdout);
+  const dryJson = JSON.parse(dry.stdout);
+  assert.equal(dryJson.dry_run, true);
+  assert.equal(dryJson.missing_retrospective_questions.length, 0);
+  assert.equal(existsSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`)), true);
+  assert.equal(existsSync(path.join(root, "logs", "wave-recaps", "demo", "wave-2026-12-07-w99.json")), false);
+
+  // Real run writes off-git evidence, ships brief, writes recap with retrospective, runs wiki-check, and never commits
+  const headBefore = run("git", ["rev-parse", "HEAD"], root).trim();
+  const real = spawnSync(
+    process.execPath,
+    [
+      wiki, "wave-close", "--root", root, "--project", "demo", "--wave-id", "wave-2026-12-07-w99",
+      "--evidence-root", evidenceRoot, "--ship", changeId, "--commit", "abc1234", "--prs", "277",
+      "--date", "2026-12-07", "--retro-file", retroFile,
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(real.status, 0, real.stderr || real.stdout);
+  const realJson = JSON.parse(real.stdout);
+  assert.equal(realJson.ok, true);
+  assert.equal(realJson.dry_run, false);
+  assert.equal(realJson.missing_retrospective_questions.length, 0);
+  assert.equal(realJson.recap.retrospective.speed_critical_path, "Windows CI took 25m; sharded to 3 parallel jobs.");
+  assert.equal(existsSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-12", `${changeId}.md`)), true);
+  assert.equal(existsSync(path.join(root, "logs", "wave-recaps", "demo", "wave-2026-12-07-w99.json")), true);
+  assert.equal(run("git", ["rev-parse", "HEAD"], root).trim(), headBefore);
+  assert.match(realJson.git_commit_command, /^git commit --only -m /);
+
+  // Existing production wave recaps (w10..w13) remain valid JSON without retrospective
+  const realWikiRecap = path.resolve(path.dirname(wiki), "..", "logs", "wave-recaps", "ai-coding-agent-skills", "wave-2026-12-07-w13.json");
+  if (existsSync(realWikiRecap)) {
+    const parsed = JSON.parse(readFileSync(realWikiRecap, "utf8"));
+    assert.equal(parsed.schema_version, 1);
+    assert.equal(parsed.wave_id, "wave-2026-12-07-w13");
+  }
+
+  rmSync(root, { recursive: true, force: true });
+  rmSync(evidenceRoot, { recursive: true, force: true });
+});

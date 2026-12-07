@@ -152,7 +152,39 @@ function auditPitfalls(root, project) {
   };
 }
 
-export function auditWave(root, { project, evidenceRoot, waveRecord }) {
+export const RETROSPECTIVE_KEYS = [
+  "speed_critical_path",
+  "preventable_roundtrips",
+  "token_efficiency",
+  "unexpected_footguns",
+  "headroom_pressure",
+  "unnecessary_interruptions",
+  "plan_overhaul_actions",
+];
+
+export function validateRetrospective(input) {
+  if (input === undefined || input === null) {
+    return { retrospective: null, missing: [...RETROSPECTIVE_KEYS] };
+  }
+  if (typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("Expected retrospective payload to be a JSON object.");
+  }
+  const retrospective = {};
+  const missing = [];
+  for (const key of RETROSPECTIVE_KEYS) {
+    const val = input[key];
+    if (typeof val === "string" && val.trim().length > 0) {
+      retrospective[key] = val.trim();
+    } else if (Array.isArray(val) && val.length > 0 && val.every((item) => typeof item === "string" && item.trim().length > 0)) {
+      retrospective[key] = val.map((item) => item.trim());
+    } else {
+      missing.push(key);
+    }
+  }
+  return { retrospective, missing };
+}
+
+export function auditWave(root, { project, evidenceRoot, waveRecord, retrospective } = {}) {
   requireProject(root, project, "wave-recap");
   if (!path.isAbsolute(evidenceRoot ?? "")) throw new Error("An absolute --evidence-root is required");
   const { bytes, record } = readVerificationRecord(evidenceRoot, waveRecord);
@@ -168,8 +200,16 @@ export function auditWave(root, { project, evidenceRoot, waveRecord }) {
   const provisional_hints = candidates.filter(({ status }) => status === "brief")
     .map(({ change_id, kind, count, evidence }) => ({ change_id, kind, count, evidence }));
   const pitfalls_audit = auditPitfalls(root, project);
-  return { schema_version: 1, project, wave_id: record.wave_id, date: record.date, state: record.state,
-    authority: "none", evidence, friction, candidates, provisional_hints, pitfalls_audit };
+  const retroSource = retrospective !== undefined ? retrospective : record.retrospective;
+  const retroCheck = retroSource !== undefined ? validateRetrospective(retroSource) : null;
+  return {
+    schema_version: 1, project, wave_id: record.wave_id, date: record.date, state: record.state,
+    authority: "none", evidence, friction, candidates, provisional_hints, pitfalls_audit,
+    ...(retroCheck && {
+      retrospective: retroCheck.retrospective,
+      ...(retroCheck.missing.length > 0 && { missing_retrospective_questions: retroCheck.missing }),
+    }),
+  };
 }
 
 function laterBrief(recap, item) {

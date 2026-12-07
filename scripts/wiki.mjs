@@ -38,7 +38,7 @@ import {
 import { checkVault } from "./wiki-check.mjs";
 import { lintNextBriefs, overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
 import { planWave, renderRotationPrompt, renderWavePlan, waveHandover } from "./wiki-wave.mjs";
-import { auditWave, writeWaveRecap } from "./wiki-wave-recap.mjs";
+import { auditWave, RETROSPECTIVE_KEYS, validateRetrospective, writeWaveRecap } from "./wiki-wave-recap.mjs";
 export { overlapCheck, pathsOverlap } from "./wiki-overlap.mjs";
 import { addProject, boundRepositoryState, initVault, inspectVaultBaseline, privateSafe, readBindings, upgradeVault } from "./scaffold.mjs";
 
@@ -59,6 +59,7 @@ Commands:
   overlap-check  Verify candidate scopes, dependencies and optional remote overlap evidence
   wave-plan   Recommend a read-only Driver wave and list wiki observations
   wave-recap  Audit retained wave verification and friction evidence
+  wave-close  Close a wave: write off-git evidence, ship briefs, run recap/check/plan
   doctor      Run local preflight; use --online to check GitHub authentication
 
 Run "node scripts/wiki.mjs <command> --help" for detailed options and examples.
@@ -192,6 +193,12 @@ friction hints. Planning performs no writes or launches.`,
 
 Emit a JSON audit. The write flags separately persist the recap and later briefs.`,
 
+  "wave-close": `Usage:
+  node scripts/wiki.mjs wave-close --project <name> --wave-id <id> --evidence-root <absolute-dir> --ship <change_id,...> --commit <sha> [--prs <n,n>] [--summary <text>] [--date YYYY-MM-DD] [--events <k1,k2>] [--retro-file <json>] [--dry-run] [--json] [--root <dir>]
+
+Description:
+  Atomically generate off-git wave evidence, ship completed briefs, write the wave recap (embedding the 7-question retrospective when provided), validate wiki-check --strict, run wave-plan --readiness-lint, and emit the exact git commit --only path list without committing.`,
+
   doctor: `Usage:
   node scripts/wiki.mjs doctor [--root <dir>] [--json] [--readiness-lint] [--online]
 
@@ -253,6 +260,10 @@ function main() {
         "pause-file": { type: "string" },
         "evidence-root": { type: "string" },
         "wave-record": { type: "string" },
+        "wave-id": { type: "string" },
+        ship: { type: "string" },
+        "retro-file": { type: "string" },
+        events: { type: "string" },
         "write-recap": { type: "boolean" },
         "write-briefs": { type: "boolean" },
         changes: { type: "string" },
@@ -288,8 +299,8 @@ function main() {
     return;
   }
   const evidenceOption = optionNames.find((name) => ["evidence-root", "wave-record"].includes(name));
-  if (evidenceOption && command !== "wave-recap" && !(command === "wave-plan" && (values["emit-handover"] || values["emit-rotation"]))) {
-    console.error(`--${evidenceOption} requires wave-recap or wave-plan --emit-handover/--emit-rotation.`);
+  if (evidenceOption && !["wave-recap", "wave-close"].includes(command) && !(command === "wave-plan" && (values["emit-handover"] || values["emit-rotation"]))) {
+    console.error(`--${evidenceOption} requires wave-recap, wave-close, or wave-plan --emit-handover/--emit-rotation.`);
     process.exitCode = 1;
     return;
   }
@@ -533,6 +544,19 @@ function main() {
       });
       writeWaveRecap(root, recap, { writeRecap: values["write-recap"], writeBriefs: values["write-briefs"] });
       console.log(JSON.stringify(recap, null, 2));
+      return;
+    }
+    if (command === "wave-close") {
+      const supported = new Set([
+        "project", "root", "json", "wave-id", "evidence-root", "ship", "commit",
+        "prs", "summary", "date", "events", "retro-file", "dry-run",
+      ]);
+      if (positionals.length !== 1 || optionNames.some((name) => !supported.has(name))) {
+        throw new Error("Unsupported wave-close argument. Use --help for usage.");
+      }
+      const result = waveClose(root, values);
+      console.log(JSON.stringify(result, null, 2));
+      if (!result.ok) process.exitCode = 1;
       return;
     }
     if (command === "overlap-check") {
@@ -1588,6 +1612,179 @@ function requireSingleLine(value, label, command) {
 function requireDate(value) {
   if (!validCalendarDate(value)) throw new Error("date must be a valid YYYY-MM-DD");
   return value;
+}
+
+export function waveClose(root, values) {
+  const project = requireProject(root, values.project, "wave-close");
+  const waveId = values["wave-id"];
+  if (!waveId || !slugPattern.test(waveId) || waveId.length > 100) {
+    throw new Error('wave-close requires a valid lowercase kebab-case --wave-id (e.g. wave-2026-12-07-w14).');
+  }
+  const evidenceRoot = values["evidence-root"];
+  if (!evidenceRoot || !path.isAbsolute(evidenceRoot)) {
+    throw new Error("wave-close requires an absolute --evidence-root.");
+  }
+  const commit = values.commit;
+  if (!commit || !/^[a-f0-9]{7,64}$/i.test(commit)) {
+    throw new Error("wave-close requires --commit <sha>.");
+  }
+  const date = requireDate(values.date ?? todayUtc());
+  const dryRun = Boolean(values["dry-run"]);
+  const shipIds = (values.ship ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  for (const id of shipIds) requireChangeId(id, "wave-close");
+
+  const events = (values.events ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  let retroInput;
+  if (values["retro-file"]) {
+    const retroPath = path.resolve(values["retro-file"]);
+    if (!existsSync(retroPath)) throw new Error(`Missing --retro-file: ${retroPath}`);
+    try {
+      retroInput = JSON.parse(readFileSync(retroPath, "utf8"));
+    } catch {
+      throw new Error(`Malformed JSON in --retro-file: ${retroPath}`);
+    }
+  }
+  const retroCheck = validateRetrospective(retroInput);
+
+  const frictionRel = `waves/${waveId}-friction.json`;
+  const verificationRel = `waves/${waveId}-verification.json`;
+  const frictionAbs = safeVaultPath(evidenceRoot, frictionRel);
+  const verificationAbs = safeVaultPath(evidenceRoot, verificationRel);
+
+  const frictionObj = {
+    schema_version: 1,
+    project,
+    wave_id: waveId,
+    complete: true,
+    events,
+  };
+  const frictionBytes = Buffer.from(`${JSON.stringify(frictionObj, null, 2)}\n`, "utf8");
+  const frictionSha = sha256Hex(frictionBytes);
+  const verificationObj = {
+    schema_version: 1,
+    project,
+    wave_id: waveId,
+    date,
+    state: "completed",
+    friction_log: {
+      source: frictionRel,
+      sha256: frictionSha,
+    },
+    ...(retroCheck.retrospective && { retrospective: retroCheck.retrospective }),
+  };
+  const verificationBytes = Buffer.from(`${JSON.stringify(verificationObj, null, 2)}\n`, "utf8");
+
+  const shippedMoves = [];
+  const commitPaths = new Set();
+  for (const changeId of shipIds) {
+    const source = locateActiveBrief(root, project, changeId);
+    const { data } = parseFrontmatter(readText(source));
+    const fallbackTitle = String(data.title ?? changeId).replace(/^Change Brief\s+[—-]\s+/i, "").replace(/[\]|]/g, "-");
+    const summary = values.summary && shipIds.length === 1 ? values.summary : (values.summary ?? fallbackTitle);
+    const dest = shippedBriefPath(root, project, monthUtc(date), changeId);
+    const relFrom = path.relative(root, source).replaceAll("\\", "/");
+    const relTo = path.relative(root, dest).replaceAll("\\", "/");
+    shippedMoves.push({ changeId, from: relFrom, to: relTo, summary });
+    commitPaths.add(relFrom);
+    commitPaths.add(relTo);
+  }
+
+  const recapRel = `logs/wave-recaps/${project}/${waveId}.json`;
+  commitPaths.add(recapRel);
+
+  if (dryRun) {
+    return {
+      ok: true,
+      dry_run: true,
+      project,
+      wave_id: waveId,
+      date,
+      evidence: {
+        friction: frictionRel,
+        friction_sha256: frictionSha,
+        verification: verificationRel,
+      },
+      shipped: shippedMoves,
+      recap_path: recapRel,
+      retrospective: retroCheck.retrospective,
+      missing_retrospective_questions: retroCheck.missing,
+      retrospective_keys: RETROSPECTIVE_KEYS,
+      commit_paths: [...commitPaths].sort(),
+      git_commit_command: `git commit --only -m "chore(wiki): close ${waveId}" -- ${[...commitPaths].sort().join(" ")}`,
+    };
+  }
+
+  atomicWrite(frictionAbs, frictionBytes);
+  atomicWrite(verificationAbs, verificationBytes);
+
+  for (const move of shippedMoves) {
+    withLock(root, () =>
+      briefShip(root, {
+        project,
+        "change-id": move.changeId,
+        summary: move.summary,
+        commit,
+        prs: values.prs,
+        date,
+        receipt: "none",
+      }),
+    );
+  }
+
+  const recap = auditWave(root, {
+    project,
+    evidenceRoot,
+    waveRecord: verificationRel,
+    retrospective: retroCheck.retrospective ?? undefined,
+  });
+  writeWaveRecap(root, recap, { writeRecap: true, writeBriefs: true });
+  for (const item of recap.candidates) {
+    commitPaths.add(`projects/${project}/briefs/later/${item.change_id}.md`);
+  }
+
+  const vaultFindings = checkVault(root);
+  const failures = vaultFindings.filter((f) => f.severity === "fail");
+  const warnings = vaultFindings.filter((f) => f.severity === "warn");
+
+  let nextPlan = null;
+  try {
+    nextPlan = planWave(root, { project, readinessLint: true });
+  } catch (error) {
+    nextPlan = { error: error.message };
+  }
+
+  const sortedPaths = [...commitPaths].sort();
+  return {
+    ok: failures.length === 0 && warnings.length === 0,
+    dry_run: false,
+    project,
+    wave_id: waveId,
+    date,
+    evidence: {
+      friction: frictionRel,
+      friction_sha256: frictionSha,
+      verification: verificationRel,
+    },
+    shipped: shippedMoves,
+    recap_path: recapRel,
+    recap,
+    missing_retrospective_questions: retroCheck.missing,
+    wiki_check: {
+      ok: failures.length === 0 && warnings.length === 0,
+      failures,
+      warnings,
+    },
+    wave_plan: nextPlan,
+    commit_paths: sortedPaths,
+    git_commit_command: `git commit --only -m "chore(wiki): close ${waveId}" -- ${sortedPaths.join(" ")}`,
+  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
