@@ -4,14 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: review-preflight-synthetic-fixture-allowlist
 change_id: review-preflight-synthetic-fixture-allowlist-01m95ex2ctgb5wp479pf33v633
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/274
 prs: none
 lane: now
-status: brief
-stage: shaping
+status: in-progress
+stage: implementing
+next_action: Phase 1+2 local propose and implementation in w13-274 (Codex Driver)
+worktree_head: 0a5720e2913e58fb457ba90b0e2346867e799e31
 priority: 9
 depends_on: none
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/software-development/openspec-delivery/scripts/review-preflight.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-preflight-automation
 updated: 2026-12-07
 ---
@@ -31,7 +33,7 @@ Consolidates Wave 5 `wave-recap` findings (`wave-schema-error-01m94acz00sgzppbpp
 
 ## Scope
 
-1. Broaden the synthetic-fixture classification in `review-preflight.mjs` (both byte-identical copies in `autonomous-implementation-review` and `openspec-delivery`) so tracked test files (`base/tests/**` and `target/tests/**`) distinguish real operator host paths (matching actual `os.homedir()`, `os.userInfo().username`, `process.env.USERPROFILE`, `process.env.APPDATA`, `process.env.LOCALAPPDATA`, or non-synthetic user homes) from benign tracked synthetic test paths (`c:/workspace/...`, `c:/sibling/...`, `c:/a`, synthetic example-home placeholders, etc.).
+1. Broaden the synthetic-fixture classification in `skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs` so tracked test files (`base/tests/**` and `target/tests/**`) distinguish real operator host paths (matching actual `os.homedir()`, `os.userInfo().username`, `process.env.USERPROFILE`, `process.env.APPDATA`, `process.env.LOCALAPPDATA`, or non-synthetic user homes) from benign tracked synthetic test paths (`c:/workspace/...`, `d:/workspace/...`, `c:/sibling/...`, `c:/a`, synthetic example-home placeholders, etc.).
 2. Add deterministic unit tests in `tests/low-touch-review.test.mjs` covering both real host-path rejection (fail-closed) and benign pre-existing synthetic test fixtures (`c:/workspace/checkout`, `c:/a`, `tests/documentation.test.mjs`).
 3. Keep both packages within `50` files with byte-identical shared scripts and `addedFindings: 0` under Hermes `skills-guard`.
 
