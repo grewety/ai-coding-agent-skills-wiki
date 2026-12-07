@@ -1,7 +1,7 @@
 ---
 title: Orca Adapter
 type: runbook
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 # Orca Adapter
@@ -71,14 +71,16 @@ When an external Supervisor (such as [Antigravity](antigravity.md) or [Grok Buil
 3. **Inspect & verify on wakeup:**
    - Read `$RECORDS_ROOT/<change_id>/driver-handover.json` first; fall back to `ORCA terminal read --terminal <handle> --screen --json` (use `--screen` for live TUI frames, `--cursor` for paged log history) and always cross-check `node scripts/wiki.mjs reconcile`.
 
-## 4. Successor-Session Rotation (Generic Harness Fallback)
+## 4. Successor-Session Rotation in a New Visible Pane
 
-When rotating a CLI-based Wave-Train Supervisor inside Orca per [Supervisor Dispatch §9](../supervisor-dispatch.md#9-agent-agnostic-successor-session-rotation):
+When rotating a Wave-Train Supervisor inside Orca (on `>= 65%` context usage, post-compaction, or between waves per [Supervisor Dispatch §9](../supervisor-dispatch.md#9-agent-agnostic-successor-session-rotation)):
 
 1. Write the durable handover and deterministic `--emit-rotation` prompt atomically outside Git to `$RECORDS_ROOT/waves/<wave>/handover.md` and `$RECORDS_ROOT/waves/<wave>/rotation-prompt.md` (while `logs/wave-recaps/` and `projects/<name>/briefs/` are committed in Git), then generate the single-line `<= 500`-char pointer (`node scripts/wiki.mjs wave-plan --project <name> --emit-rotation --pointer --handover-file "$RECORDS_ROOT/waves/<wave>/handover.md" --rotation-file "$RECORDS_ROOT/waves/<wave>/rotation-prompt.md" ...`).
-2. Launch a fresh 0%-context Supervisor session in the wiki primary checkout (never `--resume` or `--continue`) using `ORCA agent launch --agent <agent> --worktree current --surface terminal --prompt "<--emit-rotation --pointer output <= 500 chars>" --json` (on ambiguous transport timeout, retry only with `--retry-launch <operationId>`, never a blind duplicate launch; or use `ORCA terminal create --worktree current` followed by starting the agent CLI and `ORCA terminal send --terminal <new_handle> --text "<pointer>" --enter --wait-submit 10 --json`).
-3. Verify turn start and prompt ingestion via `ORCA terminal read --terminal <new_handle> --screen --json` (guarding against TUI paste-draft stalls with a bare `--enter` if needed) **before** retiring the predecessor.
-4. Once the successor is confirmed working, exit cleanly (or close the retired pane via `ORCA terminal close --terminal <old_handle> --json`).
+2. **Open a NEW visible pane** in the wiki primary checkout and launch a fresh 0%-context Supervisor session (never `--resume`, `--continue`, `/compact`, or hidden background sessions):
+   - **Preferred visible split/tab launch:** `ORCA terminal split --terminal <current_handle> --json` (or `ORCA terminal create --worktree current --json` + `ORCA terminal switch --terminal <new_handle> --json`), label it with `ORCA terminal set-pane-title --terminal <new_handle> --title "Supervisor W<N>"`, start the foreground agent CLI inside that new visible pane, and send the `<= 500`-char pointer via `ORCA terminal send --terminal <new_handle> --text "<pointer>" --enter --wait-submit 10 --json`.
+   - **Alternative direct agent launch:** `ORCA agent launch --agent <agent> --worktree current --surface terminal --prompt "<--emit-rotation --pointer output <= 500 chars>" --json` (on ambiguous transport timeout, retry only with `--retry-launch <operationId>`, never a blind duplicate launch), then ensure UI focus with `ORCA terminal switch`.
+3. Verify live visibility, active turn start, and prompt ingestion via `ORCA terminal read --terminal <new_handle> --screen --json` (guarding against TUI paste-draft stalls with a bare `--enter` if needed) **before** retiring the predecessor.
+4. Once the successor is confirmed running inside the new visible pane, exit cleanly (never killing the predecessor before successor turn-start verification).
 
 ## Capabilities
 
