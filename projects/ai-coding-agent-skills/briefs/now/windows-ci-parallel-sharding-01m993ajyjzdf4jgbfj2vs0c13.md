@@ -8,9 +8,9 @@ github_issue: 277
 prs: 281
 lane: now
 status: in_progress
-stage: pr-checks
-worktree_head: 8c3e45a6d15063052ccc4d05de4f65516eef192a
-next_action: Watching PR #281 sharded CI + Aikido checks
+stage: archive-pending
+worktree_head: d79e84073d9bc3a45bb283ef2b054541d024d490
+next_action: PR #281 merged at d79e8407; pending Wave 14 combined archive PR
 track: loop-improvement
 priority: 95
 depends_on: none

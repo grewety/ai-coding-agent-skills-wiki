@@ -9,8 +9,8 @@ prs: 282
 lane: now
 status: in_progress
 stage: pr-checks
-worktree_head: 0f96c04bef7f2f29f0f4b9ac064bceae6758257e
-next_action: Watching PR #282 CI + Aikido checks
+worktree_head: 783d3bba2550cb3153d643fed583eb78ef715649
+next_action: Watching rebased PR #282 sharded CI + Aikido checks
 track: loop-improvement
 priority: 90
 depends_on: none
