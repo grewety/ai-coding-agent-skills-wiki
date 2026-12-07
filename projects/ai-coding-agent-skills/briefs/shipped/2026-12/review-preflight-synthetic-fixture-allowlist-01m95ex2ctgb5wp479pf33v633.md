@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: review-preflight-synthetic-fixture-allowlist
 change_id: review-preflight-synthetic-fixture-allowlist-01m95ex2ctgb5wp479pf33v633
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/274
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/275
-lane: now
-status: in-progress
+github_issue: 274
+prs: "275, 276"
+lane: shipped
+status: shipped
 stage: pr-open
 next_action: Monitor PR #275 3-OS CI and Aikido; squash-merge and run fast-path archive PR once green
 worktree_head: 0e6afaedaca5c93b5a612f72142e7632e935e8e9
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-preflight-automation
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: a59ecb9ffe362544b58742b48dc1e196fd824f88
+receipt_sha256: none
+summary: "Broadened tracked-test synthetic fixture allowance in review-preflight.mjs with fail-closed operator-root and unanchored home-owner checks, whole-repo parity tests, and synchronized 0.38.2/1.28.2 versions (PR #275 + archive PR #276, Closes #274)"
 ---
 
 # Change Brief: Allow Tracked Pre-Existing Synthetic Paths in Review Export Preflight
