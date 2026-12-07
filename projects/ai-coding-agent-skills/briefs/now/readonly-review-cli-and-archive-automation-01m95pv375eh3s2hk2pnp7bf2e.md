@@ -4,14 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-cli-and-archive-automation
 change_id: readonly-review-cli-and-archive-automation-01m95pv375eh3s2hk2pnp7bf2e
-github_issue: null
-lane: later
-status: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/264
+prs: none
+lane: now
+status: in-progress
+stage: implementing
+next_action: Phase 1+2 local propose and implementation in w11a-264 (Codex Driver)
+worktree_head: 42899bb886ef028ec2cb3e88b81f31775c30dcac
 priority: 7
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, tests/
 scope_specs: contained-independent-review, openspec-protected-finish
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Change Brief: Read-Only Direct-CLI Review Runner and Archive Frontmatter Automation

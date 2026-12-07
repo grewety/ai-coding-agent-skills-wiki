@@ -4,11 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: clean-wiki-primary-checkout-and-atomic-brief-commits
 change_id: clean-wiki-primary-checkout-and-atomic-brief-commits-01m951sw7r9x9ak67yhvdgh89b
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/265
 prs: none
-lane: later
-status: brief
-stage: shaping
+lane: now
+status: in-progress
+stage: implementing
+next_action: Phase 1+2 local propose and implementation in w11b-265 (Codex Driver)
+worktree_head: 42899bb886ef028ec2cb3e88b81f31775c30dcac
 priority: 9
 depends_on: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/delivery-operations.test.mjs, tests/delivery-operations-workflows.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
