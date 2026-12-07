@@ -5,13 +5,17 @@ project: wiki
 slug: wiki-wave-close-and-retro-loop
 change_id: wiki-wave-close-and-retro-loop-01m993akfdb8bqvvev2bqf33z9
 github_issue: null
-lane: next
-status: ready
+lane: shipped
+status: shipped
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/wiki.mjs, scripts/wiki-wave-recap.mjs, scripts/wiki.test.mjs
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 6c7e916260e05470196d4a64a0926239a4b91576
+receipt_sha256: none
+summary: "Added one-command wiki wave-close with 7-question retrospective schema, dry-run, wiki-check, wave-plan, and tests"
 ---
 
 # Change Brief: One-Command `wiki wave-close` with Mandatory 7-Question Self-Improvement Loop
