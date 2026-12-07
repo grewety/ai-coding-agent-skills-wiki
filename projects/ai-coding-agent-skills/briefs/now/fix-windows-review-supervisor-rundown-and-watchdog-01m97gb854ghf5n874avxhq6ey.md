@@ -8,12 +8,12 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/269
 prs: none
 lane: now
 status: in-progress
-stage: implementing
-next_action: Phase 1+2 local propose and implementation in w12a-269 (Codex Driver)
-worktree_head: 5ccbe00c0070c2bb11e234a752f5e474f3849632
+stage: reviewed-awaiting-rebase
+next_action: Passed live claude-opus-5-5 review R1 (PASS, 0 code findings, c29f355); holding push to rebase onto PR #271
+worktree_head: c29f3550e652ed8cc790cee7150fd0b5cdbb9fbf
 priority: 10
 depends_on: none
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-discovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/software-development/openspec-delivery/scripts/agent-discovery.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs
 scope_specs: contained-independent-review
 updated: 2026-12-07
 ---
@@ -38,7 +38,7 @@ Eliminate the Windows CI flake observed in `Verify skills (windows-latest)` on `
    - Increase the helper watchdog margin from `timeoutMs + 8000` to `timeoutMs + 15000` so a healthy helper running `python startup + timeoutMs + 3 * SETTLEMENT_SECONDS` is never prematurely killed under Windows CI load, while a genuinely wedged helper remains strictly bounded.
 3. **Deterministic unit tests (`tests/review-direct.test.mjs`):**
    - Add a unit test exercising `windows_run` with mocked `OpenProcess` returning `ERROR_ACCESS_DENIED (5)` once before the PID vanishes from `job_pids()` (proving clean settlement) AND when it persists past `descendant_grace` (proving fail-closed Job termination and `surviving-descendants`, never a false pass).
-   - Keep `autonomous-implementation-review` at `50/50` files (`openspec-delivery` stays untouched at `49/50` files since it references the canonical companion supervisor) with synchronized versions/docs/packaging tests.
+   - Keep `autonomous-implementation-review` at `50/50` files and `openspec-delivery` at `49/50` files (zero new files; synchronize both byte-identical `agent-discovery.mjs` embedded supervisors and `review-runtime.mjs` `containedTimeout` margin) with synchronized versions/docs/packaging tests.
 
 ## Hard Invariants
 
