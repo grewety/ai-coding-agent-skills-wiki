@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-cli-and-archive-automation
 change_id: readonly-review-cli-and-archive-automation-01m95pv375eh3s2hk2pnp7bf2e
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/264
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/266
-lane: now
-status: in-progress
+github_issue: 264
+prs: "266, 268"
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 next_action: PR #266 merged (35213d4); awaiting PR #267 merge for batched Wave 11 archive PR
 worktree_head: 35213d4af153c7d5f0f545f9ebc3a5bac7d52e2e
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, tests/
 scope_specs: contained-independent-review, openspec-protected-finish
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 5ccbe00c0070c2bb11e234a752f5e474f3849632
+receipt_sha256: none
+summary: "Added multi-agent read-only worktree review CLI (claude, codex, extensible adapters, restricted sandbox probes, WSL .git support, structured receipts) and automated openspec archive closeout (PR #266 35213d4, archived in PR #268 5ccbe00, Issue #264 closed)."
 ---
 
 # Change Brief: Read-Only Direct-CLI Review Runner and Archive Frontmatter Automation

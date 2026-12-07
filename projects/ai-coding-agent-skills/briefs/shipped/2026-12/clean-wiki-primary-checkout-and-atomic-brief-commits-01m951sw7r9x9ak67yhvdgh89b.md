@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: clean-wiki-primary-checkout-and-atomic-brief-commits
 change_id: clean-wiki-primary-checkout-and-atomic-brief-commits-01m951sw7r9x9ak67yhvdgh89b
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/265
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/267
-lane: now
-status: in-progress
+github_issue: 265
+prs: "267, 268"
+lane: shipped
+status: shipped
 stage: pr-open
 next_action: Monitoring PR #267 CI/Aikido checks at 4dc4e537
 worktree_head: 4dc4e53796812438d23bc3027d2091901d820126
@@ -16,6 +16,10 @@ depends_on: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/delivery-operations.test.mjs, tests/delivery-operations-workflows.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 5ccbe00c0070c2bb11e234a752f5e474f3849632
+receipt_sha256: none
+summary: "Added atomic path-scoped --commit on wiki transitions, off-git private runtime telemetry, linked wiki worktree & clean-primary preflight, and Windows private-ACL test fixture isolation (PR #267 1550469, archived in PR #268 5ccbe00, Issue #265 closed)."
 ---
 
 # Change Brief: Clean Wiki Primary Checkout, Atomic Brief Commits & Off-Git Runtime Telemetry
