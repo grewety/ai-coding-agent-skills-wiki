@@ -6,14 +6,14 @@ slug: review-preflight-synthetic-fixture-allowlist
 change_id: review-preflight-synthetic-fixture-allowlist-01m95ex2ctgb5wp479pf33v633
 github_issue: null
 prs: none
-lane: later
+lane: now
 status: brief
 stage: shaping
 priority: 9
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/software-development/openspec-delivery/scripts/review-preflight.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-preflight-automation
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Change Brief: Allow Tracked Pre-Existing Synthetic Paths in Review Export Preflight
