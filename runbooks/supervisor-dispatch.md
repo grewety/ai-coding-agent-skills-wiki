@@ -1,7 +1,7 @@
 ---
 title: Supervisor Dispatch Runbook
 type: runbook
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 # Supervisor Dispatch Runbook
@@ -34,14 +34,16 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 5. Before sealing or dispatching any brief that modifies or adds files under `skills/**`, check `PROJECT.md` `parallel_companions` and grep `tests/` for literal package, version, and file-inventory assertions referencing the modified skill names so mechanical companions are included in `scope_paths` before freeze.
 6. Before dispatching remote-host SSH qualification Drivers, verify a live `SSH_AUTH_SOCK` (`ssh-add -l`, falling back from stale `agent-environment` files to the live socket in `_meta/local.md`) and probe remote binaries via a login shell (`zsh -lic` / `bash -lc`) plus `~/.local/bin` and `/opt/homebrew/bin`.
 
-## 3. Escalation Filter (1-Touch Goal-Locked Autopilot)
+## 3. Escalation Filter (1-Touch Goal-Locked Autopilot & Zero-Confirmation Default)
 
 - **Escalate immediately (numbered Decision Card, option `1` recommended):**
   - Goal/scope trade-offs, dropping a capability, weakening a hard invariant, or material drift between a frozen `Goal Contract` and the operator-dispatched brief
   - Paid external runs exceeding configured automatic caps
+  - Destructive/irreversible choices or genuinely ambiguous user-visible product direction where no clear zero-drift default exists
   - Real security or CI findings that cannot be fixed in-scope or need an explicit false-positive PR-thread disposition. **Local-CLI Trust-Boundary Filter:** on local serverless CLI verifiers (`change-guard.mjs`, `protected-finish.mjs`), separate genuine logic/custody bugs (fix with regression tests) from inherent caller-supplied-argument objections (no external KMS/signing server) and recommend dispositioning and resolving the latter on first occurrence instead of chasing diminishing re-scans.
-  - **`finish` publication authority** (the single routine operator gate per change once a brief is dispatched)
-- **Handle internally without interrupting the operator:**
+  - **`finish` publication authority** (the single routine operator gate per change once a brief is dispatched, when not pre-authorized by a Wave-Train mandate)
+- **Handle internally without interrupting the operator (NEVER emit a rubber-stamp confirmation card):**
+  - **Zero-drift approach & remediation choices:** Whenever goal, scope, and hard invariants remain unchanged, spend stays inside configured caps, and option `1` is the safe, reversible engineering default (e.g., choosing a clean implementation structure, adding regression tests, fixing a deterministic CI/review defect, re-running a verified `steps: []` runner outage), **execute the default directly and log a 1-line audit note** instead of asking the operator to confirm the approach.
   - Pane checks, Git/PR status, multi-turn implementation continuations, and local security scans of `main` (including unchanged baseline Hermes v16 cautions)
   - Intra-phase review framing/transport retries and Cycle-1 baseline `approach` resets within the project's automatic spend cap (`PROJECT.md`)
   - **On-brief Frozen-Plan `approve and run` continuation:** when a frozen plan passes strict validation + `0`-finding `charter-v1` review with zero goal, scope, or invariant drift from the dispatched brief
@@ -127,12 +129,20 @@ When supervising 2+ concurrent Driver sessions across disjoint changes (`briefs/
    - If Driver A reaches a governance gate while Driver B is still `working`, emit Driver A's numbered Decision Card **and** immediately re-arm the reactive check for Driver B in the same turn. One change's stop never suspends authorized monitoring of another.
    - Never share grants across changes: bind every `supervisor-decision.json` and 1-line trigger to a single `<change_id>` and target pane/dispatch.
 
-## 8. Friction-to-Brief Loop & Pitfalls Pruning (Default)
+## 8. Default End-of-Wave Self-Improvement Loop (Retrospective -> Briefs -> Plan Overhaul -> Pitfalls Pruning)
 
-Every wave closes with a mandatory friction-elimination and pitfalls-hygiene pass so the framework gets structurally more reliable and responsive instead of accumulating prose workarounds:
+Every wave closes—**by default**, without waiting for operator prompting—with a mandatory structured self-improvement pass so the framework continuously gets faster, cheaper, and more reliable instead of accumulating prose workarounds:
 
-1. **Always turn recap friction and fixable pitfalls into briefs (and delete superseded stubs):** Run `node scripts/wiki.mjs wave-recap --project <name> --evidence-root <abs-dir> --wave-record <rel-json> --write-recap --write-briefs` at the end of every wave. Consolidate recurring operational friction (`cli_error`, `schema_error`, `receipt_retry`, `shell_startup_race`, `headroom_near_miss`, `overlap_collision`) and any fixable open entries in [Operational Pitfalls](pitfalls.md) into concrete, actionable engineering briefs under `projects/<name>/briefs/later/` (or `projects/wiki/briefs/later/` for control-plane tooling). Once a raw `wave-*` stub or older brief is consolidated/superseded, delete it via `git rm` (referencing its ID in backticks rather than `[[wikilinks]]`; provenance stays in Git history and `logs/wave-recaps/`) rather than parking dead files or moving them to `shipped/`.
-2. **Keep [Operational Pitfalls](pitfalls.md) minimal (`<= 15` active rules):** Revisit `runbooks/pitfalls.md` during every `wave-recap` and immediately whenever a fix brief ships:
+1. **Run `wave-recap` + the mandatory 7-Question Wave Improvement Retrospective:** Execute `node scripts/wiki.mjs wave-recap --project <name> --evidence-root <abs-dir> --wave-record <rel-json> --write-recap --write-briefs`, then systematically answer all 7 retrospective questions from the wave's observed telemetry:
+   1. **Speed & Critical Path:** Which stage was slowest (Driver execution, review rounds, Linux/macOS/Windows CI, archive, closeout), how long did it take, and how can it be sharded, parallelized, cached, or shortened?
+   2. **Roundtrips & Preventable Rework:** Which review findings or CI failures could have been caught in `<15s` locally before invoking a paid reviewer or pushing a PR?
+   3. **Token & Cost Efficiency:** Where were tokens spent on repetitive inventory checks, full-diff re-reads, bloated prompts, or multi-call status polling?
+   4. **Unexpected Behaviors & Footguns:** What OS quirks, junction/ACL hazards, ambient host leaks, CLI flag mismatches, missing metadata/frontmatter, or external outages surfaced?
+   5. **Headroom & Cap Pressure:** Did any skill package (`>45/50` files), `SKILL.md` (`>5,800/6,500` chars), script (`>90%` byte cap), spec (`>85%` byte cap), or `pitfalls.md` (`>12/15`) approach its limit?
+   6. **Unnecessary Human Interruptions:** Did any Decision Card fire solely to confirm a zero-drift default approach or mechanically avoidable SAST pattern? What code check or policy fix eliminates it permanently?
+   7. **Plan Overhaul & Re-Prioritization:** Based on answers 1–6, which new briefs should be minted (or merged into existing open briefs), which obsolete stubs should be deleted, and how should `briefs/next/` priorities be re-ordered before the next wave?
+2. **Incorporate findings into briefs & overhaul the plan (speed improvements first):** Mint or update concrete engineering briefs under `projects/<name>/briefs/next/` (for `track: loop-improvement` items slated for execution) or `projects/wiki/briefs/next/` (for control-plane tooling), assigning higher `priority` to **speed & unblocking wins first**, keeping `scope_paths` / `scope_specs` cleanly disjoint for 2-Driver parallel waves, and verifying with `node scripts/wiki.mjs wave-plan --project <name> --readiness-lint --json`. Once a raw `wave-*` stub or older brief is consolidated/superseded, delete it via `git rm` (referencing its ID in backticks rather than `[[wikilinks]]`; provenance stays in Git history and `logs/wave-recaps/`) rather than parking dead files or moving them to `shipped/`.
+3. **Keep [Operational Pitfalls](pitfalls.md) minimal (`<= 15` active rules):** Revisit `runbooks/pitfalls.md` during every `wave-recap` and immediately whenever a fix brief ships:
    - Delete every rule whose root cause is now enforced in code, CLI defaults, automated checks, or shipped docs.
    - Tag every remaining temporary workaround with `[fix: [[<change_id>]]]` pointing to the open brief that will eliminate it (and `[external]` only for genuinely unfixable vendor/OS constraints).
    - Inspect the `pitfalls_audit` summary emitted by `wave-recap`: if `needs_pruning: true` (`active_count > 15`) or `untracked_count > 0`, mint/link the missing fix brief and prune before closing the wave.
