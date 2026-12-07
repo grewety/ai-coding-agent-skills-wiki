@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: shared-agents-skills-single-install
 change_id: shared-agents-skills-single-install-01m95hkf38m7mrt910702mp5rx
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/259
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/261
-lane: now
-status: in-progress
+github_issue: 259
+prs: "261, 263"
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 next_action: PR #261 merged (2b7b2ff); awaiting PR #262 merge for batched Wave 10 archive PR
 worktree_head: 2b7b2ff7846c7da749988f387ca7822025b361d2
@@ -15,6 +15,10 @@ priority: 10
 depends_on: none
 scope_paths: scripts/install-local-skills.mjs, scripts/AGENTS.md, README.md, CHANGELOG.md, docs/claude-installation.md, docs/openspec-installation.md, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/documentation.test.mjs
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 42899bb886ef028ec2cb3e88b81f31775c30dcac
+receipt_sha256: none
+summary: "Deduplicated local skill installation via shared ~/.agents/skills capability table and duplicate-discovery warnings (PR #261 2b7b2ff, archived in PR #263 42899bb, Issue #259 closed)."
 ---
 
 # Change Brief: Install Skills Once via Shared ~/.agents/skills

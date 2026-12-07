@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: git-native-brief-claim-leases
 change_id: git-native-brief-claim-leases-01m93fxrfkz8b1327ha68m41ck
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/260
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/262
-lane: now
-status: in-progress
+github_issue: 260
+prs: "262, 263"
+lane: shipped
+status: shipped
 stage: pr-open
 next_action: Monitoring PR #262 CI/Aikido checks at 0d10ea29
 worktree_head: 0d10ea29b3cffcc70ca2e875ad1f92d1db6a5a77
@@ -16,6 +16,10 @@ depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, docs/delivery-operations.md, openspec/specs/delivery-wiki/spec.md, tests/delivery-operations.test.mjs, packages/delivery-wiki-cli/
 scope_specs: delivery-wiki
 updated: 2026-12-07
+shipped_date: 2026-12-07
+shipped_commit: 42899bb886ef028ec2cb3e88b81f31775c30dcac
+receipt_sha256: none
+summary: "Added git-native append-only brief claim leases on protected refs/heads/claims with roster ownership, custody gates, and publication-evidence caching (PR #262 9342666, archived in PR #263 42899bb, Issue #260 closed)."
 ---
 
 # Change Brief: Git-Native Cross-Machine Brief Claim Leases (Protected Ledger Branch)
