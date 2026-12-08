@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-overlap-git-degradation-diagnostic-and-recap-dedup-test
 change_id: wiki-overlap-git-degradation-diagnostic-and-recap-dedup-test-01m9ana11chybk2ssantwy8mce
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W25-C implementing & verifying locally
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki-overlap.mjs, scripts/wiki-wave-recap.mjs, scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 80fb83da6b4fe8cae8ee25a9683ce47604279418
+receipt_sha256: none
+summary: "Surface degraded Git-inventory fallback in wiki-overlap readiness lint, clarify planned-directory guidance, document auditWave shippedIds contract, and verify wave-recap --prune-pitfalls warning dedup (41/41 tests in worktree + 34/34 external CWD, Claude Opus 5.5 R1 approve 80fb83d)."
 ---
 
 # Change Brief: Overlap Git-Fallback Diagnostic, Shipped-ID Contract, and Recap Dedup Test
