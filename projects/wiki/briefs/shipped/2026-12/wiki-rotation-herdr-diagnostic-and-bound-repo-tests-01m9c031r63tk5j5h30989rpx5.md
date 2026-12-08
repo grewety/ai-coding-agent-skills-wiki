@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-rotation-herdr-diagnostic-and-bound-repo-tests
 change_id: wiki-rotation-herdr-diagnostic-and-bound-repo-tests-01m9c031r63tk5j5h30989rpx5
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: a5d970998eae578e579cdd23c6889a81d71251cc
 next_action: Driver implementing Herdr split diagnostic fallback and bound-repo rotation tests
@@ -15,7 +15,11 @@ priority: 85
 depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
-updated: 2026-12-09
+updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 3cab21a
+receipt_sha256: none
+summary: "Unified Herdr split stderr/stdout diagnostic fallback without empty trailing colon and added wave-plan non-artifact & checkBoundProductRepos unit tests (67/67 dual-CWD tests, Claude Opus 5.5 R1 approve)"
 ---
 
 # Change Brief: Session-Rotation Herdr Diagnostic Fallback and Bound-Repo Coverage
