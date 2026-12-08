@@ -7,10 +7,10 @@ change_id: ci-mac2-win1-balance-and-review-runner-ergonomics-01m9a1qs57t354zjc54
 github_issue: 316
 lane: now
 status: active
-stage: pr-open
+stage: merged
 prs: "#317"
-worktree_head: 5f3ef4fc
-next_action: Monitoring PR #317 3-OS CI and Aikido checks
+worktree_head: cc09e99
+next_action: Merged at cc09e99; awaiting combined Wave 20 archive
 track: loop-improvement
 priority: 95
 depends_on: none

@@ -7,9 +7,10 @@ change_id: wiki-delivery-sync-script-headroom-relief-01m9a1qs7g3myecyd6ng5gekaq
 github_issue: 315
 lane: now
 status: active
-stage: review-approved
-worktree_head: b9d42631
-next_action: Rebase onto PR #317 merge and open PR #318
+stage: pr-open
+prs: "#318"
+worktree_head: 4c8afd4
+next_action: Monitoring PR #318 3-OS CI and Aikido checks
 track: loop-improvement
 priority: 85
 depends_on: none
