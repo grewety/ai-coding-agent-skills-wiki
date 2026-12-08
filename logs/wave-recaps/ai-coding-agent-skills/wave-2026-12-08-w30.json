@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w30",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w30-verification.json",
+    "sha256": "f2f94354496818ca9e8e14fb19b3b8939c5574363dbbcaa06cecda9d71054b61"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w30-friction.json",
+      "sha256": "df62732f5e1c07a3ce27312dbfc45e82068d90c18e4b6dc2eea09e359d655fea"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 30 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive PR #374, local 4-profile skill sync, Publish skills, and 181/181 live GitHub Pages byte parity in ~94m total wall time (19:10Z-20:44Z) with 0 unnecessary human interruptions. Highlights: W30-C wiki (843ce03, 3m28s Driver + 20s Claude R1 approve + 1m39s dual-CWD verify & ship), W30-B (#371, PR #372, 9a69d48, ~10m40s Driver + R1->R2 Claude approve in 34s + 6m54s CI on first try with ZERO runner timeouts — Ubuntu 3m21s, macOS 1/2 6m38s & 2/2 4m03s, Windows 8 shards 2m34s-4m58s), W30-A (#370, PR #373, 7db34a4, ~8m37s Driver + R1->R2->R3 Claude approve in 49s + 0-conflict rebase + 2.6s check:candidate + 8/8 Windows shards 2m36s-3m58s, but hit 2x 15m macos-latest acquisition timeouts before both rerun shards passed in 7m05s & 6m48s), and Archive PR #374 (62a11ce, 35s archive + 42s Claude R1 0-finding approve + 34s fast PR CI + FIRST LIVE 41s docs/OpenSpec-only push:main fast-path run 48155999116 skipping all 11 native runners without cancelling code run 48155231032 + 3m53s Publish skills + 2m35s sequential 181/181 Pages parity). Two concrete speed wins slated for Wave 31: (1) bounded concurrency (default 8) in scripts/verify-pages-parity.mjs (cutting 2m35s -> ~15-20s), and (2) running W31-B as a pure OpenSpec-only spec-headroom PR on the 35s fast CI route with zero macOS runner demand.",
+    "preventable_roundtrips": "Combined Wave 30 Archive PR #374 passed first-round Claude Opus 5.5 closure review with ZERO findings (42s), eliminating Wave 29's archive R1->R2 rework! On feature reviews: W30-A took R1->R2->R3 because Claude caught genuine concurrency/coverage subtleties (cancel-in-progress on push:main, then GitHub's 1-pending-run per concurrency-group rule -> fixed cleanly via per-SHA main push concurrency groups + 12 expanded fast suites); W30-B took R1->R2 because Claude caught 1 medium WHEN-clause corruption in Unsafe quarantine during spec compaction. Two preventable CLI friction items hit locally: (1) expired host Claude OAuth message recommended 'claude -p \"ok\" --max-turns 1' which exits 1 (Reached max turns), and (2) piping 'npm run check:candidate -- --json' via PowerShell Out-File added banner lines + UTF-8 BOM, tripping run-readonly-review.mjs strict JSON parsing — both fixed in W31-A via check-candidate.mjs --out + run-readonly-review.mjs BOM-safe read & --max-turns 2 hint.",
+    "token_efficiency": "Started from a clean 0%-context visible Orca rotation, closed retired Wave 29 Supervisor pane term_da9368c5 on startup, closed all 3 Driver panes immediately upon Claude approval, and monitored session size via session-rotation.mjs check (344 transcript lines >= 250 soft threshold -> rotate_recommended, compacted: false). Operator extended bounded Wave-Train by +5 waves and +8h mid-wave; rotating cleanly to a fresh 0%-context Wave 31 Supervisor in a new visible Orca pane with waves_remaining: 7 and deadline 2026-12-09T09:07:00.000Z.",
+    "unexpected_footguns": "Four footguns observed: (1) GitHub hosted macos-latest arm64 pool suffered 2x 15m acquisition timeouts on PR #373 (and 1x on PR #372's post-merge main push 48145349028), handled automatically via pr-watch-snapshot.mjs RUNNER_OUTAGE_RERUNNABLE + --failed reruns; (2) expired Claude OAuth hint 'claude -p \"ok\" --max-turns 1' exits 1 even after refreshing token; (3) PowerShell Out-File -Encoding utf8 UTF-8 BOM + npm run header tripped run-readonly-review.mjs --check-candidate JSON parsing; (4) verify-pages-parity.mjs sequential fetch loop took 2m35s across 181 files. Windows agent-setup.test.mjs EBUSY->PATH poisoning is permanently fixed and passed windows-latest (8/8) cleanly in 3m38s.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide. W30-B restored contained-independent-review/spec.md from 34,432 B to 32,799 B (1,701 B headroom under 34,500 B). Tightest remaining specs are openspec-integration/spec.md (33,773 B, 727 B left -> slated for W31-A compaction <= 32,200 B), release-train-supervision/spec.md (33,649 B, 851 B left -> slated for W31-B compaction <= 32,000 B), and delivery-wiki/spec.md (32,955 B -> slated for W31-B compaction <= 31,500 B). runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, R1/R2/R3 Claude fixes, 0-conflict rebase, 2 automatic RUNNER_OUTAGE_RERUNNABLE --failed reruns, 0-finding archive PR #374, live 41s push:main fast-path verification, 4-profile local skill sync, Publish skills, 181/181 Pages parity, and wiki closeout). Zero Aikido SAST findings across PRs #372, #373, and #374.",
+    "plan_overhaul_actions": "Overhauled Wave 31 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & unblocking first): (1) ai-coding-agent-skills/cli-speed-pages-parity-concurrency-and-review-ergonomics-01m9bpe5d13d2187nq8594fxpq (priority 95: bounded concurrency default 8 in verify-pages-parity.mjs, BOM-free --out in check-candidate.mjs, BOM-safe read + --max-turns 2 OAuth hint in run-readonly-review.mjs, openspec-integration compaction <= 32,200 B, and ci-supply-chain requirement rename), (2) ai-coding-agent-skills/supervisor-spec-headroom-and-contained-review-polish-01m9bpe5f0wbb4a8vcvg4g5jx0 (priority 90: pure OpenSpec fast-CI spec headroom relief for release-train-supervision <= 32,000 B and delivery-wiki <= 31,500 B + W30-B R2 wording lows in contained-independent-review <= 32,750 B), and (3) wiki/wiki-session-rotation-stderr-normalization-and-ordering-tests-01m9bpe5hm96evmfshvcwhsze9 (priority 85: consistent normalizeStderr helper across all runner sites in session-rotation.mjs + Herdr list-before-close ordering and Buffer-stderr fail-closed assertions)."
+  }
+}
