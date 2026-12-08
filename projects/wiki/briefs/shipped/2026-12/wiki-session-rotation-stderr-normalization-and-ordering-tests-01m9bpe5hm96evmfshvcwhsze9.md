@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-session-rotation-stderr-normalization-and-ordering-tests
 change_id: wiki-session-rotation-stderr-normalization-and-ordering-tests-01m9bpe5hm96evmfshvcwhsze9
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W31-C implementing session-rotation normalizeStderr and ordering tests
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 2e8815f5
+receipt_sha256: none
+summary: "Extracted normalizeStderr helper across all runner stderr sites in session-rotation.mjs and tightened Herdr list-before-close ordering & Buffer-stderr fail-closed tests (48/48 dual-CWD tests, Claude Opus 5.5 R1 approve)"
 ---
 
 # Change Brief: Session-Rotation Stderr Normalization and Ordering Tests
