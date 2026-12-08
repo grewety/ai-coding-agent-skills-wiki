@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: pr-watch-snapshot-lazy-outage-checks-and-supervisor-spec-headroom
 change_id: pr-watch-snapshot-lazy-outage-checks-and-supervisor-spec-headroom-01m9b6m0rqnspv1k8t2vph9v6k
 github_issue: 366
+prs: 368
 lane: now
 status: active
-stage: implementing
-worktree_head: 2bfdefd147693567849f7d07843d49ed875d30ae
-next_action: Driver W29-B implementing lazy runnerOutage checks, precedence tests, release-train-supervision spec headroom compaction, and patch bumps (#366)
+stage: pr-checks
+worktree_head: bea38687ab539262ac26aefdf308be4960e07639
+next_action: Monitoring PR #368 CI and Aikido checks; rebase onto updated main after PR #367 merges (#366)
 track: loop-improvement
 priority: 90
 depends_on: none
