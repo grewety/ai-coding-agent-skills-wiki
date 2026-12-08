@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-session-rotation-stderr-normalization-and-ordering-tests
 change_id: wiki-session-rotation-stderr-normalization-and-ordering-tests-01m9bpe5hm96evmfshvcwhsze9
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
+next_action: Driver W31-C implementing session-rotation normalizeStderr and ordering tests
 track: loop-improvement
 priority: 85
 depends_on: none

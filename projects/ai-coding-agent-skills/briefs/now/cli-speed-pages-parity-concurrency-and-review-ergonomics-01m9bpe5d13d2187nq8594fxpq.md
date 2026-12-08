@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: cli-speed-pages-parity-concurrency-and-review-ergonomics
 change_id: cli-speed-pages-parity-concurrency-and-review-ergonomics-01m9bpe5d13d2187nq8594fxpq
-github_issue: null
-lane: next
-status: ready
+github_issue: 375
+lane: now
+status: in-progress
+stage: implementing
+next_action: Driver W31-A implementing CLI speed, review ergonomics, and openspec-integration headroom
+worktree_head: 62a11ce87efd80704b09c24bbb58cafae4c491bf
 track: loop-improvement
 priority: 95
 depends_on: none

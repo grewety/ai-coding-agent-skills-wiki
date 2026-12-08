@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: supervisor-spec-headroom-and-contained-review-polish
 change_id: supervisor-spec-headroom-and-contained-review-polish-01m9bpe5f0wbb4a8vcvg4g5jx0
-github_issue: null
-lane: next
-status: ready
+github_issue: 376
+lane: now
+status: in-progress
+stage: implementing
+next_action: Driver W31-B implementing pure OpenSpec spec headroom and contained-review polish
+worktree_head: 62a11ce87efd80704b09c24bbb58cafae4c491bf
 track: loop-improvement
 priority: 90
 depends_on: none
