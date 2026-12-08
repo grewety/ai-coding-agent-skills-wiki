@@ -1152,7 +1152,10 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   assert.deepEqual(preview.commit_paths, outputPaths);
   for (const file of outputPaths.slice(0, 2)) assert.equal(existsSync(path.join(root, file)), false);
   assert.equal(readFileSync(pitfalls, "utf8"), before);
-  const pruned = JSON.parse(run(process.execPath, writeArgs, root));
+  const pruneRun = spawnSync(process.execPath, writeArgs, { cwd: root, encoding: "utf8" });
+  assert.equal(pruneRun.status, 0, pruneRun.stderr);
+  assert.equal([...pruneRun.stderr.matchAll(shippedWarning)].length, 1, pruneRun.stderr);
+  const pruned = JSON.parse(pruneRun.stdout);
   assert.deepEqual(pruned.pruned_rules, preview.pruned_rules);
   assert.deepEqual(pruned.commit_paths, outputPaths);
   assert.deepEqual(pruned.pitfalls_audit.shipped_fix_links, []);
@@ -1161,7 +1164,7 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   for (const file of outputPaths) assert.equal(existsSync(path.join(root, file)), true);
   assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\.[\s\S]*?Second continuation paragraph\.\n/m, "")
     .replace(/^[3-6](?=\.)/gm, (number) => String(Number(number) - 1)));
-  const repeat = spawnSync(process.execPath, writeArgs, { cwd: root, encoding: "utf8" });
+  const repeat = spawnSync(process.execPath, [...args, "--prune-pitfalls"], { cwd: root, encoding: "utf8" });
   assert.equal(repeat.status, 0, repeat.stderr);
   assert.equal([...repeat.stderr.matchAll(shippedWarning)].length, 1, repeat.stderr);
   assert.deepEqual(JSON.parse(repeat.stdout).commit_paths, []);
@@ -1583,7 +1586,7 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
   const wikiBrief = next("wiki", "wiki-paths", 90,
     "wiki-scripts/, wiki-scripts/present.mjs, wiki-scripts/new.mjs, product-scripts/misplaced.mjs, planned/subdir/, unused/**/*.mjs", "none");
   const productBrief = next("demo", "product-paths", 90,
-    "product-scripts/present.mjs, product-scripts/new.mjs, product-scripts/tracked.mjs, product-scripts/deleted/, wiki-scripts/misplaced.mjs, unused/foo?.mjs, unused/[ab].mjs", "None");
+    "product-scripts/present.mjs, product-scripts/new.mjs, product-scripts/tracked.mjs, product-scripts/deleted/, product-scripts/new-dir/, wiki-scripts/misplaced.mjs, unused/foo?.mjs, unused/[ab].mjs", "None");
   next("wiki", "wiki-globs", 80, "unused/**/*.mjs, unused/foo?.mjs, unused/[ab].mjs", "NONE");
   next("wiki", "wiki-read-only", 70, "NoNe", "NONE");
   next("wiki", "wiki-empty-specs", 70, "none", '""');
@@ -1594,13 +1597,14 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
   const { readiness } = plan("--readiness-lint");
   assert.deepEqual(readiness.map(({ project, message }) => [project, message]), [
     ["demo", `${productBrief} has missing scope product-scripts/deleted (tracked in Git but missing from the checkout)`],
+    ["demo", `${productBrief} has missing scope product-scripts/new-dir (verify the directory name or confirm planned creation)`],
     ["demo", `${productBrief} has missing scope product-scripts/new.mjs (possible typo or planned new file)`],
     ["demo", `${productBrief} has missing scope product-scripts/tracked.mjs (tracked in Git but missing from the checkout)`],
     ["demo", `${productBrief} has missing scope wiki-scripts/misplaced.mjs (possible typo or planned new file). Parent directory wiki-scripts is missing or is not a directory`],
     ["wiki", `${invalidPath} has unusable scope "../outside.mjs" (Unsafe scope path)`],
     ["wiki", `${invalidPath} has missing scope absent/another.mjs (possible typo or planned new file). Parent directory absent is missing or is not a directory`],
-    ["wiki", `${realSpec} has missing scope openspec/specs/missing-capability (possible typo or planned new directory). Parent directory openspec/specs is missing or is not a directory`],
-    ["wiki", `${wikiBrief} has missing scope planned/subdir (possible typo or planned new directory). Parent directory planned is missing or is not a directory`],
+    ["wiki", `${realSpec} has missing scope openspec/specs/missing-capability (verify the directory name or confirm planned creation). Parent directory openspec/specs is missing or is not a directory`],
+    ["wiki", `${wikiBrief} has missing scope planned/subdir (verify the directory name or confirm planned creation). Parent directory planned is missing or is not a directory`],
     ["wiki", `${wikiBrief} has missing scope product-scripts/misplaced.mjs (possible typo or planned new file). Parent directory product-scripts is missing or is not a directory`],
     ["wiki", `${wikiBrief} has missing scope wiki-scripts/new.mjs (possible typo or planned new file)`],
   ]);
@@ -1613,9 +1617,34 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
   const unbound = plan("--readiness-lint");
   assert.deepEqual(unbound.readiness.filter(({ project }) => project === "wiki"), readiness.filter(({ project }) => project === "wiki"));
   assert.ok(unbound.readiness.some(({ project, message }) => project === "demo" && /missing private binding/i.test(message)));
+});
 
+test("readiness reports filesystem-only checks when Git inventory is unavailable", (t) => {
+  const { root, next } = wavePlanFixture(t);
+  rmSync(path.join(root, "_meta", "local.md"));
+  const present = "present.mjs";
+  const deleted = "deleted.mjs";
+  writeFileSync(path.join(root, present), "");
+  writeFileSync(path.join(root, deleted), "");
+  run("git", ["add", "--", deleted], root);
+  rmSync(path.join(root, deleted));
+  const id = next("wiki", "inventory-paths", 90, `${present}, ${deleted}`);
+  assert.deepEqual(lintNextBriefs(root, "wiki"), [
+    `${id} has missing scope ${deleted} (tracked in Git but missing from the checkout)`,
+  ]);
+
+  const fallback = [
+    "Git inventory is unavailable. Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.",
+    `${id} has missing scope ${deleted}`,
+  ];
+  // An unreadable index fails ls-files while the repository is still discoverable.
+  writeFileSync(path.join(root, ".git", "index"), "invalid Git index");
+  run("git", ["rev-parse", "--git-dir"], root);
+  assert.deepEqual(lintNextBriefs(root, "wiki"), fallback);
+
+  // An absent Git directory fails repository discovery itself.
   renameWithRetry(path.join(root, ".git"), path.join(root, "git-backup"));
-  assert.deepEqual(lintNextBriefs(root, "wiki"), readiness.filter(({ project }) => project === "wiki").map(({ message }) => message));
+  assert.deepEqual(lintNextBriefs(root, "wiki"), fallback);
 });
 
 test("wave-plan --emit-rotation renders deterministic successor handover prompt and guards rotation flags", () => {

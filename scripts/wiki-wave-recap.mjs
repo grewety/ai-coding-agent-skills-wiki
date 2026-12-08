@@ -125,6 +125,7 @@ function shippedPitfallIds(root, shipments) {
   return shippedIds;
 }
 
+/** Treats supplied shippedIds as read-only. See the auditWave contract. */
 function auditPitfalls(root, { shipments, pitfallsContent, shippedIds }) {
   let text = pitfallsContent?.toString("utf8");
   try {
@@ -264,6 +265,7 @@ export function validateRetrospective(input) {
   return { retrospective, missing };
 }
 
+/** A caller-supplied shippedIds Set must match the same vault root and shipped briefs, including shipments, and is treated as read-only. */
 export function auditWave(root, { project, evidenceRoot, waveRecord, retrospective, inlineEvidence, shipments = [], pitfallsContent, shippedIds } = {}) {
   requireProject(root, project, "wave-recap", projectNames(root, () => {}));
   if (!path.isAbsolute(evidenceRoot ?? "")) throw new Error("An absolute --evidence-root is required");

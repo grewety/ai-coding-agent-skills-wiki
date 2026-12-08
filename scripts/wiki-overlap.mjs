@@ -681,6 +681,9 @@ export function lintNextBriefs(root, project) {
   const repo = loadProjectRepoContext(root, project, { readiness: true });
   if (!repo.repoRoot) throw new Error("Missing verified repository for readiness lint");
   const findings = [];
+  if (repo.repoFiles === null) {
+    findings.push("Git inventory is unavailable. Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.");
+  }
   const scopes = [];
   for (const item of next) {
     if (!matchesBriefIdentity(item, project, "next")) {
@@ -718,8 +721,14 @@ export function lintNextBriefs(root, project) {
           plannedDirectories.add(name);
         }
         const pathKind = kind ?? (specDirectories.has(name) ? "directory" : "path");
-        const hint = tracked ? "tracked in Git but missing from the checkout" : `possible typo or planned new ${pathKind}`;
-        const warning = `${missingScope} (${hint})`;
+        let warning = missingScope;
+        if (tracked) {
+          warning += " (tracked in Git but missing from the checkout)";
+        } else if (repo.repoFiles !== null) {
+          warning += pathKind === "directory"
+            ? " (verify the directory name or confirm planned creation)"
+            : ` (possible typo or planned new ${pathKind})`;
+        }
         const parent = path.posix.dirname(name);
         const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
         findings.push(lstatSync(parentPath, { throwIfNoEntry: false })?.isDirectory()
