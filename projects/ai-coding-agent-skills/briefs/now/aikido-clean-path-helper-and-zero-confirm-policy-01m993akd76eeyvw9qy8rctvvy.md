@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: aikido-clean-path-helper-and-zero-confirm-policy
 change_id: aikido-clean-path-helper-and-zero-confirm-policy-01m993akd76eeyvw9qy8rctvvy
 github_issue: 299
+prs: [301]
 lane: now
 status: active
-stage: implementing
-worktree_head: 777ebe1af52b99ac67df9854730f9abc01881e83
-next_action: Driver W17-B implementing assertContainedPath in both record-io.mjs copies and self-improvement-loop.md policy reference
+stage: pr-review
+worktree_head: 1b2da665fb20338c6fb2711c855ed7a7a5f9d913
+next_action: PR #301 open after Claude Opus 5.5 R2 approve (1b2da665); monitoring 3-OS CI and Aikido checks
 track: loop-improvement
 priority: 60
 depends_on: none
