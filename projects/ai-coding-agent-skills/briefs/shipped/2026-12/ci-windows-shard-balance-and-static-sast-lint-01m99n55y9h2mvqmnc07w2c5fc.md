@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-windows-shard-balance-and-static-sast-lint
 change_id: ci-windows-shard-balance-and-static-sast-lint-01m99n55y9h2mvqmnc07w2c5fc
 github_issue: 298
-prs: [300]
-lane: now
-status: active
+prs: "300, 301, 302"
+lane: shipped
+status: shipped
 stage: awaiting-batch-archive
 worktree_head: adb2aed
 next_action: PR #300 merged at adb2aed (0 Aikido threads, worktree retired); awaiting W17-B PR merge for combined Wave 17 archive PR
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, scripts/worktree-lifecycle.mjs, tests/test-shard.test.mjs, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review, native-test-scheduling, delivery-preflight-automation, openspec-protected-finish
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
+receipt_sha256: none
+summary: "Wave 17 shipped Windows 4-shard rebalance + check:candidate static SAST lint + host-OAuth fallback + retire guard (#300), Aikido-clean assertContainedPath in both record-io copies + self-improvement-loop.md (#301), and combined fast-path archive (#302)"
 ---
 
 # Change Brief: Windows 4-Shard Rebalance, Static SAST Self-Gate, and Host-OAuth Runner Polish

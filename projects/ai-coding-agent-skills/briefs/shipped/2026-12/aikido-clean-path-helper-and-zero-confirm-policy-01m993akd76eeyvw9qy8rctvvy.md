@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: aikido-clean-path-helper-and-zero-confirm-policy
 change_id: aikido-clean-path-helper-and-zero-confirm-policy-01m993akd76eeyvw9qy8rctvvy
 github_issue: 299
-prs: [301]
-lane: now
-status: active
+prs: "300, 301, 302"
+lane: shipped
+status: shipped
 stage: pr-review
 worktree_head: 1b2da665fb20338c6fb2711c855ed7a7a5f9d913
 next_action: PR #301 open after Claude Opus 5.5 R2 approve (1b2da665); monitoring 3-OS CI and Aikido checks
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/record-io.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/record-io.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, tests/record-io-containment.test.mjs
 scope_specs: path-containment-and-self-improvement
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
+receipt_sha256: none
+summary: "Wave 17 shipped Windows 4-shard rebalance + check:candidate static SAST lint + host-OAuth fallback + retire guard (#300), Aikido-clean assertContainedPath in both record-io copies + self-improvement-loop.md (#301), and combined fast-path archive (#302)"
 ---
 
 # Change Brief: Aikido-Clean Path Containment Helper and Zero-Confirmation Self-Improvement Policy

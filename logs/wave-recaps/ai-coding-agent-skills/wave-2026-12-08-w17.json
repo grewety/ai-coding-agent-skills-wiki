@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w17",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w17-verification.json",
+    "sha256": "4d713304159e004f1fe22d530081d922ebdfb4f8dfcb48428035ec09234851dd"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w17-friction.json",
+      "sha256": "d6fda79c1918f8645653c42455dcc7f212d43f017ea1dbb3c9959076f07f1236"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 17 shipped 2 product PRs (#300 adb2aed, #301 b11736a) + combined fast-path archive PR #302 (946b60b, ~25s Ubuntu fast-path CI) in ~55m total (01:45Z-02:40Z). PR #300 eliminated the near-empty 40s windows-latest (1/4) shard (4m28s on #300, 4m27s on #301; 2/4 at 4m10s-5m39s), but windows-latest (3/4) (9m08s-9m44s) and macos-latest (1/2) (9m24s vs 3m34s on 2/2) remain the 9-10m critical path. PR #301 also spent ~4m on a stale BEHIND CI run before gh pr update-branch 301 re-aligned it to adb2aed.",
+    "preventable_roundtrips": "Zero Aikido SAST threads and zero CI test failures across all 3 PRs (#300, #301, #302). W17-B hit 2 preventable zero-drift Driver scope pauses (~4m) because wiki-delivery-sync 1.10.1 version pins in scaffold.mjs, packages/delivery-wiki-cli/package.json, and 3 test files were omitted from AGENTS.md openspec-mechanical-companions and check:candidate. run-readonly-review.mjs --prior-review rejected W17-A's R1 JSON because Claude added 1 prose sentence before the fenced JSON block; Claude R1 also flagged 4 minor polish items (accessToken.trim(), expiresAt pre-launch check, tokenizer nested backtick/&&/|| edge cases, file-named readClosed size-cap error).",
+    "token_efficiency": "Running Claude Opus 5.5 R1 review for W17-A (119s, $0.90) in parallel with Driver W17-A's extra full npm test and W17-B R1 (50s, $0.79) + R2 delta (51s, $0.39) saved ~6m wall time. pr-watch-snapshot.mjs collapsed every PR poll to 1 line, and worktree-lifecycle.mjs + archive-change.mjs executed archive and retirement in 39s. Started fresh at 0% context and halted cleanly at waves_remaining: 0 with zero compaction.",
+    "unexpected_footguns": "W17-B's pre-minted brief had stale scope_paths naming autonomous-implementation-review/openspec-delivery instead of the actual two record-io.mjs copies (release-train-supervisor/wiki-delivery-sync), caught pre-dispatch. Driver W17-A hit an immediate Codex startup interrupt in Orca, caught by mandatory screen readback and recovered via orca terminal send --wait-submit 10. Closing Orca terminals before worktree-lifecycle.mjs retire avoided all Windows directory-lock errors across all 3 worktrees.",
+    "headroom_pressure": "openspec/specs/openspec-integration/spec.md (44,975/45,000 B, 100%), release-train-supervision/spec.md (44,952/45,000 B, 100%), contained-independent-review/spec.md (44,806/45,000 B, 100%), openspec-delivery (49/49 files), delivery-cli.mjs (54,233/55,000 B), and protected-finish.mjs (54,347/55,000 B) remain at ceiling. New capability spec path-containment-and-self-improvement/spec.md stayed compact and release-train-supervisor is 21/50 files. runbooks/pitfalls.md remains at 7/15 (all [external], 0 pruning needed).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 3 PRs (#300, #301, #302), 2 zero-drift mechanical version-pin unblocks on W17-B, gh pr update-branch on #301, local skill sync, and Wave 17 closeout.",
+    "plan_overhaul_actions": "Minted 2 disjoint priority-ordered Wave 18 briefs in ai-coding-agent-skills/briefs/next/: priority-90 ci-macos-windows-shard-spread-and-review-runner-polish (spread 4 heavy Windows suites + rebalance macOS 1/2 vs 2/2 to <= 6m, plus run-readonly-review preamble/trim/expiresAt & check-candidate tokenizer polish) and priority-75 mechanical-companions-and-spec-headroom-relief (sync wiki-delivery-sync companions in AGENTS.md/check:candidate, record self-improvement-loop.md in AGENTS.md, and relieve 100%-cap specs below 85%), plus priority-70 wiki brief wiki-readiness-scope-paths-existence-check."
+  }
+}
