@@ -442,6 +442,71 @@ test("Herdr split failure handles Buffer and missing stderr without retiring pan
   }
 });
 
+const failedCommandCases = [
+  { command: "git status", reason: "Failed to inspect wiki Git status", fallback: "unknown error" },
+  { command: "git worktree", reason: "Failed to inspect product worktrees", fallback: "unknown error" },
+  { command: "wave-plan --json", reason: "wave-plan --emit-rotation failed", stdoutFallback: true },
+  { command: "wave-plan --pointer", reason: "wave-plan --emit-rotation --pointer failed", stdoutFallback: true },
+  { command: "orca create", reason: "Failed to open new visible Orca pane", stdoutFallback: true },
+  { command: "orca split", reason: "Failed to open new visible Orca pane", stdoutFallback: true },
+  { command: "herdr send-text", reason: "Failed to send launch command to Herdr pane new" },
+];
+
+for (const { command, reason, fallback = "", stdoutFallback } of failedCommandCases) {
+  test(`${command} fails closed with Buffer or missing output`, () => {
+    for (const [failure, diagnostic] of [
+      [{ status: 1 }, fallback],
+      [{ status: 1, stdout: Buffer.from("  stdout detail\r\n"), stderr: Buffer.from("  stderr detail\r\n") }, "stderr detail"],
+      [{ status: 1, stdout: Buffer.from("  stdout detail\r\n") }, stdoutFallback ? "stdout detail" : fallback],
+    ]) {
+      withTempDir((dir) => {
+        const [adapter, action] = command.split(" ");
+        const paneAdapter = adapter === "herdr" ? "herdr" : "orca";
+        const launchAction = adapter === "orca" && action === "split" ? "split" : "create";
+        const steps = [
+          ["git status", { status: 0 }],
+          ["git status", { status: 0, stdout: Buffer.alloc(0) }],
+          ["git worktree", { status: 0, stdout: Buffer.from("worktree /repo\r\n") }],
+          ["wave-plan --json", { status: 0, stdout: Buffer.from(JSON.stringify({ handover: {}, rotation_prompt: "prompt" })) }],
+          ["wave-plan --pointer", { status: 0, stdout: Buffer.from("  Supervise wiki from rotation-prompt.md\n") }],
+          ...(paneAdapter === "herdr"
+            ? [["herdr split", { status: 0, stdout: Buffer.from("  new\r\n") }], ["herdr send-text"]]
+            : [[`orca ${launchAction}`]]),
+        ];
+        let failed = false;
+        const result = executeRotation({
+          adapter: paneAdapter,
+          layout: launchAction,
+          currentTerminal: "current",
+          project: "wiki",
+          wave: "wave-failure",
+          recordsRoot: dir,
+          wikiRoot: dir,
+          repoRoot: path.join(dir, "product"),
+          deadline: new Date(Date.now() + 3600_000).toISOString(),
+          wavesRemaining: 2,
+        }, (executable, args) => {
+          assert.equal(failed, false, `Unexpected command after failure: ${executable} ${args.join(" ")}`);
+          const [expected, success] = steps.shift() ?? [];
+          const actual = executable === "git"
+            ? `git ${args.includes("status") ? "status" : args[2]}`
+            : executable === process.execPath
+              ? `${args[1]} ${args.at(-1)}`
+              : `${executable} ${args[1]}`;
+          assert.equal(actual, expected);
+          if (actual === "herdr send-text") assert.equal(args[2], "new");
+          failed = actual === command;
+          return failed ? failure : success;
+        });
+        assert.equal(failed, true);
+        assert.equal(result.ok, false);
+        assert.equal(result.safeToRetirePredecessor, false);
+        assert.equal(result.reason.trimEnd(), `${reason}: ${diagnostic}`.trimEnd());
+      });
+    }
+  });
+}
+
 test("Herdr startup verification closes stale panes after a later active-turn read", () => {
   const { result, paneCommands } = runStartupPolls("herdr", (elapsed) => ({
     status: 0,

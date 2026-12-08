@@ -48,8 +48,12 @@ const usage = `Usage:
   node scripts/session-rotation.mjs rotate [--project <name|all>] --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--verify-timeout-ms <ms>] [--dry-run] [--json]
 `;
 
-function normalizeStderr(stderr) {
-  return String(stderr ?? "").trim();
+function normalizeOutput(value) {
+  return String(value ?? "").trim();
+}
+
+function rotationFailure(reason) {
+  return { ok: false, safeToRetirePredecessor: false, reason };
 }
 
 function defaultRunner(command, args, options = {}) {
@@ -62,8 +66,8 @@ function defaultRunner(command, args, options = {}) {
   });
   return {
     status: res.status ?? (res.error ? 1 : 0),
-    stdout: res.stdout ?? "",
-    stderr: normalizeStderr(res.stderr ?? res.error?.message),
+    stdout: String(res.stdout ?? ""),
+    stderr: String(res.stderr ?? res.error?.message ?? ""),
     error: res.error ?? null,
   };
 }
@@ -207,17 +211,17 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   const env = localGitEnv();
   const st = runner("git", ["-C", dir, "--no-optional-locks", "status", "--porcelain"], { env });
   if (st.status !== 0) {
-    throw new Error(`Failed to inspect ${label} Git status: ${normalizeStderr(st.stderr) || "unknown error"}`);
+    return `Failed to inspect ${label} Git status: ${normalizeOutput(st.stderr) || "unknown error"}`;
   }
-  if (st.stdout.trim() !== "") {
+  if (normalizeOutput(st.stdout) !== "") {
     throw new Error(`${label} checkout is dirty; commit or clean before rotating.`);
   }
   if (checkWorktrees) {
     const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"], { env });
     if (wt.status !== 0) {
-      throw new Error(`Failed to inspect ${label} worktrees: ${normalizeStderr(wt.stderr) || "unknown error"}`);
+      return `Failed to inspect ${label} worktrees: ${normalizeOutput(wt.stderr) || "unknown error"}`;
     }
-    const count = wt.stdout.split(/\r?\n/).filter((line) => line.startsWith("worktree ")).length;
+    const count = String(wt.stdout ?? "").split(/\r?\n/).filter((line) => line.startsWith("worktree ")).length;
     if (count > 1) {
       throw new Error(`${label} still has ${count - 1} linked worktree(s); retire them before rotating.`);
     }
@@ -230,7 +234,8 @@ function checkBoundProductRepos(wikiRoot, runner) {
   privateSafe(wikiRoot);
   for (const binding of readBindings(readText(localFile))) {
     if (binding.project_key === "wiki") continue;
-    checkCleanGitRepo(binding.repository_root, binding.project_key, runner, { checkWorktrees: true });
+    const failure = checkCleanGitRepo(binding.repository_root, binding.project_key, runner, { checkWorktrees: true });
+    if (failure) return failure;
   }
 }
 
@@ -247,7 +252,7 @@ export function closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, curren
     if (listRes.status !== 0) return closedStaleHandles;
     let terminals = [];
     try {
-      const parsed = JSON.parse(listRes.stdout);
+      const parsed = JSON.parse(String(listRes.stdout ?? ""));
       terminals = parsed?.result?.terminals ?? [];
     } catch {
       return closedStaleHandles;
@@ -266,7 +271,7 @@ export function closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, curren
     if (listRes.status !== 0) return closedStaleHandles;
     let panes = [];
     try {
-      const parsed = JSON.parse(listRes.stdout);
+      const parsed = JSON.parse(String(listRes.stdout ?? ""));
       panes = Array.isArray(parsed) ? parsed : (parsed?.panes ?? parsed?.terminals ?? []);
     } catch {
       return closedStaleHandles;
@@ -350,11 +355,14 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   }
 
   if (!options.skipCleanCheck) {
-    checkCleanGitRepo(wikiRoot, "wiki", runner);
+    const wikiFailure = checkCleanGitRepo(wikiRoot, "wiki", runner);
+    if (wikiFailure) return rotationFailure(wikiFailure);
     if (options.repoRoot) {
-      checkCleanGitRepo(path.resolve(options.repoRoot), "product", runner, { checkWorktrees: true });
+      const productFailure = checkCleanGitRepo(path.resolve(options.repoRoot), "product", runner, { checkWorktrees: true });
+      if (productFailure) return rotationFailure(productFailure);
     } else if (project === "all") {
-      checkBoundProductRepos(wikiRoot, runner);
+      const productFailure = checkBoundProductRepos(wikiRoot, runner);
+      if (productFailure) return rotationFailure(productFailure);
     }
   }
 
@@ -377,15 +385,24 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   ];
   const fullRes = runner(process.execPath, [...wavePlanBaseArgs, "--json"], { cwd: wikiRoot });
   if (fullRes.status !== 0) {
-    throw new Error(`wave-plan --emit-rotation failed: ${normalizeStderr(fullRes.stderr) || fullRes.stdout.trim()}`);
+    return rotationFailure(`wave-plan --emit-rotation failed: ${normalizeOutput(fullRes.stderr) || normalizeOutput(fullRes.stdout)}`);
   }
   const ptrRes = runner(process.execPath, [...wavePlanBaseArgs, "--pointer"], { cwd: wikiRoot });
   if (ptrRes.status !== 0) {
-    throw new Error(`wave-plan --emit-rotation --pointer failed: ${normalizeStderr(ptrRes.stderr) || ptrRes.stdout.trim()}`);
+    return rotationFailure(`wave-plan --emit-rotation --pointer failed: ${normalizeOutput(ptrRes.stderr) || normalizeOutput(ptrRes.stdout)}`);
   }
 
-  const fullPayload = JSON.parse(fullRes.stdout);
-  const pointer = ptrRes.stdout.trim();
+  let fullPayload;
+  try {
+    fullPayload = JSON.parse(String(fullRes.stdout ?? ""));
+  } catch {
+    return rotationFailure("wave-plan --emit-rotation returned invalid JSON.");
+  }
+  if (!fullPayload || typeof fullPayload !== "object" || Array.isArray(fullPayload)) {
+    return rotationFailure("wave-plan --emit-rotation returned an invalid payload.");
+  }
+  const pointer = normalizeOutput(ptrRes.stdout);
+  if (!pointer) return rotationFailure("wave-plan --emit-rotation --pointer returned an empty pointer.");
   const launch = buildAgentLaunchCommand({ agent, zeroTouch, pointer, wikiRoot, profile: options.profile });
 
   if (dryRun) {
@@ -421,14 +438,10 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       : ["terminal", "create", "--worktree", `path:${wikiRoot.replaceAll("\\", "/")}`, "--title", title, "--command", launch.commandString, "--focus", "--json"];
     const created = runner("orca", createArgs, { cwd: wikiRoot });
     if (created.status !== 0) {
-      return {
-        ok: false,
-        safeToRetirePredecessor: false,
-        reason: `Failed to open new visible Orca pane: ${normalizeStderr(created.stderr) || created.stdout.trim()}`,
-      };
+      return rotationFailure(`Failed to open new visible Orca pane: ${normalizeOutput(created.stderr) || normalizeOutput(created.stdout)}`);
     }
     try {
-      const parsed = JSON.parse(created.stdout);
+      const parsed = JSON.parse(String(created.stdout ?? ""));
       newHandle = parsed?.result?.handle ?? parsed?.result?.terminal?.handle ?? null;
     } catch {
       newHandle = null;
@@ -446,21 +459,18 @@ export function executeRotation(options = {}, runner = defaultRunner) {
 
   } else {
     const splitRes = runner("herdr", ["pane", "split", "--cwd", wikiRoot], { cwd: wikiRoot });
-    if (splitRes.status !== 0 || !splitRes.stdout.trim()) {
-      return {
-        ok: false,
-        safeToRetirePredecessor: false,
-        reason: `Failed to open new visible Herdr pane: ${normalizeStderr(splitRes.stderr)}`,
-      };
+    const splitOutput = normalizeOutput(splitRes.stdout);
+    if (splitRes.status !== 0 || !splitOutput) {
+      return rotationFailure(`Failed to open new visible Herdr pane: ${normalizeOutput(splitRes.stderr)}`);
     }
-    newHandle = splitRes.stdout.trim().split(/\s+/)[0];
+    newHandle = splitOutput.split(/\s+/)[0];
     const sendRes = runner("herdr", ["pane", "send-text", newHandle, launch.commandString], { cwd: wikiRoot });
     if (sendRes.status !== 0) {
       return {
         ok: false,
         newHandle,
         safeToRetirePredecessor: false,
-        reason: `Failed to send launch command to Herdr pane ${newHandle}: ${normalizeStderr(sendRes.stderr)}`,
+        reason: `Failed to send launch command to Herdr pane ${newHandle}: ${normalizeOutput(sendRes.stderr)}`,
       };
     }
     runner("herdr", ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot });
@@ -477,12 +487,13 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     const readRes = runner(adapter, readArgs, { cwd: wikiRoot, timeoutMs: Math.ceil(remainingMs) });
     remainingMs = verifyDeadline - now();
     if (readRes.status !== 0) {
-      const stderr = normalizeStderr(readRes.stderr).replace(/\s+/g, " ");
+      const stderr = normalizeOutput(readRes.stderr).replace(/\s+/g, " ");
       if (stderr) lastReadStderr = stderr;
     }
     // Fail closed on reads that complete after the deadline, even if the screen looks active.
     if (readRes.status === 0 && remainingMs >= 0) {
-      const screenText = adapter === "orca" ? orcaScreenText(readRes.stdout) : readRes.stdout;
+      const stdout = String(readRes.stdout ?? "");
+      const screenText = adapter === "orca" ? orcaScreenText(stdout) : stdout;
       if (ACTIVE_TURN_RE.test(screenText)) {
         verified = true;
         break;
