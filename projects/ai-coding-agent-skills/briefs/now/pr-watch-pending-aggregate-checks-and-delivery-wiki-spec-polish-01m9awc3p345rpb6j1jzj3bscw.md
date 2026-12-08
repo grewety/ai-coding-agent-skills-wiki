@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-pending-aggregate-checks-and-delivery-wiki-spec-polish
 change_id: pr-watch-pending-aggregate-checks-and-delivery-wiki-spec-polish-01m9awc3p345rpb6j1jzj3bscw
-github_issue: null
-lane: next
-status: ready
+github_issue: "#351"
+lane: now
+status: active
+stage: implementing
+worktree_head: cb22df8d27b939bc3cd43af39a57f68759a3aca6
+next_action: Driver W27-B implementing OpenSpec change and targeted gates in isolated worktree
 track: loop-improvement
 priority: 88
 depends_on: none

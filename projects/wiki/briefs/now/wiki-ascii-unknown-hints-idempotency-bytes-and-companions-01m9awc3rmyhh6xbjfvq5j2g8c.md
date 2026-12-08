@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-ascii-unknown-hints-idempotency-bytes-and-companions
 change_id: wiki-ascii-unknown-hints-idempotency-bytes-and-companions-01m9awc3rmyhh6xbjfvq5j2g8c
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+worktree_head: f3241daf0b6428e9a4c3297556709ac07570c4aa
+next_action: Driver W27-C implementing wiki changes and dual-CWD tests in isolated worktree
 track: loop-improvement
 priority: 80
 depends_on: none
