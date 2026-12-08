@@ -7,13 +7,13 @@ change_id: ci-macos-four-shards-and-delivery-ops-fixture-sharding-01m9c031kt7sm6
 github_issue: 390
 lane: now
 status: active
-stage: implementing
-worktree_head: 77ca978cff1a0d606e2e3f1badb8d932f13ada63
-next_action: Driver proposing, implementing, and validating macOS 4-shard CI + delivery-ops fixture sharding
+stage: review-remediation
+worktree_head: 12a38b7776c2d8acaa2e4edba089c30d38e394a8
+next_action: Driver fixing Claude R1 spec SHALL conflict and default test param for R2 review
 track: loop-improvement
 priority: 98
 depends_on: none
-scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, scripts/check-candidate.mjs, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
+scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, AGENTS.md, scripts/check-candidate.mjs, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
 ---
