@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: reviewer-script-byte-headroom-and-spec-trim
 change_id: reviewer-script-byte-headroom-and-spec-trim-01m9ahkvaxbpqrrk59arnszfrh
 github_issue: 336
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: [338]
+prs: "337, 338, 339"
 worktree_head: 99f6872b3e69b6f2bb2396a554dd078985ec2fce
 next_action: Watching PR #338 CI and Aikido checks after 1-line documentation.test.mjs heading fix
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, tests/review-candidate.test.mjs, tests/review-direct-runtime.test.mjs, tests/implementer-runtime.test.mjs
 scope_specs: contained-independent-review
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 69fbd7e
+receipt_sha256: none
+summary: "Wave 24 shipped live TEST_SHARD_TIMINGS_MS + shard-weights.json + check-candidate/OAuth fixes (#337, e543c8a), reviewer script byte headroom <=41.3KB + terminal-adapters outline + contained-independent-review spec trim <=34.4KB (#338, 58ce2bf), combined archive (#339, 69fbd7e), and wiki explicit shippedIds dedup + scripts/AGENTS.md companion (58d23ae)."
 ---
 
 # Change Brief: Reviewer Script Byte Headroom, Outline Polish, and Spec Trim

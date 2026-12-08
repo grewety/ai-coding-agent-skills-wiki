@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w24",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w24-verification.json",
+    "sha256": "33066daf9f64c2cb8bb4b1636cbd1b519eb1cb0a2983d234761993dc711f5ec3"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w24-friction.json",
+      "sha256": "07247c1c4c2c7e72ff3c86b401a1532b87350f379c85d55887a00d790760593a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 24 shipped 3 cross-project parallel deliverables — W24-C wiki (58d23ae, ~8m total: 4m54s Driver + 48s Claude R1 approve), W24-A (#335, PR #337, e543c8a, 10m Driver + 1m45s Claude R1 approve), W24-B (#336, PR #338, 58ce2bf, 17m Driver + R1/R2 Claude review), and combined archive PR #339 (69fbd7e, 33s CI + 41s Claude closure approve) — in ~60m wall time with 0 human interruptions. W24-A's new TEST_SHARD_TIMINGS_MS immediately emitted exact per-file wall durations across all 9 sharded CI jobs on PR #337 (run 48039067160) and PR #338 (run 48043005806). On PR #338, macOS shards balanced tightly to 5m24s/5m27s/5m07s (20s spread, though ~10m GitHub macOS runner queue dominated wall time), while Windows spanned 3m07s (6/6) to 6m12s (5/6, where delivery-operations-supervisor.test.mjs 250s and item55-pr-fix-lineage-goal-first.test.mjs 184s co-landed) and 4/6 carried protected-finish.test.mjs (246s). Wave 25 will calibrate scripts/shard-weights.json directly from these 2-run measured per-file timings to pull every Windows and macOS shard below ~4m30s.",
+    "preventable_roundtrips": "Three preventable roundtrips surfaced and all three map directly to Wave 25 fixes: (1) W24-B Claude Opus 5.5 R1 caught a real HIGH bug (terminal-adapters.mjs:618 ReferenceError: streamLimits is not defined after moving the const into herdr-pane-state.mjs without exporting; fixed in 4261181 + R2 delta approve in 1m28s) because tests/terminal-adapters.test.mjs:712 is Linux-only; (2) PR #338 failed once on tests/documentation.test.mjs:458 (stale '## Packaged implementer command' heading split after W24-B promoted it to '#'; fixed in 99f6872 in 29s) because Driver W24-B did not run tests/documentation.test.mjs when editing references/terminal-adapters.md; (3) PR #337 windows-latest (4/6) failed once on 2 pre-existing Windows flakes in untouched tests/agent-setup.test.mjs (EBUSY rmdirSync cleanup + ENOENT child-pid.txt race under shard concurrency; passed on rerun in 3m52s).",
+    "token_efficiency": "W24-A, W24-C, and combined archive PR #339 all earned 1-round Claude Opus 5.5 approves (1m45s, 48s, 41s); W24-B converged cleanly in R2 delta review (1m28s). All 3 Drivers honored the new stop-immediately-after-handover rule with zero wasted post-commit full npm test runs, and all Driver panes plus Wave 23's Supervisor pane closed cleanly. One transient Claude R1 invocation on W24-B exited with 'Reviewer reported an unsuccessful result (type=result, subtype=success, rate_limit_info.status=missing)' without exposing is_error/stop_reason/terminal_reason, forcing an extra OAuth health ping; Wave 25 adds those credential-free protocol fields to requireClaudeEvent diagnostics. Rotating cleanly at Wave 24 close into a fresh 0%-context visible Orca pane with waves_remaining: 1 and >4h before UTC deadline.",
+    "unexpected_footguns": "Four concrete footguns surfaced: (1) untouched tests/agent-setup.test.mjs hit two Windows shard-concurrency flakes (EBUSY on rmdirSync cleanup + ENOENT on child-pid.txt); (2) tests/documentation.test.mjs:942 fails locally on native Windows PowerShell with 'spawnSync sh ENOENT' unless Git Bash usr/bin is on PATH; (3) scripts/run-readonly-review.mjs omitted is_error/stop_reason/terminal_reason on unsuccessful result diagnostics; (4) tests/test-shards.mjs:265 calls JSON.parse on timing files without try/catch (W24-A R1 Claude Low #2), so a killed child mid-write could reject instead of recording null.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide! W24-B dropped review-direct-worktree.mjs (45,928 -> 41,325 B), review-candidate.mjs (45,737 -> 41,265 B), every autonomous-implementation-review script to <= 41,325 B (42/50 files), and contained-independent-review/spec.md (36,320 -> 34,432 B). Exact post-Wave-24 tightest margins now sit in openspec-delivery and openspec-integration (queued for Wave 25-B): pr-fix-lineage.mjs 45,758 B / 46,000 B (242 B free), delivery-cli.mjs 45,188 B (812 B free), change-guard.mjs 44,908 B (1,092 B free), openspec-delivery 44/50 files, and openspec/specs/openspec-integration/spec.md 36,396 B / 37,000 B (604 B free). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel changes + R1 remediation + 1-line CI heading fix + combined archive + local skill sync + wiki closeout). Zero rubber-stamp interruptions and zero Aikido SAST threads across PRs #337, #338, and #339.",
+    "plan_overhaul_actions": "Overhauled Wave 25 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed, flake closure & headroom first): (1) ai-coding-agent-skills/ci-measured-shard-calibration-and-windows-flake-closure (priority 96: calibrate scripts/shard-weights.json from PR #337/#338 live TEST_SHARD_TIMINGS_MS, guard printTimings JSON.parse, fix tests/agent-setup.test.mjs Windows EBUSY/child-pid flakes, resolve Git Bash sh in tests/documentation.test.mjs, expose is_error/stop_reason/terminal_reason in run-readonly-review.mjs, tighten native-test-scheduling spec wording), (2) ai-coding-agent-skills/openspec-delivery-script-headroom-and-integration-spec-trim (priority 90: relieve pr-fix-lineage.mjs, delivery-cli.mjs, and change-guard.mjs to <=42,000 B while keeping <=44/50 files & 0 SAST sinks, trim openspec-integration/spec.md from 36,396 B to <=34,500 B, bump openspec-delivery patch version + companions), and (3) wiki/wiki-overlap-git-degradation-diagnostic-and-recap-dedup-test (priority 80: close all 4 W24-C Claude R1 lows — visible diagnostic on git-inventory fallback in wiki-overlap.mjs, clarify planned-directory warning behavior, JSDoc auditWave shippedIds contract, add wave-recap --prune-pitfalls dedup test)."
+  }
+}

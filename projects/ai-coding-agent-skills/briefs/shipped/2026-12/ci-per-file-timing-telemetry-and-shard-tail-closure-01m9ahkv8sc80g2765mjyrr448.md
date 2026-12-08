@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-per-file-timing-telemetry-and-shard-tail-closure
 change_id: ci-per-file-timing-telemetry-and-shard-tail-closure-01m9ahkv8sc80g2765mjyrr448
 github_issue: 335
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged-awaiting-archive
-prs: [337]
+prs: "337, 338, 339"
 worktree_head: e543c8a
 next_action: Merged at e543c8a; awaiting combined Wave 24 archive after W24-B merges
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/shard-weights.json, tests/fixture-shards.json, tests/test-shards.mjs, tests/test-shard.test.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: native-test-scheduling, worktree-readonly-review, openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 69fbd7e
+receipt_sha256: none
+summary: "Wave 24 shipped live TEST_SHARD_TIMINGS_MS + shard-weights.json + check-candidate/OAuth fixes (#337, e543c8a), reviewer script byte headroom <=41.3KB + terminal-adapters outline + contained-independent-review spec trim <=34.4KB (#338, 58ce2bf), combined archive (#339, 69fbd7e), and wiki explicit shippedIds dedup + scripts/AGENTS.md companion (58d23ae)."
 ---
 
 # Change Brief: CI Per-File Timing Telemetry, Shard Tail Closure, and Preflight/OAuth Polish
