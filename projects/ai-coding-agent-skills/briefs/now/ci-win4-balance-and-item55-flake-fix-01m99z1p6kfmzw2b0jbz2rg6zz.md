@@ -7,10 +7,10 @@ change_id: ci-win4-balance-and-item55-flake-fix-01m99z1p6kfmzw2b0jbz2rg6zz
 github_issue: 310
 lane: now
 status: in-progress
-stage: pr-open
+stage: merged
 prs: "#312"
-worktree_head: e0dd263c3b626bf92d8db71e5ea8f9c6c7c769aa
-next_action: "Monitor PR #312 3-OS CI + Aikido settlement and merge onto main"
+worktree_head: 3d228cf1d95088780ecd779cb926b899eb76731c
+next_action: "Merged on main (3d228cf1); pending Wave 19 combined OpenSpec archive PR after W19-B merges"
 track: loop-improvement
 priority: 92
 depends_on: none
