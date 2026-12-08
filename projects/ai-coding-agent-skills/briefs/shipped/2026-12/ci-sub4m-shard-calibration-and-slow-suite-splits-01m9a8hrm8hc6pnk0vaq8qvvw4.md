@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-sub4m-shard-calibration-and-slow-suite-splits
 change_id: ci-sub4m-shard-calibration-and-slow-suite-splits-01m9a8hrm8hc6pnk0vaq8qvvw4
 github_issue: 325
-prs: [328]
-lane: now
-status: active
+prs: "328, 327, 329"
+lane: shipped
+status: shipped
 stage: merged
 worktree_head: d683757
 next_action: Merged at d683757; ready for combined Wave 22 archive PR after PR #327 merges
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/item55-pr-fix-lineage.test.mjs, tests/review-direct.test.mjs, tests/publishing.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 7e431d3
+receipt_sha256: none
+summary: "Wave 22 shipped: W22-A (#325 -> PR #328 d683757: split item55-pr-fix-lineage + review-direct, recalibrated 1/3/6 shards), W22-B (#326 -> PR #327 454da7e: archive_projection + matrix_parity, universal Win long-path supervisor, specs < 36 KB), combined archive PR #329 (7e431d3), and W22-C wiki (8dbc3c8)."
 ---
 
 # Change Brief: CI Sub-4m Shard Calibration, Slow Suite Splits, and Workflow Parity Guard

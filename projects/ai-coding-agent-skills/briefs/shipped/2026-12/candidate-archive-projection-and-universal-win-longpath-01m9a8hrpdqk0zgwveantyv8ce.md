@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: candidate-archive-projection-and-universal-win-longpath
 change_id: candidate-archive-projection-and-universal-win-longpath-01m9a8hrpdqk0zgwveantyv8ce
 github_issue: 326
-prs: [327]
-lane: now
-status: active
+prs: "328, 327, 329"
+lane: shipped
+status: shipped
 stage: pr-open
 worktree_head: 420dcec
 next_action: Pushed Windows cwd MAX_PATH fix (420dcec, Claude R2 approve); watching PR #327 3-OS CI and Aikido checks
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, skills/autonomous-ai-agents/autonomous-implementation-review, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs, tests/review-candidate.test.mjs
 scope_specs: openspec-integration, worktree-readonly-review, contained-independent-review, release-train-supervision
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 7e431d3
+receipt_sha256: none
+summary: "Wave 22 shipped: W22-A (#325 -> PR #328 d683757: split item55-pr-fix-lineage + review-direct, recalibrated 1/3/6 shards), W22-B (#326 -> PR #327 454da7e: archive_projection + matrix_parity, universal Win long-path supervisor, specs < 36 KB), combined archive PR #329 (7e431d3), and W22-C wiki (8dbc3c8)."
 ---
 
 # Change Brief: Candidate Post-Archive Spec Projection, Universal Windows Long-Path Review, and Spec Headroom Buffer

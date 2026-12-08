@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w22",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w22-verification.json",
+    "sha256": "abdfac95f149bff6002ca6d057ec80ca2b01a79b94ae4cdeeafc23c0d6d446d7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w22-friction.json",
+      "sha256": "409753769ed94ab3dfbf794f3ba0196ac062626a00d0a5f036826366f7cf5878"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 22 shipped 3 cross-project parallel deliverables — PR #328 (d683757, #325), PR #327 (454da7e, #326), combined archive PR #329 (7e431d3), plus wiki control-plane change 8dbc3c8 — in ~75m active execution (~95m wall including Decision Card A wait). W22-A split monolithic tests/item55-pr-fix-lineage.test.mjs and tests/review-direct.test.mjs and recalibrated 1/3/6 shard weights, bringing windows (5/6) to 3m20s, (6/6) to 3m23s, (3/6) to 4m00s, (1/6) to 4m10s, macos (2/3) to 4m11s, and ubuntu to 2m18s-3m42s; remaining heavy tails are windows (2/6) 5m49s-6m21s, windows (4/6) 6m16s-6m22s, and macos (1/3) 5m56s. W22-C finished in 3m44s + 2m25s R1 fix; combined archive PR #329 settled in 31s.",
+    "preventable_roundtrips": "Three preventable roundtrips surfaced and all map directly to Wave 23 code fixes: (1) run-readonly-review.mjs threw away 4 valid Claude Opus 5.5 reviews (~6m wasted) because Claude Max 5h overage emits rate_limit_event status='rejected' alongside overageStatus='allowed' and isUsingOverage=true even on subtype='success', with an opaque error message; (2) PR #327 failed twice on Windows CI synthetic Grok discovery because review-direct-supervisor.mjs prefixed 240-258 char cwds with \\\\?\\, causing .NET 4.0 System.ArgumentException (fixed in 420dcec, verified live on 235/242/255-char cwds + Claude R2 approve); (3) W22-A R1 Claude review caught a stale node --test tests/review-direct.test.mjs command in docs/claude-reviewer.md:219 after splitting that suite — preventable in <1s via a static doc-test-path existence check in check-candidate.mjs.",
+    "token_efficiency": "All 3 Drivers closed cleanly on settlement and startup reconciliation automatically retired the Wave 21 Supervisor pane. W22-C external-CWD tests (31/31) and combined archive PR #329 (repaired: [], 0 Claude findings) ran cleanly with zero wasted retries. Eliminating the run-readonly-review.mjs overage false-rejection bug in Wave 23 will save 4-6m and multiple wasted review runs whenever Claude 5h overage activates. Rotating cleanly at Wave 22 boundary into a fresh 0%-context visible Orca pane with waves_remaining: 3.",
+    "unexpected_footguns": "Four concrete footguns surfaced: (1) Claude CLI 2.1.337 emits rate_limit_event status='rejected' with overageStatus='allowed' and isUsingOverage=true on successful overage completions; (2) Windows SetCurrentDirectory and .NET 4.0 accept plain cwds up to 258 chars (MAX_PATH - 1) and reject \\\\?\\ below 259, while cmd.exe rejects \\\\?\\ on .cmd/.bat (fixed in review-direct-supervisor.mjs, review-direct-worktree.mjs:203 queued for alignment); (3) scripts/archive-change.mjs required explicit --repo rather than defaulting to process.cwd(); (4) moving verbatim local Git metadata readers into review-direct-supervisor.mjs triggered 3 Aikido PR-diff SAST threads (dispositioned under Decision Card A1).",
+    "headroom_pressure": "Zero headroom alerts repo-wide! W22-B trimmed openspec/specs/contained-independent-review/spec.md (35,475 B) and release-train-supervision/spec.md (35,492 B), so every spec in the repository is now < 36,000 B both pre- and post-archive (verified by new archive_projection gate). One skill package sits exactly at the 90% boundary: skills/autonomous-ai-agents/autonomous-implementation-review is at 45/50 files (queued in Wave 23 to consolidate to <= 42/50). runbooks/pitfalls.md stays minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "1 real governance Decision Card (Decision Card A -> A1) fired for PR #327's 3 Aikido PR-diff SAST threads on verbatim-moved local Git metadata readers in review-direct-supervisor.mjs:123,129,176. Zero rubber-stamp cards fired across W22-A R1 remediation, W22-B Windows cwd fix, W22-C R1/R2 reviews, PR #328/#329 merges, or local skill sync.",
+    "plan_overhaul_actions": "Overhauled Wave 23 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & reliability first): (1) ai-coding-agent-skills/readonly-review-overage-diagnostics-and-archive-cli-defaults (priority 96: accept allowed-overage rate_limit_event + diagnostic event details in run-readonly-review.mjs, default --repo to cwd in archive-change.mjs, add doc-test-path check + multi-change archive_projection summing in check-candidate.mjs), (2) ai-coding-agent-skills/ci-tail-shard-rebalance-and-review-worktree-longpath-headroom (priority 90: rebalance windows 2/6, 4/6 & macos 1/3 tails from live Wave 22 timings, align review-direct-worktree.mjs:203 long-path rules, relieve autonomous-implementation-review from 45/50 to <= 42/50 files), and (3) wiki/wiki-pitfalls-raw-marker-dedup-and-planned-scope-hint (priority 80: raw list-marker boundary check and single-warning shippedPitfallIds dedup in wiki-wave-recap.mjs, clarified missing-scope readiness wording in wiki-overlap.mjs)."
+  }
+}
