@@ -370,3 +370,113 @@ test("executeRotation polls until startup verifies or times out, and closes stal
     assert.deepEqual(closed, ["term_stale_1", "term_stale_2"]);
   });
 });
+
+function runStartupPolls(adapter, readPane) {
+  return withTempDir((dir) => {
+    let elapsed = 0;
+    const paneCommands = [];
+    const runner = (command, args, options) => {
+      if (command === process.execPath && args.includes("wave-plan")) {
+        const stdout = args.includes("--pointer")
+          ? "Supervise wiki from rotation-prompt.md"
+          : JSON.stringify({ handover: {}, rotation_prompt: "prompt" });
+        return { status: 0, stdout, stderr: "" };
+      }
+      assert.equal(command, adapter);
+      paneCommands.push(args);
+      switch (args[1]) {
+        case "create":
+          return { status: 0, stdout: JSON.stringify({ result: { handle: "new" } }), stderr: "" };
+        case "split":
+          return { status: 0, stdout: "new\n", stderr: "" };
+        case "read":
+          return readPane(elapsed, options.timeoutMs, (ms) => { elapsed += ms; });
+        case "list":
+          return {
+            status: 0,
+            stdout: JSON.stringify([
+              { id: "new", cwd: dir, title: "Supervisor new" },
+              { id: "current", cwd: dir, title: "Supervisor current" },
+              { id: "stale", cwd: dir, title: "Supervisor stale" },
+            ]),
+            stderr: "",
+          };
+        case "send-text":
+        case "send-keys":
+        case "close":
+          return { status: 0, stdout: "", stderr: "" };
+        default:
+          assert.fail(`Unexpected ${command} command: ${args.join(" ")}`);
+      }
+    };
+    const result = executeRotation({
+      adapter,
+      project: "wiki",
+      wave: "wave-startup",
+      recordsRoot: dir,
+      wikiRoot: dir,
+      deadline: new Date(Date.now() + 3600_000).toISOString(),
+      wavesRemaining: 2,
+      currentTerminal: "current",
+      skipCleanCheck: true,
+      verifyTimeoutMs: 250,
+      verifyIntervalMs: 100,
+      now: () => elapsed,
+      sleep: (ms) => { elapsed += ms; },
+    }, runner);
+    return { result, paneCommands };
+  });
+}
+
+test("Herdr startup verification closes stale panes after a later active-turn read", () => {
+  const { result, paneCommands } = runStartupPolls("herdr", (elapsed) => ({
+    status: 0,
+    stdout: elapsed >= 100 ? "Working on the wave" : "PS C:\\>",
+    stderr: "",
+  }));
+  assert.equal(result.ok, true);
+  assert.equal(result.safeToRetirePredecessor, true);
+  assert.deepEqual(result.closedStaleHandles, ["stale"]);
+  assert.deepEqual(paneCommands.slice(3), [
+    ["pane", "read", "new"],
+    ["pane", "read", "new"],
+    ["pane", "list", "--json"],
+    ["pane", "close", "stale"],
+  ]);
+});
+
+for (const adapter of ["herdr", "orca"]) {
+  test(`${adapter} timeout fails closed and reports the last non-zero read stderr`, () => {
+    const reads = [];
+    const { result, paneCommands } = runStartupPolls(adapter, (elapsed, timeoutMs) => {
+      reads.push([elapsed, timeoutMs]);
+      if (elapsed === 200) return { status: 0, stdout: "Idle", stderr: "successful read warning" };
+      const stderr = elapsed === 0
+        ? "earlier read failure"
+        : " \r\n transport\t  unavailable \n " + "x".repeat(300) + " diagnostic tail ";
+      return { status: 1, stdout: "Working", stderr };
+    });
+    assert.deepEqual(reads, [[0, 250], [100, 150], [200, 50]]);
+    assert.equal(result.ok, false);
+    assert.equal(result.safeToRetirePredecessor, false);
+    assert.deepEqual(result.closedStaleHandles, []);
+    assert.ok(paneCommands.every(([, action]) => !["list", "close", "switch"].includes(action)));
+    assert.match(result.reason, /Last pane read stderr: transport unavailable x+…$/);
+    assert.doesNotMatch(result.reason, /earlier read failure|successful read warning|diagnostic tail/);
+    assert.equal(result.reason.split("Last pane read stderr: ")[1].length, 240);
+  });
+}
+
+test("an active-turn read completing after the deadline fails closed", () => {
+  const reads = [];
+  const { result, paneCommands } = runStartupPolls("herdr", (elapsed, timeoutMs, advanceTime) => {
+    reads.push([elapsed, timeoutMs]);
+    advanceTime(timeoutMs + 1);
+    return { status: 0, stdout: "Working on the wave", stderr: "" };
+  });
+  assert.deepEqual(reads, [[0, 250]]);
+  assert.equal(result.ok, false);
+  assert.equal(result.safeToRetirePredecessor, false);
+  assert.deepEqual(result.closedStaleHandles, []);
+  assert.ok(paneCommands.every(([, action]) => !["list", "close"].includes(action)));
+});

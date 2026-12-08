@@ -38,6 +38,7 @@ function detectCompaction(text) {
 const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Touch|agy|codex|claude|grok|hermes/i;
 const DEFAULT_VERIFY_TIMEOUT_MS = 15_000;
 const DEFAULT_VERIFY_INTERVAL_MS = 1_000;
+const MAX_READ_STDERR_LENGTH = 240;
 const sleepSignal = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
 const FORBIDDEN_FLAGS = new Set(["--resume", "--continue", "/compact", "ConversationService/CreateConversation"]);
 export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "claude", "claude-code", "grok", "grok-build", "hermes"]);
@@ -467,9 +468,14 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   const verifyDeadline = now() + verifyTimeoutMs;
   let remainingMs = verifyTimeoutMs;
   let verified = false;
+  let lastReadStderr = "";
   while (remainingMs > 0) {
     const readRes = runner(adapter, readArgs, { cwd: wikiRoot, timeoutMs: Math.ceil(remainingMs) });
     remainingMs = verifyDeadline - now();
+    if (readRes.status !== 0) {
+      lastReadStderr = (readRes.stderr ?? "").trim().replace(/\s+/g, " ");
+    }
+    // Fail closed on reads that complete after the deadline, even if the screen looks active.
     if (readRes.status === 0 && remainingMs >= 0) {
       const screenText = adapter === "orca" ? orcaScreenText(readRes.stdout) : readRes.stdout;
       if (ACTIVE_TURN_RE.test(screenText)) {
@@ -482,13 +488,17 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     remainingMs = verifyDeadline - now();
   }
   if (!verified) {
+    const stderr = lastReadStderr.length > MAX_READ_STDERR_LENGTH
+      ? `${lastReadStderr.slice(0, MAX_READ_STDERR_LENGTH - 1).trimEnd()}…`
+      : lastReadStderr;
+    const diagnostic = stderr ? ` Last pane read stderr: ${stderr}` : "";
     return {
       ok: false,
       adapter,
       newHandle,
       safeToRetirePredecessor: false,
       closedStaleHandles: [],
-      reason: `New visible pane did not confirm active turn startup within ${verifyTimeoutMs} ms; keeping predecessor alive.`,
+      reason: `New visible pane did not confirm active turn startup within ${verifyTimeoutMs} ms; keeping predecessor alive.${diagnostic}`,
     };
   }
 
