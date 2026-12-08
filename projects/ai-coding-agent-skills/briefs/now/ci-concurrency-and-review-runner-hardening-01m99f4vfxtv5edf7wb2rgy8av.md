@@ -8,9 +8,9 @@ github_issue: 291
 prs: [294]
 lane: now
 status: active
-stage: pr-open
-worktree_head: fc60e0f7
-next_action: Monitoring PR #294 CI + Aikido settlement (Claude Opus R1 approved with 0 findings)
+stage: merged
+worktree_head: 5693eb6a
+next_action: PR #294 squash-merged at 5693eb6a; awaiting combined Wave 16 archive PR (Closes #291)
 track: loop-improvement
 priority: 80
 depends_on: none

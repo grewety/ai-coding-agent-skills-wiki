@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: safe-worktree-lifecycle-and-archive-cli
 change_id: safe-worktree-lifecycle-and-archive-cli-01m993ak9078zcwerad7ba3rhc
 github_issue: 292
+prs: [295]
 lane: now
 status: active
-stage: implementing
-worktree_head: 880e58d5
-next_action: Driver W16-B implementing proposal + scripts/worktree-lifecycle.mjs + scripts/archive-change.mjs
+stage: pr-open
+worktree_head: cd4c0245
+next_action: Monitoring PR #295 CI + Aikido settlement (Claude Opus R1+R2 approved)
 track: loop-improvement
 priority: 70
 depends_on: none
