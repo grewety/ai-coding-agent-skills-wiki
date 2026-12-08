@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w19",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w19-verification.json",
+    "sha256": "e735b5deba9c6912ec8ee32e31c40331b10473d8009db79e68a15ee00de10113"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w19-friction.json",
+      "sha256": "e9c85115b3eba3f55ea16ded7eb698c221d72f76bb4ace2b362d561b18994b4c"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 19 shipped 3 cross-project parallel deliverables — PR #312 (3d228cf1, #310), PR #313 (7c8b2908, #311), combined archive PR #314 (c4990a4d), plus wiki control-plane change d8b53f92 — in ~42m total (04:40Z-05:22Z, down 40% from Wave 18's 70m). Live CI confirmed W19-A slashed windows-latest (4/4) from 11m12s-14m41s down to 4m18s (#312) and 4m55s (#313), with zero item55 flakes. The remaining CI tail is now macos-latest (2/2) (9m21s vs 1/2 4m19s on #313) and windows-latest (1/4) (7m45s on #312, 9m03s on #313 vs 3/4 3m43s). W19-B Driver spent 21m28s locally running a broad grep of openspec-delivery tests; pre-rebasing W19-B onto 3d228cf1 before pushing PR #313 eliminated BEHIND reruns. Combined archive-change.mjs ran in 30s and PR #314 settled in 34s CI + 31s Aikido.",
+    "preventable_roundtrips": "Zero Aikido threads and zero CI reruns across all 3 PRs (#312-#314). W19-C needed one zero-drift scope-allowlist extension (scripts/wiki-overlap.mjs) and one fast R1 polish (3m55s + 40s R2 approve/0 findings) to add distinct repository-root verification in comparePair and multi-repo checkout verification in session-rotation.mjs. W19-A Claude R1 noted a low advisory to restore deterministic late-reader !journal.pending test coverage in tests/item55-finish-credits.test.mjs.",
+    "token_efficiency": "All 5 independent Claude Opus 5.5 reviews ran fast and cheaply off the critical path: W19-A R1 52s ($0.51), W19-C R1 1m38s ($0.53) + R2 40s ($0.40), W19-B R1 55s ($0.79), archive closure 36s ($0.36) — $2.59 total. Startup reconciliation closed the retired Wave 18 Supervisor pane automatically. Rotating cleanly at Wave 19 boundary into a fresh 0%-context visible Orca pane via native session-rotation.mjs rotate --project all with waves_remaining: 6.",
+    "unexpected_footguns": "First-time Codex launch in the wiki worktree hit the interactive Folder access trust modal (caught in 6s via startup screen readback and unblocked with --enter). scripts/run-readonly-review.mjs rejected --help, required manual dry-run prompt generation + claude -p on Windows instead of running --client claude --host-auth directly, and rejected approve verdicts carrying only low-severity advisory findings under claude-json format.",
+    "headroom_pressure": "Cleared all 3 openspec-delivery script_bytes alerts (delivery-cli.mjs 45,188 B, protected-finish.mjs 42,540 B, finish-readiness.mjs 40,853 B; package 49/50 files). Remaining headroom alerts are wiki-delivery-sync scripts (scaffold.mjs 52,860 B 96%, wiki.mjs 52,083 B 95%, wiki-claims.mjs 51,189 B 93%; package only 29/50 files) and openspec-integration/spec.md (38,582 B / 86%, warning at 38,250 B). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 3 PRs (#312-#314), wiki merge/ship, W19-C allowlist extension and R1 polish, local skill sync, and Wave 19 closeout.",
+    "plan_overhaul_actions": "Overhauled Wave 20 backlog across ALL delivery-wiki projects (ai-coding-agent-skills + wiki) into 3 disjoint priority-ordered parallel briefs: (1) ai-coding-agent-skills/ci-mac2-win1-balance-and-review-runner-ergonomics (priority 95: rebalance macos 2/2 and windows 1/4 to <=6m, add --help + native Windows Claude --host-auth + low-only approve handling in run-readonly-review.mjs, restore item55 late-reader test), (2) ai-coding-agent-skills/wiki-delivery-sync-script-headroom-relief (priority 85: relieve all 3 remaining script_bytes alerts in wiki-delivery-sync below 46 KB), and (3) wiki/wiki-cross-project-wave-close-and-pitfalls-prune (priority 82: add cross-project wave-close and automatic shipped-fix pitfalls pruning)."
+  }
+}

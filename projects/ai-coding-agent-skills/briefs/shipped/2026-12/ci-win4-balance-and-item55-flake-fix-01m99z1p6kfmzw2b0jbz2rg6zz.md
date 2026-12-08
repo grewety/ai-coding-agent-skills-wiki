@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-win4-balance-and-item55-flake-fix
 change_id: ci-win4-balance-and-item55-flake-fix-01m99z1p6kfmzw2b0jbz2rg6zz
 github_issue: 310
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: merged
-prs: "#312"
+prs: "312, 313, 314"
 worktree_head: 3d228cf1d95088780ecd779cb926b899eb76731c
 next_action: "Merged on main (3d228cf1); pending Wave 19 combined OpenSpec archive PR after W19-B merges"
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/check-candidate.mjs, tests/test-shard.test.mjs, tests/check-candidate.test.mjs, tests/item55-finish-credits.test.mjs
 scope_specs: native-test-scheduling, delivery-preflight-automation, openspec-protected-finish
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: c4990a4d0f8b8e6e8866517b5c509b805223a3b8
+receipt_sha256: none
+summary: "Wave 19 shipped Windows 4/4 shard rebalance + item55 flake fix + checkScriptSinks diagnostic (#312), openspec-delivery 99%-capped script headroom relief <46 KB / 1.24.4 (#313), combined archive (#314), plus wiki cross-project planning/rotation & scope_paths readiness lint (d8b53f9)"
 ---
 
 # Change Brief: Windows Shard 4/4 Rebalance, Item 55 Flake Fix, and Check-Candidate Diagnostic

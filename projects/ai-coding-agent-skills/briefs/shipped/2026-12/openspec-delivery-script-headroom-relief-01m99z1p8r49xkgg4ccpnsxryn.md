@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-script-headroom-relief
 change_id: openspec-delivery-script-headroom-relief-01m99z1p8r49xkgg4ccpnsxryn
 github_issue: 311
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "#313"
+prs: "312, 313, 314"
 worktree_head: 67b26845c28520dba8ada88a277b136b69ed65b6
 next_action: "Monitor PR #313 3-OS CI + Aikido settlement, merge onto main, and run Wave 19 combined archive"
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/finish-readiness.mjs, skills/software-development/openspec-delivery/SKILL.md
 scope_specs: openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: c4990a4d0f8b8e6e8866517b5c509b805223a3b8
+receipt_sha256: none
+summary: "Wave 19 shipped Windows 4/4 shard rebalance + item55 flake fix + checkScriptSinks diagnostic (#312), openspec-delivery 99%-capped script headroom relief <46 KB / 1.24.4 (#313), combined archive (#314), plus wiki cross-project planning/rotation & scope_paths readiness lint (d8b53f9)"
 ---
 
 # Change Brief: OpenSpec Delivery 99%-Capped Script Headroom Relief
