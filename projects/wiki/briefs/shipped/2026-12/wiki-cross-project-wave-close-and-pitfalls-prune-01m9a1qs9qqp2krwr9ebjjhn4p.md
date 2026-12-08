@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-cross-project-wave-close-and-pitfalls-prune
 change_id: wiki-cross-project-wave-close-and-pitfalls-prune-01m9a1qs9qqp2krwr9ebjjhn4p
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W20-C executing in linked worktree
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki.mjs, scripts/wiki-wave-recap.mjs, scripts/wiki-wave.mjs, scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 5c93d28
+receipt_sha256: none
+summary: "Wave 20 shipped macOS/Windows shard balance & Windows Claude review runner (#317), zero remaining script_bytes headroom alerts in wiki-delivery-sync (#318), combined archive (#319), and cross-project wave-close + pitfalls pruning (5c93d28)"
 ---
 
 # Change Brief: Cross-Project Wave Close and Automatic Pitfalls Pruning

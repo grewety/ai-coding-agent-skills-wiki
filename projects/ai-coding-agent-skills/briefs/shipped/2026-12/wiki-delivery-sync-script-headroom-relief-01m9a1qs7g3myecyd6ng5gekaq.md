@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-script-headroom-relief
 change_id: wiki-delivery-sync-script-headroom-relief-01m9a1qs7g3myecyd6ng5gekaq
 github_issue: 315
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "#318"
+prs: "317, 318, 319"
 worktree_head: 4c8afd4
 next_action: Monitoring PR #318 3-OS CI and Aikido checks
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs, packages/delivery-wiki-cli/package.json
 scope_specs: delivery-wiki
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: bb9c796
+receipt_sha256: none
+summary: "Wave 20 shipped macOS/Windows shard balance & Windows Claude review runner (#317), zero remaining script_bytes headroom alerts in wiki-delivery-sync (#318), combined archive (#319), and cross-project wave-close + pitfalls pruning (5c93d28)"
 ---
 
 # Change Brief: Wiki Delivery Sync Script Headroom Relief

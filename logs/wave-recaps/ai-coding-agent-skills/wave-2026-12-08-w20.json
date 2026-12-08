@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w20",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w20-verification.json",
+    "sha256": "24f3c708b60cb0ad356bdd5769eed53988e5380f9fed1c410186bb598eb95a2d"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w20-friction.json",
+      "sha256": "ecd00128428a4ccf83d145325ff77087751e19f918e398306611f9bd3719d350"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 20 shipped 3 cross-project parallel deliverables — PR #317 (cc09e99, #316), PR #318 (063a77e, #315), combined archive PR #319 (bb9c796), plus wiki control-plane change 5c93d28 — in ~49m total (05:25Z-06:14Z) with zero CI failures, zero Aikido threads, and zero BEHIND reruns. W20-A slashed macos-latest (2/2) from 9m21s down to 6m50s (#317) and 7m02s (#318) with near-perfect 1.05x-1.12x spread (6m04s/6m50s and 6m42s/7m02s). Remaining CI tail is windows-latest (1/4) (8m47s on #317, 11m13s on #318) and (2/4) (8m48s on #318) vs (3/4) (3m04s-3m37s, 3.6x skew), driven by monolithic tests/delivery-operations.test.mjs (~249s alone), plus macos-latest at ~6m45s across 2 shards. Combined archive-change.mjs ran in 26s and archive PR #319 settled in 33s CI + 32s Aikido.",
+    "preventable_roundtrips": "Zero CI reruns and zero Aikido threads across all 3 PRs (#317-#319). Live Windows dogfooding of W20-A's new run-readonly-review.mjs --client claude --host-auth before opening PR #317 caught Claude CLI 2.1.337's --verbose JSON array output ([system, assistant, rate_limit_event, result]) locally; W20-A fixed and unit-tested it in 3m32s before PR creation, after which W20-A (1m28s), W20-B (51s), and archive closure (33s) all ran natively on Windows with zero wrapper plumbing. W20-A Claude R1 flagged a clean low-severity defensive improvement (guard args.indexOf for --permission-mode/--tools with need(idx >= 0) and clarify direct no-Bash --allow-dirty behavior); W20-C Claude R1 flagged wave-recap --prune-pitfalls commit_paths and audit/prune project-scope parity.",
+    "token_efficiency": "All 4 independent Claude Opus 5.5 reviews ran fast and cleanly off the critical path: W20-C R1 68s ($0.53), W20-A R1 1m28s, W20-B R1 51s, archive closure 33s (0 findings) — with zero manual dry-run wrapper scripts after W20-A landed. Startup reconciliation closed retired Wave 19 Supervisor pane automatically, and all 3 Driver panes closed immediately on settlement. Rotating cleanly at Wave 20 boundary into a fresh 0%-context visible Orca pane with waves_remaining: 5.",
+    "unexpected_footguns": "Running run-readonly-review.mjs directly from a long linked worktree path hit Windows 260-char MAX_PATH (261 chars) when Python opened review-direct-supervisor.py (worked cleanly from 148-char $REPO_ROOT and with \\\\?\\ extended-length prefix). Inline multiline gh issue create --body quotes tripped in pwsh (resolved via --body-file). scripts/archive-change.mjs, scripts/check-candidate.mjs, and pr-watch-snapshot.mjs still exit 1 on --help.",
+    "headroom_pressure": "W20-B eliminated ALL remaining script_bytes headroom alerts across the entire repository (scaffold.mjs 42,722 B, wiki.mjs 38,102 B, wiki-claims.mjs 43,351 B; max 43,895 B; wiki-delivery-sync 32/50 files; 0 script_bytes alerts). Only 3 headroom alerts remain repo-wide: skills/software-development/openspec-delivery file count (49/50, 98%), openspec/specs/delivery-wiki/spec.md (38,794/45,000 B, 86%), and openspec/specs/openspec-integration/spec.md (38,582/45,000 B, 86%). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 3 PRs (#317-#319), W20-A live-dogfooded verbose-JSON fix, W20-C wiki merge, local skill sync, and Wave 20 cross-project closeout.",
+    "plan_overhaul_actions": "Overhauled Wave 21 backlog across ALL projects (ai-coding-agent-skills + wiki) into 3 disjoint priority-ordered parallel briefs (speed first): (1) ai-coding-agent-skills/ci-6win-3mac-sharding-and-delivery-ops-test-split (priority 95: expand CI to 6 Windows + 3 macOS shards, split monolithic tests/delivery-operations.test.mjs, recalibrate weights from PR #317/#318 timings to cut CI critical path from 11m13s to <=5m), (2) ai-coding-agent-skills/openspec-delivery-file-headroom-and-cli-ergonomics (priority 88: bring openspec-delivery from 49/50 to <=45/50 files, trim both 86% specs below 36 KB, add --help to archive-change/check-candidate/pr-watch-snapshot and harden run-readonly-review indexOf + Windows long-path guards), and (3) wiki/wiki-recap-commit-paths-and-pitfalls-audit-parity (priority 82: align wave-recap commit_paths and pitfalls audit/prune parity)."
+  }
+}

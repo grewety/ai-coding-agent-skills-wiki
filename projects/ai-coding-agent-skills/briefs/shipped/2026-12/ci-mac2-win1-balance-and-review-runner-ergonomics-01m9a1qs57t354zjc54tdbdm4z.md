@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-mac2-win1-balance-and-review-runner-ergonomics
 change_id: ci-mac2-win1-balance-and-review-runner-ergonomics-01m9a1qs57t354zjc54tdbdm4z
 github_issue: 316
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged
-prs: "#317"
+prs: "317, 318, 319"
 worktree_head: cc09e99
 next_action: Merged at cc09e99; awaiting combined Wave 20 archive
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/run-readonly-review.mjs, tests/test-shard.test.mjs, tests/run-readonly-review.test.mjs, tests/item55-finish-credits.test.mjs
 scope_specs: native-test-scheduling, worktree-readonly-review, openspec-protected-finish
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: bb9c796
+receipt_sha256: none
+summary: "Wave 20 shipped macOS/Windows shard balance & Windows Claude review runner (#317), zero remaining script_bytes headroom alerts in wiki-delivery-sync (#318), combined archive (#319), and cross-project wave-close + pitfalls pruning (5c93d28)"
 ---
 
 # Change Brief: macOS 2/2 & Windows 1/4 Shard Balance and Review Runner Ergonomics
