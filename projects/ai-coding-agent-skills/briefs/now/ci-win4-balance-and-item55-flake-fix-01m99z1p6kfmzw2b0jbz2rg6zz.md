@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-win4-balance-and-item55-flake-fix
 change_id: ci-win4-balance-and-item55-flake-fix-01m99z1p6kfmzw2b0jbz2rg6zz
-github_issue: null
-lane: next
-status: ready
+github_issue: 310
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+worktree_head: d5e911d6a4e3ca24cd1ff3f16fc2d15edc5eb257
+next_action: "W19-A Driver implementing Windows 4/4 shard balance, item55 flake fix, and checkScriptSinks diagnostic"
 track: loop-improvement
 priority: 92
 depends_on: none

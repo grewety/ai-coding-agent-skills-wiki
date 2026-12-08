@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-script-headroom-relief
 change_id: openspec-delivery-script-headroom-relief-01m99z1p8r49xkgg4ccpnsxryn
-github_issue: null
-lane: next
-status: ready
+github_issue: 311
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+worktree_head: d5e911d6a4e3ca24cd1ff3f16fc2d15edc5eb257
+next_action: "W19-B Driver compacting openspec-delivery 99%-capped scripts <48KB with 0 new files"
 track: loop-improvement
 priority: 78
 depends_on: none

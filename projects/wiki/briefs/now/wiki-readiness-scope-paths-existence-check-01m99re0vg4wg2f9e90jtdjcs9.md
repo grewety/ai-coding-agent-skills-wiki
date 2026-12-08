@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-readiness-scope-paths-existence-check
 change_id: wiki-readiness-scope-paths-existence-check-01m99re0vg4wg2f9e90jtdjcs9
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
+next_action: "W19-C Driver implementing cross-project wave planning/rotation and scope_paths readiness lint"
 track: loop-improvement
 priority: 88
 depends_on: none
