@@ -7,9 +7,10 @@ change_id: ci-windows-shard-rebalance-and-review-cli-hardening-01m9bxsa3f00ce9pq
 github_issue: 385
 lane: now
 status: in-progress
-stage: review-approved
-worktree_head: a0d594b5927693040f7c44cf84b1229004be94ff
-next_action: Rebase onto origin/main and open PR once PR #387 merges (Claude R1 approved)
+stage: pr-checks
+prs: 388
+worktree_head: 028c7449a3d8164dbfcff32a00396d538fa078ad
+next_action: Watching PR #388 checks (verify + Aikido) on rebased head 028c744
 track: loop-improvement
 priority: 95
 depends_on: none

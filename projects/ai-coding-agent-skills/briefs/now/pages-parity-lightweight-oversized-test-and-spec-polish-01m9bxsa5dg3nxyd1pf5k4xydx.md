@@ -7,10 +7,10 @@ change_id: pages-parity-lightweight-oversized-test-and-spec-polish-01m9bxsa5dg3n
 github_issue: 386
 lane: now
 status: in-progress
-stage: pr-checks
+stage: merged
 prs: 387
-worktree_head: 49d2b284aef951ecd198478aabddc51e3cb386cf
-next_action: Watching PR #387 checks (verify + Aikido) after Claude R1 approve
+worktree_head: d21a8c4f1b884dd0b620d68c8f10fb0cd5cee658
+next_action: Merged to main (d21a8c4); awaiting PR #388 merge for combined OpenSpec archive
 track: loop-improvement
 priority: 88
 depends_on: none
