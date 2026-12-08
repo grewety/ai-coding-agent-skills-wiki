@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: ci-main-push-docs-fast-path-and-openspec-lint-hardening
 change_id: ci-main-push-docs-fast-path-and-openspec-lint-hardening-01m9bah1tk77tskbp03qw2f18a
 github_issue: "#370"
-prs: []
+prs: ["#373"]
 lane: now
 status: active
-stage: implementing
-worktree_head: e36418839f3dbb4fc9ab115f59f6243a348aa0ad
-next_action: Driver implementing W30-A in isolated worktree
+stage: pr-checks
+worktree_head: 5e576e3270235528bb486cb575749d4fd0f38522
+next_action: Waiting for PR #373 CI and Aikido checks
 track: loop-improvement
 priority: 95
 depends_on: none
