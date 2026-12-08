@@ -214,7 +214,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
     return `Failed to inspect ${label} Git status: ${normalizeOutput(st.stderr) || "unknown error"}`;
   }
   if (normalizeOutput(st.stdout) !== "") {
-    throw new Error(`${label} checkout is dirty; commit or clean before rotating.`);
+    return `${label} checkout is dirty; commit or clean before rotating.`;
   }
   if (checkWorktrees) {
     const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"], { env });
@@ -223,7 +223,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
     }
     const count = String(wt.stdout ?? "").split(/\r?\n/).filter((line) => line.startsWith("worktree ")).length;
     if (count > 1) {
-      throw new Error(`${label} still has ${count - 1} linked worktree(s); retire them before rotating.`);
+      return `${label} still has ${count - 1} linked worktree(s); retire them before rotating.`;
     }
   }
 }
