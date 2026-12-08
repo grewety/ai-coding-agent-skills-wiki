@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-concurrency-and-review-runner-hardening
 change_id: ci-concurrency-and-review-runner-hardening-01m99f4vfxtv5edf7wb2rgy8av
-github_issue: null
-lane: next
-status: ready
+github_issue: 291
+lane: now
+status: active
+stage: implementing
+worktree_head: 880e58d5
+next_action: Driver W16-A implementing proposal + code + checks in worktree
 track: loop-improvement
 priority: 80
 depends_on: none

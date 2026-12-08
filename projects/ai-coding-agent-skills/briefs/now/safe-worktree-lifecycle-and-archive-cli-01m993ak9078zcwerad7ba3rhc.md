@@ -4,15 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: safe-worktree-lifecycle-and-archive-cli
 change_id: safe-worktree-lifecycle-and-archive-cli-01m993ak9078zcwerad7ba3rhc
-github_issue: null
-lane: next
-status: ready
+github_issue: 292
+lane: now
+status: active
+stage: implementing
+worktree_head: 880e58d5
+next_action: Driver W16-B implementing proposal + scripts/worktree-lifecycle.mjs + scripts/archive-change.mjs
 track: loop-improvement
 priority: 70
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, skills/software-development/openspec-delivery/scripts/archive-change.mjs
 scope_specs: openspec-protected-finish
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Change Brief: Safe Cross-Platform Worktree Lifecycle and Frontmatter-Safe Archive CLI

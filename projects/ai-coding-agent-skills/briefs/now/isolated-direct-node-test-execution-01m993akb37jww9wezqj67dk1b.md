@@ -4,15 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: isolated-direct-node-test-execution
 change_id: isolated-direct-node-test-execution-01m993akb37jww9wezqj67dk1b
-github_issue: null
-lane: next
-status: ready
+github_issue: 293
+lane: now
+status: active
+stage: implementing
+worktree_head: 880e58d5
+next_action: Driver W16-C implementing proposal + private-temp helper + test isolation
 track: loop-improvement
 priority: 65
 depends_on: none
 scope_paths: tests/review-direct.test.mjs, tests/review-direct-fixture.mjs
 scope_specs: native-delivery-portability
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Change Brief: Isolate Direct `node --test` Execution from Ambient Host State
