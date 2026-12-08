@@ -8,9 +8,9 @@ github_issue: 381
 prs: null
 lane: now
 status: active
-stage: implementing
-next_action: Driver W32-B implementing pure OpenSpec wording precision deltas across release-train-supervision, delivery-wiki, and openspec-integration
-worktree_head: f3670e82fa1a16c5dfc743a52b717d4b76fd18f3
+stage: reviewing
+next_action: Running Direct-CLI Claude Opus 5.5 R1 review for cfc9d33
+worktree_head: cfc9d33e011bf894f3385bed8b97fa9a435ce9e6
 track: loop-improvement
 priority: 88
 depends_on: none
