@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: ci-macos-four-shards-and-delivery-ops-fixture-sharding
 change_id: ci-macos-four-shards-and-delivery-ops-fixture-sharding-01m9c031kt7sm6w1t7g87ftn9x
 github_issue: 390
+prs: [393]
 lane: now
 status: active
-stage: review-remediation
-worktree_head: 12a38b7776c2d8acaa2e4edba089c30d38e394a8
-next_action: Driver fixing Claude R1 spec SHALL conflict and default test param for R2 review
+stage: pr-checks
+worktree_head: b07cf46eb09adbb674460ed9086ab1765524c1d5
+next_action: Waiting for PR #393 13-job native CI checks and Aikido settlement
 track: loop-improvement
 priority: 98
 depends_on: none
