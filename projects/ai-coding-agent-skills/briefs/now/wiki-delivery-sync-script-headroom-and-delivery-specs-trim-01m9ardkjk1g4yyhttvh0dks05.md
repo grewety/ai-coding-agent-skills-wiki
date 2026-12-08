@@ -7,10 +7,10 @@ change_id: wiki-delivery-sync-script-headroom-and-delivery-specs-trim-01m9ardkjk
 github_issue: 346
 lane: now
 status: active
-stage: implementing
-prs: []
-worktree_head: f08b393f328c807aa195001eba9d581a8ea225b9
-next_action: Driver W26-B implementing change in linked worktree (#346)
+stage: pr-checks
+prs: [348]
+worktree_head: f0fee4f2aba7965135ab3c364bae3818832d018f
+next_action: Waiting for PR #348 CI and Aikido checks to settle (#346)
 track: loop-improvement
 priority: 88
 depends_on: none

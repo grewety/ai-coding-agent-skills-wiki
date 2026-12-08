@@ -7,10 +7,10 @@ change_id: direct-run-realpath-guards-and-ci-shard-rebalance-01m9ardkgfzhsjr9dsy
 github_issue: 345
 lane: now
 status: active
-stage: pr-checks
+stage: archiving
 prs: [347]
-worktree_head: 88113949738af11caee8f49d757c7506faa7d8ab
-next_action: Waiting for PR #347 CI and Aikido checks to settle (#345)
+worktree_head: 1a681f690f514d1fb2bc3e2aefe9f3c4ab1b3e5e
+next_action: PR #347 merged (1a681f69); pending combined Wave 26 OpenSpec archive after PR #348
 track: loop-improvement
 priority: 95
 depends_on: none
