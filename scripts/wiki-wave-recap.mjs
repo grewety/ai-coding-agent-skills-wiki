@@ -109,9 +109,6 @@ function candidate(record, kind, count, evidence, isGovernance) {
 
 const maxPitfallsTarget = 15;
 const pitfallsPath = "runbooks/pitfalls.md";
-// Wave recap and close pass the pruning snapshot directly to the audit.
-// Keep the shipped IDs with that snapshot instead of caching across runs.
-const shippedIdsByPitfallsContent = new WeakMap();
 
 function shippedPitfallIds(root, shipments) {
   const projects = projectNames(root, () => {});
@@ -128,8 +125,8 @@ function shippedPitfallIds(root, shipments) {
   return shippedIds;
 }
 
-function auditPitfalls(root, shipments, content, shippedIds) {
-  let text = content?.toString("utf8");
+function auditPitfalls(root, { shipments, pitfallsContent, shippedIds }) {
+  let text = pitfallsContent?.toString("utf8");
   try {
     text ??= readRegular(safeVaultPath(root, pitfallsPath)).toString("utf8");
   } catch (error) {
@@ -198,7 +195,7 @@ function parsePitfallRules(text, shippedIds) {
   return { lines, rules };
 }
 
-export function planPitfallsPrune(root, shipments = [], sharedShippedIds) {
+export function planPitfallsPrune(root, shipments = []) {
   const file = safeVaultPath(root, pitfallsPath);
   let original;
   try {
@@ -207,7 +204,7 @@ export function planPitfallsPrune(root, shipments = [], sharedShippedIds) {
     if (error.code === "ENOENT") return { pruned_rules: [], commit_paths: [] };
     throw error;
   }
-  const shippedIds = sharedShippedIds ?? shippedPitfallIds(root, shipments);
+  const shippedIds = shippedPitfallIds(root, shipments);
   const { lines, rules } = parsePitfallRules(original.bytes.toString("utf8"), shippedIds);
   const pruned_rules = [];
   let remaining = 0;
@@ -223,10 +220,9 @@ export function planPitfallsPrune(root, shipments = [], sharedShippedIds) {
     cursor = end;
   }
   const content = pruned_rules.length ? Buffer.from(retained.concat(lines.slice(cursor)).join("")) : original.bytes;
-  shippedIdsByPitfallsContent.set(content, { root, shippedIds, shipmentIds: shipments.map(({ changeId }) => changeId) });
-  if (!pruned_rules.length) return { pruned_rules, commit_paths: [], content };
+  if (!pruned_rules.length) return { pruned_rules, commit_paths: [], content, shippedIds };
   return {
-    pruned_rules, commit_paths: [pitfallsPath], content,
+    pruned_rules, commit_paths: [pitfallsPath], content, shippedIds,
     apply() {
       atomicWrite(file, content, { beforeAttempt() {
         safeVaultPath(root, pitfallsPath);
@@ -268,7 +264,7 @@ export function validateRetrospective(input) {
   return { retrospective, missing };
 }
 
-export function auditWave(root, { project, evidenceRoot, waveRecord, retrospective, inlineEvidence, shipments = [], pitfallsContent } = {}) {
+export function auditWave(root, { project, evidenceRoot, waveRecord, retrospective, inlineEvidence, shipments = [], pitfallsContent, shippedIds } = {}) {
   requireProject(root, project, "wave-recap", projectNames(root, () => {}));
   if (!path.isAbsolute(evidenceRoot ?? "")) throw new Error("An absolute --evidence-root is required");
   const { bytes, record } = inlineEvidence
@@ -285,11 +281,7 @@ export function auditWave(root, { project, evidenceRoot, waveRecord, retrospecti
     .map(([kind, count]) => candidate(record, kind, count, friction.evidence, Object.hasOwn(governance, kind)));
   const provisional_hints = candidates.filter(({ status }) => status === "brief")
     .map(({ change_id, kind, count, evidence }) => ({ change_id, kind, count, evidence }));
-  const snapshot = shippedIdsByPitfallsContent.get(pitfallsContent);
-  const sameShipments = snapshot?.shipmentIds.length === shipments.length &&
-    shipments.every(({ changeId }, index) => changeId === snapshot.shipmentIds[index]);
-  const shippedIds = snapshot?.root === root && sameShipments ? snapshot.shippedIds : undefined;
-  const pitfalls_audit = auditPitfalls(root, shipments, pitfallsContent, shippedIds);
+  const pitfalls_audit = auditPitfalls(root, { shipments, pitfallsContent, shippedIds });
   const retroSource = retrospective !== undefined ? retrospective : record.retrospective;
   const retroCheck = retroSource !== undefined ? validateRetrospective(retroSource) : null;
   return {

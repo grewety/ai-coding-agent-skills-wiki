@@ -498,7 +498,7 @@ export function renderOverlapCheck(result) {
   return lines.join("\n");
 }
 
-function loadProjectRepoContext(root, project) {
+function loadProjectRepoContext(root, project, { readiness = false } = {}) {
   const projFile = projectFile(root, project, "PROJECT.md");
   if (!existsSync(projFile) || !lstatSync(projFile).isFile()) throw new Error("Missing or invalid PROJECT.md for overlap-check");
   const projData = parseFrontmatter(readText(projFile)).data;
@@ -517,14 +517,26 @@ function loadProjectRepoContext(root, project) {
     if (state !== "verified") throw new Error(`Repository identity could not be verified for overlap-check (${state})`);
     repoRoot = binding.repository_root;
   }
-  if (!repoRoot || !existsSync(repoRoot) || git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
-    return { project, hasExternalRepo: Boolean(repository), repoRoot: null, repoFiles: null, filesByBasename: new Map(), skillDirs: new Map(), topDirs: new Set(), worktrees: [] };
+  const unavailable = {
+    project, hasExternalRepo: Boolean(repository), repoRoot: null, repoFiles: null,
+    filesByBasename: new Map(), skillDirs: new Map(), topDirs: new Set(), directories: new Set(), worktrees: [],
+  };
+  if (!repoRoot || !existsSync(repoRoot)) return unavailable;
+  const filesystemOnly = { ...unavailable, repoRoot };
+  try {
+    if (git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+      return readiness ? filesystemOnly : unavailable;
+    }
+  } catch (error) {
+    if (readiness) return filesystemOnly;
+    throw error;
   }
 
   let inventory;
   try {
     inventory = git(repoRoot, ["ls-files", "-z"]).stdout;
   } catch (error) {
+    if (readiness) return filesystemOnly;
     throw new Error("Repository file inventory unavailable", { cause: error });
   }
   const files = inventory.split("\0").filter(Boolean);
@@ -666,7 +678,7 @@ export function probeRepoHeadroom(root, project) {
 export function lintNextBriefs(root, project) {
   const next = readLaneBriefs(root, project, "next", { includeInvalid: true });
   if (!next.length) return [];
-  const repo = loadProjectRepoContext(root, project);
+  const repo = loadProjectRepoContext(root, project, { readiness: true });
   if (!repo.repoRoot) throw new Error("Missing verified repository for readiness lint");
   const findings = [];
   const scopes = [];
@@ -686,6 +698,7 @@ export function lintNextBriefs(root, project) {
     for (const token of scope.unresolvedScope) findings.push(`${data.change_id} has unusable scope ${token}`);
     const observedDirectories = new Set();
     const plannedDirectories = new Set();
+    const specDirectories = new Set(scope.specs.map((spec) => `openspec/specs/${spec}`));
     for (const name of new Set([...scope.paths, ...scope.declaredPaths.keys()])) {
       if (name === ".") continue;
       const kind = scope.declaredPaths.get(name);
@@ -700,26 +713,20 @@ export function lintNextBriefs(root, project) {
           }
           continue;
         }
-        if (kind === "directory" && !repo.repoFiles.has(name)) {
+        const tracked = repo.repoFiles?.has(name) || repo.directories.has(name);
+        if (kind === "directory" && !tracked) {
           plannedDirectories.add(name);
-          continue;
         }
-        if (kind === "file") {
-          const warning = `${missingScope} (possible typo or planned new file)`;
-          const parent = path.posix.dirname(name);
-          const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
-          if (!lstatSync(parentPath, { throwIfNoEntry: false })?.isDirectory()) {
-            findings.push(`${warning}. Parent directory ${parent} is missing or is not a directory`);
-          } else {
-            findings.push(warning);
-          }
-          continue;
-        }
+        const pathKind = kind ?? (specDirectories.has(name) ? "directory" : "path");
+        const hint = tracked ? "tracked in Git but missing from the checkout" : `possible typo or planned new ${pathKind}`;
+        const warning = `${missingScope} (${hint})`;
+        const parent = path.posix.dirname(name);
+        const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
+        findings.push(lstatSync(parentPath, { throwIfNoEntry: false })?.isDirectory()
+          ? warning : `${warning}. Parent directory ${parent} is missing or is not a directory`);
       } catch (error) {
         findings.push(`${data.change_id} has unsafe or inaccessible scope ${name} (${error.code ?? error.message})`);
-        continue;
       }
-      findings.push(missingScope);
     }
     const skillPackages = new Set(scope.paths.map((name) => extractSkillPackage(name, (candidate) =>
       observedDirectories.has(candidate) || repo.directories.has(candidate) || plannedDirectories.has(candidate))).filter(Boolean));

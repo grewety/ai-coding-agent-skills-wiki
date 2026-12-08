@@ -7,6 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { renameWithRetry, resumeLine, sha256Hex } from "./lib.mjs";
 import { checkVault, MAX_MARKDOWN_BYTES } from "./wiki-check.mjs";
+import { lintNextBriefs } from "./wiki-overlap.mjs";
 import { planPitfallsPrune } from "./wiki-wave-recap.mjs";
 import { doctor, extractPath, overlapCheck } from "./wiki.mjs";
 
@@ -1168,6 +1169,21 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   rmSync(evidenceRoot, { recursive: true, force: true });
 });
 
+test("pitfalls pruning returns no write operation when nothing can be pruned", (t) => {
+  const root = vault();
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const changeId = "shipped-fix-0123456789abcdefghjkmnpqrs";
+  const shipments = [{ changeId }];
+  assert.deepEqual(planPitfallsPrune(root, shipments), { pruned_rules: [], commit_paths: [] });
+
+  mkdirSync(path.join(root, "runbooks"));
+  const content = Buffer.from(`# Pitfalls\r\n\r\n1. [external] [fix: [[${changeId}]]] Keep the vendor workaround.\r\n`);
+  writeFileSync(path.join(root, "runbooks", "pitfalls.md"), content);
+  assert.deepEqual(planPitfallsPrune(root, shipments), {
+    pruned_rules: [], commit_paths: [], content, shippedIds: new Set([changeId]),
+  });
+});
+
 test("pitfalls pruning stops lazy continuation at a heading", (t) => {
   const root = vault();
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -1557,13 +1573,17 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
   writeFileSync(path.join(root, "wiki-scripts", "present.mjs"), "");
   writeFileSync(path.join(repo, "product-scripts", "present.mjs"), "");
   const missingTracked = "product-scripts/tracked.mjs";
+  const trackedDirectory = "product-scripts/deleted";
+  mkdirSync(path.join(repo, trackedDirectory));
+  writeFileSync(path.join(repo, trackedDirectory, "tracked.mjs"), "");
   writeFileSync(path.join(repo, missingTracked), "");
-  run("git", ["add", "--", missingTracked], repo);
+  run("git", ["add", "--", missingTracked, trackedDirectory], repo);
   rmSync(path.join(repo, missingTracked));
+  rmSync(path.join(repo, trackedDirectory), { recursive: true });
   const wikiBrief = next("wiki", "wiki-paths", 90,
     "wiki-scripts/, wiki-scripts/present.mjs, wiki-scripts/new.mjs, product-scripts/misplaced.mjs, planned/subdir/, unused/**/*.mjs", "none");
   const productBrief = next("demo", "product-paths", 90,
-    "product-scripts/present.mjs, product-scripts/new.mjs, product-scripts/tracked.mjs, wiki-scripts/misplaced.mjs, unused/foo?.mjs, unused/[ab].mjs", "None");
+    "product-scripts/present.mjs, product-scripts/new.mjs, product-scripts/tracked.mjs, product-scripts/deleted/, wiki-scripts/misplaced.mjs, unused/foo?.mjs, unused/[ab].mjs", "None");
   next("wiki", "wiki-globs", 80, "unused/**/*.mjs, unused/foo?.mjs, unused/[ab].mjs", "NONE");
   next("wiki", "wiki-read-only", 70, "NoNe", "NONE");
   next("wiki", "wiki-empty-specs", 70, "none", '""');
@@ -1573,12 +1593,14 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
 
   const { readiness } = plan("--readiness-lint");
   assert.deepEqual(readiness.map(({ project, message }) => [project, message]), [
+    ["demo", `${productBrief} has missing scope product-scripts/deleted (tracked in Git but missing from the checkout)`],
     ["demo", `${productBrief} has missing scope product-scripts/new.mjs (possible typo or planned new file)`],
-    ["demo", `${productBrief} has missing scope product-scripts/tracked.mjs (possible typo or planned new file)`],
+    ["demo", `${productBrief} has missing scope product-scripts/tracked.mjs (tracked in Git but missing from the checkout)`],
     ["demo", `${productBrief} has missing scope wiki-scripts/misplaced.mjs (possible typo or planned new file). Parent directory wiki-scripts is missing or is not a directory`],
     ["wiki", `${invalidPath} has unusable scope "../outside.mjs" (Unsafe scope path)`],
     ["wiki", `${invalidPath} has missing scope absent/another.mjs (possible typo or planned new file). Parent directory absent is missing or is not a directory`],
-    ["wiki", `${realSpec} has missing scope openspec/specs/missing-capability`],
+    ["wiki", `${realSpec} has missing scope openspec/specs/missing-capability (possible typo or planned new directory). Parent directory openspec/specs is missing or is not a directory`],
+    ["wiki", `${wikiBrief} has missing scope planned/subdir (possible typo or planned new directory). Parent directory planned is missing or is not a directory`],
     ["wiki", `${wikiBrief} has missing scope product-scripts/misplaced.mjs (possible typo or planned new file). Parent directory product-scripts is missing or is not a directory`],
     ["wiki", `${wikiBrief} has missing scope wiki-scripts/new.mjs (possible typo or planned new file)`],
   ]);
@@ -1591,6 +1613,9 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
   const unbound = plan("--readiness-lint");
   assert.deepEqual(unbound.readiness.filter(({ project }) => project === "wiki"), readiness.filter(({ project }) => project === "wiki"));
   assert.ok(unbound.readiness.some(({ project, message }) => project === "demo" && /missing private binding/i.test(message)));
+
+  renameWithRetry(path.join(root, ".git"), path.join(root, "git-backup"));
+  assert.deepEqual(lintNextBriefs(root, "wiki"), readiness.filter(({ project }) => project === "wiki").map(({ message }) => message));
 });
 
 test("wave-plan --emit-rotation renders deterministic successor handover prompt and guards rotation flags", () => {
@@ -1956,7 +1981,16 @@ test("wave-close previews and ships a cross-project batch with all-project readi
     "--also-ship", `sibling:${third}@cab9876`, "--plan-all", "--prune-pitfalls"];
   const expected = [[primary, "demo", "abc1234"], [sibling, "sibling", "def5678"],
     [second, "sibling", "fed4321"], [third, "sibling", "cab9876"]];
-  const preview = JSON.parse(run(process.execPath, [...args, "--dry-run"], root));
+  const malformedDir = path.join(projectDir, "broken", "briefs", "shipped", "2026-12");
+  mkdirSync(malformedDir, { recursive: true });
+  const malformedBrief = path.join(malformedDir, "malformed-fix-0123456789abcdefghjkmnpqrs.md");
+  writeFileSync(malformedBrief, "---\ntitle: Unclosed frontmatter\n");
+  const previewRun = spawnSync(process.execPath, [...args, "--dry-run"], { cwd: root, encoding: "utf8" });
+  assert.equal(previewRun.status, 0, previewRun.stderr);
+  const shippedWarning = /unable to read shipped briefs for broken.*Unclosed frontmatter/g;
+  assert.equal([...previewRun.stderr.matchAll(shippedWarning)].length, 1, previewRun.stderr);
+  rmSync(path.join(projectDir, "broken"), { recursive: true });
+  const preview = JSON.parse(previewRun.stdout);
   assert.deepEqual(preview.shipped.map(({ changeId, project, commit }) => [changeId, project, commit]), expected);
   assert.deepEqual(preview.pruned_rules.map((rule) => rule.change_ids), [[sibling]]);
   assert.equal(readFileSync(pitfalls, "utf8"), rules);

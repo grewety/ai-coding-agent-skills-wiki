@@ -560,7 +560,7 @@ function main() {
         const prune = values["prune-pitfalls"] ? planPitfallsPrune(root) : null;
         const recap = auditWave(root, {
           project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
-          pitfallsContent: prune?.content,
+          pitfallsContent: prune?.content, shippedIds: prune?.shippedIds,
         });
         const persist = prepareWaveRecap(root, recap, {
           writeRecap: values["write-recap"], writeBriefs: values["write-briefs"], pruning: Boolean(prune),
@@ -1816,7 +1816,8 @@ function closeWave(root, values) {
   commitPaths.add(recapRel);
   const prune = values["prune-pitfalls"] ? planPitfallsPrune(root, shipments) : null;
   const recap = auditWave(root, {
-    project, evidenceRoot, waveRecord: verificationRel, shipments, pitfallsContent: prune?.content,
+    project, evidenceRoot, waveRecord: verificationRel, shipments,
+    pitfallsContent: prune?.content, shippedIds: prune?.shippedIds,
     inlineEvidence: { verification: verificationBytes, friction: frictionBytes },
     retrospective: retroCheck.retrospective ?? undefined,
   });
