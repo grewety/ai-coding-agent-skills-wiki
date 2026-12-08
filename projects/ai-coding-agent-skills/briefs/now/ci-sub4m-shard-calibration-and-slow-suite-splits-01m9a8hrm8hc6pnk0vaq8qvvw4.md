@@ -5,10 +5,12 @@ project: ai-coding-agent-skills
 slug: ci-sub4m-shard-calibration-and-slow-suite-splits
 change_id: ci-sub4m-shard-calibration-and-slow-suite-splits-01m9a8hrm8hc6pnk0vaq8qvvw4
 github_issue: 325
+prs: [328]
 lane: now
 status: active
-stage: implementing
-next_action: Driver W22-A implementing shard calibration, slow suite splits, and spec fix in w22-a
+stage: pr-open
+worktree_head: 9215da9cba8e1682f326b4a42e803298a3d8113e
+next_action: Watching PR #328 3-OS CI and Aikido checks
 track: loop-improvement
 priority: 95
 depends_on: none
