@@ -4,9 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-6win-3mac-sharding-and-delivery-ops-test-split
 change_id: ci-6win-3mac-sharding-and-delivery-ops-test-split-01m9a4npvn25ec6fhgtaf7qwbx
-github_issue: null
-lane: next
-status: ready
+github_issue: "#320"
+lane: now
+status: active
+stage: implementing
+next_action: Driver W21-A executing in linked worktree
 track: loop-improvement
 priority: 95
 depends_on: none

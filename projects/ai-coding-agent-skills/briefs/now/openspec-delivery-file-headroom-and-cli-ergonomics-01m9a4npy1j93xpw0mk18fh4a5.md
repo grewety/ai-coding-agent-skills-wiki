@@ -4,9 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-file-headroom-and-cli-ergonomics
 change_id: openspec-delivery-file-headroom-and-cli-ergonomics-01m9a4npy1j93xpw0mk18fh4a5
-github_issue: null
-lane: next
-status: ready
+github_issue: "#321"
+lane: now
+status: active
+stage: implementing
+next_action: Driver W21-B executing in linked worktree
 track: loop-improvement
 priority: 88
 depends_on: none

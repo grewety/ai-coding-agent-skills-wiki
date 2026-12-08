@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-recap-commit-paths-and-pitfalls-audit-parity
 change_id: wiki-recap-commit-paths-and-pitfalls-audit-parity-01m9a4nq0sp42swzm3spq1k3ye
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W21-C executing in linked worktree
 track: loop-improvement
 priority: 82
 depends_on: none
