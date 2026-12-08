@@ -9,8 +9,8 @@ prs: [327]
 lane: now
 status: active
 stage: pr-open
-worktree_head: eb72c3fe83caaa593fba8c046ed840c2504eee8f
-next_action: Watching PR #327 3-OS CI and Aikido checks
+worktree_head: 31b79b5
+next_action: Rebased onto d683757 (0 conflicts); watching PR #327 3-OS CI and Aikido checks
 track: loop-improvement
 priority: 88
 depends_on: none

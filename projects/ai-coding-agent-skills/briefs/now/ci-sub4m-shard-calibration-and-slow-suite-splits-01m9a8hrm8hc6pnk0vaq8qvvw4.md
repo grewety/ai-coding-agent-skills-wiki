@@ -8,9 +8,9 @@ github_issue: 325
 prs: [328]
 lane: now
 status: active
-stage: pr-open
-worktree_head: 9215da9cba8e1682f326b4a42e803298a3d8113e
-next_action: Watching PR #328 3-OS CI and Aikido checks
+stage: merged
+worktree_head: d683757
+next_action: Merged at d683757; ready for combined Wave 22 archive PR after PR #327 merges
 track: loop-improvement
 priority: 95
 depends_on: none
