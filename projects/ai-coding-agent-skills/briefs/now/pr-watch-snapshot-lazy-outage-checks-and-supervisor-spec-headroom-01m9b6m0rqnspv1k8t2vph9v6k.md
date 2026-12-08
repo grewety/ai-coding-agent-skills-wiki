@@ -9,8 +9,8 @@ prs: 368
 lane: now
 status: active
 stage: pr-checks
-worktree_head: bea38687ab539262ac26aefdf308be4960e07639
-next_action: Monitoring PR #368 CI and Aikido checks; rebase onto updated main after PR #367 merges (#366)
+worktree_head: b2b967995c3f1bd786dc4e4af79139e41b5f0321
+next_action: Monitoring rebased PR #368 (b2b9679, 2-shard macOS CI) and Aikido checks before squash merge (#366)
 track: loop-improvement
 priority: 90
 depends_on: none

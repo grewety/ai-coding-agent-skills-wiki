@@ -8,9 +8,9 @@ github_issue: 365
 prs: 367
 lane: now
 status: active
-stage: pr-checks
-worktree_head: 2443bc81d95a0479109d8c481ee71a78b7603229
-next_action: Monitoring PR #367 CI and Aikido checks before squash merge (#365)
+stage: merged-pending-archive
+worktree_head: 749c6b92219801e64f99909f2c497d3d1d54f85d
+next_action: PR #367 squash-merged at 749c6b9; batch OpenSpec archive with W29-B after PR #368 merges (#365)
 track: loop-improvement
 priority: 95
 depends_on: none
