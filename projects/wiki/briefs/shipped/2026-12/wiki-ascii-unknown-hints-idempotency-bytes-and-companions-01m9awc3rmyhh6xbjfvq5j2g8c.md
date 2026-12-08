@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-ascii-unknown-hints-idempotency-bytes-and-companions
 change_id: wiki-ascii-unknown-hints-idempotency-bytes-and-companions-01m9awc3rmyhh6xbjfvq5j2g8c
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: f3241daf0b6428e9a4c3297556709ac07570c4aa
 next_action: Driver W27-C implementing wiki changes and dual-CWD tests in isolated worktree
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/wiki-overlap.mjs, scripts/wiki.test.mjs, projects/ai-coding-agent-skills/PROJECT.md
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 0d733acdd413ec4c48a5cd5aac20d76d983b0aea
+receipt_sha256: none
+summary: "Unified ASCII unknown-status hints, byte-exact recap idempotency + single-warning test, CWD-independent session-rotation fixture, and wiki companion paths in PROJECT.md (41/41 dual-CWD tests, Claude Opus 5.5 R1 approve)"
 ---
 
 # Change Brief: ASCII Unknown-Status Hints, Byte-Exact Recap Idempotency Test, and Parallel Companions
