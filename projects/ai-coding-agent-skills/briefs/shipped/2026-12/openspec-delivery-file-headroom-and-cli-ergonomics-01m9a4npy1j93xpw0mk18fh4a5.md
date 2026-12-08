@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-file-headroom-and-cli-ergonomics
 change_id: openspec-delivery-file-headroom-and-cli-ergonomics-01m9a4npy1j93xpw0mk18fh4a5
 github_issue: "#321"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W21-B executing in linked worktree
 track: loop-improvement
@@ -15,6 +15,11 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, scripts/run-readonly-review.mjs, scripts/archive-change.mjs, scripts/check-candidate.mjs, tests/run-readonly-review.test.mjs, tests/check-candidate.test.mjs, tests/pr-watch-snapshot.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: openspec-integration, delivery-wiki, worktree-readonly-review, pr-watch-snapshot
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: ff47cf4
+receipt_sha256: none
+prs: "322, 323, 324"
+summary: "Wave 21 shipped 6-shard Windows/3-shard macOS CI + 3-way delivery-operations test split (#322), zero repo headroom alerts + CLI --help + review guards (#323), combined archive (#324), and wiki wave-recap commit_paths + pitfalls audit parity (931e394)"
 ---
 
 # Change Brief: OpenSpec Delivery File Headroom, Spec Trim, and CLI Ergonomics

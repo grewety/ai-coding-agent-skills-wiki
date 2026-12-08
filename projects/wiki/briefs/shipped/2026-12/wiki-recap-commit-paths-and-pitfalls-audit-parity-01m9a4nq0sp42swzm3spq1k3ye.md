@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-recap-commit-paths-and-pitfalls-audit-parity
 change_id: wiki-recap-commit-paths-and-pitfalls-audit-parity-01m9a4nq0sp42swzm3spq1k3ye
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W21-C executing in linked worktree
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki.mjs, scripts/wiki-wave-recap.mjs, scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 931e394
+receipt_sha256: none
+summary: "Wave 21 shipped 6-shard Windows/3-shard macOS CI + 3-way delivery-operations test split (#322), zero repo headroom alerts + CLI --help + review guards (#323), combined archive (#324), and wiki wave-recap commit_paths + pitfalls audit parity (931e394)"
 ---
 
 # Change Brief: Wave Recap Commit Paths and Pitfalls Audit Parity

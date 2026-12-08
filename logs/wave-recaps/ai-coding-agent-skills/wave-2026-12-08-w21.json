@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w21",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w21-verification.json",
+    "sha256": "3c962afdc7cbd3c99c90beff9e7e72c58bf81b88751b43f371207301bdc50886"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w21-friction.json",
+      "sha256": "f161f6ee64d28b427fb81f51da519e7ca43ba5dfc937a53283a9c3bfca6cf1e3"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 21 shipped 3 cross-project parallel deliverables — PR #322 (91e0f18, #320), PR #323 (e0ad309, #321), combined archive PR #324 (ff47cf4), plus wiki control-plane change 931e394 — in ~65m total (06:17Z-07:22Z) with zero Aikido threads across all 3 PRs. W21-A slashed the Windows CI tail nearly in half from 11m13s down to 5m24s (#322) and 5m42s (#323), and macOS down to 5m00s on #323 (6m40s on #322 macos 2/3). Remaining CI spread is still 1.8x-2.3x (windows 3m09s-5m42s, macos 2m54s-6m40s) due to 35% flat-spread weight distortion in scripts/test-shard.mjs and monolithic tests/item55-pr-fix-lineage.test.mjs + tests/review-direct.test.mjs. W21-B took 45m total (32m initial + 13m R1 remediation) while W21-C finished in 3m42s and archive PR #324 settled in 33s.",
+    "preventable_roundtrips": "Two preventable roundtrips occurred and both map directly to <2s local shift-left gates for Wave 22: (1) PR #322 hit 1 CI failure on tests/publishing.test.mjs:81 (old 4-shard Windows matrix assertion) because W21-A scope_paths referenced nonexistent .github/workflows/verify-skills.yml and check-candidate.mjs did not check ci.yml matrix parity against tests/publishing.test.mjs; fixed in 4 lines (30057b2, 35s Claude delta approve). (2) W21-B R1 Claude Opus 5.5 review (1m24s) caught a genuine post-archive spec-size overflow (openspec-integration 35,996 B + 0.55 KB ADDED > 36,000 B) and a weakened prohibition wording; W21-B remediated cleanly (34,998 B pre-archive / 35,629 B post-archive verified via disposable archive) and passed R2 Claude delta review in 56s.",
+    "token_efficiency": "All 6 independent Claude Opus 5.5 read-only reviews ran natively on Windows via run-readonly-review.mjs --host-auth in 35s-1m55s (W21-C 1m03s, W21-A R1 1m55s + R2 delta 35s, W21-B R1 1m24s + R2 delta 56s, archive closure 52s) with zero wrapper scripts and zero MAX_PATH failures (short worktree names w21-a/w21-b/w21-c). Startup reconciliation closed retired Wave 20 Supervisor pane automatically, and all 3 Driver panes closed immediately on settlement. Rotating cleanly at Wave 21 boundary into a fresh 0%-context visible Orca pane with waves_remaining: 4.",
+    "unexpected_footguns": "Three concrete footguns surfaced: (1) scripts/wiki-overlap.mjs lintNextBriefs silently ignored nonexistent concrete files when their parent directory existed, allowing .github/workflows/verify-skills.yml in W21-A scope_paths without warning; (2) scripts/wiki.test.mjs run() resolved scripts/wiki.mjs relative to process.cwd() rather than import.meta.url, causing a false failure when running worktree tests from primary wiki CWD; (3) gh api .../logs rejected ANSI sequences without --allow-escape-sequences. All 3 CLI --help fixes (archive-change, check-candidate, pr-watch-snapshot) worked cleanly on live dogfooding.",
+    "headroom_pressure": "W21-B eliminated ALL 3 remaining headroom alerts across the entire repository: skills/software-development/openspec-delivery dropped from 49/50 (98%) to 44/50 (88%), openspec/specs/delivery-wiki/spec.md dropped to 35,785 B, and openspec/specs/openspec-integration/spec.md dropped to 35,629 B post-archive. wave-plan --project all --readiness-lint and check:candidate both report headroomAlerts: [] (0 alerts repo-wide!). Two untouched specs sit near 38 KB (contained-independent-review 37,966 B, release-train-supervision 37,878 B) and are queued for proactive trim below 35.5 KB in Wave 22. runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 3 PRs (#322-#324), W21-A publishing test fix, W21-B R1 spec remediation, W21-C wiki fast-forward merge, local skill sync across all 4 destinations, and Wave 21 cross-project closeout.",
+    "plan_overhaul_actions": "Overhauled Wave 22 backlog across ALL projects (ai-coding-agent-skills + wiki) into 3 disjoint priority-ordered parallel briefs (speed first): (1) ai-coding-agent-skills/ci-sub4m-shard-calibration-and-slow-suite-splits-01m9a8hrm8hc6pnk0vaq8qvvw4 (priority 95: calibrate 1/3/6 shard weights from live Wave 21 PR #322/#323 timings without 35% distortion, split item55-pr-fix-lineage + review-direct, restore hotspot-separation tests, fix misplaced spec scenario -> <= 4m15s all shards), (2) ai-coding-agent-skills/candidate-archive-projection-and-universal-win-longpath-01m9a8hrpdqk0zgwveantyv8ce (priority 88: shift-left post-archive spec projection + ci.yml matrix parity in check-candidate.mjs, universal Windows long-path + AbortSignal in review-direct-supervisor.mjs, trim contained-independent-review + release-train-supervision below 35.5 KB), and (3) wiki/wiki-readiness-missing-file-lint-and-pitfalls-resilience-01m9a8hrrty8s1pzbq49fv2py6 (priority 82: warn on nonexistent concrete scope_paths in lintNextBriefs, pitfalls try/catch + lazy-continuation cleanup, CWD-independent wiki.test.mjs)."
+  }
+}

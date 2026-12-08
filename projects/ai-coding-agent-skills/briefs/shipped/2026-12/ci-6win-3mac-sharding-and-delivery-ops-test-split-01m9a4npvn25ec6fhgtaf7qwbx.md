@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: ci-6win-3mac-sharding-and-delivery-ops-test-split
 change_id: ci-6win-3mac-sharding-and-delivery-ops-test-split-01m9a4npvn25ec6fhgtaf7qwbx
 github_issue: "#320"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W21-A executing in linked worktree
 track: loop-improvement
@@ -15,6 +15,11 @@ depends_on: none
 scope_paths: .github/workflows/verify-skills.yml, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/delivery-operations.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: ff47cf4
+receipt_sha256: none
+prs: "322, 323, 324"
+summary: "Wave 21 shipped 6-shard Windows/3-shard macOS CI + 3-way delivery-operations test split (#322), zero repo headroom alerts + CLI --help + review guards (#323), combined archive (#324), and wiki wave-recap commit_paths + pitfalls audit parity (931e394)"
 ---
 
 # Change Brief: 6-Shard Windows, 3-Shard macOS CI and Delivery-Ops Test Split
