@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: safe-worktree-lifecycle-and-archive-cli
 change_id: safe-worktree-lifecycle-and-archive-cli-01m993ak9078zcwerad7ba3rhc
 github_issue: 292
-prs: [295]
-lane: now
-status: active
+prs: "294, 295, 296, 297"
+lane: shipped
+status: shipped
 stage: merged
 worktree_head: 33b7a877
 next_action: PR #295 squash-merged at 33b7a877 (live-dogfooded worktree-lifecycle retire ok); awaiting combined Wave 16 archive PR (Closes #292)
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, skills/software-development/openspec-delivery/scripts/archive-change.mjs
 scope_specs: openspec-protected-finish
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 777ebe1af52b99ac67df9854730f9abc01881e83
+receipt_sha256: none
+summary: "Wave 16 shipped CI concurrency + contract self-gates + review runner hardening (#294), safe worktree-lifecycle & archive-change CLIs (#295), direct node --test isolation (#296), and combined archive (#297)"
 ---
 
 # Change Brief: Safe Cross-Platform Worktree Lifecycle and Frontmatter-Safe Archive CLI

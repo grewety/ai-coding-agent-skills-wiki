@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-concurrency-and-review-runner-hardening
 change_id: ci-concurrency-and-review-runner-hardening-01m99f4vfxtv5edf7wb2rgy8av
 github_issue: 291
-prs: [294]
-lane: now
-status: active
+prs: "294, 295, 296, 297"
+lane: shipped
+status: shipped
 stage: merged
 worktree_head: 5693eb6a
 next_action: PR #294 squash-merged at 5693eb6a; awaiting combined Wave 16 archive PR (Closes #291)
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, scripts/test-shard.mjs, scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs, tests/test-shard.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 777ebe1af52b99ac67df9854730f9abc01881e83
+receipt_sha256: none
+summary: "Wave 16 shipped CI concurrency + contract self-gates + review runner hardening (#294), safe worktree-lifecycle & archive-change CLIs (#295), direct node --test isolation (#296), and combined archive (#297)"
 ---
 
 # Change Brief: CI Concurrency Relief, Contract Self-Gate Parity, and Review Runner Hardening

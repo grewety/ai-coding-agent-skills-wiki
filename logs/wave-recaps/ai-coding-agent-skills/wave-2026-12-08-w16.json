@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w16",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w16-verification.json",
+    "sha256": "c4fa155dae95c87b93a29bc20ca813d38bdd03ce4c9ffb5d733b207e6c23577a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w16-friction.json",
+      "sha256": "7398e025b7c58514b52cbbf8923ed4c30d833e5d95bbf5c91a30f781ad3de143"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 16 shipped 3 product PRs (#294 5693eb6a, #295 33b7a877, #296 c6635024) + combined fast-path archive PR #297 (777ebe1, 16s Ubuntu fast-path CI) in ~103m total. W16-A's cancel-in-progress: true on Verify skills eliminated the 10m macOS post-merge queue immediately (PR #295/#296 macOS shards started with zero queue delay). Remaining critical-path imbalance: windows-latest (1/4) finished in 44s-54s while (3/4) took 7m56s-10m12s and (4/4) took 6m27s-8m30s; rebalancing ~3-4m from 3/4+4/4 into 1/4 targets <= 6m across all 4 Windows shards. Live-dogfooded worktree-lifecycle.mjs (create + retire) and archive-change.mjs on Wave 16 closeout in 42s.",
+    "preventable_roundtrips": "PR #294 (scripts/run-readonly-review.mjs:316 raw writeFile) and PR #295 (scripts/worktree-lifecycle.mjs:132 raw readFileSync/openSync) each hit 1 preventable Aikido ReadFile/writeFile thread (~18m total CI cost); both cleared with 0 threads once rewritten using writeClosed/readClosed and metadata-only checkedPath. PR #296 hit 1 CI failure from a dropped rm import in tests/review-direct-fixture.mjs:54 and POSIX os.tmpdir() ignoring in-process process.env replacement (~12m cost). Minted priority-85 brief to add fast static raw-fs-sink lint and test-import checks to scripts/check-candidate.mjs.",
+    "token_efficiency": "pr-watch-snapshot.mjs collapsed every PR status poll across PRs #294-#297 into 1 compact JSON verdict. Claude Opus R2/R4 delta reviews using W16-A's low-finding --prior-review path ran in 23s-45s ($0.26-$0.37) vs 90s-105s full reviews, and worktree-scoped snapshotRefs() ran cleanly with sibling worktrees active. Rotating cleanly at Wave 16 boundary into a fresh 0%-context visible Orca pane for Wave 17 (waves_remaining: 1).",
+    "unexpected_footguns": "On Windows, running git worktree remove before closing the Driver's Orca terminal hit Permission denied on the empty folder (closing Orca terminal first fixed it 100% for W16-B, W16-C, and archive-wave-16); openspec-delivery is at its hard 49/49 file cap (caught pre-dispatch, placing archive-change.mjs cleanly at scripts/archive-change.mjs); Windows Claude Code uses host OAuth (~/.claude/.credentials.json) rather than CLAUDE_CODE_OAUTH_TOKEN; POSIX os.tmpdir() reads native env rather than replaced process.env; gh api .../logs requires --allow-escape-sequences.",
+    "headroom_pressure": "openspec/specs/openspec-integration/spec.md sits at 44,975/45,000 B (100% cap) — repointed queued aikido-clean-path-helper brief from openspec-integration to new capability spec path-containment-and-self-improvement before Wave 17 to prevent guaranteed overflow. openspec-delivery stays at 49/49 files, contained-independent-review at 44,806/45,000 B, release-train-supervision at 44,952/45,000 B. runbooks/pitfalls.md stays at 7/15 (all [external], 0 pruning needed).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 3 implementation PRs (#294, #295, #296), Aikido remediations on #294/#295, CI remediation on #296, combined archive PR #297, and local skill sync.",
+    "plan_overhaul_actions": "Minted priority-85 brief ci-windows-shard-balance-and-static-sast-lint (Windows 1/4 vs 3/4+4/4 shard rebalance to <= 6m, check:candidate static raw-fs-sink lint + worktree-lifecycle squash-merge/macOS polish + run-readonly-review host ~/.claude OAuth fallback), pruned shipped depends_on and repointed scope_specs on aikido-clean-path-helper-and-zero-confirm-policy to path-containment-and-self-improvement so 2 disjoint parallel briefs are ready for Wave 17."
+  }
+}

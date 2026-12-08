@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: isolated-direct-node-test-execution
 change_id: isolated-direct-node-test-execution-01m993akb37jww9wezqj67dk1b
 github_issue: 293
-prs: [296]
-lane: now
-status: active
+prs: "294, 295, 296, 297"
+lane: shipped
+status: shipped
 stage: pr-open
 worktree_head: 925f38a8
 next_action: Monitoring PR #296 CI + Aikido settlement (Claude Opus R1 approved)
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: tests/review-direct.test.mjs, tests/review-direct-fixture.mjs
 scope_specs: native-delivery-portability
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 777ebe1af52b99ac67df9854730f9abc01881e83
+receipt_sha256: none
+summary: "Wave 16 shipped CI concurrency + contract self-gates + review runner hardening (#294), safe worktree-lifecycle & archive-change CLIs (#295), direct node --test isolation (#296), and combined archive (#297)"
 ---
 
 # Change Brief: Isolate Direct `node --test` Execution from Ambient Host State
