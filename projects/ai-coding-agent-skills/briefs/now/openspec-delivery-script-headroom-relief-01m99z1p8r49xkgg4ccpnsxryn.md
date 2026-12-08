@@ -7,10 +7,10 @@ change_id: openspec-delivery-script-headroom-relief-01m99z1p8r49xkgg4ccpnsxryn
 github_issue: 311
 lane: now
 status: in-progress
-stage: implementing
-prs: none
-worktree_head: d5e911d6a4e3ca24cd1ff3f16fc2d15edc5eb257
-next_action: "W19-B Driver compacting openspec-delivery 99%-capped scripts <48KB with 0 new files"
+stage: pr-open
+prs: "#313"
+worktree_head: 67b26845c28520dba8ada88a277b136b69ed65b6
+next_action: "Monitor PR #313 3-OS CI + Aikido settlement, merge onto main, and run Wave 19 combined archive"
 track: loop-improvement
 priority: 78
 depends_on: none
