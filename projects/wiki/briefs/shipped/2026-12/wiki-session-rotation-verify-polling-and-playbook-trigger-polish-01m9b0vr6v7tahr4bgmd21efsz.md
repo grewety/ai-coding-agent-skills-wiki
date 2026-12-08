@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-session-rotation-verify-polling-and-playbook-trigger-polish
 change_id: wiki-session-rotation-verify-polling-and-playbook-trigger-polish-01m9b0vr6v7tahr4bgmd21efsz
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 411acf1a1f209647d45e0323b300dbe164a93382
 next_action: Driver W28-C implementing session-rotation bounded startup-verify polling and PROJECT.md Conflict Playbook polish
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs, projects/ai-coding-agent-skills/PROJECT.md
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: fd1392b
+receipt_sha256: none
+summary: "Added bounded startup-verification polling (--verify-timeout-ms, fail-closed with zero stale-pane closures on timeout) to session-rotation.mjs and updated PROJECT.md Conflict Playbook trigger wording (41/41 dual-CWD tests, Claude Opus 5.5 R1 approve)"
 ---
 
 # Change Brief: Session-Rotation Startup Verify Polling and Conflict Playbook Polish
