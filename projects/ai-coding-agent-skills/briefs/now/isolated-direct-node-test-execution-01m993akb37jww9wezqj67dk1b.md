@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: isolated-direct-node-test-execution
 change_id: isolated-direct-node-test-execution-01m993akb37jww9wezqj67dk1b
 github_issue: 293
+prs: [296]
 lane: now
 status: active
-stage: implementing
-worktree_head: 880e58d5
-next_action: Driver W16-C implementing proposal + private-temp helper + test isolation
+stage: pr-open
+worktree_head: 925f38a8
+next_action: Monitoring PR #296 CI + Aikido settlement (Claude Opus R1 approved)
 track: loop-improvement
 priority: 65
 depends_on: none
