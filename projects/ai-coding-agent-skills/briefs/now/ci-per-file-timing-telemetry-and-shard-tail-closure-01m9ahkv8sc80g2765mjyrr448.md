@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-per-file-timing-telemetry-and-shard-tail-closure
 change_id: ci-per-file-timing-telemetry-and-shard-tail-closure-01m9ahkv8sc80g2765mjyrr448
-github_issue: null
-lane: next
-status: ready
+github_issue: 335
+lane: now
+status: active
+stage: implementing
+worktree_head: 1f1725f71ba0e539084efd7026ef14cd40f72ba9
+next_action: Driver W24-A implementing OpenSpec change, telemetry, shard weights, and preflight/OAuth fixes
 track: loop-improvement
 priority: 96
 depends_on: none

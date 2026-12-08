@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: reviewer-script-byte-headroom-and-spec-trim
 change_id: reviewer-script-byte-headroom-and-spec-trim-01m9ahkvaxbpqrrk59arnszfrh
-github_issue: null
-lane: next
-status: ready
+github_issue: 336
+lane: now
+status: active
+stage: implementing
+worktree_head: 1f1725f71ba0e539084efd7026ef14cd40f72ba9
+next_action: Driver W24-B implementing reviewer script byte headroom relief, outline polish, spec trim, and fixture hardening
 track: loop-improvement
 priority: 90
 depends_on: none

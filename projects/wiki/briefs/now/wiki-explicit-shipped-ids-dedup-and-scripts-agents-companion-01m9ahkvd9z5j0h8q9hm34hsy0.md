@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-explicit-shipped-ids-dedup-and-scripts-agents-companion
 change_id: wiki-explicit-shipped-ids-dedup-and-scripts-agents-companion-01m9ahkvd9z5j0h8q9hm34hsy0
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W24-C implementing explicit shippedIds dedup, overlap scope hint, and PROJECT.md companion registration
 track: loop-improvement
 priority: 80
 depends_on: none
