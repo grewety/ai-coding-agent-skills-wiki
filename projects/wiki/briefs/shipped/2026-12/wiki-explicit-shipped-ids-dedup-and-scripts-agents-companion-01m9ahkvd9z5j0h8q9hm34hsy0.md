@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-explicit-shipped-ids-dedup-and-scripts-agents-companion
 change_id: wiki-explicit-shipped-ids-dedup-and-scripts-agents-companion-01m9ahkvd9z5j0h8q9hm34hsy0
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W24-C implementing explicit shippedIds dedup, overlap scope hint, and PROJECT.md companion registration
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki-wave-recap.mjs, scripts/wiki-overlap.mjs, scripts/wiki.mjs, scripts/wiki.test.mjs, projects/ai-coding-agent-skills/PROJECT.md
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 58d23ae
+receipt_sha256: none
+summary: "Pass shippedIds explicitly across wiki-wave-recap/wiki.mjs (removing WeakMap cache and unused param), refine wiki-overlap missing-scope readiness hints, and register scripts/AGENTS.md in ai-coding-agent-skills parallel_companions (33/33 tests in both CWDs, Claude Opus 5.5 R1 approve)."
 ---
 
 # Change Brief: Explicit Shipped-ID Dedup, Overlap Scope Hint, and Companion Registry
