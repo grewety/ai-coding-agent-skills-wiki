@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: contained-review-spec-headroom-and-pr-watch-cleanup
 change_id: contained-review-spec-headroom-and-pr-watch-cleanup-01m9bah1wn1vhs53ffgd9hk38a
 github_issue: "#371"
-prs: []
+prs: ["#372"]
 lane: now
 status: active
-stage: implementing
-worktree_head: e36418839f3dbb4fc9ab115f59f6243a348aa0ad
-next_action: Driver implementing W30-B in isolated worktree
+stage: pr-checks
+worktree_head: e733082559e8c4a963a72eb094f84d72acec60f7
+next_action: Waiting for PR #372 CI and Aikido checks
 track: loop-improvement
 priority: 90
 depends_on: none
