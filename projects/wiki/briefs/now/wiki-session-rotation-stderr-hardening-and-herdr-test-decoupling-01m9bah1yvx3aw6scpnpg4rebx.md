@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-session-rotation-stderr-hardening-and-herdr-test-decoupling
 change_id: wiki-session-rotation-stderr-hardening-and-herdr-test-decoupling-01m9bah1yvx3aw6scpnpg4rebx
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver implementing W30-C in isolated worktree
 track: loop-improvement
 priority: 85
 depends_on: none
