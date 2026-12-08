@@ -4,9 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-mac2-win1-balance-and-review-runner-ergonomics
 change_id: ci-mac2-win1-balance-and-review-runner-ergonomics-01m9a1qs57t354zjc54tdbdm4z
-github_issue: null
-lane: next
-status: ready
+github_issue: 316
+lane: now
+status: active
+stage: implementing
+next_action: Driver W20-A executing in linked worktree
 track: loop-improvement
 priority: 95
 depends_on: none

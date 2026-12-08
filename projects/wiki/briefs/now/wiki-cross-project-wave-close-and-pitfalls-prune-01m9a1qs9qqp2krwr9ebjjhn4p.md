@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-cross-project-wave-close-and-pitfalls-prune
 change_id: wiki-cross-project-wave-close-and-pitfalls-prune-01m9a1qs9qqp2krwr9ebjjhn4p
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W20-C executing in linked worktree
 track: loop-improvement
 priority: 82
 depends_on: none

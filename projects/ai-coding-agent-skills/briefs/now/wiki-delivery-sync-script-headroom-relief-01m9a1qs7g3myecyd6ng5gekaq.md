@@ -4,9 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-script-headroom-relief
 change_id: wiki-delivery-sync-script-headroom-relief-01m9a1qs7g3myecyd6ng5gekaq
-github_issue: null
-lane: next
-status: ready
+github_issue: 315
+lane: now
+status: active
+stage: implementing
+next_action: Driver W20-B executing in linked worktree
 track: loop-improvement
 priority: 85
 depends_on: none
