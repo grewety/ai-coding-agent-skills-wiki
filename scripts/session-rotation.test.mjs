@@ -371,7 +371,7 @@ test("executeRotation polls until startup verifies or times out, and closes stal
   });
 });
 
-function runStartupPolls(adapter, readPane) {
+function runStartupPolls(adapter, readPane, splitResult = { status: 0, stdout: "new\n", stderr: "" }) {
   return withTempDir((dir) => {
     let elapsed = 0;
     const paneCommands = [];
@@ -388,7 +388,7 @@ function runStartupPolls(adapter, readPane) {
         case "create":
           return { status: 0, stdout: JSON.stringify({ result: { handle: "new" } }), stderr: "" };
         case "split":
-          return { status: 0, stdout: "new\n", stderr: "" };
+          return splitResult;
         case "read":
           return readPane(elapsed, options.timeoutMs, (ms) => { elapsed += ms; });
         case "list":
@@ -428,6 +428,20 @@ function runStartupPolls(adapter, readPane) {
   });
 }
 
+test("Herdr split failure handles Buffer and missing stderr without retiring panes", () => {
+  for (const [stderr, diagnostic] of [[Buffer.from("  split failed\n"), "split failed"], [undefined, ""]]) {
+    const { result, paneCommands } = runStartupPolls("herdr", () => assert.fail("Unexpected pane read"), {
+      status: 1,
+      stdout: "",
+      stderr,
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.safeToRetirePredecessor, false);
+    assert.equal(result.reason.trimEnd(), `Failed to open new visible Herdr pane: ${diagnostic}`.trimEnd());
+    assert.ok(paneCommands.every(([, action]) => !["list", "close"].includes(action)));
+  }
+});
+
 test("Herdr startup verification closes stale panes after a later active-turn read", () => {
   const { result, paneCommands } = runStartupPolls("herdr", (elapsed) => ({
     status: 0,
@@ -437,9 +451,10 @@ test("Herdr startup verification closes stale panes after a later active-turn re
   assert.equal(result.ok, true);
   assert.equal(result.safeToRetirePredecessor, true);
   assert.deepEqual(result.closedStaleHandles, ["stale"]);
-  assert.deepEqual(paneCommands.filter(([kind, action]) => kind === "pane" && ["read", "close"].includes(action)), [
+  assert.deepEqual(paneCommands.filter(([kind, action]) => kind === "pane" && ["read", "list", "close"].includes(action)), [
     ["pane", "read", "new"],
     ["pane", "read", "new"],
+    ["pane", "list", "--json"],
     ["pane", "close", "stale"],
   ]);
 });
@@ -467,13 +482,15 @@ for (const adapter of ["herdr", "orca"]) {
 }
 
 test("startup timeout reports normalized Buffer stderr", () => {
-  const { result } = runStartupPolls("herdr", () => ({
+  const { result, paneCommands } = runStartupPolls("herdr", () => ({
     status: 1,
     stdout: "Working",
     stderr: Buffer.from(" \n transport\t unavailable \r\n"),
   }));
   assert.equal(result.ok, false);
   assert.equal(result.safeToRetirePredecessor, false);
+  assert.deepEqual(result.closedStaleHandles, []);
+  assert.ok(paneCommands.every(([, action]) => !["list", "close"].includes(action)));
   assert.match(result.reason, /Last pane read stderr: transport unavailable$/);
 });
 

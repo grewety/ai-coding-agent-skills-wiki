@@ -48,6 +48,10 @@ const usage = `Usage:
   node scripts/session-rotation.mjs rotate [--project <name|all>] --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--verify-timeout-ms <ms>] [--dry-run] [--json]
 `;
 
+function normalizeStderr(stderr) {
+  return String(stderr ?? "").trim();
+}
+
 function defaultRunner(command, args, options = {}) {
   const res = spawnSync(command, args, {
     encoding: "utf8",
@@ -59,7 +63,7 @@ function defaultRunner(command, args, options = {}) {
   return {
     status: res.status ?? (res.error ? 1 : 0),
     stdout: res.stdout ?? "",
-    stderr: res.stderr ?? (res.error ? res.error.message : ""),
+    stderr: normalizeStderr(res.stderr ?? res.error?.message),
     error: res.error ?? null,
   };
 }
@@ -203,7 +207,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   const env = localGitEnv();
   const st = runner("git", ["-C", dir, "--no-optional-locks", "status", "--porcelain"], { env });
   if (st.status !== 0) {
-    throw new Error(`Failed to inspect ${label} Git status: ${st.stderr.trim() || "unknown error"}`);
+    throw new Error(`Failed to inspect ${label} Git status: ${normalizeStderr(st.stderr) || "unknown error"}`);
   }
   if (st.stdout.trim() !== "") {
     throw new Error(`${label} checkout is dirty; commit or clean before rotating.`);
@@ -211,7 +215,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   if (checkWorktrees) {
     const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"], { env });
     if (wt.status !== 0) {
-      throw new Error(`Failed to inspect ${label} worktrees: ${wt.stderr.trim() || "unknown error"}`);
+      throw new Error(`Failed to inspect ${label} worktrees: ${normalizeStderr(wt.stderr) || "unknown error"}`);
     }
     const count = wt.stdout.split(/\r?\n/).filter((line) => line.startsWith("worktree ")).length;
     if (count > 1) {
@@ -373,11 +377,11 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   ];
   const fullRes = runner(process.execPath, [...wavePlanBaseArgs, "--json"], { cwd: wikiRoot });
   if (fullRes.status !== 0) {
-    throw new Error(`wave-plan --emit-rotation failed: ${fullRes.stderr.trim() || fullRes.stdout.trim()}`);
+    throw new Error(`wave-plan --emit-rotation failed: ${normalizeStderr(fullRes.stderr) || fullRes.stdout.trim()}`);
   }
   const ptrRes = runner(process.execPath, [...wavePlanBaseArgs, "--pointer"], { cwd: wikiRoot });
   if (ptrRes.status !== 0) {
-    throw new Error(`wave-plan --emit-rotation --pointer failed: ${ptrRes.stderr.trim() || ptrRes.stdout.trim()}`);
+    throw new Error(`wave-plan --emit-rotation --pointer failed: ${normalizeStderr(ptrRes.stderr) || ptrRes.stdout.trim()}`);
   }
 
   const fullPayload = JSON.parse(fullRes.stdout);
@@ -420,7 +424,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       return {
         ok: false,
         safeToRetirePredecessor: false,
-        reason: `Failed to open new visible Orca pane: ${created.stderr.trim() || created.stdout.trim()}`,
+        reason: `Failed to open new visible Orca pane: ${normalizeStderr(created.stderr) || created.stdout.trim()}`,
       };
     }
     try {
@@ -446,7 +450,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       return {
         ok: false,
         safeToRetirePredecessor: false,
-        reason: `Failed to open new visible Herdr pane: ${splitRes.stderr.trim()}`,
+        reason: `Failed to open new visible Herdr pane: ${normalizeStderr(splitRes.stderr)}`,
       };
     }
     newHandle = splitRes.stdout.trim().split(/\s+/)[0];
@@ -456,7 +460,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
         ok: false,
         newHandle,
         safeToRetirePredecessor: false,
-        reason: `Failed to send launch command to Herdr pane ${newHandle}: ${sendRes.stderr.trim()}`,
+        reason: `Failed to send launch command to Herdr pane ${newHandle}: ${normalizeStderr(sendRes.stderr)}`,
       };
     }
     runner("herdr", ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot });
@@ -473,7 +477,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     const readRes = runner(adapter, readArgs, { cwd: wikiRoot, timeoutMs: Math.ceil(remainingMs) });
     remainingMs = verifyDeadline - now();
     if (readRes.status !== 0) {
-      const stderr = String(readRes.stderr ?? "").trim().replace(/\s+/g, " ");
+      const stderr = normalizeStderr(readRes.stderr).replace(/\s+/g, " ");
       if (stderr) lastReadStderr = stderr;
     }
     // Fail closed on reads that complete after the deadline, even if the screen looks active.
