@@ -10,7 +10,7 @@ status: ready
 track: loop-improvement
 priority: 95
 depends_on: none
-scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, scripts/validate-openspec-metadata.mjs, tests/ci-supply-chain.test.mjs, tests/openspec-metadata.test.mjs, tests/test-shard.test.mjs
+scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, scripts/validate-openspec-metadata.mjs, tests/agent-setup.test.mjs, tests/ci-supply-chain.test.mjs, tests/openspec-metadata.test.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling, openspec-integration
 updated: 2026-12-08
 ---
@@ -28,6 +28,10 @@ Eliminate wasteful 11-job native CI matrix runs on `push` to `main` for docs/Ope
 2. **Harden OpenSpec scenario bullet lint & shard weight completeness guard (`scripts/validate-openspec-metadata.mjs`, `tests/openspec-metadata.test.mjs`, `tests/test-shard.test.mjs`, `openspec-integration` delta):**
    - Close W29-A R1 Low #4 in `scripts/validate-openspec-metadata.mjs`: reject alternative list markers (`* WHEN`, `+ THEN`, `1. AND`), colon-suffixed keywords (`**WHEN**:`, `WHEN:`), and case-insensitive bare `when`/`then`/`and` scenario lines while still skipping fenced code blocks and immutable `openspec/changes/archive/`. Add regression tests in `tests/openspec-metadata.test.mjs` and document concisely in `openspec-integration` delta (`<= 33,800 B` projected).
    - Close W29-A R1 Low #2/#3 in `tests/test-shard.test.mjs`: add a clean inventory-coverage assertion confirming all current `tests/*.test.mjs` files remain calibrated in `scripts/shard-weights.json` (while preserving the unmeasured-file fallback test for synthetic new files) and give macOS model wall guard sensible headroom over the ~338s two-lane bound.
+3. **Fix `tests/agent-setup.test.mjs` Windows `EBUSY` -> `process.env.PATH` poisoning root cause (`tests/agent-setup.test.mjs`):**
+   - On Wave 29 post-merge `main` push run `48115258744` (`windows-latest (8/8)`, job `147650941485`), Test 36 (`setup previews exact bytes...`) hit `EBUSY` inside `t.after(() => removeFixture(root))`, which was registered BEFORE `t.after(() => { process.env.PATH = previousPath; })`. When `removeFixture` threw `EBUSY`, Node aborted subsequent `t.after` hooks, leaving `process.env.PATH` permanently poisoned to the deleted/locked temp dir — causing Test 38 (`Windows shim probe settles the descendant on timeout`) to fail all 4 attempts in `11–12 ms` (`shim entry was not witnessed`) because `observeWindowsShim` could no longer resolve `python` on `PATH`.
+   - Fix `fixture(t)` in `tests/agent-setup.test.mjs` so `process.env.PATH` is ALWAYS restored unconditionally BEFORE (and independently of, e.g. via `try { ... } finally { ... }` or restoring `PATH` first) `removeFixture(root)` so teardown errors can never leak poisoned `PATH` into later tests.
+   - Strengthen `removeFixture(root)` on Windows with an explicit bounded retry loop for transient `EBUSY`/`EPERM`/`ENOTEMPTY` (covering `~5s` stepped backoff) while still failing closed on persistent errors, and add a focused unit assertion verifying `PATH` restoration even on teardown error.
 
 ## Problem Statement
 
@@ -39,6 +43,7 @@ Observed in Wave 29:
 
 1. Extend `.github/workflows/ci.yml` `classify` fail-closed fast path to docs/OpenSpec-only `push` commits on `main` + `.github/AGENTS.md` + `tests/ci-supply-chain.test.mjs` + `native-test-scheduling` delta.
 2. Harden `scripts/validate-openspec-metadata.mjs` bullet lint + `tests/openspec-metadata.test.mjs` + `tests/test-shard.test.mjs` + `openspec-integration` delta (`<= 33,800 B`).
+3. Fix `tests/agent-setup.test.mjs` `fixture(t)` `PATH` restore ordering and Windows `EBUSY` teardown retry budget.
 
 ## Hard Invariants
 
