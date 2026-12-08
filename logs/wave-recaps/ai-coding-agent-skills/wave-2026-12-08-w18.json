@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w18",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w18-verification.json",
+    "sha256": "179435fa5cd65a99ebbd8abc8678b0d5ddadb6a3540b9085ebe11ab68966b981"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w18-friction.json",
+      "sha256": "438670b75060e136916d75cac6fc1d180922b864f67966eaf4e87e11037c5019"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 18 shipped 3 product PRs (#306 52e9c62e, #307 4a7f28e1, #308 27feb4db) + combined archive PR #309 (d5e911d6) in ~70m total (03:26Z-04:36Z). Publishing docs/OpenSpec-only PR #307 ahead of code PR #308 hit 13s fast-path CI and avoided a BEHIND rerun on #308. Measured on PR #308 under W18-A's new shard spread: macos-latest dropped from 9m24s to 4m04s (1/2) / 6m56s (2/2) and windows-latest (3/4) dropped from 9m44s to 5m17s, but windows-latest (4/4) jumped to 11m12s (14m41s on #306 rerun) while windows-latest (1/4) finished in 2m22s-3m06s. Combined archive-change.mjs ran in 38s and PR #309 settled in 22s CI + 31s Aikido.",
+    "preventable_roundtrips": "Zero Aikido SAST threads across all 4 PRs (#306-#309). PR #306 lost 14m41s rerunning windows-latest (4/4) due to a single transient Windows contention flake in tests/item55-finish-credits.test.mjs:179. W18-B R1 caught 1 medium (3 trimmed non-authority clauses in SKILL.md) + 2 low findings; its R1 fix spent ~7m re-running delivery-operations-wave-train.mjs unnecessarily. W18-C R1 caught 2 high + 18 medium normative-weakening regressions during spec compaction (restored cleanly in R2 with SHALL NOT/MUST NOT counts equal to origin/main).",
+    "token_efficiency": "Running Claude Opus 5.5 reviews in parallel with sibling Drivers (W18-A R1 75s/$0.83, W18-B R1 71s/$0.81 + R2 delta 20s/$0.36, W18-C R1 6m26s/$3.70 + R2 delta 54s/$0.85, archive closure 44s/$0.53) kept review latency off the critical path. Dogfooded pr-watch-snapshot.mjs --json cleanly on PR #309. Rotating cleanly at Wave 18 boundary into a fresh 0%-context visible Orca pane with waves_remaining: 7.",
+    "unexpected_footguns": "run-readonly-review.mjs --host-auth exited 1 on Windows at the Codex elevated sandbox probe (not provisioned on this host); dry-run prompt generation + claude -p --permission-mode plan with before/after worktree HEAD/clean checks succeeded 6/6 times. In projects/wiki, wave-plan --readiness-lint emitted a false warning 'missing scope openspec/specs/none' for scope_specs: none, and session-rotation.mjs rotate currently takes a single --project instead of evaluating all delivery-wiki projects.",
+    "headroom_pressure": "All 4 100%-capped spec_bytes alerts CLEARED (0/4 remaining: openspec-integration 37,985 B, release-train-supervision 37,878 B, contained-independent-review 37,966 B, delivery-wiki 37,951 B). Top remaining alerts are openspec-delivery scripts (delivery-cli.mjs 54,233/55,000 B 99%, protected-finish.mjs 54,347/55,000 B 99%, finish-readiness.mjs 50,128/55,000 B 91%, package 49/50 files) and wiki-delivery-sync scripts (93%-96%). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 pruning needed).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 4 PRs (#306-#309), 2 R1 review remediations, 1 CI flake rerun, local skill sync, and Wave 18 closeout.",
+    "plan_overhaul_actions": "Overhauled Wave 19 backlog across ALL delivery-wiki projects (ai-coding-agent-skills + wiki) into 3 disjoint priority-ordered parallel briefs: (1) ai-coding-agent-skills/ci-win4-balance-and-item55-flake-fix (priority 92: rebalance Windows 4/4->1/4 to <=6m, fix item55-finish-credits.test.mjs flake, refine check-candidate.mjs:400 diagnostic), (2) wiki/wiki-readiness-scope-paths-existence-check (priority 88: fix scope_specs: none false warning, check concrete scope_paths existence, and add cross-project --project all support to wave-plan --emit-rotation and session-rotation.mjs), and (3) ai-coding-agent-skills/openspec-delivery-script-headroom-relief (priority 78: relieve 99%-capped openspec-delivery scripts below 48 KB with 0 new files)."
+  }
+}

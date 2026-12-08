@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: mechanical-companions-and-spec-headroom-relief
 change_id: mechanical-companions-and-spec-headroom-relief-01m99re0sezbdm97jpjv2w1vr5
 github_issue: 305
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
 next_action: Driver W18-C syncing AGENTS.md companions and compacting capped specs
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: AGENTS.md, openspec/specs/openspec-integration/spec.md, openspec/specs/release-train-supervision/spec.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-wiki/spec.md
 scope_specs: openspec-integration, release-train-supervision, contained-independent-review, delivery-wiki
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: d5e911d6a4e3ca24cd1ff3f16fc2d15edc5eb257
+receipt_sha256: none
+prs: "306, 307, 308, 309"
+summary: "Wave 18 shipped Windows/macOS CI shard spread + review/preflight polish (#306), wiki mechanical companions + 100%-capped spec headroom relief (#307), default Supervisor rotation pane cleanup + pr-watch retry + fast-gate policy (#308), and combined archive (#309)"
 ---
 
 # Change Brief: Wiki Mechanical Companions Sync and Spec Headroom Relief

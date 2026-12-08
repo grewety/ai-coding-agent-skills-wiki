@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: supervisor-rotation-pane-cleanup-and-pr-watch-hardening
 change_id: supervisor-rotation-pane-cleanup-and-pr-watch-hardening-01m99txgk2efqcccvqn63xfw8r
 github_issue: 304
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
 next_action: Driver W18-B implementing pane cleanup, pr-watch retry, and fast-gate policy
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, skills/delivery-operations/release-train-supervisor/references/orca.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/SKILL.md, tests/pr-watch-snapshot.test.mjs
 scope_specs: pr-watch-snapshot, path-containment-and-self-improvement
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: d5e911d6a4e3ca24cd1ff3f16fc2d15edc5eb257
+receipt_sha256: none
+prs: "306, 307, 308, 309"
+summary: "Wave 18 shipped Windows/macOS CI shard spread + review/preflight polish (#306), wiki mechanical companions + 100%-capped spec headroom relief (#307), default Supervisor rotation pane cleanup + pr-watch retry + fast-gate policy (#308), and combined archive (#309)"
 ---
 
 # Change Brief: Supervisor Rotation Pane Cleanup, PR-Watch Retry, and Driver Fast-Gate Policy

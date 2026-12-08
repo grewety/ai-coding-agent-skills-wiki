@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: ci-macos-windows-shard-spread-and-review-runner-polish
 change_id: ci-macos-windows-shard-spread-and-review-runner-polish-01m99re0qe125kctf76ah6rxph
 github_issue: 303
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
 next_action: Driver W18-A implementing CI shard spread and review/preflight polish
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/run-readonly-review.mjs, scripts/check-candidate.mjs, tests/test-shard.test.mjs, tests/run-readonly-review.test.mjs, tests/check-candidate.test.mjs
 scope_specs: native-test-scheduling, worktree-readonly-review, delivery-preflight-automation
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: d5e911d6a4e3ca24cd1ff3f16fc2d15edc5eb257
+receipt_sha256: none
+prs: "306, 307, 308, 309"
+summary: "Wave 18 shipped Windows/macOS CI shard spread + review/preflight polish (#306), wiki mechanical companions + 100%-capped spec headroom relief (#307), default Supervisor rotation pane cleanup + pr-watch retry + fast-gate policy (#308), and combined archive (#309)"
 ---
 
 # Change Brief: macOS/Windows CI Shard Spread and Review/Preflight Runner Polish

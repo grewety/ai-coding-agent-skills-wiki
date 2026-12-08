@@ -1,5 +1,5 @@
 ---
-title: Change Brief — Readiness Lint Scope Paths Existence Verification
+title: Change Brief — Cross-Project Wave Planning, Rotation, and Scope-Path Readiness Lint
 type: brief
 project: wiki
 slug: wiki-readiness-scope-paths-existence-check
@@ -8,39 +8,51 @@ github_issue: null
 lane: next
 status: ready
 track: loop-improvement
-priority: 70
+priority: 88
 depends_on: none
-scope_paths: scripts/wiki-wave.mjs, scripts/wiki-check.mjs, tests/wiki-wave.test.mjs
+scope_paths: scripts/wiki-wave.mjs, scripts/wiki-check.mjs, scripts/session-rotation.mjs, scripts/wiki.test.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-08
 ---
 
-# Change Brief: Readiness Lint Scope Paths Existence Verification
+# Change Brief: Cross-Project Wave Planning, Rotation, and Scope-Path Readiness Lint
 
 ## Goal
 
-Catch stale or misnamed `scope_paths` in `briefs/next/` automatically during `node scripts/wiki.mjs wave-plan --readiness-lint` before any Wave-Train dispatches a Driver.
+Upgrade the delivery-wiki control plane so Wave-Train planning and rotation consider **all projects within the delivery-wiki** by default and catch stale `scope_paths` before Driver dispatch:
+1. Extend `wave-plan --readiness-lint` in `scripts/wiki-wave.mjs` to check concrete `scope_paths` existence against each brief's target checkout (`_meta/local.md` `repository_root` for product repos, `$WIKI_ROOT` for `project: wiki`) and stop emitting false `missing scope openspec/specs/none` warnings when `scope_specs: none`.
+2. Support **cross-project Wave-Train rotation** (`--project all` or omitted `--project` in `wave-plan --emit-rotation` and `scripts/session-rotation.mjs rotate`) so successor Wave-Train Supervisors automatically evaluate, rank, and schedule eligible `briefs/next/` across **every** registered project in `projects/*` (e.g., both `ai-coding-agent-skills` and `wiki`) instead of locking rotation to a single project.
 
 ## Problem Statement
 
-During Wave 17 startup, pre-minted brief `aikido-clean-path-helper-and-zero-confirm-policy-01m993akd76eeyvw9qy8rctvvy` listed `skills/autonomous-ai-agents/autonomous-implementation-review/scripts/record-io.mjs` and `skills/software-development/openspec-delivery/scripts/record-io.mjs` instead of the actual two byte-identical `record-io.mjs` copies (`release-train-supervisor` and `wiki-delivery-sync`). Because `wave-plan --readiness-lint` only checked `scope_specs` existence, those non-existent `scope_paths` went undetected until manual Supervisor pre-dispatch inspection.
+Observed across Waves 17–18:
+- Wave 17 brief `aikido-clean-path-helper-and-zero-confirm-policy-01m993akd76eeyvw9qy8rctvvy` had stale `scope_paths` undetected by `--readiness-lint`.
+- Wave 18 `wave-plan --readiness-lint` emitted a false readiness warning `has missing scope openspec/specs/none` for `wiki` briefs declaring `scope_specs: none`, and checked `projects/wiki` `scope_paths` against the wrong path or missing test filename.
+- Operator explicitly directed that **all projects within the delivery-wiki** must be considered when planning the next wave, whereas `scripts/session-rotation.mjs rotate` currently requires a single `--project <name>`.
 
 ## Scope
 
-1. Extend `wave-plan --readiness-lint` in `scripts/wiki-wave.mjs` to check each concrete file entry in a `briefs/next/` brief's `scope_paths` against the target repository checkout (`_meta/local.md` `repository_root`):
-   - Report missing parent directories or missing modified-file paths as clear readiness warnings (distinguishing new-file additions such as `tests/<new>.test.mjs` or `references/<new>.md` whose parent directory exists from stale paths pointing into the wrong skill directory or non-existent parent).
-2. Add unit tests in `tests/wiki-wave.test.mjs` verifying both detection of stale `scope_paths` and clean pass for valid existing files and new files inside existing directories.
+1. **Readiness lint fixes & `scope_paths` existence check (`scripts/wiki-wave.mjs`, `scripts/wiki-check.mjs`):**
+   - Treat `scope_specs: none` (case-insensitive) as an empty spec list in `wave-plan --readiness-lint` (zero false `openspec/specs/none` warnings).
+   - Check each concrete entry in `scope_paths` against the brief's repository root (`_meta/local.md` `repository_root` for product projects; wiki checkout root for `project: wiki`), flagging missing parent directories or mislocated modified paths while allowing legitimate new files whose parent directory exists.
+2. **Cross-project Wave-Train planning & rotation (`scripts/wiki-wave.mjs`, `scripts/session-rotation.mjs`):**
+   - In `scripts/wiki-wave.mjs` (`wave-plan` without `--project` or with `--project all`), stop excluding higher/sibling-priority briefs from other projects with `different_projects`: check `overlap-check` **per-project** (since distinct projects live in distinct Git repositories and never collide with each other) while selecting up to `--max-drivers` total disjoint briefs ranked by priority across **all** delivery-wiki projects!
+   - Allow `wave-plan --emit-rotation` and `scripts/session-rotation.mjs rotate` to accept `--project all` (or omitted `--project`) so the emitted `handover.md` and `rotation-prompt.md` evaluate all projects under `projects/*` (e.g. `ai-coding-agent-skills` AND `wiki`).
+   - Preserve full backward compatibility when `--project <single-name>` is passed explicitly.
+3. **Unit tests (`scripts/wiki.test.mjs`, `scripts/session-rotation.test.mjs`):**
+   - Cover `scope_specs: none` suppression, stale `scope_paths` detection, valid new-file tolerance, and cross-project (`--project all` / omitted `--project`) `wave-plan --emit-rotation` + `session-rotation.mjs rotate --dry-run`.
 
 ## Hard Invariants
 
-- Strictly read-only against target repositories.
-- Zero false blocks on legitimate newly added files whose parent directory exists.
-- `node scripts/wiki-check.mjs --strict` and full wiki test suite pass cleanly.
+- Strictly read-only against target product repositories during `wave-plan --readiness-lint`.
+- Zero breaking changes for existing single-project `--project <name>` callers.
+- `node scripts/wiki-check.mjs --strict` and full wiki test suite (`node --test scripts/*.test.mjs`) pass cleanly.
 
 ## Non-Goals
 
-- Modifying target product repositories or blocking wave planning on advisory readiness hints.
+- Modifying target product repositories (`ai-coding-agent-skills`).
 
 ## Done Looks Like
 
-- `node scripts/wiki.mjs wave-plan --project <name> --readiness-lint --json` flags stale `scope_paths` referencing non-existent directories or mislocated existing filenames before dispatch, backed by unit tests.
+- `node scripts/wiki.mjs wave-plan --readiness-lint --json` (across all projects) returns 0 false `openspec/specs/none` warnings and accurately flags missing `scope_paths` roots.
+- `node scripts/session-rotation.mjs rotate --project all ...` generates a cross-project handover and rotation prompt considering all delivery-wiki projects cleanly.
