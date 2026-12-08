@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-overlap-git-degradation-diagnostic-and-recap-dedup-test
 change_id: wiki-overlap-git-degradation-diagnostic-and-recap-dedup-test-01m9ana11chybk2ssantwy8mce
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W25-C implementing & verifying locally
 track: loop-improvement
 priority: 80
 depends_on: none

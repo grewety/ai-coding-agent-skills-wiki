@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-measured-shard-calibration-and-windows-flake-closure
 change_id: ci-measured-shard-calibration-and-windows-flake-closure-01m9ana0whryh8aax38wwz3gaa
-github_issue: null
-lane: next
-status: ready
+github_issue: 340
+lane: now
+status: active
+stage: implementing
+next_action: Driver W25-A implementing & verifying locally
+worktree_head: 69fbd7ecd1f7155a5bb438bf4e4b28c31d8521fe
 track: loop-improvement
 priority: 96
 depends_on: none

@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-script-headroom-and-integration-spec-trim
 change_id: openspec-delivery-script-headroom-and-integration-spec-trim-01m9ana0yspts0smbwh0snz4dv
-github_issue: null
-lane: next
-status: ready
+github_issue: 341
+lane: now
+status: active
+stage: implementing
+next_action: Driver W25-B implementing & verifying locally
+worktree_head: 69fbd7ecd1f7155a5bb438bf4e4b28c31d8521fe
 track: loop-improvement
 priority: 90
 depends_on: none
