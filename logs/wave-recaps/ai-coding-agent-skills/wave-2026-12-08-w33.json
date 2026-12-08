@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w33",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w33-verification.json",
+    "sha256": "c85957f2e44991f8cec89ee845d14dea667807cd328357cc66815345e59746af"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w33-friction.json",
+      "sha256": "2170e53bf650ed9ae92915ff65432ef7f767886758ab22ffd33874d029dc8f8b"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 33 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive PR #389 (77ca978), 4-profile local skill sync, Publish skills (48187039089, build 2m28s + deploy 11s), and 181/181 live GitHub Pages byte parity (3.20s) in ~38m total wall time (22:54Z-23:33Z) with 0 CI failures, 0 Aikido threads, and 4/4 first-try Claude Opus 5.5 R1 approvals (33s, ~40s, 43s, ~35s; 0 findings on archive). Key verified speed win: W33-A (#385, PR #388, e54bee5) cut max Windows 8-shard CI wall time from 5m27s to 4m17s (-1m10s / -21%, range 2m06s-4m17s on run 48184662393). New #1 CI critical-path target for Wave 34: macOS 2-shard now dominates native CI at 7m24s-8m43s (PR #387) and 8m00s-8m14s (PR #388, 14s skew = saturated 2-shard) while Ubuntu is 3m13s and Windows is 4m17s max. Expanding macOS from 2 shards to 4 shards plus fixture-sharding delivery-operations-supervisor.test.mjs (249.3s) and delivery-operations-briefs.test.mjs (232.3s) targets cutting full native CI wall time in half (~8m30s -> ~3m45s).",
+    "preventable_roundtrips": "Zero PR-CI roundtrips, zero review-fix cycles, and zero wasted stale-base CI runs across all 4 PRs/commits (W33-C 710d1eb, W33-B PR #387 d21a8c4, W33-A PR #388 e54bee5, Archive PR #389 77ca978). Holding W33-A push until PR #387 merged saved a throwaway 12-runner stale-base CI run with zero wall-time penalty. One minor 25s local timings-extraction retry occurred because tests/test-shards.mjs prints space-delimited TEST_SHARD_TIMINGS_MS <json> and gh api .../logs warns on terminal escapes (resolved cleanly with parallel gh run view --job <id> --log).",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 32 Supervisor pane term_8a2606b8 on startup, closed all 3 Driver panes immediately upon Claude R1 approval, used check-candidate.mjs --out and multi-change archive-change.mjs directly, and reached wave close at 212 transcript lines (384 KB, compacted: false). Rotating cleanly to a fresh 0%-context Wave 34 Supervisor in a new visible Orca pane with waves_remaining: 4 and monotonic deadline 2026-12-09T09:07:00.000Z.",
+    "unexpected_footguns": "Two minor local quirks and 6 small Claude R1 low advisories surfaced: (1) opengrep-cli was absent from default PATH/.cache probe path during W33-B local preflight (Aikido check code passed in 35s and script_sast_sinks passed locally in ~88ms); (2) tests/test-shards.mjs logs TEST_SHARD_TIMINGS_MS with a space separator rather than '='; (3) Claude R1 advisories across W33-A/B/C (worktree-lifecycle.mjs strict parseArgs before --help, missing non-ancestor baseSha test, missing default 100 MiB reader-spy test, and session-rotation.mjs Herdr split stderr-only fallback + wave-plan no-artifact / checkBoundProductRepos tests) are all cleanly scheduled for Wave 34.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 77ca978! All 22 OpenSpec specs sit <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, ci-supply-chain 15,350 B, native-test-scheduling 14,593 B, worktree-readonly-review 11,462 B. All 9 skill packages remain under limits (openspec-delivery 44/50 files, autonomous-implementation-review 42/50 files, release-train-supervisor 5,933/6,500 SKILL.md chars). runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 4/4 first-try Claude Opus 5.5 R1 approvals including 0-finding archive, 0 CI retries, 0 Aikido threads, 0-conflict rebase, 55s combined archive PR #389, 4-profile local skill sync, Publish skills, 3.20s 181/181 live Pages parity, and wiki closeout).",
+    "plan_overhaul_actions": "Overhauled Wave 34 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & critical-path wins first): (1) ai-coding-agent-skills (priority 98: expand macOS CI from 2 shards to 4 shards across ci.yml, test-shard.mjs, check-candidate.mjs, and tests, plus fixture-shard delivery-operations-supervisor.test.mjs and delivery-operations-briefs.test.mjs in tests/test-shards.mjs to halve native CI wall time from ~8m30s to ~3m45s), (2) ai-coding-agent-skills (priority 88, 100% file/spec disjoint: close all 3 actionable W33-A/B Claude R1 low advisories in worktree-lifecycle.mjs early --help guard, run-readonly-review.test.mjs non-ancestor baseSha test, and pages-parity.test.mjs default 100 MiB reader-spy test), and (3) wiki (priority 85: close all 3 actionable W33-C Claude R1 low advisories in session-rotation.mjs Herdr split stderr/stdout fallback and session-rotation.test.mjs no-artifact-written & checkBoundProductRepos unit tests)."
+  }
+}

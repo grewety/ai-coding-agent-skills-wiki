@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-windows-shard-rebalance-and-review-cli-hardening
 change_id: ci-windows-shard-rebalance-and-review-cli-hardening-01m9bxsa3f00ce9pqfx0xjyepp
 github_issue: 385
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: 388
+prs: "387, 388, 389"
 worktree_head: 028c7449a3d8164dbfcff32a00396d538fa078ad
 next_action: Watching PR #388 checks (verify + Aikido) on rebased head 028c744
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, scripts/run-readonly-review.mjs, scripts/worktree-lifecycle.mjs, tests/test-shard.test.mjs, tests/run-readonly-review.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: native-test-scheduling, worktree-readonly-review
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 77ca978cff1a0d606e2e3f1badb8d932f13ada63
+receipt_sha256: none
+summary: "Wave 33 shipped Windows 8-shard rebalance (-1m10s max shard, 5m27s->4m17s) + pinned baseSha in run-readonly-review + worktree-lifecycle --help (#385, PR #388, e54bee5), lightweight pages-parity oversized fixture + Archive R1 spec wording polish (#386, PR #387, d21a8c4), combined OpenSpec archive (PR #389, 77ca978, 0 findings), and wiki session-rotation preflight return contract + edge tests (710d1eb)"
 ---
 
 # Change Brief: Windows Shard Rebalance and Review/Worktree CLI Hardening

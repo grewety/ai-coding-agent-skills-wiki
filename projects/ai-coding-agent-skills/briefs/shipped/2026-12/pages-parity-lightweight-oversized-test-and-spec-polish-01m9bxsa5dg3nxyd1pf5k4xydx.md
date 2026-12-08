@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: pages-parity-lightweight-oversized-test-and-spec-polish
 change_id: pages-parity-lightweight-oversized-test-and-spec-polish-01m9bxsa5dg3nxyd1pf5k4xydx
 github_issue: 386
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: merged
-prs: 387
+prs: "387, 388, 389"
 worktree_head: d21a8c4f1b884dd0b620d68c8f10fb0cd5cee658
 next_action: Merged to main (d21a8c4); awaiting PR #388 merge for combined OpenSpec archive
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/verify-pages-parity.mjs, tests/pages-parity.test.mjs, openspec/specs/ci-supply-chain, openspec/specs/delivery-wiki, openspec/specs/openspec-integration
 scope_specs: ci-supply-chain, delivery-wiki, openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 77ca978cff1a0d606e2e3f1badb8d932f13ada63
+receipt_sha256: none
+summary: "Wave 33 shipped Windows 8-shard rebalance (-1m10s max shard, 5m27s->4m17s) + pinned baseSha in run-readonly-review + worktree-lifecycle --help (#385, PR #388, e54bee5), lightweight pages-parity oversized fixture + Archive R1 spec wording polish (#386, PR #387, d21a8c4), combined OpenSpec archive (PR #389, 77ca978, 0 findings), and wiki session-rotation preflight return contract + edge tests (710d1eb)"
 ---
 
 # Change Brief: Pages Parity Lightweight Oversized Test and Spec Polish

@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-session-rotation-preflight-contract-and-edge-tests
 change_id: wiki-session-rotation-preflight-contract-and-edge-tests-01m9bxsa7dv7t0y1yr745tfpze
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Implementing checkCleanGitRepo fail-closed return contract and wave-plan/Herdr edge tests
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 710d1ebbb51462503708c2776bbdbcbec6de7645
+receipt_sha256: none
+summary: "Wave 33 shipped Windows 8-shard rebalance (-1m10s max shard, 5m27s->4m17s) + pinned baseSha in run-readonly-review + worktree-lifecycle --help (#385, PR #388, e54bee5), lightweight pages-parity oversized fixture + Archive R1 spec wording polish (#386, PR #387, d21a8c4), combined OpenSpec archive (PR #389, 77ca978, 0 findings), and wiki session-rotation preflight return contract + edge tests (710d1eb)"
 ---
 
 # Change Brief: Session-Rotation Preflight Contract and Wave-Plan Edge Tests
