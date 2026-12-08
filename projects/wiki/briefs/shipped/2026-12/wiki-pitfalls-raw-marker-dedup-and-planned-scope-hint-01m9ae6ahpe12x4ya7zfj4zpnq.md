@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-pitfalls-raw-marker-dedup-and-planned-scope-hint
 change_id: wiki-pitfalls-raw-marker-dedup-and-planned-scope-hint-01m9ae6ahpe12x4ya7zfj4zpnq
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver implementing W23-C (wiki scripts + tests)
 worktree_head: 36646e8d814562bdcc4a4fcff6c30ed0c909618b
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/wiki-overlap.mjs, scripts/wiki-wave-recap.mjs, scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 45c617a
+receipt_sha256: none
+summary: "Test raw list-marker boundaries outside code fences, deduplicate shippedPitfallIds warnings across audit and prune, and clarify missing-scope readiness warnings (32/32 tests, Claude Opus 5.5 R1 approve)."
 ---
 
 # Change Brief: Wiki Pitfalls Raw-Marker Boundary, Shipped Lookup Dedup, and Planned-Scope Hint
