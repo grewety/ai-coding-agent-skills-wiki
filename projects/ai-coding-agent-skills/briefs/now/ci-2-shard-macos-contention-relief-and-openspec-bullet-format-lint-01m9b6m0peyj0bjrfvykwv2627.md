@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-2-shard-macos-contention-relief-and-openspec-bullet-format-lint
 change_id: ci-2-shard-macos-contention-relief-and-openspec-bullet-format-lint-01m9b6m0peyj0bjrfvykwv2627
-github_issue: null
-lane: next
-status: ready
+github_issue: 365
+lane: now
+status: active
+stage: implementing
+worktree_head: 2bfdefd147693567849f7d07843d49ed875d30ae
+next_action: Driver W29-A implementing 2-shard macOS CI contention relief and OpenSpec bare WHEN/THEN/AND bullet-format lint (#365)
 track: loop-improvement
 priority: 95
 depends_on: none

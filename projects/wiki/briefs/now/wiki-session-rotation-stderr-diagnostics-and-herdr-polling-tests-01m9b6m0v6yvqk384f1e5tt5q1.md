@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-session-rotation-stderr-diagnostics-and-herdr-polling-tests
 change_id: wiki-session-rotation-stderr-diagnostics-and-herdr-polling-tests-01m9b6m0v6yvqk384f1e5tt5q1
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+worktree_head: 88c4b920ebf915a32ec61556656395d6b364a6ae
+next_action: Driver W29-C implementing session-rotation timeout stderr diagnostics, Herdr polling/timeout tests, and post-deadline discard coverage
 track: loop-improvement
 priority: 85
 depends_on: none
