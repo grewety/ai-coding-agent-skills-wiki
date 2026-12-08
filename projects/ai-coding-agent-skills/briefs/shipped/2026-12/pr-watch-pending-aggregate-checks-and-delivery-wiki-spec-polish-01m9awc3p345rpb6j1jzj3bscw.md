@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: pr-watch-pending-aggregate-checks-and-delivery-wiki-spec-polish
 change_id: pr-watch-pending-aggregate-checks-and-delivery-wiki-spec-polish-01m9awc3p345rpb6j1jzj3bscw
 github_issue: "#351"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: cb22df8d27b939bc3cd43af39a57f68759a3aca6
 next_action: Driver W27-B implementing OpenSpec change and targeted gates in isolated worktree
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/delivery-operations/release-train-supervisor, tests/pr-watch.test.mjs, tests/pr-watch-snapshot.test.mjs
 scope_specs: delivery-wiki, openspec-protected-finish
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 4db08afe88b0dc3494569b0709cbb8bdd93e67f2
+receipt_sha256: none
+prs: "352, 353, 359"
+summary: "Wave 27 shipped CWD-independent check-candidate + win32 shard rebalance + fast Driver gate rule (#352, 45a61e3), pr-watch pending aggregate-check support + delivery-wiki spec polish (#353, 73f8e3c), combined OpenSpec archive (#359, 4db08af), and wiki ASCII unknown-status hints + byte-exact recap idempotency + companions (0d733ac)"
 ---
 
 # Change Brief: PR-Watch Pending Aggregate Check Support and Delivery-Wiki Spec Polish

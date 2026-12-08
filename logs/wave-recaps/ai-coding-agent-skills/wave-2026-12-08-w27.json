@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w27",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w27-verification.json",
+    "sha256": "884f7fc4cc62d0ad567b2617428b2b3719b211b265b308952a9e5b57a8af274d"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w27-friction.json",
+      "sha256": "dd4ad00a416b31dad5942355b9fb6727b7c5dce82f47aa42a0c2b5aa3a1d733f"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 27 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive in ~64m total wall time (13:22Z-14:26Z) with 0 human interruptions and 4/4 first-round Claude Opus 5.5 approves: W27-C wiki (0d733ac / a3f52b3, 4m33s Driver + 1m52s Claude R1 approve + 1m44s dual-CWD verify & ship), W27-A (#350, PR #352, 45a61e3, 6m29s Driver + 1m01s Claude R1 approve + 13m29s CI), W27-B (#351, PR #353, 73f8e3c, 8m55s Driver + 1m00s Claude R1 approve + 0-conflict rebase + 21s post-rebase verify + 35m CI due to two 15m GitHub Actions macos-latest arm64 capacity timeouts + 1 Windows agent-setup flake rerun), and combined archive PR #359 (4db08af, 32s Claude closure approve + 54s CI + Publish skills verified). Huge Driver speed win: enforcing targeted local Driver gates slashed Driver execution time by 70-78% (W27-A 6m29s vs W26-A 29m07s; W27-B 8m55s vs W26-B 32m42s). New critical path is hosted CI (~48m of 64m): live TEST_SHARD_TIMINGS_MS across PR #352/#353 show 4/6 Windows shards at 5m13s-6m23s (~2,600s total Windows work across 6 shards) and macos (1/3) at 5m03s-5m23s; expanding Windows to 8 shards and rebalancing win32/darwin weights in Wave 28 targets <4m30s across all shards.",
+    "preventable_roundtrips": "Three concrete roundtrips were identified and mapped directly to Wave 28 briefs: (1) live dogfooding of pr-watch-snapshot.mjs on PR #353 caught a misclassification where a verified steps: [] macOS runner-acquisition outage caused aggregate verify to fail and be reported as REAL_CI_FAILURE instead of RUNNER_OUTAGE_RERUNNABLE; (2) tests/agent-setup.test.mjs flaked on PR #353 windows (3/6) with teardown EBUSY on rmdir + 230ms immediate Windows shim probe exit before passing on rerun; (3) scripts/session-rotation.mjs read the newly spawned Orca pane once immediately (~200ms) without polling for agent boot, causing premature rotate failure during Wave 26 close. Zero rebase conflicts on W27-B and zero check:candidate CWD errors (W27-A's import.meta.url default root passed from external wiki CWD on first try).",
+    "token_efficiency": "Started from a clean 0%-context visible Orca rotation, closed retired Wave 26 Supervisor pane term_d096cbbd on startup, achieved 4/4 first-round Claude Opus 5.5 approves with zero R2 re-reviews (1m52s, 1m01s, 1m00s, 32s), and closed all 3 Driver panes immediately upon approval. Rotating cleanly to a fresh 0%-context Wave 28 Supervisor pane with monotonic bounds (waves_remaining 3 -> 2, deadline 2026-12-09T06:06:00.000Z).",
+    "unexpected_footguns": "Four concrete footguns surfaced: (1) GitHub Actions macOS arm64 runner capacity caused two consecutive 15m acquisition timeouts (steps: []) on PR #353; (2) pr-watch-snapshot.mjs reported aggregate verify failure from that steps: [] outage as REAL_CI_FAILURE; (3) tests/agent-setup.test.mjs hit transient Windows EBUSY teardown and 230ms cold-launch shim exit on PR #353; (4) scripts/session-rotation.mjs lacked bounded startup-verification polling after orca terminal create. All four (plus W27-A/B/C R1 wording advisories) are captured in Wave 28 briefs.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide (all skill .mjs <= 41,959 B; all specs <= 34,432 B). However, two OpenSpec specs sit right against the 34,000 B soft ceiling: openspec/specs/delivery-wiki/spec.md at 33,997 B (only 3 B free) and openspec/specs/openspec-integration/spec.md at 33,988 B (only 12 B free). Wave 28-A and Wave 28-B compact both specs down to <= 33,000 B (>= 1,000 B headroom). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 0-conflict rebase, verified steps: [] runner-outage reruns, combined archive PR #359, local skill sync across all profiles, Publish skills verification, and wiki closeout). Zero Aikido SAST findings across PRs #352, #353, and #359.",
+    "plan_overhaul_actions": "Overhauled Wave 28 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & unblocking first): (1) ai-coding-agent-skills/ci-8-shard-windows-rebalance-agent-setup-resilience-and-spec-headroom-01m9b0vr28bhhsceepnhtr4x3r (priority 95: 8-shard Windows CI + Wave 27 win32/darwin rebalance, agent-setup.test.mjs Windows EBUSY/cold-launch hardening, and openspec-integration compaction <= 33,000 B + W27-A R1 lows), (2) ai-coding-agent-skills/pr-watch-snapshot-aggregate-runner-outage-and-delivery-wiki-headroom-01m9b0vr4bbj5xpbftsbgtzfrz (priority 90: pr-watch-snapshot aggregate verify runner-outage classification + delivery-wiki compaction <= 33,000 B + release-train-supervisor 1.11.3 / delivery-operations 1.16.5), and (3) wiki/wiki-session-rotation-verify-polling-and-playbook-trigger-polish-01m9b0vr6v7tahr4bgmd21efsz (priority 80: session-rotation bounded startup-verify polling + PROJECT.md Collision Trigger polish)."
+  }
+}

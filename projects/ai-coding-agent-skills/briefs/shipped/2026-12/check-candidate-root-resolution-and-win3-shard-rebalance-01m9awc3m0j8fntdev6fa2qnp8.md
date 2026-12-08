@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: check-candidate-root-resolution-and-win3-shard-rebalance
 change_id: check-candidate-root-resolution-and-win3-shard-rebalance-01m9awc3m0j8fntdev6fa2qnp8
 github_issue: "#350"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: cb22df8d27b939bc3cd43af39a57f68759a3aca6
 next_action: Driver W27-A implementing OpenSpec change and targeted gates in isolated worktree
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling, openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 4db08afe88b0dc3494569b0709cbb8bdd93e67f2
+receipt_sha256: none
+prs: "352, 353, 359"
+summary: "Wave 27 shipped CWD-independent check-candidate + win32 shard rebalance + fast Driver gate rule (#352, 45a61e3), pr-watch pending aggregate-check support + delivery-wiki spec polish (#353, 73f8e3c), combined OpenSpec archive (#359, 4db08af), and wiki ASCII unknown-status hints + byte-exact recap idempotency + companions (0d733ac)"
 ---
 
 # Change Brief: Check-Candidate Root Resolution, Win3 Shard Rebalance, and Fast Driver Gates
