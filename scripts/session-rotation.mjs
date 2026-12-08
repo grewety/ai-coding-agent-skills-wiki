@@ -461,7 +461,10 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     const splitRes = runner("herdr", ["pane", "split", "--cwd", wikiRoot], { cwd: wikiRoot });
     const splitOutput = normalizeOutput(splitRes.stdout);
     if (splitRes.status !== 0 || !splitOutput) {
-      return rotationFailure(`Failed to open new visible Herdr pane: ${normalizeOutput(splitRes.stderr)}`);
+      const diagnostic = normalizeOutput(splitRes.stderr) || splitOutput;
+      return rotationFailure(diagnostic
+        ? `Failed to open new visible Herdr pane: ${diagnostic}`
+        : "Failed to open new visible Herdr pane");
     }
     newHandle = splitOutput.split(/\s+/)[0];
     const sendRes = runner("herdr", ["pane", "send-text", newHandle, launch.commandString], { cwd: wikiRoot });

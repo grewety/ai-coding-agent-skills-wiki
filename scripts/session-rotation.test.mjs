@@ -437,18 +437,21 @@ function runStartupPolls(adapter, readPane, splitResult = { status: 0, stdout: "
 }
 
 for (const [label, stdout, stderr, diagnostic] of [
-  ["Buffer stderr", "", Buffer.from("  split failed\n"), "split failed"],
+  ["stdout only", "  stdout detail\n", undefined, ": stdout detail"],
+  ["Buffer stdout", Buffer.from("  stdout detail\r\n"), Buffer.alloc(0), ": stdout detail"],
+  ["Buffer stdout and stderr", Buffer.from("stdout detail"), Buffer.from("  stderr detail\r\n"), ": stderr detail"],
+  ["empty stdout and stderr", "", "", ""],
   ["missing stdout and stderr", undefined, undefined, ""],
 ]) {
   test(`Herdr split failure with ${label} stops before listing or closing panes`, () => {
-    let rotation;
-    assert.doesNotThrow(() => {
-      rotation = runStartupPolls("herdr", () => assert.fail("Unexpected pane read"), { status: 1, stdout, stderr });
+    const { result, paneCommands } = runStartupPolls(
+      "herdr", () => assert.fail("Unexpected pane read"), { status: 1, stdout, stderr },
+    );
+    assert.deepEqual(result, {
+      ok: false,
+      safeToRetirePredecessor: false,
+      reason: `Failed to open new visible Herdr pane${diagnostic}`,
     });
-    const { result, paneCommands } = rotation;
-    assert.equal(result.ok, false);
-    assert.equal(result.safeToRetirePredecessor, false);
-    assert.equal(result.reason.trimEnd(), `Failed to open new visible Herdr pane: ${diagnostic}`.trimEnd());
     assert.deepEqual(paneCommands.map(([, action]) => action), ["split"]);
   });
 }
@@ -488,6 +491,69 @@ for (const { label, statusOutput, worktreeOutput, reason } of [
   });
 }
 
+for (const { label, statusOutput, hasLinkedWorktree, reason } of [
+  {
+    label: "dirty bound product checkout",
+    statusOutput: "?? pending.txt\n",
+    reason: "product-a checkout is dirty; commit or clean before rotating.",
+  },
+  {
+    label: "bound product checkout with a linked worktree",
+    statusOutput: "",
+    hasLinkedWorktree: true,
+    reason: "product-a still has 1 linked worktree(s); retire them before rotating.",
+  },
+]) {
+  test(`all-project rotation rejects a ${label} without running pane commands`, () => {
+    withTempDir((wikiRoot) => {
+      const init = spawnSync("git", ["init", "--quiet"], { cwd: wikiRoot, encoding: "utf8" });
+      assert.equal(init.status, 0, init.stderr);
+      writeFileSync(path.join(wikiRoot, ".gitignore"), "/_meta/local.md\n");
+      mkdirSync(path.join(wikiRoot, "_meta"));
+      const productRoot = path.join(wikiRoot, "product");
+      const bindings = [{
+        project_key: "product-a",
+        project_path: "projects/product-a",
+        repository: "example/product-a",
+        repository_root: productRoot,
+      }];
+      writeFileSync(path.join(wikiRoot, "_meta", "local.md"), `---\nprojects: ${JSON.stringify(bindings)}\n---\n`);
+
+      const statusArgs = ["--no-optional-locks", "status", "--porcelain"];
+      const expectedCalls = [
+        ["git", "-C", wikiRoot, ...statusArgs],
+        ["git", "-C", productRoot, ...statusArgs],
+      ];
+      if (hasLinkedWorktree) {
+        expectedCalls.push(["git", "-C", productRoot, "worktree", "list", "--porcelain"]);
+      }
+
+      const calls = [];
+      const recordsRoot = path.join(wikiRoot, "records");
+      const result = executeRotation({
+        project: "all",
+        wave: "wave-bound-preflight",
+        recordsRoot,
+        wikiRoot,
+        deadline: new Date(Date.now() + 3600_000).toISOString(),
+        wavesRemaining: 2,
+      }, (command, args) => {
+        calls.push([command, ...args]);
+        if (command !== "git") return { status: 1 };
+        if (args[1] === wikiRoot) return { status: 0, stdout: "" };
+        const stdout = args[2] === "worktree"
+          ? `worktree ${productRoot}\r\n\r\nworktree ${path.join(wikiRoot, "linked")}\r\n`
+          : statusOutput;
+        return { status: 0, stdout };
+      });
+
+      assert.deepEqual(result, { ok: false, safeToRetirePredecessor: false, reason });
+      assert.deepEqual(calls, expectedCalls);
+      assert.equal(existsSync(recordsRoot), false);
+    });
+  });
+}
+
 for (const { label, fullOutput, pointerOutput, reason } of [
   { label: "invalid JSON", fullOutput: "{", reason: "wave-plan --emit-rotation returned invalid JSON." },
   { label: "an array", fullOutput: "[]", reason: "wave-plan --emit-rotation returned an invalid payload." },
@@ -502,9 +568,10 @@ for (const { label, fullOutput, pointerOutput, reason } of [
   test(`wave-plan returning ${label} stops before running pane commands`, () => {
     withTempDir((dir) => {
       const paneCommands = [];
+      const wave = "wave-plan-edge";
       const result = executeRotation({
         project: "wiki",
-        wave: "wave-plan-edge",
+        wave,
         recordsRoot: dir,
         wikiRoot: dir,
         deadline: new Date(Date.now() + 3600_000).toISOString(),
@@ -524,6 +591,9 @@ for (const { label, fullOutput, pointerOutput, reason } of [
       });
       assert.deepEqual(result, { ok: false, safeToRetirePredecessor: false, reason });
       assert.deepEqual(paneCommands, []);
+      const waveDir = path.join(dir, "waves", wave);
+      assert.equal(existsSync(path.join(waveDir, "handover.md")), false);
+      assert.equal(existsSync(path.join(waveDir, "rotation-prompt.md")), false);
     });
   });
 }
