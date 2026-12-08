@@ -9,8 +9,8 @@ prs: [362]
 lane: now
 status: active
 stage: pr-open
-worktree_head: 385d678a495ce32e0c65ff3f15bef4eb9708bbee
-next_action: Monitoring PR #362 CI checks (Claude Opus 5.5 R1 approved 385d678)
+worktree_head: 2249a0d5fcdc29b191ce2b113af34844768ecb17
+next_action: Monitoring rebased PR #362 CI checks on new 8-shard Windows matrix (2249a0d)
 track: loop-improvement
 priority: 90
 depends_on: none

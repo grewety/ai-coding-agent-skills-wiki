@@ -8,9 +8,9 @@ github_issue: 360
 prs: [363]
 lane: now
 status: active
-stage: pr-open
-worktree_head: 05639a49470ed750442be33c3ee3e8f1d8e9df24
-next_action: Monitoring PR #363 CI checks (Claude Opus 5.5 R1 approved 05639a4)
+stage: merged-pending-archive
+worktree_head: cb3d310b61f683e864d1b3777d03f004a8b035bc
+next_action: PR #363 squash-merged (cb3d310); awaiting PR #362 merge for combined Wave 28 OpenSpec archive
 track: loop-improvement
 priority: 95
 depends_on: none
