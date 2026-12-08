@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: supervisor-rotation-pane-cleanup-and-pr-watch-hardening
 change_id: supervisor-rotation-pane-cleanup-and-pr-watch-hardening-01m99txgk2efqcccvqn63xfw8r
-github_issue: null
-lane: next
-status: ready
+github_issue: 304
+lane: now
+status: active
+stage: implementing
+worktree_head: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
+next_action: Driver W18-B implementing pane cleanup, pr-watch retry, and fast-gate policy
 track: loop-improvement
 priority: 82
 depends_on: none

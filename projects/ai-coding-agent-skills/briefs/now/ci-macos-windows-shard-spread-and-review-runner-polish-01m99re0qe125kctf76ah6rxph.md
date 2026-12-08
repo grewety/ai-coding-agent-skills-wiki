@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-macos-windows-shard-spread-and-review-runner-polish
 change_id: ci-macos-windows-shard-spread-and-review-runner-polish-01m99re0qe125kctf76ah6rxph
-github_issue: null
-lane: next
-status: ready
+github_issue: 303
+lane: now
+status: active
+stage: implementing
+worktree_head: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
+next_action: Driver W18-A implementing CI shard spread and review/preflight polish
 track: loop-improvement
 priority: 90
 depends_on: none

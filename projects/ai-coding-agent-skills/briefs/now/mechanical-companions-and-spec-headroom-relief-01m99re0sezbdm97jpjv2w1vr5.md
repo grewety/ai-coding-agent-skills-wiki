@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: mechanical-companions-and-spec-headroom-relief
 change_id: mechanical-companions-and-spec-headroom-relief-01m99re0sezbdm97jpjv2w1vr5
-github_issue: null
-lane: next
-status: ready
+github_issue: 305
+lane: now
+status: active
+stage: implementing
+worktree_head: 946b60ba7040dd9cbf7d39d00a90a95a73ad4c7a
+next_action: Driver W18-C syncing AGENTS.md companions and compacting capped specs
 track: loop-improvement
 priority: 75
 depends_on: none
