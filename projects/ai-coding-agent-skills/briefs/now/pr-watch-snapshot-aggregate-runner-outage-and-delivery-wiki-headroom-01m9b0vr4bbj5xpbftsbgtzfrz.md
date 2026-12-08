@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: pr-watch-snapshot-aggregate-runner-outage-and-delivery-wiki-headroom
 change_id: pr-watch-snapshot-aggregate-runner-outage-and-delivery-wiki-headroom-01m9b0vr4bbj5xpbftsbgtzfrz
 github_issue: 361
+prs: [362]
 lane: now
 status: active
-stage: implementing
-worktree_head: 4db08afe88b0dc3494569b0709cbb8bdd93e67f2
-next_action: Driver W28-B implementing pr-watch-snapshot aggregate runner-outage classification, delivery-wiki headroom compaction, and skill patch bumps (#361)
+stage: pr-open
+worktree_head: 385d678a495ce32e0c65ff3f15bef4eb9708bbee
+next_action: Monitoring PR #362 CI checks (Claude Opus 5.5 R1 approved 385d678)
 track: loop-improvement
 priority: 90
 depends_on: none
