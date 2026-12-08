@@ -82,7 +82,7 @@ function assessProject(root, project, next, eligible, excluded) {
 
 function comparePair(left, right) {
   if (left.brief.project !== right.brief.project) {
-    return { conflicts: [{ type: "different_projects", detail: "Overlap is verified within one project. Plan the other project separately." }] };
+    return { ok: true, conflicts: [], sharedCompanions: [] };
   }
   try {
     const result = left.compare([left.brief.changeId, right.brief.changeId]);
@@ -193,7 +193,8 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
   if (!/^[1-9]\d*$/.test(maxDrivers) || !Number.isSafeInteger(limit)) {
     throw new Error("Expected --max-drivers to be a positive safe integer. Use --help for usage.");
   }
-  const projects = project === undefined ? projectNames(root) : [requireProject(root, project, "wave-plan")];
+  const allProjects = project === undefined || project === "all";
+  const projects = allProjects ? projectNames(root) : [requireProject(root, project, "wave-plan")];
   const eligible = [];
   const excluded = [];
   const readiness = [];
@@ -232,6 +233,7 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
         const check = comparePair(left, right);
         parallelReadiness.push({
           pair: [left.brief.changeId, right.brief.changeId],
+          ...(allProjects && { projects: [left.brief.project, right.brief.project] }),
           parallel: Boolean(check.ok),
           ...(check.ok
             ? { sharedCompanions: check.sharedCompanions ?? [] }
@@ -250,7 +252,7 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
     }
   }
   return {
-    project: project ?? null,
+    project: allProjects ? null : project,
     maxDrivers: limit,
     recommendation,
     topSingle: eligible[0]?.brief ?? null,
@@ -304,7 +306,9 @@ export function waveHandover(result, recap) {
 }
 
 export function renderRotationPrompt(handover, options = {}) {
-  const project = options.project ?? handover.project ?? "all-projects";
+  const selection = options.project ?? handover.project;
+  const allProjects = selection === "all" || selection == null;
+  const project = allProjects ? "all-projects" : selection;
   const handoverFile = options.handoverFile ?? "<handover-file>";
   const rotationFile = options.rotationFile ?? "<rotation-file>";
   const pauseFile = options.pauseFile ?? "<pause-file>";
@@ -334,7 +338,7 @@ export function renderRotationPrompt(handover, options = {}) {
     "1. Perform fresh-session startup per AGENTS.md (hot.md, _meta/voice.md, _meta/local.md, PROJECT.md/TRAIN.md, runbooks/supervisor-dispatch.md, matching runbooks/adapters/, and `node scripts/wiki.mjs reconcile --online`).",
     `2. Read the complete rotation prompt at ${rotationFile} and advisory wave handover at ${handoverFile}; re-verify clean primary checkouts plus zero stray worktrees before claiming.`,
     `3. Carried bounds (monotonic — NEVER reset): deadline ${deadline}; waves_remaining ${wavesRemaining}; max_wall_hours ${maxWallHours}; auto_promote ${autoPromote}; holds: ${holds.length ? holds.join(" | ") : "none"}. Check kill-switch pause file ${pauseFile} before every claim/dispatch (halt cleanly if present).`,
-    `4. Advisory wave recommendation (${mode}): ${briefs.length ? briefs.join(", ") : "none (inspect next/ and observations)"}. Run overlap-check and reconcile before launch.`,
+    `4. Advisory wave recommendation (${mode}): ${briefs.length ? briefs.join(", ") : "none (inspect next/ and observations)"}. Run overlap-check${allProjects ? " within each selected project" : ""} and reconcile before launch.`,
     "5. Default pane cleanup on startup: inspect open Orca/Herdr panes in this wiki workspace and close any retired/idle predecessor Supervisor panes (including any prior_supervisor_handle in handover.md) while keeping active Driver panes and unrelated operator shells untouched.",
     "6. At the next clean wave boundary, rotate to a fresh 0%-context successor session per runbooks/supervisor-dispatch.md (closing stale Supervisor panes by default after successor startup is verified; never self-inject /compact or retire before verification).",
   ];
@@ -356,8 +360,10 @@ export function renderWavePlan(result, { prompt = false } = {}) {
   }
   lines.push(recommendation.reason);
   if (recommendation.sharedCompanions.length) {
-    const project = recommendation.briefs[0].project;
-    lines.push(`Shared companions — ${recommendation.sharedCompanions.join(", ")}. Apply the Parallelism & Conflict Playbook in projects/${project}/PROJECT.md on rebase.`);
+    const playbook = result.project
+      ? `projects/${result.project}/PROJECT.md`
+      : "each affected project's PROJECT.md";
+    lines.push(`Shared companions — ${recommendation.sharedCompanions.join(", ")}. Apply the Parallelism & Conflict Playbook in ${playbook} on rebase.`);
   }
   for (const blocker of (recommendation.blockers ?? []).slice(1)) lines.push(`- ${blocker.detail}`);
   lines.push("", "Wiki later observations for possible promotion");

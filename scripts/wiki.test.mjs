@@ -1304,6 +1304,106 @@ test("reconcile treats wip/* linked worktrees as informational while failing on 
   rmSync(repo, { recursive: true, force: true });
 });
 
+function wavePlanFixture(t) {
+  const root = vault();
+  const repo = mkdtempSync(path.join(canonicalTmp(), "wave-product-"));
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(repo, { recursive: true, force: true });
+  });
+  run("git", ["init"], repo);
+  run("git", ["remote", "add", "origin", "https://github.com/example/widget.git"], repo);
+  writeReciprocal(repo, root, "demo", "example/widget");
+  mkdirSync(path.join(root, "_meta"));
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: "example/widget", repository_root: repo },
+  ]));
+  writeFileSync(path.join(root, "projects", "demo", "PROJECT.md"), "---\ntitle: Demo\ntype: project\nrepo: example/widget\n---\n\n# Demo\n");
+  mkdirSync(path.join(root, "projects", "wiki", "briefs", "next"), { recursive: true });
+  writeFileSync(path.join(root, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n\n# Wiki\n");
+
+  function next(project, slug, priority, scope) {
+    const id = `${slug}-0123456789abcdefghjkmnpqrs`;
+    writeFileSync(path.join(root, "projects", project, "briefs", "next", `${id}.md`), [
+      "---", `title: ${slug}`, "type: brief", `project: ${project}`, `slug: ${slug}`,
+      `change_id: ${id}`, "lane: next", "status: brief", `priority: ${priority}`,
+      "depends_on: none", `scope_paths: ${scope}`, "updated: 2026-12-06", "---", "",
+    ].join("\n"));
+    return id;
+  }
+  function plan(...args) {
+    return JSON.parse(run(process.execPath, [wiki, "wave-plan", "--root", root, "--json", ...args], root));
+  }
+  return { root, repo, next, plan };
+}
+
+test("wave-plan ranks disjoint briefs across projects and emits a cross-project rotation handover", (t) => {
+  const { next, plan } = wavePlanFixture(t);
+  const first = next("demo", "product-first", 100, "shared.mjs");
+  const collision = next("demo", "product-collision", 90, "shared.mjs");
+  const second = next("demo", "product-second", 80, "second.mjs");
+  const wikiBrief = next("wiki", "wiki-ready", 70, "shared.mjs");
+
+  const explicit = plan("--project", "all", "--max-drivers", "3", "--readiness-lint");
+  assert.deepEqual(explicit, plan("--max-drivers", "3", "--readiness-lint"));
+  assert.equal(explicit.recommendation.mode, "parallel");
+  assert.deepEqual(explicit.recommendation.briefs.map(({ changeId }) => changeId), [first, second, wikiBrief]);
+  assert.deepEqual(plan("--max-drivers", "2").recommendation.briefs.map(({ changeId }) => changeId), [first, second]);
+  assert.deepEqual(explicit.excluded.map(({ brief }) => brief.changeId), [collision]);
+  assert.equal(explicit.parallelReadiness.find(({ pair }) => pair.includes(first) && pair.includes(collision)).parallel, false);
+  assert.deepEqual(explicit.parallelReadiness.find(({ pair }) => pair.includes(first) && pair.includes(wikiBrief)), {
+    pair: [first, wikiBrief], projects: ["demo", "wiki"], parallel: true, sharedCompanions: [],
+  });
+
+  const rotation = plan("--project", "all", "--emit-rotation");
+  assert.deepEqual(rotation, plan("--emit-rotation"));
+  assert.equal(rotation.handover.project, null);
+  assert.match(rotation.rotation_prompt, /Supervisor for all-projects/);
+  assert.match(rotation.rotation_prompt, /overlap-check within each selected project/);
+  assert.deepEqual(rotation.handover.recommendation.briefs, [
+    { project: "demo", changeId: first }, { project: "demo", changeId: second }, { project: "wiki", changeId: wikiBrief },
+  ]);
+  for (const { project, changeId } of rotation.handover.recommendation.briefs) {
+    assert.ok(rotation.rotation_prompt.includes(`${project}/${changeId}`));
+  }
+
+  const single = plan("--project", "demo", "--emit-rotation");
+  assert.equal(single.handover.project, "demo");
+  assert.match(single.rotation_prompt, /Supervisor for demo/);
+  assert.deepEqual(single.handover.recommendation.briefs.map(({ changeId }) => changeId), [first, second]);
+});
+
+test("wave readiness checks concrete paths in each brief's target checkout", (t) => {
+  const { root, repo, next, plan } = wavePlanFixture(t);
+  mkdirSync(path.join(root, "wiki-scripts"));
+  mkdirSync(path.join(repo, "product-scripts"));
+  writeFileSync(path.join(root, "wiki-scripts", "present.mjs"), "");
+  writeFileSync(path.join(repo, "product-scripts", "present.mjs"), "");
+  const wikiBrief = next("wiki", "wiki-paths", 90,
+    "wiki-scripts/present.mjs, wiki-scripts/new.mjs, product-scripts/misplaced.mjs");
+  const productBrief = next("demo", "product-paths", 90,
+    "product-scripts/present.mjs, product-scripts/new.mjs, wiki-scripts/misplaced.mjs");
+  const emptySpecs = next("wiki", "wiki-read-only", 70, "NoNe");
+  const productStatus = run("git", ["status", "--porcelain"], repo);
+
+  const { readiness } = plan("--readiness-lint");
+  assert.deepEqual(readiness.map(({ project, message }) => [project, message.split(" ")[0]]), [
+    ["demo", productBrief], ["wiki", wikiBrief],
+  ]);
+  assert.match(readiness[0].message, /wiki-scripts\/misplaced\.mjs/);
+  assert.match(readiness[1].message, /product-scripts\/misplaced\.mjs/);
+  assert.equal(run("git", ["status", "--porcelain"], repo), productStatus);
+  for (const [checkout, dir] of [[root, "wiki-scripts"], [repo, "product-scripts"]]) {
+    assert.equal(existsSync(path.join(checkout, dir, "new.mjs")), false);
+  }
+
+  rmSync(path.join(root, "_meta", "local.md"));
+  const unbound = plan("--readiness-lint");
+  assert.deepEqual(unbound.readiness.filter(({ project }) => project === "wiki"), [readiness[1]]);
+  assert.ok(unbound.readiness.some(({ project, message }) => project === "demo" && /missing private binding/i.test(message)));
+  assert.ok(unbound.recommendation.briefs.some(({ changeId }) => changeId === emptySpecs));
+});
+
 test("wave-plan --emit-rotation renders deterministic successor handover prompt and guards rotation flags", () => {
   const root = vault();
   const repo = mkdtempSync(path.join(canonicalTmp(), "repo-rot-"));

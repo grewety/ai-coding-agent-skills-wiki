@@ -40,7 +40,7 @@ export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "c
 
 const usage = `Usage:
   node scripts/session-rotation.mjs check [--transcript <path>] [--used-pct <n>] [--threshold-pct <n>] [--soft-bytes <n>] [--hard-bytes <n>] [--json]
-  node scripts/session-rotation.mjs rotate --project <name> --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
+  node scripts/session-rotation.mjs rotate [--project <name|all>] --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
 `;
 
 function defaultRunner(command, args, options = {}) {
@@ -277,7 +277,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   const zeroTouch = options.zeroTouch !== false;
   const closeOldPanes = options.closeOldPanes !== false;
   const wikiRoot = path.resolve(options.wikiRoot ?? vaultRoot());
-  const project = options.project;
+  const project = options.project ?? "all";
   const wave = options.wave;
   const recordsRoot = options.recordsRoot;
   const deadline = options.deadline;

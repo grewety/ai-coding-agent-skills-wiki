@@ -178,7 +178,7 @@ Example:
   node scripts/wiki.mjs overlap-check --project ai-coding-agent-skills brief-a-01... brief-b-01...`,
 
   "wave-plan": `Usage:
-  node scripts/wiki.mjs wave-plan [--project <name>] [--max-drivers <n>] [--readiness-lint] [--json] [--emit-prompt | --emit-handover | --emit-rotation] [--handover-file <path>] [--rotation-file <path>] [--deadline <iso>] [--waves-remaining <n>] [--max-wall-hours <n>] [--auto-promote <true|false>] [--hold <text>] [--pause-file <path>] [--pointer] [--root <dir>]
+  node scripts/wiki.mjs wave-plan [--project <name|all>] [--max-drivers <n>] [--readiness-lint] [--json] [--emit-prompt | --emit-handover | --emit-rotation] [--handover-file <path>] [--rotation-file <path>] [--deadline <iso>] [--waves-remaining <n>] [--max-wall-hours <n>] [--auto-promote <true|false>] [--hold <text>] [--pause-file <path>] [--pointer] [--root <dir>]
 
 Plan from open next briefs. The default driver limit is 3. Use --emit-prompt
 for an advisory Decision Card, or combine it with --json to include the card

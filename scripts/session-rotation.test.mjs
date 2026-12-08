@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
@@ -10,13 +11,47 @@ import {
 } from "./session-rotation.mjs";
 
 function withTempDir(fn) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), "session-rotation-test-"));
+  const dir = mkdtempSync(path.join(realpathSync.native(os.tmpdir()), "session-rotation-test-"));
   try {
     return fn(dir);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
+
+test("rotate --dry-run defaults to all projects and accepts an explicit project", () => {
+  withTempDir((dir) => {
+    const wikiRoot = path.join(dir, "wiki");
+    const recordsRoot = path.join(dir, "records");
+    mkdirSync(path.join(wikiRoot, "projects", "wiki"), { recursive: true });
+    cpSync(path.resolve("scripts"), path.join(wikiRoot, "scripts"), { recursive: true });
+    writeFileSync(path.join(wikiRoot, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n");
+    function git(...args) {
+      const result = spawnSync("git", args, { cwd: wikiRoot, encoding: "utf8" });
+      assert.equal(result.status, 0, result.stderr);
+    }
+    git("init");
+    git("add", ".");
+    git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "init");
+    const cli = path.join(wikiRoot, "scripts", "session-rotation.mjs");
+    const deadline = new Date(Date.now() + 3600_000).toISOString();
+    function rotate(...projectArgs) {
+      const result = spawnSync(process.execPath, [
+        cli, "rotate", "--wiki-root", wikiRoot, "--records-root", recordsRoot,
+        "--wave", "wave-test", "--deadline", deadline, "--waves-remaining", "2",
+        "--dry-run", "--json", ...projectArgs,
+      ], { encoding: "utf8" });
+      assert.equal(result.status, 0, result.stderr);
+      return JSON.parse(result.stdout);
+    }
+    const all = rotate("--project", "all");
+    assert.deepEqual(rotate(), all);
+    assert.equal(all.dryRun, true);
+    assert.match(all.pointer, /^Supervise all-projects /);
+    assert.match(rotate("--project", "wiki").pointer, /^Supervise wiki /);
+    assert.equal(existsSync(recordsRoot), false);
+  });
+});
 
 test("checkSessionSize detects <65% ok, >=65% rotate_recommended, >=80% rotate_required, and compaction", () => {
   assert.equal(checkSessionSize({ usedPct: 40 }).status, "ok");
