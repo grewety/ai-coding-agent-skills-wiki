@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -22,6 +22,7 @@ import {
   projectPlaybook,
   projectNames,
   readText,
+  renameWithRetry,
   scannedFiles,
   safeVaultPath,
   sameNativePath,
@@ -38,7 +39,7 @@ import {
 import { checkVault } from "./wiki-check.mjs";
 import { lintNextBriefs, overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
 import { planWave, renderRotationPrompt, renderWavePlan, waveHandover } from "./wiki-wave.mjs";
-import { auditWave, RETROSPECTIVE_KEYS, validateRetrospective, writeWaveRecap } from "./wiki-wave-recap.mjs";
+import { auditWave, planPitfallsPrune, prepareWaveRecap, RETROSPECTIVE_KEYS, validateRetrospective } from "./wiki-wave-recap.mjs";
 export { overlapCheck, pathsOverlap } from "./wiki-overlap.mjs";
 import { addProject, boundRepositoryState, initVault, inspectVaultBaseline, privateSafe, readBindings, upgradeVault } from "./scaffold.mjs";
 
@@ -189,14 +190,18 @@ Provide --project, --evidence-root and --wave-record to include audited
 friction hints. Planning performs no writes or launches.`,
 
   "wave-recap": `Usage:
-  node scripts/wiki.mjs wave-recap --project <name> --evidence-root <absolute-dir> --wave-record <relative-json> [--write-recap] [--write-briefs] [--root <dir>]
+  node scripts/wiki.mjs wave-recap --project <name> --evidence-root <absolute-dir> --wave-record <relative-json> [--write-recap] [--write-briefs] [--prune-pitfalls] [--dry-run] [--root <dir>]
 
 Emit a JSON audit. The write flags separately persist the recap and later briefs.`,
 
   "wave-close": `Usage:
-  node scripts/wiki.mjs wave-close --project <name> --wave-id <id> --evidence-root <absolute-dir> --ship <change_id,...> --commit <sha> [--prs <n,n>] [--summary <text>] [--date YYYY-MM-DD] [--events <k1,k2>] [--retro-file <json>] [--dry-run] [--json] [--root <dir>]
+  node scripts/wiki.mjs wave-close --project <name|all> --wave-id <id> --evidence-root <absolute-dir> [--ship <change_id,...> --commit <sha>] [--also-ship <project>:<change_id>@<sha>] [--plan-all] [--prune-pitfalls] [--prs <n,n>] [--summary <text>] [--date YYYY-MM-DD] [--events <k1,k2>] [--retro-file <json>] [--dry-run] [--json] [--root <dir>]
 
 Description:
+  Repeat --also-ship or use a comma-separated list. Project qualifiers may use / instead of :.
+  --ship also accepts project/change_id entries with the shared --commit.
+  With --project all, qualify every entry. The first shipment owns the recap.
+  --prs applies to --ship entries; --also-ship preserves each brief's recorded PRs.
   Atomically generate off-git wave evidence, ship completed briefs, write the wave recap (embedding the 7-question retrospective when provided), validate wiki-check --strict, run wave-plan --readiness-lint, and emit the exact git commit --only path list without committing.`,
 
   doctor: `Usage:
@@ -262,6 +267,9 @@ function main() {
         "wave-record": { type: "string" },
         "wave-id": { type: "string" },
         ship: { type: "string" },
+        "also-ship": { type: "string", multiple: true },
+        "plan-all": { type: "boolean" },
+        "prune-pitfalls": { type: "boolean" },
         "retro-file": { type: "string" },
         events: { type: "string" },
         "write-recap": { type: "boolean" },
@@ -282,6 +290,15 @@ function main() {
   const { positionals, values, tokens } = parsed;
   const command = positionals[0];
   const optionNames = tokens.filter(({ kind }) => kind === "option").map(({ name }) => name);
+  const closeOption = optionNames.find((name) => ["also-ship", "plan-all"].includes(name));
+  if ((closeOption && command !== "wave-close") ||
+      (optionNames.includes("prune-pitfalls") && !["wave-close", "wave-recap"].includes(command))) {
+    console.error(closeOption && command !== "wave-close"
+      ? `--${closeOption} is only supported by wave-close.`
+      : "--prune-pitfalls requires wave-close or wave-recap.");
+    process.exitCode = 1;
+    return;
+  }
   const waveOption = optionNames.find((name) => [
     "max-drivers", "emit-prompt", "emit-handover", "emit-rotation",
     "handover-file", "rotation-file", "pointer", "deadline",
@@ -535,21 +552,38 @@ function main() {
       return;
     }
     if (command === "wave-recap") {
-      const supported = new Set(["project", "root", "json", "wave-record", "evidence-root", "write-recap", "write-briefs"]);
+      const supported = new Set(["project", "root", "json", "wave-record", "evidence-root", "write-recap", "write-briefs", "prune-pitfalls", "dry-run"]);
       if (positionals.length !== 1 || optionNames.some((name) => !supported.has(name))) {
         throw new Error("Unsupported wave-recap argument. Use --help for usage.");
       }
-      const recap = auditWave(root, {
-        project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
-      });
-      writeWaveRecap(root, recap, { writeRecap: values["write-recap"], writeBriefs: values["write-briefs"] });
+      const recapWave = () => {
+        const prune = values["prune-pitfalls"] ? planPitfallsPrune(root) : null;
+        const recap = auditWave(root, {
+          project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
+          pitfallsContent: prune?.content,
+        });
+        const persist = prepareWaveRecap(root, recap, {
+          writeRecap: values["write-recap"], writeBriefs: values["write-briefs"], pruning: Boolean(prune),
+        });
+        if (!values["dry-run"]) {
+          persist();
+          prune?.apply?.();
+        }
+        return {
+          ...recap,
+          ...(prune && { pruned_rules: prune.pruned_rules, commit_paths: prune.commit_paths }),
+          ...(values["dry-run"] && { dry_run: true }),
+        };
+      };
+      const writes = values["write-recap"] || values["write-briefs"] || values["prune-pitfalls"];
+      const recap = writes && !values["dry-run"] ? withLock(root, recapWave) : recapWave();
       console.log(JSON.stringify(recap, null, 2));
       return;
     }
     if (command === "wave-close") {
       const supported = new Set([
         "project", "root", "json", "wave-id", "evidence-root", "ship", "commit",
-        "prs", "summary", "date", "events", "retro-file", "dry-run",
+        "prs", "summary", "date", "events", "retro-file", "dry-run", "also-ship", "plan-all", "prune-pitfalls",
       ]);
       if (positionals.length !== 1 || optionNames.some((name) => !supported.has(name))) {
         throw new Error("Unsupported wave-close argument. Use --help for usage.");
@@ -638,6 +672,15 @@ function briefMove(root, values, { dryRun = false } = {}) {
 }
 
 function briefShip(root, values, { dryRun = false } = {}) {
+  const { source, destination, original, text, checkRevision, date } = prepareBriefShipment(root, values, { dryRun });
+  if (dryRun) {
+    return `[dry-run] brief-ship: ${path.relative(root, source)} -> ${path.relative(root, destination)} (commit ${values.commit}, date ${date})`;
+  }
+  updateAndMove(root, source, destination, original, text, checkRevision);
+  return "brief-ship ok";
+}
+
+function prepareBriefShipment(root, values, { dryRun = false } = {}) {
   const project = requireProject(root, values.project, "brief-ship");
   const changeId = requireChangeId(values["change-id"], "brief-ship");
   const summary = requireSingleLine(values.summary, "Summary", "brief-ship");
@@ -654,13 +697,12 @@ function briefShip(root, values, { dryRun = false } = {}) {
   const identity = parseFrontmatter(originalText).data;
   if (identity.change_id !== changeId || identity.project !== project) throw new Error("Brief identity does not match selected project and change");
   const destination = shippedBriefPath(root, project, monthUtc(date), changeId);
-  const relFrom = path.relative(root, source);
   const relTo = path.relative(root, destination);
   if (existsSync(destination)) {
     throw new Error(`Destination already exists: ${relTo}`);
   }
   if (dryRun) {
-    return `[dry-run] brief-ship: ${relFrom} -> ${relTo} (commit ${values.commit}, date ${date})`;
+    return { source, destination, date };
   }
   let text = originalText;
   text = upsertField(text, "project", project);
@@ -673,8 +715,7 @@ function briefShip(root, values, { dryRun = false } = {}) {
   if (values.prs) text = upsertField(text, "prs", values.prs.split(",").map((p) => p.trim()).filter(Boolean).join(", "));
   text = upsertField(text, "summary", summary);
   text = upsertField(text, "updated", date);
-  updateAndMove(root, source, destination, original, text, checkRevision);
-  return `brief-ship ok`;
+  return { source, destination, original, text, checkRevision, date };
 }
 
 function verifyLaneRevision(root, values) {
@@ -712,7 +753,7 @@ function verifyExpectedSha(root, file, actual, expectedSha) {
   }
 }
 
-function updateAndMove(root, source, destination, original, updatedText, checkRevision) {
+function updateAndMove(root, source, destination, original, updatedText, checkRevision, move = moveFile) {
   if (path.resolve(source) !== path.resolve(destination) && existsSync(destination)) {
     throw new Error(`Destination already exists: ${path.relative(root, destination)}`);
   }
@@ -726,7 +767,7 @@ function updateAndMove(root, source, destination, original, updatedText, checkRe
   }});
   let gitMoved = false;
   try {
-    gitMoved = moveFile(root, source, destination, {source:staged,beforeAttempt:checkRevision}) === true;
+    gitMoved = move(root, source, destination, {source:staged,beforeAttempt:checkRevision}) === true;
   } catch (error) {
     try {
       atomicWrite(source, original.bytes, {beforeAttempt() { checkSource(staged); }});
@@ -1615,7 +1656,84 @@ function requireDate(value) {
 }
 
 export function waveClose(root, values) {
-  const project = requireProject(root, values.project, "wave-close");
+  return values["dry-run"] ? closeWave(root, values) : withLock(root, () => closeWave(root, values));
+}
+
+function waveShipments(root, values) {
+  const all = values.project === "all";
+  const primary = all ? null : requireProject(root, values.project, "wave-close");
+  const list = (value) => value.split(",").map((item) => item.trim()).filter(Boolean);
+  const main = list(values.ship ?? "");
+  const siblings = (values["also-ship"] ?? []).flatMap(list);
+  const validCommit = (sha) => /^[a-f0-9]{7,64}$/i.test(sha ?? "");
+  if ((main.length || !siblings.length || values.commit !== undefined) && !validCommit(values.commit)) {
+    throw new Error("wave-close requires --commit <sha>.");
+  }
+  const shipments = main.map((item) => {
+    const qualified = /^([^/]+)\/([^/]+)$/.exec(item);
+    if (!qualified && all) throw new Error("--project all requires project/change_id in --ship.");
+    return { project: qualified?.[1] ?? primary, changeId: qualified?.[2] ?? item, commit: values.commit, prs: values.prs };
+  });
+  for (const item of siblings) {
+    const match = /^([^:/@]+)[:/]([^:/@]+)@([^:/@]+)$/.exec(item);
+    if (!match || !validCommit(match[3])) throw new Error("Expected --also-ship <project>:<change_id>@<sha>.");
+    const [, project, changeId, commit] = match;
+    shipments.push({ project, changeId, commit });
+  }
+  const seen = new Set();
+  for (const { project, changeId } of shipments) {
+    requireProject(root, project, "wave-close");
+    requireChangeId(changeId, "wave-close");
+    const key = `${project}/${changeId}`;
+    if (seen.has(key)) throw new Error(`Duplicate shipment: ${key}`);
+    seen.add(key);
+  }
+  const project = primary ?? shipments[0]?.project;
+  if (!project) throw new Error("--project all requires at least one qualified shipment.");
+  return { project, shipments };
+}
+
+function applyWaveShipments(root, prepared) {
+  const trackedPaths = [];
+  const completed = [];
+  // Keep the index intact until every move has succeeded.
+  const move = (root, from, to, { source, beforeAttempt }) => {
+    mkdirSync(path.dirname(to), { recursive: true });
+    renameWithRetry(from, to, { cleanupSource: false, beforeAttempt() {
+      beforeAttempt();
+      safeVaultPath(root, path.relative(root, from));
+      safeVaultPath(root, path.relative(root, to));
+      assertFileSnapshot(from, source);
+      if (existsSync(to)) throw new Error(`Destination already exists: ${path.relative(root, to)}`);
+    } });
+  };
+  try {
+    for (const item of prepared) {
+      if (git(root, ["ls-files", "--error-unmatch", "--", item.from], { allowFailure: true }).status === 0) {
+        trackedPaths.push(item.from, item.to);
+      }
+      const { source, destination, original, text, checkRevision } = item;
+      updateAndMove(root, source, destination, original, text, checkRevision, move);
+      const shipped = fileSnapshot(destination);
+      completed.push({ item, shipped });
+    }
+    if (trackedPaths.length) git(root, ["add", "-A", "--", ...trackedPaths]);
+  } catch (error) {
+    const rollbackErrors = [];
+    for (const { item, shipped } of completed.reverse()) {
+      try {
+        updateAndMove(root, item.destination, item.source, shipped, item.original.bytes, item.checkRevision, move);
+      } catch (rollbackError) {
+        rollbackErrors.push(rollbackError);
+      }
+    }
+    if (rollbackErrors.length) throw new AggregateError([error, ...rollbackErrors], "Wave shipments could not be rolled back safely.");
+    throw error;
+  }
+}
+
+function closeWave(root, values) {
+  const { project, shipments } = waveShipments(root, values);
   const waveId = values["wave-id"];
   if (!waveId || !slugPattern.test(waveId) || waveId.length > 100) {
     throw new Error('wave-close requires a valid lowercase kebab-case --wave-id (e.g. wave-2026-12-07-w14).');
@@ -1624,17 +1742,9 @@ export function waveClose(root, values) {
   if (!evidenceRoot || !path.isAbsolute(evidenceRoot)) {
     throw new Error("wave-close requires an absolute --evidence-root.");
   }
-  const commit = values.commit;
-  if (!commit || !/^[a-f0-9]{7,64}$/i.test(commit)) {
-    throw new Error("wave-close requires --commit <sha>.");
-  }
   const date = requireDate(values.date ?? todayUtc());
   const dryRun = Boolean(values["dry-run"]);
-  const shipIds = (values.ship ?? "")
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
-  for (const id of shipIds) requireChangeId(id, "wave-close");
+  const allProjects = values["plan-all"] || values.project === "all";
 
   const events = (values.events ?? "")
     .split(",")
@@ -1682,22 +1792,37 @@ export function waveClose(root, values) {
   const verificationBytes = Buffer.from(`${JSON.stringify(verificationObj, null, 2)}\n`, "utf8");
 
   const shippedMoves = [];
+  const prepared = [];
   const commitPaths = new Set();
-  for (const changeId of shipIds) {
-    const source = locateActiveBrief(root, project, changeId);
+  for (const shipment of shipments) {
+    const { project: owner, changeId, commit, prs } = shipment;
+    const source = locateActiveBrief(root, owner, changeId);
     const { data } = parseFrontmatter(readText(source));
     const fallbackTitle = String(data.title ?? changeId).replace(/^Change Brief\s+[—-]\s+/i, "").replace(/[\]|]/g, "-");
-    const summary = values.summary && shipIds.length === 1 ? values.summary : (values.summary ?? fallbackTitle);
-    const dest = shippedBriefPath(root, project, monthUtc(date), changeId);
+    const summary = values.summary ?? fallbackTitle;
+    const plan = prepareBriefShipment(root, { project: owner, "change-id": changeId, summary, commit, prs, date });
+    const dest = plan.destination;
     const relFrom = path.relative(root, source).replaceAll("\\", "/");
     const relTo = path.relative(root, dest).replaceAll("\\", "/");
-    shippedMoves.push({ changeId, from: relFrom, to: relTo, summary });
+    shippedMoves.push({ changeId, from: relFrom, to: relTo, summary,
+      ...((values["also-ship"]?.length || owner !== project || values.project === "all") && { project: owner, commit }),
+    });
+    prepared.push({ ...plan, from: relFrom, to: relTo });
     commitPaths.add(relFrom);
     commitPaths.add(relTo);
   }
 
   const recapRel = `logs/wave-recaps/${project}/${waveId}.json`;
   commitPaths.add(recapRel);
+  const prune = values["prune-pitfalls"] ? planPitfallsPrune(root, shipments) : null;
+  const recap = auditWave(root, {
+    project, evidenceRoot, waveRecord: verificationRel, shipments, pitfallsContent: prune?.content,
+    inlineEvidence: { verification: verificationBytes, friction: frictionBytes },
+    retrospective: retroCheck.retrospective ?? undefined,
+  });
+  const persistRecap = prepareWaveRecap(root, recap, { writeRecap: true, writeBriefs: true, pruning: Boolean(prune) });
+  for (const item of recap.candidates) commitPaths.add(`projects/${project}/briefs/later/${item.change_id}.md`);
+  for (const file of prune?.commit_paths ?? []) commitPaths.add(file);
 
   if (dryRun) {
     return {
@@ -1716,6 +1841,7 @@ export function waveClose(root, values) {
       retrospective: retroCheck.retrospective,
       missing_retrospective_questions: retroCheck.missing,
       retrospective_keys: RETROSPECTIVE_KEYS,
+      ...(prune && { pruned_rules: prune.pruned_rules }),
       commit_paths: [...commitPaths].sort(),
       git_commit_command: `git commit --only -m "chore(wiki): close ${waveId}" -- ${[...commitPaths].sort().join(" ")}`,
     };
@@ -1723,31 +1849,9 @@ export function waveClose(root, values) {
 
   atomicWrite(frictionAbs, frictionBytes);
   atomicWrite(verificationAbs, verificationBytes);
-
-  for (const move of shippedMoves) {
-    withLock(root, () =>
-      briefShip(root, {
-        project,
-        "change-id": move.changeId,
-        summary: move.summary,
-        commit,
-        prs: values.prs,
-        date,
-        receipt: "none",
-      }),
-    );
-  }
-
-  const recap = auditWave(root, {
-    project,
-    evidenceRoot,
-    waveRecord: verificationRel,
-    retrospective: retroCheck.retrospective ?? undefined,
-  });
-  writeWaveRecap(root, recap, { writeRecap: true, writeBriefs: true });
-  for (const item of recap.candidates) {
-    commitPaths.add(`projects/${project}/briefs/later/${item.change_id}.md`);
-  }
+  applyWaveShipments(root, prepared);
+  persistRecap();
+  prune?.apply?.();
 
   const vaultFindings = checkVault(root);
   const failures = vaultFindings.filter((f) => f.severity === "fail");
@@ -1755,7 +1859,7 @@ export function waveClose(root, values) {
 
   let nextPlan = null;
   try {
-    nextPlan = planWave(root, { project, readinessLint: true });
+    nextPlan = planWave(root, { project: allProjects ? "all" : project, readinessLint: true });
   } catch (error) {
     nextPlan = { error: error.message };
   }
@@ -1775,6 +1879,7 @@ export function waveClose(root, values) {
     shipped: shippedMoves,
     recap_path: recapRel,
     recap,
+    ...(prune && { pruned_rules: prune.pruned_rules }),
     missing_retrospective_questions: retroCheck.missing,
     wiki_check: {
       ok: failures.length === 0 && warnings.length === 0,

@@ -1061,7 +1061,7 @@ test("project playbooks govern shared companions and dependency sections", () =>
   rmSync(root, { recursive: true, force: true });
 });
 
-test("wave-recap audits runbooks/pitfalls.md size, untracked rules, and prunable shipped fix links", () => {
+test("wave-recap audits pitfalls and can preview and prune a shipped fix", () => {
   const root = vault();
   const evidenceRoot = mkdtempSync(path.join(canonicalTmp(), "wave-evidence-"));
   const shippedId = "shipped-fix-0123456789abcdefghjkmnpqrs";
@@ -1104,6 +1104,25 @@ test("wave-recap audits runbooks/pitfalls.md size, untracked rules, and prunable
   assert.deepEqual(parsed.pitfalls_audit.shipped_fix_links, [shippedId]);
   assert.equal(parsed.pitfalls_audit.needs_pruning, true);
   assert.equal(parsed.candidates.length, 1);
+  const pitfalls = path.join(root, "runbooks", "pitfalls.md");
+  const before = readFileSync(pitfalls, "utf8") + [
+    `4. [external] Vendor issue also mentions [fix: [[${shippedId}]]].`,
+    `5. [fix: [[${shippedId}]]] [fix: [[open-fix-0123456789abcdefghjkmnpqrs]]] One fix is still open.`,
+    "", "```markdown", `9. [fix: [[${shippedId}]]] Numbered example.`, "```", "",
+  ].join("\n");
+  writeFileSync(pitfalls, before);
+  const args = [wiki, "wave-recap", "--root", root, "--project", "demo", "--evidence-root", evidenceRoot,
+    "--wave-record", "verification.json", "--write-recap", "--write-briefs", "--prune-pitfalls"];
+  const preview = JSON.parse(run(process.execPath, [...args, "--dry-run"], root));
+  assert.deepEqual(preview.pruned_rules.map((rule) => rule.change_ids), [[shippedId]]);
+  assert.deepEqual(preview.commit_paths, ["runbooks/pitfalls.md"]);
+  assert.equal(readFileSync(pitfalls, "utf8"), before);
+  const pruned = JSON.parse(run(process.execPath, args, root));
+  assert.deepEqual(pruned.pruned_rules, preview.pruned_rules);
+  assert.deepEqual(pruned.commit_paths, preview.commit_paths);
+  assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\..*\n/m, "")
+    .replace(/^[345](?=\.)/gm, (number) => String(Number(number) - 1)));
+  assert.deepEqual(JSON.parse(run(process.execPath, args, root)).commit_paths, []);
   rmSync(root, { recursive: true, force: true });
   rmSync(evidenceRoot, { recursive: true, force: true });
 });
@@ -1765,6 +1784,92 @@ test("wiki.mjs wave-close supports dry-run, real closeout with 7-question retros
 
   rmSync(root, { recursive: true, force: true });
   rmSync(evidenceRoot, { recursive: true, force: true });
+});
+
+test("wave-close previews and ships a cross-project batch with all-project readiness and pitfalls pruning", (t) => {
+  const root = vault();
+  const evidenceRoot = mkdtempSync(path.join(canonicalTmp(), "wiki-cross-close-"));
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(evidenceRoot, { recursive: true, force: true });
+  });
+  const projectDir = path.join(root, "projects");
+  mkdirSync(path.join(projectDir, "sibling", "briefs", "now"), { recursive: true });
+  for (const file of ["PROJECT.md", "TRAIN.md"]) {
+    writeFileSync(path.join(projectDir, "sibling", file),
+      readFileSync(path.join(projectDir, "demo", file), "utf8").replaceAll("demo", "sibling"));
+  }
+  const brief = (project, slug, lane = "now") => run(process.execPath,
+    [wiki, "brief-new", "--root", root, "--project", project, "--slug", slug, "--title", slug, "--lane", lane], root).trim();
+  const primary = brief("demo", "primary");
+  const sibling = brief("sibling", "sibling-fix");
+  const second = brief("sibling", "second");
+  const third = brief("sibling", "third");
+  const open = brief("sibling", "open-fix", "now");
+  const next = brief("sibling", "next-up", "next");
+  mkdirSync(path.join(root, "runbooks"), { recursive: true });
+  writeFileSync(path.join(root, "hot.md"), "# Hot\n\n[[pitfalls]]\n");
+  const pitfalls = path.join(root, "runbooks", "pitfalls.md");
+  const rules = [
+    "# Operational Pitfalls", "", "## Active Rules", "", "1. `[external]` Vendor quirk.",
+    `2. \`[fix: [[${sibling}|Sibling fix]]]\` Temporary workaround.`,
+    "   Continuation of the shipped rule.", `3. \`[fix: [[${open}]]]\` Open workaround.`, "",
+    "## Notes", "", "9. `[external]` A numbered note outside the rules.", "",
+  ].join("\r\n");
+  writeFileSync(pitfalls, rules);
+  run("git", ["add", "-A"], root);
+  run("git", ["commit", "-m", "Add cross-project fixture"], root);
+  const args = [wiki, "wave-close", "--root", root, "--project", "demo", "--wave-id", "wave-cross",
+    "--evidence-root", evidenceRoot, "--date", "2026-12-07", "--ship", `demo/${primary}`, "--commit", "abc1234",
+    "--also-ship", `sibling:${sibling}@def5678,sibling/${second}@fed4321`,
+    "--also-ship", `sibling:${third}@cab9876`, "--plan-all", "--prune-pitfalls"];
+  const expected = [[primary, "demo", "abc1234"], [sibling, "sibling", "def5678"],
+    [second, "sibling", "fed4321"], [third, "sibling", "cab9876"]];
+  const preview = JSON.parse(run(process.execPath, [...args, "--dry-run"], root));
+  assert.deepEqual(preview.shipped.map(({ changeId, project, commit }) => [changeId, project, commit]), expected);
+  assert.deepEqual(preview.pruned_rules.map((rule) => rule.change_ids), [[sibling]]);
+  assert.equal(readFileSync(pitfalls, "utf8"), rules);
+  assert.equal(run("git", ["status", "--porcelain"], root), "");
+  const invalid = spawnSync(process.execPath,
+    [...args, "--also-ship", `sibling:missing-0123456789abcdefghjkmnpqrs@abc1234`], { cwd: root, encoding: "utf8" });
+  assert.equal(invalid.status, 1);
+  assert.match(invalid.stderr, /Missing active brief/);
+  assert.equal(run("git", ["status", "--porcelain"], root), "");
+  assert.equal(existsSync(path.join(evidenceRoot, "waves")), false);
+
+  const gitLock = path.join(root, ".git", "index.lock");
+  writeFileSync(gitLock, "");
+  try {
+    const failed = spawnSync(process.execPath, args, { cwd: root, encoding: "utf8" });
+    assert.equal(failed.status, 1);
+    assert.match(failed.stderr, /index\.lock/);
+  } finally {
+    rmSync(gitLock);
+  }
+  assert.equal(run("git", ["status", "--porcelain"], root), "");
+
+  const result = JSON.parse(run(process.execPath, args, root));
+  assert.equal(result.wave_plan.project, null);
+  assert.ok([...result.wave_plan.excluded.map(({ brief }) => brief), ...result.wave_plan.recommendation.briefs]
+    .some(({ changeId, project }) => changeId === next && project === "sibling"));
+  assert.deepEqual(result.pruned_rules, preview.pruned_rules);
+  assert.deepEqual(result.commit_paths, preview.commit_paths);
+  assert.equal(readFileSync(pitfalls, "utf8"), rules.replace(/^2\..*\r\n +Continuation.*\r\n/m, "").replace(/^3\./m, "2."));
+  for (const [id, project, commit] of expected) {
+    const from = `projects/${project}/briefs/now/${id}.md`;
+    const to = `projects/${project}/briefs/shipped/2026-12/${id}.md`;
+    assert.ok(result.commit_paths.includes(from));
+    assert.ok(result.commit_paths.includes(to));
+    assert.equal(existsSync(path.join(root, from)), false);
+    assert.ok(readFileSync(path.join(root, to), "utf8").includes(`shipped_commit: ${commit}`));
+  }
+  assert.ok(result.commit_paths.includes("runbooks/pitfalls.md"));
+
+  const all = JSON.parse(run(process.execPath, [wiki, "wave-close", "--root", root, "--project", "all",
+    "--wave-id", "wave-all", "--date", "2026-12-07", "--evidence-root", evidenceRoot,
+    "--also-ship", `sibling/${open}@abc1234`, "--dry-run"], root));
+  assert.equal(all.project, "sibling");
+  assert.equal(all.recap_path, "logs/wave-recaps/sibling/wave-all.json");
 });
 
 test("wiki-check validates depends_on, duplicate title prefix, and priority; wave-plan reports parallelReadiness and headroomAlerts", () => {

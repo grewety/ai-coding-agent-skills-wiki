@@ -1,7 +1,7 @@
 import { constants, closeSync, fstatSync, openSync, readSync } from "node:fs";
 import path from "node:path";
-import { atomicWrite, briefIdClaims, generateChangeId, lanes, safeVaultPath, sha256Hex,
-  slugPattern, validCalendarDate, withLock } from "./lib.mjs";
+import { assertFileSnapshot, atomicWrite, briefIdClaims, fileSnapshot, generateChangeId, lanes,
+  markdownOutsideCode, projectNames, safeVaultPath, sha256Hex, slugPattern, validCalendarDate } from "./lib.mjs";
 import { readLaneBriefs, readShippedBriefs, requireProject } from "./wiki.mjs";
 
 const digestPattern = /^[a-f0-9]{64}$/;
@@ -68,13 +68,13 @@ function readVerificationRecord(root, source) {
   }
 }
 
-function auditFriction(root, record) {
+function auditFriction(root, record, inlineBytes) {
   const { source, sha256 } = record.friction_log;
   const evidence = { source, sha256 };
   const unavailable = (reason) => ({ status: "unavailable", evidence, reason, receipt_retries: null, counts: null });
   let bytes;
   try {
-    bytes = readEvidence(root, source);
+    bytes = inlineBytes ?? readEvidence(root, source);
   } catch (error) {
     return unavailable(error.code === "ENOENT" ? "missing" : "unreadable");
   }
@@ -108,19 +108,21 @@ function candidate(record, kind, count, evidence, isGovernance) {
 }
 
 const maxPitfallsTarget = 15;
+const pitfallsPath = "runbooks/pitfalls.md";
 
-function auditPitfalls(root, project) {
-  let text;
+function auditPitfalls(root, project, shipments, content) {
+  let text = content?.toString("utf8");
   try {
-    text = readRegular(safeVaultPath(root, "runbooks/pitfalls.md")).toString("utf8");
+    text ??= readRegular(safeVaultPath(root, pitfallsPath)).toString("utf8");
   } catch (error) {
     if (error.code === "ENOENT") {
       return { active_count: 0, target_max: maxPitfallsTarget, untracked_count: 0, shipped_fix_links: [], needs_pruning: false };
     }
     throw error;
   }
-  const shippedIds = new Set();
-  for (const name of new Set([project, "wiki"])) {
+  const projects = new Set([project, "wiki"]);
+  const shippedIds = new Set(shipments.filter((item) => projects.has(item.project)).map((item) => item.changeId));
+  for (const name of projects) {
     try {
       for (const brief of readShippedBriefs(root, name)) {
         for (const id of briefIdClaims(brief)) shippedIds.add(id);
@@ -149,6 +151,63 @@ function auditPitfalls(root, project) {
     untracked_count,
     shipped_fix_links,
     needs_pruning: active_count > maxPitfallsTarget || untracked_count > 0 || shipped_fix_links.length > 0,
+  };
+}
+
+export function planPitfallsPrune(root, shipments = []) {
+  const file = safeVaultPath(root, pitfallsPath);
+  let original;
+  try {
+    original = fileSnapshot(file);
+  } catch (error) {
+    if (error.code === "ENOENT") return { pruned_rules: [], commit_paths: [] };
+    throw error;
+  }
+  const shippedIds = new Set(shipments.map(({ changeId }) => changeId));
+  for (const project of projectNames(root)) {
+    for (const { file } of readShippedBriefs(root, project)) shippedIds.add(path.basename(file, ".md"));
+  }
+
+  const text = original.bytes.toString("utf8");
+  const lines = text.match(/[^\n]*\n|[^\n]+$/g) ?? [];
+  const markdown = markdownOutsideCode(text);
+  const heading = markdown.findIndex((line) => /^## Active Rules\s*$/.test(line));
+  // Older runbooks have a single numbered list beneath the title.
+  const start = heading < 0 ? 0 : heading + 1;
+  const end = markdown.findIndex((line, index) => index >= start && /^#{1,2}\s/.test(line) &&
+    (heading >= 0 || /^##\s/.test(line)));
+  const active = lines.slice(start, end < 0 ? lines.length : end);
+  const pruned_rules = [];
+  let remaining = 0;
+  const retained = [];
+  for (let index = 0; index < active.length;) {
+    const outsideCode = markdown[start + index];
+    const line = active[index++];
+    const match = outsideCode && /^(\d+)\.[ \t]+\S/.exec(line);
+    if (!match) {
+      retained.push(line);
+      continue;
+    }
+    const continuation = [];
+    while (index < active.length && /^[ \t]+\S/.test(active[index])) continuation.push(active[index++]);
+    const rule = [line, ...continuation].join("");
+    const ids = [...rule.matchAll(/\[fix:\s*\[\[([^\]|]+)(?:\|[^\]]+)?\]\]\]/g)].map((match) => match[1].trim());
+    if (!rule.includes("[external]") && ids.length && ids.every((id) => shippedIds.has(id))) {
+      pruned_rules.push({ number: Number(match[1]), change_ids: [...new Set(ids)], rule: rule.trimEnd() });
+    } else {
+      retained.push(line.replace(/^\d+/, String(++remaining)), ...continuation);
+    }
+  }
+  if (!pruned_rules.length) return { pruned_rules, commit_paths: [] };
+  const content = Buffer.from([...lines.slice(0, start), ...retained, ...(end < 0 ? [] : lines.slice(end))].join(""));
+  return {
+    pruned_rules, commit_paths: [pitfallsPath], content,
+    apply() {
+      atomicWrite(file, content, { beforeAttempt() {
+        safeVaultPath(root, pitfallsPath);
+        assertFileSnapshot(file, original);
+      } });
+    },
   };
 }
 
@@ -184,22 +243,24 @@ export function validateRetrospective(input) {
   return { retrospective, missing };
 }
 
-export function auditWave(root, { project, evidenceRoot, waveRecord, retrospective } = {}) {
+export function auditWave(root, { project, evidenceRoot, waveRecord, retrospective, inlineEvidence, shipments = [], pitfallsContent } = {}) {
   requireProject(root, project, "wave-recap");
   if (!path.isAbsolute(evidenceRoot ?? "")) throw new Error("An absolute --evidence-root is required");
-  const { bytes, record } = readVerificationRecord(evidenceRoot, waveRecord);
+  const { bytes, record } = inlineEvidence
+    ? { bytes: inlineEvidence.verification, record: JSON.parse(inlineEvidence.verification) }
+    : readVerificationRecord(evidenceRoot, waveRecord);
   if (record?.schema_version !== 1 || record.project !== project ||
       typeof record.wave_id !== "string" || record.wave_id.length > 100 || !slugPattern.test(record.wave_id) ||
       !validCalendarDate(record.date) || record.date < "1970-01-01" || !["completed", "halted"].includes(record.state) ||
       !validEvidencePath(record.friction_log?.source) || typeof record.friction_log.sha256 !== "string" ||
       !digestPattern.test(record.friction_log.sha256)) throw new Error(`Wave verification record ${waveRecord}: invalid closed record`);
   const evidence = { source: waveRecord, sha256: sha256Hex(bytes) };
-  const friction = auditFriction(evidenceRoot, record);
+  const friction = auditFriction(evidenceRoot, record, inlineEvidence?.friction);
   const candidates = Object.entries(friction.counts ?? {}).filter(([, count]) => count > 0)
     .map(([kind, count]) => candidate(record, kind, count, friction.evidence, Object.hasOwn(governance, kind)));
   const provisional_hints = candidates.filter(({ status }) => status === "brief")
     .map(({ change_id, kind, count, evidence }) => ({ change_id, kind, count, evidence }));
-  const pitfalls_audit = auditPitfalls(root, project);
+  const pitfalls_audit = auditPitfalls(root, project, shipments, pitfallsContent);
   const retroSource = retrospective !== undefined ? retrospective : record.retrospective;
   const retroCheck = retroSource !== undefined ? validateRetrospective(retroSource) : null;
   return {
@@ -228,40 +289,47 @@ function laterBrief(recap, item) {
   ].join("\n");
 }
 
-export function writeWaveRecap(root, recap, { writeRecap, writeBriefs }) {
-  if (!writeRecap && !writeBriefs) return;
-  withLock(root, () => {
-    const { project, wave_id: wave } = recap;
-    const pending = new Map();
-    const add = (relative, content) => {
-      const file = safeVaultPath(root, relative);
-      try {
-        if (readRegular(file).toString("utf8") !== content) throw new Error("Wave output already exists with different content");
-      } catch (error) {
-        if (error.code !== "ENOENT") throw error;
-        pending.set(file, content);
-      }
-    };
-    if (writeRecap) add(`logs/wave-recaps/${project}/${wave}.json`, `${JSON.stringify(recap, null, 2)}\n`);
-    if (writeBriefs && recap.candidates.length) {
-      const occupied = new Map();
-      const briefs = [...lanes.flatMap((lane) => readLaneBriefs(root, project, lane, { includeInvalid: true })),
-        ...readShippedBriefs(root, project)];
-      for (const brief of briefs) {
-        for (const id of briefIdClaims(brief)) {
-          if (!occupied.has(id)) occupied.set(id, []);
-          occupied.get(id).push(brief.file);
-        }
-      }
-      for (const item of recap.candidates) {
-        const relative = `projects/${project}/briefs/later/${item.change_id}.md`;
-        const claims = occupied.get(item.change_id) ?? [];
-        if (claims.length && (claims.length !== 1 || claims[0] !== safeVaultPath(root, relative))) {
-          throw new Error("Wave candidate identity already exists outside its expected later brief");
-        }
-        add(relative, laterBrief(recap, item));
+export function prepareWaveRecap(root, recap, { writeRecap, writeBriefs, pruning }) {
+  const { project, wave_id: wave } = recap;
+  const pending = new Map();
+  const add = (relative, content, acceptExisting = () => false) => {
+    const file = safeVaultPath(root, relative);
+    try {
+      const existing = readRegular(file).toString("utf8");
+      if (existing !== content && !acceptExisting(existing)) throw new Error("Wave output already exists with different content");
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      pending.set(file, content);
+    }
+  };
+  if (writeRecap) {
+    add(`logs/wave-recaps/${project}/${wave}.json`, `${JSON.stringify(recap, null, 2)}\n`, (existing) => {
+      if (!pruning) return false;
+      // An existing recap retains its historical audit when pruning is run later.
+      const previous = JSON.parse(existing);
+      return JSON.stringify({ ...previous, pitfalls_audit: recap.pitfalls_audit }) === JSON.stringify(recap);
+    });
+  }
+  if (writeBriefs && recap.candidates.length) {
+    const occupied = new Map();
+    const briefs = [...lanes.flatMap((lane) => readLaneBriefs(root, project, lane, { includeInvalid: true })),
+      ...readShippedBriefs(root, project)];
+    for (const brief of briefs) {
+      for (const id of briefIdClaims(brief)) {
+        if (!occupied.has(id)) occupied.set(id, []);
+        occupied.get(id).push(brief.file);
       }
     }
+    for (const item of recap.candidates) {
+      const relative = `projects/${project}/briefs/later/${item.change_id}.md`;
+      const claims = occupied.get(item.change_id) ?? [];
+      if (claims.length && (claims.length !== 1 || claims[0] !== safeVaultPath(root, relative))) {
+        throw new Error("Wave candidate identity already exists outside its expected later brief");
+      }
+      add(relative, laterBrief(recap, item));
+    }
+  }
+  return () => {
     for (const [file, content] of pending) atomicWrite(file, content, { createOnly: true });
-  });
+  };
 }
