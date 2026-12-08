@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-macos-shard-rebalance-and-sast-parity-hardening
 change_id: ci-macos-shard-rebalance-and-sast-parity-hardening-01m9bvy8ag46q49emwcxpn49zr
 github_issue: 380
-prs: "383"
-lane: now
-status: active
+prs: "382, 383, 384"
+lane: shipped
+status: shipped
 stage: pr-checks
 next_action: PR #383 open (Claude R1 approve on b45a4bc); waiting for full native CI matrix and Aikido checks to settle
 worktree_head: b45a4bc43fd646ed41f336d74a1186e4b10d8e25
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/verify-pages-parity.mjs, scripts/run-readonly-review.mjs, tests/test-shard.test.mjs, tests/check-candidate.test.mjs, tests/pages-parity.test.mjs, tests/run-readonly-review.test.mjs
 scope_specs: ci-supply-chain, native-test-scheduling, worktree-readonly-review
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 12303e8
+receipt_sha256: none
+summary: "Wave 32 shipped macOS 2-shard CI rebalance (13s skew vs 3m21s; full native CI 5m38s vs 14m), verify-pages-parity SAST sink enforcement + 100 MiB readClosed + stray-BOM diagnostics (#383, 285bb75), 11 Wave 31 spec wording precision restorations (#382, 036d849), combined OpenSpec archive (#384, 12303e8), 181/181 Pages parity in 3.53s, and wiki session-rotation normalizeOutput + fail-closed tests (4d84531)"
 ---
 
 # Change Brief: macOS Shard Rebalance and SAST/Parity Hardening

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w32",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w32-verification.json",
+    "sha256": "281ba7b45424f483e39adb372e140234d71e9fcdebb512c103f671cbe768312f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w32-friction.json",
+      "sha256": "3bb065f9d1b6a51a3749c1784d1b94aef8a495d16eb84c7dd91c248289a91c38"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 32 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive PR #384 (12303e8), 4-profile local skill sync, Publish skills (3m41s), and 181/181 live GitHub Pages byte parity (3.53s) in ~31m total wall time (22:22Z-22:53Z, 3x faster than Wave 31's 95m) with 0 CI failures, 0 Aikido threads, and 4/4 first-try Claude Opus 5.5 R1 approvals (34s, 37s, 1m30s, 41s). Key verified speed win: W32-A (#380, PR #383, 285bb75) cut macOS 2-shard CI skew from 3m21s (6m00s vs 9m21s) down to 13s (5m15s vs 5m02s), dropping full native CI wall time from 14m to 5m38s (ubuntu 2m31s, macOS 5m02s-5m15s, Windows 2m39s-5m27s). New critical-path target for Wave 33: Windows 8-shard skew on PR #383 (windows 1/8 5m27s and 4/8 5m12s vs 2/8 2m39s and 7/8 3m03s — 2m48s spread) can be rebalanced from run 48178527373 timings.",
+    "preventable_roundtrips": "Zero PR-CI roundtrips and zero review-fix cycles across all 4 PRs/commits (W32-B PR #382 036d849, W32-C wiki 4d84531, W32-A PR #383 285bb75, Archive PR #384 12303e8). One preventable 1m19s local review abort occurred because run-readonly-review.mjs was invoked with mutable --base origin/main while PR #382 merged and git fetch moved origin/main (f3670e8 -> 036d849), triggering 'base commit or ancestry changed'; pinning resolved baseSha at startup in run-readonly-review.mjs prevents this permanently. Also worktree-lifecycle.mjs --help omitted optional flags (--force-branch, --base, --skip-ff), costing 2 minor CLI retries.",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 31 Supervisor pane term_beee16d9 on startup, closed all 3 Driver panes immediately upon Claude R1 approval, used check-candidate.mjs --out directly for BOM-free JSON, and finished the wave at 202 transcript lines (365 KB, compacted: false). Rotating cleanly to a fresh 0%-context Wave 33 Supervisor in a new visible Orca pane with waves_remaining: 5 and monotonic deadline 2026-12-09T09:07:00.000Z.",
+    "unexpected_footguns": "Three minor footguns observed: (1) run-readonly-review.mjs with mutable --base origin/main aborted after 79s when a sibling PR merge + git fetch advanced origin/main -> solved immediately by pinning exact 40-char SHA --base 036d849 and slated for permanent fix in Wave 33; (2) worktree-lifecycle.mjs --help prints only positional usage and rejects 'retire --help', hiding --force-branch -> slated for Wave 33; (3) W32-A R1 noted that tests/pages-parity.test.mjs truncates a 100 MiB+1 temp file (disk reservation on non-sparse FS) and darwin two-lane guard has 1.4% headroom, while W32-C R1 noted mixed throw vs return failures in session-rotation.mjs checkCleanGitRepo -> all slated cleanly for Wave 33.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide! All 22 OpenSpec specs on main (12303e8) sit <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,511 B, ci-supply-chain 15,042 B, native-test-scheduling 14,621 B, worktree-readonly-review 11,102 B. All 9 skill packages remain under limits (openspec-delivery 44/50 files, autonomous-implementation-review 42/50 files, release-train-supervisor 5,933/6,500 SKILL.md chars). runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 4/4 R1 Claude Opus 5.5 approvals, 0 CI retries, 0 Aikido threads, 0-conflict rebase, 34s combined archive PR #384, 4-profile skill sync, Publish skills, 3.53s 181/181 live Pages parity, and wiki closeout).",
+    "plan_overhaul_actions": "Overhauled Wave 33 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & unblocking first): (1) ai-coding-agent-skills (priority 95: rebalance win32 8-shard weights from Wave 32 PR #383 run 48178527373 timings to close 2m48s Windows skew, widen darwin two-lane guard calibration headroom, pin resolved --base SHA at start of run-readonly-review.mjs against concurrent fetches, and document all options in worktree-lifecycle.mjs --help), (2) ai-coding-agent-skills (priority 88: make tests/pages-parity.test.mjs oversized-file test zero-100MiB-disk via configurable maxFileBytes defaulting to 100 MiB, plus close 2 Wave 32 archive R1 minor wording/style notes in openspec-integration and delivery-wiki), and (3) wiki (priority 85: unify checkCleanGitRepo fail-closed return values in session-rotation.mjs and add unit tests for invalid wave-plan JSON, non-object payloads, empty pointer, and Herdr split undefined stdout)."
+  }
+}

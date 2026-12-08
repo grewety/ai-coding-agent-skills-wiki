@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: wave31-spec-wording-precision-polish
 change_id: wave31-spec-wording-precision-polish-01m9bvy8ch3q66rvrc78rqzvmf
 github_issue: 381
-prs: "382"
-lane: now
-status: active
+prs: "382, 383, 384"
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 next_action: PR #382 merged at 036d849; awaiting W32-A merge for combined OpenSpec archive PR
 worktree_head: 036d849a7275f7dc2232f442695068984f4a96f0
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: openspec/specs/release-train-supervision, openspec/specs/delivery-wiki, openspec/specs/openspec-integration
 scope_specs: delivery-wiki, openspec-integration, release-train-supervision
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 12303e8
+receipt_sha256: none
+summary: "Wave 32 shipped macOS 2-shard CI rebalance (13s skew vs 3m21s; full native CI 5m38s vs 14m), verify-pages-parity SAST sink enforcement + 100 MiB readClosed + stray-BOM diagnostics (#383, 285bb75), 11 Wave 31 spec wording precision restorations (#382, 036d849), combined OpenSpec archive (#384, 12303e8), 181/181 Pages parity in 3.53s, and wiki session-rotation normalizeOutput + fail-closed tests (4d84531)"
 ---
 
 # Change Brief: Wave 31 Spec Wording Precision Polish
