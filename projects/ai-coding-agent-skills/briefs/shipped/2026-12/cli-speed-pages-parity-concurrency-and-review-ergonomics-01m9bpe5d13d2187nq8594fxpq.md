@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: cli-speed-pages-parity-concurrency-and-review-ergonomics
 change_id: cli-speed-pages-parity-concurrency-and-review-ergonomics-01m9bpe5d13d2187nq8594fxpq
 github_issue: 375
-lane: now
-status: in-progress
-stage: implementing
-next_action: Driver W31-A implementing CLI speed, review ergonomics, and openspec-integration headroom
-worktree_head: 62a11ce87efd80704b09c24bbb58cafae4c491bf
+prs: "377, 378, 379"
+lane: shipped
+status: shipped
+stage: pr-checks
+next_action: Waiting for PR #378 native CI + Aikido checks to settle before squash-merge
+worktree_head: fea6b55ae77a78a686cdc9cbd99521df48dd2a90
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/verify-pages-parity.mjs, scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, tests/pages-parity.test.mjs, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs
-scope_specs: ci-supply-chain, openspec-integration
+scope_specs: ci-supply-chain, openspec-integration, worktree-readonly-review
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: f3670e8
+receipt_sha256: none
+summary: "Wave 31 shipped bounded-concurrency Pages parity (3.23s vs 2m35s, 48x faster), check-candidate --out, review BOM/OAuth ergonomics, openspec-integration/release-train-supervision/delivery-wiki headroom (all specs <=32.7KB) (#377, #378), combined archive (#379, f3670e8), and wiki session-rotation normalizeStderr & ordering tests (2e8815f5)"
 ---
 
 # Change Brief: CLI Speed, Pages-Parity Concurrency, and Review Ergonomics

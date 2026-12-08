@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w31",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w31-verification.json",
+    "sha256": "39696aac58421eecbb9597149cc0c355a8420e1614c698f2c5a3126c9d73b82a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w31-friction.json",
+      "sha256": "34dd3d3001fcdd46dca6ef79b9c9eb1b79e31dfbc2ef2209f17a8f0691edfcac"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 31 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive PR #379 (f3670e8), 4-profile local skill sync, Publish skills (4m03s), and 181/181 live GitHub Pages byte parity in ~95m total wall time (20:46Z-22:21Z) with 0 unnecessary human interruptions and ZERO runner acquisition timeouts. Highlights: W31-C wiki (2e8815f5, 2m24s Driver + 32s Claude R1 approve + 1m31s dual-CWD 48/48 tests & ship at a100c0d); W31-B pure OpenSpec (#376, PR #377, 0cd9e40, ~26m Driver + R1->R2 Claude approve 1m01s + 35s fast CI with zero macOS runners); W31-A (#375, PR #378, fa13287, ~26m Driver + R1->R2 Claude approve 1m08s + 0-conflict rebase + readClosed Aikido fix fea6b55 + 50s Claude R3 approve + 14m full native CI: Ubuntu 4m04s, Windows 8/8 2m19s-5m32s, macOS 1/2 6m00s, macOS 2/2 9m21s); Archive PR #379 (f3670e8, 34s archive + 1m01s Claude R1 approve + 35s fast PR CI + 35s push:main fast-path 48174475151); and 181/181 live GitHub Pages parity in 3.23s (3,226ms) with new default concurrency=8 — a 48x speedup vs Wave 30's 2m35s! Concrete Wave 32 speed wins: rebalance macOS 2-shard weights (closing 3m21s skew between macOS 2/2 9m21s and 1/2 6m00s) and remove verify-pages-parity.mjs from check-candidate sinkExemptions so SAST sinks fail locally in 86ms instead of costing a 14m PR CI cycle.",
+    "preventable_roundtrips": "W31-A hit 1 preventable PR-CI roundtrip (f2eb51f -> fea6b55, ~14m) because verify-pages-parity.mjs was exempt in scripts/check-candidate.mjs sinkExemptions and switched to namespace fs.readFile(path.join(...)) for test mocking, triggering Aikido's low-severity file-inclusion PR thread (PRRT_kwDOVCmNi87BcqIH). Switching to canonical realpath + injectable reader = readClosed cleared Aikido automatically (unresolvedThreads: 0) and passed Claude R3 in 50s. Wave 32 removes verify-pages-parity.mjs from sinkExemptions so local script_sast_sinks catches this in 86ms. W31-A R1 also caught unsynchronized worktree-readonly-review OAuth hint text (fixed in R2); W31-A/B both used R1->R2 to refine compacted spec phrasing, while Archive PR #379 passed Claude R1 on first try (1m01s).",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 30 Supervisor pane term_89a60de2 on startup, closed all 3 Driver panes immediately upon Claude approval, used new check-candidate.mjs --out directly for BOM-free JSON (zero PowerShell Out-File friction), and monitored session size via session-rotation.mjs check (363 transcript lines >= 250 soft threshold -> rotate_recommended, compacted: false). Rotating cleanly to a fresh 0%-context Wave 32 Supervisor in a new visible Orca pane with waves_remaining: 6 and monotonic deadline 2026-12-09T09:07:00.000Z.",
+    "unexpected_footguns": "Three minor footguns observed: (1) PowerShell double-quoted gh pr create --body with embedded quotes broke argument parsing -> resolved immediately via --body-file per _meta/voice.md; (2) verify-pages-parity.mjs switching from named readFile to fs.readFile for t.mock.method triggered Aikido's low-severity PR thread because verify-pages-parity.mjs was in check-candidate sinkExemptions -> fixed via readClosed + realpath + injectable reader; (3) macOS 2/2 shard ran 9m21s vs 6m00s on macOS 1/2 (3m21s skew). Zero GitHub runner timeouts and zero Claude OAuth failures (390m headroom).",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide! All 22 OpenSpec specs on main (f3670e8) now sit <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,196 B (-1,577 B), release-train-supervision 31,999 B (-1,650 B), delivery-wiki 31,499 B (-1,456 B). All 9 skill packages remain under limits (openspec-delivery 44/50 files, autonomous-implementation-review 42/50 files, release-train-supervisor 5,933/6,500 SKILL.md chars). runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, R1->R2 Claude reviews, automatic zero-drift Aikido readClosed SAST remediation + R3 review, 0-conflict rebase, 0-rework combined archive PR #379, 4-profile skill sync, Publish skills, 3.23s 181/181 Pages parity, and wiki closeout).",
+    "plan_overhaul_actions": "Overhauled Wave 32 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & unblocking first): (1) ai-coding-agent-skills/ci-macos-shard-rebalance-and-sast-parity-hardening-01m9bvy8ag46q49emwcxpn49zr (priority 95: rebalance macOS 2-shard weights in shard-weights.json, remove verify-pages-parity.mjs from check-candidate sinkExemptions, pass explicit 100 MiB limit to readClosed + realpath/default-reader tests, and emit explicit stray-BOM error in run-readonly-review.mjs), (2) ai-coding-agent-skills/wave31-spec-wording-precision-polish-01m9bvy8ch3q66rvrc78rqzvmf (priority 88: pure OpenSpec fast-CI PR restoring 11 low wording precision items across release-train-supervision, delivery-wiki, and openspec-integration with >= 1,900 B headroom), and (3) wiki/wiki-session-rotation-stdout-normalization-and-error-tests-01m9bvy8ej4x4fy7chjkrq9tvn (priority 85: generalize stdout+stderr normalization across all runner sites in session-rotation.mjs and expand non-poll Buffer/undefined failure tests)."
+  }
+}

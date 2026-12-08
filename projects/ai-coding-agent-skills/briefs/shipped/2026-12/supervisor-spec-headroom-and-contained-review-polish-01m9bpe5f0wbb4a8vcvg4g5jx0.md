@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: supervisor-spec-headroom-and-contained-review-polish
 change_id: supervisor-spec-headroom-and-contained-review-polish-01m9bpe5f0wbb4a8vcvg4g5jx0
 github_issue: 376
-lane: now
-status: in-progress
-stage: implementing
-next_action: Driver W31-B implementing pure OpenSpec spec headroom and contained-review polish
-worktree_head: 62a11ce87efd80704b09c24bbb58cafae4c491bf
+prs: "377, 378, 379"
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+next_action: PR #377 merged at 0cd9e40; awaiting W31-A merge for combined OpenSpec archive PR
+worktree_head: 0cd9e406024bcb267e775b5d69812271d59ccac9
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: openspec/specs/release-train-supervision, openspec/specs/contained-independent-review, openspec/specs/delivery-wiki
 scope_specs: contained-independent-review, delivery-wiki, release-train-supervision
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: f3670e8
+receipt_sha256: none
+summary: "Wave 31 shipped bounded-concurrency Pages parity (3.23s vs 2m35s, 48x faster), check-candidate --out, review BOM/OAuth ergonomics, openspec-integration/release-train-supervision/delivery-wiki headroom (all specs <=32.7KB) (#377, #378), combined archive (#379, f3670e8), and wiki session-rotation normalizeStderr & ordering tests (2e8815f5)"
 ---
 
 # Change Brief: Supervisor Spec Headroom and Contained-Review Polish
