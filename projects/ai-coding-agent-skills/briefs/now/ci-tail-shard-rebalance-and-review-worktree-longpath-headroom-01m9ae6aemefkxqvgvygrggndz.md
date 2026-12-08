@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-tail-shard-rebalance-and-review-worktree-longpath-headroom
 change_id: ci-tail-shard-rebalance-and-review-worktree-longpath-headroom-01m9ae6aemefkxqvgvygrggndz
-github_issue: null
-lane: next
-status: ready
+github_issue: 331
+lane: now
+status: active
+stage: implementing
+next_action: Driver implementing W23-B (OpenSpec + code + tests)
+worktree_head: 7e431d37f745fa7c3095a013b2266c9a05b7217d
 track: loop-improvement
 priority: 90
 depends_on: none

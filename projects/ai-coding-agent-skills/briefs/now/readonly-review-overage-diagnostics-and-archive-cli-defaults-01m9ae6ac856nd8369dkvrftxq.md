@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-overage-diagnostics-and-archive-cli-defaults
 change_id: readonly-review-overage-diagnostics-and-archive-cli-defaults-01m9ae6ac856nd8369dkvrftxq
-github_issue: null
-lane: next
-status: ready
+github_issue: 330
+lane: now
+status: active
+stage: implementing
+next_action: Driver implementing W23-A (OpenSpec + code + tests)
+worktree_head: 7e431d37f745fa7c3095a013b2266c9a05b7217d
 track: loop-improvement
 priority: 96
 depends_on: none

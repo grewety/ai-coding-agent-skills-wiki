@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-pitfalls-raw-marker-dedup-and-planned-scope-hint
 change_id: wiki-pitfalls-raw-marker-dedup-and-planned-scope-hint-01m9ae6ahpe12x4ya7zfj4zpnq
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver implementing W23-C (wiki scripts + tests)
+worktree_head: 36646e8d814562bdcc4a4fcff6c30ed0c909618b
 track: loop-improvement
 priority: 80
 depends_on: none
