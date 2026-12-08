@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-session-rotation-stdout-normalization-and-error-tests
 change_id: wiki-session-rotation-stdout-normalization-and-error-tests-01m9bvy8ej4x4fy7chjkrq9tvn
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W32-C implementing unified stdout/stderr normalization and expanded fail-closed unit tests in session-rotation.mjs
 track: loop-improvement
 priority: 85
 depends_on: none

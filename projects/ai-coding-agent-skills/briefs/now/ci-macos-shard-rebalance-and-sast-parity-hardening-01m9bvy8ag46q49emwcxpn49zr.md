@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-macos-shard-rebalance-and-sast-parity-hardening
 change_id: ci-macos-shard-rebalance-and-sast-parity-hardening-01m9bvy8ag46q49emwcxpn49zr
-github_issue: null
-lane: next
-status: ready
+github_issue: 380
+prs: null
+lane: now
+status: active
+stage: implementing
+next_action: Driver W32-A implementing macOS shard rebalance, SAST sink enforcement, 100 MiB Pages parity cap, and stray-BOM diagnostics
+worktree_head: f3670e82fa1a16c5dfc743a52b717d4b76fd18f3
 track: loop-improvement
 priority: 95
 depends_on: none
