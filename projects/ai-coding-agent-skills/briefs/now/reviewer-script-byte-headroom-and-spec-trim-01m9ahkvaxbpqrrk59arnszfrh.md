@@ -7,9 +7,10 @@ change_id: reviewer-script-byte-headroom-and-spec-trim-01m9ahkvaxbpqrrk59arnszfr
 github_issue: 336
 lane: now
 status: active
-stage: implementing
-worktree_head: 1f1725f71ba0e539084efd7026ef14cd40f72ba9
-next_action: Driver W24-B implementing reviewer script byte headroom relief, outline polish, spec trim, and fixture hardening
+stage: pr-checks
+prs: [338]
+worktree_head: 367c7a04eb7b9717e756fdd36bd7d36f4c3237c2
+next_action: Watching PR #338 CI and Aikido checks before squash-merge
 track: loop-improvement
 priority: 90
 depends_on: none

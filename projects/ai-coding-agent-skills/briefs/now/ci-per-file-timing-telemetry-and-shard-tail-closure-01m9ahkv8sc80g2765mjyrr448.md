@@ -7,10 +7,10 @@ change_id: ci-per-file-timing-telemetry-and-shard-tail-closure-01m9ahkv8sc80g276
 github_issue: 335
 lane: now
 status: active
-stage: pr-checks
+stage: merged-awaiting-archive
 prs: [337]
-worktree_head: 0788b234464770ff85a9b042abc00eef338e712f
-next_action: Watching PR #337 CI and Aikido checks before squash-merge
+worktree_head: e543c8a
+next_action: Merged at e543c8a; awaiting combined Wave 24 archive after W24-B merges
 track: loop-improvement
 priority: 96
 depends_on: none
