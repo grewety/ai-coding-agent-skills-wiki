@@ -7,9 +7,10 @@ change_id: pages-parity-lightweight-oversized-test-and-spec-polish-01m9bxsa5dg3n
 github_issue: 386
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 12303e824d27ec143644c3dc231b54108fca621f
-next_action: Implementing lightweight oversized pages-parity test and openspec-integration/delivery-wiki wording polish
+stage: pr-checks
+prs: 387
+worktree_head: 49d2b284aef951ecd198478aabddc51e3cb386cf
+next_action: Watching PR #387 checks (verify + Aikido) after Claude R1 approve
 track: loop-improvement
 priority: 88
 depends_on: none
