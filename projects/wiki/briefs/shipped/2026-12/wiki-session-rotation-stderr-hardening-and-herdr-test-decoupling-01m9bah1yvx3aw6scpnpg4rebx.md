@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-session-rotation-stderr-hardening-and-herdr-test-decoupling
 change_id: wiki-session-rotation-stderr-hardening-and-herdr-test-decoupling-01m9bah1yvx3aw6scpnpg4rebx
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver implementing W30-C in isolated worktree
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 843ce036e004b7d617b321517fb0fd06c1498d72
+receipt_sha256: none
+summary: Hardened session-rotation.mjs Buffer/non-empty stderr retention and semantic Herdr test assertions
 ---
 
 # Change Brief: Session-Rotation Stderr Hardening and Herdr Test Decoupling
