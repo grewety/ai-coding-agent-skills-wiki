@@ -4,13 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: aikido-clean-path-helper-and-zero-confirm-policy
 change_id: aikido-clean-path-helper-and-zero-confirm-policy-01m993akd76eeyvw9qy8rctvvy
-github_issue: null
-lane: next
-status: ready
+github_issue: 299
+lane: now
+status: active
+stage: implementing
+worktree_head: 777ebe1af52b99ac67df9854730f9abc01881e83
+next_action: Driver W17-B implementing assertContainedPath in both record-io.mjs copies and self-improvement-loop.md policy reference
 track: loop-improvement
 priority: 60
 depends_on: none
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/record-io.mjs, skills/software-development/openspec-delivery/scripts/record-io.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, tests/record-io-containment.test.mjs
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/record-io.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/record-io.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, tests/record-io-containment.test.mjs
 scope_specs: path-containment-and-self-improvement
 updated: 2026-12-08
 ---
@@ -32,7 +35,7 @@ Observed across Waves 10–13:
 
 ## Scope
 
-1. Add a reusable, fail-closed `assertContainedPath(root, target)` helper (using `path.resolve` + `path.relative` non-escaping checks recognized cleanly by Aikido/opengrep) inside both byte-identical `record-io.mjs` copies (`autonomous-implementation-review` and `openspec-delivery`) and route dynamic file accesses through it.
+1. Add a reusable, fail-closed `assertContainedPath(root, target)` helper (using `path.resolve` + `path.relative` non-escaping checks recognized cleanly by Aikido/opengrep) inside both byte-identical `record-io.mjs` copies (`release-train-supervisor` and `wiki-delivery-sync`) and route dynamic file accesses through it.
 2. Add unit tests (`tests/record-io-containment.test.mjs`) verifying valid contained paths pass and `..` / prefix-collision / drive-escape paths fail closed, plus verify local `opengrep-cli` / Aikido rules report `0` findings on `record-io.mjs`.
 3. Add `skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md` codifying:
    - **Zero-Confirmation Approach Default:** Execute the safe, reversible recommended default directly (logging a 1-line audit note) whenever goal, scope, invariants, and spend caps have zero drift; escalate ONLY on real governance gates.

@@ -4,14 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-windows-shard-balance-and-static-sast-lint
 change_id: ci-windows-shard-balance-and-static-sast-lint-01m99n55y9h2mvqmnc07w2c5fc
-github_issue: null
-lane: next
-status: ready
+github_issue: 298
+lane: now
+status: active
+stage: implementing
+worktree_head: 777ebe1af52b99ac67df9854730f9abc01881e83
+next_action: Driver W17-A implementing Windows 4-shard rebalance, check:candidate SAST lint, host-OAuth fallback, and worktree retire pre-check
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, scripts/worktree-lifecycle.mjs, tests/test-shard.test.mjs, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs, tests/worktree-lifecycle.test.mjs
-scope_specs: worktree-readonly-review, native-test-scheduling, delivery-preflight-automation
+scope_specs: worktree-readonly-review, native-test-scheduling, delivery-preflight-automation, openspec-protected-finish
 updated: 2026-12-08
 ---
 
