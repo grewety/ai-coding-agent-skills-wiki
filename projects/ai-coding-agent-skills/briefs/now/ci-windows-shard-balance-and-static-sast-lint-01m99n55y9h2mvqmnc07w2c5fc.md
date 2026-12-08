@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: ci-windows-shard-balance-and-static-sast-lint
 change_id: ci-windows-shard-balance-and-static-sast-lint-01m99n55y9h2mvqmnc07w2c5fc
 github_issue: 298
+prs: [300]
 lane: now
 status: active
-stage: implementing
-worktree_head: 777ebe1af52b99ac67df9854730f9abc01881e83
-next_action: Driver W17-A implementing Windows 4-shard rebalance, check:candidate SAST lint, host-OAuth fallback, and worktree retire pre-check
+stage: pr-review
+worktree_head: 9db4880bf37cb428c9e1d071a5d742133783f587
+next_action: PR #300 open after Claude Opus 5.5 R1 approve (9db4880b); monitoring 3-OS CI and Aikido checks
 track: loop-improvement
 priority: 85
 depends_on: none
