@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-readiness-scope-paths-existence-check
 change_id: wiki-readiness-scope-paths-existence-check-01m99re0vg4wg2f9e90jtdjcs9
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: "W19-C Driver implementing cross-project wave planning/rotation and scope_paths readiness lint"
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki-wave.mjs, scripts/wiki-check.mjs, scripts/session-rotation.mjs, scripts/wiki.test.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: d8b53f9262033103112437075d9e3f01a222a24e
+receipt_sha256: none
+summary: "Added cross-project wave planning & rotation (--project all default), distinct repo-root verification, scope_specs: none suppression, and read-only scope_paths readiness lint (35/35 tests, Claude Opus 5.5 R2 approve 0 findings)"
 ---
 
 # Change Brief: Cross-Project Wave Planning, Rotation, and Scope-Path Readiness Lint
