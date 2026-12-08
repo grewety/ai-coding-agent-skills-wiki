@@ -7,9 +7,10 @@ change_id: ci-per-file-timing-telemetry-and-shard-tail-closure-01m9ahkv8sc80g276
 github_issue: 335
 lane: now
 status: active
-stage: implementing
-worktree_head: 1f1725f71ba0e539084efd7026ef14cd40f72ba9
-next_action: Driver W24-A implementing OpenSpec change, telemetry, shard weights, and preflight/OAuth fixes
+stage: pr-checks
+prs: [337]
+worktree_head: 0788b234464770ff85a9b042abc00eef338e712f
+next_action: Watching PR #337 CI and Aikido checks before squash-merge
 track: loop-improvement
 priority: 96
 depends_on: none
