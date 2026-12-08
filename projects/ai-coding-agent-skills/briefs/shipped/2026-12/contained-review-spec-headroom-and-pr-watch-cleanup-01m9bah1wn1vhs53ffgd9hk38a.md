@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: contained-review-spec-headroom-and-pr-watch-cleanup
 change_id: contained-review-spec-headroom-and-pr-watch-cleanup-01m9bah1wn1vhs53ffgd9hk38a
-github_issue: "#371"
-prs: ["#372"]
-lane: now
-status: active
+github_issue: 371
+prs: "372, 374"
+lane: shipped
+status: shipped
 stage: awaiting-archive
 worktree_head: 9a69d48d6cfee847cebfa3e0b7534dfd7e0520c9
 next_action: PR #372 merged (9a69d48d); awaiting PR #373 merge for combined Wave 30 archive
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor, tests/pr-watch-snapshot.test.mjs
 scope_specs: contained-independent-review, pr-watch-snapshot, release-train-supervision
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 62a11ce87efd80704b09c24bbb58cafae4c491bf
+receipt_sha256: none
+summary: "Compacted contained-independent-review/spec.md (34,432 B -> 32,799 B) with zero normative loss, tightened pr-watch-snapshot runnerOutage checks and spec wording, and bumped release-train-supervisor 1.11.5 / delivery-operations 1.16.7 (#371, PR #372, archive PR #374)"
 ---
 
 # Change Brief: Contained-Review Spec Headroom and PR-Watch Cleanup

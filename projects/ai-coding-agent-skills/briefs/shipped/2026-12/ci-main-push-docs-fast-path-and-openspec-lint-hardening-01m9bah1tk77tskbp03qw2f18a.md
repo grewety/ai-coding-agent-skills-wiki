@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-main-push-docs-fast-path-and-openspec-lint-hardening
 change_id: ci-main-push-docs-fast-path-and-openspec-lint-hardening-01m9bah1tk77tskbp03qw2f18a
-github_issue: "#370"
-prs: ["#373"]
-lane: now
-status: active
+github_issue: 370
+prs: "373, 374"
+lane: shipped
+status: shipped
 stage: pr-checks
 worktree_head: 830454004c02775bc8093bb3c859db5b828f2e35
 next_action: Rebased onto 9a69d48d; waiting for PR #373 CI and Aikido checks
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, scripts/validate-openspec-metadata.mjs, tests/agent-setup.test.mjs, tests/ci-supply-chain.test.mjs, tests/openspec-metadata.test.mjs, tests/test-shard.test.mjs
 scope_specs: ci-supply-chain, native-test-scheduling, openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 62a11ce87efd80704b09c24bbb58cafae4c491bf
+receipt_sha256: none
+summary: "Added fail-closed docs/OpenSpec-only main push fast path with per-SHA concurrency isolation and 12 fast suites, hardened OpenSpec scenario bullet lint and shard calibration coverage, and fixed Windows agent-setup.test.mjs EBUSY PATH poisoning (#370, PR #373, archive PR #374)"
 ---
 
 # Change Brief: Main-Push Docs Fast Path and OpenSpec Lint Hardening
