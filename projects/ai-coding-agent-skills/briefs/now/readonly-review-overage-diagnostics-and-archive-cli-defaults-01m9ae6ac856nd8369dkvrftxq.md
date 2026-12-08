@@ -7,10 +7,10 @@ change_id: readonly-review-overage-diagnostics-and-archive-cli-defaults-01m9ae6a
 github_issue: 330
 lane: now
 status: active
-stage: pr-open
+stage: merged
 prs: [332]
-next_action: Watching PR #332 CI and Aikido checks
-worktree_head: 60e51be3ab257c80c03c05a3d5746cdd869245ab
+next_action: PR #332 merged at 482962d; awaiting PR #333 for combined archive
+worktree_head: 482962d
 track: loop-improvement
 priority: 96
 depends_on: none
