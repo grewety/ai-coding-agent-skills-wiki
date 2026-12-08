@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w28",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w28-verification.json",
+    "sha256": "bd1f0378c6b7bfa50f577bede62792c6d183b6b1c7a38347ea0d5c9cfa31594f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w28-friction.json",
+      "sha256": "dc9de3491df05519e97d98dd27e46475fbc0f6e8af1ffb154fdcf826f445ca1a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 28 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive in ~98m total wall time (14:29Z-16:07Z) with 0 human interruptions and 3/3 first-round Claude Opus 5.5 feature approves: W28-C wiki (00d91b9 / fd1392b, 3m57s Driver + 28s Claude R1 approve + 1m39s dual-CWD verify & ship), W28-A (#360, PR #363, cb3d310, 18m37s Driver + 48s Claude R1 approve + 11m31s CI where ALL 8 Windows shards finished in 2m38s-4m39s, slashing the 6m23s Windows tail!), W28-B (#361, PR #362, 74ccb37, 13m02s Driver + 48s Claude R1 approve + 0-conflict rebase + 2s check:candidate + 48m CI solely due to 3-way GitHub Actions macos-latest arm64 runner-acquisition timeouts: 15m + 15m + 10m across 2 targeted --failed reruns), and combined archive PR #364 (2bfdefd, 45s archive + R1/R2 Claude closure polish + 90s CI). Clear new #1 critical path: 3-way macOS arm64 runner contention (48m of 98m); reducing macOS matrix from 3 shards to 2 shards in Wave 29 cuts concurrent macOS runner demand by 33% while Windows stays blazing fast at 8 shards.",
+    "preventable_roundtrips": "Two concrete roundtrips surfaced and are eliminated in Wave 29: (1) W28-A spec compaction stripped '- ' bullets from 216 WHEN/THEN lines in openspec-integration/spec.md plus left a mechanical 'keepd' typo, passing openspec validate --strict but triggering Claude Opus 5.5 Archive R1 & R2 closure rework (adding a deterministic bare WHEN/THEN bullet-format lint in validate-openspec-metadata.mjs eliminates this permanently); (2) live dogfooding of W28-B's fixed pr-watch-snapshot.mjs on PR #362 caught 3 live steps: [] macOS runner-acquisition outages as RUNNER_OUTAGE_RERUNNABLE, proving the fix immediately, while Claude R1 flagged avoidable annotation API calls before AIKIDO_THREAD/RUNNING early returns. Zero rebase conflicts on PR #362.",
+    "token_efficiency": "Started from a clean 0%-context visible Orca rotation, closed retired Wave 27 Supervisor pane term_0d064d6f on startup, achieved 3/3 first-round Claude Opus 5.5 approves on feature PRs (28s, 48s, 48s), closed all 3 Driver panes immediately upon approval, and checked session size via session-rotation.mjs check (318 transcript lines >= 250 soft threshold -> rotate_recommended). Rotating cleanly to a fresh 0%-context Wave 29 Supervisor pane via the newly shipped bounded startup-verify polling in session-rotation.mjs (monotonic bounds: waves_remaining 2 -> 1, deadline 2026-12-09T06:06:00.000Z).",
+    "unexpected_footguns": "Three footguns observed: (1) 3 concurrent macos-latest arm64 jobs repeatedly exhausted GitHub Actions' macOS runner pool (5x 15m steps: [] timeouts across Waves 27-28); (2) openspec validate --strict did not catch bare WHEN/THEN lines missing '- ' bullets during aggressive spec compaction (plus one mechanical 'keepd' typo and 3 minor normative compression drifts caught by Claude R1/R2 closure review — archive immutability preserved while repairing promoted specs directly; documented here for provenance); (3) one Claude R2 stdin-pipe invocation stalled at 180s on a 111 KB archive diff before succeeding cleanly on retry in 1m23s.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide (openspec-integration now 33,422 B with 578 B below alert / 1,078 B below 34,500 B cap; delivery-wiki now 32,955 B with 1,045 B below alert / 3,045 B below 36,000 B cap; all skill .mjs <= 41,959 B). However, release-train-supervision/spec.md now sits at 33,976 B (only 24 B below 34,000 B alert) and contained-independent-review/spec.md at 34,432 B. Wave 29-B compacts release-train-supervision to <= 32,800 B (>= 1,200 B headroom). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 0-conflict rebase, 2 automatic verified steps: [] macOS runner-outage reruns, combined archive PR #364 with R1/R2 closure fixes, local skill sync across all 4 profiles, Publish skills verification, and wiki closeout). Zero Aikido SAST findings across PRs #362, #363, and #364.",
+    "plan_overhaul_actions": "Overhauled Wave 29 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & unblocking first): (1) ai-coding-agent-skills/ci-2-shard-macos-contention-relief-and-openspec-bullet-format-lint-01m9b6m0peyj0bjrfvykwv2627 (priority 95: 2-shard macOS CI to eliminate 3-way arm64 runner pool timeouts + bare WHEN/THEN bullet-format lint in validate-openspec-metadata.mjs + dynamic top-total hotspot check + unmeasured-file fallback), (2) ai-coding-agent-skills/pr-watch-snapshot-lazy-outage-checks-and-supervisor-spec-headroom-01m9b6m0rqnspv1k8t2vph9v6k (priority 90: lazy runnerOutage annotation API calls + precedence/duplicate-verify tests + release-train-supervision spec compaction <= 32,800 B + release-train-supervisor 1.11.4 / delivery-operations 1.16.6), and (3) wiki/wiki-session-rotation-stderr-diagnostics-and-herdr-polling-tests-01m9b6m0v6yvqk384f1e5tt5q1 (priority 85: preserve last read stderr on rotation timeout + Herdr polling/timeout tests + post-deadline boundary test)."
+  }
+}

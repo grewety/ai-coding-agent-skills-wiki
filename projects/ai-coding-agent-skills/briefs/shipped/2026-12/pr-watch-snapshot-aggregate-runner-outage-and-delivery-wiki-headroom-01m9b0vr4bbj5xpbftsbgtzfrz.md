@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: pr-watch-snapshot-aggregate-runner-outage-and-delivery-wiki-headroom
 change_id: pr-watch-snapshot-aggregate-runner-outage-and-delivery-wiki-headroom-01m9b0vr4bbj5xpbftsbgtzfrz
 github_issue: 361
-prs: [362]
-lane: now
-status: active
+prs: "363, 362, 364"
+lane: shipped
+status: shipped
 stage: pr-open
 worktree_head: 2249a0d5fcdc29b191ce2b113af34844768ecb17
 next_action: Monitoring rebased PR #362 CI checks on new 8-shard Windows matrix (2249a0d)
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor, tests/pr-watch-snapshot.test.mjs
 scope_specs: pr-watch-snapshot, delivery-wiki
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 2bfdefd
+receipt_sha256: none
+summary: "Wave 28 shipped 8-shard Windows CI (2m38s-4m39s) + agent-setup flake hardening + openspec-integration headroom (#363, cb3d310), pr-watch-snapshot aggregate runner-outage classification + delivery-wiki headroom + release-train-supervisor 1.11.3 (#362, 74ccb37), combined OpenSpec archive (#364, 2bfdefd), and wiki session-rotation startup-verify polling + Conflict Playbook polish (fd1392b)"
 ---
 
 # Change Brief: PR-Watch Snapshot Aggregate Runner-Outage Classification and Delivery-Wiki Spec Headroom

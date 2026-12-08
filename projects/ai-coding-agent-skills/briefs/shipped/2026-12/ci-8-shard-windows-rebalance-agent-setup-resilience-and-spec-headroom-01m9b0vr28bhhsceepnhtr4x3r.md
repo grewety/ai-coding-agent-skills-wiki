@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-8-shard-windows-rebalance-agent-setup-resilience-and-spec-headroom
 change_id: ci-8-shard-windows-rebalance-agent-setup-resilience-and-spec-headroom-01m9b0vr28bhhsceepnhtr4x3r
 github_issue: 360
-prs: [363]
-lane: now
-status: active
+prs: "363, 362, 364"
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 worktree_head: cb3d310b61f683e864d1b3777d03f004a8b035bc
 next_action: PR #363 squash-merged (cb3d310); awaiting PR #362 merge for combined Wave 28 OpenSpec archive
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/ci-supply-chain.test.mjs, tests/agent-setup.test.mjs
 scope_specs: native-test-scheduling, openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 2bfdefd
+receipt_sha256: none
+summary: "Wave 28 shipped 8-shard Windows CI (2m38s-4m39s) + agent-setup flake hardening + openspec-integration headroom (#363, cb3d310), pr-watch-snapshot aggregate runner-outage classification + delivery-wiki headroom + release-train-supervisor 1.11.3 (#362, 74ccb37), combined OpenSpec archive (#364, 2bfdefd), and wiki session-rotation startup-verify polling + Conflict Playbook polish (fd1392b)"
 ---
 
 # Change Brief: 8-Shard Windows CI Rebalance, Agent-Setup Flake Hardening, and Integration Spec Headroom
