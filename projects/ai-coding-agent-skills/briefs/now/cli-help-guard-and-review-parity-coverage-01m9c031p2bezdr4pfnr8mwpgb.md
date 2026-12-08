@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: cli-help-guard-and-review-parity-coverage
 change_id: cli-help-guard-and-review-parity-coverage-01m9c031p2bezdr4pfnr8mwpgb
 github_issue: 391
+prs: [392]
 lane: now
 status: active
-stage: implementing
-worktree_head: 77ca978cff1a0d606e2e3f1badb8d932f13ada63
-next_action: Driver proposing, implementing, and validating worktree --help guard + review/parity tests
+stage: pr-checks
+worktree_head: 39c67bab2e62d1997be3fb59d29ee80d61e7a0d0
+next_action: Waiting for PR #392 CI checks and Aikido settlement
 track: loop-improvement
 priority: 88
 depends_on: none
