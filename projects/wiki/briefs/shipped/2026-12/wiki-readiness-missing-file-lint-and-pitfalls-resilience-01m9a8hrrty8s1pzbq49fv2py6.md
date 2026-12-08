@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-readiness-missing-file-lint-and-pitfalls-resilience
 change_id: wiki-readiness-missing-file-lint-and-pitfalls-resilience-01m9a8hrrty8s1pzbq49fv2py6
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W22-C implementing missing-file readiness lint, pitfalls resilience, and CWD-independent tests in w22-c
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki-overlap.mjs, scripts/wiki-wave-recap.mjs, scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 8dbc3c8
+receipt_sha256: none
+summary: "Warn on missing concrete scope_paths in lintNextBriefs, harden shippedPitfallIds and code-aware fenced/lazy-continuation pitfall pruning, make wiki.test.mjs CWD-independent (31/31 tests, Claude Opus 5.5 R2 approve)."
 ---
 
 # Change Brief: Wiki Readiness Missing-File Warnings, Pitfalls Resilience, and CWD-Independent Tests
