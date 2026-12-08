@@ -5,11 +5,11 @@ project: ai-coding-agent-skills
 slug: wave31-spec-wording-precision-polish
 change_id: wave31-spec-wording-precision-polish-01m9bvy8ch3q66rvrc78rqzvmf
 github_issue: 381
-prs: null
+prs: "382"
 lane: now
 status: active
-stage: reviewing
-next_action: Running Direct-CLI Claude Opus 5.5 R1 review for cfc9d33
+stage: pr-checks
+next_action: PR #382 open (Claude R1 approve); waiting for verify-fast and Aikido checks to settle
 worktree_head: cfc9d33e011bf894f3385bed8b97fa9a435ce9e6
 track: loop-improvement
 priority: 88
