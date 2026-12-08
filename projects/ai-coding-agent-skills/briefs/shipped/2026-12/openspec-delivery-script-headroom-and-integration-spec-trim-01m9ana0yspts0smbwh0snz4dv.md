@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-script-headroom-and-integration-spec-trim
 change_id: openspec-delivery-script-headroom-and-integration-spec-trim-01m9ana0yspts0smbwh0snz4dv
 github_issue: 341
-lane: now
-status: active
-stage: implementing
-next_action: Driver W25-B implementing & verifying locally
-worktree_head: 69fbd7ecd1f7155a5bb438bf4e4b28c31d8521fe
+prs: "342, 343, 344"
+lane: shipped
+status: shipped
+stage: pr-checks
+next_action: Watching rebased PR #343 CI and Aikido checks
+worktree_head: ba168cb8b3dd29c5665929fec7463ae23c89325e
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-task-guided.test.mjs
 scope_specs: openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: f08b393
+receipt_sha256: none
+summary: "Wave 25 shipped measured CI shard calibration + Windows flake closure + Windows documentation sh fallback + Claude protocol diagnostics (#340, PR #342, b20eb55), openspec-delivery script byte headroom <=41.96KB + openspec-integration spec trim 34,481B + 1.24.7/0.38.7/1.28.7 sync (#341, PR #343, 1f3b1bf), combined archive (#344, f08b393), and wiki Git-inventory fallback diagnostic + shippedIds dedup test (80fb83d)."
 ---
 
 # Change Brief: OpenSpec Delivery Script Byte Headroom and Integration Spec Trim

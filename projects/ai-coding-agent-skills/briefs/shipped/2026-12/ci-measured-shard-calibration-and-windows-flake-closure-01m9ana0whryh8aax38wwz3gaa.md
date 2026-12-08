@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-measured-shard-calibration-and-windows-flake-closure
 change_id: ci-measured-shard-calibration-and-windows-flake-closure-01m9ana0whryh8aax38wwz3gaa
 github_issue: 340
-lane: now
-status: active
-stage: implementing
-next_action: Driver W25-A implementing & verifying locally
-worktree_head: 69fbd7ecd1f7155a5bb438bf4e4b28c31d8521fe
+prs: "342, 343, 344"
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+next_action: Merged as b20eb55; waiting for PR #343 for combined archive
+worktree_head: b20eb55
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/agent-setup.test.mjs, tests/documentation.test.mjs, scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: native-test-scheduling, worktree-readonly-review
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: f08b393
+receipt_sha256: none
+summary: "Wave 25 shipped measured CI shard calibration + Windows flake closure + Windows documentation sh fallback + Claude protocol diagnostics (#340, PR #342, b20eb55), openspec-delivery script byte headroom <=41.96KB + openspec-integration spec trim 34,481B + 1.24.7/0.38.7/1.28.7 sync (#341, PR #343, 1f3b1bf), combined archive (#344, f08b393), and wiki Git-inventory fallback diagnostic + shippedIds dedup test (80fb83d)."
 ---
 
 # Change Brief: CI Measured Shard Calibration, Windows Flake Closure, and Review Diagnostics

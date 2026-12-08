@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w25",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w25-verification.json",
+    "sha256": "67643b9b5a345e90ef1361bdddfd6135f12ec1cf5314fdd3ca8260768bb19d14"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w25-friction.json",
+      "sha256": "ce1cd73f0e1e1ca300ddfa72313b58874d9a3fe10374cd0a11b41bf6a99f46ff"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 25 shipped 3 cross-project parallel deliverables in ~47m total wall time (11:12Z-11:59Z) with 0 human interruptions: W25-C wiki (80fb83d / 52b1908, ~7m total: 4m08s Driver + 44s Claude R1 approve + 2m04s dual-CWD verify), W25-A (#340, PR #342, b20eb55, 12m45s Driver + 1m14s Claude R1 + 4m53s R1 fix + 1m15s Claude R2 0-finding approve + 6m30s CI), W25-B (#341, PR #343, 1f3b1bf, 27m Driver + 1m24s Claude R1 approve + 5m43s pre-rebase CI + 5m44s rebased CI), and combined archive PR #344 (f08b393, 33s CI + 43s Claude closure approve). Two concrete speed wins surfaced: (1) waiting for PR #343's stale-base CI to finish before rebasing onto b20eb55 spent an avoidable 5m43s duplicate CI cycle — rebasing PR 2 immediately upon PR 1 merge eliminates it; (2) live TEST_SHARD_TIMINGS_MS across PR #342 (run 48051278185) and rebased PR #343 (run 48053480759) pulled 5 of 6 Windows shards cleanly to 2m15s-4m55s (down from 6m12s-6m30s) while pinpointing the last two >5m tails: windows (5/6) (5m27s-5m41s: delivery-operations-briefs 278-285s + item55-pr-fix-lineage-task-guided 188-207s) and macos (1/3) (5m30s-5m53s: review-incremental 194-205s + low-touch-delivery 109-113s + delivery-operations-briefs 87-100s).",
+    "preventable_roundtrips": "Claude Opus 5.5 R1 on W25-A caught a real HIGH Linux regression in 1m14s (tests/test-shards.mjs printTimings checked dirname(resolve(file)) !== root, which would have rejected Linux per-job <ordinal> timing subdirs and failed Ubuntu CI; fixed in 6863672 with nested-subdir unit test and 0-finding R2 approve, enabling first-try 100% green CI on PR #342). Creating the archive worktree with raw git worktree add omitted node_modules, causing archive-change.mjs and validate-openspec-metadata.mjs to fail with ERR_MODULE_NOT_FOUND: yaml until node_modules was junctioned; using scripts/worktree-lifecycle.mjs and making archive-change.mjs worktree-resilient removes this roundtrip permanently.",
+    "token_efficiency": "W25-C, W25-B, and combined archive PR #344 all earned 1-round Claude Opus 5.5 approves (44s, 1m24s, 43s); W25-A converged cleanly in R2 delta (1m15s, 0 findings). All 3 Drivers obeyed stop-immediately-after-handover with zero redundant full npm test runs, and all 3 Driver panes plus Wave 24's retired Supervisor pane closed cleanly. Carried waves_remaining=1 decrements to 0 at Wave 25 close, halting cleanly with zero unnecessary rotation.",
+    "unexpected_footguns": "Four concrete footguns surfaced and map directly to Wave 26 briefs: (1) W25-B R1 Low #1: gate-capture.mjs, detect-agents.mjs, and setup.mjs direct-run guards compare pathToFileURL(process.argv[1]) without realpathSync fallback on Node 22, risking silent exit-0 no-ops via symlink/junction installs or Windows path casing; (2) raw git worktree add omits node_modules for archive-change.mjs/validate-openspec-metadata.mjs/build-distribution.mjs; (3) W25 Archive R1 Lows #1-#3: openspec-integration/spec.md landed at 34,481 B (only 19 B under its own 34,500 B cap) with 3 shortened fail-closed qualifiers and missing trailing blank lines; (4) W25-C R1 Lows #1-#4: degraded Git-inventory readiness diagnostics dropped failing Git step + neutral kind-aware hint, and wiki.test.mjs replaced full-write idempotency with standalone --prune-pitfalls dedup instead of asserting both.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide! W25-B relieved every openspec-delivery script to <= 41,959 B (44/50 files: delivery-cli 41,959 B, protected-finish 41,597 B, pr-fix-lineage 41,408 B, change-guard 40,945 B, evidence-cli 40,839 B) and trimmed openspec-integration/spec.md from 36,396 B to 34,481 B. Next tightest margins queued for Wave 26: wiki-delivery-sync/scripts/{wiki-overlap.mjs 43,895 B, wiki-claims.mjs 43,351 B, scaffold.mjs 42,722 B}, openspec/specs/delivery-wiki/spec.md (35,785 B / 37,000 B, 1,215 B free), and openspec/specs/release-train-supervision/spec.md (35,492 B / 37,000 B, 1,508 B free). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 1 real HIGH R1 remediation, strict-up-to-date rebase, combined archive, local skill sync, wiki closeout). Zero rubber-stamp interrupts and zero Aikido SAST threads across PRs #342, #343, and #344.",
+    "plan_overhaul_actions": "Overhauled Wave 26 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs: (1) ai-coding-agent-skills/direct-run-realpath-guards-and-ci-shard-rebalance-01m9ardkgfzhsjr9dsy3fna9g8 (priority 95: realpathSync direct-run guards across openspec-delivery & autonomous-implementation-review, restore 3 openspec-integration fail-closed qualifiers + <=34,000 B headroom, rebalance windows 5/6 & macos 1/3 from Wave 25 live timings, worktree-safe archive-change.mjs), (2) ai-coding-agent-skills/wiki-delivery-sync-script-headroom-and-delivery-specs-trim-01m9ardkjk1g4yyhttvh0dks05 (priority 88: relieve wiki-delivery-sync scripts <=41,500 B and trim delivery-wiki + release-train-supervision specs <=34,000 B), and (3) wiki/wiki-overlap-fallback-detail-and-recap-idempotency-tests-01m9ardkms439266j8cnf4xqnm (priority 80: close all 4 W25-C Claude R1 lows + codify immediate parallel-PR rebase & worktree-lifecycle hygiene in supervisor-dispatch.md)."
+  }
+}
