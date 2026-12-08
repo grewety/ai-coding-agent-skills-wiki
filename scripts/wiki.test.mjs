@@ -1127,7 +1127,8 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
     "--wave-record", "verification.json"];
   const audit = spawnSync(process.execPath, args, { cwd: root, encoding: "utf8" });
   assert.equal(audit.status, 0, audit.stderr);
-  assert.match(audit.stderr, /unable to read shipped briefs for broken.*Unclosed frontmatter/);
+  const shippedWarning = /unable to read shipped briefs for broken.*Unclosed frontmatter/g;
+  assert.equal([...audit.stderr.matchAll(shippedWarning)].length, 1, audit.stderr);
   const parsed = JSON.parse(audit.stdout);
   assert.deepEqual(parsed.commit_paths, []);
   assert.equal(parsed.pitfalls_audit.active_count, 6);
@@ -1141,7 +1142,10 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   const outputPaths = ["logs/wave-recaps/demo/wave-1.json",
     `projects/demo/briefs/later/${parsed.candidates[0].change_id}.md`, "runbooks/pitfalls.md"];
   const writeArgs = [...args, "--write-recap", "--write-briefs", "--prune-pitfalls"];
-  const preview = JSON.parse(run(process.execPath, [...writeArgs, "--dry-run"], root));
+  const previewRun = spawnSync(process.execPath, [...writeArgs, "--dry-run"], { cwd: root, encoding: "utf8" });
+  assert.equal(previewRun.status, 0, previewRun.stderr);
+  assert.equal([...previewRun.stderr.matchAll(shippedWarning)].length, 1, previewRun.stderr);
+  const preview = JSON.parse(previewRun.stdout);
   assert.equal(preview.dry_run, true);
   assert.deepEqual(preview.pruned_rules.map((rule) => rule.change_ids), [parsed.pitfalls_audit.shipped_fix_links]);
   assert.deepEqual(preview.commit_paths, outputPaths);
@@ -1156,7 +1160,10 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   for (const file of outputPaths) assert.equal(existsSync(path.join(root, file)), true);
   assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\.[\s\S]*?Second continuation paragraph\.\n/m, "")
     .replace(/^[3-6](?=\.)/gm, (number) => String(Number(number) - 1)));
-  assert.deepEqual(JSON.parse(run(process.execPath, writeArgs, root)).commit_paths, []);
+  const repeat = spawnSync(process.execPath, writeArgs, { cwd: root, encoding: "utf8" });
+  assert.equal(repeat.status, 0, repeat.stderr);
+  assert.equal([...repeat.stderr.matchAll(shippedWarning)].length, 1, repeat.stderr);
+  assert.deepEqual(JSON.parse(repeat.stdout).commit_paths, []);
   rmSync(root, { recursive: true, force: true });
   rmSync(evidenceRoot, { recursive: true, force: true });
 });
@@ -1215,6 +1222,35 @@ test("pitfalls pruning removes fenced code within a rule and preserves following
   assert.equal(plan.content.toString("utf8"), [
     "## Active Rules", "### Notes", ...retained, "<details>", "Standalone HTML block.", "</details>", "1. [external] Vendor quirk.", "",
   ].join("\n"));
+});
+
+test("pitfalls pruning stops at code-span-only list items outside fences", (t) => {
+  const root = vault();
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const changeId = "shipped-fix-0123456789abcdefghjkmnpqrs";
+  const heading = "## Active Rules";
+  const ordered = "2. `[external]`";
+  const orderedParen = "4) `x`";
+  const bullet = "- `x`";
+  const fence = ["   ```markdown", "   2. `x`", "   - `x`", "   ```"];
+  mkdirSync(path.join(root, "runbooks"), { recursive: true });
+  writeFileSync(path.join(root, "runbooks", "pitfalls.md"), [
+    heading,
+    `1. [fix: [[${changeId}]]] Resolved before an ordered item.`,
+    ordered,
+    `3. [fix: [[${changeId}]]] Resolved before a parenthesized item.`,
+    orderedParen,
+    `5. [fix: [[${changeId}]]] Resolved before a bullet.`,
+    bullet,
+    `6. [fix: [[${changeId}]]] Resolved with a fenced example.`,
+    ...fence,
+    "",
+  ].join("\n"));
+
+  const plan = planPitfallsPrune(root, [{ changeId }]);
+  assert.deepEqual(plan.pruned_rules.map(({ number }) => number), [1, 3, 5, 6]);
+  assert.ok(plan.pruned_rules.at(-1).rule.endsWith(fence.join("\n")));
+  assert.equal(plan.content.toString("utf8"), [heading, "1. `[external]`", orderedParen, bullet, ""].join("\n"));
 });
 
 test("wiki-check and doctor flag pitfalls budget overflow, untagged rules, and shipped fix links", () => {
@@ -1537,14 +1573,14 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
 
   const { readiness } = plan("--readiness-lint");
   assert.deepEqual(readiness.map(({ project, message }) => [project, message]), [
-    ["demo", `${productBrief} has missing scope product-scripts/new.mjs`],
-    ["demo", `${productBrief} has missing scope product-scripts/tracked.mjs`],
-    ["demo", `${productBrief} has missing scope wiki-scripts/misplaced.mjs (parent directory wiki-scripts is missing or is not a directory)`],
+    ["demo", `${productBrief} has missing scope product-scripts/new.mjs (possible typo or planned new file)`],
+    ["demo", `${productBrief} has missing scope product-scripts/tracked.mjs (possible typo or planned new file)`],
+    ["demo", `${productBrief} has missing scope wiki-scripts/misplaced.mjs (possible typo or planned new file). Parent directory wiki-scripts is missing or is not a directory`],
     ["wiki", `${invalidPath} has unusable scope "../outside.mjs" (Unsafe scope path)`],
-    ["wiki", `${invalidPath} has missing scope absent/another.mjs (parent directory absent is missing or is not a directory)`],
+    ["wiki", `${invalidPath} has missing scope absent/another.mjs (possible typo or planned new file). Parent directory absent is missing or is not a directory`],
     ["wiki", `${realSpec} has missing scope openspec/specs/missing-capability`],
-    ["wiki", `${wikiBrief} has missing scope product-scripts/misplaced.mjs (parent directory product-scripts is missing or is not a directory)`],
-    ["wiki", `${wikiBrief} has missing scope wiki-scripts/new.mjs`],
+    ["wiki", `${wikiBrief} has missing scope product-scripts/misplaced.mjs (possible typo or planned new file). Parent directory product-scripts is missing or is not a directory`],
+    ["wiki", `${wikiBrief} has missing scope wiki-scripts/new.mjs (possible typo or planned new file)`],
   ]);
   assert.equal(run("git", ["status", "--porcelain"], repo), productStatus);
   for (const [checkout, dir] of [[root, "wiki-scripts"], [repo, "product-scripts"]]) {

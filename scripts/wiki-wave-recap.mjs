@@ -109,6 +109,9 @@ function candidate(record, kind, count, evidence, isGovernance) {
 
 const maxPitfallsTarget = 15;
 const pitfallsPath = "runbooks/pitfalls.md";
+// Wave recap and close pass the pruning snapshot directly to the audit.
+// Keep the shipped IDs with that snapshot instead of caching across runs.
+const shippedIdsByPitfallsContent = new WeakMap();
 
 function shippedPitfallIds(root, shipments) {
   const projects = projectNames(root, () => {});
@@ -125,7 +128,7 @@ function shippedPitfallIds(root, shipments) {
   return shippedIds;
 }
 
-function auditPitfalls(root, shipments, content) {
+function auditPitfalls(root, shipments, content, shippedIds) {
   let text = content?.toString("utf8");
   try {
     text ??= readRegular(safeVaultPath(root, pitfallsPath)).toString("utf8");
@@ -135,8 +138,7 @@ function auditPitfalls(root, shipments, content) {
     }
     throw error;
   }
-  const shippedIds = shippedPitfallIds(root, shipments);
-  const { rules } = parsePitfallRules(text, shippedIds);
+  const { rules } = parsePitfallRules(text, shippedIds ?? shippedPitfallIds(root, shipments));
   let active_count = 0;
   let untracked_count = 0;
   const shippedFixSet = new Set();
@@ -178,8 +180,10 @@ function parsePitfallRules(text, shippedIds) {
       if (!/^[ \t]/.test(line)) {
         // Lazy continuations are adjacent prose. A blank line or a new Markdown block ends them.
         // The Markdown mask also hides fence markers, so check unindented fences separately.
+        // List markers survive inline-code masking, but their trailing whitespace may be trimmed.
+        const listMarker = markdown[next] && /^(?:\d+[.)]|[-+*])[ \t]/.test(line);
         if (next !== index || /^(?:`{3}|~{3})/.test(line) ||
-          /^(?:\d+[.)][ \t]|[-+*][ \t]|>|<[A-Za-z/!?]|([-*_])(?:[ \t]*\1){2,}$)/.test(visible) ||
+          listMarker || /^(?:>|<[A-Za-z/!?]|([-*_])(?:[ \t]*\1){2,}$)/.test(visible) ||
           /^(?:=+|-+)$/.test(markdown[next + 1]?.trimEnd() ?? "")) break;
       }
       index = next + 1;
@@ -194,7 +198,7 @@ function parsePitfallRules(text, shippedIds) {
   return { lines, rules };
 }
 
-export function planPitfallsPrune(root, shipments = []) {
+export function planPitfallsPrune(root, shipments = [], sharedShippedIds) {
   const file = safeVaultPath(root, pitfallsPath);
   let original;
   try {
@@ -203,7 +207,8 @@ export function planPitfallsPrune(root, shipments = []) {
     if (error.code === "ENOENT") return { pruned_rules: [], commit_paths: [] };
     throw error;
   }
-  const { lines, rules } = parsePitfallRules(original.bytes.toString("utf8"), shippedPitfallIds(root, shipments));
+  const shippedIds = sharedShippedIds ?? shippedPitfallIds(root, shipments);
+  const { lines, rules } = parsePitfallRules(original.bytes.toString("utf8"), shippedIds);
   const pruned_rules = [];
   let remaining = 0;
   const retained = [];
@@ -217,8 +222,9 @@ export function planPitfallsPrune(root, shipments = []) {
     }
     cursor = end;
   }
-  if (!pruned_rules.length) return { pruned_rules, commit_paths: [] };
-  const content = Buffer.from(retained.concat(lines.slice(cursor)).join(""));
+  const content = pruned_rules.length ? Buffer.from(retained.concat(lines.slice(cursor)).join("")) : original.bytes;
+  shippedIdsByPitfallsContent.set(content, { root, shippedIds, shipmentIds: shipments.map(({ changeId }) => changeId) });
+  if (!pruned_rules.length) return { pruned_rules, commit_paths: [], content };
   return {
     pruned_rules, commit_paths: [pitfallsPath], content,
     apply() {
@@ -279,7 +285,11 @@ export function auditWave(root, { project, evidenceRoot, waveRecord, retrospecti
     .map(([kind, count]) => candidate(record, kind, count, friction.evidence, Object.hasOwn(governance, kind)));
   const provisional_hints = candidates.filter(({ status }) => status === "brief")
     .map(({ change_id, kind, count, evidence }) => ({ change_id, kind, count, evidence }));
-  const pitfalls_audit = auditPitfalls(root, shipments, pitfallsContent);
+  const snapshot = shippedIdsByPitfallsContent.get(pitfallsContent);
+  const sameShipments = snapshot?.shipmentIds.length === shipments.length &&
+    shipments.every(({ changeId }, index) => changeId === snapshot.shipmentIds[index]);
+  const shippedIds = snapshot?.root === root && sameShipments ? snapshot.shippedIds : undefined;
+  const pitfalls_audit = auditPitfalls(root, shipments, pitfallsContent, shippedIds);
   const retroSource = retrospective !== undefined ? retrospective : record.retrospective;
   const retroCheck = retroSource !== undefined ? validateRetrospective(retroSource) : null;
   return {

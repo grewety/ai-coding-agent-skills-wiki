@@ -689,6 +689,7 @@ export function lintNextBriefs(root, project) {
     for (const name of new Set([...scope.paths, ...scope.declaredPaths.keys()])) {
       if (name === ".") continue;
       const kind = scope.declaredPaths.get(name);
+      const missingScope = `${data.change_id} has missing scope ${name}`;
       try {
         const absolute = safeVaultPath(repo.repoRoot, name);
         const existing = lstatSync(absolute, { throwIfNoEntry: false });
@@ -704,18 +705,21 @@ export function lintNextBriefs(root, project) {
           continue;
         }
         if (kind === "file") {
+          const warning = `${missingScope} (possible typo or planned new file)`;
           const parent = path.posix.dirname(name);
           const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
           if (!lstatSync(parentPath, { throwIfNoEntry: false })?.isDirectory()) {
-            findings.push(`${data.change_id} has missing scope ${name} (parent directory ${parent} is missing or is not a directory)`);
-            continue;
+            findings.push(`${warning}. Parent directory ${parent} is missing or is not a directory`);
+          } else {
+            findings.push(warning);
           }
+          continue;
         }
       } catch (error) {
         findings.push(`${data.change_id} has unsafe or inaccessible scope ${name} (${error.code ?? error.message})`);
         continue;
       }
-      findings.push(`${data.change_id} has missing scope ${name}`);
+      findings.push(missingScope);
     }
     const skillPackages = new Set(scope.paths.map((name) => extractSkillPackage(name, (candidate) =>
       observedDirectories.has(candidate) || repo.directories.has(candidate) || plannedDirectories.has(candidate))).filter(Boolean));
