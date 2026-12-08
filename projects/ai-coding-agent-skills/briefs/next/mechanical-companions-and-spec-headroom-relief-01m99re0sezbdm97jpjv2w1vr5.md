@@ -42,7 +42,7 @@ Observed across Waves 16–17:
 
 - Zero removal or weakening of any requirement, security invariant, or scenario assertion across the 4 compacted specs.
 - `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`, `npm run check:candidate -- --base origin/main --json`, and `npm test` all pass with 0 `byte_caps` spec warnings.
-- Does not touch `scripts/*.mjs`, `skills/**`, or `tests/*.mjs` (disjoint from sibling `ci-macos-windows-shard-spread-and-review-runner-polish-01m99re0qe125kctf76ah6rxph`).
+- Does not touch `scripts/*.mjs`, `skills/**`, or `tests/*.mjs` (disjoint from siblings `ci-macos-windows-shard-spread-and-review-runner-polish-01m99re0qe125kctf76ah6rxph` and `supervisor-rotation-pane-cleanup-and-pr-watch-hardening-01m99txgk2efqcccvqn63xfw8r`).
 
 ## Non-Goals
 

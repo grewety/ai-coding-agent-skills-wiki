@@ -47,7 +47,7 @@ Observed across Wave 17 PRs (#300, #301):
 
 - Never skips or drops any test file across Windows, macOS, or Ubuntu shards (`union === allTestFiles`, pairwise disjoint, deterministic).
 - Never weakens `run-readonly-review.mjs` read-only boundaries, worktree immutability, or strict verdict schema validation.
-- Does not touch `AGENTS.md`, `skills/**`, or `openspec/specs/{openspec-integration,release-train-supervision,contained-independent-review,delivery-wiki}` (disjoint from sibling `mechanical-companions-and-spec-headroom-relief-01m99re0sezbdm97jpjv2w1vr5`).
+- Does not touch `AGENTS.md`, `skills/**`, or `openspec/specs/{openspec-integration,release-train-supervision,contained-independent-review,delivery-wiki,pr-watch-snapshot,path-containment-and-self-improvement}` (disjoint from siblings `mechanical-companions-and-spec-headroom-relief-01m99re0sezbdm97jpjv2w1vr5` and `supervisor-rotation-pane-cleanup-and-pr-watch-hardening-01m99txgk2efqcccvqn63xfw8r`).
 
 ## Non-Goals
 

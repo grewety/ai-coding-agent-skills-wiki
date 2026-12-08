@@ -335,7 +335,8 @@ export function renderRotationPrompt(handover, options = {}) {
     `2. Read the complete rotation prompt at ${rotationFile} and advisory wave handover at ${handoverFile}; re-verify clean primary checkouts plus zero stray worktrees before claiming.`,
     `3. Carried bounds (monotonic — NEVER reset): deadline ${deadline}; waves_remaining ${wavesRemaining}; max_wall_hours ${maxWallHours}; auto_promote ${autoPromote}; holds: ${holds.length ? holds.join(" | ") : "none"}. Check kill-switch pause file ${pauseFile} before every claim/dispatch (halt cleanly if present).`,
     `4. Advisory wave recommendation (${mode}): ${briefs.length ? briefs.join(", ") : "none (inspect next/ and observations)"}. Run overlap-check and reconcile before launch.`,
-    "5. At the next clean wave boundary, rotate to a fresh 0%-context successor session per runbooks/supervisor-dispatch.md (never self-inject /compact or retire before successor startup is verified).",
+    "5. Default pane cleanup on startup: inspect open Orca/Herdr panes in this wiki workspace and close any retired/idle predecessor Supervisor panes (including any prior_supervisor_handle in handover.md) while keeping active Driver panes and unrelated operator shells untouched.",
+    "6. At the next clean wave boundary, rotate to a fresh 0%-context successor session per runbooks/supervisor-dispatch.md (closing stale Supervisor panes by default after successor startup is verified; never self-inject /compact or retire before verification).",
   ];
   return lines.join("\n");
 }

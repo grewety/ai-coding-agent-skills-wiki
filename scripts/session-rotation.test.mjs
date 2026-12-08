@@ -225,3 +225,86 @@ test("executeRotation halts cleanly when kill-switch pause file is present and s
     assert.ok(dry.launchCommand.includes("--dangerously-skip-permissions"));
   });
 });
+
+test("executeRotation closes stale Supervisor panes in wiki workspace by default only after verifying startup", () => {
+  withTempDir((dir) => {
+    const wikiDir = path.join(dir, "wiki");
+    const otherDir = path.join(dir, "product");
+    const future = new Date(Date.now() + 3600_000).toISOString();
+    const closed = [];
+    const makeRunner = (screenText) => (cmd, args) => {
+      if (cmd === "git") return { status: 0, stdout: "", stderr: "" };
+      if (args.includes("wave-plan") && args.includes("--json")) {
+        return { status: 0, stdout: JSON.stringify({ handover: { schema_version: 1 }, rotation_prompt: "prompt" }), stderr: "" };
+      }
+      if (args.includes("wave-plan") && args.includes("--pointer")) {
+        return { status: 0, stdout: "Supervise wiki from rotation-prompt.md", stderr: "" };
+      }
+      if (cmd === "orca" && args[1] === "create") {
+        return { status: 0, stdout: JSON.stringify({ ok: true, result: { handle: "term_new" } }), stderr: "" };
+      }
+      if (cmd === "orca" && args[1] === "read") {
+        return { status: 0, stdout: JSON.stringify({ ok: true, result: { text: screenText } }), stderr: "" };
+      }
+      if (cmd === "orca" && args[1] === "list") {
+        return {
+          status: 0,
+          stdout: JSON.stringify({
+            ok: true,
+            result: {
+              terminals: [
+                { handle: "term_new", worktreePath: wikiDir, agentIdentity: "antigravity" },
+                { handle: "term_current", worktreePath: wikiDir, agentIdentity: "antigravity" },
+                { handle: "term_stale_1", worktreePath: wikiDir, agentIdentity: "antigravity" },
+                { handle: "term_stale_2", worktreePath: wikiDir, title: "Supervisor W15" },
+                { handle: "term_plain_shell", worktreePath: wikiDir, title: "pwsh.exe" },
+                { handle: "term_other_repo", worktreePath: otherDir, agentIdentity: "codex" },
+              ],
+            },
+          }),
+          stderr: "",
+        };
+      }
+      if (cmd === "orca" && args[1] === "close") {
+        closed.push(args[3]);
+        return { status: 0, stdout: JSON.stringify({ ok: true }), stderr: "" };
+      }
+      return { status: 0, stdout: "", stderr: "" };
+    };
+
+    const failRes = executeRotation(
+      {
+        project: "wiki",
+        wave: "wave-fail",
+        recordsRoot: dir,
+        wikiRoot: wikiDir,
+        deadline: future,
+        wavesRemaining: 3,
+        currentTerminal: "term_current",
+        skipCleanCheck: true,
+      },
+      makeRunner("PS C:\\>"),
+    );
+    assert.equal(failRes.ok, false);
+    assert.deepEqual(closed, []);
+
+    const okRes = executeRotation(
+      {
+        project: "wiki",
+        wave: "wave-ok",
+        recordsRoot: dir,
+        wikiRoot: wikiDir,
+        deadline: future,
+        wavesRemaining: 3,
+        currentTerminal: "term_current",
+        skipCleanCheck: true,
+      },
+      makeRunner("Running... Supervise wiki from rotation-prompt.md"),
+    );
+    assert.equal(okRes.ok, true);
+    assert.equal(okRes.closeOldPanes, true);
+    assert.equal(okRes.priorSupervisorHandle, "term_current");
+    assert.deepEqual(okRes.closedStaleHandles, ["term_stale_1", "term_stale_2"]);
+    assert.deepEqual(closed, ["term_stale_1", "term_stale_2"]);
+  });
+});

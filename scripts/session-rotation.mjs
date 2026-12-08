@@ -40,7 +40,7 @@ export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "c
 
 const usage = `Usage:
   node scripts/session-rotation.mjs check [--transcript <path>] [--used-pct <n>] [--threshold-pct <n>] [--soft-bytes <n>] [--hard-bytes <n>] [--json]
-  node scripts/session-rotation.mjs rotate --project <name> --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
+  node scripts/session-rotation.mjs rotate --project <name> --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
 `;
 
 function defaultRunner(command, args, options = {}) {
@@ -214,6 +214,57 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   }
 }
 
+function normalizeFsPath(p) {
+  const normalized = path.resolve(String(p ?? "")).replaceAll("\\", "/").replace(/\/+$/, "");
+  return process.platform === "win32" ? normalized.toLowerCase() : normalized;
+}
+
+export function closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, currentTerminal = null, runner }) {
+  const closedStaleHandles = [];
+  const targetWiki = normalizeFsPath(wikiRoot);
+  if (adapter === "orca") {
+    const listRes = runner("orca", ["terminal", "list", "--json"], { cwd: wikiRoot });
+    if (listRes.status !== 0) return closedStaleHandles;
+    let terminals = [];
+    try {
+      const parsed = JSON.parse(listRes.stdout);
+      terminals = parsed?.result?.terminals ?? [];
+    } catch {
+      return closedStaleHandles;
+    }
+    for (const term of terminals) {
+      const handle = term?.handle;
+      if (!handle || handle === newHandle || (currentTerminal && handle === currentTerminal)) continue;
+      if (!term.worktreePath || normalizeFsPath(term.worktreePath) !== targetWiki) continue;
+      const isSupervisorPane = Boolean(term.agentIdentity) || /supervisor/i.test(String(term.title ?? ""));
+      if (!isSupervisorPane) continue;
+      const closeRes = runner("orca", ["terminal", "close", "--terminal", handle, "--json"], { cwd: wikiRoot });
+      if (closeRes.status === 0) closedStaleHandles.push(handle);
+    }
+  } else if (adapter === "herdr") {
+    const listRes = runner("herdr", ["pane", "list", "--json"], { cwd: wikiRoot });
+    if (listRes.status !== 0) return closedStaleHandles;
+    let panes = [];
+    try {
+      const parsed = JSON.parse(listRes.stdout);
+      panes = Array.isArray(parsed) ? parsed : (parsed?.panes ?? parsed?.terminals ?? []);
+    } catch {
+      return closedStaleHandles;
+    }
+    for (const pane of panes) {
+      const handle = pane?.id ?? pane?.pane_id ?? pane?.address;
+      if (!handle || handle === newHandle || (currentTerminal && handle === currentTerminal)) continue;
+      const cwd = pane?.cwd ?? pane?.path ?? "";
+      if (!cwd || normalizeFsPath(cwd) !== targetWiki) continue;
+      const isSupervisorPane = Boolean(pane?.agent_kind ?? pane?.agentIdentity) || /supervisor/i.test(String(pane?.title ?? pane?.label ?? ""));
+      if (!isSupervisorPane) continue;
+      const closeRes = runner("herdr", ["pane", "close", handle], { cwd: wikiRoot });
+      if (closeRes.status === 0) closedStaleHandles.push(handle);
+    }
+  }
+  return closedStaleHandles;
+}
+
 export function executeRotation(options = {}, runner = defaultRunner) {
   if (options.background) {
     throw new Error("Hidden background rotation (ConversationService) is forbidden when a visible pane adapter is active.");
@@ -224,6 +275,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   }
   const agent = options.agent ?? "agy";
   const zeroTouch = options.zeroTouch !== false;
+  const closeOldPanes = options.closeOldPanes !== false;
   const wikiRoot = path.resolve(options.wikiRoot ?? vaultRoot());
   const project = options.project;
   const wave = options.wave;
@@ -309,7 +361,11 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   }
 
   mkdirSync(waveDir, { recursive: true });
-  atomicWrite(handoverFile, `${JSON.stringify(fullPayload.handover, null, 2)}\n`);
+  const handoverDoc = {
+    ...fullPayload.handover,
+    ...(options.currentTerminal ? { prior_supervisor_handle: options.currentTerminal, prior_supervisor_adapter: adapter } : {}),
+  };
+  atomicWrite(handoverFile, `${JSON.stringify(handoverDoc, null, 2)}\n`);
   atomicWrite(rotationFile, `${fullPayload.rotation_prompt}\n`);
 
   let newHandle = null;
@@ -402,16 +458,27 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       adapter,
       newHandle,
       safeToRetirePredecessor: false,
+      closedStaleHandles: [],
       reason: "New visible pane did not confirm active turn startup; keeping predecessor alive.",
     };
   }
+
+  if (adapter === "orca") {
+    runner("orca", ["terminal", "switch", "--terminal", newHandle, "--json"], { cwd: wikiRoot });
+  }
+  const closedStaleHandles = closeOldPanes
+    ? closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, currentTerminal: options.currentTerminal ?? null, runner })
+    : [];
 
   return {
     ok: true,
     adapter,
     agent,
     zeroTouch,
+    closeOldPanes,
     newHandle,
+    priorSupervisorHandle: options.currentTerminal ?? null,
+    closedStaleHandles,
     title,
     handoverFile,
     rotationFile,
@@ -445,6 +512,7 @@ function main() {
         agent: { type: "string" },
         profile: { type: "string" },
         "zero-touch": { type: "string" },
+        "close-old-panes": { type: "string" },
         "current-terminal": { type: "string" },
         layout: { type: "string" },
         title: { type: "string" },
@@ -485,6 +553,7 @@ function main() {
     }
     if (subcommand === "rotate") {
       const zeroTouch = values["zero-touch"] === undefined ? true : values["zero-touch"] !== "false";
+      const closeOldPanes = values["close-old-panes"] === undefined ? true : values["close-old-panes"] !== "false";
       const result = executeRotation({
         project: values.project,
         wave: values.wave,
@@ -498,6 +567,7 @@ function main() {
         agent: values.agent,
         profile: values.profile,
         zeroTouch,
+        closeOldPanes,
         currentTerminal: values["current-terminal"],
         layout: values.layout,
         title: values.title,
