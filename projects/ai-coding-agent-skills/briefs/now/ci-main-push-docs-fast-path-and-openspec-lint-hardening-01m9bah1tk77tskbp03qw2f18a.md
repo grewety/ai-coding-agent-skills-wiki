@@ -15,7 +15,7 @@ track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, scripts/validate-openspec-metadata.mjs, tests/agent-setup.test.mjs, tests/ci-supply-chain.test.mjs, tests/openspec-metadata.test.mjs, tests/test-shard.test.mjs
-scope_specs: native-test-scheduling, openspec-integration
+scope_specs: ci-supply-chain, native-test-scheduling, openspec-integration
 updated: 2026-12-08
 ---
 
