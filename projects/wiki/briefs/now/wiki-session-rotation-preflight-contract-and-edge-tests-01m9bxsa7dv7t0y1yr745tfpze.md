@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-session-rotation-preflight-contract-and-edge-tests
 change_id: wiki-session-rotation-preflight-contract-and-edge-tests-01m9bxsa7dv7t0y1yr745tfpze
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
+next_action: Implementing checkCleanGitRepo fail-closed return contract and wave-plan/Herdr edge tests
 track: loop-improvement
 priority: 85
 depends_on: none

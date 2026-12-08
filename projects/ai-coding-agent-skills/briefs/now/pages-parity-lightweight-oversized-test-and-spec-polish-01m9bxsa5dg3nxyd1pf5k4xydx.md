@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: pages-parity-lightweight-oversized-test-and-spec-polish
 change_id: pages-parity-lightweight-oversized-test-and-spec-polish-01m9bxsa5dg3nxyd1pf5k4xydx
-github_issue: null
-lane: next
-status: ready
+github_issue: 386
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 12303e824d27ec143644c3dc231b54108fca621f
+next_action: Implementing lightweight oversized pages-parity test and openspec-integration/delivery-wiki wording polish
 track: loop-improvement
 priority: 88
 depends_on: none
