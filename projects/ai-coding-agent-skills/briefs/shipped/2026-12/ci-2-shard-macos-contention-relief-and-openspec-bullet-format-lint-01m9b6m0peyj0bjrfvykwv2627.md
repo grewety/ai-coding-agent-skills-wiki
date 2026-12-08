@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-2-shard-macos-contention-relief-and-openspec-bullet-format-lint
 change_id: ci-2-shard-macos-contention-relief-and-openspec-bullet-format-lint-01m9b6m0peyj0bjrfvykwv2627
 github_issue: 365
-prs: 367
-lane: now
-status: active
-stage: merged-pending-archive
+prs: "367, 369"
+lane: shipped
+status: shipped
+stage: shipped
 worktree_head: 749c6b92219801e64f99909f2c497d3d1d54f85d
-next_action: PR #367 squash-merged at 749c6b9; batch OpenSpec archive with W29-B after PR #368 merges (#365)
+next_action: Shipped via PR #367 (749c6b9) and archived via PR #369 (e364188)
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/test-shard.mjs, scripts/validate-openspec-metadata.mjs, tests/test-shard.test.mjs, tests/ci-supply-chain.test.mjs, tests/openspec-metadata.test.mjs, tests/publishing.test.mjs
 scope_specs: native-test-scheduling, openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 749c6b92219801e64f99909f2c497d3d1d54f85d
+receipt_sha256: none
+summary: "Reduce macOS CI matrix from 3 to 2 balanced shards (11-job matrix), add deterministic bare WHEN/THEN/AND OpenSpec bullet-format lint, dynamic top-total hotspot assertions, and unmeasured-file fallback clause; archived in PR #369 (e364188)"
 ---
 
 # Change Brief: 2-Shard macOS Contention Relief and OpenSpec Bullet-Format Lint

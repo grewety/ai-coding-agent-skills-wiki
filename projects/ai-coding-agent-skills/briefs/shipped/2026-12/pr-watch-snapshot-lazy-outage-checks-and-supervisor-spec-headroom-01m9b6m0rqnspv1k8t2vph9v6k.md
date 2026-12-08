@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: pr-watch-snapshot-lazy-outage-checks-and-supervisor-spec-headroom
 change_id: pr-watch-snapshot-lazy-outage-checks-and-supervisor-spec-headroom-01m9b6m0rqnspv1k8t2vph9v6k
 github_issue: 366
-prs: 368
-lane: now
-status: active
-stage: pr-checks
-worktree_head: b2b967995c3f1bd786dc4e4af79139e41b5f0321
-next_action: Monitoring rebased PR #368 (b2b9679, 2-shard macOS CI) and Aikido checks before squash merge (#366)
+prs: "368, 369"
+lane: shipped
+status: shipped
+stage: shipped
+worktree_head: 8669498e049a11b4fcb976ca6bcd7c58a4206235
+next_action: Shipped via PR #368 (8669498) and archived via PR #369 (e364188)
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor, tests/pr-watch-snapshot.test.mjs
 scope_specs: pr-watch-snapshot, release-train-supervision
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 8669498e049a11b4fcb976ca6bcd7c58a4206235
+receipt_sha256: none
+summary: "Defer pr-watch-snapshot runnerOutage annotation API calls until after AIKIDO_THREAD and RUNNING checks, add precedence and duplicate-verify regression tests, compact release-train-supervision spec to 33,575 B, and bump release-train-supervisor 1.11.4 / delivery-operations 1.16.6; archived in PR #369 (e364188)"
 ---
 
 # Change Brief: PR-Watch Snapshot Lazy Outage Checks and Supervisor Spec Headroom

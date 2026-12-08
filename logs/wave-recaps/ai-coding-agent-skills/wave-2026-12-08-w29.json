@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w29",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w29-verification.json",
+    "sha256": "a2b8c42584838869c9bceace32fdb6ba58feccc4248b873f47af083fc2c68fcf"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w29-friction.json",
+      "sha256": "752379f4c2d988e9591951de2afe1759d91e7444dc3359c54f47e909ad2f6c12"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 29 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive and live Pages parity (181/181) in ~65m total wall time (16:10Z-17:16Z, a 34% cut vs 98m in Wave 28) with 0 human interruptions and 3/3 first-round Claude Opus 5.5 feature approves: W29-C wiki (6d75848, 2m26s Driver + 21s Claude R1 approve + 1m35s dual-CWD verify & ship), W29-A (#365, PR #367, 749c6b9, ~6m Driver + 49s Claude R1 approve + 13m CI on first try with ZERO runner timeouts — Ubuntu 2m58s, Windows 8 shards 2m29s-5m12s, macOS 2 shards 6m14s & 10m29s), W29-B (#366, PR #368, 8669498, ~16m Driver + 42s Claude R1 approve + 0-conflict rebase + 3.3s check:candidate + 27m CI with 1 automatic --failed rerun on macos-latest (1/2) that passed in 7m05s vs 7m53s for (2/2)), and combined Archive PR #369 (e364188, 36s archive + 43s/51s Claude R1/R2 closure + 29s focused Ubuntu CI + 3m54s Publish skills + 26s 181/181 Pages parity). Clear new #1 critical path: push-to-main Verify skills runs the full 11-job native matrix even on docs/OpenSpec-only archive merges and contends with rebased sibling PRs for macOS arm64 runners; extending classify fast_path to docs/OpenSpec-only push-to-main commits in Wave 30 eliminates unnecessary archive-merge native runs.",
+    "preventable_roundtrips": "W29-A's new bare WHEN/THEN/AND bullet-format lint eliminated bullet-stripping completely (0 bullet issues in Wave 29 Archive). One archive roundtrip occurred: Claude Opus 5.5 Archive R1 caught 8 medium normative compression drops in promoted openspec/specs/release-train-supervision/spec.md (e.g., requirement-level SHALL clauses and qualifiers like 'numbered', 'linked', 'authorized', and check_for_update_on_startup=false compressed out into scenarios), repaired directly in promoted spec (33,575 B, keeping archive/ immutable verbatim) and approved on R2. Zero rebase conflicts on PR #368; live pr-watch-snapshot.mjs cleanly detected the single RUNNER_OUTAGE_RERUNNABLE job on PR #368.",
+    "token_efficiency": "Started from a clean 0%-context visible Orca rotation, closed retired Wave 28 Supervisor pane term_413d00bc on startup, achieved 3/3 first-round Claude Opus 5.5 feature approves (21s, 49s, 42s), closed all 3 Driver panes immediately upon approval, and monitored session size via session-rotation.mjs check (290 transcript lines >= 250 soft threshold -> rotate_recommended). Because carried bounds decrement waves_remaining 1 -> 0, this bounded Wave-Train halts cleanly after closeout without spawning an unneeded successor.",
+    "unexpected_footguns": "Three minor footguns observed: (1) merging PR #367 kicked off a push:main 11-job Verify skills run that contended with rebased PR #368 for macos-latest arm64 runners, triggering 1x 15m acquisition timeout on PR #368 (down from 3 in Wave 28); (2) W29-A pre-synced openspec/specs/* in its feature PR (redundant with archive promotion, though idempotent); (3) verify-pages-parity.mjs takes positional args (DIR BASE_URL) rather than --dir/--url flags, costing one quick CLI usage check.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide (openspec-integration 33,651 B, release-train-supervision 33,575 B, delivery-wiki 32,955 B, all skill .mjs <= 41,959 B). However, contained-independent-review/spec.md sits at 34,432 B (only 68 B below 34,500 B cap) and is slated for Wave 30-B compaction to <= 32,800 B with strict requirement-SHALL preservation. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 0-conflict rebase, 1 automatic verified RUNNER_OUTAGE_RERUNNABLE --failed rerun, combined archive PR #369 with R1->R2 closure repairs, local skill sync across all 4 profiles, Publish skills deploy, 181/181 Pages parity, and wiki closeout). Zero Aikido SAST findings across PRs #367, #368, and #369.",
+    "plan_overhaul_actions": "Overhauled Wave 30 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & unblocking first): (1) ai-coding-agent-skills/ci-main-push-docs-fast-path-and-openspec-lint-hardening-01m9bah1tk77tskbp03qw2f18a (priority 95: extend ci.yml classify fast_path to docs/OpenSpec-only push-to-main commits + harden bullet lint for */+/1. and colon variants + shard-weights completeness guard + macOS target clarity), (2) ai-coding-agent-skills/contained-review-spec-headroom-and-pr-watch-cleanup-01m9bah1wn1vhs53ffgd9hk38a (priority 90: compact contained-independent-review/spec.md 34,432 B -> <= 32,800 B with strict requirement-SHALL preservation + pr-watch-snapshot defensive cleanup & wording lows + release-train-supervisor 1.11.5 / delivery-operations 1.16.7), and (3) wiki/wiki-session-rotation-stderr-hardening-and-herdr-test-decoupling-01m9bah1yvx3aw6scpnpg4rebx (priority 85: Buffer-safe stderr stringification, preserve last non-empty stderr on timeout, and semantic Herdr test assertions)."
+  }
+}
