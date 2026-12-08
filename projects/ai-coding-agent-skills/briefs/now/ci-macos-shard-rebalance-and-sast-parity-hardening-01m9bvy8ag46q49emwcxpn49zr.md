@@ -5,11 +5,11 @@ project: ai-coding-agent-skills
 slug: ci-macos-shard-rebalance-and-sast-parity-hardening
 change_id: ci-macos-shard-rebalance-and-sast-parity-hardening-01m9bvy8ag46q49emwcxpn49zr
 github_issue: 380
-prs: null
+prs: "383"
 lane: now
 status: active
-stage: reviewing
-next_action: Running Direct-CLI Claude Opus 5.5 R1 review for rebased b45a4bc
+stage: pr-checks
+next_action: PR #383 open (Claude R1 approve on b45a4bc); waiting for full native CI matrix and Aikido checks to settle
 worktree_head: b45a4bc43fd646ed41f336d74a1186e4b10d8e25
 track: loop-improvement
 priority: 95
