@@ -36,12 +36,15 @@ function detectCompaction(text) {
   return false;
 }
 const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Touch|agy|codex|claude|grok|hermes/i;
+const DEFAULT_VERIFY_TIMEOUT_MS = 15_000;
+const DEFAULT_VERIFY_INTERVAL_MS = 1_000;
+const sleepSignal = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
 const FORBIDDEN_FLAGS = new Set(["--resume", "--continue", "/compact", "ConversationService/CreateConversation"]);
 export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "claude", "claude-code", "grok", "grok-build", "hermes"]);
 
 const usage = `Usage:
   node scripts/session-rotation.mjs check [--transcript <path>] [--used-pct <n>] [--threshold-pct <n>] [--soft-bytes <n>] [--hard-bytes <n>] [--json]
-  node scripts/session-rotation.mjs rotate [--project <name|all>] --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--dry-run] [--json]
+  node scripts/session-rotation.mjs rotate [--project <name|all>] --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--verify-timeout-ms <ms>] [--dry-run] [--json]
 `;
 
 function defaultRunner(command, args, options = {}) {
@@ -277,6 +280,18 @@ export function closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, curren
   return closedStaleHandles;
 }
 
+function orcaScreenText(stdout) {
+  try {
+    const result = JSON.parse(stdout)?.result;
+    const tail = result?.terminal?.tail;
+    return Array.isArray(tail)
+      ? tail.join("\n")
+      : String(result?.text ?? result?.screen ?? result?.content ?? stdout);
+  } catch {
+    return stdout;
+  }
+}
+
 export function executeRotation(options = {}, runner = defaultRunner) {
   if (options.background) {
     throw new Error("Hidden background rotation (ConversationService) is forbidden when a visible pane adapter is active.");
@@ -298,7 +313,17 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   const autoPromote = options.autoPromote ?? "true";
   const dryRun = Boolean(options.dryRun);
   const title = options.title ?? `Supervisor ${wave ?? "next"}`;
+  const verifyTimeoutMs = options.verifyTimeoutMs ?? DEFAULT_VERIFY_TIMEOUT_MS;
+  const verifyIntervalMs = options.verifyIntervalMs ?? DEFAULT_VERIFY_INTERVAL_MS;
+  const now = options.now ?? (() => performance.now());
+  const sleep = options.sleep ?? ((ms) => Atomics.wait(sleepSignal, 0, 0, ms));
 
+  if (!Number.isSafeInteger(verifyTimeoutMs) || verifyTimeoutMs <= 0) {
+    throw new Error("Expected --verify-timeout-ms to be a positive integer.");
+  }
+  if (!Number.isSafeInteger(verifyIntervalMs) || verifyIntervalMs <= 0) {
+    throw new Error("Expected verifyIntervalMs to be a positive integer.");
+  }
   if (!project.trim()) throw new Error('Expected a project name or "all" for --project. Omit the option to rotate across all projects.');
   if (!wave || !/^[a-z0-9][a-z0-9._-]*$/i.test(wave)) throw new Error("Missing or invalid --wave identifier.");
   if (!recordsRoot || !path.isAbsolute(recordsRoot)) throw new Error("An absolute --records-root is required.");
@@ -383,7 +408,6 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   atomicWrite(rotationFile, `${fullPayload.rotation_prompt}\n`);
 
   let newHandle = null;
-  let screenText = "";
 
   if (adapter === "orca") {
     const useSplit = options.layout === "split" && Boolean(options.currentTerminal);
@@ -415,24 +439,6 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       runner("orca", ["terminal", "set-pane-title", "--terminal", newHandle, "--title", title, "--json"], { cwd: wikiRoot });
     }
 
-    const readRes = runner("orca", ["terminal", "read", "--terminal", newHandle, "--screen", "--json"], { cwd: wikiRoot });
-    if (readRes.status !== 0) {
-      return {
-        ok: false,
-        newHandle,
-        safeToRetirePredecessor: false,
-        reason: `Failed to read back new visible pane ${newHandle}: ${readRes.stderr.trim()}`,
-      };
-    }
-    try {
-      const parsedRead = JSON.parse(readRes.stdout);
-      const tail = parsedRead?.result?.terminal?.tail;
-      screenText = Array.isArray(tail)
-        ? tail.join("\n")
-        : String(parsedRead?.result?.text ?? parsedRead?.result?.screen ?? parsedRead?.result?.content ?? readRes.stdout);
-    } catch {
-      screenText = readRes.stdout;
-    }
   } else {
     const splitRes = runner("herdr", ["pane", "split", "--cwd", wikiRoot], { cwd: wikiRoot });
     if (splitRes.status !== 0 || !splitRes.stdout.trim()) {
@@ -453,19 +459,28 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       };
     }
     runner("herdr", ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot });
-    const readRes = runner("herdr", ["pane", "read", newHandle], { cwd: wikiRoot });
-    if (readRes.status !== 0) {
-      return {
-        ok: false,
-        newHandle,
-        safeToRetirePredecessor: false,
-        reason: `Failed to verify Herdr pane ${newHandle}: ${readRes.stderr.trim()}`,
-      };
-    }
-    screenText = readRes.stdout;
   }
 
-  const verified = ACTIVE_TURN_RE.test(screenText);
+  const readArgs = adapter === "orca"
+    ? ["terminal", "read", "--terminal", newHandle, "--screen", "--json"]
+    : ["pane", "read", newHandle];
+  const verifyDeadline = now() + verifyTimeoutMs;
+  let remainingMs = verifyTimeoutMs;
+  let verified = false;
+  while (remainingMs > 0) {
+    const readRes = runner(adapter, readArgs, { cwd: wikiRoot, timeoutMs: Math.ceil(remainingMs) });
+    remainingMs = verifyDeadline - now();
+    if (readRes.status === 0 && remainingMs >= 0) {
+      const screenText = adapter === "orca" ? orcaScreenText(readRes.stdout) : readRes.stdout;
+      if (ACTIVE_TURN_RE.test(screenText)) {
+        verified = true;
+        break;
+      }
+    }
+    if (remainingMs <= 0) break;
+    sleep(Math.min(verifyIntervalMs, remainingMs));
+    remainingMs = verifyDeadline - now();
+  }
   if (!verified) {
     return {
       ok: false,
@@ -473,7 +488,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       newHandle,
       safeToRetirePredecessor: false,
       closedStaleHandles: [],
-      reason: "New visible pane did not confirm active turn startup; keeping predecessor alive.",
+      reason: `New visible pane did not confirm active turn startup within ${verifyTimeoutMs} ms; keeping predecessor alive.`,
     };
   }
 
@@ -532,6 +547,7 @@ function main() {
         title: { type: "string" },
         "repo-root": { type: "string" },
         "wiki-root": { type: "string" },
+        "verify-timeout-ms": { type: "string" },
         background: { type: "boolean", default: false },
         "dry-run": { type: "boolean", default: false },
         json: { type: "boolean", default: false },
@@ -587,6 +603,7 @@ function main() {
         title: values.title,
         repoRoot: values["repo-root"],
         wikiRoot: values["wiki-root"],
+        verifyTimeoutMs: values["verify-timeout-ms"] === undefined ? undefined : Number(values["verify-timeout-ms"]),
         background: values.background,
         dryRun: values["dry-run"],
       });

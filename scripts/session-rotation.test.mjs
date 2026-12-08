@@ -54,6 +54,13 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
     assert.equal(all.dryRun, true);
     assert.match(all.pointer, /^Supervise all-projects /);
     assert.match(rotate("--project", "wiki").pointer, /^Supervise wiki /);
+    assert.deepEqual(rotate("--verify-timeout-ms", "2500"), all);
+    for (const invalid of ["", "-1", "0", "1.5", "Infinity", "invalid"]) {
+      const result = runRotation(`--verify-timeout-ms=${invalid}`);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /Expected --verify-timeout-ms to be a positive integer/);
+      assert.equal(result.stdout, "");
+    }
     const empty = runRotation("--project=");
     assert.equal(empty.status, 1);
     assert.match(empty.stderr, /Expected a project name or "all" for --project/);
@@ -189,7 +196,7 @@ test("executeRotation refuses hidden background conversation APIs", () => {
   });
 });
 
-test("executeRotation verifies live turn startup in new visible Orca pane and fails closed if unverified", () => {
+test("executeRotation verifies live turn startup in a new visible Orca pane", () => {
   withTempDir((dir) => {
     const future = new Date(Date.now() + 3600_000).toISOString();
     const calls = [];
@@ -215,21 +222,6 @@ test("executeRotation verifies live turn startup in new visible Orca pane and fa
       }
       return { status: 0, stdout: "", stderr: "" };
     };
-
-    const failResult = executeRotation(
-      {
-        project: "wiki",
-        wave: "wave-99",
-        recordsRoot: dir,
-        deadline: future,
-        wavesRemaining: 2,
-        agent: "agy",
-        zeroTouch: true,
-      },
-      makeRunner("PS C:\\> "),
-    );
-    assert.equal(failResult.ok, false);
-    assert.equal(failResult.safeToRetirePredecessor, false);
 
     const okResult = executeRotation(
       {
@@ -294,13 +286,15 @@ test("executeRotation halts cleanly when kill-switch pause file is present and s
   });
 });
 
-test("executeRotation closes stale Supervisor panes in wiki workspace by default only after verifying startup", () => {
+test("executeRotation polls until startup verifies or times out, and closes stale panes only after verification", () => {
   withTempDir((dir) => {
     const wikiDir = path.join(dir, "wiki");
     const otherDir = path.join(dir, "product");
     const future = new Date(Date.now() + 3600_000).toISOString();
     const closed = [];
-    const makeRunner = (screenText) => (cmd, args) => {
+    let elapsed = 0;
+    const reads = [];
+    const makeRunner = (activeAt) => (cmd, args, options) => {
       if (cmd === "git") return { status: 0, stdout: "", stderr: "" };
       if (args.includes("wave-plan") && args.includes("--json")) {
         return { status: 0, stdout: JSON.stringify({ handover: { schema_version: 1 }, rotation_prompt: "prompt" }), stderr: "" };
@@ -312,6 +306,8 @@ test("executeRotation closes stale Supervisor panes in wiki workspace by default
         return { status: 0, stdout: JSON.stringify({ ok: true, result: { handle: "term_new" } }), stderr: "" };
       }
       if (cmd === "orca" && args[1] === "read") {
+        reads.push([elapsed, options.timeoutMs]);
+        const screenText = elapsed >= activeAt ? "Running... Supervise wiki from rotation-prompt.md" : "PS C:\\>";
         return { status: 0, stdout: JSON.stringify({ ok: true, result: { text: screenText } }), stderr: "" };
       }
       if (cmd === "orca" && args[1] === "list") {
@@ -334,42 +330,40 @@ test("executeRotation closes stale Supervisor panes in wiki workspace by default
         };
       }
       if (cmd === "orca" && args[1] === "close") {
+        assert.ok(elapsed >= activeAt);
         closed.push(args[3]);
         return { status: 0, stdout: JSON.stringify({ ok: true }), stderr: "" };
       }
       return { status: 0, stdout: "", stderr: "" };
     };
 
-    const failRes = executeRotation(
-      {
-        project: "wiki",
-        wave: "wave-fail",
-        recordsRoot: dir,
-        wikiRoot: wikiDir,
-        deadline: future,
-        wavesRemaining: 3,
-        currentTerminal: "term_current",
-        skipCleanCheck: true,
-      },
-      makeRunner("PS C:\\>"),
-    );
+    const options = {
+      project: "wiki",
+      recordsRoot: dir,
+      wikiRoot: wikiDir,
+      deadline: future,
+      wavesRemaining: 3,
+      currentTerminal: "term_current",
+      skipCleanCheck: true,
+      verifyTimeoutMs: 250,
+      verifyIntervalMs: 100,
+      now: () => elapsed,
+      sleep: (ms) => { elapsed += ms; },
+    };
+    const failRes = executeRotation({ ...options, wave: "wave-fail" }, makeRunner(Infinity));
     assert.equal(failRes.ok, false);
+    assert.equal(failRes.safeToRetirePredecessor, false);
+    assert.deepEqual(failRes.closedStaleHandles, []);
+    assert.deepEqual(reads, [[0, 250], [100, 150], [200, 50]]);
+    assert.equal(elapsed, 250);
     assert.deepEqual(closed, []);
 
-    const okRes = executeRotation(
-      {
-        project: "wiki",
-        wave: "wave-ok",
-        recordsRoot: dir,
-        wikiRoot: wikiDir,
-        deadline: future,
-        wavesRemaining: 3,
-        currentTerminal: "term_current",
-        skipCleanCheck: true,
-      },
-      makeRunner("Running... Supervise wiki from rotation-prompt.md"),
-    );
+    elapsed = 0;
+    reads.length = 0;
+    const okRes = executeRotation({ ...options, wave: "wave-ok" }, makeRunner(100));
     assert.equal(okRes.ok, true);
+    assert.equal(okRes.safeToRetirePredecessor, true);
+    assert.deepEqual(reads, [[0, 250], [100, 150]]);
     assert.equal(okRes.closeOldPanes, true);
     assert.equal(okRes.priorSupervisorHandle, "term_current");
     assert.deepEqual(okRes.closedStaleHandles, ["term_stale_1", "term_stale_2"]);
