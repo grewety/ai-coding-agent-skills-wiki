@@ -9,8 +9,8 @@ lane: now
 status: active
 stage: pr-open
 prs: [333]
-next_action: Watching PR #333 CI and Aikido checks
-worktree_head: fb66f4f8373f68d586455336e7daf59978e40eb4
+next_action: Watching rebased PR #333 CI (de516fc) and R2 review
+worktree_head: de516fce4bd55e5f74eb60533749fecd894ccfce
 track: loop-improvement
 priority: 90
 depends_on: none
