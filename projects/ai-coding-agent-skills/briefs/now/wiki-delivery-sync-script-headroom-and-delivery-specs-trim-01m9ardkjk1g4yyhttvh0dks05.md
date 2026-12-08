@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-script-headroom-and-delivery-specs-trim
 change_id: wiki-delivery-sync-script-headroom-and-delivery-specs-trim-01m9ardkjk1g4yyhttvh0dks05
-github_issue: null
-lane: next
-status: ready
+github_issue: 346
+lane: now
+status: active
+stage: implementing
+prs: []
+worktree_head: f08b393f328c807aa195001eba9d581a8ea225b9
+next_action: Driver W26-B implementing change in linked worktree (#346)
 track: loop-improvement
 priority: 88
 depends_on: none

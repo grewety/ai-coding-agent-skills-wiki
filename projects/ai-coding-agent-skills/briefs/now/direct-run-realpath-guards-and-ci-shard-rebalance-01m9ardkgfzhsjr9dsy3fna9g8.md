@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: direct-run-realpath-guards-and-ci-shard-rebalance
 change_id: direct-run-realpath-guards-and-ci-shard-rebalance-01m9ardkgfzhsjr9dsy3fna9g8
-github_issue: null
-lane: next
-status: ready
+github_issue: 345
+lane: now
+status: active
+stage: implementing
+prs: []
+worktree_head: f08b393f328c807aa195001eba9d581a8ea225b9
+next_action: Driver W26-A implementing change in linked worktree (#345)
 track: loop-improvement
 priority: 95
 depends_on: none

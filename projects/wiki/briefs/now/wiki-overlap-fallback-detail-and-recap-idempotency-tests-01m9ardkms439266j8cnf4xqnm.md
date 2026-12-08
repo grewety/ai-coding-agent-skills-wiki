@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-overlap-fallback-detail-and-recap-idempotency-tests
 change_id: wiki-overlap-fallback-detail-and-recap-idempotency-tests-01m9ardkms439266j8cnf4xqnm
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W26-C implementing wiki control-plane fixes in linked worktree
 track: loop-improvement
 priority: 80
 depends_on: none
