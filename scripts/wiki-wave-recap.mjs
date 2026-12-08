@@ -125,7 +125,7 @@ function shippedPitfallIds(root, shipments) {
   return shippedIds;
 }
 
-/** Treats supplied shippedIds as read-only. See the auditWave contract. */
+/** A caller-supplied shippedIds Set must match the same vault root and shipped briefs, including shipments, and is treated as read-only. */
 function auditPitfalls(root, { shipments, pitfallsContent, shippedIds }) {
   let text = pitfallsContent?.toString("utf8");
   try {

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import childProcess, { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -1164,6 +1165,10 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   for (const file of outputPaths) assert.equal(existsSync(path.join(root, file)), true);
   assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\.[\s\S]*?Second continuation paragraph\.\n/m, "")
     .replace(/^[3-6](?=\.)/gm, (number) => String(Number(number) - 1)));
+  const repeatWrite = spawnSync(process.execPath, writeArgs, { cwd: root, encoding: "utf8" });
+  assert.equal(repeatWrite.status, 0, repeatWrite.stderr);
+  assert.deepEqual(JSON.parse(repeatWrite.stdout).commit_paths, []);
+
   const repeat = spawnSync(process.execPath, [...args, "--prune-pitfalls"], { cwd: root, encoding: "utf8" });
   assert.equal(repeat.status, 0, repeat.stderr);
   assert.equal([...repeat.stderr.matchAll(shippedWarning)].length, 1, repeat.stderr);
@@ -1628,23 +1633,36 @@ test("readiness reports filesystem-only checks when Git inventory is unavailable
   writeFileSync(path.join(root, deleted), "");
   run("git", ["add", "--", deleted], root);
   rmSync(path.join(root, deleted));
-  const id = next("wiki", "inventory-paths", 90, `${present}, ${deleted}`);
+  const id = next("wiki", "inventory-paths", 90, `${present}, ${deleted}, missing-dir/`);
   assert.deepEqual(lintNextBriefs(root, "wiki"), [
     `${id} has missing scope ${deleted} (tracked in Git but missing from the checkout)`,
+    `${id} has missing scope missing-dir (verify the directory name or confirm planned creation)`,
   ]);
 
-  const fallback = [
-    "Git inventory is unavailable. Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.",
-    `${id} has missing scope ${deleted}`,
+  const fallback = (failure) => [
+    `Git inventory is unavailable. Repository wiki: ${failure}. Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.`,
+    `${id} has missing scope ${deleted} (Git status unknown)`,
+    `${id} has missing scope missing-dir — directory (Git status unknown)`,
   ];
-  // An unreadable index fails ls-files while the repository is still discoverable.
+  // An invalid index fails ls-files while the repository is still discoverable.
   writeFileSync(path.join(root, ".git", "index"), "invalid Git index");
   run("git", ["rev-parse", "--git-dir"], root);
-  assert.deepEqual(lintNextBriefs(root, "wiki"), fallback);
+  assert.deepEqual(lintNextBriefs(root, "wiki"), fallback("ls-files failed"));
 
   // An absent Git directory fails repository discovery itself.
   renameWithRetry(path.join(root, ".git"), path.join(root, "git-backup"));
-  assert.deepEqual(lintNextBriefs(root, "wiki"), fallback);
+  assert.deepEqual(lintNextBriefs(root, "wiki"), fallback("rev-parse failed"));
+
+  const spawn = t.mock.method(childProcess, "spawnSync", () => ({
+    error: Object.assign(new Error(`Cannot spawn Git in ${root}`), { code: "ENOENT" }),
+  }));
+  syncBuiltinESMExports();
+  try {
+    assert.deepEqual(lintNextBriefs(root, "wiki"), fallback("rev-parse spawn error (ENOENT)"));
+  } finally {
+    spawn.mock.restore();
+    syncBuiltinESMExports();
+  }
 });
 
 test("wave-plan --emit-rotation renders deterministic successor handover prompt and guards rotation flags", () => {

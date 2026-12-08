@@ -522,13 +522,19 @@ function loadProjectRepoContext(root, project, { readiness = false } = {}) {
     filesByBasename: new Map(), skillDirs: new Map(), topDirs: new Set(), directories: new Set(), worktrees: [],
   };
   if (!repoRoot || !existsSync(repoRoot)) return unavailable;
-  const filesystemOnly = { ...unavailable, repoRoot };
+  const filesystemOnly = (step, error) => ({
+    ...unavailable,
+    repoRoot,
+    repository,
+    // Git stderr and spawn error messages can include private checkout paths.
+    inventoryFailure: error?.code ? `${step} spawn error (${error.code})` : `${step} failed`,
+  });
   try {
     if (git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
-      return readiness ? filesystemOnly : unavailable;
+      return readiness ? filesystemOnly("rev-parse") : unavailable;
     }
   } catch (error) {
-    if (readiness) return filesystemOnly;
+    if (readiness) return filesystemOnly("rev-parse", error);
     throw error;
   }
 
@@ -536,7 +542,7 @@ function loadProjectRepoContext(root, project, { readiness = false } = {}) {
   try {
     inventory = git(repoRoot, ["ls-files", "-z"]).stdout;
   } catch (error) {
-    if (readiness) return filesystemOnly;
+    if (readiness) return filesystemOnly("ls-files", error);
     throw new Error("Repository file inventory unavailable", { cause: error });
   }
   const files = inventory.split("\0").filter(Boolean);
@@ -682,7 +688,8 @@ export function lintNextBriefs(root, project) {
   if (!repo.repoRoot) throw new Error("Missing verified repository for readiness lint");
   const findings = [];
   if (repo.repoFiles === null) {
-    findings.push("Git inventory is unavailable. Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.");
+    findings.push(`Git inventory is unavailable. Repository ${repo.repository ?? repo.project}: ${repo.inventoryFailure}. ` +
+      "Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.");
   }
   const scopes = [];
   for (const item of next) {
@@ -728,6 +735,8 @@ export function lintNextBriefs(root, project) {
           warning += pathKind === "directory"
             ? " (verify the directory name or confirm planned creation)"
             : ` (possible typo or planned new ${pathKind})`;
+        } else {
+          warning += pathKind === "directory" ? " — directory (Git status unknown)" : " (Git status unknown)";
         }
         const parent = path.posix.dirname(name);
         const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
