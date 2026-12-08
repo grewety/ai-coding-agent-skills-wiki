@@ -1,7 +1,7 @@
-import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { briefIdClaims, fileSnapshot, git, lanes, matchesBriefIdentity, parseFrontmatter, projectRepository, projectPlaybook, readText, safeVaultPath, sha256Hex, validCalendarDate, validChangeId } from "./lib.mjs";
+import { briefIdClaims, fileSnapshot, git, lanes, matchesBriefIdentity, nativePathKey, parseFrontmatter, projectRepository, projectPlaybook, readText, safeVaultPath, sha256Hex, validCalendarDate, validChangeId } from "./lib.mjs";
 import { boundRepositoryState, privateSafe, readBindings } from "./scaffold.mjs";
 import { discoverWorktrees, gitAbsolutePath, verifyRegisteredWorktree, worktreeMatchesBrief, extractChangeIdToken, readLaneBriefs, readShippedBriefs, locateActiveBrief, projectFile, requireProject } from "./wiki.mjs";
 
@@ -81,6 +81,10 @@ export function overlapCheck(root, options = {}) {
 export function createOverlapCheck(root, project, { wave = false, online = false, githubApi } = {}) {
   const repoContext = loadProjectRepoContext(root, project);
   if (wave && !repoContext.repoRoot) throw new Error("Missing verified repository identity for wave planning");
+  const repositoryIdentity = wave && repoContext.common ? {
+    root: nativePathKey(realpathSync.native(repoContext.repoRoot)),
+    common: nativePathKey(realpathSync.native(repoContext.common)),
+  } : null;
   const profileFile = projectFile(root, project, "PROJECT.md");
   const profile = existsSync(profileFile) ? projectPlaybook(readText(profileFile)) : { companions: [], missing: [] };
   if (profile.missing.length) throw new Error(`[project-playbook] Missing playbook entries for: ${profile.missing.join(", ")}`);
@@ -114,6 +118,7 @@ export function createOverlapCheck(root, project, { wave = false, online = false
   return (ids) => {
     const candidateNotes = online ? new Map() : null;
     const result = compareBriefs(root, project, ids, { repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes });
+    if (wave) result.repositoryIdentity = repositoryIdentity;
     if (!online) return result;
     try {
       const { repository, host } = repoContext;

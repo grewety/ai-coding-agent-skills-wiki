@@ -1374,6 +1374,34 @@ test("wave-plan ranks disjoint briefs across projects and emits a cross-project 
   assert.deepEqual(single.handover.recommendation.briefs.map(({ changeId }) => changeId), [first, second]);
 });
 
+test("wave-plan serializes projects that share a repository or a linked worktree", (t) => {
+  const { root, repo, next, plan } = wavePlanFixture(t);
+  run("git", ["-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "--allow-empty", "-m", "init"], repo);
+  const linked = path.join(repo, "linked");
+  run("git", ["worktree", "add", "-b", "second-checkout", linked], repo);
+  const bindings = [["demo", repo], ["alias", repo], ["linked", linked]];
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings(
+    bindings.map(([project_key, repository_root]) => ({ project_key, repository_root, repository: "example/widget" })),
+  ));
+  for (const project of ["alias", "linked"]) {
+    const projectDir = path.join(root, "projects", project);
+    mkdirSync(path.join(projectDir, "briefs", "next"), { recursive: true });
+    writeFileSync(path.join(projectDir, "PROJECT.md"), "---\ntitle: Alias\ntype: project\nrepo: example/widget\n---\n");
+  }
+  const first = next("demo", "first-scope", 100, "shared.mjs");
+  next("alias", "alias-scope", 90, "shared.mjs");
+  next("linked", "linked-scope", 80, "shared.mjs");
+
+  const result = plan("--project", "all", "--readiness-lint");
+  assert.equal(result.recommendation.mode, "sequential");
+  assert.deepEqual(result.recommendation.briefs.map(({ changeId }) => changeId), [first]);
+  assert.equal(result.parallelReadiness.length, 3);
+  assert.ok(result.parallelReadiness.every(({ parallel }) => !parallel));
+  assert.deepEqual(result.excluded.map(({ blockers }) => blockers.map(({ type }) => type)), [
+    ["repositories_not_distinct"], ["repositories_not_distinct"],
+  ]);
+});
+
 test("wave readiness checks concrete paths in each brief's target checkout", (t) => {
   const { root, repo, next, plan } = wavePlanFixture(t);
   mkdirSync(path.join(root, "wiki-scripts"));

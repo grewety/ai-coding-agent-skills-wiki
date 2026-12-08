@@ -26,6 +26,7 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
     mkdirSync(path.join(wikiRoot, "projects", "wiki"), { recursive: true });
     cpSync(path.resolve("scripts"), path.join(wikiRoot, "scripts"), { recursive: true });
     writeFileSync(path.join(wikiRoot, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n");
+    writeFileSync(path.join(wikiRoot, ".gitignore"), "/_meta/local.md\n");
     function git(...args) {
       const result = spawnSync("git", args, { cwd: wikiRoot, encoding: "utf8" });
       assert.equal(result.status, 0, result.stderr);
@@ -35,12 +36,15 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
     git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "init");
     const cli = path.join(wikiRoot, "scripts", "session-rotation.mjs");
     const deadline = new Date(Date.now() + 3600_000).toISOString();
-    function rotate(...projectArgs) {
-      const result = spawnSync(process.execPath, [
+    function runRotation(...flags) {
+      return spawnSync(process.execPath, [
         cli, "rotate", "--wiki-root", wikiRoot, "--records-root", recordsRoot,
         "--wave", "wave-test", "--deadline", deadline, "--waves-remaining", "2",
-        "--dry-run", "--json", ...projectArgs,
+        "--dry-run", "--json", ...flags,
       ], { encoding: "utf8" });
+    }
+    function rotate(...flags) {
+      const result = runRotation(...flags);
       assert.equal(result.status, 0, result.stderr);
       return JSON.parse(result.stdout);
     }
@@ -49,6 +53,34 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
     assert.equal(all.dryRun, true);
     assert.match(all.pointer, /^Supervise all-projects /);
     assert.match(rotate("--project", "wiki").pointer, /^Supervise wiki /);
+    const empty = runRotation("--project=");
+    assert.equal(empty.status, 1);
+    assert.match(empty.stderr, /Expected a project name or "all" for --project/);
+
+    const bindings = ["product-a", "product-b"].map((project_key) => {
+      const repository_root = path.join(dir, project_key);
+      git("init", repository_root);
+      git("-C", repository_root, "-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "--allow-empty", "-m", "init");
+      return { project_key, project_path: `projects/${project_key}`, repository: `example/${project_key}`, repository_root };
+    });
+    const meta = path.join(wikiRoot, "_meta");
+    mkdirSync(meta);
+    writeFileSync(path.join(meta, "local.md"), `---\nprojects: ${JSON.stringify(bindings)}\n---\n`);
+    assert.deepEqual(rotate(), all);
+
+    const [first, second] = bindings.map(({ repository_root }) => repository_root);
+    const untracked = path.join(first, "dirty.txt");
+    writeFileSync(untracked, "pending\n");
+    const dirty = runRotation();
+    assert.equal(dirty.status, 1);
+    assert.match(dirty.stderr, /product-a checkout is dirty/);
+    rmSync(untracked);
+
+    git("-C", second, "worktree", "add", "-b", "extra", path.join(dir, "extra"));
+    const linked = runRotation("--project", "all");
+    assert.equal(linked.status, 1);
+    assert.match(linked.stderr, /product-b still has 1 linked worktree/);
+    assert.deepEqual(rotate("--repo-root", first), all);
     assert.equal(existsSync(recordsRoot), false);
   });
 });

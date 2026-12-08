@@ -54,7 +54,7 @@ function assessProject(root, project, next, eligible, excluded) {
       continue;
     }
     try {
-      const { briefs: [scope], conflicts } = compare([brief.changeId]);
+      const { briefs: [scope], conflicts, repositoryIdentity } = compare([brief.changeId]);
       brief = briefSummary(project, { file: item.file, data: scope.sourceData });
       if (!openStatuses.has(scope.sourceData.status)) {
         exclude("brief_status", "Next briefs must have status brief or ready. Inspect the existing status.");
@@ -73,7 +73,7 @@ function assessProject(root, project, next, eligible, excluded) {
       if (!scope.declaresDependencies) {
         incomplete.push({ type: "missing_dependencies", detail: `${brief.changeId} is missing depends_on; declare full brief IDs or none.` });
       }
-      eligible.push({ brief: { ...brief, sourceSha256: scope.sourceSha256 }, incomplete, compare });
+      eligible.push({ brief: { ...brief, sourceSha256: scope.sourceSha256 }, incomplete, compare, repositoryIdentity });
     } catch (error) {
       exclude("brief_check_failed", diagnostic(error));
     }
@@ -82,7 +82,15 @@ function assessProject(root, project, next, eligible, excluded) {
 
 function comparePair(left, right) {
   if (left.brief.project !== right.brief.project) {
-    return { ok: true, conflicts: [], sharedCompanions: [] };
+    const a = left.repositoryIdentity;
+    const b = right.repositoryIdentity;
+    if (a && b && a.root !== b.root && a.common !== b.common) {
+      return { ok: true, conflicts: [], sharedCompanions: [] };
+    }
+    return { conflicts: [{
+      type: "repositories_not_distinct",
+      detail: `Cannot verify distinct Git repositories for ${left.brief.project} and ${right.brief.project}; plan them in separate waves.`,
+    }] };
   }
   try {
     const result = left.compare([left.brief.changeId, right.brief.changeId]);

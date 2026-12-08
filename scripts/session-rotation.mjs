@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { atomicWrite, vaultRoot } from "./lib.mjs";
+import { atomicWrite, localGitEnv, readText, safeVaultPath, vaultRoot } from "./lib.mjs";
+import { privateSafe, readBindings } from "./scaffold.mjs";
 
 export const DEFAULT_THRESHOLD_PCT = 65;
 export const DEFAULT_REQUIRED_PCT = 80;
@@ -195,7 +196,8 @@ export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, point
 }
 
 function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) {
-  const st = runner("git", ["-C", dir, "status", "--porcelain"]);
+  const env = localGitEnv();
+  const st = runner("git", ["-C", dir, "--no-optional-locks", "status", "--porcelain"], { env });
   if (st.status !== 0) {
     throw new Error(`Failed to inspect ${label} Git status: ${st.stderr.trim() || "unknown error"}`);
   }
@@ -203,7 +205,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
     throw new Error(`${label} checkout is dirty; commit or clean before rotating.`);
   }
   if (checkWorktrees) {
-    const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"]);
+    const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"], { env });
     if (wt.status !== 0) {
       throw new Error(`Failed to inspect ${label} worktrees: ${wt.stderr.trim() || "unknown error"}`);
     }
@@ -211,6 +213,16 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
     if (count > 1) {
       throw new Error(`${label} still has ${count - 1} linked worktree(s); retire them before rotating.`);
     }
+  }
+}
+
+function checkBoundProductRepos(wikiRoot, runner) {
+  const localFile = safeVaultPath(wikiRoot, "_meta/local.md");
+  if (!existsSync(localFile)) return;
+  privateSafe(wikiRoot);
+  for (const binding of readBindings(readText(localFile))) {
+    if (binding.project_key === "wiki") continue;
+    checkCleanGitRepo(binding.repository_root, binding.project_key, runner, { checkWorktrees: true });
   }
 }
 
@@ -287,7 +299,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   const dryRun = Boolean(options.dryRun);
   const title = options.title ?? `Supervisor ${wave ?? "next"}`;
 
-  if (!project) throw new Error("Missing --project for rotate.");
+  if (!project.trim()) throw new Error('Expected a project name or "all" for --project. Omit the option to rotate across all projects.');
   if (!wave || !/^[a-z0-9][a-z0-9._-]*$/i.test(wave)) throw new Error("Missing or invalid --wave identifier.");
   if (!recordsRoot || !path.isAbsolute(recordsRoot)) throw new Error("An absolute --records-root is required.");
   if (!deadline || !Number.isFinite(Date.parse(deadline)) || Date.parse(deadline) <= Date.now()) {
@@ -311,6 +323,8 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     checkCleanGitRepo(wikiRoot, "wiki", runner);
     if (options.repoRoot) {
       checkCleanGitRepo(path.resolve(options.repoRoot), "product", runner, { checkWorktrees: true });
+    } else if (project === "all") {
+      checkBoundProductRepos(wikiRoot, runner);
     }
   }
 
