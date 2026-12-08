@@ -1065,10 +1065,12 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   const root = vault();
   const evidenceRoot = mkdtempSync(path.join(canonicalTmp(), "wave-evidence-"));
   const shippedId = "shipped-fix-0123456789abcdefghjkmnpqrs";
-  mkdirSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-12"), { recursive: true });
+  const shippedDir = path.join(root, "projects", "sibling", "briefs", "shipped", "2026-12");
+  mkdirSync(shippedDir, { recursive: true });
+  mkdirSync(path.join(root, "projects", "Invalid project"));
   writeFileSync(
-    path.join(root, "projects", "demo", "briefs", "shipped", "2026-12", `${shippedId}.md`),
-    `---\ntitle: Shipped Fix\ntype: brief\nproject: demo\nslug: shipped-fix\nchange_id: ${shippedId}\nlane: shipped\nstatus: shipped\nshipped_date: 2026-12-05\nshipped_commit: abc1234\nreceipt_sha256: none\nsummary: Shipped fix\nupdated: 2026-12-05\n---\n\n# Shipped Fix\n`,
+    path.join(shippedDir, `${shippedId}.md`),
+    `---\ntitle: Shipped Fix\ntype: brief\nproject: sibling\nslug: shipped-fix\nchange_id: ${shippedId}\nlane: shipped\nstatus: shipped\nshipped_date: 2026-12-05\nshipped_commit: abc1234\nreceipt_sha256: none\nsummary: Shipped fix\nupdated: 2026-12-05\n---\n\n# Shipped Fix\n`,
   );
   mkdirSync(path.join(root, "runbooks"), { recursive: true });
   writeFileSync(
@@ -1082,9 +1084,25 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
       "",
       "# Operational Pitfalls",
       "",
+      "## Active Rules",
+      "",
       "1. `[external]` Vendor quirk.",
       `2. \`[fix: [[${shippedId}]]]\` Already shipped workaround.`,
-      "3. Untracked prose rule with no tag.",
+      "   First continuation line.",
+      "   ",
+      "   Second continuation paragraph.",
+      "",
+      "Standalone prose.",
+      "",
+      `3. [fix: [[${shippedId}]]] Vendor issue.`,
+      "",
+      "   [external] Vendor tag on a continuation paragraph.",
+      `4. [fix: [[${shippedId}]]] [fix: [[open-fix-0123456789abcdefghjkmnpqrs]]] One fix is still open.`,
+      "",
+      "```markdown", `9. [fix: [[${shippedId}]]] Numbered example.`, "```", "",
+      "## References",
+      "",
+      `1. [fix: [[${shippedId}]]] Rule mentioned in a reference.`,
       "",
     ].join("\n"),
   );
@@ -1095,34 +1113,36 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
     path.join(evidenceRoot, "verification.json"),
     `${JSON.stringify({ schema_version: 1, project: "demo", wave_id: "wave-1", date: "2026-12-05", state: "completed", friction_log: { source: "friction.json", sha256: frictionSha } })}\n`,
   );
-  const res = spawnSync(process.execPath, [wiki, "wave-recap", "--root", root, "--project", "demo", "--evidence-root", evidenceRoot, "--wave-record", "verification.json", "--write-recap", "--write-briefs"], { encoding: "utf8" });
-  assert.equal(res.status, 0, res.stderr || res.stdout);
-  const parsed = JSON.parse(res.stdout);
-  assert.equal(parsed.pitfalls_audit.active_count, 3);
+  const args = [wiki, "wave-recap", "--root", root, "--project", "demo", "--evidence-root", evidenceRoot,
+    "--wave-record", "verification.json"];
+  const parsed = JSON.parse(run(process.execPath, args, root));
+  assert.deepEqual(parsed.commit_paths, []);
+  assert.equal(parsed.pitfalls_audit.active_count, 4);
   assert.equal(parsed.pitfalls_audit.target_max, 15);
-  assert.equal(parsed.pitfalls_audit.untracked_count, 1);
+  assert.equal(parsed.pitfalls_audit.untracked_count, 0);
   assert.deepEqual(parsed.pitfalls_audit.shipped_fix_links, [shippedId]);
   assert.equal(parsed.pitfalls_audit.needs_pruning, true);
   assert.equal(parsed.candidates.length, 1);
   const pitfalls = path.join(root, "runbooks", "pitfalls.md");
-  const before = readFileSync(pitfalls, "utf8") + [
-    `4. [external] Vendor issue also mentions [fix: [[${shippedId}]]].`,
-    `5. [fix: [[${shippedId}]]] [fix: [[open-fix-0123456789abcdefghjkmnpqrs]]] One fix is still open.`,
-    "", "```markdown", `9. [fix: [[${shippedId}]]] Numbered example.`, "```", "",
-  ].join("\n");
-  writeFileSync(pitfalls, before);
-  const args = [wiki, "wave-recap", "--root", root, "--project", "demo", "--evidence-root", evidenceRoot,
-    "--wave-record", "verification.json", "--write-recap", "--write-briefs", "--prune-pitfalls"];
-  const preview = JSON.parse(run(process.execPath, [...args, "--dry-run"], root));
-  assert.deepEqual(preview.pruned_rules.map((rule) => rule.change_ids), [[shippedId]]);
-  assert.deepEqual(preview.commit_paths, ["runbooks/pitfalls.md"]);
+  const before = readFileSync(pitfalls, "utf8");
+  const outputPaths = ["logs/wave-recaps/demo/wave-1.json",
+    `projects/demo/briefs/later/${parsed.candidates[0].change_id}.md`, "runbooks/pitfalls.md"];
+  const writeArgs = [...args, "--write-recap", "--write-briefs", "--prune-pitfalls"];
+  const preview = JSON.parse(run(process.execPath, [...writeArgs, "--dry-run"], root));
+  assert.equal(preview.dry_run, true);
+  assert.deepEqual(preview.pruned_rules.map((rule) => rule.change_ids), [parsed.pitfalls_audit.shipped_fix_links]);
+  assert.deepEqual(preview.commit_paths, outputPaths);
+  for (const file of outputPaths.slice(0, 2)) assert.equal(existsSync(path.join(root, file)), false);
   assert.equal(readFileSync(pitfalls, "utf8"), before);
-  const pruned = JSON.parse(run(process.execPath, args, root));
+  const pruned = JSON.parse(run(process.execPath, writeArgs, root));
   assert.deepEqual(pruned.pruned_rules, preview.pruned_rules);
-  assert.deepEqual(pruned.commit_paths, preview.commit_paths);
-  assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\..*\n/m, "")
-    .replace(/^[345](?=\.)/gm, (number) => String(Number(number) - 1)));
-  assert.deepEqual(JSON.parse(run(process.execPath, args, root)).commit_paths, []);
+  assert.deepEqual(pruned.commit_paths, outputPaths);
+  assert.deepEqual(pruned.pitfalls_audit.shipped_fix_links, []);
+  assert.equal(pruned.pitfalls_audit.needs_pruning, false);
+  for (const file of outputPaths) assert.equal(existsSync(path.join(root, file)), true);
+  assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\.[\s\S]*?Second continuation paragraph\.\n/m, "")
+    .replace(/^[34](?=\.)/gm, (number) => String(Number(number) - 1)));
+  assert.deepEqual(JSON.parse(run(process.execPath, writeArgs, root)).commit_paths, []);
   rmSync(root, { recursive: true, force: true });
   rmSync(evidenceRoot, { recursive: true, force: true });
 });

@@ -566,12 +566,13 @@ function main() {
           writeRecap: values["write-recap"], writeBriefs: values["write-briefs"], pruning: Boolean(prune),
         });
         if (!values["dry-run"]) {
-          persist();
+          persist.apply();
           prune?.apply?.();
         }
         return {
           ...recap,
-          ...(prune && { pruned_rules: prune.pruned_rules, commit_paths: prune.commit_paths }),
+          commit_paths: [...new Set([...persist.commitPaths, ...(prune?.commit_paths ?? [])])].sort(),
+          ...(prune && { pruned_rules: prune.pruned_rules }),
           ...(values["dry-run"] && { dry_run: true }),
         };
       };
@@ -1618,8 +1619,7 @@ export function projectFile(root, project, name) {
   return safeVaultPath(root, `projects/${project}/${name}`);
 }
 
-export function requireProject(root, project, command) {
-  const available = projectNames(root);
+export function requireProject(root, project, command, available = projectNames(root)) {
   if (!project || !available.includes(project)) {
     const list = available.length > 0 ? available.join(", ") : "(none)";
     throw new Error(
@@ -1850,7 +1850,7 @@ function closeWave(root, values) {
   atomicWrite(frictionAbs, frictionBytes);
   atomicWrite(verificationAbs, verificationBytes);
   applyWaveShipments(root, prepared);
-  persistRecap();
+  persistRecap.apply();
   prune?.apply?.();
 
   const vaultFindings = checkVault(root);
