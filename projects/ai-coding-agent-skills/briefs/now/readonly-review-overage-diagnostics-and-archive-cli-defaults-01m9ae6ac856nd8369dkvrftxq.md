@@ -7,9 +7,10 @@ change_id: readonly-review-overage-diagnostics-and-archive-cli-defaults-01m9ae6a
 github_issue: 330
 lane: now
 status: active
-stage: implementing
-next_action: Driver implementing W23-A (OpenSpec + code + tests)
-worktree_head: 7e431d37f745fa7c3095a013b2266c9a05b7217d
+stage: pr-open
+prs: [332]
+next_action: Watching PR #332 CI and Aikido checks
+worktree_head: 60e51be3ab257c80c03c05a3d5746cdd869245ab
 track: loop-improvement
 priority: 96
 depends_on: none
