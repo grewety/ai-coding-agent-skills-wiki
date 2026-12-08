@@ -9,8 +9,8 @@ prs: ["#373"]
 lane: now
 status: active
 stage: pr-checks
-worktree_head: 5e576e3270235528bb486cb575749d4fd0f38522
-next_action: Waiting for PR #373 CI and Aikido checks
+worktree_head: 830454004c02775bc8093bb3c859db5b828f2e35
+next_action: Rebased onto 9a69d48d; waiting for PR #373 CI and Aikido checks
 track: loop-improvement
 priority: 95
 depends_on: none

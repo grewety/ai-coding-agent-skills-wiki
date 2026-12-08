@@ -8,9 +8,9 @@ github_issue: "#371"
 prs: ["#372"]
 lane: now
 status: active
-stage: pr-checks
-worktree_head: e733082559e8c4a963a72eb094f84d72acec60f7
-next_action: Waiting for PR #372 CI and Aikido checks
+stage: awaiting-archive
+worktree_head: 9a69d48d6cfee847cebfa3e0b7534dfd7e0520c9
+next_action: PR #372 merged (9a69d48d); awaiting PR #373 merge for combined Wave 30 archive
 track: loop-improvement
 priority: 90
 depends_on: none
