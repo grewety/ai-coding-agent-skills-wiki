@@ -7,9 +7,10 @@ change_id: ci-tail-shard-rebalance-and-review-worktree-longpath-headroom-01m9ae6
 github_issue: 331
 lane: now
 status: active
-stage: implementing
-next_action: Driver implementing W23-B (OpenSpec + code + tests)
-worktree_head: 7e431d37f745fa7c3095a013b2266c9a05b7217d
+stage: pr-open
+prs: [333]
+next_action: Watching PR #333 CI and Aikido checks
+worktree_head: fb66f4f8373f68d586455336e7daf59978e40eb4
 track: loop-improvement
 priority: 90
 depends_on: none
