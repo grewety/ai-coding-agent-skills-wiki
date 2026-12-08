@@ -4,9 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: candidate-archive-projection-and-universal-win-longpath
 change_id: candidate-archive-projection-and-universal-win-longpath-01m9a8hrpdqk0zgwveantyv8ce
-github_issue: null
-lane: next
-status: ready
+github_issue: 326
+lane: now
+status: active
+stage: implementing
+next_action: Driver W22-B implementing check-candidate projection, universal Win long-path review, and spec trim in w22-b
 track: loop-improvement
 priority: 88
 depends_on: none

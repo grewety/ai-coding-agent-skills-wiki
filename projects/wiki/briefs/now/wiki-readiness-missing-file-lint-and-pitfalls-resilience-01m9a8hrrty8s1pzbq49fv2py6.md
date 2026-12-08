@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-readiness-missing-file-lint-and-pitfalls-resilience
 change_id: wiki-readiness-missing-file-lint-and-pitfalls-resilience-01m9a8hrrty8s1pzbq49fv2py6
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W22-C implementing missing-file readiness lint, pitfalls resilience, and CWD-independent tests in w22-c
 track: loop-improvement
 priority: 82
 depends_on: none
