@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-overlap-fallback-detail-and-recap-idempotency-tests
 change_id: wiki-overlap-fallback-detail-and-recap-idempotency-tests-01m9ardkms439266j8cnf4xqnm
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W26-C implementing wiki control-plane fixes in linked worktree
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki-overlap.mjs, scripts/wiki-wave-recap.mjs, scripts/wiki.test.mjs, runbooks/supervisor-dispatch.md
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: c6514ba
+receipt_sha256: none
+summary: "Enriched degraded Git-inventory fallback step/hint diagnostics, self-contained auditPitfalls contract, repeat full-write recap idempotency test, and fast parallel-PR rebase + worktree-lifecycle playbook"
 ---
 
 # Change Brief: Overlap Fallback Diagnostics, Recap Idempotency Test, and Fast-Rebase Playbook
