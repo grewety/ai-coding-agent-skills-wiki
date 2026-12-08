@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-8-shard-windows-rebalance-agent-setup-resilience-and-spec-headroom
 change_id: ci-8-shard-windows-rebalance-agent-setup-resilience-and-spec-headroom-01m9b0vr28bhhsceepnhtr4x3r
-github_issue: null
-lane: next
-status: ready
+github_issue: 360
+lane: now
+status: active
+stage: implementing
+worktree_head: 4db08afe88b0dc3494569b0709cbb8bdd93e67f2
+next_action: Driver W28-A implementing 8-shard Windows CI rebalance, agent-setup hardening, and openspec-integration headroom compaction (#360)
 track: loop-improvement
 priority: 95
 depends_on: none

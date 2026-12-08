@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-session-rotation-verify-polling-and-playbook-trigger-polish
 change_id: wiki-session-rotation-verify-polling-and-playbook-trigger-polish-01m9b0vr6v7tahr4bgmd21efsz
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+worktree_head: 411acf1a1f209647d45e0323b300dbe164a93382
+next_action: Driver W28-C implementing session-rotation bounded startup-verify polling and PROJECT.md Conflict Playbook polish
 track: loop-improvement
 priority: 80
 depends_on: none
