@@ -1181,6 +1181,42 @@ test("pitfalls pruning stops lazy continuation at a heading", (t) => {
   assert.equal(plan.content.toString("utf8"), "## Active Rules\n### Notes\nStandalone text.\n1. [external] Vendor quirk.\n");
 });
 
+test("pitfalls pruning removes fenced code within a rule and preserves following blocks", (t) => {
+  const root = vault();
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const changeId = "shipped-fix-0123456789abcdefghjkmnpqrs";
+  mkdirSync(path.join(root, "runbooks"), { recursive: true });
+  const retained = [
+    "~~~markdown",
+    `9. [fix: [[${changeId}]]] Example rule inside a fence.`,
+    "~~~",
+  ];
+  writeFileSync(path.join(root, "runbooks", "pitfalls.md"), [
+    "## Active Rules",
+    `1. [fix: [[${changeId}]]] Resolved workaround.`,
+    "   ```bash",
+    "   # install",
+    "   echo example",
+    "   ```",
+    "Wrapped prose.",
+    "### Notes",
+    `2. [fix: [[${changeId}]]] Resolved workaround before a standalone fence.`,
+    ...retained,
+    `3. [fix: [[${changeId}]]] Resolved workaround before HTML.`,
+    "<details>",
+    "Standalone HTML block.",
+    "</details>",
+    "4. [external] Vendor quirk.",
+    "",
+  ].join("\n"));
+
+  const plan = planPitfallsPrune(root, [{ changeId }]);
+  assert.deepEqual(plan.pruned_rules.map(({ number }) => number), [1, 2, 3]);
+  assert.equal(plan.content.toString("utf8"), [
+    "## Active Rules", "### Notes", ...retained, "<details>", "Standalone HTML block.", "</details>", "1. [external] Vendor quirk.", "",
+  ].join("\n"));
+});
+
 test("wiki-check and doctor flag pitfalls budget overflow, untagged rules, and shipped fix links", () => {
   const root = vault();
   const shippedId = "shipped-pitfall-fix-0123456789abcdefghjkmnpqrs";

@@ -173,11 +173,14 @@ function parsePitfallRules(text, shippedIds) {
     for (let next = index; next < end; next += 1) {
       const line = lines[next];
       if (!line.trim()) continue;
-      if (/^[ \t]*#{1,6}(?:[ \t]|$)/.test(line.trimEnd())) break;
+      const visible = markdown[next].trimEnd();
+      if (/^[ \t]*#{1,6}(?:[ \t]|$)/.test(visible)) break;
       if (!/^[ \t]/.test(line)) {
         // Lazy continuations are adjacent prose. A blank line or a new Markdown block ends them.
-        if (next !== index || /^(?:\d+[.)][ \t]|[-+*][ \t]|>|\x60{3}|~{3}|([-*_])(?:[ \t]*\1){2,}$)/.test(line.trimEnd()) ||
-          /^(?:=+|-+)$/.test(lines[next + 1]?.trimEnd() ?? "")) break;
+        // The Markdown mask also hides fence markers, so check unindented fences separately.
+        if (next !== index || /^(?:`{3}|~{3})/.test(line) ||
+          /^(?:\d+[.)][ \t]|[-+*][ \t]|>|<[A-Za-z/!?]|([-*_])(?:[ \t]*\1){2,}$)/.test(visible) ||
+          /^(?:=+|-+)$/.test(markdown[next + 1]?.trimEnd() ?? "")) break;
       }
       index = next + 1;
     }
