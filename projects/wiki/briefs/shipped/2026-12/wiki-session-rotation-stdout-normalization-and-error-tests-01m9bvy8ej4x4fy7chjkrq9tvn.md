@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-session-rotation-stdout-normalization-and-error-tests
 change_id: wiki-session-rotation-stdout-normalization-and-error-tests-01m9bvy8ej4x4fy7chjkrq9tvn
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W32-C implementing unified stdout/stderr normalization and expanded fail-closed unit tests in session-rotation.mjs
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 4d84531
+receipt_sha256: none
+summary: "Generalized normalizeOutput across all runner stdout and stderr sites in session-rotation.mjs and added 7 table-driven fail-closed Buffer/missing output tests (55/55 dual-CWD tests, Claude Opus 5.5 R1 approve)"
 ---
 
 # Change Brief: Session-Rotation Stdout Normalization and Error Tests
