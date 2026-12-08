@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-session-rotation-stderr-diagnostics-and-herdr-polling-tests
 change_id: wiki-session-rotation-stderr-diagnostics-and-herdr-polling-tests-01m9b6m0v6yvqk384f1e5tt5q1
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 88c4b920ebf915a32ec61556656395d6b364a6ae
 next_action: Driver W29-C implementing session-rotation timeout stderr diagnostics, Herdr polling/timeout tests, and post-deadline discard coverage
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 6d75848e869a8f2697e29ac0bbe6a710e5ea64ac
+receipt_sha256: none
+summary: "Preserve bounded pane-read stderr on session-rotation startup-verify timeouts, add deterministic Herdr polling/timeout tests, and document/test post-deadline fail-closed discard"
 ---
 
 # Change Brief: Session-Rotation Stderr Diagnostics and Herdr Polling Tests
