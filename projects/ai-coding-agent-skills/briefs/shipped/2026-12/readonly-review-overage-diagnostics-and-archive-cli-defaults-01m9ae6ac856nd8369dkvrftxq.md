@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: readonly-review-overage-diagnostics-and-archive-cli-defaults
 change_id: readonly-review-overage-diagnostics-and-archive-cli-defaults-01m9ae6ac856nd8369dkvrftxq
 github_issue: 330
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged
-prs: [332]
+prs: "332, 333, 334"
 next_action: PR #332 merged at 482962d; awaiting PR #333 for combined archive
 worktree_head: 482962d
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, scripts/archive-change.mjs, scripts/check-candidate.mjs, tests/run-readonly-review.test.mjs, tests/check-candidate.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review, openspec-integration
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 1f1725f
+receipt_sha256: none
+summary: "Wave 23 shipped Claude overage diagnostics, archive --repo default & doc-test guard (#332), Windows/macOS shard rebalance, worktree long-path alignment & autonomous-implementation-review 42/50 headroom (#333), combined archive (#334), plus wiki pitfalls raw-marker dedup & scope hint (45c617a)"
 ---
 
 # Change Brief: Read-Only Review Overage Diagnostics, Archive CLI Defaults, and Doc-Test Guard

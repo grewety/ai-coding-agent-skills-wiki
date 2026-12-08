@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w23",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w23-verification.json",
+    "sha256": "eda27e9253c373c17f029a86fae09d0cc90ce4ee0f3173a3ea19fdd76f115909"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w23-friction.json",
+      "sha256": "5d82d9d22b3481837ffda4f6e92ff0a3efa0b3cf62e795e10d38330c5e04180a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 23 shipped 3 cross-project parallel deliverables — PR #332 (482962d, #330), PR #333 (6ec87d8, #331), combined archive PR #334 (1f1725f), plus wiki control-plane change 45c617a — in ~56m end-to-end wall time with 0 human interruptions. W23-C shipped in ~8m total (2m42s Driver + 53s Claude R1 approve); W23-A passed all 10 CI shards in 5m13s; combined archive PR #334 settled in 33s (50s Claude closure approve). On PR #333 (run 48033461598), windows (2/6) dropped from 6m21s to 3m08s, (5/6) to 3m19s, (6/6) to 3m13s, (3/6) to 3m51s, and macos (2/3) dropped from 8m02s to 6m01s; remaining heavy tails are windows (4/6) 6m30s, windows (1/6) 5m44s, and macos (2/3, 3/3) 6m01s-6m07s because CI logs lack per-file duration summaries.",
+    "preventable_roundtrips": "Two preventable roundtrips surfaced and both map to Wave 24 code fixes: (1) W23-B failed once on PR #333 windows-latest (5/6) because Driver W23-B added a redundant withPrivateFixtureParent wrapper in tests/review-direct-runtime.test.mjs:648 on top of test-shards.mjs st-<uuid>/000/tmp, pushing grok.exe past .NET 4.0 240-char MAX_PATH (reproduced locally in 2s under test-shards.mjs, reverted in de516fc -> windows 5/6 passed in 3m19s); (2) scripts/run-readonly-review.mjs stopped once on expired host Claude OAuth credentials with no refresh hint (refreshed for +8h in 16s via claude -p 'ok' --max-turns 1). All 3 Drivers plus combined archive PR #334 received 1-round Claude Opus 5.5 approves with 0 high/medium findings.",
+    "token_efficiency": "All 3 Drivers got 1-round Claude Opus 5.5 approval, all 3 Driver panes closed cleanly on settlement, and startup reconciliation automatically retired Wave 22's Supervisor pane. W23-A spent ~6 extra minutes running a supplemental full npm test after already committing 60e51be and writing driver-handover.json (note for future phase briefs: stop immediately after writing driver-handover.json). Rotating cleanly at Wave 23 boundary into a fresh 0%-context visible Orca pane with waves_remaining: 2 and >5h remaining before UTC deadline.",
+    "unexpected_footguns": "Four concrete footguns surfaced: (1) expired Claude host OAuth credentials mid-wave stopped run-readonly-review.mjs without an actionable refresh hint; (2) redundant withPrivateFixtureParent nesting inside test-shards.mjs blew past .NET 4.0 240-char MAX_PATH on Windows CI; (3) both W23-A and W23-B edited scripts/AGENTS.md (auto-merged cleanly on rebase, now queued for PROJECT.md parallel_companions); (4) long worktree directory names (~170 chars) exposed plain-path Python fixture opens in untouched tests/implementer-runtime.test.mjs.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide! W23-B relieved autonomous-implementation-review from 45/50 down to 42/50 files (84%). However, exact post-merge byte measurements show tight margins that Wave 24 will relieve proactively: review-direct-worktree.mjs is at 45,928 B / 46,000 B (72 B free), pr-fix-lineage.mjs at 45,758 B (242 B free), review-candidate.mjs at 45,737 B (263 B free), and openspec/specs/contained-independent-review/spec.md at 36,320 B / 37,000 B (680 B free). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel changes + combined archive + local skill sync + wiki closeout). Zero rubber-stamp interruptions and zero Aikido SAST threads across all 3 PRs.",
+    "plan_overhaul_actions": "Overhauled Wave 24 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & headroom first): (1) ai-coding-agent-skills/ci-per-file-timing-telemetry-and-shard-tail-closure (priority 96: per-file CI duration summary in test-shards.mjs, dedicated scripts/shard-weights.json, recalibrate windows 1/6+4/6 and macos 2/3+3/3 from PR #333, close W23-A check-candidate lows + expired OAuth hint + worktree-readonly-review 259-char alignment), (2) ai-coding-agent-skills/reviewer-script-byte-headroom-and-spec-trim (priority 90: relieve review-direct-worktree.mjs & review-candidate.mjs to <=41.5KB while keeping <=42/50 files & 0 SAST sinks, fix terminal-adapters.md outline, trim contained-independent-review/spec.md to <=34.5KB, harden implementer-runtime.test.mjs long-worktree paths), and (3) wiki/wiki-explicit-shipped-ids-dedup-and-scripts-agents-companion (priority 80: explicit shippedIds passing in wiki-wave-recap.mjs, refine wiki-overlap.mjs scope hint, add scripts/AGENTS.md to PROJECT.md parallel_companions)."
+  }
+}

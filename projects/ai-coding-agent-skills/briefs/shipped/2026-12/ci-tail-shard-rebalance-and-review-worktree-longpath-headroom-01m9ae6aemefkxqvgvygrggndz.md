@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-tail-shard-rebalance-and-review-worktree-longpath-headroom
 change_id: ci-tail-shard-rebalance-and-review-worktree-longpath-headroom-01m9ae6aemefkxqvgvygrggndz
 github_issue: 331
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [333]
+prs: "332, 333, 334"
 next_action: Watching rebased PR #333 CI (de516fc) and R2 review
 worktree_head: de516fce4bd55e5f74eb60533749fecd894ccfce
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/fixture-shards.json, skills/autonomous-ai-agents/autonomous-implementation-review, tests/review-candidate.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: native-test-scheduling, contained-independent-review
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 1f1725f
+receipt_sha256: none
+summary: "Wave 23 shipped Claude overage diagnostics, archive --repo default & doc-test guard (#332), Windows/macOS shard rebalance, worktree long-path alignment & autonomous-implementation-review 42/50 headroom (#333), combined archive (#334), plus wiki pitfalls raw-marker dedup & scope hint (45c617a)"
 ---
 
 # Change Brief: CI Tail Shard Rebalance, Worktree Long-Path Parity, and Review File Headroom
