@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: windows-ci-shard-rebalance-and-headroom-parity
 change_id: windows-ci-shard-rebalance-and-headroom-parity-01m999fn25qe0j7r880rj0f4e7
 github_issue: 284
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
-prs: []
+prs: "287, 288, 289, 290"
 next_action: "Wave 15 Driver implementation in progress"
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shards.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs
 scope_specs: native-test-scheduling
-updated: 2026-12-07
+updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 880e58d5253b408b3893a53991ff82e3fad29065
+receipt_sha256: none
+summary: "Wave 15 shipped 4-shard Windows CI + check:candidate headroom parity (#287), autonomous-implementation-review headroom relief (#288), pr-watch-snapshot CLI (#289), and combined archive (#290)"
 ---
 
 # Change Brief: Rebalance Windows CI Shards and Align `check:candidate` Declared Headroom

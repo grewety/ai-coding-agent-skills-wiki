@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-07-w15",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-07-w15-verification.json",
+    "sha256": "f3312fb5a0307f47f9e4a44a684bed874e34dd0f75566a791485d2fceb1eaea5"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-07-w15-friction.json",
+      "sha256": "24ac165135b6b1923c9ed0edf76f32e263a55d1f4c8d25e3e2f2679b0d79cd81"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 15 shipped 3 product PRs (#287, #288, #289) + combined archive PR #290 in ~95m total. Four-shard Windows CI cut slowest Windows shard from 14m28s down to 8m48s-9m34s (4/4 finished in 2m53s, 3/4 in 5m42s). New critical-path bottleneck: PR #289 macos-latest (1/2, 2/2) sat QUEUED ~10m behind post-merge main push CI runs from PR #287/#288 merges. Minted priority-80 brief for CI concurrency/queue relief + Windows 1/4 vs 4/4 weight tightening.",
+    "preventable_roundtrips": "PR #288 hit 1 Ubuntu failure (tests/workflow-hardening.test.mjs SKILL.md regexes) and 1 Aikido thread on moved writeFile(marker) (fixed cleanly via writeClosed O_NOFOLLOW); PR #289 hit 1 Ubuntu failure (tests/documentation.test.mjs hardcoded 1.14.0/1.9.0 pins). Adding sub-second documentation/workflow-hardening contract checks to scripts/check-candidate.mjs eliminates both failure classes locally in <3s.",
+    "token_efficiency": "Live-dogfooded PR #289's single-call pr-watch-snapshot.mjs on PRs #288, #289, and #290, collapsing 3-4 gh/GraphQL/status calls per wakeup into 1 compact JSON verdict. Claude Opus R2 Delta Review on #285 ran in 30s (3 turns, $0.29). Rotating cleanly at Wave 15 boundary into a fresh 0%-context visible Orca pane.",
+    "unexpected_footguns": "scripts/run-readonly-review.mjs stopped on isolated-HOME ANTHROPIC_API_KEY requirement (bypassing Windows Claude host OAuth), false-failed Worktree changed during review when a sibling parallel worktree committed (shared-repo for-each-ref), and rejected --prior-review approve verdicts carrying low findings; openspec archive created pr-watch-snapshot/spec.md without YAML frontmatter/Purpose (caught in 1.5s by check:candidate); orca terminal create nests handle under .result.terminal.handle and Codex overwrites pane titles.",
+    "headroom_pressure": "Wave 15 relieved autonomous-implementation-review from 50/50 -> 45/50 files, review-preflight.mjs 54,988 -> 44,797 B, and SKILL.md 6,451 -> 5,728 chars. Remaining cap pressure: openspec-integration (44,975/45,000 B), release-train-supervision (44,952/45,000 B), contained-independent-review (~44,850/45,000 B), openspec-delivery (49/49 files). Creating new capability spec pr-watch-snapshot avoided spec overflow. runbooks/pitfalls.md stays at 7/15 (all [external]).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 3 implementation PRs (#287, #288, #289), archive PR #290, parallel_companions union-merge, writeClosed SAST fix, and R2 review remediations.",
+    "plan_overhaul_actions": "Minted priority-80 brief ci-concurrency-and-review-runner-hardening (CI queue/concurrency relief, check:candidate contract-test parity, and run-readonly-review host-OAuth + worktree-scoped ref snapshot + low-finding prior-review handling), pruned shipped depends_on entries in aikido-clean-path-helper, and verified 3 disjoint parallel briefs ready for Wave 16."
+  }
+}

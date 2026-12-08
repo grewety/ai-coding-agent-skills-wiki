@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: pr-watch-single-call-snapshot
 change_id: pr-watch-single-call-snapshot-01m993ak4p359ebfw99d770tq8
 github_issue: 285
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 29c0fbdd12917bb0a5a9869d55d1534d348e855b
-prs: []
+prs: "287, 288, 289, 290"
 next_action: "Wave 15 Driver implementation in progress"
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, tests/pr-watch-snapshot.test.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md
 scope_specs: release-train-supervision
-updated: 2026-12-07
+updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: 880e58d5253b408b3893a53991ff82e3fad29065
+receipt_sha256: none
+summary: "Wave 15 shipped 4-shard Windows CI + check:candidate headroom parity (#287), autonomous-implementation-review headroom relief (#288), pr-watch-snapshot CLI (#289), and combined archive (#290)"
 ---
 
 # Change Brief: Single-Call PR, CI, Aikido, and GitHub Status Snapshot

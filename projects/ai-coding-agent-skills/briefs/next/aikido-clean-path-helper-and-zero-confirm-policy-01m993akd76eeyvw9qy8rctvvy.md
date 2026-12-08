@@ -9,7 +9,7 @@ lane: next
 status: ready
 track: loop-improvement
 priority: 60
-depends_on: reviewer-package-headroom-relief-01m993ak6vsvrbbpr34ex6de5y, pr-watch-single-call-snapshot-01m993ak4p359ebfw99d770tq8, safe-worktree-lifecycle-and-archive-cli-01m993ak9078zcwerad7ba3rhc
+depends_on: safe-worktree-lifecycle-and-archive-cli-01m993ak9078zcwerad7ba3rhc
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/record-io.mjs, skills/software-development/openspec-delivery/scripts/record-io.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, tests/record-io-containment.test.mjs
 scope_specs: openspec-integration
 updated: 2026-12-07
