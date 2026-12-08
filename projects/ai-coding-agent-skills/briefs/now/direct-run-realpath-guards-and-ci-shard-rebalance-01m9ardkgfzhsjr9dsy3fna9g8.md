@@ -7,10 +7,10 @@ change_id: direct-run-realpath-guards-and-ci-shard-rebalance-01m9ardkgfzhsjr9dsy
 github_issue: 345
 lane: now
 status: active
-stage: implementing
-prs: []
-worktree_head: f08b393f328c807aa195001eba9d581a8ea225b9
-next_action: Driver W26-A implementing change in linked worktree (#345)
+stage: pr-checks
+prs: [347]
+worktree_head: 88113949738af11caee8f49d757c7506faa7d8ab
+next_action: Waiting for PR #347 CI and Aikido checks to settle (#345)
 track: loop-improvement
 priority: 95
 depends_on: none
