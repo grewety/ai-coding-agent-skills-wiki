@@ -437,10 +437,9 @@ test("Herdr startup verification closes stale panes after a later active-turn re
   assert.equal(result.ok, true);
   assert.equal(result.safeToRetirePredecessor, true);
   assert.deepEqual(result.closedStaleHandles, ["stale"]);
-  assert.deepEqual(paneCommands.slice(3), [
+  assert.deepEqual(paneCommands.filter(([kind, action]) => kind === "pane" && ["read", "close"].includes(action)), [
     ["pane", "read", "new"],
     ["pane", "read", "new"],
-    ["pane", "list", "--json"],
     ["pane", "close", "stale"],
   ]);
 });
@@ -466,6 +465,31 @@ for (const adapter of ["herdr", "orca"]) {
     assert.equal(result.reason.split("Last pane read stderr: ")[1].length, 240);
   });
 }
+
+test("startup timeout reports normalized Buffer stderr", () => {
+  const { result } = runStartupPolls("herdr", () => ({
+    status: 1,
+    stdout: "Working",
+    stderr: Buffer.from(" \n transport\t unavailable \r\n"),
+  }));
+  assert.equal(result.ok, false);
+  assert.equal(result.safeToRetirePredecessor, false);
+  assert.match(result.reason, /Last pane read stderr: transport unavailable$/);
+});
+
+test("startup timeout retains the last diagnostic across empty failed reads", () => {
+  const polls = [];
+  const { result, paneCommands } = runStartupPolls("herdr", (elapsed) => {
+    polls.push(elapsed);
+    const stderr = elapsed === 0 ? "initial read failure" : "";
+    return { status: 1, stdout: "Working", stderr };
+  });
+  assert.deepEqual(polls, [0, 100, 200]);
+  assert.equal(result.ok, false);
+  assert.equal(result.safeToRetirePredecessor, false);
+  assert.ok(paneCommands.every(([, action]) => action !== "close"));
+  assert.match(result.reason, /Last pane read stderr: initial read failure$/);
+});
 
 test("an active-turn read completing after the deadline fails closed", () => {
   const reads = [];

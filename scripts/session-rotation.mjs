@@ -473,7 +473,8 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     const readRes = runner(adapter, readArgs, { cwd: wikiRoot, timeoutMs: Math.ceil(remainingMs) });
     remainingMs = verifyDeadline - now();
     if (readRes.status !== 0) {
-      lastReadStderr = (readRes.stderr ?? "").trim().replace(/\s+/g, " ");
+      const stderr = String(readRes.stderr ?? "").trim().replace(/\s+/g, " ");
+      if (stderr) lastReadStderr = stderr;
     }
     // Fail closed on reads that complete after the deadline, even if the screen looks active.
     if (readRes.status === 0 && remainingMs >= 0) {
