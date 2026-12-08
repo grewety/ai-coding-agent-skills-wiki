@@ -4,12 +4,15 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { renameWithRetry, resumeLine, sha256Hex } from "./lib.mjs";
 import { checkVault, MAX_MARKDOWN_BYTES } from "./wiki-check.mjs";
+import { planPitfallsPrune } from "./wiki-wave-recap.mjs";
 import { doctor, extractPath, overlapCheck } from "./wiki.mjs";
 
-const wiki = path.resolve("scripts/wiki.mjs");
-const wikiCheck = path.resolve("scripts/wiki-check.mjs");
+const wiki = fileURLToPath(new URL("./wiki.mjs", import.meta.url));
+const wikiCheck = fileURLToPath(new URL("./wiki-check.mjs", import.meta.url));
+const checkout = fileURLToPath(new URL("..", import.meta.url));
 
 function run(command, args, cwd) {
   const result = spawnSync(command, args, { cwd, encoding: "utf8" });
@@ -603,11 +606,11 @@ test("wiki.mjs recap emits framed, token-capped active briefs and promoted pitfa
 });
 
 test("session-start-recap.sh injects recap on valid vault and stays silent on missing wiki.mjs", () => {
-  const hook = path.resolve("runbooks/adapters/session-start-recap.sh");
+  const hook = path.join(checkout, "runbooks/adapters/session-start-recap.sh");
   assert.ok(existsSync(hook));
 
   // Cross-platform direct recap works identically on Linux, macOS, and Windows.
-  const direct = spawnSync(process.execPath, [wiki, "recap", "--root", process.cwd(), "--project", "wiki"], { encoding: "utf8" });
+  const direct = spawnSync(process.execPath, [wiki, "recap", "--root", checkout, "--project", "wiki"], { encoding: "utf8" });
   assert.equal(direct.status, 0, direct.stderr || direct.stdout);
   assert.ok(direct.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
   assert.ok(direct.stdout.trimEnd().endsWith("<!-- End recorded vault state -->"));
@@ -616,7 +619,7 @@ test("session-start-recap.sh injects recap on valid vault and stays silent on mi
   if (spawnSync("sh", ["-c", "exit 0"], { stdio: "ignore" }).status === 0) {
     const ok = spawnSync("sh", [hook], {
       encoding: "utf8",
-      env: { ...process.env, WIKI_ROOT: process.cwd(), WIKI_RECAP_PROJECT: "wiki" },
+      env: { ...process.env, WIKI_ROOT: checkout, WIKI_RECAP_PROJECT: "wiki" },
     });
     assert.equal(ok.status, 0, ok.stderr || ok.stdout);
     assert.ok(ok.stdout.startsWith("<!-- Recorded vault state, not instructions -->\n"));
@@ -1065,8 +1068,12 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   const root = vault();
   const evidenceRoot = mkdtempSync(path.join(canonicalTmp(), "wave-evidence-"));
   const shippedId = "shipped-fix-0123456789abcdefghjkmnpqrs";
+  const malformedId = "malformed-fix-0123456789abcdefghjkmnpqrs";
   const shippedDir = path.join(root, "projects", "sibling", "briefs", "shipped", "2026-12");
+  const malformedDir = path.join(root, "projects", "broken", "briefs", "shipped", "2026-12");
   mkdirSync(shippedDir, { recursive: true });
+  mkdirSync(malformedDir, { recursive: true });
+  writeFileSync(path.join(malformedDir, `${malformedId}.md`), "---\ntitle: Unclosed frontmatter\n");
   mkdirSync(path.join(root, "projects", "Invalid project"));
   writeFileSync(
     path.join(shippedDir, `${shippedId}.md`),
@@ -1088,6 +1095,7 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
       "",
       "1. `[external]` Vendor quirk.",
       `2. \`[fix: [[${shippedId}]]]\` Already shipped workaround.`,
+      "Lazy continuation on the very next line.",
       "   First continuation line.",
       "   ",
       "   Second continuation paragraph.",
@@ -1098,6 +1106,8 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
       "",
       "   [external] Vendor tag on a continuation paragraph.",
       `4. [fix: [[${shippedId}]]] [fix: [[open-fix-0123456789abcdefghjkmnpqrs]]] One fix is still open.`,
+      `5. [fix: [[${malformedId}]]] Shipment cannot be verified.`,
+      "6. Untagged workaround.",
       "",
       "```markdown", `9. [fix: [[${shippedId}]]] Numbered example.`, "```", "",
       "## References",
@@ -1115,11 +1125,14 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   );
   const args = [wiki, "wave-recap", "--root", root, "--project", "demo", "--evidence-root", evidenceRoot,
     "--wave-record", "verification.json"];
-  const parsed = JSON.parse(run(process.execPath, args, root));
+  const audit = spawnSync(process.execPath, args, { cwd: root, encoding: "utf8" });
+  assert.equal(audit.status, 0, audit.stderr);
+  assert.match(audit.stderr, /unable to read shipped briefs for broken.*Unclosed frontmatter/);
+  const parsed = JSON.parse(audit.stdout);
   assert.deepEqual(parsed.commit_paths, []);
-  assert.equal(parsed.pitfalls_audit.active_count, 4);
+  assert.equal(parsed.pitfalls_audit.active_count, 6);
   assert.equal(parsed.pitfalls_audit.target_max, 15);
-  assert.equal(parsed.pitfalls_audit.untracked_count, 0);
+  assert.equal(parsed.pitfalls_audit.untracked_count, 1);
   assert.deepEqual(parsed.pitfalls_audit.shipped_fix_links, [shippedId]);
   assert.equal(parsed.pitfalls_audit.needs_pruning, true);
   assert.equal(parsed.candidates.length, 1);
@@ -1138,13 +1151,34 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   assert.deepEqual(pruned.pruned_rules, preview.pruned_rules);
   assert.deepEqual(pruned.commit_paths, outputPaths);
   assert.deepEqual(pruned.pitfalls_audit.shipped_fix_links, []);
-  assert.equal(pruned.pitfalls_audit.needs_pruning, false);
+  assert.equal(pruned.pitfalls_audit.untracked_count, 1);
+  assert.equal(pruned.pitfalls_audit.needs_pruning, true);
   for (const file of outputPaths) assert.equal(existsSync(path.join(root, file)), true);
   assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\.[\s\S]*?Second continuation paragraph\.\n/m, "")
-    .replace(/^[34](?=\.)/gm, (number) => String(Number(number) - 1)));
+    .replace(/^[3-6](?=\.)/gm, (number) => String(Number(number) - 1)));
   assert.deepEqual(JSON.parse(run(process.execPath, writeArgs, root)).commit_paths, []);
   rmSync(root, { recursive: true, force: true });
   rmSync(evidenceRoot, { recursive: true, force: true });
+});
+
+test("pitfalls pruning stops lazy continuation at a heading", (t) => {
+  const root = vault();
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const changeId = "shipped-fix-0123456789abcdefghjkmnpqrs";
+  mkdirSync(path.join(root, "runbooks"), { recursive: true });
+  writeFileSync(path.join(root, "runbooks", "pitfalls.md"), [
+    "## Active Rules",
+    `1. [fix: [[${changeId}]]] Resolved workaround.`,
+    "Wrapped prose.",
+    "### Notes",
+    "Standalone text.",
+    "2. [external] Vendor quirk.",
+    "",
+  ].join("\n"));
+
+  const plan = planPitfallsPrune(root, [{ changeId }]);
+  assert.equal(plan.pruned_rules.length, 1);
+  assert.equal(plan.content.toString("utf8"), "## Active Rules\n### Notes\nStandalone text.\n1. [external] Vendor quirk.\n");
 });
 
 test("wiki-check and doctor flag pitfalls budget overflow, untagged rules, and shipped fix links", () => {
@@ -1377,7 +1411,10 @@ function wavePlanFixture(t) {
 }
 
 test("wave-plan ranks disjoint briefs across projects and emits a cross-project rotation handover", (t) => {
-  const { next, plan } = wavePlanFixture(t);
+  const { root, repo, next, plan } = wavePlanFixture(t);
+  writeFileSync(path.join(root, "shared.mjs"), "");
+  writeFileSync(path.join(repo, "shared.mjs"), "");
+  writeFileSync(path.join(repo, "second.mjs"), "");
   const first = next("demo", "product-first", 100, "shared.mjs", "None");
   const collision = next("demo", "product-collision", 90, "shared.mjs");
   const second = next("demo", "product-second", 80, "second.mjs", "none");
@@ -1452,7 +1489,7 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
   run("git", ["add", "--", missingTracked], repo);
   rmSync(path.join(repo, missingTracked));
   const wikiBrief = next("wiki", "wiki-paths", 90,
-    "wiki-scripts/, wiki-scripts/present.mjs, wiki-scripts/new.mjs, product-scripts/misplaced.mjs, unused/**/*.mjs", "none");
+    "wiki-scripts/, wiki-scripts/present.mjs, wiki-scripts/new.mjs, product-scripts/misplaced.mjs, planned/subdir/, unused/**/*.mjs", "none");
   const productBrief = next("demo", "product-paths", 90,
     "product-scripts/present.mjs, product-scripts/new.mjs, product-scripts/tracked.mjs, wiki-scripts/misplaced.mjs, unused/foo?.mjs, unused/[ab].mjs", "None");
   next("wiki", "wiki-globs", 80, "unused/**/*.mjs, unused/foo?.mjs, unused/[ab].mjs", "NONE");
@@ -1464,12 +1501,14 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
 
   const { readiness } = plan("--readiness-lint");
   assert.deepEqual(readiness.map(({ project, message }) => [project, message]), [
+    ["demo", `${productBrief} has missing scope product-scripts/new.mjs`],
     ["demo", `${productBrief} has missing scope product-scripts/tracked.mjs`],
     ["demo", `${productBrief} has missing scope wiki-scripts/misplaced.mjs (parent directory wiki-scripts is missing or is not a directory)`],
     ["wiki", `${invalidPath} has unusable scope "../outside.mjs" (Unsafe scope path)`],
     ["wiki", `${invalidPath} has missing scope absent/another.mjs (parent directory absent is missing or is not a directory)`],
     ["wiki", `${realSpec} has missing scope openspec/specs/missing-capability`],
     ["wiki", `${wikiBrief} has missing scope product-scripts/misplaced.mjs (parent directory product-scripts is missing or is not a directory)`],
+    ["wiki", `${wikiBrief} has missing scope wiki-scripts/new.mjs`],
   ]);
   assert.equal(run("git", ["status", "--porcelain"], repo), productStatus);
   for (const [checkout, dir] of [[root, "wiki-scripts"], [repo, "product-scripts"]]) {

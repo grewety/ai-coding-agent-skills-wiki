@@ -699,7 +699,10 @@ export function lintNextBriefs(root, project) {
           }
           continue;
         }
-        if (kind === "directory" && !repo.repoFiles.has(name)) plannedDirectories.add(name);
+        if (kind === "directory" && !repo.repoFiles.has(name)) {
+          plannedDirectories.add(name);
+          continue;
+        }
         if (kind === "file") {
           const parent = path.posix.dirname(name);
           const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
@@ -707,7 +710,6 @@ export function lintNextBriefs(root, project) {
             findings.push(`${data.change_id} has missing scope ${name} (parent directory ${parent} is missing or is not a directory)`);
             continue;
           }
-          if (!repo.repoFiles.has(name)) continue;
         }
       } catch (error) {
         findings.push(`${data.change_id} has unsafe or inaccessible scope ${name} (${error.code ?? error.message})`);

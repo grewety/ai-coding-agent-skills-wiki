@@ -114,8 +114,12 @@ function shippedPitfallIds(root, shipments) {
   const projects = projectNames(root, () => {});
   const shippedIds = new Set(shipments.map(({ changeId }) => changeId));
   for (const project of projects) {
-    for (const brief of readShippedBriefs(root, project)) {
-      for (const id of briefIdClaims(brief)) shippedIds.add(id);
+    try {
+      for (const brief of readShippedBriefs(root, project)) {
+        for (const id of briefIdClaims(brief)) shippedIds.add(id);
+      }
+    } catch (error) {
+      console.warn(`Warning: unable to read shipped briefs for ${project} during pitfalls audit: ${error.message}`);
     }
   }
   return shippedIds;
@@ -166,13 +170,16 @@ function parsePitfallRules(text, shippedIds) {
     const match = markdown[first] && /^(\d+)\.[ \t]+\S/.exec(lines[first]);
     if (!match) continue;
 
-    let next = index;
-    while (next < end) {
+    for (let next = index; next < end; next += 1) {
       const line = lines[next];
-      next += 1;
       if (!line.trim()) continue;
-      if (!/^[ \t]+\S/.test(line) || /^[ \t]+#{1,6}[ \t]/.test(markdown[next - 1])) break;
-      index = next;
+      if (/^[ \t]*#{1,6}(?:[ \t]|$)/.test(line.trimEnd())) break;
+      if (!/^[ \t]/.test(line)) {
+        // Lazy continuations are adjacent prose. A blank line or a new Markdown block ends them.
+        if (next !== index || /^(?:\d+[.)][ \t]|[-+*][ \t]|>|\x60{3}|~{3}|([-*_])(?:[ \t]*\1){2,}$)/.test(line.trimEnd()) ||
+          /^(?:=+|-+)$/.test(lines[next + 1]?.trimEnd() ?? "")) break;
+      }
+      index = next + 1;
     }
     const rule = lines.slice(first, index).join("");
     const ids = [...new Set([...rule.matchAll(/\[fix:\s*\[\[([^\]|]+)(?:\|[^\]]+)?\]\]\]/g)]
