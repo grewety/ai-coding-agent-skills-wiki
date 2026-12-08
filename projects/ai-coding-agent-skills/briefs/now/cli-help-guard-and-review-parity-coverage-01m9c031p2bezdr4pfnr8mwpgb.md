@@ -4,15 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: cli-help-guard-and-review-parity-coverage
 change_id: cli-help-guard-and-review-parity-coverage-01m9c031p2bezdr4pfnr8mwpgb
-github_issue: null
-lane: next
-status: ready
+github_issue: 391
+lane: now
+status: active
+stage: implementing
+worktree_head: 77ca978cff1a0d606e2e3f1badb8d932f13ada63
+next_action: Driver proposing, implementing, and validating worktree --help guard + review/parity tests
 track: loop-improvement
 priority: 88
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, tests/run-readonly-review.test.mjs, tests/pages-parity.test.mjs
 scope_specs: worktree-readonly-review
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Change Brief: Worktree Help Pre-Parse Guard and Review/Parity Regression Coverage

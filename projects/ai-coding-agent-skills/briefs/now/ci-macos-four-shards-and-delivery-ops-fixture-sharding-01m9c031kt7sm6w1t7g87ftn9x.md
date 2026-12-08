@@ -4,15 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-macos-four-shards-and-delivery-ops-fixture-sharding
 change_id: ci-macos-four-shards-and-delivery-ops-fixture-sharding-01m9c031kt7sm6w1t7g87ftn9x
-github_issue: null
-lane: next
-status: ready
+github_issue: 390
+lane: now
+status: active
+stage: implementing
+worktree_head: 77ca978cff1a0d606e2e3f1badb8d932f13ada63
+next_action: Driver proposing, implementing, and validating macOS 4-shard CI + delivery-ops fixture sharding
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, scripts/check-candidate.mjs, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Change Brief: CI macOS 4-Shard Expansion and Delivery-Ops Fixture Sharding

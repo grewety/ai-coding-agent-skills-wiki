@@ -5,14 +5,17 @@ project: wiki
 slug: wiki-rotation-herdr-diagnostic-and-bound-repo-tests
 change_id: wiki-rotation-herdr-diagnostic-and-bound-repo-tests-01m9c031r63tk5j5h30989rpx5
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+worktree_head: a5d970998eae578e579cdd23c6889a81d71251cc
+next_action: Driver implementing Herdr split diagnostic fallback and bound-repo rotation tests
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Change Brief: Session-Rotation Herdr Diagnostic Fallback and Bound-Repo Coverage
