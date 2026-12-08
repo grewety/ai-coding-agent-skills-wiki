@@ -7,9 +7,9 @@ change_id: ci-windows-shard-rebalance-and-review-cli-hardening-01m9bxsa3f00ce9pq
 github_issue: 385
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 12303e824d27ec143644c3dc231b54108fca621f
-next_action: Implementing Windows 8-shard rebalance, pinned baseSha in run-readonly-review, and worktree-lifecycle --help
+stage: review-approved
+worktree_head: a0d594b5927693040f7c44cf84b1229004be94ff
+next_action: Rebase onto origin/main and open PR once PR #387 merges (Claude R1 approved)
 track: loop-improvement
 priority: 95
 depends_on: none
