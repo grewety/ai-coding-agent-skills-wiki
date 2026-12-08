@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w26",
+  "date": "2026-12-08",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w26-verification.json",
+    "sha256": "2b6fe207573cdc5355e75238d450f6db2500787d3965ed89ba8de62644760e05"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w26-friction.json",
+      "sha256": "6d287ce6feade624cac61783fb8e2e69b1b55b3791c06e1ea865a9c867136f7f"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 26 shipped 3 cross-project parallel deliverables plus combined OpenSpec archive in ~54m total wall time (12:11Z-13:05Z) with 0 human interruptions and 4/4 first-round Claude Opus 5.5 approves: W26-C wiki (c6514ba / ba75079, ~6.5m total: 3m15s Driver + 42s Claude R1 approve + 1m47s dual-CWD verify), W26-A (#345, PR #347, 1a681f6, 29m07s Driver + 1m56s Claude R1 approve + 7m17s CI), W26-B (#346, PR #348, e961dba, 32m42s Driver + 1m09s Claude R1 approve + 33s post-rebase verify + 5m59s CI), and combined archive PR #349 (cb22df8, 1m08s Claude closure approve + 39s CI + Publish skills 48066323622 success). Two major speed wins landed: (1) waiting 2m for PR #347 to merge before rebasing & pushing W26-B eliminated an entire redundant 10-runner CI cycle (~6m wall time); (2) PR #348 ran on Wave 25's rebalanced shards and pulled ALL 3 macOS shards below 5m (4m51s, 3m41s, 3m36s) and 5/6 Windows shards below 5m (4m11s-4m54s), leaving only windows (3/6) (5m42s-6m12s: protected-finish 222s + low-touch-delivery 141s + review-direct-receipts 62s). Biggest new bottleneck identified: Driver W26-A finished all 6 phase gates at 11m47s then spent +17m running unsharded local Windows npm test solely because repo AGENTS.md lacked an explicit targeted-suite Driver rule.",
+    "preventable_roundtrips": "Two high-value mechanical roundtrips surfaced and map directly to Wave 27 briefs: (1) running scripts/check-candidate.mjs from an external Supervisor CWD audited the wrong checkout instead of the script's own worktree (adding --repo and import.meta.url default root fixes this permanently); (2) delivery-cli.mjs pr-watch --settle-all exited unverified in 22s on PR #347 because GitHub Actions only emits the aggregate verify check after all 10 Verify skills matrix shards finish (treating absent requiredChecks as pending while sibling checks are in_progress/queued restores native pr-watch --settle-all). Also note scripts/worktree-lifecycle.mjs create --link-node-modules completely eliminated Wave 25's missing-node_modules archive roundtrip (0 archive failures).",
+    "token_efficiency": "Started from a clean 0%-context visible Orca rotation, closed retired Wave 25 Supervisor pane term_69731acf on startup, achieved 4/4 R1 Claude Opus 5.5 approves with zero R2 re-reviews (42s, 1m56s, 1m09s, 1m08s), and closed all 3 Driver panes immediately upon approval. Carried waves_remaining=1 decrements to 0 at Wave 26 close, halting cleanly with zero unnecessary rotation.",
+    "unexpected_footguns": "Four concrete footguns surfaced and map directly to Wave 27 briefs: (1) check-candidate.mjs defaulted root to process.cwd() instead of --repo / import.meta.url; (2) pr-watch --settle-all failed closed prematurely on deferred GitHub Actions aggregate verify checks while matrix shards were still running; (3) W26-A & Archive Claude R1 noted 3 minor wording regressions in openspec-integration/spec.md (lines 210, 449, 452), ambiguous claim-recovery phrasing in delivery-wiki/spec.md (line 444), and omitted 1.24.7/0.38.7 history in CHANGELOG.md; (4) W26-C Claude R1 noted a non-ASCII em dash in wiki-overlap.mjs directory hints and missing byte-exact stability assertions on repeat full-write recap idempotency in wiki.test.mjs, plus W26-B modified tests/wiki-bootstrap-installers.test.mjs and packages/delivery-wiki-cli/package.json which were not yet declared in PROJECT.md parallel_companions.",
+    "headroom_pressure": "Zero active headroomAlerts repo-wide! Every .mjs script across all 9 skills now sits <= 41,959 B (>= 4,041 B free below 46,000 B: delivery-cli 41,959 B, protected-finish 41,597 B, pr-fix-lineage 41,408 B, review-direct-worktree 41,325 B, wiki-overlap 40,980 B down from 43,895 B). Every OpenSpec capability spec now sits <= 34,432 B (>= 2,568 B free below 37,000 B: contained-independent-review 34,432 B, delivery-wiki 33,999 B down from 35,785 B, release-train-supervision 33,976 B down from 35,492 B, openspec-integration 33,940 B down from 34,481 B). runbooks/pitfalls.md remains minimal at 7/15 (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 5-file parallel_companions rebase, combined archive PR #349, local skill sync across all profiles, Publish skills verification, and wiki closeout). Zero Aikido SAST findings across PRs #347, #348, and #349.",
+    "plan_overhaul_actions": "Overhauled Wave 27 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & unblocking first): (1) ai-coding-agent-skills/check-candidate-root-resolution-and-win3-shard-rebalance-01m9awc3m0j8fntdev6fa2qnp8 (priority 95: check-candidate --repo/import.meta.url root resolution, win3 shard rebalance for all-10-shards <5m, fast targeted Driver gate rule in AGENTS.md, and openspec-integration/CHANGELOG low closures), (2) ai-coding-agent-skills/pr-watch-pending-aggregate-checks-and-delivery-wiki-spec-polish-01m9awc3p345rpb6j1jzj3bscw (priority 88: pr-watch pending aggregate-check support + delivery-wiki line 444 claim-recovery wording fix + patch bumps), and (3) wiki/wiki-ascii-unknown-hints-idempotency-bytes-and-companions-01m9awc3rmyhh6xbjfvq5j2g8c (priority 80: unified ASCII unknown-status hints, byte-exact recap idempotency test, and PROJECT.md parallel_companions update)."
+  }
+}

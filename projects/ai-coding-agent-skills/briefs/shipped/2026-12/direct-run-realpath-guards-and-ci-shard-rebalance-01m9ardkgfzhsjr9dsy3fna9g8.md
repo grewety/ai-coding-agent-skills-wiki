@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: direct-run-realpath-guards-and-ci-shard-rebalance
 change_id: direct-run-realpath-guards-and-ci-shard-rebalance-01m9ardkgfzhsjr9dsy3fna9g8
 github_issue: 345
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: archiving
-prs: [347]
+prs: "347, 348, 349"
 worktree_head: 1a681f690f514d1fb2bc3e2aefe9f3c4ab1b3e5e
 next_action: PR #347 merged (1a681f69); pending combined Wave 26 OpenSpec archive after PR #348
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, scripts/shard-weights.json, scripts/test-shard.mjs, scripts/archive-change.mjs, tests/test-shard.test.mjs, tests/openspec-delivery.test.mjs
 scope_specs: openspec-integration, native-test-scheduling
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: cb22df8
+receipt_sha256: none
+summary: "Wave 26 shipped realpathSync CLI direct-run guards + Wave 25 shard rebalance + archive-change worktree hint + openspec-integration polish (#347, 1a681f6), wiki-delivery-sync script headroom <=41.0KB + delivery-wiki/release-train-supervision spec trims <=34.0KB (#348, e961dba), combined OpenSpec archive (#349, cb22df8), and wiki overlap fallback diagnostics + recap idempotency test + fast-rebase playbook (c6514ba)"
 ---
 
 # Change Brief: Direct-Run Realpath Guards, Integration Spec Polish, and Wave 25 Measured Shard Rebalance

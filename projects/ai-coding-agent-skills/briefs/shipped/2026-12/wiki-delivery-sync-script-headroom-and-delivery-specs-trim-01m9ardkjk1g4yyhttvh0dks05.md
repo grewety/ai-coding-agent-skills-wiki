@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-script-headroom-and-delivery-specs-trim
 change_id: wiki-delivery-sync-script-headroom-and-delivery-specs-trim-01m9ardkjk1g4yyhttvh0dks05
 github_issue: 346
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: [348]
+prs: "347, 348, 349"
 worktree_head: f0fee4f2aba7965135ab3c364bae3818832d018f
 next_action: Waiting for PR #348 CI and Aikido checks to settle (#346)
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-08
+shipped_date: 2026-12-08
+shipped_commit: cb22df8
+receipt_sha256: none
+summary: "Wave 26 shipped realpathSync CLI direct-run guards + Wave 25 shard rebalance + archive-change worktree hint + openspec-integration polish (#347, 1a681f6), wiki-delivery-sync script headroom <=41.0KB + delivery-wiki/release-train-supervision spec trims <=34.0KB (#348, e961dba), combined OpenSpec archive (#349, cb22df8), and wiki overlap fallback diagnostics + recap idempotency test + fast-rebase playbook (c6514ba)"
 ---
 
 # Change Brief: Wiki Delivery Sync Script Headroom and Delivery/Supervision Spec Trim
