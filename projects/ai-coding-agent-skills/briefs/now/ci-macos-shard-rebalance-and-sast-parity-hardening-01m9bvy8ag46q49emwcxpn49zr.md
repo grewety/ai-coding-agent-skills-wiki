@@ -9,8 +9,8 @@ prs: null
 lane: now
 status: active
 stage: reviewing
-next_action: Running Direct-CLI Claude Opus 5.5 R1 review for 955a9ab
-worktree_head: 955a9ab1c562a35157a57effeb31cf27564d9114
+next_action: Running Direct-CLI Claude Opus 5.5 R1 review for rebased b45a4bc
+worktree_head: b45a4bc43fd646ed41f336d74a1186e4b10d8e25
 track: loop-improvement
 priority: 95
 depends_on: none
