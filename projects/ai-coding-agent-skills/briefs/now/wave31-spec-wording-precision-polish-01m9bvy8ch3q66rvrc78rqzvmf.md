@@ -8,9 +8,9 @@ github_issue: 381
 prs: "382"
 lane: now
 status: active
-stage: pr-checks
-next_action: PR #382 open (Claude R1 approve); waiting for verify-fast and Aikido checks to settle
-worktree_head: cfc9d33e011bf894f3385bed8b97fa9a435ce9e6
+stage: merged-pending-archive
+next_action: PR #382 merged at 036d849; awaiting W32-A merge for combined OpenSpec archive PR
+worktree_head: 036d849a7275f7dc2232f442695068984f4a96f0
 track: loop-improvement
 priority: 88
 depends_on: none
