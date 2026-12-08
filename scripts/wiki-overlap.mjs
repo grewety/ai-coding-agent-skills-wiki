@@ -736,7 +736,7 @@ export function lintNextBriefs(root, project) {
             ? " (verify the directory name or confirm planned creation)"
             : ` (possible typo or planned new ${pathKind})`;
         } else {
-          warning += pathKind === "directory" ? " — directory (Git status unknown)" : " (Git status unknown)";
+          warning += pathKind === "directory" ? " (directory, Git status unknown)" : " (Git status unknown)";
         }
         const parent = path.posix.dirname(name);
         const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);

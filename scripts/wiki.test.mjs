@@ -1165,9 +1165,14 @@ test("wave-recap audits pitfalls and can preview and prune a shipped fix", () =>
   for (const file of outputPaths) assert.equal(existsSync(path.join(root, file)), true);
   assert.equal(readFileSync(pitfalls, "utf8"), before.replace(/^2\.[\s\S]*?Second continuation paragraph\.\n/m, "")
     .replace(/^[3-6](?=\.)/gm, (number) => String(Number(number) - 1)));
+  const writtenBytes = outputPaths.map((file) => readFileSync(path.join(root, file)));
   const repeatWrite = spawnSync(process.execPath, writeArgs, { cwd: root, encoding: "utf8" });
   assert.equal(repeatWrite.status, 0, repeatWrite.stderr);
+  assert.equal([...repeatWrite.stderr.matchAll(shippedWarning)].length, 1, repeatWrite.stderr);
   assert.deepEqual(JSON.parse(repeatWrite.stdout).commit_paths, []);
+  for (const [index, file] of outputPaths.entries()) {
+    assert.deepEqual(readFileSync(path.join(root, file)), writtenBytes[index], file);
+  }
 
   const repeat = spawnSync(process.execPath, [...args, "--prune-pitfalls"], { cwd: root, encoding: "utf8" });
   assert.equal(repeat.status, 0, repeat.stderr);
@@ -1642,7 +1647,7 @@ test("readiness reports filesystem-only checks when Git inventory is unavailable
   const fallback = (failure) => [
     `Git inventory is unavailable. Repository wiki: ${failure}. Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.`,
     `${id} has missing scope ${deleted} (Git status unknown)`,
-    `${id} has missing scope missing-dir — directory (Git status unknown)`,
+    `${id} has missing scope missing-dir (directory, Git status unknown)`,
   ];
   // An invalid index fails ls-files while the repository is still discoverable.
   writeFileSync(path.join(root, ".git", "index"), "invalid Git index");

@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   buildAgentLaunchCommand,
   checkSessionSize,
@@ -24,7 +25,7 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
     const wikiRoot = path.join(dir, "wiki");
     const recordsRoot = path.join(dir, "records");
     mkdirSync(path.join(wikiRoot, "projects", "wiki"), { recursive: true });
-    cpSync(path.resolve("scripts"), path.join(wikiRoot, "scripts"), { recursive: true });
+    cpSync(fileURLToPath(new URL(".", import.meta.url)), path.join(wikiRoot, "scripts"), { recursive: true });
     writeFileSync(path.join(wikiRoot, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n");
     writeFileSync(path.join(wikiRoot, ".gitignore"), "/_meta/local.md\n");
     function git(...args) {
