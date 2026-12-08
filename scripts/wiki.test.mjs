@@ -1322,12 +1322,12 @@ function wavePlanFixture(t) {
   mkdirSync(path.join(root, "projects", "wiki", "briefs", "next"), { recursive: true });
   writeFileSync(path.join(root, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n\n# Wiki\n");
 
-  function next(project, slug, priority, scope) {
+  function next(project, slug, priority, scope, specs = "") {
     const id = `${slug}-0123456789abcdefghjkmnpqrs`;
     writeFileSync(path.join(root, "projects", project, "briefs", "next", `${id}.md`), [
       "---", `title: ${slug}`, "type: brief", `project: ${project}`, `slug: ${slug}`,
       `change_id: ${id}`, "lane: next", "status: brief", `priority: ${priority}`,
-      "depends_on: none", `scope_paths: ${scope}`, "updated: 2026-12-06", "---", "",
+      "depends_on: none", `scope_paths: ${scope}`, `scope_specs: ${specs}`, "updated: 2026-12-06", "---", "",
     ].join("\n"));
     return id;
   }
@@ -1339,13 +1339,14 @@ function wavePlanFixture(t) {
 
 test("wave-plan ranks disjoint briefs across projects and emits a cross-project rotation handover", (t) => {
   const { next, plan } = wavePlanFixture(t);
-  const first = next("demo", "product-first", 100, "shared.mjs");
+  const first = next("demo", "product-first", 100, "shared.mjs", "None");
   const collision = next("demo", "product-collision", 90, "shared.mjs");
-  const second = next("demo", "product-second", 80, "second.mjs");
-  const wikiBrief = next("wiki", "wiki-ready", 70, "shared.mjs");
+  const second = next("demo", "product-second", 80, "second.mjs", "none");
+  const wikiBrief = next("wiki", "wiki-ready", 70, "shared.mjs", "NONE");
 
   const explicit = plan("--project", "all", "--max-drivers", "3", "--readiness-lint");
   assert.deepEqual(explicit, plan("--max-drivers", "3", "--readiness-lint"));
+  assert.deepEqual(explicit.readiness, []);
   assert.equal(explicit.recommendation.mode, "parallel");
   assert.deepEqual(explicit.recommendation.briefs.map(({ changeId }) => changeId), [first, second, wikiBrief]);
   assert.deepEqual(plan("--max-drivers", "2").recommendation.briefs.map(({ changeId }) => changeId), [first, second]);
@@ -1379,19 +1380,30 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
   mkdirSync(path.join(repo, "product-scripts"));
   writeFileSync(path.join(root, "wiki-scripts", "present.mjs"), "");
   writeFileSync(path.join(repo, "product-scripts", "present.mjs"), "");
+  const missingTracked = "product-scripts/tracked.mjs";
+  writeFileSync(path.join(repo, missingTracked), "");
+  run("git", ["add", "--", missingTracked], repo);
+  rmSync(path.join(repo, missingTracked));
   const wikiBrief = next("wiki", "wiki-paths", 90,
-    "wiki-scripts/present.mjs, wiki-scripts/new.mjs, product-scripts/misplaced.mjs");
+    "wiki-scripts/, wiki-scripts/present.mjs, wiki-scripts/new.mjs, product-scripts/misplaced.mjs, unused/**/*.mjs", "none");
   const productBrief = next("demo", "product-paths", 90,
-    "product-scripts/present.mjs, product-scripts/new.mjs, wiki-scripts/misplaced.mjs");
-  const emptySpecs = next("wiki", "wiki-read-only", 70, "NoNe");
+    "product-scripts/present.mjs, product-scripts/new.mjs, product-scripts/tracked.mjs, wiki-scripts/misplaced.mjs, unused/foo?.mjs, unused/[ab].mjs", "None");
+  next("wiki", "wiki-globs", 80, "unused/**/*.mjs, unused/foo?.mjs, unused/[ab].mjs", "NONE");
+  next("wiki", "wiki-read-only", 70, "NoNe", "NONE");
+  next("wiki", "wiki-empty-specs", 70, "none", '""');
+  const realSpec = next("wiki", "wiki-missing-spec", 60, "none", "missing-capability");
+  const invalidPath = next("wiki", "wiki-invalid-path", 50, "../outside.mjs, absent/another.mjs");
   const productStatus = run("git", ["status", "--porcelain"], repo);
 
   const { readiness } = plan("--readiness-lint");
-  assert.deepEqual(readiness.map(({ project, message }) => [project, message.split(" ")[0]]), [
-    ["demo", productBrief], ["wiki", wikiBrief],
+  assert.deepEqual(readiness.map(({ project, message }) => [project, message]), [
+    ["demo", `${productBrief} has missing scope product-scripts/tracked.mjs`],
+    ["demo", `${productBrief} has missing scope wiki-scripts/misplaced.mjs (parent directory wiki-scripts is missing or is not a directory)`],
+    ["wiki", `${invalidPath} has unusable scope "../outside.mjs" (Unsafe scope path)`],
+    ["wiki", `${invalidPath} has missing scope absent/another.mjs (parent directory absent is missing or is not a directory)`],
+    ["wiki", `${realSpec} has missing scope openspec/specs/missing-capability`],
+    ["wiki", `${wikiBrief} has missing scope product-scripts/misplaced.mjs (parent directory product-scripts is missing or is not a directory)`],
   ]);
-  assert.match(readiness[0].message, /wiki-scripts\/misplaced\.mjs/);
-  assert.match(readiness[1].message, /product-scripts\/misplaced\.mjs/);
   assert.equal(run("git", ["status", "--porcelain"], repo), productStatus);
   for (const [checkout, dir] of [[root, "wiki-scripts"], [repo, "product-scripts"]]) {
     assert.equal(existsSync(path.join(checkout, dir, "new.mjs")), false);
@@ -1399,9 +1411,8 @@ test("wave readiness checks concrete paths in each brief's target checkout", (t)
 
   rmSync(path.join(root, "_meta", "local.md"));
   const unbound = plan("--readiness-lint");
-  assert.deepEqual(unbound.readiness.filter(({ project }) => project === "wiki"), [readiness[1]]);
+  assert.deepEqual(unbound.readiness.filter(({ project }) => project === "wiki"), readiness.filter(({ project }) => project === "wiki"));
   assert.ok(unbound.readiness.some(({ project, message }) => project === "demo" && /missing private binding/i.test(message)));
-  assert.ok(unbound.recommendation.briefs.some(({ changeId }) => changeId === emptySpecs));
 });
 
 test("wave-plan --emit-rotation renders deterministic successor handover prompt and guards rotation flags", () => {

@@ -338,11 +338,11 @@ function compareBriefs(root, project, ids, { repoContext, companions, shippedIds
           !data.depends_on.split(/[\s,]+/).every(validChangeId))) {
         throw new Error("Invalid depends_on. Use full brief IDs or none.");
       }
-      if (data.scope_specs?.split(",").some((part) => !part.trim())) {
+      if (data.scope_specs?.trim() && data.scope_specs.split(",").some((part) => !part.trim())) {
         throw new Error("Invalid scope_specs. Use comma-separated capability keys.");
       }
     }
-    const extracted = extractBriefScope(changeId, data, body, repoContext, wave, Boolean(candidateNotes));
+    const extracted = extractBriefScope(changeId, data, body, repoContext, { wave, online: Boolean(candidateNotes) });
     summaries.push({
       changeId,
       lane: data.lane ?? path.basename(path.dirname(file)),
@@ -673,7 +673,7 @@ export function lintNextBriefs(root, project) {
     const { data } = item;
     let scope;
     try {
-      scope = extractBriefScope(data.change_id, data, parseFrontmatter(readText(item.file)).body, repo, true);
+      scope = extractBriefScope(data.change_id, data, parseFrontmatter(readText(item.file)).body, repo, { wave: true, readiness: true });
     } catch (error) {
       findings.push(`${data.change_id} has unusable scope (${error.message})`);
       continue;
@@ -681,22 +681,29 @@ export function lintNextBriefs(root, project) {
     for (const token of scope.unresolvedScope) findings.push(`${data.change_id} has unusable scope ${token}`);
     const observedDirectories = new Set();
     const plannedDirectories = new Set();
-    for (const name of new Set([...scope.paths,...scope.declaredPaths.keys()])) {
+    for (const name of new Set([...scope.paths, ...scope.declaredPaths.keys()])) {
       if (name === ".") continue;
+      const kind = scope.declaredPaths.get(name);
       try {
         const absolute = safeVaultPath(repo.repoRoot, name);
-        const existing=lstatSync(absolute,{throwIfNoEntry:false});
+        const existing = lstatSync(absolute, { throwIfNoEntry: false });
         if (existing) {
           if (existing.isDirectory()) observedDirectories.add(name);
-          if (scope.declaredPaths.get(name)==="directory"&&!existing.isDirectory()) {
+          if (kind === "directory" && !existing.isDirectory()) {
             findings.push(`${data.change_id} declares directory scope ${name} but the path is not a directory`);
           }
           continue;
         }
-        if (scope.declaredPaths.get(name) === "directory" && !repo.repoFiles.has(name)) plannedDirectories.add(name);
-        const parent = path.posix.dirname(name);
-        if (scope.declaredPaths.get(name)==="file" &&
-            lstatSync(parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent), { throwIfNoEntry: false })?.isDirectory()) continue;
+        if (kind === "directory" && !repo.repoFiles.has(name)) plannedDirectories.add(name);
+        if (kind === "file") {
+          const parent = path.posix.dirname(name);
+          const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
+          if (!lstatSync(parentPath, { throwIfNoEntry: false })?.isDirectory()) {
+            findings.push(`${data.change_id} has missing scope ${name} (parent directory ${parent} is missing or is not a directory)`);
+            continue;
+          }
+          if (!repo.repoFiles.has(name)) continue;
+        }
       } catch (error) {
         findings.push(`${data.change_id} has unsafe or inaccessible scope ${name} (${error.code ?? error.message})`);
         continue;
@@ -729,15 +736,16 @@ export function lintNextBriefs(root, project) {
   return findings;
 }
 
-function extractBriefScope(changeId, data, body, repoContext, wave, online = false) {
+function extractBriefScope(changeId, data, body, repoContext, { wave, online = false, readiness = false }) {
   const pathSet = new Set();
   const specSet = new Set();
   const unresolvedScope = new Set();
   const declaredPaths = new Map();
   const scopeSection = extractMarkdownSection(body, "Scope");
 
-  if (data.scope_specs) {
-    for (const raw of String(data.scope_specs).split(",")) {
+  const explicitSpecs = data.scope_specs?.trim();
+  if (explicitSpecs && !/^none$/i.test(explicitSpecs)) {
+    for (const raw of explicitSpecs.split(",")) {
       const clean = raw.trim();
       if (clean) specSet.add(clean);
     }
@@ -752,11 +760,19 @@ function extractBriefScope(changeId, data, body, repoContext, wave, online = fal
   const readonlyScope = declaresReadonly && pathSet.size === 0 && specSet.size === 0;
   if (explicitPaths && !declaresReadonly) {
     for (const raw of explicitPaths.split(",")) {
-      const norm = normalizeScopePath(raw);
-      if (!norm || /^none$/i.test(raw.trim())) throw new Error("Invalid explicit brief scope path");
-      pathSet.add(norm);
-      if (/[/\\]$/.test(raw.trim())) declaredPaths.set(norm,"directory");
-      else if (!declaredPaths.has(norm)) declaredPaths.set(norm,"file");
+      const token = raw.trim();
+      // Globs have no concrete path to stat. Overlap checks still require concrete scope.
+      if (readiness && /[*?\[]/.test(token)) continue;
+      try {
+        const norm = normalizeScopePath(token);
+        if (!norm || /^none$/i.test(token)) throw new Error("Invalid explicit brief scope path");
+        pathSet.add(norm);
+        if (/[/\\]$/.test(token)) declaredPaths.set(norm, "directory");
+        else if (!declaredPaths.has(norm)) declaredPaths.set(norm, "file");
+      } catch (error) {
+        if (!readiness) throw error;
+        unresolvedScope.add(`${JSON.stringify(token)} (${error.message})`);
+      }
     }
   }
   if (!explicitPaths && (wave || online || openspec.paths.length === 0)) {
