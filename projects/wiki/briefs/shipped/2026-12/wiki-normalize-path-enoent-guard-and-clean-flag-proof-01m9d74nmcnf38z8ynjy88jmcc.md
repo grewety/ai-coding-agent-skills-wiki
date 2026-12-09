@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-normalize-path-enoent-guard-and-clean-flag-proof
 change_id: wiki-normalize-path-enoent-guard-and-clean-flag-proof-01m9d74nmcnf38z8ynjy88jmcc
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: "Driver implementing W46-C (wiki)"
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 0b362c997096d827c33e5e7d73426709e8b2489e
+receipt_sha256: none
+summary: "Guarded normalizeNativePath against ENOENT with unit coverage and asserted reconcile clean-flag classification on populated active worktrees (80/80 dual-CWD tests, 60.8s wall, Claude Opus 5.5 R1 approved)."
 ---
 
 # Change Brief: Wiki Normalize Path ENOENT Guard and Clean Flag Proof
