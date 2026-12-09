@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-legacy-host-offline-coverage-and-origin-parity-tests
 change_id: wiki-legacy-host-offline-coverage-and-origin-parity-tests-01m9czfs88j44r1gc67drhfq1y
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+next_action: Implement tests and cache guard in worktree, verify dual-CWD and wiki-check, then Claude review
 track: loop-improvement
 priority: 94
 depends_on: none

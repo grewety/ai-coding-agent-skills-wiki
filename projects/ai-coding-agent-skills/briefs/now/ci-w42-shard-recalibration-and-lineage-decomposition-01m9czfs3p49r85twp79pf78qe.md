@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w42-shard-recalibration-and-lineage-decomposition
 change_id: ci-w42-shard-recalibration-and-lineage-decomposition-01m9czfs3p49r85twp79pf78qe
-github_issue: null
-lane: next
-status: ready
+github_issue: "#435"
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+next_action: Propose, implement, verify candidate gates, and prepare Claude Opus 5.5 review
+worktree_head: 129ed33145db6451f24df2a8777caaefa34e04e9
 track: loop-improvement
 priority: 98
 depends_on: none

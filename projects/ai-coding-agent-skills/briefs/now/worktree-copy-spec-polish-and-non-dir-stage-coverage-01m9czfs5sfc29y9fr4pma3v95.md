@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-copy-spec-polish-and-non-dir-stage-coverage
 change_id: worktree-copy-spec-polish-and-non-dir-stage-coverage-01m9czfs5sfc29y9fr4pma3v95
-github_issue: null
-lane: next
-status: ready
+github_issue: "#436"
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+next_action: Propose, implement, verify candidate gates, and prepare Claude Opus 5.5 review
+worktree_head: 129ed33145db6451f24df2a8777caaefa34e04e9
 track: loop-improvement
 priority: 90
 depends_on: none
