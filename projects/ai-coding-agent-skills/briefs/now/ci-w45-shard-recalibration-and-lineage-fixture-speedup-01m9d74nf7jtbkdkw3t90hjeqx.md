@@ -7,9 +7,10 @@ change_id: ci-w45-shard-recalibration-and-lineage-fixture-speedup-01m9d74nf7jtbk
 github_issue: 450
 lane: now
 status: active
-stage: implementing
-worktree_head: d54e9014a33fed28a6abc12bd43d1fe688edf255
-next_action: "Driver implementing W46-A (#450)"
+stage: pr-checks
+prs: [453]
+worktree_head: d543d4e4cfe3e79e760c55b784b2ea3157eef059
+next_action: "Watching PR #453 CI checks"
 track: loop-improvement
 priority: 98
 depends_on: none
