@@ -8,9 +8,9 @@ github_issue: 411
 prs: [412]
 lane: now
 status: active
-stage: pr-checks
-worktree_head: 188e3288a3f79218c242cf99e1601f49fafebf34
-next_action: Watch PR #412 CI and Aikido checks to settle and merge
+stage: merged
+worktree_head: 456462ada3b8f5b7ca154f36e4cf431a1a16fbb1
+next_action: Awaiting W38-A merge for combined OpenSpec archive PR
 track: loop-improvement
 priority: 86
 depends_on: none
