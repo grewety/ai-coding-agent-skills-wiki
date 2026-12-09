@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-macos-four-shards-and-delivery-ops-fixture-sharding
 change_id: ci-macos-four-shards-and-delivery-ops-fixture-sharding-01m9c031kt7sm6w1t7g87ftn9x
 github_issue: 390
-prs: [393]
-lane: now
-status: active
+prs: "#393, #394"
+lane: shipped
+status: shipped
 stage: pr-checks
 worktree_head: b07cf46eb09adbb674460ed9086ab1765524c1d5
 next_action: Waiting for PR #393 13-job native CI checks and Aikido settlement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, AGENTS.md, scripts/check-candidate.mjs, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: b3a4fdd
+receipt_sha256: none
+summary: "Expanded macOS CI to 4 shards (3m04s-4m27s vs 8m00s baseline, ~2x faster; 100ms projected spread) and fixture-sharded delivery-operations-supervisor/briefs (Windows 1/8 cut from 4m27s to 1m59s), merged PR #393 (4b3da66), combined archive PR #394 (b3a4fdd), 4-profile sync, and 181/181 live Pages parity in 3.22s"
 ---
 
 # Change Brief: CI macOS 4-Shard Expansion and Delivery-Ops Fixture Sharding

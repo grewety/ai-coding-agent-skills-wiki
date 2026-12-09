@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-08-w34",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-08-w34-verification.json",
+    "sha256": "f19b79e73d62290e3cb67c9e7cc149102a6935144d9819fcb8fa5acb9e9de299"
+  },
+  "friction": {
+    "status": "unavailable",
+    "evidence": {
+      "source": "waves/wave-2026-12-08-w34-friction.json",
+      "sha256": "d26afd7ca07f21c580abc926a1797e1726288d19ad8421f799f4652c1b20bda7"
+    },
+    "reason": "incomplete_or_invalid",
+    "receipt_retries": null,
+    "counts": null
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 34 shipped 3 cross-project parallel deliverables (W34-C wiki 3cab21a, W34-B PR #392 c48c87f, W34-A PR #393 4b3da66), combined OpenSpec archive PR #394 (b3a4fdd, 32s CI), 4-profile local skill sync, Publish skills (48193832067, build 3m12s + deploy 10s), and 181/181 live GitHub Pages byte parity (3.22s) in ~42m total wall time (23:35Z-00:17Z). Major verified speed win: W34-A (#390, PR #393) expanded macOS CI from 2 shards (7m01s-8m00s on PR #392) to 4 shards (3m04s-4m27s on PR #393, cutting 3m33s / -44% off macOS critical path) and fixture-sharded delivery-operations-supervisor/briefs (cutting windows-latest 1/8 from 4m27s to 1m59s, >2x faster, and delivery-operations-briefs.test.mjs from 232.3s to 169.5s). New critical-path targets for Wave 35: recalibrate scripts/shard-weights.json (darwin 3m04s-4m27s 1m23s skew; win32 1m59s-4m51s 2m52s skew with 7/8 at 4m51s) from live PR #393 timings, calibrate tests/fixture-durations.json & tests/fixture-shards.json for delivery-operations-briefs/supervisor, fixture-shard delivery-operations.test.mjs (172.4s Win32) and/or review-incremental.test.mjs (164.1s macOS), and pre-warm review-direct-windows-fixture.exe once on win32.",
+    "preventable_roundtrips": "W34-C (29s), W34-B (54s), and combined archive PR #394 (36s, 0 findings) passed Claude Opus 5.5 R1 on first try; W34-A took 1 clean R1->R2 remediation cycle (51s R1 + 1m03s R2) after Claude R1 caught a real conflicting two-vs-four macOS SHALL clause in native-test-scheduling delta spec (and rebasing onto origin/main before R2 avoided an extra review/check cycle). Holding W34-A push until PR #392 merged saved a throwaway stale-base 13-runner CI run. One transient Windows CI rerun occurred on PR #393 windows-latest (3/8) due to concurrent uncached csc.exe ETIMEDOUT in review-direct-receipts.test.mjs (passed in 2m36s on --failed rerun); Wave 35 brief ci-windows-csc-prewarm-and-shard-recalibration-01m9c2j6pk1yqpsc30hcspa1x1 eliminates this thundering herd structurally.",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 33 Supervisor pane term_21fe84c0 on startup, closed all 3 Driver panes immediately on Claude approval, batched check:candidate + rebase before W34-A R2, and reached wave close cleanly well under session soft ceilings (243 transcript lines, 406 KB, compacted: false). Rotating cleanly to a fresh 0%-context Wave 35 Supervisor in a new visible Orca pane with waves_remaining: 3 and monotonic deadline 2026-12-09T09:07:00.000Z.",
+    "unexpected_footguns": "Three concrete operational findings surfaced and are all converted into Wave 35 code briefs: (1) buildWindowsReviewFixture in tests/review-direct-fixture.mjs compiles review-direct-windows-fixture.exe concurrently across parallel fixture-shard workers without pre-warming in tests/test-shards.mjs, causing transient 30s csc.exe ETIMEDOUT under Windows runner load; (2) scripts/verify-pages-parity.mjs rejects --help with Unknown option '--help' instead of printing usage and exiting 0; (3) Claude Opus 5.5 advisories across W34-A/B/C (uncalibrated fixture-durations.json/fixture-shards.json for delivery-operations suites, asymmetric Windows vs macOS matrix_parity count check, option-value-aware worktree-lifecycle --help scanner for --branch -h, pages-parity 100 MiB spy test walking all tests/fixtures/, and session-rotation.mjs Orca/wave-plan trailing ': ' on empty output + real wiki.mjs wave-plan non-artifact test).",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on b3a4fdd! All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, lossless-closeout-evidence 16,105 B, native-test-scheduling 15,494 B, worktree-readonly-review 12,144 B. All 9 skill packages remain unchanged and well within limits. runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 0-finding archive closure, 0 Aikido threads, 0-conflict rebase, 32s archive CI, 4-profile sync, Publish skills, 3.22s 181/181 live Pages parity, and wiki closeout).",
+    "plan_overhaul_actions": "Overhauled Wave 35 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & reliability wins first): (1) ai-coding-agent-skills priority 98 (ci-windows-csc-prewarm-and-shard-recalibration-01m9c2j6pk1yqpsc30hcspa1x1: pre-warm review-direct-windows-fixture.exe on win32 to eliminate csc.exe ETIMEDOUT, recalibrate darwin/win32 shard-weights.json from live PR #393 timings, calibrate fixture-durations.json/fixture-shards.json for delivery-operations-briefs/supervisor, and fixture-shard delivery-operations.test.mjs and/or review-incremental.test.mjs), (2) ai-coding-agent-skills priority 88 (cli-help-hardening-parity-isolation-and-matrix-symmetry-01m9c2j6rhmda8y1r0zhzvr7yv, 100% file/spec disjoint: add --help/-h to verify-pages-parity.mjs, isolate 100 MiB spy test to a dedicated temp dir, make worktree-lifecycle --help option-value-aware, and add symmetric exact Windows shard count check to check-candidate matrix_parity), and (3) wiki priority 85 (wiki-rotation-empty-diagnostic-unification-and-real-plan-tests-01m9c2j6thzcvkfy63q0t2ryv1: unify Orca/wave-plan/Herdr empty-diagnostic formatting and add real wiki.mjs wave-plan fail-closed non-artifact test)."
+  }
+}

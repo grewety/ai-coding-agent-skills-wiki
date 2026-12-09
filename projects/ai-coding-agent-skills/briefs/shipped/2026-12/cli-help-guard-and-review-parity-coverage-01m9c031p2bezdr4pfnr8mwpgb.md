@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: cli-help-guard-and-review-parity-coverage
 change_id: cli-help-guard-and-review-parity-coverage-01m9c031p2bezdr4pfnr8mwpgb
 github_issue: 391
-prs: [392]
-lane: now
-status: active
+prs: "#392, #394"
+lane: shipped
+status: shipped
 stage: merged
 worktree_head: null
 next_action: Merged as c48c87f (PR #392); waiting for W34-A merge for combined OpenSpec archive
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, tests/run-readonly-review.test.mjs, tests/pages-parity.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: b3a4fdd
+receipt_sha256: none
+summary: "Added pre-parse worktree-lifecycle --help/-h guard (stopping at --), non-ancestor baseSha post-review fail-closed test, and default 100 MiB Pages parity reader-spy test; merged PR #392 (c48c87f), combined archive PR #394 (b3a4fdd), 4-profile sync, and 181/181 live Pages parity in 3.22s"
 ---
 
 # Change Brief: Worktree Help Pre-Parse Guard and Review/Parity Regression Coverage
