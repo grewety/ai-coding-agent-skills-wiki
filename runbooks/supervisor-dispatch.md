@@ -148,6 +148,7 @@ Every wave closes—**by default**, without waiting for operator prompting—wit
    - Delete every rule whose root cause is now enforced in code, CLI defaults, automated checks, or shipped docs.
    - Tag every remaining temporary workaround with `[fix: [[<change_id>]]]` pointing to the open brief that will eliminate it (and `[external]` only for genuinely unfixable vendor/OS constraints).
    - Inspect the `pitfalls_audit` summary emitted by `wave-recap`: if `needs_pruning: true` (`active_count > 15`) or `untracked_count > 0`, mint/link the missing fix brief and prune before closing the wave.
+4. **Verify hosted CI before rotating or halting.** Push wiki `main` with the closeout commits and verify that the `wiki-check` GitHub Actions run for the pushed SHA passes on Linux, macOS, and Windows. Run `node scripts/wiki.mjs reconcile --online` and remediate any failed `main` CI it reports before starting new feature work.
 
 
 ## 9. Agent-Agnostic Successor-Session Rotation
@@ -159,6 +160,7 @@ Actively monitor the Supervisor's own session context/transcript size (not only 
    - Any **context compaction** (`<CONTEXT_SUMMARY>`) has already occurred in the current Supervisor session, OR
    - A wave closes with `waves_remaining > 0` and eligible work remains in `briefs/next/`.
 2. **Pre-rotation gate:** Confirm **both** the target product repository's primary `main` checkout and this wiki's primary checkout are 100% clean (`git status --porcelain` empty, zero stray linked worktrees), commit the durable Git artifacts (`logs/wave-recaps/` via `wave-recap --write-recap --write-briefs` and updated `projects/<name>/briefs/`), verify `$RECORDS_ROOT/wave-train.pause` does not exist, and halt cleanly without rotating if `waves_remaining === 0` (`< 1`) or the carried UTC deadline has already expired.
+   At wave closeout, complete the wiki `main` push and hosted CI verification in §8 before rotating or halting.
 3. **Carry bounds monotonically (NEVER reset):** Carry forward the exact original wall-clock UTC deadline, decremented `waves_remaining`, `max_wall_hours`, `auto_promote`, pause-file path, and any active operator holds verbatim. Generate the deterministic successor prompt via `--emit-rotation` and write it alongside `handover.md` atomically outside Git in `$RECORDS_ROOT/waves/<wave>/rotation-prompt.md`:
    ```text
    node scripts/wiki.mjs wave-plan --project <name> --emit-rotation --handover-file "$RECORDS_ROOT/waves/<wave>/handover.md" --rotation-file "$RECORDS_ROOT/waves/<wave>/rotation-prompt.md" --deadline <iso-utc> --waves-remaining <n> --max-wall-hours <n> --auto-promote <true|false> --hold "<text>" --pause-file "$RECORDS_ROOT/wave-train.pause"

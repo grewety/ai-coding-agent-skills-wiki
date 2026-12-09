@@ -56,12 +56,12 @@ Commands:
   log-new     Create a monthly non-release log entry under logs/YYYY-MM/
   view        Render a terminal summary of release-train lanes
   recap       Emit a compact, token-capped summary of active briefs/now/ and promoted pitfalls
-  reconcile   Compare briefs/now/ against local Git; use --online for GitHub
+  reconcile   Compare briefs/now/ against Git; use --online for GitHub and main health
   overlap-check  Verify candidate scopes, dependencies and optional remote overlap evidence
   wave-plan   Recommend a read-only Driver wave and list wiki observations
   wave-recap  Audit retained wave verification and friction evidence
   wave-close  Close a wave: write off-git evidence, ship briefs, run recap/check/plan
-  doctor      Run local preflight; use --online to check GitHub authentication
+  doctor      Run local preflight; use --online to check GitHub and main health
 
 Run "node scripts/wiki.mjs <command> --help" for detailed options and examples.
 `;
@@ -158,7 +158,8 @@ Example:
 Description:
   Compare active briefs in briefs/now/ against Git custody. WIKI_OPERATOR selects
   a public owner when no explicit selector is provided. --online verifies declared
-  GitHub issues and PRs and finds unlinked PRs on claimed branches.
+  GitHub issues and PRs, finds unlinked PRs on claimed branches, checks main CI,
+  and flags unpushed wiki main commits.
 
 Example:
   node scripts/wiki.mjs reconcile`,
@@ -209,7 +210,8 @@ Description:
 
 Description:
   Run a read-only preflight checking runtime ownership, baseline drift, Node version, core.hooksPath, private bindings, adapter files, and wiki-check.
-  --json includes the full baseline manifests. --online separately checks gh auth status.
+  --json includes the full baseline manifests. --online also checks gh auth status,
+  main CI, and unpushed wiki main commits.
 
 Example:
   node scripts/wiki.mjs doctor`,
@@ -956,6 +958,58 @@ export function readShippedBriefs(root, project) {
   return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
 }
 
+function mainHealthChecks(root, productRepos) {
+  const checks = [];
+  const origin = git(root, ["remote", "get-url", "origin"], { allowFailure: true });
+  const wikiRepo = /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/(?:git@)?github\.com(?::\d+)?\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(origin.stdout.trim())?.[1];
+  if (origin.status === 0 && !wikiRepo) {
+    checks.push({ name: "main_ci", status: "warn", message: "Wiki main CI verification pending (origin is not a GitHub repository)" });
+  }
+
+  const branch = git(root, ["symbolic-ref", "--quiet", "HEAD"], { allowFailure: true });
+  // In a linked change worktree, inspect local main without counting feature commits.
+  const main = branch.stdout.trim() === "refs/heads/main" ? "HEAD" : "refs/heads/main";
+  const counts = git(root, ["rev-list", "--left-right", "--count", `${main}...origin/main`], { allowFailure: true });
+  const ahead = Number(counts.stdout.trim().split(/\s+/)[0]);
+  if (counts.status === 0 && ahead > 0) {
+    checks.push({ name: "unpushed_main", status: "fail", message: `Wiki main has ${ahead} unpushed commit(s) ahead of origin/main` });
+  }
+
+  const repos = new Map();
+  for (const repo of [wikiRepo, ...productRepos]) {
+    if (repo && !repos.has(repo.toLowerCase())) repos.set(repo.toLowerCase(), repo);
+  }
+  for (const repo of repos.values()) {
+    try {
+      const result = spawnSync("gh", ["run", "list", "--repo", repo, "--branch", "main", "--event", "push",
+        "--limit", "10", "--json", "workflowName,status,conclusion,databaseId,url,headSha"], {
+        cwd: root, encoding: "utf8", timeout: 45_000,
+      });
+      if (result.error || result.status !== 0) throw new Error(result.error?.code || `gh run list exited ${result.status}`);
+      const runs = JSON.parse(result.stdout);
+      if (!Array.isArray(runs) || runs.some((run) => typeof run?.workflowName !== "string" || typeof run.status !== "string")) {
+        throw new Error("invalid workflow inventory");
+      }
+      const seen = new Set();
+      const failures = [];
+      // gh lists newest runs first. Newer queued or running builds do not replace completed results.
+      for (const run of runs) {
+        if (run.status !== "completed" || seen.has(run.workflowName)) continue;
+        seen.add(run.workflowName);
+        if (["failure", "timed_out", "cancelled"].includes(run.conclusion)) {
+          failures.push({ name: "ci_failure", status: "fail",
+            message: `${repo} main workflow ${run.workflowName}, run ${run.databaseId}: ${run.conclusion} (${run.headSha}) ${run.url}` });
+        }
+      }
+      if (failures.length) checks.push(...failures);
+      else checks.push({ name: "main_ci", status: "ok", message: `${repo} main CI: ${seen.size} completed workflow(s) checked` });
+    } catch (error) {
+      checks.push({ name: "main_ci", status: "warn", message: `${repo} main CI verification pending (${error.message})` });
+    }
+  }
+  return checks;
+}
+
 export function doctor(root, options = {}) {
   const platform = options.platform ?? process.platform;
   const checks = [];
@@ -1005,10 +1059,13 @@ export function doctor(root, options = {}) {
   // 3. _meta/local.md repo & worktree git paths
   const localFile = safeVaultPath(root, "_meta/local.md");
   addGitIdentityChecks(root, "vault", checks);
-  const repoProjects = projectNames(root).filter((name) => {
+  const repos = new Map();
+  for (const name of projectNames(root)) {
     const file = projectFile(root, name, "PROJECT.md");
-    return existsSync(file) && projectRepository(parseFrontmatter(readText(file)).data, name);
-  });
+    const repo = existsSync(file) && projectRepository(parseFrontmatter(readText(file)).data, name);
+    if (repo) repos.set(name, repo);
+  }
+  const repoProjects = [...repos.keys()];
   if (!existsSync(localFile)) {
     checks.push({ name: "local", status: "warn", message: "_meta/local.md not present (machine-local bindings optional)" });
   } else {
@@ -1019,7 +1076,7 @@ export function doctor(root, options = {}) {
       checks.push({ name: "local", status: "ok", message: "_meta/local.md present (no repo-backed projects)" });
     }
     for (const project of repoProjects) {
-      const repo = projectRepository(parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data, project);
+      const repo = repos.get(project);
       const repoRoot = findLocalBinding(local, "Target Repository", project, repoProjects.length === 1 ? "$REPO_ROOT" : null, repo);
       const state = repoRoot ? boundRepositoryState(repoRoot, repo, bindings.find((entry) => entry.project_key === project)?.repository_host ?? "github.com") :
         "unconfigured in _meta/local.md";
@@ -1083,6 +1140,7 @@ export function doctor(root, options = {}) {
         (result.stderr || result.stdout || "").trim().split(/\r?\n/, 1)[0] || "gh auth status failed";
       checks.push({ name: "gh", status: "warn", message: `gh unavailable or unauthenticated (${reason}). Run gh auth status for details.` });
     }
+    checks.push(...mainHealthChecks(root, repos.values()));
   }
 
   // 5. Adapter file presence
@@ -1182,13 +1240,15 @@ export function reconcile(root, options = {}) {
   if (hasLocal) privateSafe(root);
   const local = hasLocal ? readText(localFile) : "";
   const bindings = hasLocal ? readBindings(local) : [];
-  const projects = projectNames(root).filter((name) => {
+  const repos = new Map();
+  for (const name of projectNames(root)) {
     const file = projectFile(root, name, "PROJECT.md");
     const repository = existsSync(file) && projectRepository(parseFrontmatter(readText(file)).data, name);
     const binding = bindings.find((entry) => entry.project_key === name);
     if (binding && repository !== binding.repository) throw new Error(`${name} PROJECT.md disagrees with private binding`);
-    return repository;
-  });
+    if (repository) repos.set(name, repository);
+  }
+  const projects = [...repos.keys()];
   const messages = [];
   const inventory = new Map(projects.map((project)=>{
     const shared=readLaneBriefs(root,project,"now",{includeInvalid:true});
@@ -1209,7 +1269,15 @@ export function reconcile(root, options = {}) {
   if (!projects.length) messages.push("reconcile skipped: no project with repo frontmatter");
   let drift = unresolvedSelection || unsafeNow;
   let pending = unresolvedSelection;
-  let online = options.online && projects.length ? "verified" : "incomplete";
+  let online = "incomplete";
+  if (options.online) {
+    const health = mainHealthChecks(root, repos.values());
+    const warnings = health.some((check) => check.status === "warn");
+    if (warnings) pending = true;
+    if (health.some((check) => check.status === "fail")) drift = true;
+    if (!warnings && (projects.length || health.some((check) => ["main_ci", "ci_failure"].includes(check.name)))) online = "verified";
+    for (const check of health) messages.push(`${check.name}: ${check.message}`);
+  }
 
   for (const project of projects) {
     const shared = inventory.get(project);

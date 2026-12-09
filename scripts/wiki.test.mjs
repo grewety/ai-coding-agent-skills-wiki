@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
 import childProcess, { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { renameWithRetry, resumeLine, sha256Hex } from "./lib.mjs";
+import { starterFiles } from "./scaffold.mjs";
 import { checkVault, MAX_MARKDOWN_BYTES } from "./wiki-check.mjs";
 import { lintNextBriefs } from "./wiki-overlap.mjs";
 import { planPitfallsPrune } from "./wiki-wave-recap.mjs";
-import { doctor, extractPath, overlapCheck } from "./wiki.mjs";
+import { doctor, extractPath, overlapCheck, reconcile } from "./wiki.mjs";
 
 const wiki = fileURLToPath(new URL("./wiki.mjs", import.meta.url));
 const wikiCheck = fileURLToPath(new URL("./wiki-check.mjs", import.meta.url));
@@ -23,6 +24,15 @@ function run(command, args, cwd) {
 }
 
 const canonicalTmp = () => realpathSync.native(tmpdir());
+
+test("script tests canonicalize the temporary directory before building paths", () => {
+  const scripts = path.dirname(wiki);
+  const canonicalCall = /\brealpathSync\s*\.\s*native\s*\(\s*(?:os\s*\.\s*)?tmpdir\s*\(\s*\)\s*\)/g;
+  for (const file of readdirSync(scripts).filter((name) => name.endsWith(".test.mjs"))) {
+    const source = readFileSync(path.join(scripts, file), "utf8");
+    assert.doesNotMatch(source.replace(canonicalCall, ""), /\btmpdir\s*\(/, `${file} must canonicalize tmpdir`);
+  }
+});
 
 function localBindings(projects, bodyLines = []) {
   const lines = ["---", "projects:"];
@@ -539,6 +549,126 @@ test("wiki.mjs doctor verifies hooks, local git paths, gh auth, adapters, and wi
 
   rmSync(root, { recursive: true, force: true });
   rmSync(repo, { recursive: true, force: true });
+});
+
+test("online reconcile and doctor check each repository's latest completed main workflows and unpushed wiki main", (t) => {
+  const root = vault();
+  const product = mkdtempSync(path.join(canonicalTmp(), "product-ci-"));
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(product, { recursive: true, force: true });
+  });
+  const wikiRepo = "example/wiki";
+  const productRepo = "example/product";
+  const starter = starterFiles();
+  const manifest = "scripts/runtime-manifest.json";
+  for (const file of [manifest, ...Object.keys(JSON.parse(starter[manifest]))]) {
+    const target = path.join(root, file);
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, starter[file]);
+  }
+  run("git", ["symbolic-ref", "HEAD", "refs/heads/main"], root);
+  run("git", ["commit", "--allow-empty", "-m", "initial main"], root);
+  run("git", ["remote", "add", "origin", `https://github.com/${wikiRepo}.git`], root);
+  run("git", ["init"], product);
+  run("git", ["remote", "add", "origin", `https://github.com/${productRepo}.git`], product);
+  mkdirSync(path.join(root, "_meta"));
+  mkdirSync(path.join(root, "projects", "second"));
+  for (const [project, repository] of [["demo", productRepo], ["second", "Example/Product"]]) {
+    writeFileSync(path.join(root, "projects", project, "PROJECT.md"),
+      `---\ntitle: ${project}\ntype: project\nrepo: ${repository}\n---\n\n# ${project}\n`);
+  }
+  writeFileSync(path.join(root, "projects", "second", "TRAIN.md"),
+    readFileSync(path.join(root, "projects", "demo", "TRAIN.md"), "utf8").replaceAll("projects/demo", "projects/second"));
+  writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+    { project_key: "demo", repository: productRepo, repository_root: product },
+    { project_key: "second", repository: "Example/Product", repository_root: product },
+  ]));
+
+  const headSha = run("git", ["rev-parse", "HEAD"], root).trim();
+  const workflow = (repo, databaseId, conclusion, status = "completed", workflowName = "verify") => ({
+    workflowName, databaseId, status, conclusion, headSha, url: `https://github.com/${repo}/actions/runs/${databaseId}`,
+  });
+  const queried = [];
+  let broken;
+  let unavailable;
+  const originalSpawn = spawnSync;
+  const spawn = t.mock.method(childProcess, "spawnSync", (command, args, options) => {
+    if (command !== "gh") return originalSpawn(command, args, options);
+    if (args[0] === "auth") return { status: 0 };
+    if (args[0] === "api") return { status: 0, stdout: "[[]]" };
+    const repo = args[3];
+    assert.deepEqual(args, ["run", "list", "--repo", repo, "--branch", "main", "--event", "push",
+      "--limit", "10", "--json", "workflowName,status,conclusion,databaseId,url,headSha"]);
+    queried.push(repo.toLowerCase());
+    if (unavailable) return unavailable;
+    const failure = broken?.repo === repo.toLowerCase();
+    return { status: 0, stdout: JSON.stringify([
+      workflow(repo, 15, "", "queued"),
+      workflow(repo, 14, "", "in_progress", "lint"),
+      workflow(repo, 13, "success"),
+      workflow(repo, 12, failure ? broken.conclusion : "success", "completed", "lint"),
+      workflow(repo, 11, "failure"),
+    ]) };
+  });
+  syncBuiltinESMExports();
+  const checkOnline = () => {
+    const reconciled = reconcile(root, { online: true });
+    const diagnosis = doctor(root, { online: true });
+    assert.deepEqual(queried.splice(0), [wikiRepo, productRepo, wikiRepo, productRepo]);
+    return { reconciled, diagnosis };
+  };
+  try {
+    for (const remote of [`https://github.com/${wikiRepo}.git`, `git@github.com:${wikiRepo}`, `ssh://git@github.com/${wikiRepo}.git`]) {
+      run("git", ["remote", "set-url", "origin", remote], root);
+      const { reconciled, diagnosis } = checkOnline();
+      assert.equal(reconciled.online, "verified");
+      assert.equal(reconciled.drift, false, reconciled.messages.join("\n"));
+      assert.equal(diagnosis.ok, true, JSON.stringify(diagnosis.checks));
+    }
+    for (const repo of [wikiRepo, productRepo]) {
+      for (const conclusion of ["failure", "cancelled", "timed_out"]) {
+        broken = { repo, conclusion };
+        const { reconciled, diagnosis } = checkOnline();
+        assert.equal(reconciled.drift, true);
+        assert.equal(diagnosis.ok, false);
+        const message = `${repo} main workflow lint, run 12: ${conclusion} (${headSha}) https://github.com/${repo}/actions/runs/12`;
+        assert.deepEqual(reconciled.messages.filter((entry) => entry.startsWith("ci_failure:")), [`ci_failure: ${message}`]);
+        assert.deepEqual(diagnosis.checks.filter(({ name }) => name === "ci_failure"), [{ name: "ci_failure", status: "fail", message }]);
+      }
+    }
+    broken = undefined;
+    for (const failure of [{ status: 1 }, { error: { code: "ENOENT" } }]) {
+      unavailable = failure;
+      const { reconciled, diagnosis } = checkOnline();
+      assert.equal(reconciled.online, "incomplete");
+      assert.equal(reconciled.pending, true);
+      assert.match(reconciled.messages.join("\n"), /example\/wiki main CI verification pending/);
+      assert.ok(diagnosis.checks.some(({ status, message }) => status === "warn" && message.includes("main CI verification pending")));
+    }
+    unavailable = undefined;
+    run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
+    run("git", ["switch", "-c", "feature"], root);
+    run("git", ["commit", "--allow-empty", "-m", "feature work"], root);
+    const feature = checkOnline();
+    assert.equal(feature.reconciled.drift, false);
+    assert.equal(feature.diagnosis.ok, true);
+    run("git", ["switch", "main"], root);
+    run("git", ["commit", "--allow-empty", "-m", "local wiki update"], root);
+    const { reconciled, diagnosis } = checkOnline();
+    assert.equal(reconciled.drift, true);
+    assert.equal(diagnosis.ok, false);
+    const message = "Wiki main has 1 unpushed commit(s) ahead of origin/main";
+    assert.ok(reconciled.messages.includes(`unpushed_main: ${message}`));
+    assert.deepEqual(diagnosis.checks.find(({ name }) => name === "unpushed_main"), { name: "unpushed_main", status: "fail", message });
+    const callCount = spawn.mock.calls.length;
+    assert.equal(reconcile(root).drift, false);
+    assert.equal(doctor(root).ok, true);
+    assert.ok(spawn.mock.calls.slice(callCount).every(({ arguments: [command] }) => command !== "gh"));
+  } finally {
+    spawn.mock.restore();
+    syncBuiltinESMExports();
+  }
 });
 
 test("wiki.mjs recap emits framed, token-capped active briefs and promoted pitfalls", () => {
