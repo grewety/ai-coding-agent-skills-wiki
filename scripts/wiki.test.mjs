@@ -26,9 +26,25 @@ function run(command, args, cwd) {
 const canonicalTmp = () => realpathSync.native(tmpdir());
 
 function normalizeNativePath(value) {
-  const resolved = path.resolve(realpathSync.native(path.resolve(value)));
+  let resolved = path.resolve(value);
+  try {
+    resolved = realpathSync.native(resolved);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
   return process.platform === "win32" ? resolved.toLowerCase() : resolved;
 }
+
+test("normalizeNativePath resolves existing and missing paths", (t) => {
+  const root = mkdtempSync(path.join(canonicalTmp(), "normalize-native-path-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+
+  const existing = realpathSync.native(root);
+  assert.equal(normalizeNativePath(root), process.platform === "win32" ? existing.toLowerCase() : existing);
+
+  const missing = path.join(root, "Missing");
+  assert.equal(normalizeNativePath(missing), process.platform === "win32" ? missing.toLowerCase() : missing);
+});
 
 test("script tests canonicalize the temporary directory before building paths", () => {
   const scripts = path.dirname(wiki);
@@ -1749,11 +1765,17 @@ test("reconcile treats scratch wip/* as informational and fails for each orphan 
   assert.match(emptyNowWip.stdout, /non-brief worktree \(wip\): wip\/ci-runner-pilot/);
   assert.match(emptyNowWip.stdout, /reconcile ok/);
 
-  // Adding an active brief + matching change/* worktree also passes alongside wip/*.
+  // An unmatched, populated change/* worktree is observed as clean alongside wip/*.
   const idA = "wip-sibling-0123456789abcdefghjkmnpqrs";
   run("git", ["worktree", "add", "-b", `change/${idA}`, changeWt], repo);
-  assert.equal(run("git", ["status", "--porcelain"], changeWt), "");
   const shaA = run("git", ["rev-parse", "HEAD"], changeWt).trim();
+  const orphanChangeEmptyNow = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(orphanChangeEmptyNow.status, 1, orphanChangeEmptyNow.stderr || orphanChangeEmptyNow.stdout);
+  assert.ok(orphanChangeEmptyNow.stdout.includes(
+    `demo worktree drift: Active Worktree present (clean ${shaA}) but briefs/now/ is empty`
+  ), orphanChangeEmptyNow.stdout);
+
+  // Adding the matching active brief lets reconcile pass alongside wip/*.
   const briefPath = path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`);
   const brief = `---\ntitle: Sibling\ntype: brief\nproject: demo\nslug: wip-sibling\nchange_id: ${idA}\ngithub_issue: 11\nprs: null\nworktree_head: ${shaA}\nlane: now\nstatus: active\nupdated: 2026-12-06\n---\n\n# Sibling\n`;
   writeFileSync(briefPath, brief);
@@ -1762,14 +1784,7 @@ test("reconcile treats scratch wip/* as informational and fails for each orphan 
   assert.match(activeWithWip.stdout, /non-brief worktree \(wip\): wip\/ci-runner-pilot/);
   assert.match(activeWithWip.stdout, /reconcile ok \(demo main [0-9a-f]{8}; active 1\)/);
 
-  // With briefs/now/ empty and an orphaned change/* alongside wip/*, reconcile still fails.
-  rmSync(briefPath);
-  const orphanChangeEmptyNow = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
-  assert.equal(orphanChangeEmptyNow.status, 1);
-  assert.match(orphanChangeEmptyNow.stdout, /Active Worktree present .* but briefs\/now\/ is empty/);
-
   // Keep the matched brief and rename the single orphan through each branch form.
-  writeFileSync(briefPath, brief);
   run("git", ["worktree", "remove", "--force", wipWt], repo);
   const baseline = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(baseline.status, 0, baseline.stderr || baseline.stdout);
