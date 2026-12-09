@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: ci-w44-shard-recalibration-and-readonly-review-tail-split
 change_id: ci-w44-shard-recalibration-and-readonly-review-tail-split-01m9d4s9z8gbe508bhvxnkapqt
 github_issue: null
-lane: next
+lane: now
 status: ready
 track: loop-improvement
 priority: 98

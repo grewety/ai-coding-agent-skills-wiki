@@ -5,7 +5,7 @@ project: wiki
 slug: wiki-orphan-baseline-clean-worktree-and-normalized-path-checks
 change_id: wiki-orphan-baseline-clean-worktree-and-normalized-path-checks-01m9d4sa3hpynbaz9c4s09062b
 github_issue: null
-lane: next
+lane: now
 status: ready
 track: loop-improvement
 priority: 94

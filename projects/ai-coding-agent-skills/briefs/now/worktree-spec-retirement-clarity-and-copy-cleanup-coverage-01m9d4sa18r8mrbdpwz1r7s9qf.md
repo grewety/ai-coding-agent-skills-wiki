@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: worktree-spec-retirement-clarity-and-copy-cleanup-coverage
 change_id: worktree-spec-retirement-clarity-and-copy-cleanup-coverage-01m9d4sa18r8mrbdpwz1r7s9qf
 github_issue: null
-lane: next
+lane: now
 status: ready
 track: loop-improvement
 priority: 90
