@@ -4,15 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w44-shard-recalibration-and-readonly-review-tail-split
 change_id: ci-w44-shard-recalibration-and-readonly-review-tail-split-01m9d4s9z8gbe508bhvxnkapqt
-github_issue: null
-lane: now
-status: ready
+github_issue: 445
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "448, 449"
+worktree_head: 1c8bfc39ad291eebd1abc6fe779be987455123c6
+next_action: Watch PR #448 CI checks, extract live timings, and merge once green
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/run-readonly-review.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 7b155b30
+receipt_sha256: none
+summary: "Split 71.8s readonly-review case into 4 balanced cases (78s->48.6s Win32), recalibrated 75 win32+75 darwin weights from PR #443, closed all 4 W44-A R1 advisories"
 ---
 
 # Change Brief: CI Wave 44 Shard Recalibration and Readonly Review Tail Split

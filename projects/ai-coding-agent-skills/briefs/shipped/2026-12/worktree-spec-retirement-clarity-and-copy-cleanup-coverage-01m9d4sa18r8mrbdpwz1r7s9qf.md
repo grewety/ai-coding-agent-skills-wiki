@@ -4,15 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-spec-retirement-clarity-and-copy-cleanup-coverage
 change_id: worktree-spec-retirement-clarity-and-copy-cleanup-coverage-01m9d4sa18r8mrbdpwz1r7s9qf
-github_issue: null
-lane: now
-status: ready
+github_issue: 446
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "447, 449"
+worktree_head: null
+next_action: Archive together with W45-A after PR #448 merges
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 64be6a34
+receipt_sha256: none
+summary: Clarified mode-qualified retirement spec wording within 499 chars and added symlink/junction substitution fail-closed regression test for --remove-copied-node-modules
 ---
 
 # Change Brief: Worktree Spec Retirement Clarity and Copy Cleanup Coverage
