@@ -958,26 +958,30 @@ export function readShippedBriefs(root, project) {
   return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
 }
 
-function mainHealthChecks(root, productRepos) {
+function mainHealthChecks(root, productRepos, bindings) {
   const checks = [];
   const origin = git(root, ["remote", "get-url", "origin"], { allowFailure: true });
   const wikiRepo = /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/(?:git@)?github\.com(?::\d+)?\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(origin.stdout.trim())?.[1];
-  if (origin.status === 0 && !wikiRepo) {
+  if (origin.status !== 0) {
+    checks.push({ name: "main_ci", status: "warn", message: "Wiki main CI verification pending (origin remote is missing)" });
+  } else if (!wikiRepo) {
     checks.push({ name: "main_ci", status: "warn", message: "Wiki main CI verification pending (origin is not a GitHub repository)" });
   }
 
-  const branch = git(root, ["symbolic-ref", "--quiet", "HEAD"], { allowFailure: true });
   // In a linked change worktree, inspect local main without counting feature commits.
-  const main = branch.stdout.trim() === "refs/heads/main" ? "HEAD" : "refs/heads/main";
-  const counts = git(root, ["rev-list", "--left-right", "--count", `${main}...origin/main`], { allowFailure: true });
-  const ahead = Number(counts.stdout.trim().split(/\s+/)[0]);
-  if (counts.status === 0 && ahead > 0) {
-    checks.push({ name: "unpushed_main", status: "fail", message: `Wiki main has ${ahead} unpushed commit(s) ahead of origin/main` });
+  const counts = git(root, ["rev-list", "--left-right", "--count", "refs/heads/main...refs/remotes/origin/main", "--"], { allowFailure: true });
+  if (counts.status !== 0) {
+    checks.push({ name: "unpushed_main", status: "warn", message: "Wiki main push parity verification pending (cannot compare local main with origin/main)" });
+  } else {
+    const ahead = Number(counts.stdout.trim().split(/\s+/)[0]);
+    if (ahead > 0) checks.push({ name: "unpushed_main", status: "fail", message: `Wiki main has ${ahead} unpushed commit(s) ahead of origin/main` });
   }
 
-  const repos = new Map();
-  for (const repo of [wikiRepo, ...productRepos]) {
-    if (repo && !repos.has(repo.toLowerCase())) repos.set(repo.toLowerCase(), repo);
+  const repos = new Map(wikiRepo ? [[wikiRepo.toLowerCase(), wikiRepo]] : []);
+  for (const [project, repository] of productRepos) {
+    const host = bindings.find((entry) => entry.project_key === project)?.repository_host ?? "github.com";
+    const repo = host === "github.com" ? repository : `${host}/${repository}`;
+    if (!repos.has(repo.toLowerCase())) repos.set(repo.toLowerCase(), repo);
   }
   for (const repo of repos.values()) {
     try {
@@ -996,11 +1000,12 @@ function mainHealthChecks(root, productRepos) {
       for (const run of runs) {
         if (run.status !== "completed" || seen.has(run.workflowName)) continue;
         seen.add(run.workflowName);
-        if (["failure", "timed_out", "cancelled"].includes(run.conclusion)) {
+        if (["failure", "timed_out", "cancelled", "startup_failure", "action_required"].includes(run.conclusion)) {
           failures.push({ name: "ci_failure", status: "fail",
             message: `${repo} main workflow ${run.workflowName}, run ${run.databaseId}: ${run.conclusion} (${run.headSha}) ${run.url}` });
         }
       }
+      if (!seen.size) throw new Error("no completed workflow runs");
       if (failures.length) checks.push(...failures);
       else checks.push({ name: "main_ci", status: "ok", message: `${repo} main CI: ${seen.size} completed workflow(s) checked` });
     } catch (error) {
@@ -1066,12 +1071,13 @@ export function doctor(root, options = {}) {
     if (repo) repos.set(name, repo);
   }
   const repoProjects = [...repos.keys()];
+  let bindings = [];
   if (!existsSync(localFile)) {
     checks.push({ name: "local", status: "warn", message: "_meta/local.md not present (machine-local bindings optional)" });
   } else {
     privateSafe(root);
     const local = readText(localFile);
-    const bindings = readBindings(local);
+    bindings = readBindings(local);
     if (repoProjects.length === 0) {
       checks.push({ name: "local", status: "ok", message: "_meta/local.md present (no repo-backed projects)" });
     }
@@ -1140,7 +1146,7 @@ export function doctor(root, options = {}) {
         (result.stderr || result.stdout || "").trim().split(/\r?\n/, 1)[0] || "gh auth status failed";
       checks.push({ name: "gh", status: "warn", message: `gh unavailable or unauthenticated (${reason}). Run gh auth status for details.` });
     }
-    checks.push(...mainHealthChecks(root, repos.values()));
+    checks.push(...mainHealthChecks(root, repos, bindings));
   }
 
   // 5. Adapter file presence
@@ -1271,7 +1277,7 @@ export function reconcile(root, options = {}) {
   let pending = unresolvedSelection;
   let online = "incomplete";
   if (options.online) {
-    const health = mainHealthChecks(root, repos.values());
+    const health = mainHealthChecks(root, repos, bindings);
     const warnings = health.some((check) => check.status === "warn");
     if (warnings) pending = true;
     if (health.some((check) => check.status === "fail")) drift = true;

@@ -43,6 +43,7 @@ function localBindings(projects, bodyLines = []) {
       `    repository: ${item.repository}`,
       `    repository_root: ${JSON.stringify(item.repository_root)}`,
     );
+    if (item.repository_host) lines.push(`    repository_host: ${item.repository_host}`);
   }
   lines.push("---", "");
   if (bodyLines.length) lines.push(...bodyLines, "");
@@ -612,13 +613,14 @@ test("online reconcile and doctor check each repository's latest completed main 
     ]) };
   });
   syncBuiltinESMExports();
-  const checkOnline = () => {
+  const checkOnline = (expectedRepos = [wikiRepo, productRepo]) => {
     const reconciled = reconcile(root, { online: true });
     const diagnosis = doctor(root, { online: true });
-    assert.deepEqual(queried.splice(0), [wikiRepo, productRepo, wikiRepo, productRepo]);
+    assert.deepEqual(queried.splice(0), [...expectedRepos, ...expectedRepos]);
     return { reconciled, diagnosis };
   };
   try {
+    run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
     for (const remote of [`https://github.com/${wikiRepo}.git`, `git@github.com:${wikiRepo}`, `ssh://git@github.com/${wikiRepo}.git`]) {
       run("git", ["remote", "set-url", "origin", remote], root);
       const { reconciled, diagnosis } = checkOnline();
@@ -626,8 +628,45 @@ test("online reconcile and doctor check each repository's latest completed main 
       assert.equal(reconciled.drift, false, reconciled.messages.join("\n"));
       assert.equal(diagnosis.ok, true, JSON.stringify(diagnosis.checks));
     }
+    run("git", ["remote", "remove", "origin"], root);
+    const missingOrigin = checkOnline([productRepo]);
+    const originMessage = "Wiki main CI verification pending (origin remote is missing)";
+    assert.equal(missingOrigin.reconciled.online, "incomplete");
+    assert.equal(missingOrigin.reconciled.pending, true);
+    assert.ok(missingOrigin.reconciled.messages.includes(`main_ci: ${originMessage}`));
+    assert.ok(missingOrigin.diagnosis.checks.some(({ name, status, message }) =>
+      name === "main_ci" && status === "warn" && message === originMessage));
+    run("git", ["remote", "add", "origin", `https://github.com/${wikiRepo}.git`], root);
+    const assertPendingParity = () => {
+      const { reconciled, diagnosis } = checkOnline();
+      const message = "Wiki main push parity verification pending (cannot compare local main with origin/main)";
+      assert.equal(reconciled.online, "incomplete");
+      assert.equal(reconciled.pending, true);
+      assert.equal(reconciled.drift, false);
+      assert.ok(reconciled.messages.includes(`unpushed_main: ${message}`));
+      assert.equal(diagnosis.ok, true);
+      assert.deepEqual(diagnosis.checks.find(({ name }) => name === "unpushed_main"), { name: "unpushed_main", status: "warn", message });
+    };
+    assertPendingParity();
+    run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
+    run("git", ["branch", "-m", "feature"], root);
+    assertPendingParity();
+    run("git", ["branch", "-m", "main"], root);
+    for (const runs of [[], [workflow(wikiRepo, 15, "", "queued"), workflow(wikiRepo, 14, "", "in_progress")]]) {
+      unavailable = { status: 0, stdout: JSON.stringify(runs) };
+      const { reconciled, diagnosis } = checkOnline();
+      assert.equal(reconciled.online, "incomplete");
+      assert.equal(reconciled.pending, true);
+      assert.equal(reconciled.drift, false);
+      for (const repo of [wikiRepo, productRepo]) {
+        const message = `${repo} main CI verification pending (no completed workflow runs)`;
+        assert.ok(reconciled.messages.includes(`main_ci: ${message}`));
+        assert.ok(diagnosis.checks.some((check) => check.name === "main_ci" && check.status === "warn" && check.message === message));
+      }
+    }
+    unavailable = undefined;
     for (const repo of [wikiRepo, productRepo]) {
-      for (const conclusion of ["failure", "cancelled", "timed_out"]) {
+      for (const conclusion of ["failure", "cancelled", "timed_out", "startup_failure", "action_required"]) {
         broken = { repo, conclusion };
         const { reconciled, diagnosis } = checkOnline();
         assert.equal(reconciled.drift, true);
@@ -647,7 +686,6 @@ test("online reconcile and doctor check each repository's latest completed main 
       assert.ok(diagnosis.checks.some(({ status, message }) => status === "warn" && message.includes("main CI verification pending")));
     }
     unavailable = undefined;
-    run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
     run("git", ["switch", "-c", "feature"], root);
     run("git", ["commit", "--allow-empty", "-m", "feature work"], root);
     const feature = checkOnline();
@@ -665,6 +703,16 @@ test("online reconcile and doctor check each repository's latest completed main 
     assert.equal(reconcile(root).drift, false);
     assert.equal(doctor(root).ok, true);
     assert.ok(spawn.mock.calls.slice(callCount).every(({ arguments: [command] }) => command !== "gh"));
+    const host = "github.example.test";
+    run("git", ["remote", "set-url", "origin", `https://${host}/${productRepo}.git`], product);
+    writeFileSync(path.join(root, "_meta", "local.md"), localBindings([
+      { project_key: "demo", repository: productRepo, repository_root: product, repository_host: host },
+      { project_key: "second", repository: "Example/Product", repository_root: product, repository_host: host },
+    ]));
+    const custom = checkOnline([wikiRepo, `${host}/${productRepo}`]);
+    assert.ok(custom.reconciled.messages.includes(`main_ci: ${host}/${productRepo} main CI: 2 completed workflow(s) checked`));
+    assert.ok(custom.diagnosis.checks.some(({ name, status, message }) =>
+      name === "main_ci" && status === "ok" && message.startsWith(`${host}/${productRepo} main CI:`)));
   } finally {
     spawn.mock.restore();
     syncBuiltinESMExports();
