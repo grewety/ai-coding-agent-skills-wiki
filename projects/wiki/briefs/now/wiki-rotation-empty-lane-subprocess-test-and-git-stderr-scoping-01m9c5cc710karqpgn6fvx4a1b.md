@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-rotation-empty-lane-subprocess-test-and-git-stderr-scoping
 change_id: wiki-rotation-empty-lane-subprocess-test-and-git-stderr-scoping-01m9c5cc710karqpgn6fvx4a1b
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+worktree_head: 02b13178f7aa8e4bf0edef9386bdc921e1c24730
+next_action: Driver W36-C implementing empty-lane subprocess test and git stderr scoping
 track: loop-improvement
 priority: 85
 depends_on: none

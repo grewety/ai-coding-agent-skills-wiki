@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: cli-help-dash-edge-cases-and-readonly-review-json-diagnostic
 change_id: cli-help-dash-edge-cases-and-readonly-review-json-diagnostic-01m9c5cc51yqp404g0n646b0fx
-github_issue: null
-lane: next
-status: ready
+github_issue: 401
+lane: now
+status: active
+stage: implementing
+worktree_head: 952be826c71f9b8d8b0e5586bb281aa00814ff06
+next_action: Driver W36-B proposing, implementing, and running check-candidate gates
 track: loop-improvement
 priority: 88
 depends_on: none

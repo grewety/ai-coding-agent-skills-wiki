@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w35-shard-recalibration-fixture-expansion-and-csc-retry
 change_id: ci-w35-shard-recalibration-fixture-expansion-and-csc-retry-01m9c5cc33capxsnstcs6j91qr
-github_issue: null
-lane: next
-status: ready
+github_issue: 400
+lane: now
+status: active
+stage: implementing
+worktree_head: 952be826c71f9b8d8b0e5586bb281aa00814ff06
+next_action: Driver W36-A proposing, implementing, and running check-candidate gates
 track: loop-improvement
 priority: 98
 depends_on: none
