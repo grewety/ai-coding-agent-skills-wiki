@@ -20,21 +20,26 @@ function withTempDir(fn) {
   }
 }
 
+function initRotationVault(wikiRoot) {
+  mkdirSync(path.join(wikiRoot, "projects", "wiki"), { recursive: true });
+  cpSync(fileURLToPath(new URL(".", import.meta.url)), path.join(wikiRoot, "scripts"), { recursive: true });
+  writeFileSync(path.join(wikiRoot, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n");
+  writeFileSync(path.join(wikiRoot, ".gitignore"), "/_meta/local.md\n");
+  function git(...args) {
+    const result = spawnSync("git", args, { cwd: wikiRoot, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+  }
+  git("init");
+  git("add", ".");
+  git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "init");
+  return git;
+}
+
 test("rotate --dry-run defaults to all projects and accepts an explicit project", () => {
   withTempDir((dir) => {
     const wikiRoot = path.join(dir, "wiki");
     const recordsRoot = path.join(dir, "records");
-    mkdirSync(path.join(wikiRoot, "projects", "wiki"), { recursive: true });
-    cpSync(fileURLToPath(new URL(".", import.meta.url)), path.join(wikiRoot, "scripts"), { recursive: true });
-    writeFileSync(path.join(wikiRoot, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n");
-    writeFileSync(path.join(wikiRoot, ".gitignore"), "/_meta/local.md\n");
-    function git(...args) {
-      const result = spawnSync("git", args, { cwd: wikiRoot, encoding: "utf8" });
-      assert.equal(result.status, 0, result.stderr);
-    }
-    git("init");
-    git("add", ".");
-    git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "init");
+    const git = initRotationVault(wikiRoot);
     const cli = path.join(wikiRoot, "scripts", "session-rotation.mjs");
     const deadline = new Date(Date.now() + 3600_000).toISOString();
     function runRotation(...flags) {
@@ -598,22 +603,55 @@ for (const { label, fullOutput, pointerOutput, reason } of [
   });
 }
 
+test("real wave-plan rejects invalid rotation options before creating artifacts or running pane commands", () => {
+  withTempDir((dir) => {
+    const wikiRoot = path.join(dir, "wiki");
+    const recordsRoot = path.join(dir, "records");
+    const wave = "wave-invalid-rotation";
+    initRotationVault(wikiRoot);
+    const commands = [];
+    const result = executeRotation({
+      project: "wiki",
+      wave,
+      recordsRoot,
+      wikiRoot,
+      deadline: new Date(Date.now() + 3600_000).toISOString(),
+      wavesRemaining: 2,
+      autoPromote: "invalid",
+    }, (command, args, options) => {
+      commands.push(command);
+      if (command === "git" || command === process.execPath) {
+        return spawnSync(command, args, { ...options, encoding: "utf8" });
+      }
+      return { status: 1 };
+    });
+    assert.deepEqual(result, {
+      ok: false,
+      safeToRetirePredecessor: false,
+      reason: 'wave-plan --emit-rotation failed: Expected --auto-promote to be "true" or "false".',
+    });
+    assert.deepEqual(commands, ["git", process.execPath]);
+    assert.equal(existsSync(recordsRoot), false, "rotation must leave no artifact directory or partial files");
+  });
+});
+
 const failedCommandCases = [
   { command: "git status", reason: "Failed to inspect wiki Git status", fallback: "unknown error" },
   { command: "git worktree", reason: "Failed to inspect product worktrees", fallback: "unknown error" },
-  { command: "wave-plan --json", reason: "wave-plan --emit-rotation failed", stdoutFallback: true },
-  { command: "wave-plan --pointer", reason: "wave-plan --emit-rotation --pointer failed", stdoutFallback: true },
-  { command: "orca create", reason: "Failed to open new visible Orca pane", stdoutFallback: true },
-  { command: "orca split", reason: "Failed to open new visible Orca pane", stdoutFallback: true },
+  { command: "wave-plan --json", reason: "wave-plan --emit-rotation failed" },
+  { command: "wave-plan --pointer", reason: "wave-plan --emit-rotation --pointer failed" },
+  { command: "orca create", reason: "Failed to open new visible Orca pane" },
+  { command: "orca split", reason: "Failed to open new visible Orca pane" },
   { command: "herdr send-text", reason: "Failed to send launch command to Herdr pane new" },
 ];
 
-for (const { command, reason, fallback = "", stdoutFallback } of failedCommandCases) {
-  test(`${command} fails closed with Buffer or missing output`, () => {
+for (const { command, reason, fallback = "" } of failedCommandCases) {
+  test(`${command} fails closed with Buffer, empty, or missing output`, () => {
     for (const [failure, diagnostic] of [
       [{ status: 1 }, fallback],
+      [{ status: 1, stdout: "", stderr: " \r\n" }, fallback],
       [{ status: 1, stdout: Buffer.from("  stdout detail\r\n"), stderr: Buffer.from("  stderr detail\r\n") }, "stderr detail"],
-      [{ status: 1, stdout: Buffer.from("  stdout detail\r\n") }, stdoutFallback ? "stdout detail" : fallback],
+      [{ status: 1, stdout: Buffer.from("  stdout detail\r\n"), stderr: Buffer.from(" \r\n") }, "stdout detail"],
     ]) {
       withTempDir((dir) => {
         const [adapter, action] = command.split(" ");
@@ -657,7 +695,7 @@ for (const { command, reason, fallback = "", stdoutFallback } of failedCommandCa
         assert.equal(failed, true);
         assert.equal(result.ok, false);
         assert.equal(result.safeToRetirePredecessor, false);
-        assert.equal(result.reason.trimEnd(), `${reason}: ${diagnostic}`.trimEnd());
+        assert.equal(result.reason, diagnostic ? `${reason}: ${diagnostic}` : reason);
       });
     }
   });

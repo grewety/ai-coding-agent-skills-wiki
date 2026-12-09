@@ -52,6 +52,11 @@ function normalizeOutput(value) {
   return String(value ?? "").trim();
 }
 
+function formatRunnerDiagnostic(prefix, { stderr, stdout }, fallback = "") {
+  const detail = normalizeOutput(stderr) || normalizeOutput(stdout) || fallback;
+  return detail ? `${prefix}: ${detail}` : prefix;
+}
+
 function rotationFailure(reason) {
   return { ok: false, safeToRetirePredecessor: false, reason };
 }
@@ -211,7 +216,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   const env = localGitEnv();
   const st = runner("git", ["-C", dir, "--no-optional-locks", "status", "--porcelain"], { env });
   if (st.status !== 0) {
-    return `Failed to inspect ${label} Git status: ${normalizeOutput(st.stderr) || "unknown error"}`;
+    return formatRunnerDiagnostic(`Failed to inspect ${label} Git status`, st, "unknown error");
   }
   if (normalizeOutput(st.stdout) !== "") {
     return `${label} checkout is dirty; commit or clean before rotating.`;
@@ -219,7 +224,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   if (checkWorktrees) {
     const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"], { env });
     if (wt.status !== 0) {
-      return `Failed to inspect ${label} worktrees: ${normalizeOutput(wt.stderr) || "unknown error"}`;
+      return formatRunnerDiagnostic(`Failed to inspect ${label} worktrees`, wt, "unknown error");
     }
     const count = String(wt.stdout ?? "").split(/\r?\n/).filter((line) => line.startsWith("worktree ")).length;
     if (count > 1) {
@@ -385,11 +390,11 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   ];
   const fullRes = runner(process.execPath, [...wavePlanBaseArgs, "--json"], { cwd: wikiRoot });
   if (fullRes.status !== 0) {
-    return rotationFailure(`wave-plan --emit-rotation failed: ${normalizeOutput(fullRes.stderr) || normalizeOutput(fullRes.stdout)}`);
+    return rotationFailure(formatRunnerDiagnostic("wave-plan --emit-rotation failed", fullRes));
   }
   const ptrRes = runner(process.execPath, [...wavePlanBaseArgs, "--pointer"], { cwd: wikiRoot });
   if (ptrRes.status !== 0) {
-    return rotationFailure(`wave-plan --emit-rotation --pointer failed: ${normalizeOutput(ptrRes.stderr) || normalizeOutput(ptrRes.stdout)}`);
+    return rotationFailure(formatRunnerDiagnostic("wave-plan --emit-rotation --pointer failed", ptrRes));
   }
 
   let fullPayload;
@@ -438,7 +443,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       : ["terminal", "create", "--worktree", `path:${wikiRoot.replaceAll("\\", "/")}`, "--title", title, "--command", launch.commandString, "--focus", "--json"];
     const created = runner("orca", createArgs, { cwd: wikiRoot });
     if (created.status !== 0) {
-      return rotationFailure(`Failed to open new visible Orca pane: ${normalizeOutput(created.stderr) || normalizeOutput(created.stdout)}`);
+      return rotationFailure(formatRunnerDiagnostic("Failed to open new visible Orca pane", created));
     }
     try {
       const parsed = JSON.parse(String(created.stdout ?? ""));
@@ -461,10 +466,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     const splitRes = runner("herdr", ["pane", "split", "--cwd", wikiRoot], { cwd: wikiRoot });
     const splitOutput = normalizeOutput(splitRes.stdout);
     if (splitRes.status !== 0 || !splitOutput) {
-      const diagnostic = normalizeOutput(splitRes.stderr) || splitOutput;
-      return rotationFailure(diagnostic
-        ? `Failed to open new visible Herdr pane: ${diagnostic}`
-        : "Failed to open new visible Herdr pane");
+      return rotationFailure(formatRunnerDiagnostic("Failed to open new visible Herdr pane", splitRes));
     }
     newHandle = splitOutput.split(/\s+/)[0];
     const sendRes = runner("herdr", ["pane", "send-text", newHandle, launch.commandString], { cwd: wikiRoot });
@@ -473,7 +475,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
         ok: false,
         newHandle,
         safeToRetirePredecessor: false,
-        reason: `Failed to send launch command to Herdr pane ${newHandle}: ${normalizeOutput(sendRes.stderr)}`,
+        reason: formatRunnerDiagnostic(`Failed to send launch command to Herdr pane ${newHandle}`, sendRes),
       };
     }
     runner("herdr", ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot });
