@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-rotation-bounded-blocked-details-and-empty-mode-guard
 change_id: wiki-rotation-bounded-blocked-details-and-empty-mode-guard-01m9c95rvdb5ef4sn7gwgkbxm7
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W38-C implementing bounded blocked-lane details and empty-mode guard
 track: loop-improvement
 priority: 84
 depends_on: none

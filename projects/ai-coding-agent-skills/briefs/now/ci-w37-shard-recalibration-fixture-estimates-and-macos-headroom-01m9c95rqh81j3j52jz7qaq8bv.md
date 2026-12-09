@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w37-shard-recalibration-fixture-estimates-and-macos-headroom
 change_id: ci-w37-shard-recalibration-fixture-estimates-and-macos-headroom-01m9c95rqh81j3j52jz7qaq8bv
-github_issue: null
-lane: next
-status: ready
+github_issue: 410
+lane: now
+status: active
+stage: implementing
+worktree_head: dc6a1e9c139123fac2fa5642bb2cb906340271e2
+next_action: Driver W38-A implementing Wave 37 shard recalibration and fixture estimates
 track: loop-improvement
 priority: 98
 depends_on: none

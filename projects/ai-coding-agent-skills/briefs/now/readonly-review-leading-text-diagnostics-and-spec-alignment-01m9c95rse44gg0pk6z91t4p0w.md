@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-leading-text-diagnostics-and-spec-alignment
 change_id: readonly-review-leading-text-diagnostics-and-spec-alignment-01m9c95rse44gg0pk6z91t4p0w
-github_issue: null
-lane: next
-status: ready
+github_issue: 411
+lane: now
+status: active
+stage: implementing
+worktree_head: dc6a1e9c139123fac2fa5642bb2cb906340271e2
+next_action: Driver W38-B implementing leading-text diagnostics and OpenSpec alignment
 track: loop-improvement
 priority: 86
 depends_on: none
