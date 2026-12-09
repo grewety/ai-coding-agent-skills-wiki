@@ -1917,7 +1917,7 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
 
 test("wiki.mjs wave-close supports dry-run, real closeout with 7-question retrospective, and backwards compatibility", () => {
   const root = vault();
-  const evidenceRoot = mkdtempSync(path.join(tmpdir(), "wiki-wave-close-"));
+  const evidenceRoot = mkdtempSync(path.join(canonicalTmp(), "wiki-wave-close-"));
   const created = spawnSync(
     process.execPath,
     [wiki, "brief-new", "--root", root, "--project", "demo", "--slug", "close-me", "--title", "Close Me", "--lane", "now"],
@@ -2111,7 +2111,7 @@ test("wiki-check validates depends_on, duplicate title prefix, and priority; wav
   assert.ok(rules.includes("fail:broken-depends-on"), `missing broken-depends-on in ${rules}`);
   assert.ok(rules.includes("warn:shipped-depends-on"), `missing shipped-depends-on in ${rules}`);
 
-  const repo = mkdtempSync(path.join(tmpdir(), "wiki-headroom-repo-"));
+  const repo = mkdtempSync(path.join(canonicalTmp(), "wiki-headroom-repo-"));
   run("git", ["init", "-b", "main"], repo);
   run("git", ["config", "user.name", "Test"], repo);
   run("git", ["config", "user.email", "test@example.com"], repo);
