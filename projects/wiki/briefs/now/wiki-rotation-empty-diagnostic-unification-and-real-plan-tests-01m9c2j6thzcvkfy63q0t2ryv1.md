@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-rotation-empty-diagnostic-unification-and-real-plan-tests
 change_id: wiki-rotation-empty-diagnostic-unification-and-real-plan-tests-01m9c2j6thzcvkfy63q0t2ryv1
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver implementing unified formatDiagnostic helper and real wiki.mjs wave-plan fail-closed non-artifact test
 track: loop-improvement
 priority: 85
 depends_on: none
