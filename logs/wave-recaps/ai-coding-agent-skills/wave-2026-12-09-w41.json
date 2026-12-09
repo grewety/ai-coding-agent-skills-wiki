@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w41",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w41-verification.json",
+    "sha256": "513f98b0b226adaf022a3f8e6d74e28dc48653be88205e09dec22b3a21408c62"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w41-friction.json",
+      "sha256": "135e6e9065444fba3416ee76db062017680920e2a5ef8357e4c05b8cf588e271"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 41 shipped 3 cross-project parallel deliverables (W41-C wiki c00cbb5 + wiki-check 48253559723, W41-B PR #427 at d451b40 13/13 green, W41-A PR #428 at 44308b9 13/13 green), combined OpenSpec archive PR #429 (5354c51, 33s focused CI, 0-finding Claude closure in 38s), 4-profile local sync, Verify skills (48254990413, 34s), Publish skills (48254990397, build 4m02s, deploy 9s), and 181/181 live GitHub Pages byte parity in ~35m total wall time (07:17Z-07:52Z) with 0 CI failures and 0 flakes. Measured speed wins in PR #428 (run 48253465215, w41-pr428-timings.json) and W41-C (0322832): peak Windows dropped 4m49s -> 4m17s (-32s, isolating protected-finish.test.mjs 220.5s -> 90.9s), peak macOS dropped 4m41s -> 3m45s (-56s), Ubuntu dropped 2m57s -> 2m40s (-17s), and wiki.test.mjs online reconcile test dropped 32.5s -> 17.0s (-48%, wiki-check Ubuntu 26s, macOS 34s, Windows 1m44s). Next slowest bottlenecks revealed by w41-pr428-timings.json: item55-pr-fix-lineage-goal-first.test.mjs (156.0s Win32, #1 remaining tail), delivery-operations-briefs.test.mjs (119.1s Win32, underestimated fixture durations), windows-latest (8/8) 4m17s vs (1/8) 2m26s, and macos-latest (1/4) 3m45s vs (4/4) 1m42s. All are directly targeted in Wave 42.",
+    "preventable_roundtrips": "0 CI failures, 0 flakes, and 0 review retries across the entire wave (4/4 Claude Opus 5.5 R1 approvals: W41-B 1m05s, W41-A 1m25s, W41-C 47s, Archive PR #429 38s with 0 findings). Holding W41-A push until PR #427 merged saved a full 13-runner CI run with a 0-conflict rebase, and using --copy-node-modules on all 3 product worktrees (W41-A, W41-B, archive-wave-41) retired cleanly with zero junction hazards. All 9 actionable R1 low advisories (3 on W41-A, 3 on W41-B, 3 on W41-C) are folded directly into the 3 disjoint Wave 42 briefs.",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 40 Supervisor pane term_a37b569e on startup, closed all 3 Driver panes immediately upon Claude R1 approval, parsed structured TEST_SHARD_TIMINGS_MS JSON directly from PR #428 logs into off-git w41-pr428-timings.json, and stayed well below context limits (382 KB / 216 transcript lines before closeout, 0 compactions). Ready to rotate cleanly to a fresh 0%-context visible Orca pane for Wave 42 (waves_remaining: 1).",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction wipes (--copy-node-modules and newly merged W41-B copy-mode primary witness verification worked end-to-end across all 3 product worktrees). Minor CLI lookup note: verify-pages-parity.mjs takes positional <ABSOLUTE_DIRECTORY> <BASE_URL> (no --dist/--dir flag) and gh run view --job <id> --log avoids gh api terminal-escape refusal.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 5354c51. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 26,255 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 18,764 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, 4 Claude Opus 5.5 R1 approvals, 0 CI flakes/retries, 0 Aikido threads, 0-conflict rebase, 33s archive CI, 4-profile sync, Publish skills 4m02s + 9s deploy, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 42 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (verified via overlap-check, wiki-check --strict, and wave-plan --readiness-lint with 0 headroomAlerts): (1) ai-coding-agent-skills priority 98 (ci-w41-shard-recalibration-and-lineage-fixture-sharding: fixture-shard item55-pr-fix-lineage-goal-first.test.mjs 156.0s Win32 tail, re-measure delivery-operations-briefs durations closing W41-A Low #1, recalibrate all 75 win32 + 75 darwin weights from measured PR #428 run 48253465215 timings, and harden cohort assertions closing W41-A Low #2/#3); (2) wiki priority 96 (wiki-host-validation-parity-and-test-cache-scoping: unify scaffold.mjs validHost with wiki.mjs/wiki-overlap.mjs closing W41-C Low #1, tighten Git-read cache scoping in wiki.test.mjs closing W41-C Low #2, and support/test enterprise HTTPS userinfo/:443 remotes closing W41-C Low #3); (3) ai-coding-agent-skills priority 90 (worktree-copy-normative-spec-and-cleanup-failure-coverage, 100% file/spec disjoint: restore normative SHALL dangling/escaping source-link wording in worktree-readonly-review closing W41-B Low #1, add staging cleanup-failure regression test closing W41-B Low #2, and directly verify linked-worktree target survival during copied node_modules retirement closing W41-B Low #3)."
+  }
+}

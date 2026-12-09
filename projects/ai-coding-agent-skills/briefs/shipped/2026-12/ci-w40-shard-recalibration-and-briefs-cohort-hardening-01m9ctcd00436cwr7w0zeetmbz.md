@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: ci-w40-shard-recalibration-and-briefs-cohort-hardening
 change_id: ci-w40-shard-recalibration-and-briefs-cohort-hardening-01m9ctcd00436cwr7w0zeetmbz
 github_issue: 425
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 track: loop-improvement
 priority: 96
@@ -15,6 +15,11 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shar
 scope_specs: native-test-scheduling
 next_action: Driver implementing Wave 40 shard recalibration, forged-event coverage, and explicit cohort specs (#425)
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 44308b94487026bdd513f8da7881b455e396ee41
+receipt_sha256: none
+prs: "428, 429"
+summary: "Recalibrated all 75 win32/darwin weights from measured PR #423 timings (peak Windows 4m49s -> 4m17s, peak macOS 4m41s -> 3m45s, Ubuntu 2m57s -> 2m40s), restored post-expiry/history forged-event coverage in delivery-operations-briefs, and explicitly named Windows/macOS heavy cohorts."
 ---
 
 # Change Brief: CI Wave 40 Shard Recalibration and Briefs Cohort Hardening
