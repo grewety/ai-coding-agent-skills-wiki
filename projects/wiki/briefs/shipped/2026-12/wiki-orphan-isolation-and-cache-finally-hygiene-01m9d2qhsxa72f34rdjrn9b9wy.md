@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-orphan-isolation-and-cache-finally-hygiene
 change_id: wiki-orphan-isolation-and-cache-finally-hygiene-01m9d2qhsxa72f34rdjrn9b9wy
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 prs: none
 next_action: Implement test isolation and cache finally hygiene in worktree, verify dual-CWD and wiki-check, then Claude review
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: ed5513ac5c8ee5c1d3795e2f620bce01f476a7b0
+receipt_sha256: none
+summary: "Closed all four Wave 43-C R1 advisories in scripts/wiki.test.mjs: per-branch isolated orphan exit-1 proof, try/finally primary error preservation, gh-cluster-scoped productReads cache with env/fingerprint guards, and -C <product> worktree list skip assertion (60.06s total / 12.86s online, dual-CWD pass, Claude Opus 5.5 R1 approved)."
 ---
 
 # Change Brief: Wiki Orphan Isolation and Cache Finally Hygiene
