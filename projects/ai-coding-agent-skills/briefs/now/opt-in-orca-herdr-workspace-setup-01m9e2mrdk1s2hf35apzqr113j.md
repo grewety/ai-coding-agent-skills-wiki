@@ -4,13 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: opt-in-orca-herdr-workspace-setup
 change_id: opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 469
+lane: now
+status: in-progress
+stage: implementing
 prs: []
-worktree_head: null
-next_action: Ready for Wave 51 dispatch (Brief 1 shipped in PR #467/#468)
+worktree_head: 56b1dcfa2583b9c66fcd8a733edd59b1884e1403
+next_action: Codex Driver R1 implementing Wave 51 (Issue #469)
 priority: 80
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/references/workspace-multiplexer-onboarding.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, docs/getting-started.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
@@ -89,6 +89,6 @@ Orca.dev and Herdr.dev are first-class supported workspace/multiplexer hosts in 
 
 ## Done Looks Like
 
-- `node scripts/wiki.mjs env-probe --root <vault> --json` (and `--report`) cleanly detects Orca repo registration/worktree visibility, POSIX `herdr` vs. Windows `hc` status and missing integrations, and target-repo toolchain hints when available—and degrades cleanly with zero failures when Orca/Herdr are absent or stopped.
+- `delivery-wiki env-probe --root <vault> --json` (and `env-probe --report` via a scaffolded vault's `wiki.mjs`) cleanly detects Orca repo registration/worktree visibility, POSIX `herdr` vs. Windows `hc` status and missing integrations, and target-repo toolchain hints when available—and degrades cleanly with zero failures when Orca/Herdr are absent or stopped.
 - `references/workspace-multiplexer-onboarding.md` (linked from `SKILL.md` and `references/local-environment-onboarding.md`) enables an AI agent to walk the operator through opt-in Orca & Herdr setup, establish clear wiki primary-checkout vs. product-repo worktree ownership (`orca-managed` vs. `external-adr005`), propose idempotent worktree setup hooks with per-repo confirmation, and record the choices cleanly in `_meta/local.md`.
 - The Configuration Overview Report displays the completed **Workspace & Multiplexer Setup** summary alongside Brief 1's sections, and all synchronized packaging, build, and test gates pass (`npm test`, `npm run build`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`, `check-candidate.mjs`).
