@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-empty-briefs-reconcile-test-and-dangling-link-doc
 change_id: wiki-empty-briefs-reconcile-test-and-dangling-link-doc-01m9ddd7v8fms4qbpntyg2p5rk
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W48-B implementing order-independent empty-briefs reconcile test and normalizeNativePath dangling-link clarification
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 10af3b07
+receipt_sha256: none
+summary: "Added order-independent empty-briefs reconcile drift regression test and clarified normalizeNativePath dangling-link boundary (50.1s wall / 9.9s online, 82/82 dual-CWD, Claude Opus 5.5 R1 approved)"
 ---
 
 # Change Brief: Wiki Empty-Briefs Reconcile Regression Test and Dangling-Link Clarification
