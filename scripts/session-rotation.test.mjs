@@ -11,6 +11,14 @@ import {
   executeRotation,
 } from "./session-rotation.mjs";
 
+const rotationPlan = JSON.stringify({
+  handover: {
+    schema_version: 1,
+    recommendation: { mode: "sequential", briefs: [{ project: "wiki", changeId: "rotation-ready-0123456789abcdefghjkmnpqrs" }] },
+  },
+  rotation_prompt: "Act as Zero-Touch Wave-Train Supervisor.",
+});
+
 function withTempDir(fn) {
   const dir = mkdtempSync(path.join(realpathSync.native(os.tmpdir()), "session-rotation-test-"));
   try {
@@ -40,6 +48,16 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
     const wikiRoot = path.join(dir, "wiki");
     const recordsRoot = path.join(dir, "records");
     const git = initRotationVault(wikiRoot);
+    const nextLane = path.join(wikiRoot, "projects", "wiki", "briefs", "next");
+    const changeId = "rotation-ready-0123456789abcdefghjkmnpqrs";
+    mkdirSync(nextLane, { recursive: true });
+    writeFileSync(path.join(nextLane, `${changeId}.md`), [
+      "---", "title: Rotation Ready", "type: brief", "project: wiki", "slug: rotation-ready",
+      `change_id: ${changeId}`, "lane: next", "status: brief", "depends_on: none",
+      "scope_paths: scripts/wiki.mjs", "scope_specs: none", "---", "",
+    ].join("\n"));
+    git("add", "projects/wiki/briefs/next");
+    git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "add eligible brief");
     const cli = path.join(wikiRoot, "scripts", "session-rotation.mjs");
     const deadline = new Date(Date.now() + 3600_000).toISOString();
     function runRotation(...flags) {
@@ -220,7 +238,7 @@ test("executeRotation verifies live turn startup in a new visible Orca pane", ()
       if (args.includes("wave-plan") && args.includes("--json")) {
         return {
           status: 0,
-          stdout: JSON.stringify({ handover: { schema_version: 1 }, rotation_prompt: "Act as Zero-Touch Wave-Train Supervisor." }),
+          stdout: rotationPlan,
           stderr: "",
         };
       }
@@ -276,7 +294,7 @@ test("executeRotation halts cleanly when kill-switch pause file is present and s
     const mockRunner = (cmd, args) => {
       if (cmd === "git") return { status: 0, stdout: "", stderr: "" };
       if (args.includes("--json")) {
-        return { status: 0, stdout: JSON.stringify({ handover: {}, rotation_prompt: "prompt" }), stderr: "" };
+        return { status: 0, stdout: rotationPlan, stderr: "" };
       }
       return { status: 0, stdout: "Supervise wiki pointer", stderr: "" };
     };
@@ -310,7 +328,7 @@ test("executeRotation polls until startup verifies or times out, and closes stal
     const makeRunner = (activeAt) => (cmd, args, options) => {
       if (cmd === "git") return { status: 0, stdout: "", stderr: "" };
       if (args.includes("wave-plan") && args.includes("--json")) {
-        return { status: 0, stdout: JSON.stringify({ handover: { schema_version: 1 }, rotation_prompt: "prompt" }), stderr: "" };
+        return { status: 0, stdout: rotationPlan, stderr: "" };
       }
       if (args.includes("wave-plan") && args.includes("--pointer")) {
         return { status: 0, stdout: "Supervise wiki from rotation-prompt.md", stderr: "" };
@@ -392,7 +410,7 @@ function runStartupPolls(adapter, readPane, splitResult = { status: 0, stdout: "
       if (command === process.execPath && args.includes("wave-plan")) {
         const stdout = args.includes("--pointer")
           ? "Supervise wiki from rotation-prompt.md"
-          : JSON.stringify({ handover: {}, rotation_prompt: "prompt" });
+          : rotationPlan;
         return { status: 0, stdout, stderr: "" };
       }
       assert.equal(command, adapter);
@@ -563,9 +581,10 @@ for (const { label, fullOutput, pointerOutput, reason } of [
   { label: "invalid JSON", fullOutput: "{", reason: "wave-plan --emit-rotation returned invalid JSON." },
   { label: "an array", fullOutput: "[]", reason: "wave-plan --emit-rotation returned an invalid payload." },
   { label: "null", fullOutput: "null", reason: "wave-plan --emit-rotation returned an invalid payload." },
+  { label: "an incomplete object", fullOutput: "{}", reason: "wave-plan --emit-rotation returned an invalid payload." },
   {
     label: "an empty pointer",
-    fullOutput: JSON.stringify({ handover: {}, rotation_prompt: "prompt" }),
+    fullOutput: rotationPlan,
     pointerOutput: " \r\n\t",
     reason: "wave-plan --emit-rotation --pointer returned an empty pointer.",
   },
@@ -603,41 +622,51 @@ for (const { label, fullOutput, pointerOutput, reason } of [
   });
 }
 
-test("real wave-plan rejects invalid rotation options before creating artifacts or running pane commands", () => {
-  withTempDir((dir) => {
-    const wikiRoot = path.join(dir, "wiki");
-    const recordsRoot = path.join(dir, "records");
-    const wave = "wave-invalid-rotation";
-    initRotationVault(wikiRoot);
-    const commands = [];
-    const result = executeRotation({
-      project: "wiki",
-      wave,
-      recordsRoot,
-      wikiRoot,
-      deadline: new Date(Date.now() + 3600_000).toISOString(),
-      wavesRemaining: 2,
-      autoPromote: "invalid",
-    }, (command, args, options) => {
-      commands.push(command);
-      if (command === "git" || command === process.execPath) {
-        return spawnSync(command, args, { ...options, encoding: "utf8" });
-      }
-      return { status: 1 };
+for (const { label, options, reason } of [
+  {
+    label: "invalid rotation options",
+    options: { autoPromote: "invalid" },
+    reason: 'wave-plan --emit-rotation failed: Expected --auto-promote to be "true" or "false".',
+  },
+  {
+    label: "an empty next lane",
+    options: {},
+    reason: "wave-plan --emit-rotation found no eligible briefs in next/.",
+  },
+]) {
+  test(`real wave-plan rejects ${label} before creating artifacts or running pane commands`, () => {
+    withTempDir((dir) => {
+      const wikiRoot = path.join(dir, "wiki");
+      const recordsRoot = path.join(dir, "records");
+      const wave = "wave-invalid-rotation";
+      initRotationVault(wikiRoot);
+      mkdirSync(path.join(wikiRoot, "projects", "wiki", "briefs", "next"), { recursive: true });
+      const commands = [];
+      const result = executeRotation({
+        project: "wiki",
+        wave,
+        recordsRoot,
+        wikiRoot,
+        deadline: new Date(Date.now() + 3600_000).toISOString(),
+        wavesRemaining: 2,
+        ...options,
+      }, (command, args, runnerOptions) => {
+        commands.push(command);
+        if (command === "git" || command === process.execPath) {
+          return spawnSync(command, args, { ...runnerOptions, encoding: "utf8" });
+        }
+        return { status: 1 };
+      });
+      assert.deepEqual(result, { ok: false, safeToRetirePredecessor: false, reason });
+      assert.deepEqual(commands, ["git", process.execPath]);
+      assert.equal(existsSync(recordsRoot), false, "rotation must leave no artifact directory or partial files");
     });
-    assert.deepEqual(result, {
-      ok: false,
-      safeToRetirePredecessor: false,
-      reason: 'wave-plan --emit-rotation failed: Expected --auto-promote to be "true" or "false".',
-    });
-    assert.deepEqual(commands, ["git", process.execPath]);
-    assert.equal(existsSync(recordsRoot), false, "rotation must leave no artifact directory or partial files");
   });
-});
+}
 
 const failedCommandCases = [
-  { command: "git status", reason: "Failed to inspect wiki Git status", fallback: "unknown error" },
-  { command: "git worktree", reason: "Failed to inspect product worktrees", fallback: "unknown error" },
+  { command: "git status", reason: "Failed to inspect wiki Git status", fallback: "unknown error", fallbackToStdout: false },
+  { command: "git worktree", reason: "Failed to inspect product worktrees", fallback: "unknown error", fallbackToStdout: false },
   { command: "wave-plan --json", reason: "wave-plan --emit-rotation failed" },
   { command: "wave-plan --pointer", reason: "wave-plan --emit-rotation --pointer failed" },
   { command: "orca create", reason: "Failed to open new visible Orca pane" },
@@ -645,13 +674,16 @@ const failedCommandCases = [
   { command: "herdr send-text", reason: "Failed to send launch command to Herdr pane new" },
 ];
 
-for (const { command, reason, fallback = "" } of failedCommandCases) {
+for (const { command, reason, fallback = "", fallbackToStdout = true } of failedCommandCases) {
   test(`${command} fails closed with Buffer, empty, or missing output`, () => {
+    const stdout = Buffer.from("  stdout detail\r\n");
+    const stdoutDiagnostic = fallbackToStdout ? "stdout detail" : fallback;
     for (const [failure, diagnostic] of [
       [{ status: 1 }, fallback],
       [{ status: 1, stdout: "", stderr: " \r\n" }, fallback],
-      [{ status: 1, stdout: Buffer.from("  stdout detail\r\n"), stderr: Buffer.from("  stderr detail\r\n") }, "stderr detail"],
-      [{ status: 1, stdout: Buffer.from("  stdout detail\r\n"), stderr: Buffer.from(" \r\n") }, "stdout detail"],
+      [{ status: 1, stdout, stderr: Buffer.from("  stderr detail\r\n") }, "stderr detail"],
+      [{ status: 1, stdout, stderr: Buffer.alloc(0) }, stdoutDiagnostic],
+      [{ status: 1, stdout }, stdoutDiagnostic],
     ]) {
       withTempDir((dir) => {
         const [adapter, action] = command.split(" ");
@@ -661,7 +693,7 @@ for (const { command, reason, fallback = "" } of failedCommandCases) {
           ["git status", { status: 0 }],
           ["git status", { status: 0, stdout: Buffer.alloc(0) }],
           ["git worktree", { status: 0, stdout: Buffer.from("worktree /repo\r\n") }],
-          ["wave-plan --json", { status: 0, stdout: Buffer.from(JSON.stringify({ handover: {}, rotation_prompt: "prompt" })) }],
+          ["wave-plan --json", { status: 0, stdout: Buffer.from(rotationPlan) }],
           ["wave-plan --pointer", { status: 0, stdout: Buffer.from("  Supervise wiki from rotation-prompt.md\n") }],
           ...(paneAdapter === "herdr"
             ? [["herdr split", { status: 0, stdout: Buffer.from("  new\r\n") }], ["herdr send-text"]]

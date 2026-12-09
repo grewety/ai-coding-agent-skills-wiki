@@ -52,8 +52,8 @@ function normalizeOutput(value) {
   return String(value ?? "").trim();
 }
 
-function formatRunnerDiagnostic(prefix, { stderr, stdout }, fallback = "") {
-  const detail = normalizeOutput(stderr) || normalizeOutput(stdout) || fallback;
+function formatRunnerDiagnostic(prefix, { stderr, stdout }, { fallback = "", fallbackToStdout = true } = {}) {
+  const detail = normalizeOutput(stderr) || (fallbackToStdout ? normalizeOutput(stdout) : "") || fallback;
   return detail ? `${prefix}: ${detail}` : prefix;
 }
 
@@ -216,7 +216,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   const env = localGitEnv();
   const st = runner("git", ["-C", dir, "--no-optional-locks", "status", "--porcelain"], { env });
   if (st.status !== 0) {
-    return formatRunnerDiagnostic(`Failed to inspect ${label} Git status`, st, "unknown error");
+    return formatRunnerDiagnostic(`Failed to inspect ${label} Git status`, st, { fallback: "unknown error", fallbackToStdout: false });
   }
   if (normalizeOutput(st.stdout) !== "") {
     return `${label} checkout is dirty; commit or clean before rotating.`;
@@ -224,7 +224,7 @@ function checkCleanGitRepo(dir, label, runner, { checkWorktrees = false } = {}) 
   if (checkWorktrees) {
     const wt = runner("git", ["-C", dir, "worktree", "list", "--porcelain"], { env });
     if (wt.status !== 0) {
-      return formatRunnerDiagnostic(`Failed to inspect ${label} worktrees`, wt, "unknown error");
+      return formatRunnerDiagnostic(`Failed to inspect ${label} worktrees`, wt, { fallback: "unknown error", fallbackToStdout: false });
     }
     const count = String(wt.stdout ?? "").split(/\r?\n/).filter((line) => line.startsWith("worktree ")).length;
     if (count > 1) {
@@ -392,19 +392,26 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   if (fullRes.status !== 0) {
     return rotationFailure(formatRunnerDiagnostic("wave-plan --emit-rotation failed", fullRes));
   }
-  const ptrRes = runner(process.execPath, [...wavePlanBaseArgs, "--pointer"], { cwd: wikiRoot });
-  if (ptrRes.status !== 0) {
-    return rotationFailure(formatRunnerDiagnostic("wave-plan --emit-rotation --pointer failed", ptrRes));
-  }
-
   let fullPayload;
   try {
     fullPayload = JSON.parse(String(fullRes.stdout ?? ""));
   } catch {
     return rotationFailure("wave-plan --emit-rotation returned invalid JSON.");
   }
-  if (!fullPayload || typeof fullPayload !== "object" || Array.isArray(fullPayload)) {
+  const recommendation = fullPayload?.handover?.recommendation;
+  if (!Array.isArray(recommendation?.briefs) || typeof fullPayload.rotation_prompt !== "string" || !fullPayload.rotation_prompt.trim()) {
     return rotationFailure("wave-plan --emit-rotation returned an invalid payload.");
+  }
+  if (recommendation.mode === "empty" && recommendation.briefs.length === 0) {
+    return rotationFailure("wave-plan --emit-rotation found no eligible briefs in next/.");
+  }
+  if (!["sequential", "parallel"].includes(recommendation.mode) || recommendation.briefs.length === 0) {
+    return rotationFailure("wave-plan --emit-rotation returned an invalid payload.");
+  }
+
+  const ptrRes = runner(process.execPath, [...wavePlanBaseArgs, "--pointer"], { cwd: wikiRoot });
+  if (ptrRes.status !== 0) {
+    return rotationFailure(formatRunnerDiagnostic("wave-plan --emit-rotation --pointer failed", ptrRes));
   }
   const pointer = normalizeOutput(ptrRes.stdout);
   if (!pointer) return rotationFailure("wave-plan --emit-rotation --pointer returned an empty pointer.");
