@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-rotation-empty-lane-subprocess-test-and-git-stderr-scoping
 change_id: wiki-rotation-empty-lane-subprocess-test-and-git-stderr-scoping-01m9c5cc710karqpgn6fvx4a1b
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 02b13178f7aa8e4bf0edef9386bdc921e1c24730
 next_action: Driver W36-C implementing empty-lane subprocess test and git stderr scoping
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 5d9e7628b10f8c5b1e531e39d17cf4c061eae234
+receipt_sha256: none
+summary: Added real-subprocess wave-plan empty-next-lane fail-closed coverage (with strict empty-lane rejection) and stderr-only git failure diagnostic scoping in session-rotation.mjs (Claude Opus 5.5 R1 approved).
 ---
 
 # Change Brief: Session-Rotation Empty-Lane Subprocess Test and Git Stderr Scoping
