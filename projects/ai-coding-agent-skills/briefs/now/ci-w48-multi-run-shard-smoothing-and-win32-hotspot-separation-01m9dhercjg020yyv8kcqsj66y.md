@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: ci-w48-multi-run-shard-smoothing-and-win32-hotspot-separation
 change_id: ci-w48-multi-run-shard-smoothing-and-win32-hotspot-separation-01m9dhercjg020yyv8kcqsj66y
 github_issue: 463
+prs: "#464"
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 2b77c599
-next_action: "Codex Driver implementing Wave 49-A"
+stage: pr-checks
+worktree_head: cf7f20dc
+next_action: "Monitoring PR #464 CI and Aikido checks"
 track: loop-improvement
 priority: 99
 depends_on: none
