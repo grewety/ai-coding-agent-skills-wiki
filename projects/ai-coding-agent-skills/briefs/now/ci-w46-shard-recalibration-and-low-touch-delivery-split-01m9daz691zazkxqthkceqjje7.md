@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w46-shard-recalibration-and-low-touch-delivery-split
 change_id: ci-w46-shard-recalibration-and-low-touch-delivery-split-01m9daz691zazkxqthkceqjje7
-github_issue: null
-lane: next
-status: ready
+github_issue: 455
+lane: now
+status: active
+stage: implementing
+worktree_head: 4f7286c8a73be01dd4f8b82ae9ed5f210ccec61a
+next_action: "Driver implementing W47-A (#455)"
 track: loop-improvement
 priority: 98
 depends_on: none

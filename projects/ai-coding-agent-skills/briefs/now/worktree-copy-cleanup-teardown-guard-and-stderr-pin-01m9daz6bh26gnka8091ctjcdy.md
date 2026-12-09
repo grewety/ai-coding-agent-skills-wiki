@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-copy-cleanup-teardown-guard-and-stderr-pin
 change_id: worktree-copy-cleanup-teardown-guard-and-stderr-pin-01m9daz6bh26gnka8091ctjcdy
-github_issue: null
-lane: next
-status: ready
+github_issue: 456
+lane: now
+status: active
+stage: implementing
+worktree_head: 4f7286c8a73be01dd4f8b82ae9ed5f210ccec61a
+next_action: "Driver implementing W47-B (#456)"
 track: loop-improvement
 priority: 90
 depends_on: none

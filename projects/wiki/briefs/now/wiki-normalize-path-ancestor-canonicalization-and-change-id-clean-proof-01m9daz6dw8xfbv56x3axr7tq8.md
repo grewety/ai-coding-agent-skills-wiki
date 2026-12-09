@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-normalize-path-ancestor-canonicalization-and-change-id-clean-proof
 change_id: wiki-normalize-path-ancestor-canonicalization-and-change-id-clean-proof-01m9daz6dw8xfbv56x3axr7tq8
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+worktree_head: cdf8a81b744e7fb477c262399b06c5bd6b348ef0
+next_action: "Driver implementing W47-C"
 track: loop-improvement
 priority: 94
 depends_on: none
