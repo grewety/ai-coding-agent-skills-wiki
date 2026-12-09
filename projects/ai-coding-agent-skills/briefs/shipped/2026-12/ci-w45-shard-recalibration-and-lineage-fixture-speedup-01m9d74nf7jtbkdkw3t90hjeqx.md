@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-w45-shard-recalibration-and-lineage-fixture-speedup
 change_id: ci-w45-shard-recalibration-and-lineage-fixture-speedup-01m9d74nf7jtbkdkw3t90hjeqx
 github_issue: 450
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: [453]
+prs: "453, 454"
 worktree_head: d543d4e4cfe3e79e760c55b784b2ea3157eef059
 next_action: "Watching PR #453 CI checks"
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/item55-pr-fix-lineage-fixture.mjs, tests/item55-pr-fix-lineage-task-guided.test.mjs, tests/item55-pr-fix-lineage-goal-first.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: b90dd90bc011f6dbdce906d4a8aadb88652de50f
+receipt_sha256: none
+summary: "Wave 46 shipped W46-C wiki normalizeNativePath ENOENT guard & clean-flag proof (0b362c9, 80/80 dual-CWD tests, 31s Claude R1), W46-B worktree regular-file rejection & teardown (PR #452 at bc3e89e, 13/13 green after 1 empty-steps macOS runner outage rerun, 40s Claude R1), W46-A Wave 45 shard recalibration & lineage fixture speedup (PR #453 at b90dd90, 13/13 green in 5m08s 0 flakes, Windows peak 4m21s->3m55s -26s, macOS peak 4m57s->4m37s -20s, lineage-task-guided 155.6s->117.1s Win32 -38.5s, 1m52s Claude R1), combined archive PR #454 (4f7286c, 23s CI, 0-finding 34s Claude closure), 4-profile sync, Verify skills (48296591447), Publish skills (48296591534, build 3m47s + deploy 10s), and 181/181 live Pages parity."
 ---
 
 # Change Brief: CI Wave 45 Shard Recalibration and Lineage Fixture Speedup

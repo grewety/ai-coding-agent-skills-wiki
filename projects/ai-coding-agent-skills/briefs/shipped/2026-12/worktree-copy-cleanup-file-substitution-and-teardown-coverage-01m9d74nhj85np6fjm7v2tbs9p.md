@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: worktree-copy-cleanup-file-substitution-and-teardown-coverage
 change_id: worktree-copy-cleanup-file-substitution-and-teardown-coverage-01m9d74nhj85np6fjm7v2tbs9p
 github_issue: 451
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged-pending-archive
-prs: [452]
+prs: "452, 454"
 worktree_head: null
 next_action: "Merged PR #452 at bc3e89e; awaiting combined Wave 46 archive"
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: bc3e89e754bdcf82adac566fe1dfdbad42839cf6
+receipt_sha256: none
+summary: "Added regular-file substitution fail-closed regression coverage and explicit displaced-copy teardown in tests/worktree-lifecycle.test.mjs with matching worktree-readonly-review scenario (PR #452 at bc3e89e, archive PR #454 at 4f7286c, 40s Claude R1 approve)."
 ---
 
 # Change Brief: Worktree Copy Cleanup File Substitution and Teardown Coverage

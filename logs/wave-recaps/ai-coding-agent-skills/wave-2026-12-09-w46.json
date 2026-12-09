@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w46",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w46-verification.json",
+    "sha256": "2db196582c99dba9b851cb11b3c14ccdcbf974840eb1d9c4a2e1e0fdeb4a6ee7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w46-friction.json",
+      "sha256": "a471d8fce5ea22657a16c99a94c63df71d569f874ff73259fe149dd3bc7dd778"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 46 shipped 3 cross-project parallel deliverables (W46-C wiki 0b362c9 + ship 4da12a2, W46-B PR #452 at bc3e89e 13/13 green after 1 verified steps:[] macOS runner acquisition outage rerun, W46-A PR #453 at b90dd90 13/13 green in 5m08s with 0 flakes), combined OpenSpec archive PR #454 (4f7286c, 23s focused CI, 0-finding 34s Claude closure), 4-profile local sync, Verify skills main run (48296591447, 25s), Publish skills main run (48296591534, build 3m47s + deploy 10s), and 181/181 live GitHub Pages byte parity in ~63m total wall time (11:00Z-12:03Z). Measured wins in PR #453 (run 48295065248, w46-pr453-timings.json): Windows peak CI shard dropped 4m21s -> 3m55s (-26s, all 8 Windows shards under 4m!), macOS peak dropped 4m57s -> 4m37s (-20s), Ubuntu dropped 2m39s -> 2m31s (-8s), and item55-pr-fix-lineage-task-guided.test.mjs plunged 155.6s -> 117.1s Win32 (-38.5s, #1 -> #5), while wiki.test.mjs held 60.8s wall / 12.2s online (80/80 dual-CWD). Two critical-path slowdowns observed: (1) W46-A Driver spent ~15 extra minutes running multi-pass NODE_V8_COVERAGE LCOV/raw-range comparison archaeology after all 53 tests and 14 sharded cases had already passed — adding an explicit 'do not run extra multi-pass V8 coverage profiling loops beyond required gates' invariant to Wave 47-A's brief eliminates this waste; (2) PR #452 hit a 15m01s GitHub hosted macOS runner acquisition outage (steps: [], runner_name: ''). Next #1 Windows CI single-file floor revealed by w46-pr453-timings.json: low-touch-delivery.test.mjs (167.2s Win32), pinned by a 2:1 fixture imbalance [7433, 3704, 3652, 3676] caused by a nested 3,577 ms t.test inside the 7,433 ms candidate export test — targeted first in Wave 47-A.",
+    "preventable_roundtrips": "0 test failures, 0 test flakes, 0 review rejections, 0 review transport retries — 4/4 independent Claude Opus 5.5 reviews approved on R1 (W46-B 40s, W46-C 31s, W46-A 1m52s, Archive PR #454 34s with 0 findings). The single CI rerun was a verified external GitHub Actions macOS runner acquisition outage on PR #452 (macos-latest (3/4), steps: [], runner_name: '', handled automatically via gh run rerun --failed). Rebasing W46-A onto bc3e89e after PR #452 merged achieved 0 conflicts and avoided a stale-base 13-runner CI run. All actionable low advisories (2 on W46-A, 2 on W46-B, 2 on W46-C) are folded cleanly into the 3 disjoint Wave 47 briefs.",
+    "token_efficiency": "Booted from a fresh 0%-context visible Orca rotation, closed retired Wave 45 Supervisor pane term_80c5e2f4 on startup, titled pane Supervisor W46, closed each Driver pane immediately upon Claude R1 approval, used reactive orca terminal wait --for tui-idle + gh pr checks --watch + gh run watch with paired schedule floors rather than polling loops, extracted structured 75/75 TEST_SHARD_TIMINGS_MS JSON from PR #453 into off-git w46-pr453-timings.json, and stayed compaction-free (427 KB / 271 transcript lines, compacted: false, session-rotation check recommends rotation). Rotating cleanly into a fresh 0%-context visible Orca pane for Wave 47 (waves_remaining: 1).",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction issues (--copy-node-modules + primary witness checks passed on all 3 product worktrees). Minor CLI observations: (1) brief-ship --summary rejects ']' and '|' characters (avoid 'steps:[]' in summary strings); (2) worktree_head in active briefs/now/ frontmatter must be the full 40-char SHA for reconcile; (3) W46-A Driver over-indexed on multi-pass V8 raw-range coverage profiling (+15m Driver wall time), now bounded in Wave 47-A brief.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 4f7286c. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 29,651 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 19,235 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, 4/4 Claude R1 approvals, automatic steps:[] macOS outage rerun on PR #452, 0-conflict W46-A rebase, 23s archive CI, 4-profile local sync, Verify skills, Publish skills 3m47s + 10s deploy, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 47 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (verified via overlap-check, wiki-check --strict, and wave-plan --readiness-lint with 0 headroomAlerts): (1) ai-coding-agent-skills priority 98 (ci-w46-shard-recalibration-and-low-touch-delivery-split-01m9daz691zazkxqthkceqjje7: promote nested 3,577 ms configured-reviewer t.test out of 7,433 ms candidate-export case in tests/low-touch-delivery.test.mjs to break the 167.2s Win32 #1 floor and 2:1 fixture imbalance [7433, 3704, 3652, 3676], recalibrate all 75 win32 + 75 darwin weights from hosted PR #453 run 48295065248 replacing locally-projected lineage weights per W46-A Low #3, and restore >= 8% darwin/4 replay headroom per W46-A Low #2); (2) wiki priority 94 (wiki-normalize-path-ancestor-canonicalization-and-change-id-clean-proof-01m9daz6dw8xfbv56x3axr7tq8: close both W46-C R1 low advisories in scripts/wiki.test.mjs — nearest-existing-ancestor canonicalization on ENOENT in normalizeNativePath and change-ID-pinned '<changeId> actual clean <sha>' assertion — while keeping <= 61s wall / < 20s online); (3) ai-coding-agent-skills priority 90 (worktree-copy-cleanup-teardown-guard-and-stderr-pin-01m9daz6bh26gnka8091ctjcdy, 100% file/spec disjoint: close both W46-B R1 low advisories in tests/worktree-lifecycle.test.mjs — guarded force teardown of displacedCopy in finally and exact 'is not a symlink or junction' stderr pin)."
+  }
+}
