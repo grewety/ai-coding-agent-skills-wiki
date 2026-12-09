@@ -4,18 +4,22 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-lifecycle-hooks-and-worktrunk-support
 change_id: worktree-lifecycle-hooks-and-worktrunk-support-01m9e498cqxpg047ykn2n3k9qk
-github_issue: "#472"
-lane: now
-status: active
-stage: implementing
-prs: []
-worktree_head: ca02f5960575bcecf30e9bba6bf5b6961e4d90d6
-next_action: Wave 52 Codex Driver implementing Issue #472
+github_issue: 472
+lane: shipped
+status: shipped
+stage: pr-open
+prs: "473, 474"
+worktree_head: 963c7ec06e21cd47c8ed526b5abf2a05c1cdee54
+next_action: Monitoring PR #473 CI/Aikido and R3 incremental review on 963c7ec0
 priority: 75
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/workspace-multiplexer-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, scripts/worktree-lifecycle.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/worktree-lifecycle.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki, worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 9b4a8e09
+receipt_sha256: none
+summary: "Shipped portable 4-stage worktree lifecycle hooks (after_create, before_run, after_run, before_remove) with opt-in runner in worktree-lifecycle.mjs reusing shared record-io.mjs, read-only Worktrunk (wt) and herdr-worktrunk env-probe discovery with WindowsApps wt.exe guard, cross-adapter docs, and wiki-delivery-sync 1.13.0 / delivery-operations 1.19.0 (Issue #472, PR #473 at 7172a0f5, Archive PR #474 at 9b4a8e09)."
 ---
 
 # Change Brief: Worktree Lifecycle Hooks and Worktrunk Support

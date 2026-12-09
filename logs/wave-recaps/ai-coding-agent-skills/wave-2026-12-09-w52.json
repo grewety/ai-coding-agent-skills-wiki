@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w52",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w52-verification.json",
+    "sha256": "4da7a41d3c551ce61fb4ddffc2229fec2853bc6f69eb98abb9dc8d11715da277"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w52-friction.json",
+      "sha256": "6b87b519cda1093c475e571166f4731ff66f5f686831dd6180fc26f8ffcea0a3"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 52 shipped Worktree Lifecycle Hooks and Worktrunk Support (Issue #472, PR #473 merged at 7172a0f5, Archive PR #474 merged at 9b4a8e09, 4-profile install:local --update, Verify skills main run 48422454888 success, Publish skills 7172a0f5 run 48422077206 success) in ~51m wall time. Stage breakdown: startup, Windows wt.exe preflight & claim 5m, Codex Driver R1 14m48s (a103947c, 30 files, -4m37s vs Wave 51 via Windows Git usr/bin PATH hint), Claude Opus 5.5 R1 review 2m06s (changes-requested: 1 medium createRequire(esm) on Node 22.0-22.12 + 7 low), Codex Driver R2 remediation 9m35s (02277df6, 7 files), Claude Opus 5.5 R2 incremental review 50s (approve), PR #473 R1 CI+Aikido triage 4m20s (9/9 Linux+Windows shards green, 2 Aikido medium threads on new scripts/lib/worktree-hook-file.mjs), Supervisor R3 surgical fix removing worktree-hook-file.mjs and reusing shared record-io.mjs readBytes via ESM await import() 2m (963c7ec0, -59 net lines), parallel Claude Opus 5.5 R3 incremental review 47s (approve) + PR #473 R2 CI 5m14s (13/13 shards + Aikido green, 0 unresolved threads, 0 flakes), merge + archive-change.mjs 48s (3b7b3065, +12 lines), parallel Claude Opus 5.5 closure review 35s (0 findings approve) + Archive PR #474 CI 38s, merge + 4-profile install:local --update 14s.",
+    "preventable_roundtrips": "Two preventable roundtrips: (1) R1 -> R2 (+10m25s) caused by createRequire(esm) on record-io.mjs (breaks Node 22.0-22.11 / ExperimentalWarning on 22.12) plus optional --hooks-file without --run-hooks and baseline spec wording; (2) PR #473 R1 -> R2 (+7m14s) because Codex R2 replaced createRequire with a new 61-line scripts/lib/worktree-hook-file.mjs calling raw openSync, triggering 2 Aikido PR file-inclusion threads that vanished completely once scripts/worktree-lifecycle.mjs imported shared record-io.mjs readBytes via pure ESM await import() (-59 net lines, 0 threads, 0 ignore dispositions). Passing an explicit phase-brief rule for Wave 53+ (never use createRequire on ESM modules and never duplicate record-io.mjs with raw openSync helpers — reuse shared record-io.mjs via pure ESM import / await import()) eliminates both roundtrips.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_1cf417b5, Supervisor W52); retired predecessor (term_79422320) closed cleanly on startup (ptyKilled: true). Used atomic phase-brief.md, remediation-r2.md, supervisor-decision.json, and driver-handover.json; paired orca terminal wait --for tui-idle + schedule floors; parallelized R3 incremental review with PR #473 R2 CI and Archive closure review with Archive PR #474 CI; stayed compaction-free well below 65% (402 KB / 227 transcript lines, compacted: false, shouldRotate: false).",
+    "unexpected_footguns": "1) Proactive startup check caught the Windows WindowsApps\\wt.exe (Microsoft Windows Terminal) collision before Driver dispatch, preventing a Windows GUI popup / false Worktrunk probe on R1. 2) Local WSL Aikido opengrep-cli reported 0 findings on scripts/lib/worktree-hook-file.mjs while hosted Aikido PR check code still raised 2 inline medium threads on raw openSync lines (reinforcing Wave 50's rule to reuse shared record-io.mjs rather than adding new openSync helpers). 3) Claude Opus R3 noted two minor non-blocking follow-ups: wrapping record-io.mjs error strings with hooks-file context in worktree-lifecycle.mjs and avoiding spawning non-WindowsApps wt.exe shims on Windows unless confirmed as Worktrunk.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 9b4a8e09. openspec/specs/delivery-wiki/spec.md grew only +101 B (33,879 B -> 33,980 B; 4,270 B below 38,250 B warning and 11,020 B below 45,000 B cap); openspec/specs/worktree-readonly-review/spec.md grew +634 B (19,235 B -> 19,869 B); wiki-env-probe.mjs is 37,951 B (6,599 B below 44,550 B warn); worktree-lifecycle.mjs is 25,521 B (well below 55,000 B cap); wiki-delivery-sync stays at 35/50 files (15 headroom); runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 52 (pre-authorized by Wave-Train mandate; R1 -> R2 remediation and R3 Aikido record-io.mjs reuse fix resolved both Aikido PR threads in code without any ignore disposition or operator interruption).",
+    "plan_overhaul_actions": "1) Unblocked Wave 53: portfolio-scheduler-budgets-circuit-breakers-and-refinery-01m9e49ae4mkmd3ep3x2fm1gq2 (priority 70, sequential; remaining 2 briefs depend on it in order) is now the sole eligible ready brief in briefs/next/. 2) Carry explicit Wave 53 phase-brief guidance: retain Windows Git usr/bin PATH hint (saved ~4m37s in W52), require pure ESM import / await import() of shared record-io.mjs (never createRequire on ESM, never new raw openSync helper files), and keep delivery-wiki/spec.md delta <= 900 B. 3) No new pitfalls needed in runbooks/pitfalls.md (7/15 [external] rules clean, 0 shipped fix links to prune). 4) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 53 (waves_remaining: 9, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}
