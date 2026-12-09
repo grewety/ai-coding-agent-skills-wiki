@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: ci-w47-shard-recalibration-and-low-touch-mode-guard
 change_id: ci-w47-shard-recalibration-and-low-touch-mode-guard-01m9ddd7rvcc1g8v3cq06xttch
 github_issue: 460
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: 461
+prs: "461, 462"
 worktree_head: fbe3990d5298c226a7156f31120f9f489d9dac80
 next_action: Watching PR #461 checks (Verify skills 13-runner matrix + Aikido) before squash merge and archive
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/low-touch-delivery.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 2b77c599
+receipt_sha256: none
+summary: "Wave 48 shipped W48-B wiki empty-briefs reconcile drift test & dangling-link doc (10af3b07, 82/82 dual-CWD, wiki-check 48314830047 green), W48-A PR #461 at 2682c796 (13/13 green 0 flakes, { mode: 0o600 } guard, Wave 47 150-weight calibration, win32/8 8/8 4m42s->3m08s, macOS 2m08s-3m43s), archive PR #462 (2b77c599, 25s focused CI, 3/3 Claude Opus 5.5 R1 approvals), 4-profile local sync, Verify skills (48316973706), Publish skills (48316973621, build 2m54s + deploy 10s), and 181/181 live Pages byte parity."
 ---
 
 # Change Brief: CI Wave 47 Shard Recalibration, Win32 Hotspot Separation, and Low-Touch Mode Guard

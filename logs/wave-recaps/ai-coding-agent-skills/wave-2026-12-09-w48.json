@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w48",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w48-verification.json",
+    "sha256": "22f51888fa867fa7af4c99ebeebf9b0bb2c3ddf8ca7cfd18949eb2090df919dc"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w48-friction.json",
+      "sha256": "1fe9605435ed8160e8c57037d6377676e83ea69197ecca259cf8ce67a9d1d651"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 48 shipped both cross-project parallel deliverables (W48-B wiki 10af3b07 -> ship 25fb083 + wiki-check 48314830047 green; W48-A PR #461 at 2682c796, 13/13 green in 7m35s with 0 flakes), archive PR #462 (2b77c599, 25s focused CI), 4-profile local sync, Verify skills main run (48316973706), Publish skills main run (48316973621, build 2m54s + deploy 10s), and 181/181 live GitHub Pages byte parity in ~37m total wall time (13:20Z-13:57Z). Measured PR #461 (run 48314786847, w48-pr461-timings.json): macOS stayed tightly balanced at 2m08s-3m43s (all 4 shards <= 3m43s), windows-latest (8/8) dropped 4m42s -> 3m08s (-1m34s), and 6/8 Windows shards ran 2m09s-3m17s. HOWEVER, single-run weight overfitting to W47 runner dips (review-incremental 43.9s -> 139.4s [3.17x], run-readonly-review 49.3s -> 123.8s [2.93x], operator-workflow 91.7s -> 163.1s [1.78x]) packed 436.6s onto windows-latest (7/8) (5m09s wall — breaching the 5-minute CI target) and 392.4s onto windows-latest (2/8) (5m00s wall) despite a 235.8s 8-shard average. Wave 49-A targets this directly with 3-wave rolling smoothed weights (W46+W47+W48) and Win32 hotspot separation for an estimated >=60-90s Windows CI speedup.",
+    "preventable_roundtrips": "0 test failures in CI, 0 CI reruns, 0 review rejections, 3/3 independent Claude Opus 5.5 R1 approvals (W48-B 27s, W48-A 1m10s, Archive PR #462 36s). W48-A caught 1 superseded local projection test in tests/test-shard.test.mjs before committing (59/59 pass). One 13s Claude host OAuth expiry on W48-B review was recovered immediately via claude -p 'ok' --max-turns 2.",
+    "token_efficiency": "Booted from fresh 0%-context visible Orca rotation, closed retired Wave 47 pane term_61109209 on startup, titled pane Supervisor W48, closed both Driver panes immediately upon Claude R1 approval, used reactive orca terminal wait --for tui-idle + gh pr checks --watch + gh run watch with paired schedule floors, extracted all 75/75 win32 + 75/75 darwin spans from PR #461 into off-git w48-pr461-timings.json, and completed compaction-free (337 KB / 190 transcript lines). Rotating cleanly to fresh 0%-context Wave 49 Supervisor in a new visible Orca pane with waves_remaining decremented 3 -> 2.",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction issues (--copy-node-modules + primary witness checks passed on both product worktrees). Minor operational observation: host Claude OAuth expired between Wave 47 and Wave 48, requiring a 13s claude -p 'ok' --max-turns 2 refresh before run-readonly-review.mjs succeeded cleanly across all 3 reviews.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 2b77c599. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 30,449 B (+193 B from W48-A, 4,051 B headroom), exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 19,235 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and within caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (2 parallel cross-project deliverables, 3/3 Claude R1 approvals, 25s archive CI, 4-profile local sync, Verify skills, Publish skills build 2m54s + deploy 10s, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Applied the ROI stop gate across both projects: (1) Minted 1 high-ROI brief in ai-coding-agent-skills (priority 99, ci-w48-multi-run-shard-smoothing-and-win32-hotspot-separation-01m9dhercjg020yyv8kcqsj66y) directly fixing the 5m09s windows-latest (7/8) / 5m00s (2/8) 5-minute CI target breach via 3-wave rolling smoothed weights (W46+W47+W48), Win32 hotspot separation, and closing W48-A Claude R1 Low #1 (protected-finish secondary-lane guard) & Low #2 (restoring 'preserving all named hotspot separations' in native-test-scheduling); (2) Intentionally minted NO wiki brief because W48-B's two low advisories are cosmetic/style only with no real bug, missing production test, headroom alert, or >=20s speedup."
+  }
+}
