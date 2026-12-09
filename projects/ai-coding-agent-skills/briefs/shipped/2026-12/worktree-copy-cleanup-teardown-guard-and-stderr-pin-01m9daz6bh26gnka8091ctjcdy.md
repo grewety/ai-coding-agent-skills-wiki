@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: worktree-copy-cleanup-teardown-guard-and-stderr-pin
 change_id: worktree-copy-cleanup-teardown-guard-and-stderr-pin-01m9daz6bh26gnka8091ctjcdy
 github_issue: 456
-lane: now
-status: active
-stage: pr-checks
-prs: [457]
-worktree_head: fb25b4968b179a82a845c621ae2ef50e97cd2c64
-next_action: "Watching PR #457 CI checks (W47-B)"
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "457, 459"
+worktree_head: 29460a5fd116c83a9e911d17daa6eeceb8838c89
+next_action: "Merged PR #457 (29460a5f); awaiting PR #458 for combined archive PR"
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 29460a5f
+receipt_sha256: none
+summary: "Guarded displacedCopy cleanup in finally with force and error handling and anchored regular-file refusal stderr on is not a symlink or junction (PR #457 merged at 29460a5f, 13/13 green 0 flakes, 0-finding 41s Claude R1 approve, archived in PR #459 at d8486ee1)"
 ---
 
 # Change Brief: Worktree Copy Cleanup Teardown Guard and Stderr Pin

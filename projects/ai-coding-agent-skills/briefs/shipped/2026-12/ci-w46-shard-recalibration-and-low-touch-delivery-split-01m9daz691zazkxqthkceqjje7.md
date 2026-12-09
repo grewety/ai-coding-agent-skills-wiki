@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-w46-shard-recalibration-and-low-touch-delivery-split
 change_id: ci-w46-shard-recalibration-and-low-touch-delivery-split-01m9daz691zazkxqthkceqjje7
 github_issue: 455
-lane: now
-status: active
-stage: implementing
-worktree_head: 4f7286c8a73be01dd4f8b82ae9ed5f210ccec61a
-next_action: "Driver implementing W47-A (#455)"
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "458, 459"
+worktree_head: 6fc7168fe08996d99b3ccf0a32d07a4b6dcb72f8
+next_action: "Watching PR #458 CI checks (W47-A)"
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/low-touch-delivery.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: b4b92274
+receipt_sha256: none
+summary: "Split nested Low-Touch Delivery seal subtest dropping 4-worker peak 7433ms to 4262ms and hosted Win32 span 167.2s to 104.7s (-62.5s), recalibrated all 75 win32 and 75 darwin weights from PR #453 cutting macOS CI peak 4m37s to 3m43s (-54s), and restored 9.44% darwin/4 headroom (PR #458 merged at b4b92274, 13/13 green 7m28s, Claude R1 approve, archived in PR #459 at d8486ee1, 181/181 live Pages parity)"
 ---
 
 # Change Brief: CI Wave 46 Shard Recalibration and Low-Touch Delivery Split

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w47",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w47-verification.json",
+    "sha256": "073e286f83edfda5d6210312c9d6072d8ce06d1caded29f42f5974a8c31dea72"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w47-friction.json",
+      "sha256": "64af0a3f93ecb0d88c7a55a46659d8579e70aeb58d1c7c6c9a03e314e804f221"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 47 shipped all 3 cross-project parallel deliverables (W47-C wiki 2c74795a -> 3d7bef7 + ship ddc5569, W47-B PR #457 at 29460a5f 13/13 green 0 flakes, W47-A PR #458 at b4b92274 13/13 green in 7m28s 0 flakes), combined OpenSpec archive PR #459 (d8486ee1, 23s focused CI, 56s total worktree+archive+Claude closure), 4-profile local sync, Verify skills main run (48304012141, 19s+2s), Publish skills main run (48304012006, build 3m55s + deploy 9s), and 181/181 live GitHub Pages byte parity in ~39m total wall time (12:07Z-12:46Z, down from ~63m in Wave 46, -38%). Measured wins in PR #458 (run 48302114308, w47-pr458-timings.json): low-touch-delivery.test.mjs plunged 167.2s -> 104.7s Win32 (-62.5s, #1 -> #6; 4-worker peak 7433ms -> 4262ms [4089, 4107, 4138, 4262]), macOS peak dropped 4m37s -> 3m43s (-54s, all 4 shards 3m03s-3m43s), W47-A Driver wall time dropped ~27m -> ~12.5m (-54%) after adding the explicit no-extra-V8-coverage-profiling invariant, and wiki.test.mjs dropped 60.8s -> 40.6s wall / 7.3s online. Remaining critical-path bottlenecks observed: (1) PR #457 macos-latest (1/4) sat queued on GitHub Actions for ~10m before executing in 1m32s (external runner queue); (2) PR #458 windows-latest (8/8) spiked to 4m42s (390.0s sumMs) by co-locating item55-pr-fix-lineage-goal-first.test.mjs (138.9s) and delivery-runtime.test.mjs (136.1s) on the same shard while windows 1/8 and 3/8 ran in 2m19s/2m20s — targeted first in Wave 48-A.",
+    "preventable_roundtrips": "0 test failures, 0 test flakes, 0 CI reruns, 0 review rejections, 0 review transport retries — 4/4 independent Claude Opus 5.5 reviews approved on R1 (W47-B 41s with 0 findings, W47-C 39s, W47-A 1m41s, Archive PR #459 56s end-to-end). Deferring W47-A push/PR until PR #457 merged produced a 0-conflict rebase onto 29460a5f and avoided a stale-base 13-runner CI run. All actionable low advisories (5 on W47-A including { mode: 0o600 } on paths.host, hosted low-touch weight confirmation, darwin/4 hotspot comment/pair alignment, and per-OS wall-clock range restoration from Archive Low #1; plus 2 on W47-C including restoring order-independent regression coverage for Active Worktree present but briefs/now is empty) are folded cleanly into Wave 48 briefs.",
+    "token_efficiency": "Booted from a fresh 0%-context visible Orca rotation, closed retired Wave 46 Supervisor pane term_f29aed17 on startup, titled pane Supervisor W47, closed each Driver pane immediately upon Claude R1 approval, used reactive orca terminal wait --for tui-idle + gh pr checks --watch + gh run watch with paired schedule floors, extracted all 75/75 win32 + 75/75 darwin hosted spans from PR #458 into off-git w47-pr458-timings.json, and finished compaction-free within healthy bounds (405 KB / 232 transcript lines, compacted: false, shouldRotate: false). Halting cleanly after Wave 47 closeout because carried waves_remaining reached 0.",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction issues (--copy-node-modules + primary witness checks passed on all 3 product worktrees). Minor Supervisor CLI notes: (1) gh api .../jobs/<id>/logs rejects terminal escape sequences without --allow-escape-sequences (use gh run view <runId> --job <jobId> --log, matching TEST_SHARD_TIMINGS_MS followed by whitespace); (2) scripts/verify-pages-parity.mjs takes positional <distDir> <baseUrl> arguments rather than --dist/--url flags.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on d8486ee1. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 30,256 B (+605 B from W47-A, 4,244 B headroom), exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 19,235 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, 4/4 Claude R1 approvals, 0-conflict W47-A rebase, 23s archive CI, 4-profile local sync, Verify skills 19s+2s, Publish skills 3m55s+9s, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 48 backlog across projects into 2 high-leverage disjoint briefs (verified via wiki-check --strict and wave-plan --readiness-lint with 0 headroomAlerts): (1) ai-coding-agent-skills priority 98 (ci-w47-shard-recalibration-and-low-touch-mode-guard-01m9ddd7rvcc1g8v3cq06xttch: add { mode: 0o600 } on paths.host in tests/low-touch-delivery.test.mjs per W47-A Low #1, recalibrate all 75 win32 + 75 darwin weights from hosted PR #458 run 48302114308 confirming low-touch-delivery 104,729 ms Win32 / 73,008 ms macOS per Low #2, separate item55-pr-fix-lineage-goal-first.test.mjs + delivery-runtime.test.mjs on win32/8 to break the 4m42s windows-latest 8/8 spike, align darwin/4 anchor separation and comment per Low #4, and restore explicit per-OS wall-clock ranges in native-test-scheduling per W47-A Low #5 & Archive Low #1); (2) wiki priority 94 (wiki-empty-briefs-reconcile-test-and-dangling-link-doc-01m9ddd7v8fms4qbpntyg2p5rk: restore order-independent regression coverage for Active Worktree present but briefs/now is empty at scripts/wiki.mjs:1427-1432 per W47-C Low #1 and clarify normalizeNativePath dangling-link boundary per Low #2 while keeping scripts/wiki.test.mjs <= 61s wall / < 20s online)."
+  }
+}
