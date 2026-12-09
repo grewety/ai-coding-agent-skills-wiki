@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-normalize-path-ancestor-canonicalization-and-change-id-clean-proof
 change_id: wiki-normalize-path-ancestor-canonicalization-and-change-id-clean-proof-01m9daz6dw8xfbv56x3axr7tq8
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: cdf8a81b744e7fb477c262399b06c5bd6b348ef0
 next_action: "Driver implementing W47-C"
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 3d7bef7
+receipt_sha256: none
+summary: "Canonicalized ENOENT ancestors in normalizeNativePath and pinned clean-flag proof to change ID (40.6s wall, 7.3s online, Claude R1 approve)"
 ---
 
 # Change Brief: Wiki Normalize Path Ancestor Canonicalization and Change-ID Clean Proof
