@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w37",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w37-verification.json",
+    "sha256": "6d9d04ec3bde49fd9452119f4d23338e40ca0cf436591a5273b95f5965a08cdb"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w37-friction.json",
+      "sha256": "2d90cebff109b8c0e826bb376e9ea620584dd55c713c70c9271393a6656453a6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 37 shipped 3 cross-project parallel deliverables (W37-C wiki 9f86f512, W37-B PR #407 c28fc46a, W37-A PR #408 8a42a2b2), combined OpenSpec archive PR #409 (dc6a1e9c, 33s focused CI), 4-profile local skill sync, Publish skills (48211036134, build 2m30s + deploy 20s), and 181/181 live GitHub Pages byte parity in ~34m total wall time (01:43Z-02:17Z). Verified CI wins on PR #408 (run 48209622051, 0 flakes across all 13 runners): openspec-integration.test.mjs Win32 dropped 152.3s -> 58.1s (-94.2s / -61.8%), item55-pr-fix-lineage-task-guided.test.mjs macOS dropped 150.4s -> 66.8s (-83.6s / -55.6%), review-incremental.test.mjs macOS dropped 115.6s -> 56.5s (-59.1s / -51.1%), review-direct-runtime.test.mjs macOS dropped 101.3s -> 61.2s, Ubuntu dropped 3m29s -> 3m03s (and Publish skills build dropped 2m43s -> 2m30s), and all 75 macOS test files now finish in <= 96.0s. Next critical-path target for Wave 38: recalibrate scripts/shard-weights.json from PR #408 (w37-pr408-timings.json) to eliminate the post-W37 skew (macos-latest 1m54s-4m19s, windows-latest 2m03s-4m19s) and align review-incremental.test.mjs worker duration estimates with hosted proportions.",
+    "preventable_roundtrips": "ZERO review remediation cycles and ZERO CI reruns across the entire wave! All 4 Direct-CLI Claude Opus 5.5 reviews passed on Round 1 (W37-C 1m0s, W37-B 43s, W37-A 1m36s, combined archive PR #409 34s). Holding W37-A push until PR #407 merged again saved a throwaway stale-base 13-runner CI run with a zero-conflict rebase. Two minor 1-line CLI flag retries occurred during Supervisor closeout: invoking `gh api .../logs` without `--allow-escape-sequences` (fixed in <5s) and calling `scripts/build.mjs` instead of `scripts/build-distribution.mjs` + positional args on `verify-pages-parity.mjs` (fixed in <5s).",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 36 Supervisor pane term_7af0ed46 on startup, closed all 3 Driver panes immediately upon Claude R1 approval, harvested all 75 Windows + 75 macOS PR #408 timings into off-git wave records in 16s, and reached wave close cleanly well under session soft ceilings (182 transcript lines, 338 KB, compacted: false). Halting cleanly without rotating because carried waves_remaining reached 0.",
+    "unexpected_footguns": "All actionable findings from Claude Opus 5.5 R1 reviews across W37-A/B/C and Archive PR #409 are converted into 3 disjoint Wave 38 engineering briefs: (1) W37-A restored legacy review-incremental per-test durations totaling 155s despite ~56-59s hosted runtimes, left only 600ms calibration margin on the darwin/4 wall guard, and Archive PR #409 used slightly different phrasing ('assigns one test to each of four workers') from parallel fixture scenarios; (2) W37-B `--check-candidate` leading-output check inspects only the first character (missing leading prose starting with digits, '-', quotes, or JSON literal prefixes before `{...}`), splits `verify-pages-parity.mjs --concurrency -- --help` across `worktree-readonly-review` instead of `ci-supply-chain`, and omits malformed scalar-like / plain-text-without-`{` cases in `Reject malformed or duplicate JSON fields`; (3) W37-C `session-rotation.mjs` leaves blocked-lane reason strings unbounded/unsanitized, mislabels inconsistent `mode: \"empty\"` + non-empty `briefs` as unsupported mode, and relies on an implicit default timeout on the diagnostics-only second `wave-plan --readiness-lint` call.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on dc6a1e9c! All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, exclusive-worker-runtime 22,873 B, native-test-scheduling 20,971 B, openspec-protected-finish 20,926 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,350 B, worktree-readonly-review 14,966 B, local-skill-installation 14,001 B. All 9 skill packages remain unchanged and well within limits. runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 4/4 R1 Claude approvals, 0 Aikido threads, 0 CI reruns, 0-conflict rebase, 33s archive CI, 4-profile local skill sync, Publish skills 2m30s+20s, 181/181 live Pages parity, and wiki closeout).",
+    "plan_overhaul_actions": "Overhauled Wave 38 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & reliability wins first, verified via wiki-check --strict and wave-plan --readiness-lint): (1) ai-coding-agent-skills priority 98 (`ci-w37-shard-recalibration-fixture-estimates-and-macos-headroom-01m9c95rqh81j3j52jz7qaq8bv`: recalibrate win32/darwin shard-weights.json from PR #408 run 48209622051, calibrate review-incremental fixture estimates to hosted proportions, widen darwin/4 guard headroom, and harmonize native-test-scheduling wording), (2) ai-coding-agent-skills priority 86 (`readonly-review-leading-text-diagnostics-and-spec-alignment-01m9c95rse44gg0pk6z91t4p0w`, 100% file/spec disjoint: generalize `--check-candidate` leading-text detection regardless of opening char, consolidate `verify-pages-parity.mjs --concurrency -- --help` under `ci-supply-chain`, and specify malformed-scalar/plain-text rejection in `worktree-readonly-review`), and (3) wiki priority 84 (`wiki-rotation-bounded-blocked-details-and-empty-mode-guard-01m9c95rvdb5ef4sn7gwgkbxm7`: bound/sanitize blocked-lane diagnostics, report inconsistent `mode: \"empty\"` payloads accurately, and set an explicit timeout + diagnostics-only comment on the secondary `wave-plan --readiness-lint` call)."
+  }
+}
