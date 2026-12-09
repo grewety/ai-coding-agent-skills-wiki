@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w42",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w42-verification.json",
+    "sha256": "19e1f3553b2b6b44f4589385b884805831ab0c4bb27ac4a82cd1bae440f8ee04"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w42-friction.json",
+      "sha256": "852be1fdec126553ef3d48c11a7f5017f43fd76d05d856b7b48329a9d0226bca"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 42 shipped 3 cross-project parallel deliverables (W42-B PR #432 at c2fd37d 13/13 green, W42-C wiki 1e92ff5 + ship fa1b740 + wiki-check 48259054679, W42-A PR #433 at 9f2c9d3 13/13 green), combined OpenSpec archive PR #434 (129ed33, 44s focused CI, Claude closure in 44s), 4-profile local sync, Verify skills (48263278606), Publish skills (48263278516, build dropped 4m02s -> 2m58s -64s, deploy 9s), and 181/181 live GitHub Pages byte parity in ~50m total wall time (07:55Z-08:46Z) with 0 CI failures and 0 flakes. Measured wins in PR #433 (run 48261730457, w42-pr433-timings.json) and W42-C: item55-pr-fix-lineage-goal-first.test.mjs dropped 156.0s -> 91.0s (-65.0s Win32), peak macOS dropped 3m45s -> 3m37s (2m48s-3m37s), Publish skills build dropped 4m02s -> 2m58s (-64s), and wiki.test.mjs online test dropped 17.0s -> 12.8s (59.6s total). Next bottlenecks revealed by w42-pr433-timings.json: windows-latest (8/8) 5m28s vs (1/8) 2m15s with protected-finish.test.mjs (189.5s), item55-pr-fix-lineage-task-guided.test.mjs (171.5s Win32 / 75.6s macOS), low-touch-delivery.test.mjs (160.7s Win32 / 86.0s macOS), delivery-runtime.test.mjs (146.1s), and run-readonly-review.test.mjs (145.7s), plus the monolithic 157.2s local Goal-First lineage fixture — all targeted in Wave 43.",
+    "preventable_roundtrips": "0 CI failures, 0 flakes, and 0 review transport retries across the wave. W42-B (1m00s), W42-C (1m23s), and archive PR #434 (44s) all approved on Claude Opus 5.5 R1; W42-A required 1 fast R2 delta review (59s) after Claude R1 caught a genuine medium spec-coherence gap where the delta spec did not update the existing Wave 40 tail separation scenario after deleting Wave 40 hotspot groups from scripts/test-shard.mjs. Rebasing W42-A onto c2fd37d before review & push saved a full 13-runner CI run with 0 conflicts, and --copy-node-modules retired cleanly across all 3 product worktrees with zero junction issues. All actionable R1/R2/closure low advisories (2 on W42-A/archive, 3 on W42-B, 3 on W42-C) are folded into the 3 disjoint Wave 43 briefs.",
+    "token_efficiency": "Booted from a fresh 0%-context visible Orca rotation, closed retired Wave 41 Supervisor pane term_b2804d63 on startup, closed all 3 Driver panes immediately upon approval, used reactive orca terminal wait --for tui-idle + gh pr checks --watch + gh run watch rather than polling loops, extracted structured TEST_SHARD_TIMINGS_MS JSON from PR #433 logs into off-git w42-pr433-timings.json, and finished well within context limits (417 KB / 242 transcript lines, 0 compactions). Halting cleanly at waves_remaining: 0 without unnecessary rotation.",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction wipes (--copy-node-modules + primary witness checks passed on all 3 product worktrees). Two minor Supervisor-side CLI reminders noted: TEST_SHARD_TIMINGS_MS uses a space delimiter (not '=') and site build runs via 'npm run build -- --out <dir>' (build-distribution.mjs).",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 129ed33. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 27,098 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 18,825 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, automatic R1->R2 zero-drift remediation on W42-A, 0 CI flakes/retries, 0 Aikido threads, 0-conflict rebase, 44s archive CI, 4-profile sync, Publish skills build 2m58s + 9s deploy, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 43 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (verified via overlap-check, wiki-check --strict, and wave-plan --readiness-lint with 0 headroomAlerts): (1) ai-coding-agent-skills priority 98 (ci-w42-shard-recalibration-and-lineage-decomposition-01m9czfs3p49r85twp79pf78qe: decompose the monolithic 157.2s local Goal-First lineage fixture closing W42-A R2 Low #1, fixture-shard item55-pr-fix-lineage-task-guided.test.mjs 171.5s Win32 / 75.6s macOS tail, recalibrate all 75 win32 + 75 darwin weights from measured PR #433 run 48261730457 timings, and clean up Wave 40 scenario trigger wording closing W42-A R2 Low #2 / Archive Low #1); (2) wiki priority 94 (wiki-legacy-host-offline-coverage-and-origin-parity-tests-01m9czfs88j44r1gc67drhfq1y: add offline doctor/reconcile tests for legacy unsupported-host bindings closing W42-C Low #1, restore pending-parity and HTTPS/scp/ssh main_ci integration assertions closing W42-C Low #2, and strengthen the checkOnline Git-read cache invariant guard closing W42-C Low #3 while keeping <= 61s); (3) ai-coding-agent-skills priority 90 (worktree-copy-spec-polish-and-non-dir-stage-coverage-01m9czfs5sfc29y9fr4pma3v95, 100% file/spec disjoint: polish worktree-readonly-review phrasing closing W42-B Low #1, add non-directory staging cleanup guard test closing W42-B Low #2, and derive staging path from mkdtempSync/directory discovery closing W42-B Low #3)."
+  }
+}

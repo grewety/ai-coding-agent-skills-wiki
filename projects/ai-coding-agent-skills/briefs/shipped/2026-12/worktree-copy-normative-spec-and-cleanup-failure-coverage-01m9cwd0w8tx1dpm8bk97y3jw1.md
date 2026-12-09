@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: worktree-copy-normative-spec-and-cleanup-failure-coverage
 change_id: worktree-copy-normative-spec-and-cleanup-failure-coverage-01m9cwd0w8tx1dpm8bk97y3jw1
 github_issue: 431
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 track: loop-improvement
 priority: 90
@@ -15,6 +15,11 @@ scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review
 next_action: Driver implementing worktree copy normative SHALL spec and cleanup/target-survival coverage (#431)
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: c2fd37d8c404d01be2b7ac413a427d71479c5702
+receipt_sha256: none
+prs: "432, 434"
+summary: "Restored explicit normative SHALL wording for copied links and dangling/escaping source links in worktree-readonly-review, added staging cleanup-failure regression test, and directly verified linked-worktree witness survival (PR #432, archive PR #434)"
 ---
 
 # Change Brief: Worktree Copy Normative Spec and Cleanup Failure Coverage

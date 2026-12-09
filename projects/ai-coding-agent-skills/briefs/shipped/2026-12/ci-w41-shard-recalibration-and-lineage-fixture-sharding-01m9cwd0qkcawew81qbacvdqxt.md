@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: ci-w41-shard-recalibration-and-lineage-fixture-sharding
 change_id: ci-w41-shard-recalibration-and-lineage-fixture-sharding-01m9cwd0qkcawew81qbacvdqxt
 github_issue: 430
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 track: loop-improvement
 priority: 98
@@ -15,6 +15,11 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shar
 scope_specs: native-test-scheduling
 next_action: Driver implementing Wave 41 shard recalibration, lineage fixture sharding, and briefs re-measurement (#430)
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 9f2c9d3b55aef4adcbb064d8696ed2e2f93dadfe
+receipt_sha256: none
+prs: "433, 434"
+summary: "Recalibrated all 75 win32/darwin shard weights from PR #428 timings, re-measured Goal-First lineage (-65s Win32 to 91.0s) and Briefs fixtures, enforced Wave 39-41 tail constraints, and dropped macOS peak to 3m37s (PR #433, archive PR #434)"
 ---
 
 # Change Brief: CI Wave 41 Shard Recalibration and Lineage Fixture Sharding
