@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: readonly-review-leading-text-diagnostics-and-spec-alignment
 change_id: readonly-review-leading-text-diagnostics-and-spec-alignment-01m9c95rse44gg0pk6z91t4p0w
 github_issue: 411
-prs: [412]
-lane: now
-status: active
+prs: "412, 413, 414"
+lane: shipped
+status: shipped
 stage: merged
 worktree_head: 456462ada3b8f5b7ca154f36e4cf431a1a16fbb1
 next_action: Awaiting W38-A merge for combined OpenSpec archive PR
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review, ci-supply-chain
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 6839313c332aa1204b4b5d20f12e29b2c81d7d12
+receipt_sha256: none
+summary: "Wave 38 shipped W38-A shard recalibration & 4-worker fixture expansion (PR #413, macOS peak -61s to 3m18s, Win32 4m11s), W38-B generalized leading-text candidate JSON diagnostics & spec alignment (PR #412), combined archive PR #414 (6839313c), W38-C wiki rotation diagnostics (1c8da34), immediate macOS wiki-check CI fix (8196d64), 4-profile sync, Publish skills, and 181/181 live Pages parity"
 ---
 
 # Change Brief: Readonly-Review Leading-Text Diagnostics and Spec Alignment

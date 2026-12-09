@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-w37-shard-recalibration-fixture-estimates-and-macos-headroom
 change_id: ci-w37-shard-recalibration-fixture-estimates-and-macos-headroom-01m9c95rqh81j3j52jz7qaq8bv
 github_issue: 410
-prs: [413]
-lane: now
-status: active
+prs: "412, 413, 414"
+lane: shipped
+status: shipped
 stage: pr-checks
 worktree_head: ac02c8405a9fc482a15969df527d4f7627bddb45
 next_action: Watch PR #413 CI and Aikido checks to settle and merge
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 6839313c332aa1204b4b5d20f12e29b2c81d7d12
+receipt_sha256: none
+summary: "Wave 38 shipped W38-A shard recalibration & 4-worker fixture expansion (PR #413, macOS peak -61s to 3m18s, Win32 4m11s), W38-B generalized leading-text candidate JSON diagnostics & spec alignment (PR #412), combined archive PR #414 (6839313c), W38-C wiki rotation diagnostics (1c8da34), immediate macOS wiki-check CI fix (8196d64), 4-profile sync, Publish skills, and 181/181 live Pages parity"
 ---
 
 # Change Brief: CI Wave 37 Shard Recalibration, Fixture Estimates, and macOS Headroom

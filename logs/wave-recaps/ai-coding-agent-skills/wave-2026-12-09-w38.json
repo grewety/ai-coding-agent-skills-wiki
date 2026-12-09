@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w38",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w38-verification.json",
+    "sha256": "16cd31158a68e7d9ffed7e377dcb29650c553a2ff403d18cf9bcdde57c704c5a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w38-friction.json",
+      "sha256": "6f43c728c19f72955b756afeb596d27a2875bacab4fe88c13927262ca7b547d2"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 38 shipped 3 cross-project parallel deliverables (W38-C wiki 1c8da34, W38-B PR #412 456462a, W38-A PR #413 45fdbbe), an immediate macOS wiki-check CI fix (8196d64, restoring 9-run red streak to green in 26s), combined OpenSpec archive PR #414 (6839313c, 46s focused CI), 4-profile local skill sync, Publish skills (48237492563), and 181/181 live GitHub Pages byte parity in ~35m total wall time (05:08Z-05:43Z). Verified CI wins on PR #413 (run 48236377813, 0 flakes across all 13 runners): macos-latest peak dropped 4m19s -> 3m18s (-61s / -23.6%, every macOS file now <= 80.7s; operator-workflow -49.4% to 46.9s, item55-pr-fix-lineage-goal-first -43.5% to 54.2s), windows-latest peak dropped 4m34s -> 4m11s (7/8 shards <= 3m47s; delivery-operations-supervisor -26.5% to 108.9s). Regression spotted: expanding delivery-operations-supervisor 3 -> 4 workers without adding it to the Linux low-CPU 2-worker cap bumped ubuntu-latest from 3m03s -> 3m44s and Publish skills build to 4m35s; Wave 39-A prioritizes capping it on low-CPU Linux + recalibrating from w38-pr413-timings.json.",
+    "preventable_roundtrips": "W38-B (59s), W38-A (1m26s), and Archive PR #414 (48s) all passed Claude Opus 5.5 R1 with 0 blocking findings and 0 CI reruns; holding W38-A push until PR #412 merged saved another throwaway 13-runner CI run with a 0-conflict rebase. Two minor preventable hiccups: (1) W38-C required 1 R2 remediation round (2m48s + 21s R2 approve) because the Driver added unrequested pane-launch refactoring outside the brief and miscounted blank entries in +K more; (2) Claude host OAuth had expired and needed a 12s `claude -p ok --max-turns 2` refresh before W38-C R1; (3) the first PR #413 timing harvest regex missed `TEST_SHARD_TIMINGS_MS {...}` JSON until inspected (fixed in 17s, 75/75 Win32 + 75/75 macOS harvested).",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 37 Supervisor pane term_cdd31679 on startup, closed all 3 Driver panes immediately upon Claude approval, kept all wave telemetry in off-git JSON records, and stayed well within session size limits with zero compaction. Ready to rotate cleanly to a fresh 0%-context visible Orca pane for Wave 39 (`waves_remaining: 4`).",
+    "unexpected_footguns": "Major systemic blind spot surfaced by the operator: 9 consecutive `wiki-check` Actions runs on `grewety/ai-coding-agent-skills-wiki` `main` (47918109105-48207131342) had failed on `macos-latest` because two tests in `scripts/wiki.test.mjs` (lines 1920, 2114) called raw `tmpdir()` instead of `canonicalTmp()` (tripping macOS `/var -> /private/var` symlink checks), and neither `reconcile --online` nor wave closeout checked `main` GitHub Actions health across wiki + product repos. Fixed `scripts/wiki.test.mjs` immediately (`8196d64`, verified green in runs `48234583252` and `48235733477`), and minted Wave 39 priority-99 brief `wiki-proactive-main-ci-health-and-push-guard` to enforce automated `main` CI-health checks in `reconcile --online` / `doctor --online` + wave closeout push/CI watch permanently. All actionable Wave 38-A/B and Archive PR #414 Claude R1 low advisories are also converted into disjoint Wave 39 briefs.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 6839313c. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, exclusive-worker-runtime 22,873 B, native-test-scheduling 22,001 B, openspec-protected-finish 20,926 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B, worktree-readonly-review 14,658 B. All 9 skill packages remain unchanged and well within limits. `runbooks/pitfalls.md` stays minimal at 7/15 active rules (all `[external]`, 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, immediate proactive macOS CI fix on operator concern, 0 CI reruns, 0 Aikido threads, 0-conflict rebase, 46s archive CI, 4-profile sync, Publish skills, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 39 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (proactive CI-health reliability + CI speed first, verified via wiki-check --strict and wave-plan --readiness-lint): (1) wiki priority 99 (`wiki-proactive-main-ci-health-and-push-guard`: add automated main-branch GitHub Actions health checks and unpushed-main detection to `reconcile --online` / `doctor --online` for both wiki and product repos, add canonicalTmp static test guard, and require wiki push + green wiki-check CI in closeout runbooks), (2) ai-coding-agent-skills priority 95 (`ci-w38-shard-recalibration-ubuntu-cap-and-inventory-cleanup`: recalibrate win32/darwin weights from PR #413 run 48236377813, add delivery-operations-supervisor to Linux low-CPU 2-worker cap to recover Ubuntu/Publish skills time, reconcile 100ms operator-workflow fixture total, decouple cross-inventory review-incremental assertion, and add 1-line Windows shard limit rationale in native-test-scheduling spec), and (3) ai-coding-agent-skills priority 84 (`readonly-review-leading-json-banner-and-bracket-prose-diagnostics`, 100% file/spec disjoint: close both Wave 38-B Claude R1 low advisories on JSON-like leading banners and bracket-led prose ending with comma/bracket/brace before candidate JSON)."
+  }
+}
