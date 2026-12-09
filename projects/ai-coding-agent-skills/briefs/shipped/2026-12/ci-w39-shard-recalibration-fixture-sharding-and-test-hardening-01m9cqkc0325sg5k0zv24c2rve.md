@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-w39-shard-recalibration-fixture-sharding-and-test-hardening
 change_id: ci-w39-shard-recalibration-fixture-sharding-and-test-hardening-01m9cqkc0325sg5k0zv24c2rve
 github_issue: "#420"
-prs: none
-lane: now
-status: in-progress
+prs: "422, 423, 424"
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: a2eeea9b9d4e7f3f75b351aac47a1f01c54b0dab
 next_action: Implement Wave 40-A fixture sharding, shard recalibration, and test hardening in linked worktree
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/delivery-operations-briefs.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 42fd622a
+receipt_sha256: none
+summary: "Wave 40 shipped W40-C wiki loud CI-health degradation & custom host support (7f0861a, 78/78 dual-CWD tests, wiki-check 48246622549), W40-B worktree --copy-node-modules + Claude envelope diagnostics (PR #422 at c5486be, 13/13 green 0 flakes), W40-A Wave 39 shard recalibration + Briefs fixture sharding (-49.6s Win32, ubuntu-latest 2m57s, PR #423 at 5cc9faa, 13/13 green 0 flakes), combined archive PR #424 (42fd622, 33s CI, 0-finding Claude closure), 4-profile sync, Publish skills (48249264474, build 3m51s, deploy 10s), and 181/181 live Pages parity"
 ---
 
 # Change Brief: CI Wave 39 Shard Recalibration, Briefs Fixture Sharding, and Test Hardening

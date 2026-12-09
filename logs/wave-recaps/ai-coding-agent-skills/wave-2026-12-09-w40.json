@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w40",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w40-verification.json",
+    "sha256": "869dcf839857f9285d6eaf58a6274fbee11576840f1999cedc30dfabe74ef17e"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w40-friction.json",
+      "sha256": "d27c9caf95bebed84e19d8b5ff97186d00e049187041e107dc6f7a481542b833"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 40 shipped 3 cross-project parallel deliverables (W40-C wiki 7f0861a + wiki-check 48246622549, W40-B PR #422 at c5486be 13/13 green, W40-A PR #423 at 5cc9faa 13/13 green), combined OpenSpec archive PR #424 (42fd622, 33s focused CI, 0-finding Claude closure in 32s), 4-profile local sync, Publish skills (48249264474, build 3m51s, deploy 10s), Verify skills (48249264534, 40s), and 181/181 live GitHub Pages byte parity in ~40m total wall time (06:32Z-07:12Z) with 0 CI failures and 0 flakes. PR #423 (run 48247640295, w40-pr423-timings.json) verified big speed wins: fixture-sharding delivery-operations-briefs.test.mjs cut its Win32 span 142.4s -> 92.8s (-49.6s, -35%), relieved low-touch-delivery.test.mjs (209.9s -> 95.9s Win32), and dropped ubuntu-latest to 2m57s. Next slowest CI bottlenecks revealed by w40-pr423-timings.json: windows-latest (5/8) at 4m49s (protected-finish.test.mjs 220.5s), macos-latest (3/4) at 4m41s (low-touch-delivery.test.mjs 102.7s), and wiki.test.mjs online health test at 40.5s (42% of the 96s wiki suite). All three are directly targeted in Wave 41.",
+    "preventable_roundtrips": "0 CI failures, 0 flakes, and 0 review retries across the entire wave (4/4 Claude Opus 5.5 R1 approvals: W40-C 59s, W40-B 2m38s, W40-A 1m25s, Archive PR #424 32s with 0 findings), and holding W40-A push until PR #422 merged saved a full 13-runner CI run with a 0-conflict rebase. All 10 actionable R1 low advisories (4 on W40-C, 3 on W40-A, 3 on W40-B) are folded directly into the 3 disjoint Wave 41 briefs.",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 39 Supervisor pane term_fd3e36fb on startup, closed all 3 Driver panes immediately upon Claude R1 approval, kept all wave telemetry/timings/pr-watch inputs in off-git JSON records, and stayed well below context limits (372 KB / 219 transcript lines, 0 compactions). Ready to rotate cleanly to a fresh 0%-context visible Orca pane for Wave 41 (waves_remaining: 2).",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction wipes (explicitly guarded in Driver briefs and now eliminated in code by W40-B --copy-node-modules). Minor CLI ergonomics observed: verify-pages-parity.mjs requires a temp dist dir from npm run build -- --out <tmp> and install-local-skills.mjs --update already updates all 4 profiles automatically without --target.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 42fd622. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 24,642 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 17,493 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, 4 Claude Opus 5.5 R1 approvals, 0 CI flakes/retries, 0 Aikido threads, 0-conflict rebase, 33s archive CI, 4-profile sync, Publish skills 3m51s, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 41 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (verified via overlap-check, wiki-check --strict, and wave-plan --readiness-lint with 0 headroomAlerts): (1) wiki priority 98 (wiki-main-ci-host-parity-and-online-test-speed: speed up the 40.5s online health test in wiki.test.mjs and close all 4 W40-C Claude R1 low advisories on host-validation parity, enterprise origin parsing, mixed-host dedup, and missing-origin unpushed_main assertion); (2) ai-coding-agent-skills priority 96 (ci-w40-shard-recalibration-and-briefs-cohort-hardening: recalibrate all 75 win32 + 75 darwin weights from measured PR #423 run 48247640295 timings to pull windows-latest (5/8) 4m49s and macos-latest (3/4) 4m41s below ~3m45s, restore post-expiry/history forged-event coverage in delivery-operations-briefs.test.mjs, and name explicit Windows cohorts in native-test-scheduling spec/tests); (3) ai-coding-agent-skills priority 90 (worktree-copy-witness-cleanup-and-dangling-link-coverage, 100% file/spec disjoint: close all 3 W40-B Claude R1 low advisories on copy-mode primary node_modules witness verification, copy failure diagnostics + staging cleanup, and dangling/intra-worktree link tests)."
+  }
+}
