@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-main-ci-host-parity-and-online-test-speed
 change_id: wiki-main-ci-host-parity-and-online-test-speed-01m9ctccxgv762f3r6g9mqfyz5
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 track: loop-improvement
 priority: 98
@@ -15,6 +15,10 @@ scope_paths: scripts/wiki.mjs, scripts/wiki-overlap.mjs, scripts/wiki.test.mjs
 scope_specs: none
 next_action: Driver implementing online test speed optimization and Wave 40-C host parity advisories
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: c00cbb5e8d36a0ace9754edf0505ae16845e7c45
+receipt_sha256: none
+summary: "Unified GitHub host validation across wiki.mjs and wiki-overlap.mjs, added enterprise origin URL parsing and mixed-host/missing-origin tests, and cut online reconcile test wall time 32.5s -> 17.0s."
 ---
 
 # Change Brief: Wiki Main CI Host Parity and Online Test Speed
