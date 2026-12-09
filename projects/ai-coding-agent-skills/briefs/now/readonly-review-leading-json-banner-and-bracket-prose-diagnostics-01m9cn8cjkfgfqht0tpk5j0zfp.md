@@ -8,14 +8,14 @@ github_issue: "#416"
 prs: ["#417"]
 lane: now
 status: in-progress
-stage: pr-checks
+stage: merged-pending-archive
 track: loop-improvement
 priority: 84
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
-worktree_head: 26fb211d92cf2129e5fe53d95e0e0d138364c17c
-next_action: Watching PR #417 CI checks (--settle-all) before squash merge
+worktree_head: 6653bebb4f53a93a6044c9cb150091f85fcd663d
+next_action: PR #417 merged at 6653beb; waiting on PR #418 merge for combined Wave 39 OpenSpec archive PR
 updated: 2026-12-09
 ---
 
