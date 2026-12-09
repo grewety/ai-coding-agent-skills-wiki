@@ -64,10 +64,14 @@ function writeReciprocal(repo, vaultRoot, projectKey, repository) {
   ].join("\n"));
 }
 
+function writeGitIdentity(repo, email = "t@example.com") {
+  appendFileSync(path.join(repo, ".git", "config"), `\n[user]\n\tname = Test\n\temail = ${email}\n`);
+}
+
 function vault() {
   const root = mkdtempSync(path.join(canonicalTmp(), "wiki-"));
   run("git", ["init"], root);
-  appendFileSync(path.join(root, ".git", "config"), "\n[user]\n\tname = Test\n\temail = t@example.com\n");
+  writeGitIdentity(root);
   writeFileSync(path.join(root, ".gitignore"), "_meta/local.md\n.obsidian/\n");
   writeFileSync(path.join(root, "hot.md"), "# Hot\n\nShort index.\n");
   writeFileSync(path.join(root, "index.md"), "# Index\n\n```dataview\nTABLE file.link FROM \"projects\"\n```\n");
@@ -100,6 +104,18 @@ function vault() {
 
 function rules(findings) {
   return findings.map((item) => item.rule);
+}
+
+function fixtureFingerprint(root) {
+  // Include untracked files and direct writes to .git (refs, config, index, etc.).
+  return readdirSync(root, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((entry) => {
+      const file = path.join(root, entry.name);
+      if (entry.isDirectory()) return [entry.name, fixtureFingerprint(file)];
+      assert.ok(entry.isFile(), `Unexpected fixture entry: ${file}`);
+      return [entry.name, sha256Hex(readFileSync(file))];
+    });
 }
 
 test("passes a minimal 2-file-per-project vault and ignores machine-local notes", () => {
@@ -196,8 +212,7 @@ test("reconcile compares briefs/now directly against git and GitHub", () => {
   const wt = mkdtempSync(path.join(canonicalTmp(), "wt-"));
   rmSync(wt, { recursive: true, force: true });
   run("git", ["init"], repo);
-  run("git", ["config", "user.email", "t@example.com"], repo);
-  run("git", ["config", "user.name", "Test"], repo);
+  writeGitIdentity(repo);
   run("git", ["remote", "add", "origin", "https://github.com/example/widget.git"], repo);
   writeReciprocal(repo, root, "demo", "example/widget");
   writeFileSync(path.join(repo, "README.md"), "hello\n");
@@ -293,8 +308,7 @@ test("reconcile supports multiple projects, ahead/not_ancestor classification, a
   const wtA = mkdtempSync(path.join(canonicalTmp(), "wt-a-"));
   rmSync(wtA, { recursive: true, force: true });
   run("git", ["init"], repoA);
-  run("git", ["config", "user.email", "t@example.com"], repoA);
-  run("git", ["config", "user.name", "Test"], repoA);
+  writeGitIdentity(repoA);
   run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], repoA);
   writeReciprocal(repoA, root, "demo", "example/demo");
   writeFileSync(path.join(repoA, "a.txt"), "one\n");
@@ -604,7 +618,6 @@ test("online reconcile and doctor check each repository's latest completed main 
   }
   run("git", ["symbolic-ref", "HEAD", "refs/heads/main"], root);
   run("git", ["commit", "--allow-empty", "-m", "initial main"], root);
-  run("git", ["remote", "add", "origin", `https://github.com/${wikiRepo}.git`], root);
   run("git", ["init"], product);
   run("git", ["remote", "add", "origin", `https://github.com/${productRepo}.git`], product);
   mkdirSync(path.join(root, "_meta"));
@@ -633,15 +646,16 @@ test("online reconcile and doctor check each repository's latest completed main 
   const readOnlyGitOperations = new Set(["cat-file blob", "config --get", "remote get-url", "worktree list", "--no-optional-locks status"]);
   const originalSpawn = spawnSync;
   const spawn = t.mock.method(childProcess, "spawnSync", (command, args, options) => {
-    if (command === "git" && gitReads) {
+    const reads = command === "git" && (options?.cwd === product ? gitReads?.product : gitReads?.wikiState);
+    if (reads) {
       const [verb, operation] = args[0] === "-C" ? args.slice(2) : args;
       if (!readOnlyGitCommands.has(verb) && !readOnlyGitOperations.has(`${verb} ${operation}`)) {
         unexpectedGitCommand = args.join(" ");
         throw new Error("Expected read-only Git during the gh response cases");
       }
       const key = JSON.stringify([args, options?.cwd, options?.encoding, options?.maxBuffer]);
-      if (!gitReads.has(key)) gitReads.set(key, originalSpawn(command, args, options));
-      return gitReads.get(key);
+      if (!reads.has(key)) reads.set(key, originalSpawn(command, args, options));
+      return reads.get(key);
     }
     if (command !== "gh") return originalSpawn(command, args, options);
     if (args[0] === "auth") return { status: 0 };
@@ -663,17 +677,28 @@ test("online reconcile and doctor check each repository's latest completed main 
     ]) };
   });
   syncBuiltinESMExports();
-  const checkOnline = (expectedRepos = [wikiRepo, productRepo], workflowReads) => {
+  // The public product checkout stays fixed. Wiki reads can be reused only
+  // while varying gh responses with the wiki and its bindings held fixed.
+  const productReads = { reconcile: new Map(), doctor: new Map(), fingerprint: fixtureFingerprint(product) };
+  const assertCacheState = (wikiReads) => {
+    assert.deepEqual(fixtureFingerprint(product), productReads.fingerprint, "Product fixture changed during cached Git reads");
+    if (wikiReads) {
+      assert.deepEqual(fixtureFingerprint(root), wikiReads.fingerprint, "Wiki fixture changed during the gh response cases");
+    }
+  };
+  const checkOnline = (expectedRepos = [wikiRepo, productRepo], wikiReads) => {
+    assertCacheState(wikiReads);
     try {
-      gitReads = workflowReads?.reconcile;
+      gitReads = { product: productReads.reconcile, wikiState: wikiReads?.reconcile };
       const reconciled = reconcile(root, { online: true });
-      gitReads = workflowReads?.doctor;
+      gitReads = { product: productReads.doctor, wikiState: wikiReads?.doctor };
       const diagnosis = doctor(root, { online: true });
       assert.deepEqual(queried.splice(0), [...expectedRepos, ...expectedRepos]);
       return { reconciled, diagnosis };
     } finally {
       gitReads = undefined;
       assert.equal(unexpectedGitCommand, undefined, `Unexpected Git command during cached reads: ${unexpectedGitCommand}`);
+      assertCacheState(wikiReads);
     }
   };
   const assertHealthy = ({ reconciled, diagnosis }) => {
@@ -681,9 +706,13 @@ test("online reconcile and doctor check each repository's latest completed main 
     assert.equal(reconciled.drift, false, reconciled.messages.join("\n"));
     assert.equal(diagnosis.ok, true, JSON.stringify(diagnosis.checks));
   };
-  const assertWarning = ({ reconciled, diagnosis }, name, message) => {
+  const assertCheck = ({ reconciled, diagnosis }, name, status, message) => {
     assert.ok(reconciled.messages.includes(`${name}: ${message}`));
-    assert.ok(diagnosis.checks.some((check) => check.name === name && check.status === "warn" && check.message === message));
+    assert.ok(diagnosis.checks.some((check) => check.name === name && check.status === status && check.message === message), message);
+  };
+  const assertWarning = (result, name, message) => assertCheck(result, name, "warn", message);
+  const assertCompletedCi = (result, repo) => {
+    assertCheck(result, "main_ci", "ok", `${repo} main CI: 2 completed workflow(s) checked`);
   };
   const assertPendingParity = (result) => {
     const { reconciled, diagnosis } = result;
@@ -696,20 +725,23 @@ test("online reconcile and doctor check each repository's latest completed main 
     assert.deepEqual(diagnosis.checks.find(({ name }) => name === "unpushed_main"), { name: "unpushed_main", status: "warn", message });
   };
   try {
-    run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
-    assertHealthy(checkOnline());
-    run("git", ["remote", "remove", "origin"], root);
     const missingOrigin = checkOnline([productRepo]);
     assertWarning(missingOrigin, "main_ci", "Wiki main CI verification pending (origin remote is missing)");
     assertPendingParity(missingOrigin);
     run("git", ["remote", "add", "origin", `https://github.com/${wikiRepo}.git`], root);
+    const missingTrackingRef = checkOnline();
+    assertPendingParity(missingTrackingRef);
+    assertCompletedCi(missingTrackingRef, wikiRepo);
     run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
+    run("git", ["remote", "set-url", "origin", `git@github.com:${wikiRepo}`], root);
     run("git", ["branch", "-m", "feature"], root);
-    assertPendingParity(checkOnline());
+    const scpOrigin = checkOnline();
+    assertPendingParity(scpOrigin);
+    assertCompletedCi(scpOrigin, wikiRepo);
     run("git", ["branch", "-m", "main"], root);
     // Only gh responses vary in this block. Each command reads Git independently
     // on its first run, and the mock guards against mutations while reusing reads.
-    const workflowGitReads = { reconcile: new Map(), doctor: new Map() };
+    const workflowGitReads = { reconcile: new Map(), doctor: new Map(), fingerprint: fixtureFingerprint(root) };
     for (const runs of [[], [workflow(wikiRepo, 15, "", "queued"), workflow(wikiRepo, 14, "", "in_progress")]]) {
       unavailable = { status: 0, stdout: JSON.stringify(runs) };
       const { reconciled, diagnosis } = checkOnline(undefined, workflowGitReads);
@@ -747,11 +779,12 @@ test("online reconcile and doctor check each repository's latest completed main 
       assert.ok(diagnosis.checks.some(({ status, message }) => status === "warn" && message.includes("main CI verification pending")));
     }
     unavailable = undefined;
+    run("git", ["remote", "set-url", "origin", `ssh://git@github.com/${wikiRepo}.git`], root);
     run("git", ["switch", "-c", "feature"], root);
     run("git", ["commit", "--allow-empty", "-m", "feature work"], root);
     const feature = checkOnline();
-    assert.equal(feature.reconciled.drift, false);
-    assert.equal(feature.diagnosis.ok, true);
+    assertHealthy(feature);
+    assertCompletedCi(feature, wikiRepo);
     run("git", ["switch", "main"], root);
     run("git", ["commit", "--allow-empty", "-m", "local wiki update"], root);
     const { reconciled, diagnosis } = checkOnline();
@@ -782,9 +815,7 @@ test("online reconcile and doctor check each repository's latest completed main 
     run("git", ["remote", "set-url", "origin", `https://user@${host}:443/${wikiRepo}.git`], root);
     const mixed = checkOnline([`${host}/${wikiRepo}`, productRepo, `${host}/${productRepo}`]);
     assertHealthy(mixed);
-    const completed = `${host}/${productRepo} main CI: 2 completed workflow(s) checked`;
-    assert.ok(mixed.reconciled.messages.includes(`main_ci: ${completed}`));
-    assert.ok(mixed.diagnosis.checks.some((check) => check.name === "main_ci" && check.status === "ok" && check.message === completed));
+    assertCompletedCi(mixed, `${host}/${productRepo}`);
     const unsupported = "github.example.test";
     run("git", ["remote", "set-url", "origin", `https://${unsupported}/${second.repository}.git`], enterpriseProduct);
     assert.throws(() => addProject(root, {
@@ -802,6 +833,24 @@ test("online reconcile and doctor check each repository's latest completed main 
     assertWarning(result, "main_ci", "Wiki main CI verification pending (origin is not a GitHub repository)");
     assertWarning(result, "main_ci", `second main CI verification pending (unsupported GitHub host ${unsupported} for ${second.repository})`);
     assert.ok(result.reconciled.messages.includes("second github verification pending (unsupported remote provider)"));
+
+    const offlineCallCount = spawn.mock.calls.length;
+    const offline = reconcile(root);
+    assert.equal(offline.drift, true);
+    assert.ok(offline.messages.includes("second checkout unavailable (unsupported remote provider)"));
+    const worktreeInventories = spawn.mock.calls.slice(offlineCallCount).filter(({ arguments: [command, args] }) =>
+      command === "git" && args[0] === "worktree" && args[1] === "list");
+    assert.ok(worktreeInventories.some(({ arguments: [, , options] }) => options.cwd === product));
+    assert.ok(worktreeInventories.every(({ arguments: [, , options] }) => options.cwd !== enterpriseProduct));
+
+    const diagnosisOffline = doctor(root);
+    assert.equal(diagnosisOffline.ok, false);
+    assert.deepEqual(diagnosisOffline.checks.find(({ name }) => name === "local:second:repo"), {
+      name: "local:second:repo",
+      status: "fail",
+      message: "Target Repository cannot be verified (unsupported remote provider)",
+    });
+    assert.ok(spawn.mock.calls.slice(offlineCallCount).every(({ arguments: [command] }) => command !== "gh"));
   } finally {
     spawn.mock.restore();
     syncBuiltinESMExports();
@@ -1020,8 +1069,7 @@ test("reconcile and doctor support 2+ concurrent briefs/now with linked git work
   rmSync(wtB, { recursive: true, force: true });
 
   run("git", ["init"], repo);
-  run("git", ["config", "user.email", "t@example.com"], repo);
-  run("git", ["config", "user.name", "Test"], repo);
+  writeGitIdentity(repo);
   run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], repo);
   writeReciprocal(repo, root, "demo", "example/demo");
   writeFileSync(path.join(repo, "README.md"), "base\n");
@@ -1668,8 +1716,7 @@ test("reconcile treats wip/* linked worktrees as informational while failing on 
   }
 
   run("git", ["init"], repo);
-  run("git", ["config", "user.email", "t@example.com"], repo);
-  run("git", ["config", "user.name", "Test"], repo);
+  writeGitIdentity(repo);
   run("git", ["remote", "add", "origin", "https://github.com/example/widget.git"], repo);
   writeReciprocal(repo, root, "demo", "example/widget");
   writeFileSync(path.join(repo, "README.md"), "hello\n");
@@ -1702,36 +1749,23 @@ test("reconcile treats wip/* linked worktrees as informational while failing on 
   assert.match(activeWithWip.stdout, /non-brief worktree \(wip\): wip\/ci-runner-pilot/);
   assert.match(activeWithWip.stdout, /reconcile ok \(demo main [0-9a-f]{8}; active 1\)/);
 
-  // Orphaned archive/* worktree still fails reconcile with orphan_worktree.
-  run("git", ["worktree", "add", "-b", "archive/stale-closure", archiveWt], repo);
-  const orphanArchive = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
-  assert.equal(orphanArchive.status, 1);
-  assert.match(orphanArchive.stdout, /orphan_worktree.*archive\/stale-closure/);
-  run("git", ["worktree", "remove", "--force", archiveWt], repo);
-
-  // Linked worktree on a non-wip, non-change branch (e.g. feature/stray) fails as orphan_worktree.
-  run("git", ["worktree", "add", "-b", "feature/stray", featureWt], repo);
-  const orphanFeature = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
-  assert.equal(orphanFeature.status, 1);
-  assert.match(orphanFeature.stdout, /orphan_worktree.*feature\/stray/);
-  run("git", ["worktree", "remove", "--force", featureWt], repo);
-
-  // A wip/<change_id> branch carries a brief identity, so it is NOT exempted as wip.
+  // Exercise all orphan branch forms in the same inventory with the matched brief.
   const idWip = "wip-tracked-0123456789abcdefghjkmnpqrt";
-  run("git", ["worktree", "add", "-b", `wip/${idWip}`, wipIdWt], repo);
-  const orphanWipId = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
-  assert.equal(orphanWipId.status, 1);
-  assert.doesNotMatch(orphanWipId.stdout, new RegExp(`non-brief worktree \\(wip\\): wip/${idWip}`));
-  assert.match(orphanWipId.stdout, new RegExp(`orphan_worktree.*wip/${idWip}`));
-  run("git", ["worktree", "remove", "--force", wipIdWt], repo);
-
-  // An orphaned change/* worktree alongside an active matched brief still fails with orphan_worktree.
   const idOther = "extra-change-0123456789abcdefghjkmnpqrv";
-  run("git", ["worktree", "add", "-b", `change/${idOther}`, otherChangeWt], repo);
-  const orphanChangeActive = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
-  assert.equal(orphanChangeActive.status, 1);
-  assert.match(orphanChangeActive.stdout, new RegExp(`orphan_worktree.*change/${idOther}`));
-  run("git", ["worktree", "remove", "--force", otherChangeWt], repo);
+  const orphanWorktrees = [
+    ["archive/stale-closure", archiveWt],
+    ["feature/stray", featureWt],
+    [`wip/${idWip}`, wipIdWt],
+    [`change/${idOther}`, otherChangeWt],
+  ];
+  for (const [branch, dir] of orphanWorktrees) run("git", ["worktree", "add", "-b", branch, dir], repo);
+  const orphans = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(orphans.status, 1);
+  assert.doesNotMatch(orphans.stdout, new RegExp(`non-brief worktree \\(wip\\): wip/${idWip}`));
+  for (const [branch, dir] of orphanWorktrees) {
+    assert.match(orphans.stdout, new RegExp(`orphan_worktree.*${branch}`));
+    run("git", ["worktree", "remove", "--force", dir], repo);
+  }
 
   // With briefs/now/ empty and an orphaned change/* worktree alongside wip/*, reconcile still fails.
   rmSync(path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`));
@@ -1941,8 +1975,7 @@ test("wave-plan --emit-rotation renders deterministic successor handover prompt 
   const root = vault();
   const repo = mkdtempSync(path.join(canonicalTmp(), "repo-rot-"));
   run("git", ["init"], repo);
-  run("git", ["config", "user.email", "t@example.com"], repo);
-  run("git", ["config", "user.name", "Test"], repo);
+  writeGitIdentity(repo);
   run("git", ["remote", "add", "origin", "https://github.com/example/widget.git"], repo);
   writeReciprocal(repo, root, "demo", "example/widget");
   writeFileSync(path.join(repo, "README.md"), "hello\n");
@@ -2380,8 +2413,7 @@ test("wiki-check validates depends_on, duplicate title prefix, and priority; wav
 
   const repo = mkdtempSync(path.join(canonicalTmp(), "wiki-headroom-repo-"));
   run("git", ["init", "-b", "main"], repo);
-  run("git", ["config", "user.name", "Test"], repo);
-  run("git", ["config", "user.email", "test@example.com"], repo);
+  writeGitIdentity(repo, "test@example.com");
   run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], repo);
   const skillDir = path.join(repo, "skills", "cat", "demo-skill");
   mkdirSync(path.join(skillDir, "scripts"), { recursive: true });
