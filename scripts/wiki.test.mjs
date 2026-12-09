@@ -25,6 +25,11 @@ function run(command, args, cwd) {
 
 const canonicalTmp = () => realpathSync.native(tmpdir());
 
+function normalizeNativePath(value) {
+  const resolved = path.resolve(realpathSync.native(path.resolve(value)));
+  return process.platform === "win32" ? resolved.toLowerCase() : resolved;
+}
+
 test("script tests canonicalize the temporary directory before building paths", () => {
   const scripts = path.dirname(wiki);
   const canonicalCall = /\brealpathSync\s*\.\s*native\s*\(\s*(?:os\s*\.\s*)?tmpdir\s*\(\s*\)\s*\)/g;
@@ -847,10 +852,12 @@ test("online reconcile and doctor check each repository's latest completed main 
       if (command !== "git") return [];
       const [verb, operation] = args[0] === "-C" ? args.slice(2) : args;
       if (verb !== "worktree" || operation !== "list") return [];
-      return [args[0] === "-C" ? path.resolve(options?.cwd ?? process.cwd(), args[1]) : options?.cwd];
+      const cwd = options?.cwd ?? process.cwd();
+      return [args[0] === "-C" ? path.resolve(cwd, args[1]) : cwd];
     });
-    assert.ok(worktreeInventories.includes(product));
-    assert.ok(!worktreeInventories.includes(enterpriseProduct));
+    const inventoryPaths = worktreeInventories.map(normalizeNativePath);
+    assert.ok(inventoryPaths.includes(normalizeNativePath(product)));
+    assert.ok(!inventoryPaths.includes(normalizeNativePath(enterpriseProduct)));
 
     const diagnosisOffline = doctor(root);
     assert.equal(diagnosisOffline.ok, false);
@@ -1744,7 +1751,8 @@ test("reconcile treats scratch wip/* as informational and fails for each orphan 
 
   // Adding an active brief + matching change/* worktree also passes alongside wip/*.
   const idA = "wip-sibling-0123456789abcdefghjkmnpqrs";
-  run("git", ["worktree", "add", "--no-checkout", "-b", `change/${idA}`, changeWt], repo);
+  run("git", ["worktree", "add", "-b", `change/${idA}`, changeWt], repo);
+  assert.equal(run("git", ["status", "--porcelain"], changeWt), "");
   const shaA = run("git", ["rev-parse", "HEAD"], changeWt).trim();
   const briefPath = path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`);
   const brief = `---\ntitle: Sibling\ntype: brief\nproject: demo\nslug: wip-sibling\nchange_id: ${idA}\ngithub_issue: 11\nprs: null\nworktree_head: ${shaA}\nlane: now\nstatus: active\nupdated: 2026-12-06\n---\n\n# Sibling\n`;
@@ -1763,6 +1771,13 @@ test("reconcile treats scratch wip/* as informational and fails for each orphan 
   // Keep the matched brief and rename the single orphan through each branch form.
   writeFileSync(briefPath, brief);
   run("git", ["worktree", "remove", "--force", wipWt], repo);
+  const baseline = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(baseline.status, 0, baseline.stderr || baseline.stdout);
+  const [reciprocalNotice, ...baselineSummary] = baseline.stdout.trimEnd().split(/\r?\n/);
+  assert.equal(reciprocalNotice, "demo reciprocal private pointer verification pending");
+  assert.equal(baselineSummary.length, 1, baseline.stdout);
+  assert.match(baselineSummary[0], /^reconcile ok \(demo main [0-9a-f]{8}; active 1\)$/);
+
   const idWip = "wip-tracked-0123456789abcdefghjkmnpqrt";
   const idOther = "extra-change-0123456789abcdefghjkmnpqrv";
   const firstOrphan = "archive/stale-closure";
@@ -1771,10 +1786,10 @@ test("reconcile treats scratch wip/* as informational and fails for each orphan 
     if (branch !== firstOrphan) run("git", ["branch", "-m", branch], orphanWt);
     const orphan = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
     assert.equal(orphan.status, 1, `${branch}: ${orphan.stderr || orphan.stdout}`);
-    const diagnostics = orphan.stdout.split(/\r?\n/).filter((line) => line.includes("(orphan_worktree)"));
+    const [notice, ...diagnostics] = orphan.stdout.trimEnd().split(/\r?\n/);
+    assert.equal(notice, reciprocalNotice);
     assert.equal(diagnostics.length, 1, orphan.stdout);
-    assert.ok(diagnostics[0].includes(` ${branch} (`), diagnostics[0]);
-    assert.ok(!orphan.stdout.includes(`non-brief worktree (wip): ${branch}`), orphan.stdout);
+    assert.ok(diagnostics[0].startsWith(`demo worktree drift (orphan_worktree): linked worktree ${branch} (`), orphan.stdout);
   }
 });
 
