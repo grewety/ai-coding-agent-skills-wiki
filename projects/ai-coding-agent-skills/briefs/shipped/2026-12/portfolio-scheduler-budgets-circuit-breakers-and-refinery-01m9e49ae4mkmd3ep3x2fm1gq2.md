@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: portfolio-scheduler-budgets-circuit-breakers-and-refinery
 change_id: portfolio-scheduler-budgets-circuit-breakers-and-refinery-01m9e49ae4mkmd3ep3x2fm1gq2
-github_issue: "#475"
-lane: now
-status: in-progress
+github_issue: 475
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: ["#476"]
+prs: "476, 477"
 worktree_head: d35868a1caa9f90339fe7ef56425d4ca329c8af7
 next_action: Waiting for PR #476 CI + Aikido checks to settle on d35868a1
 priority: 70
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-portfolio.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: f85be94e7cba6ec36f55710be42d117dff6ccd0f
+receipt_sha256: none
+summary: "Shipped multi-repo portfolio scheduler (wave-plan --all-projects --portfolio), private rolling daily/weekly USD & run budgets (80% warn / 100% auto-pause, budget-status), consecutive-failure circuit breakers (brief N=2, project N=3, circuit-record/circuit-reset), serialized per-repo Refinery gate with abandon recovery (wave-train.mjs), and wiki-delivery-sync 1.14.0 / release-train-supervisor 1.12.0 / delivery-operations 1.20.0 (Issue #475, PR #476 at 5ad7ab58, Archive PR #477 at f85be94e)."
 ---
 
 # Change Brief: Portfolio Scheduler Budgets Circuit Breakers and Refinery

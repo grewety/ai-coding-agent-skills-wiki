@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w53",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w53-verification.json",
+    "sha256": "4c2e2a04f9c68ecea1a664681fca4f05929749b8bb4dea264eae36efa93e362a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w53-friction.json",
+      "sha256": "1371a2bbbb6756ab1dbad2b5fddb9bb1c98bcfb4a2127e7ab98203965f0297d6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 53 shipped Portfolio Scheduler, Budgets, Circuit Breakers & Refinery Gate (Issue #475, PR #476 merged at 5ad7ab58, Archive PR #477 merged at f85be94e, 4-profile install:local --update, Verify skills main run 48434620335 success) in ~69m wall time (~54m excluding the 15m GitHub macOS runner acquisition outage). Stage breakdown: startup, prior-pane cleanup, issue #475, worktree & claim 4m; Codex Driver R1 26m48s (dca3c3f9, 39 files, +1426/-103, check-candidate 2.5s with 0 warnings); Claude Opus 5.5 R1 review 2m48s (changes-requested: 1 medium Refinery abandon lock recovery + 4 low); Codex Driver R2 remediation 9m34s (d35868a1, 18 files, check-candidate 2.6s 0 warnings); Claude Opus 5.5 R2 incremental review 42s (approve); PR #476 CI 19m41s total (Ubuntu 2m37s, 8/8 Windows 2m51s-4m01s, Aikido check code 53s with 0 threads, macOS 3/4 & 4/4 green, 15m02s steps:0 runner outage on macOS 1/4 & 2/4 recovered in 4m24s via gh run rerun --failed, 13/13 green 0 flakes); merge + archive-change.mjs 35s (4c0a0456, +12 lines); parallel Claude Opus 5.5 closure review 25s (0 findings approve) + Archive PR #477 CI 43s; merge + retire + 4-profile install:local --update 15s.",
+    "preventable_roundtrips": "Zero Aikido/CI code-fix roundtrips (Wave 52's phase-brief rule requiring pure ESM import of shared record-io.mjs eliminated hosted Aikido PR file-inclusion threads on the first push: 0 threads on PR #476 and PR #477). One R1 -> R2 review roundtrip (+10m16s) driven by: (1) missing explicit Refinery abandon/cancel recovery path for stuck claims, (2) missing future-timestamp write/read clock guard in wiki-portfolio.mjs, (3) broken main CI urgency elevating unrelated feature briefs, (4) active Now briefs not counted against global --max-drivers, and (5) deleting references/runtime-provenance.md because tests asserted 35 files on wiki-delivery-sync (now explicitly documented for Wave 54+: update tests/well-known-skills.test.mjs and tests/release-notes.test.mjs file counts rather than deleting unrelated reference docs when adding planned scripts).",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_8da477f4); retired predecessor (term_1cf417b5) closed cleanly on startup (ptyKilled: true). Used atomic phase-brief.md, remediation-r2.md, supervisor-decision.json, and driver-handover.json; paired orca terminal wait --for tui-idle + schedule floors and gh pr checks --watch; parallelized Archive PR #477 CI (43s) with Claude Opus 5.5 closure review (25s). Completed wave compaction-free at 440 KB / 264 transcript lines (compacted: false; crossed 250-line soft rotation threshold right at wave closeout, triggering clean rotation for Wave 54).",
+    "unexpected_footguns": "1) GitHub Actions macOS runner queue congestion caused verified steps:0 cancelled outages at exactly 15m02s on macos-latest (1/4) and (2/4) during PR #476 R1, adding ~15m wall time before gh run rerun --failed succeeded cleanly in 4m24s. 2) Codex Driver R1 deleted references/runtime-provenance.md to avoid updating literal 35-file assertions in tests/well-known-skills.test.mjs and tests/release-notes.test.mjs (caught by Claude Opus 5.5 R1 and restored byte-for-byte at 36/50 files). 3) Inline YAML array syntax prs: [\"#476\"] is required in brief frontmatter (multi-line YAML list rejected by wiki-check). 4) Claude Opus 5.5 R2 noted two low non-blocking follow-ups for future polish: optional operator identity / post-merge guard on refinery abandon --force, and using merge_admitted_at in post-check-merge re-rebase freshness check.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on f85be94e. openspec/specs/delivery-wiki/spec.md is 34,511 B (+531 B; 3,739 B below 38,250 B warn and 10,489 B below 45,000 B cap); openspec/specs/release-train-supervision/spec.md is 32,550 B (+524 B; 5,700 B below 38,250 B warn); wiki-portfolio.mjs is 22,305 B; wiki-wave.mjs is 24,711 B; wiki.mjs is 40,298 B (9,202 B below 49,500 B warn); scaffold.mjs is 39,114 B (10,386 B below 49,500 B warn); wave-train.mjs is 32,213 B (17,287 B below 49,500 B warn); wiki-delivery-sync is 36/50 files (10 below 46 warn); release-train-supervisor is 21/50 files (25 below 46 warn); runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 53 (pre-authorized by Wave-Train mandate; R1 -> R2 remediation and verified steps:0 macOS runner outage rerun handled cleanly without operator interruption).",
+    "plan_overhaul_actions": "1) Unblocked Wave 54: zero-token-heartbeat-signal-harvesters-and-roi-ledger-01m9e49cp3pxqh8d0rrcc3mb76 (priority 65, sequential; remaining brief async-decision-gates-and-hermes-orchestrator-adapter-01m9e49f0ya31y5pyx80fctn3t depends on it) is now the sole eligible ready brief in briefs/next/. 2) Carry explicit Wave 54 phase-brief guidance: retain Windows Git usr/bin PATH hint, require pure ESM import of shared record-io.mjs (0 Aikido threads on first push in W53), explicitly state that adding wiki-heartbeat.mjs raises wiki-delivery-sync from 36 -> 37 files (update tests/well-known-skills.test.mjs & tests/release-notes.test.mjs to 37; NEVER delete existing references to keep old counts), require explicit non-future clock guards on new private ledger writes, and keep delivery-wiki/spec.md delta <= 900 B (3,739 B remaining before 38,250 B warn). 3) No new pitfalls needed in runbooks/pitfalls.md (7/15 [external] rules clean, 0 shipped-fix links). 4) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 54 (waves_remaining: 8, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}
