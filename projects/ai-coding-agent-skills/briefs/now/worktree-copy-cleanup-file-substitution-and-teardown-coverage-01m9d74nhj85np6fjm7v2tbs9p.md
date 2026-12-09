@@ -7,10 +7,10 @@ change_id: worktree-copy-cleanup-file-substitution-and-teardown-coverage-01m9d74
 github_issue: 451
 lane: now
 status: active
-stage: pr-checks
+stage: merged-pending-archive
 prs: [452]
-worktree_head: 09e29adfdcaed64749a18e3300354db75488955c
-next_action: "Watching PR #452 CI checks"
+worktree_head: null
+next_action: "Merged PR #452 at bc3e89e; awaiting combined Wave 46 archive"
 track: loop-improvement
 priority: 90
 depends_on: none
