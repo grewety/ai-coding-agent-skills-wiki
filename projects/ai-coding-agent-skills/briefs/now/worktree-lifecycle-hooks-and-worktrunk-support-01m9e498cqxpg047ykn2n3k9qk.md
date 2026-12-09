@@ -4,13 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-lifecycle-hooks-and-worktrunk-support
 change_id: worktree-lifecycle-hooks-and-worktrunk-support-01m9e498cqxpg047ykn2n3k9qk
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#472"
+lane: now
+status: active
+stage: implementing
 prs: []
-worktree_head: null
-next_action: Ready for Wave 52 dispatch (Wave 51 shipped in PR #470/#471)
+worktree_head: ca02f5960575bcecf30e9bba6bf5b6961e4d90d6
+next_action: Wave 52 Codex Driver implementing Issue #472
 priority: 75
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/workspace-multiplexer-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, scripts/worktree-lifecycle.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/worktree-lifecycle.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
