@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w36",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w36-verification.json",
+    "sha256": "93e77aed7c5ecba9664b28069ecdf29a3172f62715a9afc0ca16d4d9dbb238b6"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w36-friction.json",
+      "sha256": "588461f2242cb7d3b20e0135a6e6558c6381ec2aead2681574c9a7f8400f5e29"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 36 shipped 3 cross-project parallel deliverables (W36-C wiki 5d9e7628, W36-B PR #402 0d15a546, W36-A PR #403 a252b7a6), combined OpenSpec archive PR #404 (554c23ad, 49s focused CI), 4-profile local skill sync, Publish skills (48206413080, build 2m43s + deploy 10s), and 181/181 live GitHub Pages byte parity in ~33m total wall time (01:08Z-01:41Z). Verified CI wins on PR #403 (run 48204800572, 0 flakes): Windows max shard dropped 240s -> 229s (2m13s-3m49s, 6/8 shards <= 3m14s), item55-pr-fix-lineage-goal-first macOS dropped 142.4s -> 58.0s (-84.4s / -59.3%), protected-finish dropped 159.8s -> 121.7s Win32 and 115.4s -> 72.0s macOS, and Ubuntu finished in 3m29s. Next critical-path targets for Wave 37: recalibrate scripts/shard-weights.json from PR #403 (w36-pr403-timings.json) to eliminate residual skew (macos-latest 2m04s-4m13s, windows-latest 2m13s-3m49s), and expand fixture shards 3->4 for the new #1 bottlenecks (item55-pr-fix-lineage-task-guided 150.4s #1 macOS, openspec-integration 152.3s #1 Win32, low-touch-delivery 150.3s #2 Win32, item55-pr-fix-lineage-goal-first 149.6s #3 Win32).",
+    "preventable_roundtrips": "ZERO review remediation cycles and ZERO CI reruns across the entire wave! All 4 Direct-CLI Claude Opus 5.5 reviews passed on Round 1 (W36-C 50s, W36-B 46s, W36-A 1m42s, combined archive PR #404 45s). Holding W36-A push until PR #402 merged saved a throwaway stale-base 13-runner CI run. Direct invocation of `node scripts/check-candidate.mjs --out` eliminated Wave 35's npm-banner roundtrip completely. One minor 1-line CLI flag retry occurred when invoking `gh api .../logs` without `--allow-escape-sequences` and `verify-pages-parity.mjs` with `--json` (fixed immediately in <5s).",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 35 Supervisor pane term_98e9503a on startup, closed all 3 Driver panes immediately upon Claude R1 approval, harvested all 75 Windows + 75 macOS per-file PR #403 timings into off-git wave records in 16s, and reached wave close cleanly well under session soft ceilings (201 transcript lines, 352 KB, compacted: false). Rotating cleanly to a fresh 0%-context Wave 37 Supervisor in a new visible Orca pane with waves_remaining: 1 and monotonic deadline 2026-12-09T09:07:00.000Z.",
+    "unexpected_footguns": "Three concrete findings from Claude Opus 5.5 R1 reviews across W36-A/B/C and Archive PR #404 are all converted into Wave 37 engineering briefs: (1) W36-A offline Ubuntu timing run flattened some hosted-Windows relative fixture durations in fixture-durations.json and prepareWindowsFixtureCache retries immediately with zero backoff delay; (2) W36-B `--check-candidate` non-object check emits the npm-banner hint even on empty files or top-level JSON arrays/scalars, and Archive PR #404 spec delta did not explicitly state that a single fenced JSON block is unwrapped before the object check (nor add a spec scenario for verify-pages-parity.mjs --concurrency -- --help); (3) W36-C `session-rotation.mjs` reports the same empty-lane error for both genuinely empty and all-blocked `next/` lanes and uses a generic invalid-payload error for unsupported modes.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 554c23ad! All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, native-test-scheduling 19,753 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,350 B, local-skill-installation 14,001 B, worktree-readonly-review 13,415 B. All 9 skill packages remain unchanged and well within limits. runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 4/4 R1 Claude approvals, 0 Aikido threads, 0 CI reruns, 0-conflict rebase, 49s archive CI, 4-profile local skill sync, Publish skills 2m43s+10s, 181/181 live Pages parity, and wiki closeout).",
+    "plan_overhaul_actions": "Overhauled Wave 37 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & reliability wins first): (1) ai-coding-agent-skills priority 98 (`ci-w36-shard-recalibration-fixture-expansion-and-csc-backoff-01m9c7czch6w9cdf2bez41mjwh`: recalibrate win32/darwin shard-weights.json from PR #403 run 48204800572, expand fixture shards 3->4 for item55-pr-fix-lineage-task-guided/goal-first, openspec-integration, and low-touch-delivery preserving proportional hosted weights, and add bounded injectable retry backoff to prepareWindowsFixtureCache), (2) ai-coding-agent-skills priority 88 (`readonly-review-non-object-diagnostics-and-fenced-spec-clarity-01m9c7czeg4g2srpkd80vcmv41`, 100% file/spec disjoint: distinct empty/non-object/banner --check-candidate diagnostics in run-readonly-review.mjs plus worktree-readonly-review delta spec clarification for fenced JSON unwrapping and verify-pages-parity --concurrency -- --help), and (3) wiki priority 85 (`wiki-rotation-blocked-vs-empty-lane-diagnostics-01m9c7czgnt156jzdwasrpm3sa`: distinguish empty vs all-blocked next/ lanes and explicit unsupported-mode diagnostics in session-rotation.mjs with real-subprocess tests)."
+  }
+}
