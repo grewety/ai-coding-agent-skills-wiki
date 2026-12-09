@@ -37,11 +37,11 @@ import {
   withLock,
 } from "./lib.mjs";
 import { checkVault } from "./wiki-check.mjs";
-import { isGitHubHost, lintNextBriefs, overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
+import { lintNextBriefs, overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
 import { planWave, renderRotationPrompt, renderWavePlan, waveHandover } from "./wiki-wave.mjs";
 import { auditWave, planPitfallsPrune, prepareWaveRecap, RETROSPECTIVE_KEYS, validateRetrospective } from "./wiki-wave-recap.mjs";
 export { overlapCheck, pathsOverlap } from "./wiki-overlap.mjs";
-import { addProject, boundRepositoryState, initVault, inspectVaultBaseline, privateSafe, readBindings, upgradeVault } from "./scaffold.mjs";
+import { addProject, boundRepositoryState, githubRemoteIdentity, initVault, inspectVaultBaseline, isGitHubHost, privateSafe, readBindings, upgradeVault } from "./scaffold.mjs";
 
 const help = `Usage:
   node scripts/wiki.mjs <command> [options]
@@ -962,12 +962,9 @@ function githubRepoSelector(host, repository) {
   return host === "github.com" ? repository : `${host}/${repository}`;
 }
 
-function githubOriginSelector(url) {
-  const match = /^(?:https:\/\/([^/:@]+)\/|git@([^/:@]+):|ssh:\/\/(?:git@)?([^/:@]+)(?::\d+)?\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(url.trim());
-  if (!match) return null;
-  const [, httpsHost, scpHost, sshHost, repository] = match;
-  const host = (httpsHost ?? scpHost ?? sshHost).toLowerCase();
-  return isGitHubHost(host) ? githubRepoSelector(host, repository) : null;
+export function githubOriginSelector(url) {
+  const identity = githubRemoteIdentity(url);
+  return identity ? githubRepoSelector(identity.host, identity.repository) : null;
 }
 
 function mainHealthChecks(root, productRepos, bindings) {
@@ -1352,6 +1349,7 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   if (options.unresolvedSelection) return { drift, pending: true, online, messages };
   if (options.online) {
     try {
+      if (!isGitHubHost(host)) throw new Error("unsupported remote provider");
       if (!verifiedCheckout) throw new Error("repository identity unverified");
       const github = verifyRemoteClaims(host, repo, shared, options.githubApi);
       github.assertCurrent();

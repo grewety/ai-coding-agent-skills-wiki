@@ -740,21 +740,30 @@ export function readBindings(contents) {
   const seen = new Set();
   for (const entry of projects) {
     validateProject(entry.project_key, entry.repository, entry.repository_root);
-    if (Object.hasOwn(entry, "repository_host") && !validHost(entry.repository_host)) throw new Error("Invalid repository host");
+    // Keep legacy DNS names readable so checks can report unsupported providers.
+    if (Object.hasOwn(entry, "repository_host") && !isDnsHost(entry.repository_host)) throw new Error("Invalid repository host");
     if (entry.project_path !== `projects/${entry.project_key}` || seen.has(entry.project_key.toLowerCase())) throw new Error("Conflicting private bindings");
     seen.add(entry.project_key.toLowerCase());
   }
   return projects;
 }
 
-function validHost(host) {
-  return typeof host === "string" && host.length <= 253 &&
+function isDnsHost(host) {
+  return typeof host === "string" && host.length <= 253 && host === host.trim() &&
     host.split(".").every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
 }
 
-function remoteIdentity(value, host) {
-  const match = /^(?:https:\/\/([^\/:@]+)\/|ssh:\/\/git@([^\/:@]+)\/|git@([^\/:@]+):)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/.exec(value.trim());
-  return match && (match[1] ?? match[2] ?? match[3]).toLowerCase() === host ? match[4] : null;
+export function isGitHubHost(host) {
+  return host === "github.com" || (isDnsHost(host) && host.endsWith(".ghe.com"));
+}
+
+export function githubRemoteIdentity(value) {
+  const match = /^(?:https:\/\/(?:(?:[\w.!$&'()*+,;=~:-]|%[\da-f]{2})+@)?([a-z0-9.-]+)(?::443)?\/|git@([a-z0-9.-]+):|ssh:\/\/(?:git@)?([a-z0-9.-]+)(?::\d+)?\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(value.trim());
+  if (!match) return null;
+  const [, httpsHost, scpHost, sshHost, repository] = match;
+  const host = (httpsHost ?? scpHost ?? sshHost).toLowerCase();
+  if (!isGitHubHost(host) || repository.split("/").some((part) => part === "." || part === "..")) return null;
+  return { host, repository };
 }
 
 export function boundRepositoryState(root, repository, host = "github.com") {
@@ -809,7 +818,8 @@ function canonicalCheckoutPath(name) {
 }
 
 function inspectBoundRepository(root, repository, host) {
-  if (!validHost(host) || !root || !path.isAbsolute(root)) return { state: "invalid binding" };
+  if (!isGitHubHost(host)) return { state: "unsupported remote provider" };
+  if (!root || !path.isAbsolute(root)) return { state: "invalid binding" };
   const canonicalRoot = canonicalCheckoutPath(root);
   if (!canonicalRoot) return { state: "missing or unsafe path" };
   const top = git(canonicalRoot, ["rev-parse", "--show-toplevel"]);
@@ -821,9 +831,8 @@ function inspectBoundRepository(root, repository, host) {
   if (top.status !== 0 || !path.isAbsolute(topPath)) return { state: "checkout identity unavailable" };
   if (!sameNativePath(canonicalCheckoutPath(topPath), canonicalRoot)) return { state: "checkout identity unavailable" };
   if (remote.status !== 0) return { state: "remote identity unavailable" };
-  const observed=remoteIdentity(remote.stdout,host);
-  const caseInsensitive=host==="github.com"||host.endsWith(".ghe.com");
-  const matches=caseInsensitive ? observed?.toLowerCase()===repository.toLowerCase() : observed===repository;
+  const observed = githubRemoteIdentity(remote.stdout);
+  const matches = observed?.host === host && observed.repository.toLowerCase() === repository.toLowerCase();
   return matches ? { state: "verified", root: canonicalRoot } : { state: "repository identity mismatch" };
 }
 
@@ -834,7 +843,7 @@ export function verifyBoundRepository(root, repository, host = "github.com") {
 function verifiedProjectBinding(root, { project, repository, repositoryRoot, repositoryHost }) {
   validateProject(project, repository, repositoryRoot);
   const selectedHost = repositoryHost === undefined ? "github.com" : repositoryHost;
-  if (!validHost(selectedHost)) throw new Error("Invalid repository host");
+  if (!isGitHubHost(selectedHost)) throw new Error("Invalid repository host");
   const observation = boundRepository(repositoryRoot, repository, selectedHost);
   if (observation.state !== "verified") throw new Error(`Repository identity could not be verified (${observation.state})`);
   validateProject(project, repository, observation.root);

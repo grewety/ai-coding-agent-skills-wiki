@@ -2,8 +2,10 @@ import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSyn
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { briefIdClaims, fileSnapshot, git, lanes, matchesBriefIdentity, nativePathKey, parseFrontmatter, projectRepository, projectPlaybook, readText, safeVaultPath, sha256Hex, validCalendarDate, validChangeId } from "./lib.mjs";
-import { boundRepositoryState, privateSafe, readBindings } from "./scaffold.mjs";
+import { boundRepositoryState, isGitHubHost, privateSafe, readBindings } from "./scaffold.mjs";
 import { discoverWorktrees, gitAbsolutePath, verifyRegisteredWorktree, worktreeMatchesBrief, extractChangeIdToken, readLaneBriefs, readShippedBriefs, locateActiveBrief, projectFile, requireProject } from "./wiki.mjs";
+
+export { isGitHubHost };
 
 const IGNORED_SCOPE_TOKENS = new Set([
   "win32",
@@ -220,11 +222,6 @@ function pullIdentity(row, identity) {
     throw new Error("Pull request identity or refs unavailable");
   }
   return { number, state, baseRef: base.ref, baseSha: base.sha, headRepo: head.repo.full_name, headRef: head.ref, headSha: head.sha };
-}
-
-export function isGitHubHost(host) {
-  return host === "github.com" ||
-    (typeof host === "string" && host.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+ghe\.com$/.test(host));
 }
 
 export function verifyRemoteClaims(host, repository, active, api = requestGitHub) {

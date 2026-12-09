@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import childProcess, { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { renameWithRetry, resumeLine, sha256Hex } from "./lib.mjs";
-import { starterFiles } from "./scaffold.mjs";
+import { addProject, starterFiles } from "./scaffold.mjs";
 import { checkVault, MAX_MARKDOWN_BYTES } from "./wiki-check.mjs";
 import { lintNextBriefs } from "./wiki-overlap.mjs";
 import { planPitfallsPrune } from "./wiki-wave-recap.mjs";
-import { doctor, extractPath, overlapCheck, reconcile } from "./wiki.mjs";
+import { doctor, extractPath, githubOriginSelector, overlapCheck, reconcile } from "./wiki.mjs";
 
 const wiki = fileURLToPath(new URL("./wiki.mjs", import.meta.url));
 const wikiCheck = fileURLToPath(new URL("./wiki-check.mjs", import.meta.url));
@@ -67,8 +67,7 @@ function writeReciprocal(repo, vaultRoot, projectKey, repository) {
 function vault() {
   const root = mkdtempSync(path.join(canonicalTmp(), "wiki-"));
   run("git", ["init"], root);
-  run("git", ["config", "user.email", "t@example.com"], root);
-  run("git", ["config", "user.name", "Test"], root);
+  appendFileSync(path.join(root, ".git", "config"), "\n[user]\n\tname = Test\n\temail = t@example.com\n");
   writeFileSync(path.join(root, ".gitignore"), "_meta/local.md\n.obsidian/\n");
   writeFileSync(path.join(root, "hot.md"), "# Hot\n\nShort index.\n");
   writeFileSync(path.join(root, "index.md"), "# Index\n\n```dataview\nTABLE file.link FROM \"projects\"\n```\n");
@@ -552,6 +551,42 @@ test("wiki.mjs doctor verifies hooks, local git paths, gh auth, adapters, and wi
   rmSync(repo, { recursive: true, force: true });
 });
 
+test("GitHub origin selectors normalize supported remotes and reject malformed URLs", () => {
+  for (const remote of [
+    "https://github.com/example/wiki.git",
+    "git@github.com:example/wiki",
+    "ssh://git@github.com/example/wiki.git",
+  ]) {
+    assert.equal(githubOriginSelector(remote), "example/wiki", remote);
+  }
+  for (const remote of [
+    "https://example.ghe.com/Example/Wiki.git",
+    "https://user@EXAMPLE.ghe.com/Example/Wiki.git",
+    "https://example.ghe.com:443/Example/Wiki.git",
+    "https://user:pass%40word@example.ghe.com:443/Example/Wiki.git",
+    "git@example.ghe.com:Example/Wiki",
+    "ssh://git@example.ghe.com:22/Example/Wiki.git",
+  ]) {
+    assert.equal(githubOriginSelector(remote), "example.ghe.com/Example/Wiki", remote);
+  }
+  for (const remote of [
+    "https://example.ghe.com:8443/example/wiki.git",
+    "https://example.ghe.com:/example/wiki.git",
+    "http://example.ghe.com/example/wiki.git",
+    "https://github.example.test/example/wiki.git",
+    "https://ghe.com/example/wiki.git",
+    "https://-example.ghe.com/example/wiki.git",
+    "https://example.ghe.com.evil.test/example/wiki.git",
+    "https://example.ghe.com@evil.test/example/wiki.git",
+    "https://user%zz@example.ghe.com/example/wiki.git",
+    "https://example.ghe.com/../wiki.git",
+    "https://example.ghe.com/example/wiki.git?query",
+    "invalid-url",
+  ]) {
+    assert.equal(githubOriginSelector(remote), null, remote);
+  }
+});
+
 test("online reconcile and doctor check each repository's latest completed main workflows and unpushed wiki main", (t) => {
   const root = vault();
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -593,17 +628,20 @@ test("online reconcile and doctor check each repository's latest completed main 
   let brokenRepo;
   let unavailable;
   let gitReads;
-  const cachedGitCommands = new Set(["check-ignore", "ls-files", "rev-list", "rev-parse"]);
-  const cachedGitOperations = new Set(["config --get", "remote get-url", "worktree list"]);
+  let unexpectedGitCommand;
+  const readOnlyGitCommands = new Set(["check-ignore", "ls-files", "ls-tree", "rev-list", "rev-parse"]);
+  const readOnlyGitOperations = new Set(["cat-file blob", "config --get", "remote get-url", "worktree list", "--no-optional-locks status"]);
   const originalSpawn = spawnSync;
   const spawn = t.mock.method(childProcess, "spawnSync", (command, args, options) => {
     if (command === "git" && gitReads) {
       const [verb, operation] = args[0] === "-C" ? args.slice(2) : args;
-      if (cachedGitCommands.has(verb) || cachedGitOperations.has(`${verb} ${operation}`)) {
-        const key = JSON.stringify([args, options?.cwd, options?.encoding, options?.maxBuffer]);
-        if (!gitReads.has(key)) gitReads.set(key, originalSpawn(command, args, options));
-        return gitReads.get(key);
+      if (!readOnlyGitCommands.has(verb) && !readOnlyGitOperations.has(`${verb} ${operation}`)) {
+        unexpectedGitCommand = args.join(" ");
+        throw new Error("Expected read-only Git during the gh response cases");
       }
+      const key = JSON.stringify([args, options?.cwd, options?.encoding, options?.maxBuffer]);
+      if (!gitReads.has(key)) gitReads.set(key, originalSpawn(command, args, options));
+      return gitReads.get(key);
     }
     if (command !== "gh") return originalSpawn(command, args, options);
     if (args[0] === "auth") return { status: 0 };
@@ -625,15 +663,17 @@ test("online reconcile and doctor check each repository's latest completed main 
     ]) };
   });
   syncBuiltinESMExports();
-  const checkOnline = (expectedRepos = [wikiRepo, productRepo], reads = new Map()) => {
-    gitReads = reads;
+  const checkOnline = (expectedRepos = [wikiRepo, productRepo], workflowReads) => {
     try {
+      gitReads = workflowReads?.reconcile;
       const reconciled = reconcile(root, { online: true });
+      gitReads = workflowReads?.doctor;
       const diagnosis = doctor(root, { online: true });
       assert.deepEqual(queried.splice(0), [...expectedRepos, ...expectedRepos]);
       return { reconciled, diagnosis };
     } finally {
       gitReads = undefined;
+      assert.equal(unexpectedGitCommand, undefined, `Unexpected Git command during cached reads: ${unexpectedGitCommand}`);
     }
   };
   const assertHealthy = ({ reconciled, diagnosis }) => {
@@ -657,22 +697,19 @@ test("online reconcile and doctor check each repository's latest completed main 
   };
   try {
     run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
-    for (const remote of [`https://github.com/${wikiRepo}.git`, `git@github.com:${wikiRepo}`, `ssh://git@github.com/${wikiRepo}.git`]) {
-      run("git", ["remote", "set-url", "origin", remote], root);
-      assertHealthy(checkOnline());
-    }
+    assertHealthy(checkOnline());
     run("git", ["remote", "remove", "origin"], root);
     const missingOrigin = checkOnline([productRepo]);
     assertWarning(missingOrigin, "main_ci", "Wiki main CI verification pending (origin remote is missing)");
     assertPendingParity(missingOrigin);
     run("git", ["remote", "add", "origin", `https://github.com/${wikiRepo}.git`], root);
-    assertPendingParity(checkOnline());
     run("git", ["update-ref", "refs/remotes/origin/main", headSha], root);
     run("git", ["branch", "-m", "feature"], root);
     assertPendingParity(checkOnline());
     run("git", ["branch", "-m", "main"], root);
-    // These cases vary only gh responses. Read each Git query once for this fixture state.
-    const workflowGitReads = new Map();
+    // Only gh responses vary in this block. Each command reads Git independently
+    // on its first run, and the mock guards against mutations while reusing reads.
+    const workflowGitReads = { reconcile: new Map(), doctor: new Map() };
     for (const runs of [[], [workflow(wikiRepo, 15, "", "queued"), workflow(wikiRepo, 14, "", "in_progress")]]) {
       unavailable = { status: 0, stdout: JSON.stringify(runs) };
       const { reconciled, diagnosis } = checkOnline(undefined, workflowGitReads);
@@ -731,37 +768,40 @@ test("online reconcile and doctor check each repository's latest completed main 
     const enterpriseProduct = mkdtempSync(path.join(canonicalTmp(), "enterprise-ci-"));
     t.after(() => rmSync(enterpriseProduct, { recursive: true, force: true }));
     run("git", ["init"], enterpriseProduct);
-    run("git", ["remote", "add", "origin", `https://${host}/${productRepo}.git`], enterpriseProduct);
+    run("git", ["remote", "add", "origin", `https://user@${host}:443/${productRepo}.git`], enterpriseProduct);
     const duplicate = { ...demo, project_key: "duplicate", repository: "Example/Product" };
     const second = { ...duplicate, project_key: "second", repository_root: enterpriseProduct, repository_host: host };
+    const enterpriseDuplicate = { ...second, project_key: "enterprise-duplicate", repository: productRepo };
     const train = readFileSync(path.join(root, "projects", "demo", "TRAIN.md"), "utf8");
-    for (const project of [duplicate, second]) {
+    for (const project of [duplicate, second, enterpriseDuplicate]) {
       writeProject(project.project_key, project.repository);
       writeFileSync(path.join(root, "projects", project.project_key, "TRAIN.md"),
         train.replaceAll("projects/demo", `projects/${project.project_key}`));
     }
-    const remotes = [`https://${host}/${wikiRepo}.git`, `git@${host}:${wikiRepo}`, `ssh://git@${host}:22/${wikiRepo}.git`];
-    for (const [index, remote] of remotes.entries()) {
-      bindProjects(demo, index === 0 ? duplicate : { ...second, project_key: duplicate.project_key }, second);
-      run("git", ["remote", "set-url", "origin", remote], root);
-      const mixed = checkOnline([`${host}/${wikiRepo}`, productRepo, `${host}/${productRepo}`]);
-      assertHealthy(mixed);
-      const message = `${host}/${second.repository} main CI: 2 completed workflow(s) checked`;
-      assert.ok(mixed.reconciled.messages.includes(`main_ci: ${message}`));
-      assert.ok(mixed.diagnosis.checks.some((check) => check.name === "main_ci" && check.status === "ok" && check.message === message));
-    }
-    const unsupported = "gitlab.example.com";
+    bindProjects(demo, duplicate, second, enterpriseDuplicate);
+    run("git", ["remote", "set-url", "origin", `https://user@${host}:443/${wikiRepo}.git`], root);
+    const mixed = checkOnline([`${host}/${wikiRepo}`, productRepo, `${host}/${productRepo}`]);
+    assertHealthy(mixed);
+    const completed = `${host}/${productRepo} main CI: 2 completed workflow(s) checked`;
+    assert.ok(mixed.reconciled.messages.includes(`main_ci: ${completed}`));
+    assert.ok(mixed.diagnosis.checks.some((check) => check.name === "main_ci" && check.status === "ok" && check.message === completed));
+    const unsupported = "github.example.test";
     run("git", ["remote", "set-url", "origin", `https://${unsupported}/${second.repository}.git`], enterpriseProduct);
-    bindProjects(demo, duplicate, { ...second, repository_host: unsupported });
-    for (const remote of [`https://${unsupported}/${wikiRepo}.git`, "invalid-url"]) {
-      run("git", ["remote", "set-url", "origin", remote], root);
-      const result = checkOnline([productRepo]);
-      assert.equal(result.reconciled.online, "incomplete");
-      assert.equal(result.reconciled.pending, true);
-      assertWarning(result, "main_ci", "Wiki main CI verification pending (origin is not a GitHub repository)");
-      assertWarning(result, "main_ci", `second main CI verification pending (unsupported GitHub host ${unsupported} for ${second.repository})`);
-      assert.ok(result.reconciled.messages.includes("second github verification pending (unsupported remote provider)"));
-    }
+    assert.throws(() => addProject(root, {
+      project: second.project_key,
+      repository: second.repository,
+      repositoryRoot: enterpriseProduct,
+      repositoryHost: unsupported,
+    }), /Invalid repository host/);
+    bindProjects(demo, duplicate, { ...second, repository_host: unsupported },
+      { ...demo, project_key: enterpriseDuplicate.project_key });
+    run("git", ["remote", "set-url", "origin", `https://${unsupported}/${wikiRepo}.git`], root);
+    const result = checkOnline([productRepo]);
+    assert.equal(result.reconciled.online, "incomplete");
+    assert.equal(result.reconciled.pending, true);
+    assertWarning(result, "main_ci", "Wiki main CI verification pending (origin is not a GitHub repository)");
+    assertWarning(result, "main_ci", `second main CI verification pending (unsupported GitHub host ${unsupported} for ${second.repository})`);
+    assert.ok(result.reconciled.messages.includes("second github verification pending (unsupported remote provider)"));
   } finally {
     spawn.mock.restore();
     syncBuiltinESMExports();
