@@ -5,16 +5,17 @@ project: ai-coding-agent-skills
 slug: readonly-review-leading-json-banner-and-bracket-prose-diagnostics
 change_id: readonly-review-leading-json-banner-and-bracket-prose-diagnostics-01m9cn8cjkfgfqht0tpk5j0zfp
 github_issue: "#416"
+prs: ["#417"]
 lane: now
 status: in-progress
-stage: implementing
+stage: pr-checks
 track: loop-improvement
 priority: 84
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
-worktree_head: 6839313c332aa1204b4b5d20f12e29b2c81d7d12
-next_action: Dispatch Wave 39-B Driver for OpenSpec scaffold and readonly-review leading JSON banner & bracket prose diagnostics
+worktree_head: 26fb211d92cf2129e5fe53d95e0e0d138364c17c
+next_action: Watching PR #417 CI checks (--settle-all) before squash merge
 updated: 2026-12-09
 ---
 
