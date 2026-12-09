@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: readonly-review-non-object-diagnostics-and-fenced-spec-clarity
 change_id: readonly-review-non-object-diagnostics-and-fenced-spec-clarity-01m9c7czeg4g2srpkd80vcmv41
 github_issue: "#406"
+prs: "#407"
 lane: now
-status: implementing
-stage: implementing
-next_action: Implement distinct --check-candidate empty/non-object/banner diagnostics and worktree-readonly-review delta spec clarity in isolated worktree
-worktree_head: 554c23ad15f2fb260de5c0e0513e0fa8a71151b6
+status: pr-open
+stage: pr-checks
+next_action: Watch PR #407 CI and Aikido checks, then squash-merge
+worktree_head: 65ae83cd3c434a2bb4a23e041e7686a32811f5f7
 track: loop-improvement
 priority: 88
 depends_on: none
