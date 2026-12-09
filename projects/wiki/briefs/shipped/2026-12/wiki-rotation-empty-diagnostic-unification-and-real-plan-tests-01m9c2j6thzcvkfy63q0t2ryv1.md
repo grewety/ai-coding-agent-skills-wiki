@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-rotation-empty-diagnostic-unification-and-real-plan-tests
 change_id: wiki-rotation-empty-diagnostic-unification-and-real-plan-tests-01m9c2j6thzcvkfy63q0t2ryv1
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver implementing unified formatDiagnostic helper and real wiki.mjs wave-plan fail-closed non-artifact test
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: fca6832eaf6c954ebc6841799a821f26f9984b04
+receipt_sha256: none
+summary: "Wave 35 shipped Windows csc.exe pre-warm + Wave 34 shard recalibration + delivery-ops/review-incremental fixture sharding (PR #398, all 13 CI jobs <= 4m14s, 0 flakes), CLI --help hardening + Pages parity isolation + symmetric Windows matrix parity (PR #397), combined archive PR #399 (952be82, 41s CI, 0-finding Claude closure), 4-profile sync, Publish skills, 181/181 live Pages parity (3.20s), and wiki session-rotation empty-diagnostic unification + real wave-plan subprocess test (fca6832, 68/68 dual-CWD tests)"
 ---
 
 # Change Brief: Session-Rotation Empty-Diagnostic Unification and Real Wave-Plan Non-Artifact Tests

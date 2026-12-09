@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: cli-help-hardening-parity-isolation-and-matrix-symmetry
 change_id: cli-help-hardening-parity-isolation-and-matrix-symmetry-01m9c2j6rhmda8y1r0zhzvr7yv
 github_issue: 396
-prs: ["#397"]
-lane: now
-status: active
+prs: "397, 398, 399"
+lane: shipped
+status: shipped
 stage: merged
 worktree_head: 6000a46d7193b5f95aeafa908b89ad1a0b913c19
 next_action: Merged PR #397 (6000a46d); awaiting W35-A PR #398 merge for combined OpenSpec archive PR
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/verify-pages-parity.mjs, tests/pages-parity.test.mjs, scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 952be826c71f9b8d8b0e5586bb281aa00814ff06
+receipt_sha256: none
+summary: "Wave 35 shipped Windows csc.exe pre-warm + Wave 34 shard recalibration + delivery-ops/review-incremental fixture sharding (PR #398, all 13 CI jobs <= 4m14s, 0 flakes), CLI --help hardening + Pages parity isolation + symmetric Windows matrix parity (PR #397), combined archive PR #399 (952be82, 41s CI, 0-finding Claude closure), 4-profile sync, Publish skills, 181/181 live Pages parity (3.20s), and wiki session-rotation empty-diagnostic unification + real wave-plan subprocess test (fca6832, 68/68 dual-CWD tests)"
 ---
 
 # Change Brief: CLI Help Hardening, Pages Parity Isolation, and Matrix Parity Symmetry

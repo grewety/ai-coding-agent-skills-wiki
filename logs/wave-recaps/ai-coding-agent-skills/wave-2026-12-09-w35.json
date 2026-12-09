@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w35",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w35-verification.json",
+    "sha256": "5d78a46f8986a93f65d0181e2aa345097aec1644af9a65818b37bfdc5a205723"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w35-friction.json",
+      "sha256": "245b87d8036193c4d8f8de0bebfeb1ddd9a605fe5bda14073f281cf5f31bafff"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 35 shipped 3 cross-project parallel deliverables (W35-C wiki fca6832, W35-B PR #397 6000a46, W35-A PR #398 3fa2fbc), combined OpenSpec archive PR #399 (952be82, 41s focused CI), 4-profile local skill sync, Publish skills (48201338475, build 2m28s + deploy 9s), and 181/181 live GitHub Pages byte parity (3.20s) in ~46m total wall time (00:19Z-01:06Z). Major verified speed & reliability milestone: W35-A (#395, PR #398 run 48198929146) eliminated the Windows csc.exe ETIMEDOUT flake completely (0/8 Windows flakes) and compressed ALL 13 native CI jobs to <= 4m14s (<= 254s max), beating BOTH the 270s native job target and the Wave 26 300s matrix target across all 13 runners (Windows 8 shards 2m26s-4m00s vs 1m59s-4m51s in W34, -51s / -17.5% max; macOS 4 shards 2m56s-4m14s vs 3m04s-4m27s in W34; Ubuntu 3m01s; delivery-operations-briefs 169.5s->104.2s Win32; delivery-operations 172.4s-><104s Win32; review-incremental 164.1s->102.2s macOS). Next critical-path targets for Wave 36: recalibrate scripts/shard-weights.json from live PR #398 timings (w35-pr398-timings.json) to eliminate residual skew (Win 2m26s-4m00s, macOS 2m56s-4m14s), expand fixture shards for the new #1 bottlenecks (item55-pr-fix-lineage-goal-first 2->3/4 shards, protected-finish 3->4, item55-pr-fix-lineage-task-guided 2->3), and calibrate macOS-only review-incremental fixtures.",
+    "preventable_roundtrips": "ZERO review remediation cycles and ZERO CI reruns across the entire wave! All 4 Direct-CLI Claude Opus 5.5 reviews passed on Round 1 (W35-C 32s, W35-B 1m15s, W35-A 1m45s, combined archive PR #399 0 findings). Holding W35-A push until PR #397 merged saved a throwaway stale-base 13-runner CI run. One minor local roundtrip occurred when piping `npm run check:candidate -- --json` into `check-candidate.json` prepended npm's script banner and caused `run-readonly-review.mjs` to exit with opaque `Invalid or duplicate JSON fields`; fixed immediately by calling `node scripts/check-candidate.mjs --json` directly and converted into Wave 36 brief `cli-help-dash-edge-cases-and-readonly-review-json-diagnostic-01m9c5cc51yqp404g0n646b0fx`.",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 34 Supervisor pane term_74193933 on startup, closed all 3 Driver panes immediately upon Claude R1 approval, reused exact PR #398 `TEST_SHARD_TIMINGS_MS` logs to harvest all 75 Windows + 75 macOS per-file timings into off-git wave records in 30s, and reached wave close cleanly well under session soft ceilings (231 transcript lines, 404 KB, compacted: false). Rotating cleanly to a fresh 0%-context Wave 36 Supervisor in a new visible Orca pane with waves_remaining: 2 and monotonic deadline 2026-12-09T09:07:00.000Z.",
+    "unexpected_footguns": "Three concrete operational findings surfaced and are all converted into Wave 36 code briefs: (1) `npm run check:candidate -- --json` prepends npm banner lines before JSON so `run-readonly-review.mjs --check-candidate` fails with opaque `Invalid or duplicate JSON fields` instead of hinting `node scripts/check-candidate.mjs --json`; (2) W35-A Claude R1 surfaced Windows `EBUSY` (`ERROR_SHARING_VIOLATION`) on concurrent `MoveFileEx` rename in `tests/review-direct-fixture.mjs`, unretried parent pre-warm abort risk in `tests/test-shards.mjs`, and uncalibrated macOS-only `review-incremental` fixtures (note: W35-A also updated `tests/delivery-operations-workflows.mjs` alongside `delivery-operations.test.mjs` so imported workflow tests join the fixture shards — clean and disjoint); (3) W35-B/C Claude R1 surfaced `<string-option> -- --help` untested edge cases in `worktree-lifecycle.mjs` / `verify-pages-parity.mjs` plus real-subprocess empty-`next/`-lane coverage and `git` stderr-only scoping in `scripts/session-rotation.mjs`.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 952be826! All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, native-test-scheduling 18,037 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,350 B, local-skill-installation 14,001 B, worktree-readonly-review 12,469 B. All 9 skill packages remain unchanged and well within limits. runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel deliverables, 4/4 R1 Claude approvals including 0-finding archive closure, 0 Aikido threads, 0 CI reruns, 0-conflict rebase, 41s archive CI, 4-profile sync, Publish skills 2m28s+9s, 3.20s 181/181 live Pages parity, and wiki closeout).",
+    "plan_overhaul_actions": "Overhauled Wave 36 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (speed & reliability wins first): (1) ai-coding-agent-skills priority 98 (`ci-w35-shard-recalibration-fixture-expansion-and-csc-retry-01m9c5cc33capxsnstcs6j91qr`: recalibrate win32/darwin shard-weights.json from PR #398 run 48198929146, expand fixture shards for item55-pr-fix-lineage-goal-first/task-guided and protected-finish + calibrate macOS-only review-incremental fixtures, and add EBUSY rename recovery + resilient pre-warm retry/fallback), (2) ai-coding-agent-skills priority 88 (`cli-help-dash-edge-cases-and-readonly-review-json-diagnostic-01m9c5cc51yqp404g0n646b0fx`, 100% file/spec disjoint: actionable fail-closed --check-candidate non-JSON diagnostic in run-readonly-review.mjs and <string-option> -- --help comments/tests in worktree-lifecycle.mjs and verify-pages-parity.mjs), and (3) wiki priority 85 (`wiki-rotation-empty-lane-subprocess-test-and-git-stderr-scoping-01m9c5cc710karqpgn6fvx4a1b`: real wiki.mjs wave-plan empty-next-lane fail-closed test and stderr-only git failure scoping in session-rotation.mjs)."
+  }
+}

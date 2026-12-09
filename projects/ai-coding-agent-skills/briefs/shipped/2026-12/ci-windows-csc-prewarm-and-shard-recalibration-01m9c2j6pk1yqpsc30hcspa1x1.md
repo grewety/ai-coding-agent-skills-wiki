@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-windows-csc-prewarm-and-shard-recalibration
 change_id: ci-windows-csc-prewarm-and-shard-recalibration-01m9c2j6pk1yqpsc30hcspa1x1
 github_issue: 395
-prs: ["#398"]
-lane: now
-status: active
+prs: "397, 398, 399"
+lane: shipped
+status: shipped
 stage: pr-checks
 worktree_head: 0e960ebe3160385376708dac99e284c9a632cc8d
 next_action: Awaiting PR #398 CI + Aikido checks to settle for merge and combined archive PR
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/review-direct-fixture.mjs, tests/delivery-operations.test.mjs, tests/review-incremental.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 952be826c71f9b8d8b0e5586bb281aa00814ff06
+receipt_sha256: none
+summary: "Wave 35 shipped Windows csc.exe pre-warm + Wave 34 shard recalibration + delivery-ops/review-incremental fixture sharding (PR #398, all 13 CI jobs <= 4m14s, 0 flakes), CLI --help hardening + Pages parity isolation + symmetric Windows matrix parity (PR #397), combined archive PR #399 (952be82, 41s CI, 0-finding Claude closure), 4-profile sync, Publish skills, 181/181 live Pages parity (3.20s), and wiki session-rotation empty-diagnostic unification + real wave-plan subprocess test (fca6832, 68/68 dual-CWD tests)"
 ---
 
 # Change Brief: CI Windows Fixture Pre-Warm and Wave 34 Shard Recalibration
