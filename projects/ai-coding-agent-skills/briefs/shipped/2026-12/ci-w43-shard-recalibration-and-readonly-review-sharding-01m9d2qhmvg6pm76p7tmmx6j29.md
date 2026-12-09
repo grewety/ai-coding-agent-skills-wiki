@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-w43-shard-recalibration-and-readonly-review-sharding
 change_id: ci-w43-shard-recalibration-and-readonly-review-sharding-01m9d2qhmvg6pm76p7tmmx6j29
 github_issue: "#440"
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
-prs: none
-next_action: Propose, implement, verify candidate gates, and prepare Claude Opus 5.5 review
-worktree_head: b1400a608abdcefa1fe818af2f676dc8114c2275
+prs: "443, 444"
+next_action: Shipped in Wave 44
+worktree_head: 0351a747b3319ff3ff038891c65b2d49c6db7dcb
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/run-readonly-review.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: a2926209761468b485469478c60e497fb46de370
+receipt_sha256: none
+summary: "Wave 44 shipped W44-B worktree rmSync zero-call guard & spec wording (PR #442 at 1d69a1c, 13/13 green 4m54s), W44-C wiki orphan isolation & try/finally hygiene (ed5513a, ship 2ff5795, wiki-check 48276694865 3/3 OS green), W44-A Wave 43 shard recalibration & run-readonly-review fixture sharding (PR #443 at a292620, 13/13 green 4m25s, peak Windows 4m45s->4m08s -37s, peak macOS 5m20s->3m52s -1m28s), combined archive PR #444 (0351a74, 29s CI, 0-finding Claude closure), 4-profile sync, Publish skills (48278318736), and 181/181 live Pages parity."
 ---
 
 # Change Brief: CI Wave 43 Shard Recalibration and Readonly Review Sharding

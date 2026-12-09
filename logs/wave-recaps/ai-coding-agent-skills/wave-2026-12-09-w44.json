@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w44",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w44-verification.json",
+    "sha256": "ed74b943249e340a5fd05a7d00d7d60d2543746b0f1df781ac16095222248066"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w44-friction.json",
+      "sha256": "4b95e4660c4605fd2b19222b3b5856005ffcad217ef9aaae4591c1224e6b72a6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 44 shipped 3 cross-project parallel deliverables (W44-B PR #442 at 1d69a1c 13/13 green in 4m54s, W44-C wiki ed5513a + ship 2ff5795 + wiki-check 48276694865 3/3 OS green in 1m21s, W44-A PR #443 at a292620 13/13 green in 4m25s), combined OpenSpec archive PR #444 (0351a74, 29s focused CI, 0-finding Claude closure in 36s), 4-profile local sync, Verify skills main run (48278318760), Publish skills main run (48278318736, build 3m52s + deploy 9s), and 181/181 live GitHub Pages byte parity in ~32m total wall time (09:42Z-10:15Z) with 0 CI failures, 0 flakes, and 4/4 R1 Claude Opus 5.5 approvals. Measured wins in PR #443 (run 48276910979, w44-pr443-timings.json): peak Windows dropped 4m45s -> 4m08s (-37s), peak macOS dropped 5m20s -> 3m52s (-1m28s), run-readonly-review.test.mjs dropped 144.9s -> 78.0s Win32 (-66.9s) and 109.1s -> 38.0s macOS (-71.1s), item55-pr-fix-lineage-task-guided.test.mjs dropped 72.9s -> 39.5s macOS (-33.4s), and wiki.test.mjs held 60.06s wall / 12.86s online test while restoring isolated per-branch orphan exit-1 proof and try/finally hygiene. Next critical-path bottlenecks revealed by w44-pr443-timings.json and Claude R1: one single 71.8s test case ('candidate report distinguishes empty, non-object, and invalid JSON') pins run-readonly-review.test.mjs worker 0 at ~72s vs ~38s on workers 1-3, Windows shards spread 1m51s-4m08s (1/8 248s vs 4/8 111s), and macOS shards spread 1m58s-3m52s (2/4 232s vs 1/4 118s) — all targeted in Wave 45.",
+    "preventable_roundtrips": "0 CI failures, 0 flakes, 0 review transport retries, and 0 R2 delta rounds: all 4 independent Claude Opus 5.5 reviews (W44-B 33s, W44-C 1m24s, W44-A 1m25s, Archive PR #444 36s with 0 findings) approved on R1. Rebasing W44-A onto 1d69a1c before R1 review and push saved a full 13-runner CI run with 0 conflicts, and --copy-node-modules created and retired cleanly across all 3 product worktrees with zero junction issues. All actionable R1 low advisories (4 on W44-A, 1 on W44-B, 3 on W44-C) are folded into the 3 disjoint Wave 45 briefs.",
+    "token_efficiency": "Booted from a fresh 0%-context visible Orca rotation, closed retired Wave 43 Supervisor pane term_ae1fae3b on startup, closed each Driver pane immediately upon R1 approval, used reactive orca terminal wait --for tui-idle + gh pr checks --watch + gh run watch rather than polling loops, extracted structured TEST_SHARD_TIMINGS_MS JSON from PR #443 logs into off-git w44-pr443-timings.json, and finished well within context limits (419 KB / 230 transcript lines, 0 compactions). Rotating cleanly into a fresh 0%-context visible Orca pane for Wave 45 (waves_remaining: 3).",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction issues (--copy-node-modules + primary witness checks passed on all 3 product worktrees). Two tiny Supervisor CLI reminders avoided cleanly on retry: brief-move uses --change-id/--lane (not --id/--to) and npm run build invokes scripts/build-distribution.mjs.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 0351a74. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 29,211 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 18,870 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, 4/4 R1 Claude Opus 5.5 approvals, 0 CI flakes/retries, 0 Aikido threads, 0-conflict rebase, 29s archive CI, 4-profile local sync, Verify skills, Publish skills 3m52s + 9s deploy, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 45 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (verified via overlap-check, wiki-check --strict, and wave-plan --readiness-lint with 0 headroomAlerts): (1) ai-coding-agent-skills priority 98 (ci-w44-shard-recalibration-and-readonly-review-tail-split-01m9d4s9z8gbe508bhvxnkapqt: split the 71.8s single case in tests/run-readonly-review.test.mjs, recalibrate all 75 win32 + 75 darwin weights from measured PR #443 run 48276910979 timings replacing the projected macOS weight with measured 38,027 ms, restore darwin/2 replay headroom, and clarify scripts/test-shard.mjs:98 comment); (2) wiki priority 94 (wiki-orphan-baseline-clean-worktree-and-normalized-path-checks-01m9d4sa3hpynbaz9c4s09062b: close all 3 W44-C R1 low advisories in scripts/wiki.test.mjs — explicit exit-0 baseline before each orphan check, clean active change-worktree checkout, and realpath-/case-normalized offline worktree list path comparison — while keeping <= 61s wall / < 20s online); (3) ai-coding-agent-skills priority 90 (worktree-spec-retirement-clarity-and-copy-cleanup-coverage-01m9d4sa18r8mrbdpwz1r7s9qf, 100% file/spec disjoint: close W44-B R1 low advisory #1 clarifying mode-qualified retirement wording within 500 chars and add symlink/junction-substitution rejection regression coverage for --remove-copied-node-modules)."
+  }
+}
