@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-normalize-path-enoent-guard-and-clean-flag-proof
 change_id: wiki-normalize-path-enoent-guard-and-clean-flag-proof-01m9d74nmcnf38z8ynjy88jmcc
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: "Driver implementing W46-C (wiki)"
 track: loop-improvement
 priority: 94
 depends_on: none

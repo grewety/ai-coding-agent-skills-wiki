@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-copy-cleanup-file-substitution-and-teardown-coverage
 change_id: worktree-copy-cleanup-file-substitution-and-teardown-coverage-01m9d74nhj85np6fjm7v2tbs9p
-github_issue: null
-lane: next
-status: ready
+github_issue: 451
+lane: now
+status: active
+stage: implementing
+worktree_head: d54e9014
+next_action: "Driver implementing W46-B (#451)"
 track: loop-improvement
 priority: 90
 depends_on: none

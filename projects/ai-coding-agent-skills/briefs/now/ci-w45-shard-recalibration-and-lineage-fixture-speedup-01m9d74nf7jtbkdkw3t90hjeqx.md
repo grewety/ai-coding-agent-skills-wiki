@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w45-shard-recalibration-and-lineage-fixture-speedup
 change_id: ci-w45-shard-recalibration-and-lineage-fixture-speedup-01m9d74nf7jtbkdkw3t90hjeqx
-github_issue: null
-lane: next
-status: ready
+github_issue: 450
+lane: now
+status: active
+stage: implementing
+worktree_head: d54e9014
+next_action: "Driver implementing W46-A (#450)"
 track: loop-improvement
 priority: 98
 depends_on: none
