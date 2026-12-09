@@ -7,19 +7,45 @@
   "authority": "none",
   "evidence": {
     "source": "waves/wave-2026-12-08-w34-verification.json",
-    "sha256": "f19b79e73d62290e3cb67c9e7cc149102a6935144d9819fcb8fa5acb9e9de299"
+    "sha256": "41b046da9000757dd06ebfa600c1e33377dbd243b9aef87581f8e00c578db386"
   },
   "friction": {
-    "status": "unavailable",
+    "status": "measured",
     "evidence": {
       "source": "waves/wave-2026-12-08-w34-friction.json",
-      "sha256": "d26afd7ca07f21c580abc926a1797e1726288d19ad8421f799f4652c1b20bda7"
+      "sha256": "0fee230cd0e5225305e5f5c8ff15c46f2082a6e09ec4d2460e722773c3bd899e"
     },
-    "reason": "incomplete_or_invalid",
-    "receipt_retries": null,
-    "counts": null
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
   },
-  "candidates": [],
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01m9c1k400hkwcpwcebejzxyzn",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-08-w34-friction.json",
+        "sha256": "0fee230cd0e5225305e5f5c8ff15c46f2082a6e09ec4d2460e722773c3bd899e"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
   "provisional_hints": [],
   "pitfalls_audit": {
     "active_count": 7,
