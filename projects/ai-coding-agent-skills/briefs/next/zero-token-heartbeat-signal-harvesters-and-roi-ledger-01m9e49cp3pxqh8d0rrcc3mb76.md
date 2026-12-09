@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: zero-token-heartbeat-signal-harvesters-and-roi-ledger
 change_id: zero-token-heartbeat-signal-harvesters-and-roi-ledger-01m9e49cp3pxqh8d0rrcc3mb76
 github_issue: null
-lane: later
+lane: next
 status: ready
 stage: brief
 prs: []

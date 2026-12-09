@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: portfolio-scheduler-budgets-circuit-breakers-and-refinery
 change_id: portfolio-scheduler-budgets-circuit-breakers-and-refinery-01m9e49ae4mkmd3ep3x2fm1gq2
 github_issue: null
-lane: later
+lane: next
 status: ready
 stage: brief
 prs: []

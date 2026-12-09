@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: worktree-lifecycle-hooks-and-worktrunk-support
 change_id: worktree-lifecycle-hooks-and-worktrunk-support-01m9e498cqxpg047ykn2n3k9qk
 github_issue: null
-lane: later
+lane: next
 status: ready
 stage: brief
 prs: []

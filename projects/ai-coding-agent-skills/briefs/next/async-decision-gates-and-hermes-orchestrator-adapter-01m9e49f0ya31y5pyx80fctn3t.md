@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: async-decision-gates-and-hermes-orchestrator-adapter
 change_id: async-decision-gates-and-hermes-orchestrator-adapter-01m9e49f0ya31y5pyx80fctn3t
 github_issue: null
-lane: later
+lane: next
 status: ready
 stage: brief
 prs: []
