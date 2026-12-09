@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w51",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w51-verification.json",
+    "sha256": "697f90969bb54f3ce033461b9f14af7d7655160006a9d7a42ed0451be662adf7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w51-friction.json",
+      "sha256": "ea839c3e9a6b848d3b825305f631e6d612e42d21a401425957ad34ed31972a40"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 51 shipped Opt-In Orca and Herdr Workspace Setup (Issue #469, PR #470 merged at b979d67e, Archive PR #471 merged at ca02f596, 4-profile install:local --update, Verify skills main run 48411810444 success, Publish skills b979d67e run 48411253416 success) in ~48m wall time. Stage breakdown: startup & claim 2m, Codex Driver R1 19m25s (674fa1d4, 30 files), Claude Opus 5.5 R1 review 1m47s (changes-requested: 1 medium Linux GNOME orca guard + 4 low), Codex Driver R2 remediation 6m50s (2c282fae, 3 files), Claude Opus 5.5 R2 incremental review 54s (approve), PR #470 CI 8m16s (13/13 shards + Aikido green on first try, 0 unresolved threads), archive-change.mjs 30s, Archive PR #471 CI 17s, Claude OAuth refresh 12s + Claude Opus 5.5 closure review 35s (approve, parallel with CI), merge + 4-profile install:local --update 15s. Zero CI roundtrips; slowest stage was Codex Driver R1 (19m25s).",
+    "preventable_roundtrips": "Zero PR CI or Aikido SAST roundtrips (reusing record-io.mjs from Wave 50 lesson eliminated Aikido SAST findings on R1). One preventable R1 -> R2 independent review roundtrip (+7m44s) stemmed from falling back to bare `orca` on Linux (GNOME screen reader collision, already warned in runbooks/adapters/orca.md) plus plain-text `herdr workspace list` parsing, wiki linked-worktree trap warning, stale local-environment-onboarding.md closing paragraph, and noisy pending action; embedding Linux GNOME orca rules and pre-checking live CLI schema flags in phase-brief.md prevents recurrence. Inside Codex Driver R1, 1 extra ~2m test run occurred because Git for Windows usr/bin (sh.exe) was not on the default Driver PATH; noting Git usr/bin PATH setup in Windows Driver phase-briefs saves ~2m/wave.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_79422320); retired predecessor (term_672676d0) closed cleanly on startup (ptyKilled: true). Used atomic phase-brief.md / supervisor-decision.json / driver-handover.json, paired orca terminal wait --for tui-idle + schedule floors (woke in 6s and 1m34s on completion), parallelized Archive PR #471 CI with closure review, and stayed compaction-free well under the 65% threshold (346 KB / 225 transcript lines, compacted: false, shouldRotate: false).",
+    "unexpected_footguns": "1) Operational wiki scripts/wiki-check.mjs failed [cli-subcommand] on backticked `node scripts/wiki.mjs env-probe` in the active brief because the operational wiki itself has not added `env-probe` to its local wikiSubcommands list (resolved cleanly by referencing `delivery-wiki env-probe`). 2) Claude host OAuth credentials expired between R2 and Archive closure review; auto-recovered in 12s via `claude -p \"ok\" --max-turns 2` without human interruption. 3) Windows Codex Driver hit a PowerShell single-quote typo (`writer's`) when writing driver-handover.json (~20s self-retry) and needed Git for Windows usr/bin on PATH for sh-dependent vault fixture tests. 4) Claude Opus R2/closure noted two minor non-blocking follow-ups: standaloneRoots empty-env fallback parity with openspec-delivery/agent-configuration.mjs and clarifying `Offline host discovery` null-workspace wording in delivery-wiki/spec.md:479.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on ca02f596. openspec/specs/delivery-wiki/spec.md grew 33,150 B -> 33,879 B (+729 B, within <=1,000 B/wave budget; 4,371 B below 38,250 B warning threshold and 11,121 B below 45,000 B hard cap). wiki-delivery-sync grew 34 -> 35/50 files (15 headroom); openspec-delivery 44/50, autonomous-implementation-review 42/50. runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 51 (pre-authorized by Wave-Train mandate; R1 -> R2 review remediation and Claude OAuth token refresh handled internally under zero-drift autopilot).",
+    "plan_overhaul_actions": "1) Unblocked Wave 52: worktree-lifecycle-hooks-and-worktrunk-support-01m9e498cqxpg047ykn2n3k9qk (priority 75, sequential) is now top ready brief in briefs/next/ (4 remaining planned briefs Steps 3-6 in priority order). 2) Pass Git for Windows usr/bin PATH hint and live CLI schema verification in Wave 52 Windows Driver phase-brief.md to save ~2m/wave and avoid R1 review roundtrips. 3) No new pitfalls needed in runbooks/pitfalls.md (7/15 [external] rules clean, 0 shipped fix links to prune). 4) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 52 (waves_remaining: 10)."
+  }
+}

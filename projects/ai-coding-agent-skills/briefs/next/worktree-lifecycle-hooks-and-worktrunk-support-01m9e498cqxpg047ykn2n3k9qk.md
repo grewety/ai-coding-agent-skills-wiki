@@ -10,9 +10,9 @@ status: ready
 stage: brief
 prs: []
 worktree_head: null
-next_action: Promote to next after opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j ships
+next_action: Ready for Wave 52 dispatch (Wave 51 shipped in PR #470/#471)
 priority: 75
-depends_on: opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j
+depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/workspace-multiplexer-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, scripts/worktree-lifecycle.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/worktree-lifecycle.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki, worktree-readonly-review
 updated: 2026-12-09

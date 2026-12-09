@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: opt-in-orca-herdr-workspace-setup
 change_id: opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j
 github_issue: 469
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [470]
+prs: "470, 471"
 worktree_head: 2c282fae28593d991eff8ffd89ae1207466f65ea
 next_action: PR #470 open; settling CI & Aikido checks (Claude Opus 5.5 R2 approved)
 priority: 80
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/references/workspace-multiplexer-onboarding.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, docs/getting-started.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: ca02f5960575bcecf30e9bba6bf5b6961e4d90d6
+receipt_sha256: none
+summary: "Opt-in Orca & Herdr workspace/worktree env-probe inspection, onboarding playbook, and overview report (wiki-delivery-sync 1.12.0)"
 ---
 
 # Change Brief: Opt-In Orca and Herdr Workspace Setup
