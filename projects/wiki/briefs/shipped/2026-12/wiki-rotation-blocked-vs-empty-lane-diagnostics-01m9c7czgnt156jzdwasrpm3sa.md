@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-rotation-blocked-vs-empty-lane-diagnostics
 change_id: wiki-rotation-blocked-vs-empty-lane-diagnostics-01m9c7czgnt156jzdwasrpm3sa
 github_issue: null
-lane: now
-status: implementing
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Implement empty vs all-blocked next/ lane and explicit unsupported-mode diagnostics in session-rotation.mjs
 worktree_head: null
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 9f86f512
+receipt_sha256: none
+summary: "Distinguished empty vs all-blocked next/ lane diagnostics and added explicit SUPPORTED_ROTATION_MODES validation in session-rotation.mjs with real-subprocess tests (72/72 dual-CWD tests, Claude Opus 5.5 R1 approve)."
 ---
 
 # Change Brief: Session-Rotation Blocked vs Empty Lane Diagnostics
