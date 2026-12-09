@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w43",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w43-verification.json",
+    "sha256": "c0524db5b00c289a79ebd34c9c5d3d10a4f07e41667787e9e986f3317234b918"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w43-friction.json",
+      "sha256": "42f77a53b5f947fbd2a99e8eae6a1d9e6f45b8a8faf8cc720aa46714f7b2780a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 43 shipped 3 cross-project parallel deliverables (W43-B PR #437 at 305ce1a 13/13 green in 7m02s, W43-C wiki 3e2c8f7 + ship 7c9993b + wiki-check 48267794167 3/3 OS green, W43-A PR #438 at 3cd05c5 13/13 green in 5m44s), combined OpenSpec archive PR #439 (b1400a6, 56s focused CI, Claude closure in 36s), 4-profile local sync, Verify skills main run (48271888487, 21s), Publish skills main run (48271888295, build 3m57s + deploy 9s), and 181/181 live GitHub Pages byte parity in ~46m total wall time (08:52Z-09:38Z) with 0 CI failures, 0 flakes, and 4/4 R1 Claude Opus 5.5 approvals. Measured wins in PR #438 (run 48270187083, w43-pr438-timings.json): peak Windows dropped 5m28s -> 4m45s (-43s), protected-finish.test.mjs dropped 189.5s -> 115.5s (-74.0s), operator-workflow.test.mjs dropped 125.4s -> 93.4s (-32.0s), delivery-runtime.test.mjs dropped 146.1s -> 119.7s (-26.4s), low-touch-delivery.test.mjs dropped 160.7s -> 142.7s (-18.0s), and wiki.test.mjs held 59.88s wall / 13.59s online test while restoring legacy-host and origin-parity coverage. Next critical-path bottlenecks revealed by w43-pr438-timings.json: tests/run-readonly-review.test.mjs (144.9s #3 Win32 / 109.1s #3 macOS, 20 independent tests) is now the sole remaining unsharded top-10 heavy test suite, Windows shards spread 2m32s-4m45s (4/8 285s, 8/8 278s, 5/8 277s vs 7/8 152s), and macOS shards spread 3m53s-5m20s (3/4 320s, 1/4 310s vs 4/4 233s) — all targeted in Wave 44.",
+    "preventable_roundtrips": "0 CI failures, 0 flakes, 0 review transport retries, and 0 R2 delta rounds: all 4 independent Claude Opus 5.5 reviews (W43-B 36s, W43-C 57s, W43-A 1m23s, Archive PR #439 36s) approved on R1. Rebasing W43-A onto 305ce1a before R1 review and push saved a full 13-runner CI run with 0 conflicts, and --copy-node-modules created and retired cleanly across all 3 product worktrees with zero junction issues. All actionable R1/closure low advisories (2 on W43-A/archive, 2 on W43-B, 4 on W43-C) are folded into the 3 disjoint Wave 44 briefs.",
+    "token_efficiency": "Booted from a fresh 0%-context visible Orca rotation, closed retired Wave 42 Supervisor pane term_c5280699 on startup, closed each Driver pane immediately upon R1 approval, used reactive orca terminal wait --for tui-idle + gh pr checks --watch + gh run watch rather than polling loops, extracted structured TEST_SHARD_TIMINGS_MS JSON from PR #438 logs into off-git w43-pr438-timings.json, and finished well within context limits (395 KB / 225 transcript lines, 0 compactions). Rotating cleanly into a fresh 0%-context visible Orca pane for Wave 44 (waves_remaining: 4).",
+    "unexpected_footguns": "Zero product/runtime footguns and zero Windows node_modules junction issues (--copy-node-modules + primary witness checks passed on all 3 product worktrees). Three minor Supervisor-side CLI reminders noted: pr-watch-snapshot.mjs reports state 'CLEAN' (not 'SETTLED'), brief-ship requires --commit <sha>, and verify-pages-parity.mjs takes positional <dist-dir> <base-url> arguments.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on b1400a6. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 27,536 B, exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 18,871 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, 4/4 R1 Claude Opus 5.5 approvals, 0 CI flakes/retries, 0 Aikido threads, 0-conflict rebase, 56s archive CI, 4-profile local sync, Verify skills 21s, Publish skills 3m57s + 9s deploy, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 44 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (verified via overlap-check, wiki-check --strict, and wave-plan --readiness-lint with 0 headroomAlerts): (1) ai-coding-agent-skills priority 98 (ci-w43-shard-recalibration-and-readonly-review-sharding-01m9d2qhmvg6pm76p7tmmx6j29: measure & fixture-shard tests/run-readonly-review.test.mjs 144.9s Win32 / 109.1s macOS with 20 tests — the sole remaining unsharded top-10 heavy suite, recalibrate all 75 win32 + 75 darwin weights from measured PR #438 run 48270187083 timings, and close W43-A R1/closure low advisories on native-test-scheduling headings, inventories, and calibration wave labels); (2) wiki priority 94 (wiki-orphan-isolation-and-cache-finally-hygiene-01m9d2qhsxa72f34rdjrn9b9wy: close all 4 W43-C R1 low advisories in scripts/wiki.test.mjs — isolated per-branch orphan exit-1 proof, try/finally primary error preservation, productReads transition scoping, and -C <product> worktree list assertion — while keeping <= 61s wall / < 20s online); (3) ai-coding-agent-skills priority 90 (worktree-copy-rm-guard-assertion-and-spec-wording-01m9d2qhq6w4z00r253t8yk34v, 100% file/spec disjoint: close both W43-B R1 low advisories — explicit rmSync zero-call-count assertion in non-directory staging test and restore 'Existing' wording in worktree-readonly-review)."
+  }
+}

@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-w42-shard-recalibration-and-lineage-decomposition
 change_id: ci-w42-shard-recalibration-and-lineage-decomposition-01m9czfs3p49r85twp79pf78qe
 github_issue: "#435"
-lane: now
-status: in-progress
-stage: implementing
-prs: none
-next_action: Propose, implement, verify candidate gates, and prepare Claude Opus 5.5 review
-worktree_head: 129ed33145db6451f24df2a8777caaefa34e04e9
+lane: shipped
+status: shipped
+stage: pr-open
+prs: "#438, #439"
+next_action: Watch PR #438 CI checks & Aikido settle, then squash-merge and run combined Wave 43 archive PR
+worktree_head: 82b2eb79536f8129bde8348afc2b9b75b596a16d
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-task-guided.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 3cd05c5
+receipt_sha256: none
+summary: "Decomposed Goal-First lineage, fixture-sharded Task-Guided lineage, recalibrated 75 win32 + 75 darwin weights from W42 PR #433 (run 48261730457) cutting peak Windows 5m28s -> 4m45s (-43s), and cleaned Wave 40 trigger wording (PR #438, archive PR #439)."
 ---
 
 # Change Brief: CI Wave 42 Shard Recalibration and Lineage Decomposition

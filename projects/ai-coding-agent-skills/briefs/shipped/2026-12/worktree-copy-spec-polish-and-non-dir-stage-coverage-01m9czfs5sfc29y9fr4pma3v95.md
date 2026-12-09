@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: worktree-copy-spec-polish-and-non-dir-stage-coverage
 change_id: worktree-copy-spec-polish-and-non-dir-stage-coverage-01m9czfs5sfc29y9fr4pma3v95
 github_issue: "#436"
-lane: now
-status: in-progress
-stage: implementing
-prs: none
-next_action: Propose, implement, verify candidate gates, and prepare Claude Opus 5.5 review
-worktree_head: 129ed33145db6451f24df2a8777caaefa34e04e9
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "#437, #439"
+next_action: Waiting for W43-A merge for combined Wave 43 OpenSpec archive PR
+worktree_head: null
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 305ce1a
+receipt_sha256: none
+summary: "Closed all 3 Wave 42-B R1 advisories: polished worktree-readonly-review wording, added non-directory staging cleanup guard regression test, and removed fixture-depth staging path coupling (PR #437, archive PR #439)."
 ---
 
 # Change Brief: Worktree Copy Spec Polish and Non-Directory Staging Coverage
