@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-w38-shard-recalibration-ubuntu-cap-and-inventory-cleanup
 change_id: ci-w38-shard-recalibration-ubuntu-cap-and-inventory-cleanup-01m9cn8cgk2xr14j5615gjgc38
 github_issue: "#415"
-prs: ["#418"]
-lane: now
-status: in-progress
+prs: "417, 418, 419"
+lane: shipped
+status: shipped
 stage: pr-checks
 track: loop-improvement
 priority: 95
@@ -17,6 +17,10 @@ scope_specs: native-test-scheduling
 worktree_head: 70d93a08c5e3a4d1f6775fb8e191412eaa76f676
 next_action: Watching PR #418 CI checks (--settle-all) before squash merge and combined archive PR
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: a2eeea9b9d4e7f3f75b351aac47a1f01c54b0dab
+receipt_sha256: none
+summary: "Wave 39 shipped W39-C wiki proactive main CI health & unpushed-main guard (95bf43ac, 78/78 tests, cross-OS wiki-check green), W39-B readonly-review leading JSON banner & bracket prose diagnostics (PR #417 at 6653beb), W39-A Wave 38 shard recalibration, Linux 2-worker Supervisor cap (-48s Publish skills build to 3m47s) & fixture inventory cleanup (PR #418 at 57d04d7, 13/13 green 0 flakes), combined archive PR #419 (a2eeea9b, 32s CI, 0-finding Claude closure), 4-profile sync, Publish skills (48243333583), and 181/181 live Pages parity"
 ---
 
 # Change Brief: CI Wave 38 Shard Recalibration, Ubuntu Cap, and Inventory Cleanup

@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-proactive-main-ci-health-and-push-guard
 change_id: wiki-proactive-main-ci-health-and-push-guard-01m9cn8cegwj0wkh6jwjh7n6sm
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: verifying-ci
 track: loop-improvement
 priority: 99
@@ -16,6 +16,10 @@ scope_specs: none
 worktree_head: 95bf43aca77dd0d450ef93b85ec1c899b235a58a
 next_action: Push wiki main (95bf43ac) and verify hosted cross-OS wiki-check CI before wave-close ship
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 95bf43aca77dd0d450ef93b85ec1c899b235a58a
+receipt_sha256: none
+summary: "Wave 39 shipped W39-C wiki proactive main CI health & unpushed-main guard (95bf43ac, 78/78 tests, cross-OS wiki-check green), W39-B readonly-review leading JSON banner & bracket prose diagnostics (PR #417 at 6653beb), W39-A Wave 38 shard recalibration, Linux 2-worker Supervisor cap (-48s Publish skills build to 3m47s) & fixture inventory cleanup (PR #418 at 57d04d7, 13/13 green 0 flakes), combined archive PR #419 (a2eeea9b, 32s CI, 0-finding Claude closure), 4-profile sync, Publish skills (48243333583), and 181/181 live Pages parity"
 ---
 
 # Change Brief: Proactive Main CI Health Checks and Push Guard

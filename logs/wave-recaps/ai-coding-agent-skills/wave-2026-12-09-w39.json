@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w39",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w39-verification.json",
+    "sha256": "313ab1900ee88b9b0746fe0b2446437c499189cf5867420b09a9c5e6d4478ef8"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w39-friction.json",
+      "sha256": "08130bc6ba6d201f3cbba4575bdb8d32a01489397aa36d56e764a8fede921add"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9c1k400t9qeeac9y0maf61w",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-09-w39-friction.json",
+        "sha256": "08130bc6ba6d201f3cbba4575bdb8d32a01489397aa36d56e764a8fede921add"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-ci-failure-01m9c1k400mwyrxnt85bx7vsy7",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-09-w39-friction.json",
+        "sha256": "08130bc6ba6d201f3cbba4575bdb8d32a01489397aa36d56e764a8fede921add"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9c1k400t9qeeac9y0maf61w",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-09-w39-friction.json",
+        "sha256": "08130bc6ba6d201f3cbba4575bdb8d32a01489397aa36d56e764a8fede921add"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 39 shipped 3 cross-project parallel deliverables (W39-C wiki 95bf43ac, W39-B PR #417 at 6653beb, W39-A PR #418 at 57d04d7), combined OpenSpec archive PR #419 (a2eeea9b, 32s focused CI), 4-profile local skill sync (9/9 packages across default, hermes-dev, claude-code, codex), Publish skills (48243333583, build dropped 4m35s -> 3m47s, -48s via the Linux 2-worker Supervisor cap; deploy 18s), and 181/181 live GitHub Pages byte parity in ~42m total wall time (05:46Z-06:29Z). On PR #418 (run 48241871576, 13/13 green, 0 flakes): 7/8 Windows shards ran <=3m53s (windows-latest (2/8) 4m12s driven by low-touch-delivery 209.9s + unsharded delivery-operations-briefs 142.4s), and macos-latest (3/4) hit 4m09s driven by run-readonly-review.test.mjs (93.5s). Wave 40-A adds fixture sharding to delivery-operations-briefs.test.mjs and recalibrates all 75 win32 + 75 darwin weights from w39-pr418-timings.json.",
+    "preventable_roundtrips": "All 4 Claude Opus 5.5 independent reviews passed on R1 with 0 blocking findings (W39-C 60s, W39-B 1m19s, W39-A 1m14s on retry, Archive PR #419 29s with 0 findings), and holding W39-A push until PR #417 merged saved a full 13-runner CI run with a 0-conflict rebase. Three preventable roundtrips surfaced: (1) PR #417 windows-latest (6/8) hit an unrelated Windows Job Object startup flake in review-direct-receipts.test.mjs ('Native reviewer supervisor could not establish initial process control and settlement'), adding a 3m51s failed-job rerun; (2) W39-A Claude Opus 5.5 R1 attempt 1 was rejected after 1m22s by run-readonly-review.mjs claudeEventSucceeded without naming which field (aborted/error/errors/permission_denials) failed, fixed in Wave 40-B; (3) linked worktree Windows node_modules junctions let sandboxed Codex npm ci wipe primary node_modules (requiring an 889ms npm ci restore) and broke worktree-lifecycle.mjs retire, fixed in Wave 40-B.",
+    "token_efficiency": "Started from a fresh 0%-context visible Orca rotation, closed retired Wave 38 Supervisor pane term_26c9ac59 on startup, closed all 3 Driver panes immediately upon Claude R1 approval, kept all wave telemetry/timings/pr-watch inputs in off-git JSON records, and stayed well below context limits with zero compaction. Ready to rotate cleanly to a fresh 0%-context visible Orca pane for Wave 40 (waves_remaining: 3).",
+    "unexpected_footguns": "Two real Windows operational footguns surfaced live and are now converted into Wave 40-B engineering fixes: (1) worktree-lifecycle.mjs create links worktree/node_modules via a Windows junction to primary node_modules; when a sandboxed Codex Driver ran npm ci inside its worktree, npm ci followed the junction and emptied primary node_modules (breaking Supervisor run-readonly-review.mjs with ERR_MODULE_NOT_FOUND: yaml) before creating a real worktree directory that then caused worktree-lifecycle.mjs retire to fail with 'Worktree node_modules is not a symlink or junction'; (2) scripts/run-readonly-review.mjs requireClaudeEvent rejected a type=result, subtype=success, is_error=false Claude envelope without surfacing aborted/error/errors/permission_denials counts in its diagnostic. Additionally, gh api .../logs rejected ANSI sequences without --allow-escape-sequences (handled cleanly in scratch harvester) and pr-watch observation 2 briefly hit 'Incomplete check-run rollup' on PR #419.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on a2eeea9b. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, exclusive-worker-runtime 22,873 B, native-test-scheduling 22,698 B, openspec-protected-finish 20,926 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B, worktree-readonly-review 15,220 B. All 9 skill packages remain unchanged and well within file/byte caps. runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (3 parallel cross-project deliverables, 4 Claude Opus 5.5 R1 approvals, 1 clean failed-job CI rerun, 0 Aikido threads, 0-conflict rebase, 32s archive CI, 4-profile local sync, Publish skills -48s build win, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Overhauled Wave 40 backlog across ALL projects into 3 disjoint priority-ordered parallel briefs (verified via overlap-check, wiki-check --strict, and wave-plan --readiness-lint with 0 headroomAlerts): (1) wiki priority 98 (wiki-main-ci-health-loud-degradation-and-custom-host: close all 4 Wave 39-C Claude R1 low advisories on missing origin/origin-main loud warnings, 0-completed-runs pending status + startup_failure/action_required conclusions, and custom repository_host --repo support); (2) ai-coding-agent-skills priority 96 (ci-w39-shard-recalibration-fixture-sharding-and-test-hardening: fixture-shard delivery-operations-briefs.test.mjs with low-CPU Linux 2-worker cap, recalibrate all 75 win32 + 75 darwin weights from PR #418 run 48241871576, and close all 3 Wave 39-A Claude R1 low advisories); (3) ai-coding-agent-skills priority 90 (worktree-junction-safety-and-readonly-review-envelope-diagnostics, 100% file/spec disjoint: add --copy-node-modules + safe local node_modules retire to worktree-lifecycle.mjs, surface aborted/error/errors/permission_denials in run-readonly-review.mjs diagnostics, and close both Wave 39-B Claude R1 low advisories on stacked/multi-line banners and mixed-line bracketProse)."
+  }
+}
