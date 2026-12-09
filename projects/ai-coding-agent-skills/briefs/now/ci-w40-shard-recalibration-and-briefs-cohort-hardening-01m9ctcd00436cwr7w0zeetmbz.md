@@ -4,14 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w40-shard-recalibration-and-briefs-cohort-hardening
 change_id: ci-w40-shard-recalibration-and-briefs-cohort-hardening-01m9ctcd00436cwr7w0zeetmbz
-github_issue: null
-lane: next
-status: ready
+github_issue: 425
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/delivery-operations-briefs.test.mjs
 scope_specs: native-test-scheduling
+next_action: Driver implementing Wave 40 shard recalibration, forged-event coverage, and explicit cohort specs (#425)
 updated: 2026-12-09
 ---
 

@@ -4,14 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-copy-witness-cleanup-and-dangling-link-coverage
 change_id: worktree-copy-witness-cleanup-and-dangling-link-coverage-01m9ctcd2mwb8ysgq7mf32wvk8
-github_issue: null
-lane: next
-status: ready
+github_issue: 426
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review
+next_action: Driver implementing copy-mode witness check, failure cleanup, and dangling-link coverage (#426)
 updated: 2026-12-09
 ---
 

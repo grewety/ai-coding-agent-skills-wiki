@@ -5,13 +5,15 @@ project: wiki
 slug: wiki-main-ci-host-parity-and-online-test-speed
 change_id: wiki-main-ci-host-parity-and-online-test-speed-01m9ctccxgv762f3r6g9mqfyz5
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: scripts/wiki.mjs, scripts/wiki-overlap.mjs, scripts/wiki.test.mjs
 scope_specs: none
+next_action: Driver implementing online test speed optimization and Wave 40-C host parity advisories
 updated: 2026-12-09
 ---
 
