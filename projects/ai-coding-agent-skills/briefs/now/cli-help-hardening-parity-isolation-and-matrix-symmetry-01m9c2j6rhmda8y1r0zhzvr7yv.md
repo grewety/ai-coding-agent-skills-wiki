@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: cli-help-hardening-parity-isolation-and-matrix-symmetry
 change_id: cli-help-hardening-parity-isolation-and-matrix-symmetry-01m9c2j6rhmda8y1r0zhzvr7yv
 github_issue: 396
+prs: ["#397"]
 lane: now
 status: active
-stage: implementing
-worktree_head: b3a4fddbd467ffb81ff083d208a1a109d53e7b69
-next_action: Driver proposing, implementing, and validating CLI --help hardening, Pages parity isolation, and symmetric Windows matrix parity
+stage: pr-checks
+worktree_head: b50007f8b5fed8226320dc03ab924f773a028b45
+next_action: Awaiting PR #397 CI + Aikido checks to settle for merge
 track: loop-improvement
 priority: 88
 depends_on: none
