@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-orphan-isolation-and-cache-finally-hygiene
 change_id: wiki-orphan-isolation-and-cache-finally-hygiene-01m9d2qhsxa72f34rdjrn9b9wy
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+next_action: Implement test isolation and cache finally hygiene in worktree, verify dual-CWD and wiki-check, then Claude review
 track: loop-improvement
 priority: 94
 depends_on: none

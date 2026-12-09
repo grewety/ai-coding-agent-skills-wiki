@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w43-shard-recalibration-and-readonly-review-sharding
 change_id: ci-w43-shard-recalibration-and-readonly-review-sharding-01m9d2qhmvg6pm76p7tmmx6j29
-github_issue: null
-lane: next
-status: ready
+github_issue: "#440"
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+next_action: Propose, implement, verify candidate gates, and prepare Claude Opus 5.5 review
+worktree_head: b1400a608abdcefa1fe818af2f676dc8114c2275
 track: loop-improvement
 priority: 98
 depends_on: none
