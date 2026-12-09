@@ -5,13 +5,15 @@ project: wiki
 slug: wiki-host-validation-parity-and-test-cache-scoping
 change_id: wiki-host-validation-parity-and-test-cache-scoping-01m9cwd0svw6yspezy01h2v2wx
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/scaffold.mjs, scripts/wiki.mjs, scripts/wiki-overlap.mjs, scripts/wiki.test.mjs
 scope_specs: none
+next_action: Driver implementing GitHub host validation parity, enterprise HTTPS remote handling, and test cache scoping
 updated: 2026-12-09
 ---
 

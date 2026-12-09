@@ -4,14 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w41-shard-recalibration-and-lineage-fixture-sharding
 change_id: ci-w41-shard-recalibration-and-lineage-fixture-sharding-01m9cwd0qkcawew81qbacvdqxt
-github_issue: null
-lane: next
-status: ready
+github_issue: 430
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/delivery-operations-briefs.test.mjs
 scope_specs: native-test-scheduling
+next_action: Driver implementing Wave 41 shard recalibration, lineage fixture sharding, and briefs re-measurement (#430)
 updated: 2026-12-09
 ---
 

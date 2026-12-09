@@ -4,14 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-copy-normative-spec-and-cleanup-failure-coverage
 change_id: worktree-copy-normative-spec-and-cleanup-failure-coverage-01m9cwd0w8tx1dpm8bk97y3jw1
-github_issue: null
-lane: next
-status: ready
+github_issue: 431
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: worktree-readonly-review
+next_action: Driver implementing worktree copy normative SHALL spec and cleanup/target-survival coverage (#431)
 updated: 2026-12-09
 ---
 
