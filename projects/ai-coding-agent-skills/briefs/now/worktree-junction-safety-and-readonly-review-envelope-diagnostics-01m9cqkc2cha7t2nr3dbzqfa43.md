@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-junction-safety-and-readonly-review-envelope-diagnostics
 change_id: worktree-junction-safety-and-readonly-review-envelope-diagnostics-01m9cqkc2cha7t2nr3dbzqfa43
-github_issue: null
-lane: next
-status: ready
+github_issue: "#421"
+prs: none
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: a2eeea9b9d4e7f3f75b351aac47a1f01c54b0dab
+next_action: Implement Wave 40-B worktree junction safety and readonly-review envelope diagnostics in linked worktree
 track: loop-improvement
 priority: 90
 depends_on: none

@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w39-shard-recalibration-fixture-sharding-and-test-hardening
 change_id: ci-w39-shard-recalibration-fixture-sharding-and-test-hardening-01m9cqkc0325sg5k0zv24c2rve
-github_issue: null
-lane: next
-status: ready
+github_issue: "#420"
+prs: none
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: a2eeea9b9d4e7f3f75b351aac47a1f01c54b0dab
+next_action: Implement Wave 40-A fixture sharding, shard recalibration, and test hardening in linked worktree
 track: loop-improvement
 priority: 96
 depends_on: none

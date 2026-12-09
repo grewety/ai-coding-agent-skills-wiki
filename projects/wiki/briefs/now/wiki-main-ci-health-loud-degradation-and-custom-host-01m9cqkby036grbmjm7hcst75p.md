@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-main-ci-health-loud-degradation-and-custom-host
 change_id: wiki-main-ci-health-loud-degradation-and-custom-host-01m9cqkby036grbmjm7hcst75p
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
+next_action: Implement Wave 40-C loud degradation and custom host support in linked worktree
 track: loop-improvement
 priority: 98
 depends_on: none
