@@ -5,8 +5,10 @@ project: wiki
 slug: wiki-empty-briefs-reconcile-test-and-dangling-link-doc
 change_id: wiki-empty-briefs-reconcile-test-and-dangling-link-doc-01m9ddd7v8fms4qbpntyg2p5rk
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+next_action: Driver W48-B implementing order-independent empty-briefs reconcile test and normalizeNativePath dangling-link clarification
 track: loop-improvement
 priority: 94
 depends_on: none

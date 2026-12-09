@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w47-shard-recalibration-and-low-touch-mode-guard
 change_id: ci-w47-shard-recalibration-and-low-touch-mode-guard-01m9ddd7rvcc1g8v3cq06xttch
-github_issue: null
-lane: next
-status: ready
+github_issue: 460
+lane: now
+status: active
+stage: implementing
+worktree_head: d8486ee11f6d45fcc555fc7e2aa2aecbf6803e10
+next_action: Driver W48-A implementing Wave 47 shard recalibration, win32/8 hotspot separation, and { mode: 0o600 } guard
 track: loop-improvement
 priority: 98
 depends_on: none
