@@ -6,8 +6,8 @@ slug: readonly-review-non-object-diagnostics-and-fenced-spec-clarity
 change_id: readonly-review-non-object-diagnostics-and-fenced-spec-clarity-01m9c7czeg4g2srpkd80vcmv41
 github_issue: "#406"
 prs: "#407"
-lane: now
-status: merged
+lane: shipped
+status: shipped
 stage: pending-archive
 next_action: Archive in combined Wave 37 OpenSpec archive PR once PR #408 merges
 worktree_head: c28fc46a7c02654b59f55f7c4d31c63e5830a402
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: c28fc46a
+receipt_sha256: none
+summary: "Refined --check-candidate fail-closed diagnostics in run-readonly-review.mjs to distinguish empty files, top-level non-object JSON values, and leading non-JSON banners, and clarified fenced JSON unwrapping precedence plus verify-pages-parity --concurrency -- --help in worktree-readonly-review spec (PR #407, archive PR #409)."
 ---
 
 # Change Brief: Readonly-Review Non-Object Diagnostics and Fenced Spec Clarity

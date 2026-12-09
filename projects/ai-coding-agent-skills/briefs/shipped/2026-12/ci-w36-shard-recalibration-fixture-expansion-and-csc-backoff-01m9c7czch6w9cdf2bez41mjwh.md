@@ -6,8 +6,8 @@ slug: ci-w36-shard-recalibration-fixture-expansion-and-csc-backoff
 change_id: ci-w36-shard-recalibration-fixture-expansion-and-csc-backoff-01m9c7czch6w9cdf2bez41mjwh
 github_issue: "#405"
 prs: "#408"
-lane: now
-status: pr-open
+lane: shipped
+status: shipped
 stage: pr-checks
 next_action: Watch PR #408 CI and Aikido checks, then squash-merge and run combined Wave 37 archive
 worktree_head: 07e4d7ee757f7ab8f2da8686627d225d534610c7
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 8a42a2b2
+receipt_sha256: none
+summary: "Recalibrated win32/darwin shard weights from PR #403 (run 48204800572, 100ms predicted spread), expanded 4 fixture-sharded suites 3->4 (openspec-integration Win32 152.3s->58.1s -61.8%, task-guided macOS 150.4s->66.8s -55.6%, Ubuntu 3m29s->3m03s, all macOS files <=96s, 0 flakes), and added bounded injectable retry backoff to prepareWindowsFixtureCache (PR #408, archive PR #409)."
 ---
 
 # Change Brief: CI Wave 36 Shard Recalibration, Fixture Expansion, and Windows CSC Backoff
