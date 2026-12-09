@@ -10,9 +10,9 @@ status: ready
 stage: brief
 prs: []
 worktree_head: null
-next_action: Queued behind agent-guided-local-env-onboarding-01m9e0wmvdgdnqm3p6bfcxjkpp; ready to dispatch immediately after Brief 1 ships
+next_action: Ready for Wave 51 dispatch (Brief 1 shipped in PR #467/#468)
 priority: 80
-depends_on: agent-guided-local-env-onboarding-01m9e0wmvdgdnqm3p6bfcxjkpp
+depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/references/workspace-multiplexer-onboarding.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, docs/getting-started.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-09

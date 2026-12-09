@@ -10,9 +10,9 @@ status: ready
 stage: brief
 prs: []
 worktree_head: null
-next_action: Promote to next after agent-guided-local-env-onboarding-01m9e0wmvdgdnqm3p6bfcxjkpp ships (can run in parallel with or after worktree-lifecycle-hooks)
+next_action: Queued in next/ (Brief 1 shipped in PR #467/#468; sequenced after Waves 51-52 on wiki-delivery-sync)
 priority: 70
-depends_on: agent-guided-local-env-onboarding-01m9e0wmvdgdnqm3p6bfcxjkpp
+depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-portfolio.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-09

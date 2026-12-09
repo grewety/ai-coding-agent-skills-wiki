@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w50",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w50-verification.json",
+    "sha256": "9aef39abe8d60c88dae0244537db6241399466656fb5eb302f75f99b14a51244"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w50-friction.json",
+      "sha256": "5f67ab07d146d154d59f63b6c0fdca5b41db9eed4788e0e39a1a20028e7a4e75"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 1,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01m9c1k400fhw3m9pfq4rczg51",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-09-w50-friction.json",
+        "sha256": "5f67ab07d146d154d59f63b6c0fdca5b41db9eed4788e0e39a1a20028e7a4e75"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-security-finding-01m9c1k400scafceg4v4s99n4h",
+      "slug": "wave-security-finding",
+      "kind": "security_finding",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-09-w50-friction.json",
+        "sha256": "5f67ab07d146d154d59f63b6c0fdca5b41db9eed4788e0e39a1a20028e7a4e75"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded security finding."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 50 shipped Agent-Guided Local Environment Onboarding (Issue #466, PR #467 merged at f7d5c5bb, Archive PR #468 merged at 56b1dcfa, 4-profile install:local --update, Verify skills main run 48400958907 success, Publish skills f7d5c5bb run 48400466263 success) in ~40m wall time after mid-wave rotation. Stage breakdown: Codex Driver R1 15m37s (7b0308be), Claude Opus 5.5 R1 review 1m48s (approve), PR #467 CI R1 4m02s (12/13 shards green; blocked by Aikido medium SAST finding at wiki-env-probe.mjs:112 + unrelated windows-latest 6/8 flake), Codex Driver PR-fix 3m25s (4d068b79), Claude Opus 5.5 R2 incremental review 41s (approve, run in parallel with CI), PR #467 CI R2 8m53s (macOS queue delay ~4m, then 13/13 green, 0 unresolved threads), archive-change.mjs 29s, Claude Opus 5.5 closure review 30s (0 findings, parallel with CI), Archive PR #468 CI 45s. Slowest preventable bottleneck was the extra 12m18s PR-fix + CI R2 cycle caused by raw filesystem.openSync in wiki-env-probe.mjs:112.",
+    "preventable_roundtrips": "One preventable PR roundtrip (+12m18s): Aikido flagged filesystem.openSync(file, ...) in wiki-env-probe.mjs:112 as potential file inclusion; replacing it with shared record-io.mjs assertContainedPath + readBytes eliminated the finding cleanly (-5 net lines, 0 unresolved threads) and avoided any ignore disposition. Instructing future wiki-delivery-sync Drivers up front to reuse record-io.mjs for private reads prevents recurrence. One unrelated CI flake occurred on windows-latest (6/8) at tests/review-direct-runtime.test.mjs:699 (Native reviewer supervisor could not establish initial process control and settlement, 13.98s) in PR #467 R1 and passed on R2 (1st occurrence, tracked per Pitfall #6). 3/3 independent Claude Opus 5.5 reviews approved on first pass.",
+    "token_efficiency": "Clean mid-wave rotation from bloated interactive shaping session (term_4808c2b5) into fresh 0%-context visible Orca YOLO pane (term_672676d0); retired predecessor closed on startup (ptyKilled: true). Used atomic driver-handover.json / supervisor-decision.json, paired orca terminal wait --for tui-idle + schedule floors, parallelized Claude Opus 5.5 R2 and closure reviews with pr-watch --settle-all (~71s saved), and stayed compaction-free well under the 65% threshold (357 KB / 201 transcript lines, shouldRotate: false).",
+    "unexpected_footguns": "1) orca.exe terminal close returned tab_not_found for finished Driver term_c407253d because the Codex PTY was orphaned and already exited cleanly (verified via orca terminal list). 2) Local Aikido opengrep_rules cache was absent on this Windows host (%LOCALAPPDATA%/opengrep/v1.33.1/opengrep.exe present without rules), and check-candidate.mjs script_sast_sinks scans only top-level scripts/*.mjs (not skills/**/scripts/*.mjs). 3) Live env-probe --report took 19s sequentially across 18 CLI/multiplexer probes. 4) Claude Opus R1/R2 noted non-blocking low advisories on wiki-env-probe.mjs (OPENSPEC_DELIVERY_* env overrides + empty-env || fallback, bodyState 'unverified' on unsafe/invalid notes, configurationSha256 naming clarity, and init --confirm stdout JSON + report mix).",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 56b1dcfa. openspec/specs/delivery-wiki/spec.md grew 31,512 B -> 33,150 B (+1,638 B; 5,100 B below 38,250 B warning threshold and 11,850 B below 45,000 B hard cap). Because Steps 2-6 all extend delivery-wiki, keep delta specs compact (<=1,000 B/wave) and monitor before hitting 38,250 B. wiki-delivery-sync grew 32 -> 34/50 files (16 headroom); openspec-delivery 44/50, autonomous-implementation-review 42/50. runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 50 (pre-authorized by A1 Wave-Train mandate; Aikido SAST finding remediated in code rather than interrupting for a false-positive disposition).",
+    "plan_overhaul_actions": "1) Unblocked Wave 51: opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j (priority 80) is now top sequential ready brief in briefs/next/ (remaining 5 planned briefs Steps 2-6 in priority order). 2) Folded Wave 50 wiki-env-probe.mjs low advisories (OPENSPEC_DELIVERY_* env overrides, bodyState 'unverified' on unsafe/invalid notes, record-io.mjs read reuse, and Orca/Herdr read-only reachability probes) into Wave 51 Driver phase guidance since Wave 51 already edits wiki-env-probe.mjs (zero extra wave needed). 3) Did not blindly extend check-candidate.mjs script_sast_sinks to skills/**/scripts/*.mjs because existing low-level helpers (scaffold.mjs, lib.mjs) legitimately call openSync/readFileSync and would false-positive during Steps 2-6; instead require Drivers to reuse record-io.mjs. 4) Deleted raw Wave 50 wave-security-finding / wave-ci-failure stubs after recording provenance in wave-2026-12-09-w50.json (security finding already fixed in 4d068b79; review-direct-runtime flake is 1st occurrence tracked per Pitfall #6). Rotating into fresh 0%-context YOLO Supervisor for Wave 51 (waves_remaining: 11)."
+  }
+}
