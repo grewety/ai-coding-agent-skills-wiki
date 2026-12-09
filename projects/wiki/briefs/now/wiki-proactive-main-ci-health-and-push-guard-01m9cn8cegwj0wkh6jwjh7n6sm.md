@@ -5,13 +5,16 @@ project: wiki
 slug: wiki-proactive-main-ci-health-and-push-guard
 change_id: wiki-proactive-main-ci-health-and-push-guard-01m9cn8cegwj0wkh6jwjh7n6sm
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
 track: loop-improvement
 priority: 99
 depends_on: none
 scope_paths: scripts/wiki.mjs, scripts/wiki.test.mjs, AGENTS.md, runbooks/supervisor-dispatch.md
 scope_specs: none
+worktree_head: null
+next_action: Dispatch Wave 39-C Driver to implement main CI health checks, unpushed-main guard, tests, and runbook policy
 updated: 2026-12-09
 ---
 

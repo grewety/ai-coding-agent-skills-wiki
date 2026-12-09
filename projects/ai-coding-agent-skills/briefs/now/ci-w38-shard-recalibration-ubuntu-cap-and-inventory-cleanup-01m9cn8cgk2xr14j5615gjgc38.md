@@ -4,14 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-w38-shard-recalibration-ubuntu-cap-and-inventory-cleanup
 change_id: ci-w38-shard-recalibration-ubuntu-cap-and-inventory-cleanup-01m9cn8cgk2xr14j5615gjgc38
-github_issue: null
-lane: next
-status: ready
+github_issue: "#415"
+lane: now
+status: in-progress
+stage: implementing
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: native-test-scheduling
+worktree_head: 6839313c332aa1204b4b5d20f12e29b2c81d7d12
+next_action: Dispatch Wave 39-A Driver for OpenSpec scaffold, shard recalibration, Linux 2-worker cap, and inventory cleanup
 updated: 2026-12-09
 ---
 
