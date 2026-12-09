@@ -588,6 +588,11 @@ for (const { label, fullOutput, pointerOutput, reason } of [
     reason: 'wave-plan --emit-rotation returned unsupported recommendation mode "unexpected".',
   },
   {
+    label: "an inconsistent empty recommendation",
+    fullOutput: rotationPlan.replace('"sequential"', '"empty"'),
+    reason: 'wave-plan --emit-rotation returned an inconsistent payload: mode "empty" has non-empty briefs.',
+  },
+  {
     label: "an empty pointer",
     fullOutput: rotationPlan,
     pointerOutput: " \r\n\t",
@@ -613,6 +618,7 @@ for (const { label, fullOutput, pointerOutput, reason } of [
         }
         assert.equal(command, process.execPath);
         assert.equal(args[1], "wave-plan");
+        assert.equal(args.includes("--readiness-lint"), false);
         const stdout = args.includes("--pointer")
           ? pointerOutput ?? "Supervise wiki from rotation-prompt.md"
           : fullOutput;
@@ -621,6 +627,84 @@ for (const { label, fullOutput, pointerOutput, reason } of [
       assert.deepEqual(result, { ok: false, safeToRetirePredecessor: false, reason });
       assert.deepEqual(paneCommands, []);
       assert.equal(existsSync(path.join(dir, "waves")), false);
+    });
+  });
+}
+
+const emptyRecommendation = { mode: "empty", briefs: [] };
+const emptyRotation = JSON.stringify({
+  handover: { recommendation: emptyRecommendation },
+  rotation_prompt: "Supervise wiki",
+});
+
+for (const { label, excluded, readiness, checkReason } of [
+  {
+    label: "control characters and excess items",
+    excluded: [{
+      brief: { project: "wiki", changeId: "blocked\x00\x1b\x7fbrief" },
+      blockers: [{ detail: "first\r\n\tblocker\r\n" }],
+    }],
+    readiness: [
+      { project: "wiki", message: "first\r\nfinding\u2028here" },
+      { project: "wiki", message: "\u2029" },
+      ...[2, 3, 4, 5, 6].map((number) => ({ message: "finding " + number })),
+    ],
+    checkReason(reason) {
+      assert.equal(reason, "wave-plan found a blocked next/ lane (1 excluded, 7 readiness finding(s)): "
+        + "wiki/blocked brief: first blocker | wiki: first finding here | finding 2 | finding 3 | finding 4 | +2 more");
+    },
+  },
+  {
+    label: "missing and blank items before the detail limit",
+    excluded: [
+      null, {}, { brief: { changeId: "\r\n\t" } },
+      { blockers: [{ detail: "\x00" }, { detail: "\r\n" }] },
+      { brief: { project: "wiki", changeId: "first" } },
+    ],
+    readiness: [
+      {}, { project: "wiki", message: "\t" }, { message: "second" }, { message: "third" },
+    ],
+    checkReason(reason) {
+      assert.equal(reason, "wave-plan found a blocked next/ lane (5 excluded, 4 readiness finding(s)): "
+        + "wiki/first | second | third");
+    },
+  },
+  {
+    label: "overlong details",
+    excluded: [],
+    readiness: [{ message: "a".repeat(4_000) }],
+    checkReason(reason) {
+      assert.match(reason, /^wave-plan found a blocked next\/ lane \(0 excluded, 1 readiness finding\(s\)\): a/);
+      assert.ok(reason.length <= 1_024, "the entire reason must fit within the limit");
+    },
+  },
+]) {
+  test("blocked rotation diagnostics handle " + label, () => {
+    withTempDir((dir) => {
+      const calls = [];
+      const result = executeRotation({
+        project: "wiki",
+        wave: "wave-blocked-details",
+        recordsRoot: dir,
+        wikiRoot: dir,
+        deadline: new Date(Date.now() + 3600_000).toISOString(),
+        wavesRemaining: 2,
+        skipCleanCheck: true,
+      }, (command, args, runnerOptions) => {
+        assert.equal(command, process.execPath);
+        assert.deepEqual(args.slice(1, 4), ["wave-plan", "--project", "wiki"]);
+        calls.push(args[4]);
+        if (args.includes("--readiness-lint")) {
+          assert.equal(runnerOptions.timeoutMs, 30_000);
+          return { status: 0, stdout: JSON.stringify({ excluded, readiness, recommendation: emptyRecommendation }) };
+        }
+        return { status: 0, stdout: emptyRotation };
+      });
+      assert.equal(result.ok, false);
+      assert.equal(result.safeToRetirePredecessor, false);
+      assert.deepEqual(calls, ["--emit-rotation", "--readiness-lint"]);
+      assert.equal(existsSync(path.join(dir, "waves")), false);
+      checkReason(result.reason);
     });
   });
 }

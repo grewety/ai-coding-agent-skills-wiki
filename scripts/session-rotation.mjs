@@ -39,6 +39,9 @@ const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Tou
 const DEFAULT_VERIFY_TIMEOUT_MS = 15_000;
 const DEFAULT_VERIFY_INTERVAL_MS = 1_000;
 const MAX_READ_STDERR_LENGTH = 240;
+const MAX_BLOCKED_DETAIL_ITEMS = 5;
+const MAX_BLOCKED_REASON_LENGTH = 1_024;
+const READINESS_LINT_TIMEOUT_MS = 30_000;
 const sleepSignal = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
 const FORBIDDEN_FLAGS = new Set(["--resume", "--continue", "/compact", "ConversationService/CreateConversation"]);
 const SUPPORTED_ROTATION_MODES = Object.freeze(["sequential", "parallel"]);
@@ -62,9 +65,16 @@ function rotationFailure(reason) {
   return { ok: false, safeToRetirePredecessor: false, reason };
 }
 
+function sanitizeBlockedDetail(value) {
+  return String(value ?? "").replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]+/g, " ").trim();
+}
+
 function diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner) {
-  // The rotation envelope omits exclusions and readiness findings from the full plan.
-  const result = runner(process.execPath, [wikiScript, "wave-plan", "--project", project, "--readiness-lint", "--json"], { cwd: wikiRoot });
+  // This second call is diagnostics-only and supplies details omitted by the rotation envelope.
+  const result = runner(process.execPath, [wikiScript, "wave-plan", "--project", project, "--readiness-lint", "--json"], {
+    cwd: wikiRoot,
+    timeoutMs: READINESS_LINT_TIMEOUT_MS,
+  });
   if (result.status !== 0) {
     return formatRunnerDiagnostic("wave-plan --readiness-lint failed", result);
   }
@@ -85,19 +95,29 @@ function diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner) {
 
   const details = excluded.map((entry) => {
     const brief = entry?.brief;
-    const label = [brief?.project, brief?.changeId ?? brief?.filename].filter(Boolean).join("/");
+    const label = [brief?.project, brief?.changeId ?? brief?.filename].map(sanitizeBlockedDetail).filter(Boolean).join("/");
     const blockers = Array.isArray(entry?.blockers)
-      ? entry.blockers.map((blocker) => blocker?.detail ?? blocker?.type).filter(Boolean).join("; ") : "";
+      ? entry.blockers.map((blocker) => sanitizeBlockedDetail(blocker?.detail ?? blocker?.type)).filter(Boolean).join("; ") : "";
     return [label, blockers].filter(Boolean).join(": ");
-  });
+  }).filter(Boolean);
   for (const finding of readiness) {
-    if (finding?.message) details.push([finding.project, finding.message].filter(Boolean).join(": "));
+    const message = sanitizeBlockedDetail(finding?.message);
+    if (message) details.push([sanitizeBlockedDetail(finding.project), message].filter(Boolean).join(": "));
   }
   const counts = [`${excluded.length} excluded`];
   if (readiness.length) counts.push(`${readiness.length} readiness finding(s)`);
   const summary = `wave-plan found a blocked next/ lane (${counts.join(", ")})`;
-  const detail = details.filter(Boolean).join(" | ");
-  return detail ? `${summary}: ${detail}` : `${summary}.`;
+  if (details.length === 0) return `${summary}.`;
+
+  const displayed = details.slice(0, MAX_BLOCKED_DETAIL_ITEMS);
+  const omitted = details.length - displayed.length;
+  const detail = displayed.join(" | ");
+  const prefix = `${summary}: `;
+  const suffix = omitted > 0 ? ` | +${omitted} more` : "";
+  const detailLimit = MAX_BLOCKED_REASON_LENGTH - prefix.length - suffix.length;
+  const boundedDetail = detail.length > detailLimit
+    ? `${detail.slice(0, detailLimit - 1).toWellFormed().trimEnd()}…` : detail;
+  return `${prefix}${boundedDetail}${suffix}`;
 }
 
 function defaultRunner(command, args, options = {}) {
@@ -442,7 +462,10 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   if (!Array.isArray(recommendation?.briefs) || typeof fullPayload.rotation_prompt !== "string" || !fullPayload.rotation_prompt.trim()) {
     return rotationFailure("wave-plan --emit-rotation returned an invalid payload.");
   }
-  if (recommendation.mode === "empty" && recommendation.briefs.length === 0) {
+  if (recommendation.mode === "empty") {
+    if (recommendation.briefs.length > 0) {
+      return rotationFailure('wave-plan --emit-rotation returned an inconsistent payload: mode "empty" has non-empty briefs.');
+    }
     return rotationFailure(diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner));
   }
   if (!SUPPORTED_ROTATION_MODES.includes(recommendation.mode)) {
