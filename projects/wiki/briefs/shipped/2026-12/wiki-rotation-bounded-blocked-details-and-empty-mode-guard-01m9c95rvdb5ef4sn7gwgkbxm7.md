@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-rotation-bounded-blocked-details-and-empty-mode-guard
 change_id: wiki-rotation-bounded-blocked-details-and-empty-mode-guard-01m9c95rvdb5ef4sn7gwgkbxm7
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W38-C implementing bounded blocked-lane details and empty-mode guard
 track: loop-improvement
@@ -15,6 +15,10 @@ depends_on: none
 scope_paths: scripts/session-rotation.mjs, scripts/session-rotation.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 1c8da3457c0bdd7940ec2aac8e201cdfc29fe70a
+receipt_sha256: none
+summary: "Bounded/sanitized blocked-lane diagnostics, explicit inconsistent mode:empty guard, and bounded readiness-lint timeout in session-rotation.mjs (Claude Opus 5.5 R2 approved)"
 ---
 
 # Change Brief: Session-Rotation Bounded Blocked Details and Empty-Mode Guard
