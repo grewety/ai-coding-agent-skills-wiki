@@ -4,13 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: portfolio-scheduler-budgets-circuit-breakers-and-refinery
 change_id: portfolio-scheduler-budgets-circuit-breakers-and-refinery-01m9e49ae4mkmd3ep3x2fm1gq2
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#475"
+lane: now
+status: in-progress
+stage: implementing
 prs: []
-worktree_head: null
-next_action: Queued in next/ (Brief 1 shipped in PR #467/#468; sequenced after Waves 51-52 on wiki-delivery-sync)
+worktree_head: 9b4a8e0918253f42935e97267667b394ddd8592c
+next_action: Wave 53 Codex Driver dispatched in linked worktree (#475)
 priority: 70
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-portfolio.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
