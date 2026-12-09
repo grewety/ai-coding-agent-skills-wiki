@@ -34,6 +34,8 @@ function normalizeNativePath(value) {
       break;
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
+      // Resolve existing parent aliases for fixture paths. A dangling leaf
+      // symlink also raises ENOENT, so its name stays in the unresolved tail.
       const parent = path.dirname(ancestor);
       if (parent === ancestor) break;
       missingSegments.push(path.basename(ancestor));
@@ -1762,7 +1764,7 @@ test("brief-move and brief-ship restage moved destinations with zero unstaged RM
   rmSync(root, { recursive: true, force: true });
 });
 
-test("reconcile treats scratch wip/* as informational and fails for each orphan branch form", (t) => {
+test("reconcile treats scratch wip/* as informational and fails for each orphan branch form", async (t) => {
   const root = vault();
   const repo = mkdtempSync(path.join(canonicalTmp(), "repo-wip-"));
   const wipWt = mkdtempSync(path.join(canonicalTmp(), "wt-wip-"));
@@ -1813,8 +1815,18 @@ test("reconcile treats scratch wip/* as informational and fails for each orphan 
   assert.match(activeWithWip.stdout, /non-brief worktree \(wip\): wip\/ci-runner-pilot/);
   assert.match(activeWithWip.stdout, /reconcile ok \(demo main [0-9a-f]{8}; active 1\)/);
 
-  // Keep the matched brief and rename the single orphan through each branch form.
   run("git", ["worktree", "remove", "--force", wipWt], repo);
+  await t.test("reports drift for a single change worktree with briefs/now/ empty", (t) => {
+    rmSync(briefPath);
+    t.after(() => writeFileSync(briefPath, brief));
+    const emptyNow = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+    assert.equal(emptyNow.status, 1, emptyNow.stderr || emptyNow.stdout);
+    assert.ok(emptyNow.stdout.split(/\r?\n/).includes(
+      `demo worktree drift: Active Worktree present (clean ${shaA}) but briefs/now/ is empty`,
+    ), emptyNow.stdout);
+  });
+
+  // Keep the matched brief and rename the single orphan through each branch form.
   const baseline = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(baseline.status, 0, baseline.stderr || baseline.stdout);
   const [reciprocalNotice, ...baselineSummary] = baseline.stdout.trimEnd().split(/\r?\n/);
