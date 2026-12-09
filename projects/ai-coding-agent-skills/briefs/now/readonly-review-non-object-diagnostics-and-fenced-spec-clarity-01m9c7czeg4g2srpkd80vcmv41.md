@@ -7,10 +7,10 @@ change_id: readonly-review-non-object-diagnostics-and-fenced-spec-clarity-01m9c7
 github_issue: "#406"
 prs: "#407"
 lane: now
-status: pr-open
-stage: pr-checks
-next_action: Watch PR #407 CI and Aikido checks, then squash-merge
-worktree_head: 65ae83cd3c434a2bb4a23e041e7686a32811f5f7
+status: merged
+stage: pending-archive
+next_action: Archive in combined Wave 37 OpenSpec archive PR once PR #408 merges
+worktree_head: c28fc46a7c02654b59f55f7c4d31c63e5830a402
 track: loop-improvement
 priority: 88
 depends_on: none

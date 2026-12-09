@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: ci-w36-shard-recalibration-fixture-expansion-and-csc-backoff
 change_id: ci-w36-shard-recalibration-fixture-expansion-and-csc-backoff-01m9c7czch6w9cdf2bez41mjwh
 github_issue: "#405"
+prs: "#408"
 lane: now
-status: implementing
-stage: implementing
-next_action: Implement Wave 36 shard recalibration, 4-shard fixture expansion, and Windows CSC retry backoff in isolated worktree
-worktree_head: 554c23ad15f2fb260de5c0e0513e0fa8a71151b6
+status: pr-open
+stage: pr-checks
+next_action: Watch PR #408 CI and Aikido checks, then squash-merge and run combined Wave 37 archive
+worktree_head: 07e4d7ee757f7ab8f2da8686627d225d534610c7
 track: loop-improvement
 priority: 98
 depends_on: none
