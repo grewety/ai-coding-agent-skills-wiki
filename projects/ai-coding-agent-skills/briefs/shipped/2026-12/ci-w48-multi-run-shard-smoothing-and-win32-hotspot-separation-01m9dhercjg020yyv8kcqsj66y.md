@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: ci-w48-multi-run-shard-smoothing-and-win32-hotspot-separation
 change_id: ci-w48-multi-run-shard-smoothing-and-win32-hotspot-separation-01m9dhercjg020yyv8kcqsj66y
 github_issue: 463
-prs: "#464"
-lane: now
-status: in-progress
+prs: "464, 465"
+lane: shipped
+status: shipped
 stage: pr-checks
 worktree_head: cf7f20dc
 next_action: "Monitoring PR #464 CI and Aikido checks"
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: d09af3bd
+receipt_sha256: none
+summary: "Wave 49 shipped 3-wave rolling smoothed shard weights (W46+W47+W48), Win32/8 hotspot separation restoring the 8-heaviest distinct-shards invariant and separating Briefs from Delivery Runtime, Protected-Finish secondary-lane guard, and native-test-scheduling delta (PR #464 at b9bf71ac: 13/13 green 0 flakes, Windows peak 5m09s->4m09s (-60s), summed peak 436.6s->307.1s (-129.5s), macOS 2m43s-3m43s), archive PR #465 (d09af3bd, 24s CI, 0-finding Claude closure), 4-profile sync, Publish skills (48328819620, build 3m13s + deploy 10s), and 181/181 live Pages parity"
 ---
 
 # Change Brief: CI Multi-Run Shard Weight Smoothing, Win32 Hotspot Separation, and Protected-Finish Lane Guard

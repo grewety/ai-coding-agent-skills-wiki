@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-09-w49",
+  "date": "2026-12-09",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-09-w49-verification.json",
+    "sha256": "6b073e0f740594efb5dad3ab61b06edda5a42dd7350e156f5eb89ad3b508c050"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-09-w49-friction.json",
+      "sha256": "0fdc68e3da48f25056cdaf097dfebd9b9f1bb19d2648e6e2770e706bd33b7429"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 49 shipped W49-A (PR #464 at b9bf71ac, 13/13 green in 9m06s with 0 flakes), archive PR #465 (d09af3bd, 24s focused CI), 4-profile local sync, Verify skills main run (48328819858, 26s), Publish skills main run (48328819620, build 3m13s + deploy 10s), and 181/181 live GitHub Pages byte parity in ~47m total wall time (14:09Z-14:56Z). Measured PR #464 (run 48326197608, w49-pr464-timings.json, 75/75 win32 + 75/75 darwin spans): ALL 8/8 windows-latest shards completed in 2m47s-4m09s (peak dropped 5m09s -> 4m09s, -60s; windows-latest (7/8) plunged 5m09s -> 3m14s, -1m55s; windows-latest (2/8) dropped 5m00s -> 4m09s, -51s; summed shard work peak dropped 436.6s -> 307.1s, -129.5s across a 264.3s 8-shard average). macOS stayed rock-solid at 2m43s-3m43s (all 4 shards <= 3m43s). ubuntu-latest ran 4m31s (normal W46-W49 range 2m31s-4m31s, avg 3m27s). All hosted OS jobs sit well below the 5-minute target.",
+    "preventable_roundtrips": "0 CI failures, 0 CI reruns, 0 review rejections, 3/3 independent Claude Opus 5.5 approvals (W49-A R1 1m34s on 0fb55327, R2 incremental 1m13s on cf7f20dc, Archive PR #465 30s with 0 findings on 0ed857ad). Proactive R2 remediation before push closed all 3 substantive R1 low advisories (restoring the 8-heaviest distinct-shards invariant so delivery-operations-briefs and delivery-runtime never co-locate, replacing the 323ms W46 replay cliff with >=6.8s reserve, and documenting the 37.5/22.5/40 recency-weighted smoothing blend rationale), directly preventing a regression on Windows CI.",
+    "token_efficiency": "Booted from fresh 0%-context visible Orca rotation, closed retired Wave 48 pane term_8b27f086 on startup, titled pane Supervisor W49, closed Driver pane term_e5f09c0a immediately upon Claude R2 approval, used reactive orca terminal wait --for tui-idle + gh pr checks --watch + gh run watch with paired schedule floors, extracted all 75/75 win32 + 75/75 darwin spans directly via TEST_SHARD_TIMINGS_MS JSON lines into off-git w49-pr464-timings.json, and completed compaction-free (375 KB / 210 transcript lines, shouldRotate: false).",
+    "unexpected_footguns": "Zero product, runtime, OAuth, or Windows node_modules junction footguns (--copy-node-modules create/retire passed cleanly on both product worktrees, and Claude host OAuth worked on all 3 reviews without refresh). Minor script detail: gh api job logs refused terminal escape sequences until switched to gh run view --job --log with ANSI stripping and direct TEST_SHARD_TIMINGS_MS JSON parsing.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on d09af3bd. All 22 OpenSpec specs remain <= 32,746 B (>= 1,754 B headroom under 34,500 B): contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 32,026 B, delivery-wiki 31,512 B, native-test-scheduling 31,336 B (+887 B from W49-A, 3,164 B headroom), exclusive-worker-runtime 22,873 B, openspec-protected-finish 20,926 B, worktree-readonly-review 19,235 B, lossless-closeout-evidence 16,105 B, ci-supply-chain 15,764 B. All 9 skill packages remain unchanged and within caps (openspec-delivery 44/50, autonomous-implementation-review 42/50). runbooks/pitfalls.md remains minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across the entire wave (R1+R2 Driver execution, 3/3 Claude Opus 5.5 approvals, PR #464 13/13 green, archive PR #465 24s CI, 4-profile local sync, Verify skills, Publish skills build 3m13s + deploy 10s, and 181/181 live Pages parity).",
+    "plan_overhaul_actions": "Applied the carried ROI stop gate across all projects (halt cleanly if remaining self-improvement candidates have no real bug, missing production test, headroom alert, or >=20s CI/Driver speedup): (1) Minted NO new ai-coding-agent-skills brief because PR #464 delivered the targeted -60s Windows peak reduction (5m09s -> 4m09s; summed peak 436.6s -> 307.1s, -129.5s), all 8 Windows shards (2m47s-4m09s), 4 macOS shards (2m43s-3m43s), and Ubuntu (avg 3m27s) sit cleanly under 5m with 0 flakes, 0 bugs, 0 missing production tests, and 0 headroomAlerts, leaving only 2 non-bug/cosmetic Claude R2 low advisories (native-test-scheduling normative wording vs scenario and hosted validation note already confirmed by PR #464); (2) Minted NO wiki brief (0 bugs, 0 missing tests, 0 headroom alerts, 7/15 external pitfalls). Halting the Wave-Train cleanly on the ROI stop gate with waves_remaining 1 unused."
+  }
+}
