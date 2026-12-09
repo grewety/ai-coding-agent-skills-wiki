@@ -222,8 +222,13 @@ function pullIdentity(row, identity) {
   return { number, state, baseRef: base.ref, baseSha: base.sha, headRepo: head.repo.full_name, headRef: head.ref, headSha: head.sha };
 }
 
+export function isGitHubHost(host) {
+  return host === "github.com" ||
+    (typeof host === "string" && host.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+ghe\.com$/.test(host));
+}
+
 export function verifyRemoteClaims(host, repository, active, api = requestGitHub) {
-  if (host !== "github.com" && !/^[a-z0-9.-]+\.ghe\.com$/.test(host ?? "")) throw new Error("unsupported remote provider");
+  if (!isGitHubHost(host)) throw new Error("unsupported remote provider");
   if (!githubRepo.test(repository ?? "")) throw new Error("repository identity unverified");
   const identity = { host, repository };
   const get = (endpoint, paginate = false) => api(host, `repos/${repository}/${endpoint}`, paginate);

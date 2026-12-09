@@ -37,7 +37,7 @@ import {
   withLock,
 } from "./lib.mjs";
 import { checkVault } from "./wiki-check.mjs";
-import { lintNextBriefs, overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
+import { isGitHubHost, lintNextBriefs, overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
 import { planWave, renderRotationPrompt, renderWavePlan, waveHandover } from "./wiki-wave.mjs";
 import { auditWave, planPitfallsPrune, prepareWaveRecap, RETROSPECTIVE_KEYS, validateRetrospective } from "./wiki-wave-recap.mjs";
 export { overlapCheck, pathsOverlap } from "./wiki-overlap.mjs";
@@ -958,10 +958,22 @@ export function readShippedBriefs(root, project) {
   return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
 }
 
+function githubRepoSelector(host, repository) {
+  return host === "github.com" ? repository : `${host}/${repository}`;
+}
+
+function githubOriginSelector(url) {
+  const match = /^(?:https:\/\/([^/:@]+)\/|git@([^/:@]+):|ssh:\/\/(?:git@)?([^/:@]+)(?::\d+)?\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(url.trim());
+  if (!match) return null;
+  const [, httpsHost, scpHost, sshHost, repository] = match;
+  const host = (httpsHost ?? scpHost ?? sshHost).toLowerCase();
+  return isGitHubHost(host) ? githubRepoSelector(host, repository) : null;
+}
+
 function mainHealthChecks(root, productRepos, bindings) {
   const checks = [];
   const origin = git(root, ["remote", "get-url", "origin"], { allowFailure: true });
-  const wikiRepo = /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/(?:git@)?github\.com(?::\d+)?\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(origin.stdout.trim())?.[1];
+  const wikiRepo = githubOriginSelector(origin.stdout);
   if (origin.status !== 0) {
     checks.push({ name: "main_ci", status: "warn", message: "Wiki main CI verification pending (origin remote is missing)" });
   } else if (!wikiRepo) {
@@ -980,7 +992,11 @@ function mainHealthChecks(root, productRepos, bindings) {
   const repos = new Map(wikiRepo ? [[wikiRepo.toLowerCase(), wikiRepo]] : []);
   for (const [project, repository] of productRepos) {
     const host = bindings.find((entry) => entry.project_key === project)?.repository_host ?? "github.com";
-    const repo = host === "github.com" ? repository : `${host}/${repository}`;
+    if (!isGitHubHost(host)) {
+      checks.push({ name: "main_ci", status: "warn", message: `${project} main CI verification pending (unsupported GitHub host ${host} for ${repository})` });
+      continue;
+    }
+    const repo = githubRepoSelector(host, repository);
     if (!repos.has(repo.toLowerCase())) repos.set(repo.toLowerCase(), repo);
   }
   for (const repo of repos.values()) {
