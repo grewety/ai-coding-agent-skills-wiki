@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: cli-help-dash-edge-cases-and-readonly-review-json-diagnostic
 change_id: cli-help-dash-edge-cases-and-readonly-review-json-diagnostic-01m9c5cc51yqp404g0n646b0fx
 github_issue: 401
-lane: now
-status: active
-stage: implementing
-worktree_head: 952be826c71f9b8d8b0e5586bb281aa00814ff06
-next_action: Driver W36-B proposing, implementing, and running check-candidate gates
+prs: "402, 404"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: 0d15a546fc9b2166cc7759afbec184b2ea9f10f3
+next_action: Merged PR #402 (0d15a546); awaiting W36-A PR #403 merge for combined OpenSpec archive PR
 track: loop-improvement
 priority: 88
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, scripts/verify-pages-parity.mjs, tests/pages-parity.test.mjs, scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 0d15a546fc9b2166cc7759afbec184b2ea9f10f3
+receipt_sha256: none
+summary: "Added fail-closed --check-candidate non-JSON diagnostic in run-readonly-review.mjs and <string-option> -- --help comments/regression tests in worktree-lifecycle.mjs and verify-pages-parity.mjs (PR #402, archive PR #404)."
 ---
 
 # Change Brief: CLI Help Dash Edge Cases and Readonly-Review JSON Diagnostic

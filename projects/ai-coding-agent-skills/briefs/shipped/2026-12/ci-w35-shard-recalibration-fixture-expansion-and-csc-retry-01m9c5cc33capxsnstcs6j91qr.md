@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-w35-shard-recalibration-fixture-expansion-and-csc-retry
 change_id: ci-w35-shard-recalibration-fixture-expansion-and-csc-retry-01m9c5cc33capxsnstcs6j91qr
 github_issue: 400
-lane: now
-status: active
-stage: implementing
-worktree_head: 952be826c71f9b8d8b0e5586bb281aa00814ff06
-next_action: Driver W36-A proposing, implementing, and running check-candidate gates
+prs: "403, 404"
+lane: shipped
+status: shipped
+stage: pr-checks
+worktree_head: cf7429e2951706d6b38f7e19eb19cae98ff1bc9f
+next_action: Waiting for PR #403 CI and Aikido checks to settle before squash-merge and combined archive PR
 track: loop-improvement
 priority: 98
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/review-direct-fixture.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: a252b7a63c1cea76734dbd86a771feeb42a646f8
+receipt_sha256: none
+summary: "Recalibrated win32/darwin shard weights from Wave 35 PR #398 (Windows max 240s->229s, goal-first macOS 142.4s->58.0s, protected-finish 159.8s->121.7s Win32 / 115.4s->72.0s macOS), expanded fixture shards, calibrated macOS/Linux review-incremental fixtures, and added EBUSY rename recovery + resilient pre-warm retry/fallback (PR #403, archive PR #404)."
 ---
 
 # Change Brief: CI Wave 35 Shard Recalibration, Fixture Expansion, and Windows CSC Retry
