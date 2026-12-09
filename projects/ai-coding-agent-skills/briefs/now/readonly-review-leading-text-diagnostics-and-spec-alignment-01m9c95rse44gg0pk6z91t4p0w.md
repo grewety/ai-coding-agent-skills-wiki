@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: readonly-review-leading-text-diagnostics-and-spec-alignment
 change_id: readonly-review-leading-text-diagnostics-and-spec-alignment-01m9c95rse44gg0pk6z91t4p0w
 github_issue: 411
+prs: [412]
 lane: now
 status: active
-stage: implementing
-worktree_head: dc6a1e9c139123fac2fa5642bb2cb906340271e2
-next_action: Driver W38-B implementing leading-text diagnostics and OpenSpec alignment
+stage: pr-checks
+worktree_head: 188e3288a3f79218c242cf99e1601f49fafebf34
+next_action: Watch PR #412 CI and Aikido checks to settle and merge
 track: loop-improvement
 priority: 86
 depends_on: none
