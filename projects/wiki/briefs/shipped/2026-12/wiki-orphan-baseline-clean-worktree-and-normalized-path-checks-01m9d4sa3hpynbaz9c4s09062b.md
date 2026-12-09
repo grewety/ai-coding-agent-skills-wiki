@@ -5,14 +5,21 @@ project: wiki
 slug: wiki-orphan-baseline-clean-worktree-and-normalized-path-checks
 change_id: wiki-orphan-baseline-clean-worktree-and-normalized-path-checks-01m9d4sa3hpynbaz9c4s09062b
 github_issue: null
-lane: now
-status: ready
+lane: shipped
+status: shipped
+stage: review
+prs: []
+next_action: Independent Claude Opus 5.5 R1 review on d50a79e
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: d50a79e4
+receipt_sha256: none
+summary: "Verify clean orphan baseline, clean active worktree checkout, and normalized native path checks in wiki.test.mjs"
 ---
 
 # Change Brief: Wiki Orphan Baseline, Clean Worktree, and Normalized Path Checks
