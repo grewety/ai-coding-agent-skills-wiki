@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: agent-guided-local-env-onboarding
 change_id: agent-guided-local-env-onboarding-01m9e0wmvdgdnqm3p6bfcxjkpp
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 466
+lane: now
+status: active
+stage: implementing
 prs: []
-worktree_head: null
-next_action: Ready for dispatch to propose and implement before cutting the next delivery-wiki release
+worktree_head: "d09af3bd"
+next_action: Wave 50 Codex Driver implementing env-probe, onboarding workflow, overview report, and 1.11.0 packaging
 priority: 90
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/getting-started.md, docs/delivery-operations.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/getting-started.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-09
 ---
@@ -94,6 +94,6 @@ Today `wiki.mjs init` and `project-add` correctly scaffold a compliant `_meta/lo
 
 ## Done Looks Like
 
-- `node scripts/wiki.mjs env-probe --root <vault> --json` and `npx @grewety/delivery-wiki env-probe --root <vault> --json` return deterministic, secret-free host inventory (OS/shell, installed AI agent CLIs, multiplexers, SSH agent presence, ADR 005 paths, detected `host.json` summaries, and `_meta/local.md` compliance status) across Linux, macOS, and Windows fixtures.
+- The new `env-probe` subcommand in `wiki.mjs` (`--root <vault> --json` / `--report`) and `npx @grewety/delivery-wiki env-probe --root <vault> --json` return deterministic, secret-free host inventory (OS/shell, installed AI agent CLIs, multiplexers, SSH agent presence, ADR 005 paths, detected `host.json` summaries, and `_meta/local.md` compliance status) across Linux, macOS, and Windows fixtures.
 - `wiki-delivery-sync` skill references and `templates/vault-local.md` guide an onboarding AI agent to probe the environment, draft a tailored `_meta/local.md` recommendation, discuss modifications interactively with the operator, write/verify `_meta/local.md` only after confirmation while preserving strict frontmatter compliance, and deliver a complete Configuration Overview Report summarizing vault, projects, local paths, agents/multiplexers, verification results, and pending items.
 - Skill, CLI package, marketplace bundle, `CHANGELOG.md`, starter vault ZIP, and tests are synchronized and passing (`npm test`, `npm run build`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`, and `check-candidate.mjs`), ready to tag and publish the next release right after merge.
