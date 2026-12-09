@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import childProcess, { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -26,16 +26,25 @@ function run(command, args, cwd) {
 const canonicalTmp = () => realpathSync.native(tmpdir());
 
 function normalizeNativePath(value) {
-  let resolved = path.resolve(value);
-  try {
-    resolved = realpathSync.native(resolved);
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+  let ancestor = path.resolve(value);
+  const missingSegments = [];
+  while (true) {
+    try {
+      ancestor = realpathSync.native(ancestor);
+      break;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      const parent = path.dirname(ancestor);
+      if (parent === ancestor) break;
+      missingSegments.push(path.basename(ancestor));
+      ancestor = parent;
+    }
   }
+  const resolved = path.join(ancestor, ...missingSegments.reverse());
   return process.platform === "win32" ? resolved.toLowerCase() : resolved;
 }
 
-test("normalizeNativePath resolves existing and missing paths", (t) => {
+test("normalizeNativePath resolves existing and missing paths", async (t) => {
   const root = mkdtempSync(path.join(canonicalTmp(), "normalize-native-path-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
 
@@ -44,6 +53,25 @@ test("normalizeNativePath resolves existing and missing paths", (t) => {
 
   const missing = path.join(root, "Missing");
   assert.equal(normalizeNativePath(missing), process.platform === "win32" ? missing.toLowerCase() : missing);
+
+  await t.test("canonicalizes missing paths beneath a directory alias", (t) => {
+    const alias = path.join(root, "Alias");
+    const target = path.join(root, "Target");
+    mkdirSync(target);
+    try {
+      symlinkSync(target, alias, process.platform === "win32" ? "junction" : "dir");
+    } catch (error) {
+      if (!["EACCES", "ENOSYS", "ENOTSUP", "EPERM"].includes(error.code)) throw error;
+      t.skip(`Directory aliases are unavailable (${error.code})`);
+      return;
+    }
+
+    const expected = path.join(realpathSync.native(target), "Missing", "Leaf");
+    assert.equal(
+      normalizeNativePath(path.join(alias, "Missing", "Leaf")),
+      process.platform === "win32" ? expected.toLowerCase() : expected,
+    );
+  });
 });
 
 test("script tests canonicalize the temporary directory before building paths", () => {
@@ -1765,19 +1793,20 @@ test("reconcile treats scratch wip/* as informational and fails for each orphan 
   assert.match(emptyNowWip.stdout, /non-brief worktree \(wip\): wip\/ci-runner-pilot/);
   assert.match(emptyNowWip.stdout, /reconcile ok/);
 
-  // An unmatched, populated change/* worktree is observed as clean alongside wip/*.
+  // A populated change/* worktree reports its change ID and clean HEAD on drift.
   const idA = "wip-sibling-0123456789abcdefghjkmnpqrs";
   run("git", ["worktree", "add", "-b", `change/${idA}`, changeWt], repo);
   const shaA = run("git", ["rev-parse", "HEAD"], changeWt).trim();
-  const orphanChangeEmptyNow = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
-  assert.equal(orphanChangeEmptyNow.status, 1, orphanChangeEmptyNow.stderr || orphanChangeEmptyNow.stdout);
-  assert.ok(orphanChangeEmptyNow.stdout.includes(
-    `demo worktree drift: Active Worktree present (clean ${shaA}) but briefs/now/ is empty`
-  ), orphanChangeEmptyNow.stdout);
-
-  // Adding the matching active brief lets reconcile pass alongside wip/*.
   const briefPath = path.join(root, "projects", "demo", "briefs", "now", `${idA}.md`);
   const brief = `---\ntitle: Sibling\ntype: brief\nproject: demo\nslug: wip-sibling\nchange_id: ${idA}\ngithub_issue: 11\nprs: null\nworktree_head: ${shaA}\nlane: now\nstatus: active\nupdated: 2026-12-06\n---\n\n# Sibling\n`;
+  const mismatchedHead = "0".repeat(shaA.length);
+  writeFileSync(briefPath, brief.replace(`worktree_head: ${shaA}`, `worktree_head: ${mismatchedHead}`));
+  const mismatchedWithWip = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
+  assert.equal(mismatchedWithWip.status, 1, mismatchedWithWip.stderr || mismatchedWithWip.stdout);
+  assert.ok(mismatchedWithWip.stdout.includes(
+    `${idA} actual clean ${shaA} does not match briefs/now/ worktree_head ${mismatchedHead}`
+  ), mismatchedWithWip.stdout);
+
   writeFileSync(briefPath, brief);
   const activeWithWip = spawnSync(process.execPath, [wiki, "reconcile", "--root", root], { encoding: "utf8" });
   assert.equal(activeWithWip.status, 0, activeWithWip.stderr || activeWithWip.stdout);
