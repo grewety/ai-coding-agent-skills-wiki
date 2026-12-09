@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: ci-windows-csc-prewarm-and-shard-recalibration
 change_id: ci-windows-csc-prewarm-and-shard-recalibration-01m9c2j6pk1yqpsc30hcspa1x1
 github_issue: 395
+prs: ["#398"]
 lane: now
 status: active
-stage: implementing
-worktree_head: b3a4fddbd467ffb81ff083d208a1a109d53e7b69
-next_action: Driver proposing, implementing, and validating Windows csc.exe pre-warm, Wave 34 shard recalibration, and fixture-shard calibration
+stage: pr-checks
+worktree_head: 0e960ebe3160385376708dac99e284c9a632cc8d
+next_action: Awaiting PR #398 CI + Aikido checks to settle for merge and combined archive PR
 track: loop-improvement
 priority: 98
 depends_on: none
