@@ -41,6 +41,7 @@ const DEFAULT_VERIFY_INTERVAL_MS = 1_000;
 const MAX_READ_STDERR_LENGTH = 240;
 const sleepSignal = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
 const FORBIDDEN_FLAGS = new Set(["--resume", "--continue", "/compact", "ConversationService/CreateConversation"]);
+const SUPPORTED_ROTATION_MODES = Object.freeze(["sequential", "parallel"]);
 export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "claude", "claude-code", "grok", "grok-build", "hermes"]);
 
 const usage = `Usage:
@@ -59,6 +60,44 @@ function formatRunnerDiagnostic(prefix, { stderr, stdout }, { fallback = "", fal
 
 function rotationFailure(reason) {
   return { ok: false, safeToRetirePredecessor: false, reason };
+}
+
+function diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner) {
+  // The rotation envelope omits exclusions and readiness findings from the full plan.
+  const result = runner(process.execPath, [wikiScript, "wave-plan", "--project", project, "--readiness-lint", "--json"], { cwd: wikiRoot });
+  if (result.status !== 0) {
+    return formatRunnerDiagnostic("wave-plan --readiness-lint failed", result);
+  }
+  let plan;
+  try {
+    plan = JSON.parse(String(result.stdout ?? ""));
+  } catch {
+    return "wave-plan --readiness-lint returned invalid JSON.";
+  }
+  if (!Array.isArray(plan?.excluded) || !Array.isArray(plan.readiness) || !Array.isArray(plan.recommendation?.briefs)) {
+    return "wave-plan --readiness-lint returned an invalid payload.";
+  }
+  if (plan.recommendation.mode !== "empty" || plan.recommendation.briefs.length > 0) {
+    return "wave-plan recommendation changed during rotation preflight. Retry rotation with a fresh plan.";
+  }
+  const { excluded, readiness } = plan;
+  if (excluded.length === 0 && readiness.length === 0) return "wave-plan found an empty next/ lane.";
+
+  const details = excluded.map((entry) => {
+    const brief = entry?.brief;
+    const label = [brief?.project, brief?.changeId ?? brief?.filename].filter(Boolean).join("/");
+    const blockers = Array.isArray(entry?.blockers)
+      ? entry.blockers.map((blocker) => blocker?.detail ?? blocker?.type).filter(Boolean).join("; ") : "";
+    return [label, blockers].filter(Boolean).join(": ");
+  });
+  for (const finding of readiness) {
+    if (finding?.message) details.push([finding.project, finding.message].filter(Boolean).join(": "));
+  }
+  const counts = [`${excluded.length} excluded`];
+  if (readiness.length) counts.push(`${readiness.length} readiness finding(s)`);
+  const summary = `wave-plan found a blocked next/ lane (${counts.join(", ")})`;
+  const detail = details.filter(Boolean).join(" | ");
+  return detail ? `${summary}: ${detail}` : `${summary}.`;
 }
 
 function defaultRunner(command, args, options = {}) {
@@ -375,8 +414,9 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   const handoverFile = path.join(waveDir, "handover.md");
   const rotationFile = path.join(waveDir, "rotation-prompt.md");
 
+  const wikiScript = path.join(wikiRoot, "scripts", "wiki.mjs");
   const wavePlanBaseArgs = [
-    path.join(wikiRoot, "scripts", "wiki.mjs"),
+    wikiScript,
     "wave-plan",
     "--project", project,
     "--emit-rotation",
@@ -403,9 +443,12 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     return rotationFailure("wave-plan --emit-rotation returned an invalid payload.");
   }
   if (recommendation.mode === "empty" && recommendation.briefs.length === 0) {
-    return rotationFailure("wave-plan --emit-rotation found no eligible briefs in next/.");
+    return rotationFailure(diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner));
   }
-  if (!["sequential", "parallel"].includes(recommendation.mode) || recommendation.briefs.length === 0) {
+  if (!SUPPORTED_ROTATION_MODES.includes(recommendation.mode)) {
+    return rotationFailure(`wave-plan --emit-rotation returned unsupported recommendation mode ${JSON.stringify(recommendation.mode)}.`);
+  }
+  if (recommendation.briefs.length === 0) {
     return rotationFailure("wave-plan --emit-rotation returned an invalid payload.");
   }
 

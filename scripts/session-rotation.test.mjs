@@ -583,6 +583,11 @@ for (const { label, fullOutput, pointerOutput, reason } of [
   { label: "null", fullOutput: "null", reason: "wave-plan --emit-rotation returned an invalid payload." },
   { label: "an incomplete object", fullOutput: "{}", reason: "wave-plan --emit-rotation returned an invalid payload." },
   {
+    label: "an unsupported recommendation mode",
+    fullOutput: rotationPlan.replace('"sequential"', '"unexpected"'),
+    reason: 'wave-plan --emit-rotation returned unsupported recommendation mode "unexpected".',
+  },
+  {
     label: "an empty pointer",
     fullOutput: rotationPlan,
     pointerOutput: " \r\n\t",
@@ -615,14 +620,15 @@ for (const { label, fullOutput, pointerOutput, reason } of [
       });
       assert.deepEqual(result, { ok: false, safeToRetirePredecessor: false, reason });
       assert.deepEqual(paneCommands, []);
-      const waveDir = path.join(dir, "waves", wave);
-      assert.equal(existsSync(path.join(waveDir, "handover.md")), false);
-      assert.equal(existsSync(path.join(waveDir, "rotation-prompt.md")), false);
+      assert.equal(existsSync(path.join(dir, "waves")), false);
     });
   });
 }
 
-for (const { label, options, reason } of [
+const blockedChangeId = "rotation-blocked-0123456789abcdefghjkmnpqrs";
+const unshippedDependency = "rotation-prerequisite-0123456789abcdefghjkmnpqrs";
+
+for (const { label, options, blocked, reason } of [
   {
     label: "invalid rotation options",
     options: { autoPromote: "invalid" },
@@ -631,7 +637,13 @@ for (const { label, options, reason } of [
   {
     label: "an empty next lane",
     options: {},
-    reason: "wave-plan --emit-rotation found no eligible briefs in next/.",
+    reason: "wave-plan found an empty next/ lane.",
+  },
+  {
+    label: "an all-blocked next lane",
+    options: {},
+    blocked: true,
+    reason: `wave-plan found a blocked next/ lane (1 excluded): wiki/${blockedChangeId}: ${blockedChangeId} depends on ${unshippedDependency} (frontmatter depends_on); no verified shipped brief`,
   },
 ]) {
   test(`real wave-plan rejects ${label} before creating artifacts or running pane commands`, () => {
@@ -639,8 +651,18 @@ for (const { label, options, reason } of [
       const wikiRoot = path.join(dir, "wiki");
       const recordsRoot = path.join(dir, "records");
       const wave = "wave-invalid-rotation";
-      initRotationVault(wikiRoot);
-      mkdirSync(path.join(wikiRoot, "projects", "wiki", "briefs", "next"), { recursive: true });
+      const git = initRotationVault(wikiRoot);
+      const nextLane = path.join(wikiRoot, "projects", "wiki", "briefs", "next");
+      mkdirSync(nextLane, { recursive: true });
+      if (blocked) {
+        writeFileSync(path.join(nextLane, `${blockedChangeId}.md`), [
+          "---", "title: Rotation Blocked", "type: brief", "project: wiki", "slug: rotation-blocked",
+          `change_id: ${blockedChangeId}`, "lane: next", "status: brief", `depends_on: ${unshippedDependency}`,
+          "scope_paths: scripts/wiki.mjs", "scope_specs: none", "---", "",
+        ].join("\n"));
+        git("add", "projects/wiki/briefs/next");
+        git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "add blocked brief");
+      }
       const commands = [];
       const result = executeRotation({
         project: "wiki",
@@ -658,7 +680,7 @@ for (const { label, options, reason } of [
         return { status: 1 };
       });
       assert.deepEqual(result, { ok: false, safeToRetirePredecessor: false, reason });
-      assert.deepEqual(commands, ["git", process.execPath]);
+      assert.deepEqual(commands, ["git", process.execPath, ...(options.autoPromote ? [] : [process.execPath])]);
       assert.equal(existsSync(recordsRoot), false, "rotation must leave no artifact directory or partial files");
     });
   });
