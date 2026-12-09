@@ -43,8 +43,17 @@ Enable an AI coding agent scaffolding or onboarding a delivery wiki to pair dete
      3. Synthesize a tailored `_meta/local.md` proposal grounded strictly in observed host capabilities—preserving the compliant `projects:` frontmatter verbatim, suggesting concrete role routing (orchestration/planning, coding Drivers, independent reviewer primary + cross-family fallback) only from installed CLIs, noting missing/unverified tools instead of fabricating them, and listing provisioned vs. pending items.
      4. Present the proposed `_meta/local.md` diff/preview to the operator and invite an interactive conversation to tailor agent/model preferences, preferred multiplexer, custom paths, or optional sections before any write occurs.
      5. Re-verify `git check-ignore`, `git ls-files`, and non-symlink safety immediately before applying the operator-approved `_meta/local.md`, then verify with `doctor`, `wiki-check --strict`, and `reconcile`.
+     6. Produce and present a concise **Configuration Overview Report** summarizing everything configured during scaffolding so the operator has a single-glance reference of the final setup.
 
-3. **Starter vault, guides, and release-ready packaging:**
+3. **Scaffolding configuration overview report:**
+   - Provide a deterministic, human-readable **Configuration Overview Report** (rendered at the end of `init` / onboarding and reproducible read-only via CLI, e.g. `env-probe --report` or `onboarding-report` / `--json`) covering:
+     - Vault root, baseline provenance record (`_meta/baseline/`), Git hook status (`core.hooksPath`), and scaffolded/registered files.
+     - Registered projects (`project_key`, `repository`, `repository_root`) and reciprocal repository pointer status (verified vs. pending).
+     - `_meta/local.md` compliance status (gitignored/untracked check, frontmatter format), resolved ADR 005 standalone paths (`$CONFIG_ROOT`, `$RECORDS_ROOT`, cache/worktree root), detected/selected terminal multiplexer & adapter, configured role-based agent/model routing, and reviewer `host.json` pin status (provisioned vs. pending).
+     - Verification summary (`doctor`, `wiki-check --strict`, `reconcile`) and an explicit checklist of any remaining optional or pending follow-up actions.
+   - Keep the report strictly secret-free; display it directly to the operator (and, if saved to disk on explicit request, store it only in untracked private location—never committed to tracked vault files).
+
+4. **Starter vault, guides, and release-ready packaging:**
    - Update starter vault onboarding prompts (`wiki-help.mjs` starter `README.md` / `docs/getting-started.md`) and repo guides (`README.md`, `docs/getting-started.md`, `docs/delivery-operations.md`) with single-owner cross-links so operators know the AI agent can probe their host and propose `_meta/local.md` interactively after bootstrap.
    - Bump `wiki-delivery-sync` (`SKILL.md`), `@grewety/delivery-wiki` (`packages/delivery-wiki-cli/package.json`), `.claude-plugin/marketplace.json`, `CHANGELOG.md`, and packaging/installer/release-notes tests so `npm run build` produces an updated `delivery-wiki-starter.zip` and CLI package ready for a new versioned release immediately after merge.
 
@@ -54,20 +63,20 @@ Today `wiki.mjs init` and `project-add` correctly scaffold a compliant `_meta/lo
 
 ## Scope
 
-1. **Read-only host probe (`wiki-env-probe.mjs`, `wiki.mjs`, `wiki-help.mjs`, `packages/delivery-wiki-cli/bin/delivery-wiki.mjs`):**
-   - Implement `env-probe` with `--root <dir>` and `--json`, reusable across Linux, macOS, and Windows with injectable/mockable command/path/env hooks for deterministic offline unit testing.
+1. **Read-only host probe & configuration overview report (`wiki-env-probe.mjs`, `wiki.mjs`, `wiki-help.mjs`, `packages/delivery-wiki-cli/bin/delivery-wiki.mjs`):**
+   - Implement `env-probe` with `--root <dir>`, `--json`, and structured overview report rendering (and emit the configuration overview summary on `init` / onboarding completion), reusable across Linux, macOS, and Windows with injectable/mockable command/path/env hooks for deterministic offline unit testing.
    - Reuse existing `readBindings()` / `privateSafe()` validation and ADR 005 path resolution conventions without duplicating or weakening frontmatter compliance rules.
-   - Never mutate `_meta/local.md`, vault files, or external config directories from `env-probe`.
+   - Never mutate `_meta/local.md`, vault files, or external config directories from `env-probe`, and never persist private paths from the overview report into tracked vault files.
 2. **Skill guidance & template (`SKILL.md`, `references/local-environment-onboarding.md`, `references/bootstrap-and-migration.md`, `templates/vault-local.md`):**
-   - Specify the end-to-end AI-agent research -> `_meta/local.md` proposal -> interactive operator refinement -> confirmed write -> verification workflow.
+   - Specify the end-to-end AI-agent research -> `_meta/local.md` proposal -> interactive operator refinement -> confirmed write -> verification -> Configuration Overview Report workflow.
    - Document clearly that both canonical single-line JSON and strict block YAML frontmatter are valid for reading, while `project-add` writes canonical single-line JSON and preserves the Markdown body below `---`.
 3. **Docs, starter vault prompts, version bump & tests:**
    - Align starter vault `README.md` / `docs/getting-started.md`, repo guides, bundle/package versions, `CHANGELOG.md`, and runtime ownership manifest (`scaffold.mjs` / `runtime-manifest.json` as needed).
-   - Add offline deterministic unit tests in `tests/delivery-operations.test.mjs` and `tests/wiki-bootstrap-installers.test.mjs` covering `env-probe` across mocked Linux/macOS/Windows environments, missing tools, secret redaction, frontmatter preservation, and CLI forwarding through `@grewety/delivery-wiki env-probe`.
+   - Add offline deterministic unit tests in `tests/delivery-operations.test.mjs` and `tests/wiki-bootstrap-installers.test.mjs` covering `env-probe` and configuration overview report generation across mocked Linux/macOS/Windows environments, missing tools, secret redaction, frontmatter preservation, and CLI forwarding through `@grewety/delivery-wiki env-probe`.
 
 ## Hard Invariants
 
-- **Strict private-data & compliance boundary:** `env-probe` MUST be 100% read-only and offline; it MUST NEVER write tracked vault files, emit API keys/tokens/credentials/private SSH keys, or modify `_meta/local.md` without explicit operator confirmation after preview.
+- **Strict private-data & compliance boundary:** `env-probe` and overview report rendering MUST be 100% read-only and offline; they MUST NEVER write tracked vault files, persist machine-local paths into tracked files, emit API keys/tokens/credentials/private SSH keys, or modify `_meta/local.md` without explicit operator confirmation after preview.
 - **Frontmatter compatibility preserved:** Existing `readBindings()` rules (canonical single-line JSON and strict block YAML with exact allowed keys) and `project-add` / `doctor` / `reconcile` / `upgrade` semantics remain 100% backward-compatible; `upgrade` continues to leave `_meta/local.md` untouched.
 - **No fabricated host capabilities:** Agent onboarding instructions MUST ground recommendations strictly in observed `env-probe` output and flag missing tools/configs explicitly rather than assuming specific vendor CLIs or models are installed.
 - **Bounded, safe local probing:** All binary probes use `shell: false` (never shell string interpolation), bounded per-command timeouts, and fail-closed symlink/path containment checks on `_meta/local.md` and `$CONFIG_ROOT`.
@@ -84,5 +93,5 @@ Today `wiki.mjs init` and `project-add` correctly scaffold a compliant `_meta/lo
 ## Done Looks Like
 
 - `node scripts/wiki.mjs env-probe --root <vault> --json` and `npx @grewety/delivery-wiki env-probe --root <vault> --json` return deterministic, secret-free host inventory (OS/shell, installed AI agent CLIs, multiplexers, SSH agent presence, ADR 005 paths, detected `host.json` summaries, and `_meta/local.md` compliance status) across Linux, macOS, and Windows fixtures.
-- `wiki-delivery-sync` skill references and `templates/vault-local.md` guide an onboarding AI agent to probe the environment, draft a tailored `_meta/local.md` recommendation, discuss modifications interactively with the operator, and write/verify `_meta/local.md` only after confirmation while preserving strict frontmatter compliance.
+- `wiki-delivery-sync` skill references and `templates/vault-local.md` guide an onboarding AI agent to probe the environment, draft a tailored `_meta/local.md` recommendation, discuss modifications interactively with the operator, write/verify `_meta/local.md` only after confirmation while preserving strict frontmatter compliance, and deliver a complete Configuration Overview Report summarizing vault, projects, local paths, agents/multiplexers, verification results, and pending items.
 - Skill, CLI package, marketplace bundle, `CHANGELOG.md`, starter vault ZIP, and tests are synchronized and passing (`npm test`, `npm run build`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`, and `check-candidate.mjs`), ready to tag and publish the next release right after merge.
