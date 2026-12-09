@@ -33,10 +33,10 @@ Enable an AI coding agent scaffolding or onboarding a delivery wiki to pair dete
      - SSH agent availability indicator (`SSH_AUTH_SOCK` or Windows OpenSSH agent pipe presence—never private keys or passphrases).
      - Computed ADR 005 / XDG / Windows `AppData` default standalone roots (`$CONFIG_ROOT`, `$RECORDS_ROOT`, cache/worktree root) for each registered project in `_meta/local.md`, plus read-only detection of existing standalone `host.json` reviewer configs under `$CONFIG_ROOT` (reporting path, `schemaVersion`, configured reviewer client/model, and config hash—never API keys or tokens).
      - Current `_meta/local.md` compliance state (gitignored/untracked check, frontmatter format—canonical single-line JSON vs. strict block YAML—registered projects, and whether the body is still the minimal `# Private bindings` stub or already populated).
-   - Emit structured JSON (`--json`) plus a readable terminal summary so both humans and AI agents can consume exact ground-truth host facts without ad-hoc shell probing.
+   - Emit a stable, versioned JSON envelope (`schemaVersion: 1`, via `--json`) plus a readable terminal summary so both humans and AI agents can consume exact ground-truth host facts without ad-hoc shell probing. Reserve clean, optional additive extension slots (`multiplexers.workspaces: null`, per-project `worktreePolicy: null`) so follow-up workspace/multiplexer onboarding ([[opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j]]) can enrich the same contract without breaking schema compatibility.
 
 2. **Interactive AI-agent `_meta/local.md` recommendation & refinement workflow:**
-   - Document the canonical agent-assisted onboarding flow in `skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md` (indexed concisely from `SKILL.md` and `references/bootstrap-and-migration.md`) and expand `templates/vault-local.md` with the recommended structured operational body sections (`Project Checkouts`, `Runtime State, Config & Worktrees`, `Local Host CLIs & Multiplexers`, `Role-Based Agent & Model Routing`, `Provisioned & Pending on This Host`) using portable synthetic placeholders.
+   - Document the canonical agent-assisted onboarding flow in `skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md` (indexed concisely from `SKILL.md` and `references/bootstrap-and-migration.md`) and expand `templates/vault-local.md` with the recommended structured operational body sections (`Project Checkouts`, `Runtime State, Config & Worktrees`, `Local Host CLIs & Multiplexers`, `Role-Based Agent & Model Routing`, optional `Workspace & Worktree Policy`, and `Provisioned & Pending on This Host`) using portable synthetic placeholders.
    - Define the operator-in-the-loop protocol for agents scaffolding a new delivery wiki (or onboarding a new machine to an existing wiki):
      1. Run `init` / `project-add` first so the CLI establishes compliant tracked files and valid `projects:` frontmatter in gitignored `_meta/local.md`.
      2. Run `env-probe --root <vault> --json` to gather ground-truth facts about installed AI agents, multiplexers, ADR 005 paths, and existing reviewer configs on the host.
@@ -46,12 +46,13 @@ Enable an AI coding agent scaffolding or onboarding a delivery wiki to pair dete
      6. Produce and present a concise **Configuration Overview Report** summarizing everything configured during scaffolding so the operator has a single-glance reference of the final setup.
 
 3. **Scaffolding configuration overview report:**
-   - Provide a deterministic, human-readable **Configuration Overview Report** (rendered at the end of `init` / onboarding and reproducible read-only via CLI, e.g. `env-probe --report` or `onboarding-report` / `--json`) covering:
-     - Vault root, baseline provenance record (`_meta/baseline/`), Git hook status (`core.hooksPath`), and scaffolded/registered files.
-     - Registered projects (`project_key`, `repository`, `repository_root`) and reciprocal repository pointer status (verified vs. pending).
-     - `_meta/local.md` compliance status (gitignored/untracked check, frontmatter format), resolved ADR 005 standalone paths (`$CONFIG_ROOT`, `$RECORDS_ROOT`, cache/worktree root), detected/selected terminal multiplexer & adapter, configured role-based agent/model routing, and reviewer `host.json` pin status (provisioned vs. pending).
-     - Verification summary (`doctor`, `wiki-check --strict`, `reconcile`) and an explicit checklist of any remaining optional or pending follow-up actions.
-   - Keep the report strictly secret-free; display it directly to the operator (and, if saved to disk on explicit request, store it only in untracked private location—never committed to tracked vault files).
+   - Provide a deterministic, modular, human-readable **Configuration Overview Report** (rendered at the end of `init` / onboarding and reproducible read-only via CLI, e.g. `env-probe --report` or `--json`) with clean named sections:
+     - **Vault & Git:** Vault root, baseline provenance record (`_meta/baseline/`), Git hook status (`core.hooksPath`), and scaffolded/registered files.
+     - **Registered Projects:** Each `project_key`, `repository`, `repository_root`, and reciprocal repository pointer status (verified vs. pending).
+     - **Local Environment & `_meta/local.md`:** Compliance status (gitignored/untracked check, frontmatter format), resolved ADR 005 standalone paths (`$CONFIG_ROOT`, `$RECORDS_ROOT`, cache/worktree root), detected/selected terminal multiplexer & adapter, configured role-based agent/model routing, and reviewer `host.json` pin status (provisioned vs. pending).
+     - **Workspace & Multiplexer Setup (optional extension slot):** Compact status placeholder when populated by follow-up Orca/Herdr workspace setup ([[opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j]]), or a concise `"optional — not configured"` line when unused.
+     - **Verification & Next Steps:** Pass/warn/fail summary from `doctor`, `wiki-check --strict`, and `reconcile`, plus an explicit checklist of any remaining optional or pending follow-up actions.
+   - Keep the report strictly secret-free; display it directly to the operator (and, if saved to disk on explicit request, store it only in an untracked private location—never committed to tracked vault files).
 
 4. **Starter vault, guides, and release-ready packaging:**
    - Update starter vault onboarding prompts (`wiki-help.mjs` starter `README.md` / `docs/getting-started.md`) and repo guides (`README.md`, `docs/getting-started.md`, `docs/delivery-operations.md`) with single-owner cross-links so operators know the AI agent can probe their host and propose `_meta/local.md` interactively after bootstrap.
@@ -88,6 +89,7 @@ Today `wiki.mjs init` and `project-add` correctly scaffold a compliant `_meta/lo
 - Automatically installing missing AI coding agents, terminal multiplexers, or reviewer `host.json` files during `env-probe` or `init` (installing tools or provisioning reviewer configs remains a separate, explicitly authorized step).
 - Running live/paid model API calls or network auth checks during `env-probe`.
 - Auto-writing `_meta/local.md` body sections without first presenting a proposal and obtaining operator confirmation.
+- Deep Orca.dev / Herdr.dev workspace registration, worktree ownership alignment (`orca-managed` vs. `external-adr005`), worktree setup hook generation, or `herdr integration install` orchestration (explicitly scoped to follow-up brief [[opt-in-orca-herdr-workspace-setup-01m9e2mrdk1s2hf35apzqr113j]]).
 - Cutting/publishing the GitHub Release or npm tag itself inside this feature PR (that happens immediately after merge using the existing `v*.*.*` release workflow).
 
 ## Done Looks Like
