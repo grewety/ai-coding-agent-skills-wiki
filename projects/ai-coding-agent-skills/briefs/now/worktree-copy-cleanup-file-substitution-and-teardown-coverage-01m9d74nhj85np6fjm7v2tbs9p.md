@@ -7,9 +7,10 @@ change_id: worktree-copy-cleanup-file-substitution-and-teardown-coverage-01m9d74
 github_issue: 451
 lane: now
 status: active
-stage: implementing
-worktree_head: d54e9014a33fed28a6abc12bd43d1fe688edf255
-next_action: "Driver implementing W46-B (#451)"
+stage: pr-checks
+prs: [452]
+worktree_head: 09e29adfdcaed64749a18e3300354db75488955c
+next_action: "Watching PR #452 CI checks"
 track: loop-improvement
 priority: 90
 depends_on: none
