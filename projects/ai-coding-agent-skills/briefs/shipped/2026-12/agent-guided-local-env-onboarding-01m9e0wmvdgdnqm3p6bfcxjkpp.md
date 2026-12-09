@@ -5,17 +5,21 @@ project: ai-coding-agent-skills
 slug: agent-guided-local-env-onboarding
 change_id: agent-guided-local-env-onboarding-01m9e0wmvdgdnqm3p6bfcxjkpp
 github_issue: 466
-lane: now
-status: active
-stage: implementing
-prs: []
-worktree_head: "d09af3bd"
-next_action: Wave 50 Codex Driver implementing env-probe, onboarding workflow, overview report, and 1.11.0 packaging
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "467, 468"
+worktree_head: "4d068b79"
+next_action: Running incremental Claude Opus 5.5 review and watching PR #467 CI checks on 4d068b79
 priority: 90
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/getting-started.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 56b1dcfa
+receipt_sha256: none
+summary: "Added offline secret-free env-probe CLI, interactive AI-agent _meta/local.md onboarding workflow, Configuration Overview Report, and 1.11.0/1.17.0 packaging"
 ---
 
 # Change Brief: Agent-Guided Local Environment Onboarding
