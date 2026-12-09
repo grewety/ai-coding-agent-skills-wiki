@@ -7,9 +7,10 @@ change_id: ci-w47-shard-recalibration-and-low-touch-mode-guard-01m9ddd7rvcc1g8v3
 github_issue: 460
 lane: now
 status: active
-stage: implementing
-worktree_head: d8486ee11f6d45fcc555fc7e2aa2aecbf6803e10
-next_action: Driver W48-A implementing Wave 47 shard recalibration, win32/8 hotspot separation, and { mode: 0o600 } guard
+stage: pr-checks
+prs: 461
+worktree_head: fbe3990d5298c226a7156f31120f9f489d9dac80
+next_action: Watching PR #461 checks (Verify skills 13-runner matrix + Aikido) before squash merge and archive
 track: loop-improvement
 priority: 98
 depends_on: none
