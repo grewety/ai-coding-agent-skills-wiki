@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-rotation-blocked-vs-empty-lane-diagnostics
 change_id: wiki-rotation-blocked-vs-empty-lane-diagnostics-01m9c7czgnt156jzdwasrpm3sa
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: implementing
+stage: implementing
+next_action: Implement empty vs all-blocked next/ lane and explicit unsupported-mode diagnostics in session-rotation.mjs
+worktree_head: null
 track: loop-improvement
 priority: 85
 depends_on: none
