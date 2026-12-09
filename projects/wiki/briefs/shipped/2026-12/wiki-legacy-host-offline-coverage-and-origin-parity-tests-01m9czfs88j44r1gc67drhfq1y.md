@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-legacy-host-offline-coverage-and-origin-parity-tests
 change_id: wiki-legacy-host-offline-coverage-and-origin-parity-tests-01m9czfs88j44r1gc67drhfq1y
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 prs: none
 next_action: Implement tests and cache guard in worktree, verify dual-CWD and wiki-check, then Claude review
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-09
+shipped_date: 2026-12-09
+shipped_commit: 3e2c8f7
+receipt_sha256: none
+summary: "Closed Wave 42-C R1 advisories: offline legacy-host doctor/reconcile tests, pending-parity & HTTPS/scp/ssh main_ci integration assertions, and non-Git cache fingerprint guard in scripts/wiki.test.mjs (59.88s wall, 13.59s online)."
 ---
 
 # Change Brief: Wiki Legacy Host Offline Coverage and Origin Parity Tests
