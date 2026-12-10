@@ -7,10 +7,10 @@ change_id: zero-token-heartbeat-signal-harvesters-and-roi-ledger-01m9e49cp3pxqh8
 github_issue: "#478"
 lane: now
 status: active
-stage: implementing
-prs: []
-worktree_head: f85be94e7cba6ec36f55710be42d117dff6ccd0f
-next_action: Codex Driver R1 implementing Issue #478 in linked worktree
+stage: pr-open
+prs: ["#479"]
+worktree_head: bee6e15db881e3262d083c7a159e7f895c3fb0cd
+next_action: Waiting for PR #479 CI and Aikido Security checks to settle
 priority: 65
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, packages/delivery-wiki-cli/README.md, AGENTS.md, README.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
