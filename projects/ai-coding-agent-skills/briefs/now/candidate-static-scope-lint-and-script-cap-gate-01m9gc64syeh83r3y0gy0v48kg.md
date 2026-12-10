@@ -8,9 +8,9 @@ github_issue: 518
 prs: "#519"
 lane: now
 status: active
-stage: pr-checks
-next_action: "Watching PR #519 CI and Aikido checks (#518)"
-worktree_head: 74451331aad4cb50dceadaec703af640afb05e23
+stage: awaiting-archive
+next_action: "Merged PR #519 at 40df9545; awaiting PR #520 merge for batched Wave 63 archive"
+worktree_head: 40df9545a93fd0760d512a02c1cf667f35c0dfc2
 track: loop-improvement
 priority: 95
 depends_on: none
