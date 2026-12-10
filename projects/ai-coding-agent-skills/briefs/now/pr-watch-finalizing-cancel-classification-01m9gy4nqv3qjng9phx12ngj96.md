@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-finalizing-cancel-classification
 change_id: pr-watch-finalizing-cancel-classification-01m9gy4nqv3qjng9phx12ngj96
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 528
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 80
 depends_on: none
+worktree_head: 892ecb67c22109e9f5509b1e7988199d79a16530
+next_action: Driver B implementing #528 in linked worktree
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, tests/pr-watch-snapshot.test.mjs
 scope_specs: none
 updated: 2026-12-10
