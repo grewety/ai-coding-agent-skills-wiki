@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-shard-recalibration-w57-and-protected-finish-split
 change_id: ci-shard-recalibration-w57-and-protected-finish-split-01m9f7g3xjt958xjbzc0hf7nap
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/494
+lane: now
+status: active
+stage: implementing
+worktree_head: dbab3268d494fd7a3eabf5f18822393ecb9f69ac
+next_action: Driver A implementing protected-finish fixture split and W56-W57 shard recalibration
 track: loop-improvement
 priority: 95
 depends_on: none

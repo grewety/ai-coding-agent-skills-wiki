@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-bigint-identity-and-spec-semantic-lint
 change_id: worktree-bigint-identity-and-spec-semantic-lint-01m9f7g3ztpr6s091npz1pkb83
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/495
+lane: now
+status: active
+stage: implementing
+worktree_head: dbab3268d494fd7a3eabf5f18822393ecb9f69ac
+next_action: Driver B implementing worktree BigInt guard, spec semantic lint, and delivery-wiki token restore
 track: loop-improvement
 priority: 85
 depends_on: none
