@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-shard-recalibration-w55-windows-macos
 change_id: ci-shard-recalibration-w55-windows-macos-01m9evgzh251ppz8y255p819ck
 github_issue: 484
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 9db13675b6eb571cc5944111b0488757917a58ab
-next_action: Wave 56 Driver implementing shard recalibration from Waves 53-55 hosted timings
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "486, 488"
+worktree_head: 192ab4b7db70878d52ecb84418adaf11a8f5b31b
+next_action: PR #486 squash-merged; waiting for #485 merge to run batched Wave 56 archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
-scope_paths: scripts/shard-weights.json, tests/test-shard.test.mjs
-scope_specs: none
+scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs
+scope_specs: native-test-scheduling
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 1908c3709e9337123c82876ca6b94f85da95669c
+receipt_sha256: 10fd088cacf62bee51951cc03e18df0945322154
+summary: "Recalibrated Windows/macOS CI shard weights from Waves 53-55 spans (PR #486, Archive PR #488; Windows PR CI slowest shard cut 5m24s -> 4m35s)"
 ---
 
 # Change Brief: CI Shard Weight Recalibration from Waves 53-55 Telemetry

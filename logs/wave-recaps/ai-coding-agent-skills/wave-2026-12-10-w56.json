@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w56",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w56-verification.json",
+    "sha256": "d357cdec02b6266370afa07bb38b28479aa937dad146842fd85de996d7063cdf"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w56-friction.json",
+      "sha256": "8f0438fa42a004452cd74d2e3e532756cf0a4724dc4035564ff7f959027c236d"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9ekzv008fhym3ngqwrx9w2h",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w56-friction.json",
+        "sha256": "8f0438fa42a004452cd74d2e3e532756cf0a4724dc4035564ff7f959027c236d"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m9ekzv00dw81ss5s8hnb2797",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w56-friction.json",
+        "sha256": "8f0438fa42a004452cd74d2e3e532756cf0a4724dc4035564ff7f959027c236d"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9ekzv008fhym3ngqwrx9w2h",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w56-friction.json",
+        "sha256": "8f0438fa42a004452cd74d2e3e532756cf0a4724dc4035564ff7f959027c236d"
+      }
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m9ekzv00dw81ss5s8hnb2797",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w56-friction.json",
+        "sha256": "8f0438fa42a004452cd74d2e3e532756cf0a4724dc4035564ff7f959027c236d"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 56 shipped 2 parallel changes in ~48m total wall time (23m faster than Wave 55's single-change 71m wave!) with 100% first-push green CI across all 3 PRs: (1) CI Shard Weight Recalibration (#484, PR #486 merged at 1908c370; Driver A R1 5m55s, Claude Opus 5.5 R1 1m12s, R2 4m04s, Claude R2 incremental 54s approve, PR #486 CI 4m35s max Windows shard — down 49s / -15.1% from Wave 55's 5m24s!); (2) Heartbeat Clock-Skew Parity, Refinery Recovery & Decision-Gate Pinning (#485, PR #487 merged at eb6408af; Driver B R1 17m38s, Claude Opus 5.5 R1 56s, R2 7m29s, zero-conflict rebase onto 1908c370, Claude R2 1m03s approve, PR #487 CI 5m27s max Windows shard 7/8 with Ubuntu 3m19s, all 4 macOS shards 2m12s-3m41s, and 7/8 Windows shards 2m31s-4m20s); (3) Batched Archive PR #488 (merged at 10fd088c; archive-change.mjs 35s for both changes, Claude closure review 31s approve, Archive PR CI <50s, main Verify skills run 48461393919 42s success, 4-profile install:local --update). Critical path was Driver B's unsharded Windows local test run (17m38s) + PR #487's windows-latest (7/8) spike (327s, protected-finish.test.mjs) and delivery-operations.test.mjs (179.6s single-file weight).",
+    "preventable_roundtrips": "Zero CI failures and zero Aikido/SAST threads across all 3 PRs (#486, #487, #488). Two preventable review roundtrips cost ~12m: (1) #484 R1 -> R2 (+5m) because the brief marked scope_specs: none when openspec/specs/native-test-scheduling/spec.md explicitly encodes the calibration run IDs and replay limits, requiring a MODIFIED delta spec; (2) #485 R1 -> R2 (+8m) because blocking all post-merge Refinery abandonment deadlocked the lock if integrated main CI fails or main moves outside the Refinery, and validateRefinery rejected legacy persisted post-merge abandoned records. Both were caught cleanly by Claude Opus 5.5 R1 (<72s each) and resolved in 1 round.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_4c2fc47a); retired Wave 55 predecessor pane (term_f481d7fb) closed cleanly on startup (ptyKilled: true). Pre-fetching all 36 hosted Waves 53-55 shard logs once in the Supervisor saved Driver A from Codex sandbox network errors and cut Driver A R1 to 5m55s. Ordered publication (rebasing #485 onto merged #486 before first push) + batched single Archive PR #488 saved an entire PR CI run and closure review roundtrip. Completed Wave 56 compaction-free at 602 KB / 358 transcript lines (compacted: false), rotating cleanly at the wave boundary for Wave 57.",
+    "unexpected_footguns": "1) Both linked-worktree Codex Drivers on Windows ended up with real node_modules directories instead of junctions, and Driver A's node_modules/.cache npm call emptied yaml from primary node_modules, causing scripts/worktree-lifecycle.mjs retire to fail on both worktrees until npm ci + --remove-copied-node-modules ran. 2) scripts/review-direct-worktree.mjs requires ANTHROPIC_API_KEY/ANTHROPIC_AUTH_TOKEN (fail-closed isolated home), whereas scripts/run-readonly-review.mjs --host-auth is the canonical host-OAuth Claude Opus 5.5 review command (cost ~15s on first call). 3) On PR #487, windows-latest (7/8) spiked to 327s (protected-finish.test.mjs) while delivery-operations.test.mjs sits at 179,600ms (just 400ms below the 180,000ms 20% headroom cap).",
+    "headroom_pressure": "ZERO active headroomAlerts in check-candidate.mjs on 10fd088c, BUT two specs are critically close to AGENTS.md byte caps: openspec/specs/release-train-supervision/spec.md is 33,866 B (only 134 B below 34,000 B cap!) and openspec/specs/delivery-wiki/spec.md is 35,356 B (only 644 B below 36,000 B cap!). native-test-scheduling/spec.md is 32,239 B. tests/delivery-operations.test.mjs is 179,600 ms (only 400 ms below the 180,000 ms 20% headroom ceiling). Package file counts remain healthy: release-train-supervisor 23/50 (SKILL.md exact 6,508 chars), wiki-delivery-sync 37/50, openspec-delivery 44/49, autonomous-implementation-review 42/50. runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 56 (pre-authorized by Wave-Train mandate; zero-drift mechanical patch version bumps on #485 per AGENTS.md, #484 native-test-scheduling delta spec alignment, R1 -> R2 remediations, ordered rebase, and batched archive all executed cleanly with 1-line audit notes and zero operator interruption).",
+    "plan_overhaul_actions": "1) Minted Priority-95 Wave 57 speed brief in briefs/next/ (track: loop-improvement): fixture-shard-delivery-ops-and-protected-finish-01m9eyj6p2hbbgfn15bvge2pxg to fixture-shard delivery-operations.test.mjs (179.6s / 400ms headroom) and protected-finish.test.mjs (327s Windows 7/8 spike) across parallel workers. 2) Minted Priority-80 Wave 57 reliability & headroom brief in briefs/next/ (track: loop-improvement): worktree-node-modules-guard-and-spec-headroom-01m9eyj6r20qs2wgrbv026w67b to harden scripts/worktree-lifecycle.mjs against node_modules junction mutation/primary dependency loss and recover >= 4,000 B headroom on release-train-supervision/spec.md (134 B left) and delivery-wiki/spec.md (644 B left). 3) Consolidated Wave 56 friction stubs into those two concrete Wave 57 briefs and deleted superseded raw wave-* stubs via git rm. 4) Verified both Wave 57 briefs are 100% file- and spec-disjoint via overlap-check and wave-plan (mode: parallel, 2 Drivers, 0 sharedCompanions). 5) No new pitfalls added to runbooks/pitfalls.md (7/15 [external] rules clean). 6) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 57 (waves_remaining: 5, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}

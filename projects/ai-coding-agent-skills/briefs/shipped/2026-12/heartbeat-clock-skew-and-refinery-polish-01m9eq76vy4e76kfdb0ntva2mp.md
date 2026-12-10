@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: heartbeat-clock-skew-and-refinery-polish
 change_id: heartbeat-clock-skew-and-refinery-polish-01m9eq76vy4e76kfdb0ntva2mp
 github_issue: 485
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 9db13675b6eb571cc5944111b0488757917a58ab
-next_action: Wave 56 Driver implementing heartbeat clock-skew parity, Refinery guards, and decision-gate scope polish
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "487, 488"
+worktree_head: 7895de78b5d452a33e6a41f082fbef8d2db2a8f0
+next_action: Waiting for PR #487 CI checks (verify + Aikido) to settle on 7895de78
 track: loop-improvement
 priority: 60
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, CHANGELOG.md, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: eb6408afe7b5ee606cdec84c8743bc544659f187
+receipt_sha256: 10fd088cacf62bee51951cc03e18df0945322154
+summary: "Hardened heartbeat 60s clock-skew parity, attributed post-merge Refinery recovery, and opt-in decision-gate root/changeId pinning (PR #487, Archive PR #488; delivery-operations 1.22.1)"
 ---
 
 # Change Brief: Heartbeat Clock-Skew Parity, Refinery Guard, and Decision-Gate Scope Polish
