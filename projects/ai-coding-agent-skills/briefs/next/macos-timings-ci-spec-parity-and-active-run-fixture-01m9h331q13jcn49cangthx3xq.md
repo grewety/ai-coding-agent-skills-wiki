@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: macos-timings-ci-spec-parity-and-active-run-fixture
 change_id: macos-timings-ci-spec-parity-and-active-run-fixture-01m9h331q13jcn49cangthx3xq
 github_issue: null
-lane: later
+lane: next
 status: ready
 stage: brief
 track: loop-improvement

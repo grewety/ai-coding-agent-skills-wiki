@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w66",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w66-verification.json",
+    "sha256": "4ce31e369e63a83c09421c6e26b43b13657197417f52ad835b75a92913dccdab"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w66-friction.json",
+      "sha256": "a4ca65d50b4c6b60897a3c8d7e4c1f13e85ecfe17398614546edc5be2573d8a0"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9ekzv00e8d9g2t2gt5p9h84",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w66-friction.json",
+        "sha256": "a4ca65d50b4c6b60897a3c8d7e4c1f13e85ecfe17398614546edc5be2573d8a0"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-ci-failure-01m9ekzv00pkdah4vhznc2cp9q",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w66-friction.json",
+        "sha256": "a4ca65d50b4c6b60897a3c8d7e4c1f13e85ecfe17398614546edc5be2573d8a0"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9ekzv00e8d9g2t2gt5p9h84",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w66-friction.json",
+        "sha256": "a4ca65d50b4c6b60897a3c8d7e4c1f13e85ecfe17398614546edc5be2573d8a0"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 66 shipped 2 parallel changes — script-static-scope-typeof-guard (#532, PR #534 at 43921a6a) and intake-admission-caller-tests-and-slug-constant (#533, PR #535 at 11bdeea8) plus batched Archive PR #536 (6f47521e, 19s fast-path PR CI) — in ~43m total wall-clock (down from ~70m in W65, ~108m in W64, and ~174m in W63: a 39% speedup over W65 and 75% over W63). Single-job macos-latest cleared both PRs with ZERO starvation reruns (5m27s on PR #534, 11m29s on PR #535); ubuntu-latest ran in 2m49s-3m16s and Windows shards in 2m21s-4m47s. Parallel Codex gpt-6.2-sol Drivers finished in 3m50s (#532, 68.9k tokens) and 12m49s (#533, 139.9k tokens), and overlapping PR #534's CI with Driver B let #533 rebase onto 43921a6a before its first Claude Opus 5.5 review (66s #532 R1, 36s #533 R1, 35s #533 R2 delta, 73s archive).",
+    "preventable_roundtrips": "Both changes passed Claude Opus 5.5 R1 on the first pass (0 critical/high/medium findings). One preventable CI failure occurred on PR #535 windows-latest (1/8) (3m55s): Driver B added 3 top-level fixtureTest() registrations to tests/wiki-issue-intake.mjs (imported by calibrated suite delivery-operations-briefs.test.mjs) without recording entries in tests/test-shards.mjs fixtureDurations; nesting them as await t.test() subtests fixed tests/test-shard.test.mjs in 1m05s locally but cost ~12m of extra PR CI. One preventable OAuth retry occurred when run-readonly-review.mjs hit expired Claude host OAuth and its suggested claude -p ok --max-turns 2 command exited 1 (Reached max turns) while refreshing the token. Both root causes are captured in new priority-80 brief candidate-fixture-parity-and-oauth-refresh-01m9h6487xs482phrfnwd2k4w5.",
+    "token_efficiency": "Fresh 0%-context Wave 66 Supervisor session closed retired Wave 65 pane (term_70b49040-daf3-474d-96a9-3f6525003891) on startup, stayed well under 65% context with zero compactions, used strictly reactive timers, and applied the 15-line tests/wiki-issue-intake.mjs subtest fix directly in 1m05s instead of spawning a second 10m Codex Driver pass. With waves_remaining reaching 0, the bounded train halts cleanly without rotating.",
+    "unexpected_footguns": "1) Top-level fixtureTest() registrations inside helper files imported by calibrated suites (such as tests/wiki-issue-intake.mjs -> delivery-operations-briefs.test.mjs) fail tests/test-shard.test.mjs unless nested via await t.test() or added to fixtureDurations. 2) Expired Claude host OAuth stopped #533 R1 review, and claude -p ok --max-turns 2 printed a 3s no-stdin warning and exited 1 (Reached max turns) even though the OAuth token refreshed cleanly.",
+    "headroom_pressure": "Zero headroom alerts across all 9 skill packages, scripts, specs, and pitfalls: script-static-scope.mjs is 20,338 B (cap 49,500 B, script_static_scope 237-279ms across 106 files), wiki-check.mjs is 37,212 B (cap 38,500 B), wiki-issue-intake.mjs is 19,733 B (cap 38,500 B), wiki-delivery-sync remains at 38/38 files, and runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero operator interruptions or Decision Cards across the entire Wave 66 lifecycle (startup pane cleanup -> brief claim -> parallel Drivers -> independent reviews -> serialized merges -> CI remediation -> batched archive -> local profile sync -> retrospective).",
+    "plan_overhaul_actions": "1) Shipped script-static-scope-typeof-guard (#532, PR #534 at 43921a6a) and intake-admission-caller-tests-and-slug-constant (#533, PR #535 at 11bdeea8) via batched Archive PR #536 (6f47521e), synced all 4 local skill profiles (wiki-delivery-sync 1.16.4, delivery-operations 1.23.5), and retired all 3 worktrees cleanly. 2) Minted and promoted priority-80 speed/anti-roundtrip brief candidate-fixture-parity-and-oauth-refresh-01m9h6487xs482phrfnwd2k4w5 into next/ (adding <2s fixture_duration_parity to check-candidate.mjs, hardening Claude OAuth refresh in run-readonly-review.mjs, and closing Wave 66 low-severity test notes in check-candidate.test.mjs and release-notes.test.mjs). 3) Promoted file-disjoint macos-timings-ci-spec-parity-and-active-run-fixture-01m9h331q13jcn49cangthx3xq (priority 60) from later -> next so Wave 67 is ready for 2-Driver parallel execution. 4) runbooks/pitfalls.md stays minimal at 7/15 [external] rules."
+  }
+}

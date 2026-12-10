@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: script-static-scope-typeof-guard
 change_id: script-static-scope-typeof-guard-01m9gy4nsvszd5dw4z9rg73a5k
 github_issue: 532
-lane: now
-status: active
-stage: implementing
+prs: "534, 536"
+lane: shipped
+status: shipped
+stage: merged
 track: loop-improvement
 priority: 70
 depends_on: none
-worktree_head: 86eb056763b802eef192a9f449a7741339f59f4c
-next_action: Driver A implementing #532 in linked worktree
+worktree_head: 43921a6a08470671c7b296c658899402988e5f3c
+next_action: Merged via PR #534; awaiting batched Wave 66 archive after #533 merges
 scope_paths: scripts/script-static-scope.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 43921a6a08470671c7b296c658899402988e5f3c
+receipt_sha256: none
+summary: "Allowed bare and parenthesized typeof identifier guards in script-static-scope.mjs with full compound-operand regression coverage (PR #534, archived via PR #536)."
 ---
 
 # Change Brief: Allow Safe `typeof` Identifier Guards in Static Scope Lint

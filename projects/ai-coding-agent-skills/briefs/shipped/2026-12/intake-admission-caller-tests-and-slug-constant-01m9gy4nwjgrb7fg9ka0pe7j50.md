@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: intake-admission-caller-tests-and-slug-constant
 change_id: intake-admission-caller-tests-and-slug-constant-01m9gy4nwjgrb7fg9ka0pe7j50
 github_issue: 533
-lane: now
-status: active
-stage: implementing
+prs: "535, 536"
+lane: shipped
+status: shipped
+stage: merged
 track: loop-improvement
 priority: 65
 depends_on: none
-worktree_head: 86eb056763b802eef192a9f449a7741339f59f4c
-next_action: Driver B implementing #533 in linked worktree
+worktree_head: 11bdeea8c3473e3029a733b6a0291bc7e4034357
+next_action: Merged via PR #535; batched Wave 66 archive in progress
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, tests/wiki-issue-intake.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 11bdeea8c3473e3029a733b6a0291bc7e4034357
+receipt_sha256: none
+summary: "Shared string-guarded isIntakeBriefSlug helper between wiki-issue-intake.mjs and wiki-check.mjs, added brief-move/wave-plan/first-snapshot/REST admission regressions, and synced wiki-delivery-sync 1.16.4 / delivery-operations 1.23.5 (PR #535, archived via PR #536)."
 ---
 
 # Change Brief: Share Intake Slug Pattern and Add Brief-Move/Wave-Plan Admission Regressions
