@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: record-io-sast-audit-and-containment-verification
 change_id: record-io-sast-audit-and-containment-verification-01m9fypbewed3cjj5xrqdpdg3x
 github_issue: 358
-prs: "#520"
-lane: now
-status: active
+prs: "#520, #521"
+lane: shipped
+status: shipped
 stage: pr-checks
 next_action: "Watching PR #520 CI and Aikido checks (#358)"
 worktree_head: aaa4beaac4c033b4930af2d1d782c29caf0601cf
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/record-io.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/record-io.mjs, tests/record-io-containment.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: acd3dbf1a8f8df15948520610831188f9744776e
+receipt_sha256: none
+summary: "Audit Record-IO File-Read Sinks and Verify Containment Parity (#358)"
 ---
 
 # Change Brief: Audit Record-IO File-Read Sinks and Verify Containment Parity (#358)

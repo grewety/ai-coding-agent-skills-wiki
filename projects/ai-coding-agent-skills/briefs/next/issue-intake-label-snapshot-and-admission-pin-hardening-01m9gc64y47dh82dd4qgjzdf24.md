@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: issue-intake-label-snapshot-and-admission-pin-hardening
 change_id: issue-intake-label-snapshot-and-admission-pin-hardening-01m9gc64y47dh82dd4qgjzdf24
 github_issue: null
-lane: later
+lane: next
 status: ready
 stage: brief
 track: loop-improvement

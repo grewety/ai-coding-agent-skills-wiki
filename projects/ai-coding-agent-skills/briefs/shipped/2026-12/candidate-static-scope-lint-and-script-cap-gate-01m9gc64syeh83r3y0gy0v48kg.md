@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: candidate-static-scope-lint-and-script-cap-gate
 change_id: candidate-static-scope-lint-and-script-cap-gate-01m9gc64syeh83r3y0gy0v48kg
 github_issue: 518
-prs: "#519"
-lane: now
-status: active
+prs: "519, 521"
+lane: shipped
+status: shipped
 stage: awaiting-archive
 next_action: "Merged PR #519 at 40df9545; awaiting PR #520 merge for batched Wave 63 archive"
 worktree_head: 40df9545a93fd0760d512a02c1cf667f35c0dfc2
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 40df9545a93fd0760d512a02c1cf667f35c0dfc2
+receipt_sha256: none
+summary: Add Candidate Static Scope Lint and Enforce Wiki Script Byte Caps
 ---
 
 # Change Brief: Add Candidate Static Scope Lint and Enforce Wiki Script Byte Caps

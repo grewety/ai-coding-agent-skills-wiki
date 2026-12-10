@@ -9,9 +9,9 @@ lane: next
 status: ready
 stage: brief
 track: loop-improvement
-priority: 90
-depends_on: candidate-static-scope-lint-and-script-cap-gate-01m9gc64syeh83r3y0gy0v48kg
-scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/test-shard.test.mjs
+priority: 95
+depends_on: none
+scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/workflow-hardening.test.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
 ---

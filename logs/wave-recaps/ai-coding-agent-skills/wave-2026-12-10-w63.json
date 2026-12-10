@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w63",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w63-verification.json",
+    "sha256": "b763fce3cdc7448bb503ef513b3d1f7dca0edc7f724c0dea7e79280d7ffcd578"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w63-friction.json",
+      "sha256": "d6b55e8dc28f9b75c2561c199e860cad8fd3bf39f2ff7b07edb06849001d428e"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 63 shipped 2 parallel changes — candidate-static-scope-lint-and-script-cap-gate (#518, PR #519 at 40df9545) and record-io-sast-audit-and-containment-verification (#358, PR #520 at acd3dbf1) plus batched Archive PR #521 (cddd9766, 30s CI) — in ~174m total wall-clock. Parallel Codex gpt-6.2-sol Drivers finished in 9m13s (#518) and 10m00s (#358); independent Claude Opus 5.5 reviews finished in 90s+27s (#518), 52s+19s (#358), and 28s (batched archive); local post-rebase gates ran in 1m28s. Over 85% of wall-clock (~145m) was GitHub infrastructure friction: (1) a ~21m upstream GitHub POST /pulls HTTP 500 partial outage blocking PR #519 creation, and (2) ~125m of GitHub Actions hosted macos-latest 15m runner-acquisition cancellations (3 reruns on PR #519, 3 reruns on PR #520, while Ubuntu, 8/8 Windows, and Aikido finished in ~4m30s). Unblocking and executing macos-ci-two-shard-queue-relief-01m9gc64vzbdev1n27c3s91pf5 (4 -> 2 macOS shards) in Wave 64 is the #1 critical-path speed win.",
+    "preventable_roundtrips": "Zero CI test failures across PR #519, PR #520, and Archive PR #521. Two proactive local improvements prevented future rework: (1) Claude Opus 5.5 R1 caught a wall-clock durationMs < 500 assertion in tests/check-candidate.test.mjs that could flake on loaded CI runners (relaxed to bounded < 5_000 in 7445133 before push), and (2) PR #519's brand-new script_static_scope lint (106 scripts in ~260ms) and tightened wiki byte caps immediately verified PR #520 post-rebase with zero findings. One small Supervisor local-run gotcha: running delivery-operations-workflows.mjs locally on Windows PowerShell requires C:\\Program Files\\Git\\usr\\bin on PATH for sh.",
+    "token_efficiency": "Fresh 0%-context Wave 63 Supervisor session closed predecessor W62 pane (term_918e7ab0-bd5a-4615-94b7-552b43c0d718) cleanly on startup and ran zero redundant full-diff reads or polling loops. Drivers spent 109.7k tokens (#518) and 114.9k tokens (#358) in single clean passes; Claude Opus 5.5 approved all 5 review passes on first try (0 critical/high/medium findings). Proactive wave-boundary rotation into a fresh 0%-context visible Orca YOLO Supervisor pane is scheduled for Wave 64 (waves_remaining: 3).",
+    "unexpected_footguns": "1) GitHub POST /pulls (both GraphQL and REST across fra and switzerlandnorth) returned HTTP 500 for ~21m before githubstatus.com updated to Partial System Outage. 2) pr-watch-snapshot.mjs emitted state: RUNNING with activeRuns: 0 and jobs: [] during the ~10s window while PR #520's aggregate verify job finalized after macOS 2-4/4 cancelled, masking RUNNER_OUTAGE_RERUNNABLE until a manual gh run view fallback. 3) script-static-scope.mjs flags typeof <undeclaredGlobal> guards. Both (2) and (3) are tracked in a newly minted loop-improvement brief.",
+    "headroom_pressure": "Zero headroom alerts across all 9 skill packages, scripts, specs, and pitfalls. scripts/check-candidate.mjs stayed at 46,712 B (< 49,500 B warning threshold) via clean extraction of scripts/script-static-scope.mjs (19,510 B). Every wiki-delivery-sync script passed the newly enforced <= 37,500 B (wiki.mjs) / <= 38,500 B (all other scripts) caps. runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero unnecessary confirmation cards; the sole Decision Card (Decision Card A) was a genuine 3-strike external GitHub POST /pulls HTTP 500 outage stop, resolved in one 2-keystroke reply (A1).",
+    "plan_overhaul_actions": "1) Shipped candidate-static-scope-lint-and-script-cap-gate-01m9gc64syeh83r3y0gy0v48kg (#518, PR #519) and record-io-sast-audit-and-containment-verification-01m9fypbewed3cjj5xrqdpdg3x (#358, PR #520) via batched Archive PR #521 (cddd9766), synced all 4 local skill profiles (release-train-supervisor 1.14.2, wiki-delivery-sync 1.16.2, delivery-operations 1.23.2), and retired all worktrees. 2) Unblocked macos-ci-two-shard-queue-relief-01m9gc64vzbdev1n27c3s91pf5 (priority 95, depends_on: none, added tests/publishing.test.mjs and tests/workflow-hardening.test.mjs to scope_paths) as Wave 64's #1 speed win. 3) Auto-promoted ready loop-improvement brief issue-intake-label-snapshot-and-admission-pin-hardening-01m9gc64y47dh82dd4qgjzdf24 from later/ to next/ (100% file-disjoint except parallel companion AGENTS.md) to enable a 2-Driver parallel Wave 64. 4) Minted pr-watch-finalizing-cancel-and-typeof-scope-guard in briefs/later/ (priority 75) to fix pr-watch-snapshot.mjs finalizing-cancel classification and script-static-scope.mjs typeof guards. 5) runbooks/pitfalls.md stays minimal at 7/15 [external] rules."
+  }
+}
