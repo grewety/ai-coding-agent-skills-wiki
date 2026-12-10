@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-win-shard-protected-finish-briefs-separation-and-w59-recalibration
 change_id: ci-win-shard-protected-finish-briefs-separation-and-w59-recalibration-01m9fe27g3c2eatvzgnm0ajmxd
 github_issue: 504
-lane: now
-status: active
-stage: implementing
-prs: ""
-worktree_head: 4043336a26eafc1ae64e3ca8140375a78b9c88c6
-next_action: Driver A implementing W57-W59 shard recalibration and protected-finish/briefs separation (#504)
+lane: shipped
+status: shipped
+stage: merged
+prs: "506, 508"
+worktree_head: e984b33d4260cc3d1996faa694bbfc319ee03007
+next_action: Merged to main (e984b33d); awaiting Driver B (#505) for batched archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/shard-weights.json, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 7c8270b1
+receipt_sha256: none
+summary: "Separated protected-finish.test.mjs (4/8) and delivery-operations-briefs.test.mjs (7/8) on win32/8, recalibrated scripts/shard-weights.json with principled 1:2:3 linear recency across Wave 57-59 runs 48479797995/48490642657/48494840076 (166.5s Windows modeled peak, 26.0% headroom), and fixed the Wave 56-59 spec wording note; PR #506 passed first-push green CI in 4m56s with all 13 matrix jobs under 5m (Windows 2m19s-4m42s; Issue #504, PR #506 at e984b33d, Archive PR #508 at 7c8270b1)."
 ---
 
 # Change Brief: Separate Protected Finish from Delivery Operations Briefs on Windows Shards and Recalibrate from Wave 57-59 Runs

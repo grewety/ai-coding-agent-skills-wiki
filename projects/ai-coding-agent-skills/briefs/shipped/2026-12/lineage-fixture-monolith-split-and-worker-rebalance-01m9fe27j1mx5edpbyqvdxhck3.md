@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: lineage-fixture-monolith-split-and-worker-rebalance
 change_id: lineage-fixture-monolith-split-and-worker-rebalance-01m9fe27j1mx5edpbyqvdxhck3
 github_issue: 505
-lane: now
-status: active
-stage: implementing
-prs: ""
-worktree_head: 4043336a26eafc1ae64e3ca8140375a78b9c88c6
-next_action: Driver B splitting PR-fix lineage monoliths and rebalancing 4-worker shards (#505)
+lane: shipped
+status: shipped
+stage: merged
+prs: "507, 508"
+worktree_head: 84d90e5b0cc12b4ad4b4b34faf5bca3f13f246c2
+next_action: Merged to main (84d90e5b); preparing batched Wave 60 Archive PR
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-task-guided.test.mjs, tests/item55-pr-fix-lineage-fixture.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 7c8270b1
+receipt_sha256: none
+summary: "Split monolithic PR-fix lineage fixtures and rebalanced 4-worker LPT shards with 75/75 assertion and V8 coverage parity (Goal-First worker peak 129.0s -> 96.3s, spread 1.57x -> 1.135x, hosted Windows suite 167.6s -> 143.6s; Task-Guided worker peak 132.7s -> 113.8s, spread 1.41x -> 1.101x); PR #507 passed first-push green CI in 4m56s with all 13 matrix jobs under 4m35s (Windows 2m54s-4m33s; Issue #505, PR #507 at 84d90e5b, Archive PR #508 at 7c8270b1)."
 ---
 
 # Change Brief: Split Monolithic PR-Fix Lineage Fixtures and Rebalance 4-Worker Shards

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w60",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w60-verification.json",
+    "sha256": "79f8887b74715f54d319eff6179c03b877c6a3c7c7ac60c71bb011ff599b92d7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w60-friction.json",
+      "sha256": "48e356a39d0ea32d130a26de1bb9c7671674913f0cd83ba52d1692697ee36d0a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 60 achieved back-to-back sub-5-minute 13-job native CI matrices on BOTH feature PRs plus a 44s Archive PR (100% first-push green CI across all 3 PRs, 3/3 R1 Claude Opus 5.5 approvals in 42s / 67s / 28s). PR #506 (#504 at e984b33d, CI 4m56s) separated protected-finish.test.mjs (4/8) and delivery-operations-briefs.test.mjs (7/8) on win32/8 and recalibrated scripts/shard-weights.json across Wave 57-59 runs (48479797995/48490642657/48494840076), bringing all 13 matrix jobs under 4m42s (Windows 2m19s-4m42s, macOS 1m59s-3m53s, Ubuntu 4m08s). PR #507 (#505 at 84d90e5b, CI 4m56s) split the monolithic PR-fix lineage fixtures and rebalanced 4-worker LPT shards (Goal-First worker peak 129.0s -> 96.3s, spread 1.57x -> 1.135x, hosted Windows suite 167.6s -> 143.6s cutting windows-latest 3/8 from 4m46s to 4m04s; Task-Guided worker peak 132.7s -> 113.8s, spread 1.41x -> 1.101x, hosted Windows suite 89.2s), delivering all 13 matrix jobs under 4m35s (Windows 2m54s-4m33s, macOS 2m03s-4m35s, Ubuntu 4m06s). Driver B local execution (44m42s, 240.5k tokens) was the dominant wall-clock stage because it ran full standalone + sharded + V8 coverage parity measurements sequentially on Windows; Driver A finished in 5m02s (79.1k tokens). Remaining CI optimization candidates: PR #507 windows-latest (7/8) paired delivery-operations-briefs.test.mjs (183.6s) + run-readonly-review.test.mjs (168.0s), macos-latest (1/4) paired task-guided (92.4s) + review-incremental (89.0s) + review-direct-receipts (82.1s), and test-shard.test.mjs still hardcodes names.length === 7 for lineage suites (capping Task-Guided's 110.3s archive-replay fixture split).",
+    "preventable_roundtrips": "Zero review rework (3/3 R1 APPROVE on #504, #505, and batched Archive PR #508), zero CI failures, zero Aikido findings, and zero stale-base CI runs thanks to ordered publication (merged PR #506 first, rebased #505 cleanly onto e984b33d before first push). Two minor Supervisor local CLI retries (passing --allow-escape-sequences to gh api job logs and matching space-delimited TEST_SHARD_TIMINGS_MS {...}, plus --lane instead of --to on wiki.mjs brief-move) cost < 15s total.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_4626010f); retired Wave 59 predecessor pane (term_b5cdb623) closed cleanly on startup (ptyKilled: true). Pre-fetching all 75 Windows + 75 macOS TEST_SHARD_TIMINGS_MS spans kept Driver A 100% offline (5m02s, 79.1k tokens). Driver B consumed 240.5k tokens / 44m42s due to multiple sequential full-suite timing + coverage passes on Windows; future fixture-rebalance briefs should specify a single baseline + single candidate sharded timing pass and avoid redundant unsharded full-coverage runs when assertion parity is checked statically. Supervisor completed Wave 60 compaction-free (426 KB / 232 transcript lines, compacted: false).",
+    "unexpected_footguns": "1) Live-code inspection of un-briefed open GitHub issues (#354-#358, Aikido exports from 2026-12-08) revealed two critical surprises: #355 (terminal-adapters.mjs descendant quiescence) is already mitigated fail-closed on Linux via worker-handoff.mjs runBoundedWorker / bounded-worker.py (only non-Linux Job Object support or issue closeout remains), and #358 (record-io.mjs lines 108/176) already has assertContainedPath + O_NOFOLLOW + fstatSync hardening (line numbers shifted since scan), while #354/#356/#357 contain only generic Aikido category TLDRs + private app.aikido.dev links without affected file paths. 2) tests/test-shard.test.mjs enforces names.length === 7 on both lineage suites, capping how finely Task-Guided's 110.3s archive-replay case could be split without modifying test-shard.test.mjs. 3) All 3 worktree retirements (#504, #505, archive-wave-60) succeeded with zero node_modules junction errors.",
+    "headroom_pressure": "All headroom caps remain healthy with zero alerts: scripts/check-candidate.mjs 45,724 B (3,776 B margin below 49,500 B), openspec/specs/native-test-scheduling/spec.md 34,442 B (3,808 B below 38,250 B), contained-independent-review 32,746 B, openspec-integration 32,344 B, delivery-wiki 31,525 B, release-train-supervision 29,986 B. Package file counts unchanged and clean (openspec-delivery 44/49, autonomous-implementation-review 42/50, wiki-delivery-sync 37/50, release-train-supervisor 23/50). runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 unnecessary engineering-confirmation Decision Cards fired for Wave 60 delivery. One genuine governance Decision Card (Decision Card A) was emitted in direct response to the operator's mid-wave request regarding GitHub issue intake (#354-#358) and public-repo maintainer approval policy (OWNERS + author_association + wave:approved / /wave-approve + body-hash pinning).",
+    "plan_overhaul_actions": "1) Closed Wave 60 cleanly (shipped #504 and #505 into briefs/shipped/2026-12/, synced all 4 local skill profiles, verified zero stray worktrees and clean primary checkouts). 2) Holding Wave 61 (waves_remaining: 1, deadline 2026-12-10T19:41:09.000Z) at the clean Wave 60 boundary pending the operator's answer to Decision Card A on #354-#358 triage (with live-code findings on #355/#358 surfaced explicitly) and the Trusted GitHub Issue Intake & Maintainer Approval Gate policy before populating briefs/next/ and rotating into Wave 61. 3) Recorded Wave 60 retrospective candidates (relaxing lineage names.length === 7 if Task-Guided ever becomes a CI bottleneck, and separating delivery-operations-briefs vs run-readonly-review on win32/8 if needed) without prematurely claiming unapproved governance work. 4) runbooks/pitfalls.md remains at 7/15 [external] rules (no new prose pitfalls added)."
+  }
+}
