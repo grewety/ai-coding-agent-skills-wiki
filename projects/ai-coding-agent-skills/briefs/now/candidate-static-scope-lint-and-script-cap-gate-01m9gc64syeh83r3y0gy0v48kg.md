@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: candidate-static-scope-lint-and-script-cap-gate
 change_id: candidate-static-scope-lint-and-script-cap-gate-01m9gc64syeh83r3y0gy0v48kg
 github_issue: 518
+prs: "#519"
 lane: now
 status: active
-stage: implementing
-next_action: "Driver A implementing script_static_scope lint and wiki script byte-cap gate (#518)"
-worktree_head: 3bef0239b20f3dc292f8bdc31e3470f475257c69
+stage: pr-checks
+next_action: "Watching PR #519 CI and Aikido checks (#518)"
+worktree_head: 74451331aad4cb50dceadaec703af640afb05e23
 track: loop-improvement
 priority: 95
 depends_on: none
