@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: fixture-shard-delivery-ops-and-protected-finish
 change_id: fixture-shard-delivery-ops-and-protected-finish-01m9eyj6p2hbbgfn15bvge2pxg
 github_issue: 489
+prs: [491]
 lane: now
 status: in-progress
-stage: implementing
-next_action: Driver A implementing fixture-sharding and duration calibration for delivery-operations and protected-finish
-worktree_head: 10fd088cacf62bee51951cc03e18df0945322154
+stage: pr-checks
+next_action: Waiting for PR #491 hosted CI and Aikido checks to settle before merge
+worktree_head: 25ce63719126c123156ca2a35ba55af44c648aa2
 track: loop-improvement
 priority: 95
 depends_on: none
