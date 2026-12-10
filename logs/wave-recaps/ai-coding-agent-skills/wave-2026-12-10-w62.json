@@ -7,17 +7,29 @@
   "authority": "none",
   "evidence": {
     "source": "waves/wave-2026-12-10-w62-verification.json",
-    "sha256": "c3064fef778f746528c2360555c7ce98e775be0b16659c6b027a822b57f70fe0"
+    "sha256": "f437f5c4857ebf334d7f4b490cb644ab52023bb2c159a72f8c79a2d303144351"
   },
   "friction": {
-    "status": "unavailable",
+    "status": "measured",
     "evidence": {
       "source": "waves/wave-2026-12-10-w62-friction.json",
-      "sha256": "38904f92ff5fb87317ed5ae8b4fc6f9706dad2a3c773db0ff821f26e1f0edcf6"
+      "sha256": "3daa8f0033b94b8de9d07c1a7f02e17855e56cae10dff9311b5abb8fe19f9e59"
     },
-    "reason": "incomplete_or_invalid",
-    "receipt_retries": null,
-    "counts": null
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
   },
   "candidates": [],
   "provisional_hints": [],
