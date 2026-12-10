@@ -8,9 +8,9 @@ github_issue: 489
 prs: [491]
 lane: now
 status: in-progress
-stage: pr-checks
-next_action: Waiting for PR #491 hosted CI and Aikido checks to settle before merge
-worktree_head: 25ce63719126c123156ca2a35ba55af44c648aa2
+stage: awaiting-archive
+next_action: Merged in PR #491 at f5704542; awaiting batched Wave 57 archive after #490 merges
+worktree_head: f57045426825673330228e6b5a93cf2d3c341a52
 track: loop-improvement
 priority: 95
 depends_on: none
