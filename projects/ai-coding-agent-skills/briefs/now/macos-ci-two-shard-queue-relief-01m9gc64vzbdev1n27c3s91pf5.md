@@ -8,9 +8,9 @@ github_issue: 522
 prs: [524]
 lane: now
 status: active
-stage: pr-checks
-next_action: "Monitoring PR #524 hosted CI checks (11-job 2-shard macOS matrix)"
-worktree_head: 8238cc57eb2a8f4b2a450d523fda0ff8d0358e5c
+stage: merged
+next_action: "PR #524 merged at 05e8991; awaiting PR #525 merge for batched Wave 64 archive PR"
+worktree_head: 05e89910b48a86e83443a056608730d55951c2df
 track: loop-improvement
 priority: 95
 depends_on: none
