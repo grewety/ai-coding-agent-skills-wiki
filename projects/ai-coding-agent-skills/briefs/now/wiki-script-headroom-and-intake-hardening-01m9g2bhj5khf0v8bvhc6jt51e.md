@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-script-headroom-and-intake-hardening
 change_id: wiki-script-headroom-and-intake-hardening-01m9g2bhj5khf0v8bvhc6jt51e
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 515
+lane: now
+status: in-progress
+stage: implementing
 track: loop-improvement
 priority: 96
 depends_on: none
+worktree_head: 0863f483
+next_action: Driver executing Wave 62 deliverables and verification gates
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs
 scope_specs: none
 updated: 2026-12-10
