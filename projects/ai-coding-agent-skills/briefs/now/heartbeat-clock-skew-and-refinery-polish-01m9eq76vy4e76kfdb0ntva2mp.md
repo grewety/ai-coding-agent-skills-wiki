@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: heartbeat-clock-skew-and-refinery-polish
 change_id: heartbeat-clock-skew-and-refinery-polish-01m9eq76vy4e76kfdb0ntva2mp
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 485
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 9db13675b6eb571cc5944111b0488757917a58ab
+next_action: Wave 56 Driver implementing heartbeat clock-skew parity, Refinery guards, and decision-gate scope polish
 track: loop-improvement
 priority: 60
 depends_on: none

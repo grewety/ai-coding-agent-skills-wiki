@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-shard-recalibration-w55-windows-macos
 change_id: ci-shard-recalibration-w55-windows-macos-01m9evgzh251ppz8y255p819ck
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 484
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 9db13675b6eb571cc5944111b0488757917a58ab
+next_action: Wave 56 Driver implementing shard recalibration from Waves 53-55 hosted timings
 track: loop-improvement
 priority: 85
 depends_on: none
