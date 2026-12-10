@@ -4,13 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: async-decision-gates-and-hermes-orchestrator-adapter
 change_id: async-decision-gates-and-hermes-orchestrator-adapter-01m9e49f0ya31y5pyx80fctn3t
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 481
+lane: now
+status: in-progress
+stage: implementing
 prs: []
-worktree_head: null
-next_action: Ready for Wave 55 dispatch (unblocked after Wave 54 PR #479/#480 shipped)
+worktree_head: 2d6980c2d5ed082b5719c699ad90fdc3ef11ccae
+next_action: Wave 55 Driver implementing Issue #481 in isolated worktree
 priority: 60
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/hermes-orchestrator.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/templates/decision-card.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
