@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w55",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w55-verification.json",
+    "sha256": "146f5053697be80ee2ffca586d91cc443c147f7ff8e4953aa1147b03cac83f66"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w55-friction.json",
+      "sha256": "16d58fb2844b8cbe2a4cc5080f80dd066adc05c943649bcd34430963c2665a2c"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01m9ekzv00sx7xr3twnprjg7zf",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-10-w55-friction.json",
+        "sha256": "16d58fb2844b8cbe2a4cc5080f80dd066adc05c943649bcd34430963c2665a2c"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 55 shipped Async Decision Gates and Hermes Orchestrator Adapter (Issue #481, PR #482 merged at 346831b1, Archive PR #483 merged at 9db13675, 4-profile install:local --update, Verify skills main run 48454353615 success in 39s) in ~71m wall time. Stage breakdown: startup, retired W54 pane cleanup (term_e1a1f189), Issue #481, worktree & claim 4m; Codex Driver R1 19m02s (1dfc7abc, 30 files, +789/-39, check-candidate 2.56s 0 warnings — 7m faster than W54); Claude Opus 5.5 R1 review 1m23s (changes-requested: 4 medium + 2 low); Codex Driver R2 remediation 9m24s (b591c49e, 8 files, +230/-79, check-candidate 2.67s); Claude Opus 5.5 R2 incremental review 1m10s (changes-requested: 1 medium + 3 low); Codex Driver R3 remediation 8m00s (15a45389, 5 files, +105/-41, check-candidate 2.68s); Claude Opus 5.5 R3 incremental review 53s (approve); PR #482 CI + Windows heartbeat flake fix (7c874228, +5/-1 lines, 29s Claude R4 delta approve) 19m total (final green run 48453230824: 13/13 green, Aikido 43s 0 threads, Ubuntu 4m22s, 4/4 macOS 3m17s-4m15s, 8/8 Windows 2m55s-5m24s); merge + archive-change.mjs 37s (b489599b, +14 lines); parallel Claude Opus 5.5 closure review 31s (approve, 0 findings) + Archive PR #483 CI 33s; merge + retire + 4-profile install:local --update 15s.",
+    "preventable_roundtrips": "Zero Aikido/SAST threads on first push (pure ESM shared record-io.mjs rule held across W53-W55). Two preventable roundtrips cost ~29m: (1) R1 -> R2 -> R3 review iterations (+19m) around Decision Card governance contracts (cancel binding check, canonical project key grammar parity with wave-train.mjs, async expiresAt TTL separate from 60s clockSkew, and eliminating divergent --records-root defaults between decision-gate-bridge CLI and claimWave); future security/bridge phase briefs should explicitly enumerate project-key grammar parity, explicit required --records-root on CLIs, and separate TTL vs clockSkew validators up front. (2) Pre-existing Wave 54 Windows CI flake at tests/delivery-operations.test.mjs:71 (offline idle heartbeat took 2355ms and 2255ms vs <2000ms under heavy Windows shard 4/8 load, costing +11m before fixing in 7c874228 per pitfalls Rule 6). Root cause of shard 4/8 contention: scripts/shard-weights.json still uses Wave 48 weights (delivery-operations.test.mjs 70.6s vs 200s actual), co-locating 3 heavy suites in shard 4/8 (5m24s vs 2m55s on shard 7/8).",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_f481d7fb); retired W54 predecessor (term_e1a1f189) closed cleanly on startup (ptyKilled: true). Used atomic phase-brief.md, remediation-r2.md, remediation-r3.md, supervisor-decision.json, and driver-handover.json; fast-wakeup orca terminal wait --for tui-idle caught R1, R2, and R3 completions in <1s; parallelized 7c874228 Claude R4 delta review (29s) with PR #482 CI and parallelized Archive PR #483 CI (33s) with Claude closure review (31s). Completed Wave 55 compaction-free at 462 KB / 282 transcript lines (compacted: false; session-rotation.mjs check returned rotate_recommended >= 250 lines), rotating cleanly at the wave boundary for Wave 56.",
+    "unexpected_footguns": "1) Wave 54's tests/delivery-operations.test.mjs:71 cold-subprocess <2000ms assertion flaked twice on windows-latest (4/8) (2355ms, 2255ms) because record-io.mjs spawns powershell.exe NTFS ACL checks plus git under 10-file parallel shard contention; fixed permanently in 7c874228 (5000ms Windows cold CLI budget + strict <2000ms POSIX CLI and cross-OS in-process check). 2) Stale Wave 48 shard weights in scripts/shard-weights.json caused windows-latest (4/8) to run 5m24s vs 2m55s on (7/8). 3) Claude Opus 5.5 R3/R4 noted 3 low non-blocking follow-ups: optional grant.decisionRecordsRoot enforcement for async-gate trains, optional changeId at claimWave boundary, and CHANGELOG note on privateRecordsRoot in claimWave (all folded into Wave 56 polish brief).",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 9db13675. openspec/specs/release-train-supervision/spec.md is 33,866 B (+748 B; 134 B below 34,000 B AGENTS.md cap, 4,384 B below 38,250 B warn); openspec/specs/delivery-wiki/spec.md unchanged at 35,356 B (644 B below 36,000 B AGENTS.md cap); decision-gate-bridge.mjs is 17,534 B; wave-train.mjs is 33,770 B (7,730 B below 41,500 B cap); release-train-supervisor is 23/50 files (SKILL.md exact 6,508 chars zero-net-byte, 0 warnings); wiki-delivery-sync stays at 37/50 files; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 55 (pre-authorized by Wave-Train mandate; R1 -> R2 -> R3 review remediation and Wave 54 Windows CI timing flake fix 7c874228 handled cleanly without operator interruption).",
+    "plan_overhaul_actions": "1) Minted high-priority Wave 56 speed brief in briefs/next/ (priority 85, track: loop-improvement): ci-shard-recalibration-w55-windows-macos-01m9evgzh251ppz8y255p819ck to recalibrate scripts/shard-weights.json from hosted Waves 53-55 spans (cutting Windows PR CI critical path from 5m24s to <=3m45s). 2) Promoted and updated heartbeat-clock-skew-and-refinery-polish-01m9eq76vy4e76kfdb0ntva2mp into briefs/next/ (priority 60, track: loop-improvement), folding Wave 55 R3/R4 low follow-ups (requirePinnedDecisionRoot, changeId claim-scope clarity, privateRecordsRoot CHANGELOG note) alongside W53/W54 clock-skew & refinery polish. 3) Verified both Wave 56 briefs are 100% file-disjoint via overlap-check and wave-plan (mode: parallel, 2 concurrent Drivers, 0 sharedCompanions, 0 readiness warnings). 4) No new pitfalls needed in runbooks/pitfalls.md (7/15 [external] rules clean, 0 shipped-fix links). 5) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 56 (waves_remaining: 6, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}
