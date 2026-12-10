@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: macos-ci-two-shard-queue-relief
 change_id: macos-ci-two-shard-queue-relief-01m9gc64vzbdev1n27c3s91pf5
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 522
+lane: now
+status: active
+stage: implementing
+next_action: "Driver A implementing 2-shard macOS CI matrix relief and spec/test sync (#522)"
+worktree_head: cddd9766d8d7c184a9680e47607f29e175611c26
 track: loop-improvement
 priority: 95
 depends_on: none

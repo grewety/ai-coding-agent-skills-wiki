@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: issue-intake-label-snapshot-and-admission-pin-hardening
 change_id: issue-intake-label-snapshot-and-admission-pin-hardening-01m9gc64y47dh82dd4qgjzdf24
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 523
+lane: now
+status: active
+stage: implementing
+next_action: "Driver B implementing issue-intake label snapshot and unpinned admission hardening (#523)"
+worktree_head: cddd9766d8d7c184a9680e47607f29e175611c26
 track: loop-improvement
 priority: 70
 depends_on: none
