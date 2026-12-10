@@ -5,9 +5,11 @@ project: ai-coding-agent-skills
 slug: record-io-sast-audit-and-containment-verification
 change_id: record-io-sast-audit-and-containment-verification-01m9fypbewed3cjj5xrqdpdg3x
 github_issue: 358
-lane: next
-status: ready
-stage: brief
+lane: now
+status: active
+stage: implementing
+next_action: "Driver B auditing record-io.mjs file-read sinks and expanding containment tests (#358)"
+worktree_head: 3bef0239b20f3dc292f8bdc31e3470f475257c69
 track: security
 priority: 80
 depends_on: none
