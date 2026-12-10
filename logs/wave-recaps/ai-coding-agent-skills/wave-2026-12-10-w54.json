@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w54",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w54-verification.json",
+    "sha256": "2abebab79a15fb90e9d8163d4bd48f1c54749376a455cf23ff6dbc89f121ef49"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w54-friction.json",
+      "sha256": "76a62af8f51d97c32ad7f5067790f3416678707767e8722886d8fa0d669b59aa"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 54 shipped Zero-Token Heartbeat Signal Harvesters and ROI Ledger (Issue #478, PR #479 merged at b1d91f8b, Archive PR #480 merged at 2d6980c2, 4-profile install:local --update, Verify skills main run 48443909266 success in 40s, Publish skills run 48443542193 success in 2m52s) in ~54m wall time (15m faster than Wave 53, zero CI outages or flakes). Stage breakdown: startup, retired W53 pane cleanup, issue #478, worktree & claim 4m; Codex Driver R1 26m05s (e1b7a266, 39 files, +1020/-80, check-candidate 2.55s with 0 warnings); Claude Opus 5.5 R1 review 1m59s (changes-requested: 2 medium pause-file & pending-governance gates + 4 low); Codex Driver R2 remediation 10m00s (bee6e15d, 9 files, +242/-43, check-candidate 2.97s 0 warnings); Claude Opus 5.5 R2 incremental review 44s (approve); PR #479 CI 4m26s first-try all-green (Ubuntu 4m17s, 8/8 Windows 2m28s-4m13s, 4/4 macOS 2m20s-3m25s, Aikido check code 43s with 0 threads, 13/13 green 0 flakes); merge + archive-change.mjs 38s (5592d2aa, +18 lines); parallel Claude Opus 5.5 closure review 38s (approve) + Archive PR #480 CI 43s; merge + retire + 4-profile install:local --update 16s.",
+    "preventable_roundtrips": "Zero Aikido/CI code-fix roundtrips (Wave 52/53 phase-brief rules for pure ESM shared record-io.mjs, explicit 36->37 file-count update without deleting references, and tight spec headroom yielded 0 Aikido threads, 0 deleted references, and 13/13 green CI on the first push). One R1 -> R2 review roundtrip (+10m44s) driven by: (1) --pause-file replacing rather than augmenting global $RECORDS_ROOT/wave-train.pause, (2) heartbeat reading but not enforcing pending governance stops (decision-card/halt) to block dispatch, (3) headroom ROI target = threshold - 1 scoring ~0.01 below the 0.1 default floor instead of targeting <85% of threshold, (4) strictClock dropping the 60s clockSkew tolerance in wiki-portfolio.mjs, (5) undocumented dirty-primary halt after --propose-later / --write, and (6) loosening AGENTS.md delivery-wiki cap to 38,250 instead of tightening to 36,000 B. Future phase briefs should explicitly require additive pause/governance checks and shared 60s clockSkew helpers across all private JSON readers.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_e1a1f189); retired W53 predecessor (term_8da477f4) closed cleanly on startup (ptyKilled: true). Used atomic phase-brief.md, remediation-r2.md, supervisor-decision.json, and driver-handover.json; fast-wakeup orca terminal wait --for tui-idle caught both R1 (39s after last poll) and R2 (34s after last poll) completions immediately; parallelized Archive PR #480 CI (43s) with Claude Opus 5.5 closure review (38s). Completed Wave 54 compaction-free at 385 KB / 229 transcript lines (compacted: false, below 250-line soft ceiling), rotating cleanly at the wave boundary for Wave 55.",
+    "unexpected_footguns": "1) wiki-check.mjs [cli-subcommand] rejected literal `node scripts/wiki.mjs heartbeat ...` inside the active now/ brief because the wiki checkout's scripts/wiki.mjs has not yet been upgraded to v1.15.0 (resolved by writing `wiki.mjs heartbeat` in planned brief prose; track wiki-scripts upgrade / planned-command handling). 2) Driver R1 hit a 31 ms overrun on the <2s idle heartbeat timing test on Windows before trimming redundant Git calls in wiki-runtime.mjs. 3) Claude Opus 5.5 R2 noted one low non-blocking follow-up: readObservationEvidence in wiki-heartbeat.mjs:65 should adopt the same 60s clockSkew tolerance as budget/circuit ledgers; archive closure review also noted minor bold/plain WHEN/THEN marker formatting consistency in delivery-wiki/spec.md.",
+    "headroom_pressure": "ZERO active headroomAlerts repo-wide on 2d6980c2. openspec/specs/delivery-wiki/spec.md is 35,356 B (+845 B; 2,894 B below 38,250 B warn and 9,644 B below 45,000 B cap; pinned <= 36,000 B in AGENTS.md); openspec/specs/release-train-supervision/spec.md is 33,118 B (+568 B; 5,132 B below 38,250 B warn; Wave 55 only modifies release-train-supervision so ample headroom remains); wiki-heartbeat.mjs is 19,603 B; wiki-portfolio.mjs is 22,691 B; wiki-wave-recap.mjs is 15,731 B; wiki.mjs is 41,262 B (8,238 B below 49,500 B warn); scaffold.mjs is 39,282 B (10,218 B below 49,500 B warn); wiki-delivery-sync is 37/50 files (9 below 46 warn); release-train-supervisor is 21/50 files (25 below 46 warn; SKILL.md is 6,508 chars with 0 warnings — keep W55 additions to release-train-supervisor/SKILL.md zero-net-byte and put new prose in references/hermes-orchestrator.md); runbooks/pitfalls.md stays minimal at 7/15 active rules (all [external], 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 54 (pre-authorized by Wave-Train mandate; R1 -> R2 remediation and wiki-check planned-subcommand fix handled cleanly without operator interruption).",
+    "plan_overhaul_actions": "1) Unblocked Wave 55: async-decision-gates-and-hermes-orchestrator-adapter-01m9e49f0ya31y5pyx80fctn3t (priority 60, sequential, depends_on now shipped) is now the sole eligible ready brief in briefs/next/. 2) Minted deferred low-priority polish brief in briefs/later/ (heartbeat-clock-skew-and-refinery-polish) to track the non-blocking R2 follow-ups (60s clockSkew parity in wiki-heartbeat.mjs readObservationEvidence, optional refinery abandon --force post-merge guard from W53, and delivery-wiki/spec.md marker formatting) rather than carrying them as prose. 3) Carry explicit Wave 55 phase-brief guidance: retain Windows Git usr/bin PATH hint, require pure ESM import of shared record-io.mjs (0 Aikido threads on first push in W53 & W54), note release-train-supervisor increases from 21 -> 23 files (adding references/hermes-orchestrator.md and scripts/decision-gate-bridge.mjs; update tests/well-known-skills.test.mjs & tests/release-notes.test.mjs counts without deleting existing files), keep release-train-supervisor/SKILL.md zero-net-byte (bump version only, put all Hermes/bridge prose in references/), require shared 60s clockSkew on any new private timestamp reads, and keep release-train-supervision/spec.md delta <= 900 B (5,132 B remaining before warn). 4) No new pitfalls needed in runbooks/pitfalls.md (7/15 [external] rules clean, 0 shipped-fix links). 5) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 55 (waves_remaining: 7, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}
