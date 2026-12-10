@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-win-shard-delivery-ops-operator-separation-and-w58-recalibration
 change_id: ci-win-shard-delivery-ops-operator-separation-and-w58-recalibration-01m9fc42f0tpj3zb7b95sfes4m
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 499
+lane: now
+status: active
+stage: implementing
+worktree_head: 852d367b38d2989aea5ebc0d25ed7a3d354f80b9
+next_action: Pre-fetch hosted shard timings and launch Driver A
 track: loop-improvement
 priority: 95
 depends_on: none

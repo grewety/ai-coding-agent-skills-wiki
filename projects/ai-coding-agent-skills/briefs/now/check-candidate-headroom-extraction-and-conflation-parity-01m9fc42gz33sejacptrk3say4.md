@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-headroom-extraction-and-conflation-parity
 change_id: check-candidate-headroom-extraction-and-conflation-parity-01m9fc42gz33sejacptrk3say4
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 500
+lane: now
+status: active
+stage: implementing
+worktree_head: 852d367b38d2989aea5ebc0d25ed7a3d354f80b9
+next_action: Launch Driver B for spec-semantic-lint extraction and conflation parity
 track: loop-improvement
 priority: 85
 depends_on: none
