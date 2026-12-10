@@ -5,14 +5,15 @@ project: ai-coding-agent-skills
 slug: macos-ci-single-job-zero-starvation
 change_id: macos-ci-single-job-zero-starvation-01m9gy4nnjwjnwd5ytw6a6dkwd
 github_issue: 527
+prs: [529]
 lane: now
 status: active
-stage: implementing
+stage: pr-checks
 track: loop-improvement
 priority: 95
 depends_on: none
-worktree_head: 892ecb67c22109e9f5509b1e7988199d79a16530
-next_action: Driver A implementing #527 in linked worktree
+worktree_head: b98346bbd5fbc04607b420b8d859f04fbfdd9873
+next_action: Monitoring PR #529 hosted CI (10-job native matrix)
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
