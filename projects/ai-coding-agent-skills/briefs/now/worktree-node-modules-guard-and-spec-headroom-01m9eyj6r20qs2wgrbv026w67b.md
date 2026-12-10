@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-node-modules-guard-and-spec-headroom
 change_id: worktree-node-modules-guard-and-spec-headroom-01m9eyj6r20qs2wgrbv026w67b
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 490
+lane: now
+status: in-progress
+stage: implementing
+next_action: Driver B implementing worktree-lifecycle node_modules guards and spec headroom deltas
+worktree_head: 10fd088cacf62bee51951cc03e18df0945322154
 track: loop-improvement
 priority: 80
 depends_on: none
