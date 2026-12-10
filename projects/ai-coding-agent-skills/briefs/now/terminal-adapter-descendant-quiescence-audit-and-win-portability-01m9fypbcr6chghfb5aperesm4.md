@@ -5,9 +5,12 @@ project: ai-coding-agent-skills
 slug: terminal-adapter-descendant-quiescence-audit-and-win-portability
 change_id: terminal-adapter-descendant-quiescence-audit-and-win-portability-01m9fypbcr6chghfb5aperesm4
 github_issue: 355
-lane: next
-status: ready
-stage: brief
+lane: now
+status: active
+stage: implementing
+prs: []
+worktree_head: 7c8270b12574d72a186b1dcb48cfaa61eed1dfdb
+next_action: Driver auditing terminal-adapters descendant quiescence and adding #355 regression tests
 track: security
 priority: 82
 depends_on: none

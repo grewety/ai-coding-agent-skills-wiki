@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: comprehensive-beginner-and-autonomous-workflow-guide
 change_id: comprehensive-beginner-and-autonomous-workflow-guide-01m9fypb8q753t7e3yke35tsfr
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 509
+lane: now
+status: active
+stage: implementing
+prs: []
+worktree_head: 7c8270b12574d72a186b1dcb48cfaa61eed1dfdb
+next_action: Driver authoring OpenSpec artifacts and comprehensive beginner + autonomous Orca/Herdr guides
 track: feature
 priority: 98
 depends_on: none
@@ -33,7 +36,7 @@ Give a completely new ("zero-context / clueless") user a clear, self-contained, 
      - **Mode A (Native `orca orchestration`):** Implicit runs, `worker-start`, short `<= 500`-char pointer `--spec` to off-git `phase-brief.md`, push mailbox wakeups (`question`, `worker_done`, `escalation`), `orchestration send` / `reply` / `worker-stop`.
      - **Mode B (`orca-cli` Terminal Host):** `terminal send --wait-submit`, `terminal wait --for tui-idle --timeout-ms`, `terminal read --screen`.
      - **Foreground Visible YOLO Supervisor Rotation:** `orca terminal create/split` + `set-pane-title` + `switch` + automatic stale Supervisor pane cleanup (`closeOldPanes: true`, keeping active Driver panes and operator shells untouched) and universal verified YOLO flags (`agy --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`, `claude --dangerously-skip-permissions`, `grok --always-approve`).
-     - **Dormant Heartbeat Scheduling:** Wiring `node scripts/wiki.mjs heartbeat` with `Orca AutomationService --precheck`.
+     - **Dormant Heartbeat Scheduling:** Wiring the `wiki.mjs` `heartbeat` subcommand with `Orca AutomationService --precheck`.
    - **Autonomous `herdr.dev` Integration (POSIX & Windows Herdr Core):**
      - POSIX `herdr 0.9.5+` (`herdr agent get`, `herdr agent wait --timeout` fast wakeup + Supervisor timeout floor, `herdr pane`, `herdr tab close`).
      - Native Windows Herdr Core (`hc.exe 0.1.23`, `hc server status`, `hc ls`, `hc wait`, `hc send`, `hc kill`, `hc rm`, `codex --no-daemon`, and the Windows `--add-dir` NTFS ACL rule).

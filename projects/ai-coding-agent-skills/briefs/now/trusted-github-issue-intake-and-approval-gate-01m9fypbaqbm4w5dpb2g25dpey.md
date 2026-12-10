@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: trusted-github-issue-intake-and-approval-gate
 change_id: trusted-github-issue-intake-and-approval-gate-01m9fypbaqbm4w5dpb2g25dpey
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 510
+lane: now
+status: active
+stage: implementing
+prs: []
+worktree_head: 7c8270b12574d72a186b1dcb48cfaa61eed1dfdb
+next_action: Driver implementing ADR 006 trusted GitHub issue intake, approval gate, and tests
 track: feature
 priority: 95
 depends_on: none
@@ -22,8 +25,8 @@ updated: 2026-12-10
 
 Implement ADR 006 (**Trusted GitHub Issue Intake & Maintainer Approval Gate**) in `skills/delivery-operations/wiki-delivery-sync` so public repositories can safely ingest open GitHub issues into operational-wiki briefs without indirect prompt-injection, post-approval edit TOCTOU, or under-specified scanner floods:
 
-1. **Add `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs` and wire `node scripts/wiki.mjs issue-intake`:**
-   - CLI interface: `node scripts/wiki.mjs issue-intake --project <name> [--online] [--input <json-file>] [--write] [--max-proposals <n>] [--json] [--root <dir>]` (offline-first by default; `--input <file>` loads deterministic issue snapshots for offline testing/replay; `--online` queries GitHub read-only via `gh api` for open issues, labels/events, and comments).
+1. **Add `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs` and wire the `wiki.mjs` `issue-intake` subcommand:**
+   - CLI interface: `issue-intake --project <name> [--online] [--input <json-file>] [--write] [--max-proposals <n>] [--json] [--root <dir>]` via `wiki.mjs` (offline-first by default; `--input <file>` loads deterministic issue snapshots for offline testing/replay; `--online` queries GitHub read-only via `gh api` for open issues, labels/events, and comments).
    - **Trusted Approvers Parsing (`PROJECT.md` `trusted_approvers`):** Parse comma/list entries in `<login>:<numeric_user_id>` format (e.g., `forgegod:574518`). Fail closed if `trusted_approvers` is malformed or uses non-numeric IDs.
    - **Deterministic Prompt-Injection Sanitization:** Strip HTML comments (`<!-- ... -->`), zero-width/bidi Unicode control characters (`\u200B-\u200F`, `\u202A-\u202E`, `\u2060-\u206F`, `\uFEFF`), and untrusted YAML frontmatter delimiters from raw issue titles/bodies before computing display excerpts or writing sanitized brief skeletons. Never allow raw issue text to set `Hard Invariants`, `scope_paths`, or budget caps.
    - **Dual Maintainer Approval Verification + Body-Hash Pinning (`source_issue_sha256`):**
