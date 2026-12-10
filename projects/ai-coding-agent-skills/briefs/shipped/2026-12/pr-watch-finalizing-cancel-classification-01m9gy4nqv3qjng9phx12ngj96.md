@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: pr-watch-finalizing-cancel-classification
 change_id: pr-watch-finalizing-cancel-classification-01m9gy4nqv3qjng9phx12ngj96
 github_issue: 528
-prs: [530]
-lane: now
-status: active
+prs: "530, 531"
+lane: shipped
+status: shipped
 stage: pr-checks
 track: loop-improvement
 priority: 80
@@ -17,6 +17,10 @@ next_action: Monitoring PR #530 hosted CI (10-job native matrix)
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, tests/pr-watch-snapshot.test.mjs
 scope_specs: pr-watch-snapshot
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 86eb0567
+receipt_sha256: none
+summary: "Eliminated pr-watch-snapshot.mjs stale-rollup RUNNING blind spot on settled runner-outage runs while preserving REAL_CI_FAILURE -> AIKIDO_THREAD -> RUNNING precedence, added cancelled zero-step verify exemption and activeChecks field, restored 3-call CLEAN fast path, updated pr-watch-snapshot spec, and bumped release-train-supervisor 1.14.3 / delivery-operations 1.23.4 (Issue #528, PR #530 at f3aaa2d6, Archive PR #531 at 86eb0567)."
 ---
 
 # Change Brief: Fix PR Watch Finalizing-Cancel Runner Outage Classification

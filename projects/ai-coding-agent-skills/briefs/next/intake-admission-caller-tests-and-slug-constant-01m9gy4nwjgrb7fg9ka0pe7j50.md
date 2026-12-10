@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: intake-admission-caller-tests-and-slug-constant
 change_id: intake-admission-caller-tests-and-slug-constant-01m9gy4nwjgrb7fg9ka0pe7j50
 github_issue: null
-lane: later
+lane: next
 status: ready
 stage: brief
 track: loop-improvement

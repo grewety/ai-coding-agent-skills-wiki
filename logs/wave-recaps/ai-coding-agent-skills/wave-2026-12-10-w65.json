@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w65",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w65-verification.json",
+    "sha256": "94e2ad0aa663f5610f101cabad29528dcd2a721e64ec9b28a95d33175938065f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w65-friction.json",
+      "sha256": "0b11d7270349b8b4b72b71631284f332e33ee562150e74602408c5bb085bd2a8"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 65 shipped 2 parallel changes — macos-ci-single-job-zero-starvation (#527, PR #529 at 610e3168) and pr-watch-finalizing-cancel-classification (#528, PR #530 at f3aaa2d6) plus batched Archive PR #531 (86eb0567, 27s PR CI / 38s main push CI) — in ~70m total wall-clock (down from ~108m in Wave 64 and ~174m in Wave 63, a 35% speedup over W64 and 60% over W63). Consolidating hosted macos-latest from 2 shards to 1 unsharded job eliminated 100% of PR runner-acquisition starvation: both PR #529 (Verify skills macos-latest 13m53s) and PR #530 (14m52s, even while GitHub reported macOS arm64 capacity constraints) cleared 10/10 native jobs on Attempt 1 with ZERO starvation reruns. Parallel Codex gpt-6.2-sol Drivers finished initial passes in 5m39s (#527) and 10m33s (#528); #528 took two Driver remediation passes (7m33s + 8m38s) plus a 37s Supervisor 3-line precedence fix; Claude Opus 5.5 reviews completed in 66s (#527 R1 approve), 71s+74s+63s+35s (#528 R1-R4), and 34s (archive). Holding PR #529's failed main-push macOS rerun while PR #530 was queued prevented self-inflicted macOS runner contention.",
+    "preventable_roundtrips": "Zero CI test failures across PR #529, PR #530, and Archive PR #531. #527 passed Claude Opus 5.5 R1 on the first pass (0 high/medium findings) because Wave 64's spec-contradiction lesson was pre-baked into #527's phase-brief.md. #528 needed 4 review rounds because Driver B initially bypassed RUNNING while workflow runs were still IN_PROGRESS (conflicting with GitHub's rerun API and pr-watch-snapshot/spec.md), then in R2 accidentally moved the active-run RUNNING return above REAL_CI_FAILURE and AIKIDO_THREAD; catching these locally via Claude Opus 5.5 prevented shipping a real precedence regression, and rebasing #528 onto 610e3168 before R3 avoided an extra post-rebase review round. Including explicit state-machine precedence invariants and checking existing openspec/specs/<capability>/spec.md before authoring phase-brief.md eliminates multi-round spec-alignment churn.",
+    "token_efficiency": "Fresh 0%-context Wave 65 Supervisor session closed retired predecessor W64 pane (term_27cbfbef-9a45-4da9-b7ec-1574a2743b28) cleanly on startup, kept all waits strictly reactive (3-6m floors), and fixed the 3-line #528 precedence swap directly in 37s rather than spending another 8-minute Codex Driver pass. Codex Drivers used 100.0k tokens (#527) and 108.6k + 89.0k + 109.7k tokens (#528 R1-R3); Claude Opus 5.5 reviews stayed crisp at 34s-74s each. Proactive wave-boundary rotation into a fresh 0%-context visible Orca YOLO Supervisor pane is scheduled for Wave 66 (waves_remaining: 1).",
+    "unexpected_footguns": "1) GitHub Actions emitted a capacity warning on macOS arm64 runners during PR #529's post-merge main push (48661971000 timed out at 15m01s), while both PR #529 and PR #530 single-job macOS runs succeeded with 0 reruns; avoiding concurrent main-push reruns while a PR is queued prevented starvation. 2) runnerFixture in tests/pr-watch-snapshot.test.mjs takes workflow: (not runs:), so passing runs: silently kept workflow completed/failure (captured in follow-up brief). 3) #528 originally carried scope_specs: none even though openspec/specs/pr-watch-snapshot/spec.md existed; adding a disjoint pr-watch-snapshot delta spec resolved spec drift cleanly without overlapping #527's native-test-scheduling.",
+    "headroom_pressure": "Zero headroom alerts across all 9 skill packages, scripts, specs, and pitfalls. Promoted openspec/specs/native-test-scheduling/spec.md sits at 35,038 B and openspec/specs/pr-watch-snapshot/spec.md at 7,119 B; pr-watch-snapshot.mjs is 20,801 B (well under cap); script_static_scope and script_sast_sinks passed cleanly; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero operator interruptions or Decision Cards across the entire Wave 65 lifecycle (startup cleanup -> brief claim -> parallel Drivers -> independent reviews -> serialized merges -> batched archive -> local profile sync -> retrospective).",
+    "plan_overhaul_actions": "1) Shipped macos-ci-single-job-zero-starvation (#527, PR #529) and pr-watch-finalizing-cancel-classification (#528, PR #530) via batched Archive PR #531 (86eb0567), synced all 4 local skill profiles (release-train-supervisor 1.14.3, delivery-operations 1.23.4), and retired all 3 worktrees. 2) Promoted file-disjoint intake-admission-caller-tests-and-slug-constant-01m9gy4nwjgrb7fg9ka0pe7j50 (priority 65) from later -> next so Wave 66 runs at full 2-Driver parallel capacity alongside script-static-scope-typeof-guard-01m9gy4nsvszd5dw4z9rg73a5k (priority 70). 3) Minted later follow-up brief macos-timings-ci-spec-parity-and-active-run-fixture-01m9h331q13jcn49cangthx3xq (priority 60) capturing Wave 65 low-severity Claude Opus 5.5 review notes (TEST_SHARD_TIMINGS=1 on unsharded macOS, ci-supply-chain ten-job spec parity, native-test-scheduling replay titles, and workflow: run in tests/pr-watch-snapshot.test.mjs). 4) runbooks/pitfalls.md stays minimal at 7/15 [external] rules."
+  }
+}

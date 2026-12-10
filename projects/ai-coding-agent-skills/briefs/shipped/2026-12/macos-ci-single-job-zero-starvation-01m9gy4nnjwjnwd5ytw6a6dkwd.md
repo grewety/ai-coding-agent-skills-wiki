@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: macos-ci-single-job-zero-starvation
 change_id: macos-ci-single-job-zero-starvation-01m9gy4nnjwjnwd5ytw6a6dkwd
 github_issue: 527
-prs: [529]
-lane: now
-status: active
+prs: "529, 531"
+lane: shipped
+status: shipped
 stage: merged
 track: loop-improvement
 priority: 95
@@ -17,6 +17,10 @@ next_action: PR #529 merged at 610e3168 (13m53s macOS, 0 starvation); awaiting #
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 86eb0567
+receipt_sha256: none
+summary: "Consolidated hosted macos-latest CI to 1 unsharded job (10-job native matrix: 1 Ubuntu + 1 macOS + 8 Windows), cutting PR macOS CI to 13m53s-14m52s with zero runner-acquisition starvation across both Wave 65 PRs, synchronized matrix_parity, docs, tests, and native-test-scheduling spec (Issue #527, PR #529 at 610e3168, Archive PR #531 at 86eb0567)."
 ---
 
 # Change Brief: Consolidate Hosted macOS CI to 1 Job to Eliminate Runner Starvation
