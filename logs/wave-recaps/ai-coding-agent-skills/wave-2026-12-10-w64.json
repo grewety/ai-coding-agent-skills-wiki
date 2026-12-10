@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w64",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w64-verification.json",
+    "sha256": "bb591cbccd069f9d014e2e56bc3a398074e827c801afe5a7e9f4a3e812fe1b52"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w64-friction.json",
+      "sha256": "e716b23eca7b901ebee029bd0b194485cbed03820a5292e81e7792659527e614"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 64 shipped 2 parallel changes — macos-ci-two-shard-queue-relief (#522, PR #524 at 05e8991) and issue-intake-label-snapshot-and-admission-pin-hardening (#523, PR #525 at 4e19567) plus batched Archive PR #526 (892ecb6, 36s CI) — in ~108m total wall-clock (down from 174m in Wave 63). Parallel Codex gpt-6.2-sol Drivers finished in 3m58s (#522) and 11m35s (#523); Claude Opus 5.5 reviews ran in 56s+47s (#522), 37s+45s (#523), and 35s (archive); local post-rebase gates ran in 6m42s. ~75% of wall-clock (~81m) was STILL hosted macos-latest 2nd-runner acquisition starvation: reducing 4 -> 2 shards cut reruns from 3 down to 1 on PR #524 (macos-latest 2/2 ran 8m05s, 1/2 starved 15m01s then ran 6m54s; post-merge main completed in 14m21s with 0 reruns) and 2 on PR #525 (macos-latest 2/2 ran 3m22s, 1/2 starved 15m00s twice while competing with PR #524 main push then ran 6m50s). Because GitHub's public macos-latest pool reliably grants 1 runner immediately while a 2nd concurrent job starves, consolidating macos-latest to 1 unsharded job (~8-9m total, zero 2nd-runner contention) is minted as Wave 65's priority-95 critical-path speed win.",
+    "preventable_roundtrips": "Zero CI test failures across PR #524, PR #525, and Archive PR #526. Independent Claude Opus 5.5 R1 caught a genuine self-contradiction in #522's openspec/specs/native-test-scheduling/spec.md delta (unmodified Wave 39/40/41/42/43 four-shard macOS hotspot scenarios conflicted with the new two-shard CI layout), fixed locally in 8238cc5 before PR push and approved in R2 (47s). Pre-populating exact synchronized version-companion file lists in #523's phase-brief.md let Driver B pass all 5 local gates and rebase onto PR #524 with zero conflicts.",
+    "token_efficiency": "Fresh 0%-context Wave 64 Supervisor session closed predecessor W63 pane (term_87df459b-5cdc-43f6-a27b-e0fb78f7a109) cleanly on startup and kept all waits reactive with zero tight polling loops. Drivers spent 69.6k tokens (#522) and 101.4k tokens (#523) in single clean passes; Claude Opus 5.5 reviews completed cleanly in 35s-56s each. Proactive wave-boundary rotation into a fresh 0%-context visible Orca YOLO Supervisor pane is scheduled for Wave 65 (waves_remaining: 2).",
+    "unexpected_footguns": "1) Rebased #523 cannot pass --prior-head <pre-rebase-sha> to scripts/run-readonly-review.mjs because the pre-rebase SHA is no longer an ancestor of the rebased HEAD; fresh post-rebase review without --prior-head succeeded cleanly in 45s. 2) wiki-check.mjs requires inline frontmatter arrays (prs: [524]) rather than multi-line YAML lists. 3) Post-merge main push CI for PR #524 ran concurrently with PR #525's initial macOS shards, amplifying 2-shard macOS runner competition.",
+    "headroom_pressure": "Zero headroom alerts across all 9 skill packages, scripts, specs, and pitfalls. Projected openspec/specs/native-test-scheduling/spec.md promoted cleanly at 34,991 B; wiki-delivery-sync stays at 38 files with wiki-issue-intake.mjs ~19.5 KB (well under 38.5 KB cap); script_static_scope verified all 106 packaged skill scripts in 252-370ms; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero operator interruptions or Decision Cards across the entire Wave 64 lifecycle (brief claim -> parallel Drivers -> independent reviews -> serialized Refinery merges -> batched archive -> local profile sync -> retrospective).",
+    "plan_overhaul_actions": "1) Shipped macos-ci-two-shard-queue-relief (#522, PR #524) and issue-intake-label-snapshot-and-admission-pin-hardening (#523, PR #525) via batched Archive PR #526 (892ecb6), synced all 4 local skill profiles (wiki-delivery-sync 1.16.3, delivery-operations 1.23.3), and retired all 3 worktrees. 2) Minted Wave 65 priority-95 speed brief macos-ci-single-job-zero-starvation-01m9gy4nnjwjnwd5ytw6a6dkwd (1 ubuntu + 1 macOS + 8 Windows = 10 jobs) to eliminate remaining 2nd-macOS-runner acquisition starvation. 3) Pre-split superseded pr-watch-finalizing-cancel-and-typeof-scope-guard-01m9gqqzpbqsby0ha7q726jp5v (deleted via git rm) into file-disjoint pr-watch-finalizing-cancel-classification-01m9gy4nqv3qjng9phx12ngj96 (priority 80, Wave 65 Driver B) and script-static-scope-typeof-guard-01m9gy4nsvszd5dw4z9rg73a5k (priority 70, Wave 66 Driver A). 4) Minted intake-admission-caller-tests-and-slug-constant-01m9gy4nwjgrb7fg9ka0pe7j50 (priority 65, Wave 66 Driver B) to close Wave 64 PR #525 low-severity review notes. 5) runbooks/pitfalls.md stays minimal at 7/15 [external] rules."
+  }
+}

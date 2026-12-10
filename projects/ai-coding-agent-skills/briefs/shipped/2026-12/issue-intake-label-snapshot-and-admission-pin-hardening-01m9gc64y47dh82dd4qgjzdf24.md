@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: issue-intake-label-snapshot-and-admission-pin-hardening
 change_id: issue-intake-label-snapshot-and-admission-pin-hardening-01m9gc64y47dh82dd4qgjzdf24
 github_issue: 523
-prs: [525]
-lane: now
-status: active
+prs: "525, 526"
+lane: shipped
+status: shipped
 stage: pr-checks
 next_action: "Monitoring PR #525 hosted CI checks (11-job 2-shard macOS matrix)"
 worktree_head: 7c3a5dd0371c459c7c40569bfec0a62fb46bddd7
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, tests/wiki-issue-intake.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 4e195678656a72610c03e3088708a1231aaf309b
+receipt_sha256: none
+summary: "Hardened wiki-issue-intake GraphQL label snapshot comparison and unpinned github-issue admission checks; bumped wiki-delivery-sync 1.16.3 and delivery-operations 1.23.3 (PR #525, archived PR #526)."
 ---
 
 # Change Brief: Harden Issue-Intake Label Snapshot Consistency and Unpinned Admission Checks

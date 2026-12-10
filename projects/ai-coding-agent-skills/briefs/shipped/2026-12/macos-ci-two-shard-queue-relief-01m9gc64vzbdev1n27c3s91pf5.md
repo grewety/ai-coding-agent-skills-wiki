@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: macos-ci-two-shard-queue-relief
 change_id: macos-ci-two-shard-queue-relief-01m9gc64vzbdev1n27c3s91pf5
 github_issue: 522
-prs: [524]
-lane: now
-status: active
+prs: "524, 526"
+lane: shipped
+status: shipped
 stage: merged
 next_action: "PR #524 merged at 05e8991; awaiting PR #525 merge for batched Wave 64 archive PR"
 worktree_head: 05e89910b48a86e83443a056608730d55951c2df
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/workflow-hardening.test.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 05e89910b48a86e83443a056608730d55951c2df
+receipt_sha256: none
+summary: "Reduced hosted macOS CI shards from 4 to 2 (11-job native matrix), synchronized check-candidate/tests/docs and native-test-scheduling spec (PR #524, archived PR #526)."
 ---
 
 # Change Brief: Reduce Hosted macOS CI Shards from 4 to 2 to Eliminate Queue Starvation
