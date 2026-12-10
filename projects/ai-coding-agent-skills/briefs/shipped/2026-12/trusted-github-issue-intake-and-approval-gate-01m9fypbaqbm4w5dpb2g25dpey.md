@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: trusted-github-issue-intake-and-approval-gate
 change_id: trusted-github-issue-intake-and-approval-gate-01m9fypbaqbm4w5dpb2g25dpey
 github_issue: 510
-lane: now
-status: active
-stage: implementing
-prs: []
-worktree_head: 7c8270b12574d72a186b1dcb48cfaa61eed1dfdb
-next_action: Driver implementing ADR 006 trusted GitHub issue intake, approval gate, and tests
+lane: shipped
+status: shipped
+stage: merged
+prs: "513, 514"
+worktree_head: eabc290dcd8cad84e07a75900edc1bef8a07573b
+next_action: PR #513 merged at eabc290d; publishing Wave 61 batched OpenSpec archive PR
 track: feature
 priority: 95
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, docs/delivery-operations.md, tests/wiki-issue-intake.test.mjs, tests/well-known-skills.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: delivery-wiki
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 0863f4831ffaa3125db3e96c7f9f7164f03194d3
+receipt_sha256: none
+summary: "Implemented ADR 006 two-stage fail-closed Trusted GitHub Issue Intake & Maintainer Approval Gate (wiki-issue-intake.mjs, wiki.mjs issue-intake, trusted_approvers & source_issue_sha256 schema validation, prompt-injection sanitization, dual wave:approved / /wave-approve verification, needs-details quarantine, wiki-delivery-sync 1.16.0 / delivery-operations 1.23.0, tests/wiki-issue-intake.mjs, and delivery-wiki spec update; Issue #510, PR #513 at eabc290d, Archive PR #514 at 0863f483)."
 ---
 
 # Change Brief: Trusted GitHub Issue Intake and Maintainer Approval Gate
@@ -45,7 +49,7 @@ Implement ADR 006 (**Trusted GitHub Issue Intake & Maintainer Approval Gate**) i
 2. **Validate `trusted_approvers` and `source_issue_sha256` in `wiki-check.mjs` and document `issue-intake` in `wiki-help.mjs` & `docs/delivery-operations.md`:**
    - Validate `PROJECT.md` `trusted_approvers` syntax (`<login>:<positive-int-id>`) and optional brief frontmatter `source_issue_sha256` (64-char lowercase hex) in `wiki-check.mjs`.
    - Keep `wiki-delivery-sync` well under its 50-file cap (`37 -> 38/50`) and update `tests/well-known-skills.test.mjs` for the new `wiki-issue-intake.mjs` file entry.
-3. **Add comprehensive unit tests (`tests/wiki-issue-intake.test.mjs`) and concise `delivery-wiki` delta spec:**
+3. **Add comprehensive unit tests (`tests/wiki-issue-intake.mjs`, imported by `tests/delivery-operations-briefs.test.mjs` to preserve the calibrated 75-file `tests/*.test.mjs` CI shard inventory) and concise `delivery-wiki` delta spec:**
    - Test: untrusted author quarantine (`later/triage`), trusted numeric-ID + `author_association` check (rejecting forged login with wrong ID or `NONE` association), `wave:approved` label approval, `/wave-approve` comment approval, post-approval body-edit tamper failure (`approval-stale-body-changed`), `/hold` & `wave:hold` pause, `needs-details` quarantine for generic scanner issues, HTML-comment & bidi/zero-width Unicode sanitization, external-close detection, `--max-proposals` cap, and `wiki-check` schema validation.
    - Author concise delta spec under `openspec/changes/trusted-github-issue-intake-and-approval-gate-01m9fypbaqbm4w5dpb2g25dpey/specs/delivery-wiki/spec.md` (keeping projected `openspec/specs/delivery-wiki/spec.md` well under `38,250 B`, currently `31,525 B`).
 
@@ -53,14 +57,14 @@ Implement ADR 006 (**Trusted GitHub Issue Intake & Maintainer Approval Gate**) i
 
 1. Add `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs` and wire it into `wiki.mjs`, `wiki-check.mjs`, `wiki-help.mjs`, and `lib.mjs`.
 2. Document `issue-intake` and `trusted_approvers` in `docs/delivery-operations.md` and update `tests/well-known-skills.test.mjs`.
-3. Add `tests/wiki-issue-intake.test.mjs` and OpenSpec artifacts (`specs/delivery-wiki/spec.md`).
+3. Add `tests/wiki-issue-intake.mjs` (imported by `tests/delivery-operations-briefs.test.mjs`), synchronize `AGENTS.md` mechanical version/inventory companions (`wiki-delivery-sync 1.16.0` / `delivery-operations 1.23.0`), and author OpenSpec artifacts (`specs/delivery-wiki/spec.md`).
 
 ## Hard Invariants
 
 - **Fail closed by default:** No external issue text may ever promote directly to `briefs/next/` without verified pinned numeric `user.id` + `author_association` (`OWNER|MEMBER|COLLABORATOR`) + unmutated `source_issue_sha256`.
 - **Zero dynamic `fs` SAST sinks:** Use `record-io.mjs` / contained path helpers (`assertContainedPath`) and clean `execFileSync("gh", [...])` argument arrays (no shell interpolation, no raw path traversal).
 - **Script & spec headroom:** Keep `wiki-issue-intake.mjs` concise (`< 20 KB`), keep `wiki.mjs` / `wiki-check.mjs` well below the `49,500 B` warning cap, keep `wiki-delivery-sync` at `38/50` files, and keep projected `openspec/specs/delivery-wiki/spec.md` well under `38,250 B`.
-- **Disjoint Wave 61 scope:** Do NOT touch `docs/getting-started.md`, `docs/autonomous-workflow-guide.md`, `README.md`, `tests/documentation.test.mjs`, `skills/autonomous-ai-agents/**`, or `skills/delivery-operations/release-train-supervisor/**`.
+- **Ordered Wave 61 scope:** Do NOT touch `docs/getting-started.md`, `docs/autonomous-workflow-guide.md`, `skills/autonomous-ai-agents/**`, `skills/delivery-operations/release-train-supervisor/**`, `scripts/shard-weights.json`, or `tests/test-shard.test.mjs`. Mechanical version/inventory companions (`README.md`, `AGENTS.md`, `CHANGELOG.md`, `.claude-plugin/marketplace.json`, `packages/delivery-wiki-cli/package.json`, `docs/claude-installation.md`, `docs/openspec-workflow.md`, `tests/documentation.test.mjs`, etc.) are updated per `AGENTS.md` `openspec-mechanical-companions` and rebased cleanly after sibling Wave 61 PRs (#511, #512) merge.
 
 ## Non-Goals
 
@@ -69,4 +73,4 @@ Implement ADR 006 (**Trusted GitHub Issue Intake & Maintainer Approval Gate**) i
 
 ## Done Looks Like
 
-- `node --test tests/wiki-issue-intake.test.mjs tests/well-known-skills.test.mjs tests/delivery-operations-briefs.test.mjs`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`, `npm run build`, and `node scripts/check-candidate.mjs` pass with zero warnings, zero SAST sink issues, and zero headroom alerts.
+- `node --test tests/wiki-issue-intake.mjs tests/well-known-skills.test.mjs tests/claude-packaging.test.mjs tests/wiki-bootstrap-installers.test.mjs tests/release-notes.test.mjs tests/documentation.test.mjs tests/test-shard.test.mjs tests/delivery-operations-briefs.test.mjs`, `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`, `npm run build`, and `node scripts/check-candidate.mjs` pass with zero warnings, zero SAST sink issues, and zero headroom alerts.

@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: terminal-adapter-descendant-quiescence-audit-and-win-portability
 change_id: terminal-adapter-descendant-quiescence-audit-and-win-portability-01m9fypbcr6chghfb5aperesm4
 github_issue: 355
-lane: now
-status: active
-stage: implementing
-prs: []
-worktree_head: 7c8270b12574d72a186b1dcb48cfaa61eed1dfdb
-next_action: Driver auditing terminal-adapters descendant quiescence and adding #355 regression tests
+lane: shipped
+status: shipped
+stage: merged
+prs: "511, 514"
+worktree_head: 5acc3f6f4d86e374ce36d9c594f0e175cdf43fef
+next_action: PR #511 merged at 5acc3f6f; waiting for Wave 61 batched OpenSpec archive PR
 track: security
 priority: 82
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/worker-handoff.mjs, tests/terminal-adapters.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 0863f4831ffaa3125db3e96c7f9f7164f03194d3
+receipt_sha256: none
+summary: "Audited executeTerminalAdapterAttempt/runBoundedWorker/bounded-worker.py, added Linux post-launch settle_on_error() descendant cleanup, bumped autonomous-implementation-review 0.38.9 / autonomous-orchestration 1.28.9, and added cross-platform regression coverage (29 Windows + 51 WSL Ubuntu passed; Issue #355, PR #511 at 5acc3f6f, Archive PR #514 at 0863f483)."
 ---
 
 # Change Brief: Audit Terminal Adapter Descendant Quiescence and Verify Non-Linux Fail-Closed Handling (#355)

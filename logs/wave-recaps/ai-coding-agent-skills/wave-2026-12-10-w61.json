@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w61",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w61-verification.json",
+    "sha256": "8bee2384880496721bdba98a4e7d4876437f3f344a5f05f4604f3d5e3962bc00"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w61-friction.json",
+      "sha256": "aa9a8964bec42557ad9cbf692c1947a13e22793e47230304d6751a543ba95890"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 61 shipped 3 parallel changes plus a batched OpenSpec archive in 52 minutes wall-clock with 4/4 first-push 100% green CI PRs (#511 at 5acc3f6f, #512 at e17c37d2, #513 at eabc290d, Archive #514 at 0863f483 in 42s). Parallel Driver execution completed in 6m23s (Driver C #355, 112.7k tokens), 8m21s (Driver A #509, 129.3k tokens), and 19m54s (Driver B #510, 189.7k tokens). Pipelining PR #511 CI directly behind Driver C while Drivers A and B finished eliminated ~5m of serial wait. Dominant wall-clock bottleneck was GitHub Actions hosted macOS runner queueing on PR #511 (~9m30s total vs 4m41s max Windows shard) and PR #512 (~16m30s total because macos-latest 3/4 queued ~13m before starting, while all 8 Windows shards finished in 2m50s-5m00s and ubuntu-latest in 3m14s). PR #513 completed all 13 native matrix jobs in 5m46s. Archive PR #514 took 42s via the docs/OpenSpec fast path.",
+    "preventable_roundtrips": "Zero CI failures, zero Aikido SAST findings, and zero stale-base CI runs across all 4 PRs thanks to ordered Refinery merging (PR #511 -> rebase #512 -> rebase #513 -> batched Archive #514). Three minor preventable local roundtrips surfaced: (1) Driver A R1 Claude Opus 5.5 review (1m49s) flagged illustrative Orca/Herdr flags (`--direction`, `--command`, `herdr tab close`) not backed by packaged adapters — fixed in 30s and approved with 0 findings on R2 (30s); (2) Driver B paused cleanly on a 1-line starter-inventory assertion in tests/documentation.test.mjs:708 because the phase brief restricted documentation.test.mjs to version pins, and Driver B R2 caught 4 corrupted PowerShell-escaped markdown code fences (`§yaml`/`§sh`) in docs/delivery-operations.md:641-650 — fixed in 20s and approved on R3 (22s); (3) Pre-launch brief check caught that creating a new tests/*.test.mjs file breaks tests/test-shard.test.mjs's 75-file calibrated Wave 57-59 inventory, preventing a guaranteed CI failure by using tests/wiki-issue-intake.mjs imported into delivery-operations-briefs.test.mjs. Zero Driver rework on Driver C (#355, R1 APPROVE in 59s) and Archive PR #514 (R1 0-finding APPROVE in 43s).",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO Supervisor pane (term_918e7ab0); retired Wave 60 predecessor pane (term_4626010f) closed cleanly on startup (ptyKilled: true). Pre-checking AGENTS.md mechanical companions and tests/test-shard.test.mjs before Driver launch saved multiple review/CI roundtrips. Total Driver tokens: 431.6k across 3 substantial changes (Driver C 112.7k, Driver A 129.3k, Driver B 189.7k). Supervisor completed Wave 61 compaction-free (605 KB / 339 transcript lines, compacted: false); waves_remaining reached 0 so Supervisor halts cleanly at the Wave 61 boundary rather than rotating.",
+    "unexpected_footguns": "1) Adding any new tests/*.test.mjs file fails tests/test-shard.test.mjs because shard-weights.json strictly locks the 75-file inventory to Wave 57-59 hosted spans — new delivery-operations suites must use helper .mjs modules imported by an existing sharded suite (matching delivery-operations-workflows.mjs) until the next shard calibration wave. 2) This operational wiki's older scripts/wiki.mjs lacks recently shipped subcommands (`heartbeat`, `issue-intake`, `--shipped-commit`) and rejects multi-line YAML lists in brief frontmatter (`prs: \"511\"` scalar required) and bare `node scripts/wiki.mjs <uninstalled-subcommand>` text inside briefs/now/ under wiki-check --strict. 3) PowerShell backtick interpolation silently corrupted triple-backtick fences into `§yaml` in docs/delivery-operations.md when written via PowerShell — caught by Claude Opus 5.5 R2 review. 4) Driver C's live audit of #355 uncovered a genuine edge case in bounded-worker.py where post-launch supervisor exceptions skipped descendant reaping, now hardened with settle_on_error() and verified 51/51 on WSL Ubuntu.",
+    "headroom_pressure": "ACUTE SCRIPT HEADROOM ALERT surfaced by Wave 61: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs is now 41,460 B (only 40 B under the 41,500 B AGENTS.md cap!) and lib.mjs is 41,140 B (360 B margin). All other caps remain healthy: wiki-issue-intake.mjs 17,853 B, scripts/check-candidate.mjs 45,724 B (margin 3,776 B), openspec/specs/delivery-wiki/spec.md 33,013 B (5,237 B under 38,250 B), native-test-scheduling 34,442 B, contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 29,986 B. Package file counts: wiki-delivery-sync 38/50, autonomous-implementation-review 42/50, openspec-delivery 44/49, release-train-supervisor 23/50. runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 unnecessary operator interruptions or confirmation Decision Cards across the entire 3-Driver Wave 61 execution, 4 PRs, and archive closeout.",
+    "plan_overhaul_actions": "1) Shipped all 3 Wave 61 briefs (#355, #509, #510) into briefs/shipped/2026-12/, synced all 4 local skill profiles (wiki-delivery-sync 1.16.0, autonomous-implementation-review 0.38.9, delivery-operations 1.23.0, autonomous-orchestration 1.28.9), and retired all 4 worktrees cleanly. 2) Minted high-priority (priority 96) loop-improvement brief wiki-script-headroom-and-intake-hardening-01m9g2bhj5khf0v8bvhc6jt51e in briefs/next/ to recover >=4,000 B in wiki.mjs and >=2,500 B in lib.mjs and harden wiki-issue-intake.mjs's global updatedAt revision check before any further wiki-delivery-sync feature lands. 3) Shipping #510 unblocked record-io-sast-audit-and-containment-verification-01m9fypbewed3cjj5xrqdpdg3x (#358, priority 80) in briefs/next/ for the next wave. 4) runbooks/pitfalls.md stays minimal at 7/15 [external] rules (0 prose workarounds added)."
+  }
+}

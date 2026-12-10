@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: comprehensive-beginner-and-autonomous-workflow-guide
 change_id: comprehensive-beginner-and-autonomous-workflow-guide-01m9fypb8q753t7e3yke35tsfr
 github_issue: 509
-lane: now
-status: active
-stage: implementing
-prs: []
-worktree_head: 7c8270b12574d72a186b1dcb48cfaa61eed1dfdb
-next_action: Driver authoring OpenSpec artifacts and comprehensive beginner + autonomous Orca/Herdr guides
+lane: shipped
+status: shipped
+stage: merged
+prs: "512, 514"
+worktree_head: e17c37d27e13ddc4c70bba01eaedf8922cfd4e88
+next_action: PR #512 merged at e17c37d2; waiting for Wave 61 batched OpenSpec archive PR
 track: feature
 priority: 98
 depends_on: none
 scope_paths: docs/getting-started.md, docs/autonomous-workflow-guide.md, README.md, tests/documentation.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 0863f4831ffaa3125db3e96c7f9f7164f03194d3
+receipt_sha256: none
+summary: "Expanded docs/getting-started.md into a Day-1 onboarding guide, added docs/autonomous-workflow-guide.md covering bounded Wave-Trains, Orca Mode A/B + rotation + heartbeat, Herdr POSIX/Windows Core, worktree lifecycle hooks, and Trusted GitHub Issue Intake, cross-linked in README.md and verified in tests/documentation.test.mjs (Issue #509, PR #512 at e17c37d2, Archive PR #514 at 0863f483)."
 ---
 
 # Change Brief: Comprehensive Beginner & Autonomous Orca/Herdr Operations Guide
