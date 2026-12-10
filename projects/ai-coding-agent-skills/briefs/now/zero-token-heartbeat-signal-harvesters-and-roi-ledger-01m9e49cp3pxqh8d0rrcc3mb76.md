@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: zero-token-heartbeat-signal-harvesters-and-roi-ledger
 change_id: zero-token-heartbeat-signal-harvesters-and-roi-ledger-01m9e49cp3pxqh8d0rrcc3mb76
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#478"
+lane: now
+status: active
+stage: implementing
 prs: []
-worktree_head: null
-next_action: Ready for Wave 54 dispatch (unblocked after Wave 53 PR #476/#477 shipped)
+worktree_head: f85be94e7cba6ec36f55710be42d117dff6ccd0f
+next_action: Codex Driver R1 implementing Issue #478 in linked worktree
 priority: 65
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, packages/delivery-wiki-cli/README.md, AGENTS.md, README.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Change Brief: Zero-Token Heartbeat Signal Harvesters and ROI Ledger
@@ -25,7 +25,7 @@ updated: 2026-12-09
 Turn the bounded Wave-Train into a **zero-token-when-idle, non-stop self-improvement loop** across all projects registered in the operator-wiki—combining Paperclip-style dormant heartbeats, deterministic zero-LLM signal harvesters, Karpathy-style scalar ROI keep-or-revert gates (preventing low-value "paperclipping" churn), and a compact periodic Portfolio Improvement Ledger.
 
 1. **Zero-token deterministic heartbeat pre-check (`wiki.mjs heartbeat`):**
-   - Add a fast, offline-first CLI command (`node scripts/wiki.mjs heartbeat --all-projects [--online] --json`, exposed via `@grewety/delivery-wiki heartbeat`) backed by `wiki-heartbeat.mjs`.
+   - Add a fast, offline-first CLI command (`wiki.mjs heartbeat --all-projects [--online] --json`, exposed via `@grewety/delivery-wiki heartbeat`) backed by `wiki-heartbeat.mjs`.
    - Check pause file (`$RECORDS_ROOT/wave-train.pause`), rolling budgets & circuit breakers (from [[portfolio-scheduler-budgets-circuit-breakers-and-refinery-01m9e49ae4mkmd3ep3x2fm1gq2]]), clean primary checkouts, eligible `next/` briefs, and harvester signals in `< 2s` with **0 LLM tokens**.
    - Return a deterministic machine-readable decision (`action: "noop" | "dispatch" | "halt"`, reason, selected project/briefs, or pending governance stop) so **any** external trigger host—Orca `AutomationService`, OS cron / Windows Task Scheduler, Herdr persistent loop, or Hermes cron—wakes a fresh 0%-context LLM Supervisor **only** when genuinely actionable work exists.
 
@@ -73,6 +73,6 @@ Without a zero-token pre-check and objective signal harvesters, running a "non-s
 
 ## Done Looks Like
 
-- `node scripts/wiki.mjs heartbeat --all-projects --json` completes in `< 2s` with 0 LLM tokens, cleanly returning `noop`, `dispatch`, or `halt` based on real queue, budget, circuit-breaker, and ROI-gated harvester state.
+- `wiki.mjs heartbeat --all-projects --json` completes in `< 2s` with 0 LLM tokens, cleanly returning `noop`, `dispatch`, or `halt` based on real queue, budget, circuit-breaker, and ROI-gated harvester state.
 - Auto-harvested self-improvement briefs always carry verifiable objective metrics and halt cleanly when no signal clears the ROI threshold.
 - `portfolio-digest` renders a concise, hygiene-clean cross-project summary, and all repository, packaging, and candidate checks pass.
