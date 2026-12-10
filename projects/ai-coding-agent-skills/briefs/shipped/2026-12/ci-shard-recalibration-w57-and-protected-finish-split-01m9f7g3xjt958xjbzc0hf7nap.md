@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-shard-recalibration-w57-and-protected-finish-split
 change_id: ci-shard-recalibration-w57-and-protected-finish-split-01m9f7g3xjt958xjbzc0hf7nap
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/494
-lane: now
-status: active
-stage: implementing
-worktree_head: dbab3268d494fd7a3eabf5f18822393ecb9f69ac
-next_action: Driver A implementing protected-finish fixture split and W56-W57 shard recalibration
+github_issue: 494
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "497, 498"
+worktree_head: 4d893e2f2a89e2b8d612a3cf8e8a91a612333837
+next_action: Waiting for PR #497 hosted CI and Aikido checks to settle
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/shard-weights.json, tests/protected-finish.test.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 852d367b38d2989aea5ebc0d25ed7a3d354f80b9
+receipt_sha256: none
+summary: "Recalibrated Windows/macOS CI shard weights with principled 1:2:3 linear recency across Waves 56-57 runs (48460018240, 48468286599, 48479797995; separating protected-finish.test.mjs and delivery-runtime.test.mjs on Windows) and split the 3 oversized protected-finish.test.mjs fixtures (22 -> 25 tests), cutting hosted Windows protected-finish.test.mjs from 152.5s/239.4s to 90.2s and windows-latest (1/8) to 2m46s (Issue #494, PR #497 at 9fcd2410, Archive PR #498 at 852d367b)."
 ---
 
 # Change Brief: Recalibrate CI Shard Weights (Wave 57) and Split Protected-Finish Monolithic Fixtures

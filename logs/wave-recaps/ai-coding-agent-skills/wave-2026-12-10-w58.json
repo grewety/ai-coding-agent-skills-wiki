@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w58",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w58-verification.json",
+    "sha256": "e5f5620ada093d86fc608039e4308fc4c21fb9fe491ba8877a66c676bf900c68"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w58-friction.json",
+      "sha256": "d0955767d954cc398c2bfd20962d8500402d0fde5e72fd5b4d07b303c28a512c"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 58 shipped 2 parallel changes (#495 PR #496 at 219c0d3e, #494 PR #497 at 9fcd2410) plus batched Archive PR #498 (852d367b) in ~76 minutes total with 100% first-push green CI across all 3 PRs (PR #496 4m56s, PR #497 5m43s, Archive PR #498 33s) and upgraded Codex CLI cleanly from 0.172.0 to 0.174.0 between Driver runs. Huge real-world hosted CI win from #494: splitting the 3 monolithic protected-finish.test.mjs fixtures (22 -> 25 tests) and applying 1:2:3 linear recency recalibration cut hosted Windows protected-finish.test.mjs from 152.5s/239.4s down to 90.2s (-41% to -62%), bringing windows-latest (1/8) to 2m46s and windows-latest (6/8) (delivery-runtime.test.mjs) to 2m38s. Critical path was Driver A (#494, 42m35s) due to sequential standalone/sharded measurements and searching shard weight coefficients, plus windows-latest (5/8) on PR #497 spiking to 5m26s because delivery-operations.test.mjs (190.9s under contention) and operator-workflow.test.mjs (117.1s) co-located on shard 5/8.",
+    "preventable_roundtrips": "Zero CI failures and zero Aikido findings across all 3 PRs (#496, #497, #498), and batched Archive PR #498 approved on R1 in 36s with 0 findings. Two implementation review roundtrips were caught cleanly by Claude Opus 5.5: (1) #495 R1->R2 (+7m) caught accidental removal of 'wiki' in Protected brief claim leases plus 5 minor lint edge cases (CRLF headings, plain-prose backtick FP, wrapped/preamble cadence, archived delta replay test), all fixed cleanly on R2 (1m01s approve); (2) #494 R1->R2 (+5m) caught an ad-hoc 81:1:118 weight fit that gave PR #491 0.5% weight and left protected-finish at 179.8s/180s, replaced with principled 1:2:3 linear recency (160.3s peak, 28.8% headroom, 1.000337 spread) and approved on R2 in 58s. One transient Claude R1 permission_denials=1 (Read) boundary error on #494 cost 1m48s and succeeded on immediate retry.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_e03f55a1); retired Wave 57 predecessor pane (term_e31632a5) closed cleanly on startup (ptyKilled: true). Pre-fetching all 75 Windows + 75 macOS hosted TEST_SHARD_TIMINGS_MS spans before Driver A launch kept Driver A 100% offline. Ordered publication merged PR #496 first and rebased #494 onto 219c0d3e before first push (zero stale-base CI), and batched Archive PR #498 closed both changes in 33s. Completed Wave 58 compaction-free at 670 KB / 398 transcript lines (compacted: false), rotating cleanly into a new visible pane for Wave 59.",
+    "unexpected_footguns": "1) Non-TTY piped-stdin hang on codex exec: passing a positional prompt under an open stdin pipe caused codex exec to stall at 'Reading additional input from stdin...' for 4m until switched to '$prompt | codex exec ... -' (closing stdin immediately) and verified with 5s live UserPromptSubmit readback. 2) Running protected-finish.test.mjs directly via node --test on Windows requires an owner-private SHORT TEMP path (default %TEMP% fails operator-records ACL checks, while a deep state/changes/.../priv-tmp path hit Git's '$GIT_DIR too big' Windows path-length limit). 3) Calling review-direct-worktree.mjs failed with 'requires ANTHROPIC_API_KEY' on host-OAuth Claude; scripts/run-readonly-review.mjs --host-auth worked cleanly across all 5 Claude Opus 5.5 reviews. 4) All 3 worktree retirements (Drivers A, B, and Archive) succeeded with zero node_modules junction errors.",
+    "headroom_pressure": "HEADROOM NEAR-MISS: scripts/check-candidate.mjs reached 48,789 B (only 711 B below the 49,500 B headroom warning!). Spec sizes are healthy: openspec/specs/delivery-wiki/spec.md is 31,525 B (6,725 B below 38,250 B warning), openspec/specs/native-test-scheduling/spec.md is 34,056 B (4,194 B below 38,250 B warning), openspec/specs/release-train-supervision/spec.md is 29,986 B. Package file counts unchanged (release-train-supervisor 23/50, wiki-delivery-sync 37/50, openspec-delivery 44/49, autonomous-implementation-review 42/50). runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 58 (pre-authorized Wave-Train bounds; piped-stdin restart, #495/#494 R1->R2 remediations, Delivery Operations companion-lane calibration, ordered publication, batched archive, and operator-approved Codex 0.174.0 WinGet upgrade all executed smoothly without extra interrupts).",
+    "plan_overhaul_actions": "1) Minted Priority-95 Wave 59 speed brief in briefs/next/ (track: loop-improvement): ci-win-shard-delivery-ops-operator-separation-and-w58-recalibration-01m9fc42f0tpj3zb7b95sfes4m to separate delivery-operations.test.mjs and operator-workflow.test.mjs on win32/8 (eliminating PR #497's 5m26s windows-latest 5/8 outlier) and recalibrate scripts/shard-weights.json from all three post-sharding runs (48468286599, 48479797995, and Wave 58 PR #497 48490642657 where protected-finish.test.mjs dropped to 90.2s). 2) Minted Priority-85 Wave 59 headroom/reliability brief in briefs/next/ (track: loop-improvement): check-candidate-headroom-extraction-and-conflation-parity-01m9fc42gz33sejacptrk3say4 to extract checkModifiedSpecSemantics into scripts/spec-semantic-lint.mjs (recovering >3,000 B headroom on scripts/check-candidate.mjs from 48,789 B to <=45,800 B), add reversed uncertain/absent/missing conflation parity, and assert bounded archived-delta replay latency. 3) Verified both Wave 59 briefs are 100% file- and spec-disjoint via overlap-check and wave-plan --readiness-lint (mode: parallel, 2 Drivers, 0 sharedCompanions). 4) No new pitfalls added to runbooks/pitfalls.md (7/15 [external] rules clean). 5) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 59 (waves_remaining: 3, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}

@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-bigint-identity-and-spec-semantic-lint
 change_id: worktree-bigint-identity-and-spec-semantic-lint-01m9f7g3ztpr6s091npz1pkb83
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/495
-lane: now
-status: active
-stage: implementing
-worktree_head: dbab3268d494fd7a3eabf5f18822393ecb9f69ac
-next_action: Driver B implementing worktree BigInt guard, spec semantic lint, and delivery-wiki token restore
+github_issue: 495
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "496, 498"
+worktree_head: 219c0d3ea3e24820bb76b8dbfa72aed656edeeb4
+next_action: PR #496 merged at 219c0d3e; waiting for #494 merge before batched Archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 852d367b38d2989aea5ebc0d25ed7a3d354f80b9
+receipt_sha256: none
+summary: "Forwarded bigint option through checkedPath() in scripts/worktree-lifecycle.mjs for Windows NTFS 64-bit file IDs, added deterministic MODIFIED OpenSpec delta semantic-regression lint (scenario drops, cadence inversions, merged backtick literals, uncertain/absent conflation, CRLF handling; 72 archived deltas clean in 17.9ms) to scripts/check-candidate.mjs, and restored literal target: branch and enforcement: active tokens in openspec/specs/delivery-wiki/spec.md at 31,525 B (Issue #495, PR #496 at 219c0d3e, Archive PR #498 at 852d367b)."
 ---
 
 # Change Brief: Worktree BigInt Identity Guard and Check-Candidate Spec Compression Semantic Lint
