@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w57",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w57-verification.json",
+    "sha256": "423e894fdf27032d3947cf295d1133d8357583e3ec3ee35380be781ea266198c"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w57-friction.json",
+      "sha256": "1a0ca05f6b051e83b3ef78ad3d691f3d6ca95b0d692c34007c88c394b668b4c1"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 57 shipped 2 parallel changes (#489 PR #491 at f5704542, #490 PR #492 at fb3a1375) plus batched Archive PR #493 (dbab3268) with 100% first-push green CI across all 3 PRs. Huge hosted CI speedup from #489: delivery-operations.test.mjs dropped from 222.6s (W55) / 179.6s (W56) to 110.0s on PR #491 (windows-latest 1/8 finished in 3m01s!) and 128.2s on PR #492; ubuntu-latest dropped from 3m19s to 2m43s/2m44s; windows-latest 7/8 dropped from 5m27s (W56) to 5m00s (PR #491) and 4m32s (PR #492, -55s). Critical path was Driver B (#490) spec-tightening across two 30KB specs (~95m total including a 12.5m Codex streaming stall on initial Driver B plus R1->R2 semantic remediation after Claude Opus 5.5 caught a fail-closed inversion). Remaining CI bottleneck is windows-latest (7/8) (272s-300s) where protected-finish.test.mjs (139s-152s) and delivery-runtime.test.mjs (111s-123s) remain co-located under pre-sharding shard-weights.json.",
+    "preventable_roundtrips": "Zero CI failures and zero Aikido findings across all 3 PRs (#491, #492, #493). Change A (#489) approved by Claude Opus 5.5 on R1 (1m08s). Two preventable spec-compression review roundtrips on #490/archive cost ~45m: (1) #490 R1->R2 because tightening release-train-supervision inverted Explicit Herdr reporting ('absent/uncertain native owner' vs fail-closed 'uncertain owner leaves agent state intact') and dropped 'only'/'evidence'/'request'/'prior'; (2) Archive PR closure R1->R2 (+2m) because tightening delivery-wiki inverted 'at least every 30min' to '≥30min' and merged two backtick spans. Both caught cleanly by Claude Opus 5.5 (1m46s / 1m15s) and resolved on R2 (1m03s / 23s, 0 findings). Adding deterministic spec-compression semantic/lint checks to check-candidate.mjs will catch these in <3s locally before review.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_e31632a5); retired Wave 56 predecessor pane (term_4c2fc47a) closed cleanly on startup (ptyKilled: true). Pre-inspecting delivery-operations.test.mjs and protected-finish.test.mjs in the Supervisor uncovered 20 unrecorded fixtures immediately and yielded an R1 approve on #489. Scoped local tests (no full Windows npm test), ordered publication (rebasing #490 onto merged #491 before first push), and batched single Archive PR #493 saved an entire PR CI run. Completed Wave 57 compaction-free at 664 KB / 415 transcript lines (compacted: false), rotating cleanly at the wave boundary for Wave 58.",
+    "unexpected_footguns": "1) Initial Driver B Codex session stalled 765s (12m45s) with zero output while trying to rewrite two 30KB specs in a single turn; replacing it with a fresh continuation Driver instructed to edit one spec file at a time via small patches recovered cleanly with zero lost code/test work. 2) Global openspec on this Windows host is 2.2.0 while AGENTS.md pins 2.3.0, causing Driver B to download openspec 2.3.0 into temp storage for strict scenario validation. 3) Claude Opus 5.5 R2 noted a low-severity edge case in scripts/worktree-lifecycle.mjs:384 where checkedPath(target, { bigint: true }) ignores the bigint option, leaving Windows NTFS 64-bit file IDs as JS Numbers. 4) Zero worktree node_modules retirement errors across all 3 Wave 57 worktrees (all junctions stayed intact!).",
+    "headroom_pressure": "ZERO headroomAlerts in check-candidate.mjs on dbab3268, and BOTH previously critical specs recovered >4,000 B of headroom: openspec/specs/release-train-supervision/spec.md dropped from 33,866 B (134 B left) to 29,986 B (4,014 B headroom under 34,000 B cap), and openspec/specs/delivery-wiki/spec.md dropped from 35,356 B (644 B left) to 31,499 B (4,501 B headroom under 36,000 B cap). native-test-scheduling/spec.md sits at 32,769 B. Package file counts unchanged and healthy (release-train-supervisor 23/50, wiki-delivery-sync 37/50, openspec-delivery 44/49, autonomous-implementation-review 42/50). runbooks/pitfalls.md stays minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 57 (pre-authorized by Wave-Train mandate; stalled Driver B replacement, #490 R1->R2 remediation, Archive R1->R2 phrasing fixes, ordered rebase, batched archive, and 4-profile local sync all executed cleanly under zero-confirmation defaults with 1-line audit notes).",
+    "plan_overhaul_actions": "1) Minted Priority-95 Wave 58 speed brief in briefs/next/ (track: loop-improvement): ci-shard-recalibration-w57-and-protected-finish-split-01m9f7g3xjt958xjbzc0hf7nap to recalibrate scripts/shard-weights.json with post-sharding Wave 56-57 spans (separating protected-finish.test.mjs and delivery-runtime.test.mjs on Windows) and split oversized monolithic protected-finish.test.mjs fixtures so all 13 native CI jobs finish under 4m00s. 2) Minted Priority-85 Wave 58 reliability/prevention brief in briefs/next/ (track: loop-improvement): worktree-bigint-identity-and-spec-semantic-lint-01m9f7g3ztpr6s091npz1pkb83 to fix checkedPath bigint pass-through in scripts/worktree-lifecycle.mjs, add deterministic MODIFIED-spec semantic/compression regression lints (cadence inversion, fail-closed/uncertain conflation, merged code spans) to scripts/check-candidate.mjs, and restore literal target: branch / enforcement: active tokens in delivery-wiki/spec.md within <=31,500 B. 3) Verified both Wave 58 briefs are 100% file- and spec-disjoint via overlap-check and wave-plan --readiness-lint (mode: parallel, 2 Drivers, 0 sharedCompanions). 4) No new pitfalls added to runbooks/pitfalls.md (7/15 [external] rules clean). 5) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 58 (waves_remaining: 4, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}

@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: worktree-node-modules-guard-and-spec-headroom
 change_id: worktree-node-modules-guard-and-spec-headroom-01m9eyj6r20qs2wgrbv026w67b
 github_issue: 490
-prs: [492]
-lane: now
-status: in-progress
-stage: pr-checks
-next_action: Waiting for PR #492 hosted CI and Aikido checks to settle before merge
-worktree_head: 7f3a067cb09a76b17c1193ed1eb3c59b00fe0a7b
+prs: [492, 493]
+lane: shipped
+status: shipped
+stage: shipped
+next_action: none
+worktree_head: dbab3268d494fd7a3eabf5f18822393ecb9f69ac
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: release-train-supervision, delivery-wiki
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: dbab3268d494fd7a3eabf5f18822393ecb9f69ac
+receipt_sha256: none
+summary: "Hardened worktree-lifecycle.mjs primary node_modules dependency preflight and copied-directory retirement (42/42 tests) and recovered >4,000 B headroom on release-train-supervision/spec.md (29,986 B) and delivery-wiki/spec.md (31,499 B) (Issue #490, PR #492 at fb3a1375, Archive PR #493 at dbab3268)"
 ---
 
 # Change Brief: Worktree node_modules Junction Guard and Delivery/Supervisor Spec Headroom Recovery

@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: fixture-shard-delivery-ops-and-protected-finish
 change_id: fixture-shard-delivery-ops-and-protected-finish-01m9eyj6p2hbbgfn15bvge2pxg
 github_issue: 489
-prs: [491]
-lane: now
-status: in-progress
+prs: "491, 493"
+lane: shipped
+status: shipped
 stage: awaiting-archive
 next_action: Merged in PR #491 at f5704542; awaiting batched Wave 57 archive after #490 merges
 worktree_head: f57045426825673330228e6b5a93cf2d3c341a52
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: tests/delivery-operations.test.mjs, tests/protected-finish.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: dbab3268d494fd7a3eabf5f18822393ecb9f69ac
+receipt_sha256: none
+summary: "Calibrated 4-worker fixture shards and complete per-test durations for delivery-operations.test.mjs (222.6s -> 110.0s hosted Windows) and protected-finish.test.mjs (Issue #489, PR #491 at f5704542, Archive PR #493 at dbab3268)"
 ---
 
 # Change Brief: Fixture-Shard Delivery Operations and Protected Finish Windows CI Hotspots
