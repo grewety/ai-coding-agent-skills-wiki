@@ -8,12 +8,12 @@ github_issue: 527
 prs: [529]
 lane: now
 status: active
-stage: pr-checks
+stage: merged
 track: loop-improvement
 priority: 95
 depends_on: none
-worktree_head: b98346bbd5fbc04607b420b8d859f04fbfdd9873
-next_action: Monitoring PR #529 hosted CI (10-job native matrix)
+worktree_head: 610e3168d86c78e5c1b0342a331ffc2f5e368659
+next_action: PR #529 merged at 610e3168 (13m53s macOS, 0 starvation); awaiting #528 merge for batched Wave 65 archive
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
