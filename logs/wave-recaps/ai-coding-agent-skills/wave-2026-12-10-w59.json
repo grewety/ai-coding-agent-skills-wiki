@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w59",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w59-verification.json",
+    "sha256": "f0e386f087f6510423ab98c14390779f540e2520ec54b4a89c208d4566e3155c"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w59-friction.json",
+      "sha256": "41f7c165f87aeec4fa8076408ca1218ff2ef279ead47fc92b5d93b3fb5400b59"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 59 shipped 2 parallel changes (#500 PR #501 at f1791b5b, #499 PR #502 at 0db608cf) plus batched Archive PR #503 (4043336a) in ~27 minutes total wall time with 100% first-push green CI across all 3 PRs (PR #501 4m48s, PR #502 8m18s incl. runner queue / 5m16s max job, Archive PR #503 31s) and 100% R1 Claude Opus 5.5 approvals (43s, 49s, ~35s). Huge real-world CI win from #499: separating delivery-operations.test.mjs and operator-workflow.test.mjs on win32/8 dropped windows-latest (5/8) from 5m26s down to 2m52s (-47%), with shards 4/8 (2m49s), 6/8 (2m53s), and 8/8 (2m19s) all under 3m. Critical path shifted to PR #502 windows-latest (7/8) at 5m16s because protected-finish.test.mjs (158.9s) and delivery-operations-briefs.test.mjs (116.6s) co-located on 7/8, plus windows-latest (3/8) at 4m46s where item55-pr-fix-lineage-goal-first.test.mjs (167.6s, 1.57x 4-worker imbalance [82.2s..129.0s]) was the #1 slowest Windows test file.",
+    "preventable_roundtrips": "Zero review rework (3/3 R1 APPROVE on #500, #499, and batched Archive PR #503), zero CI failures, zero Aikido findings, and zero stale-base CI runs thanks to ordered publication (merged PR #501 first, rebased #499 cleanly onto f1791b5b before first push). Two tiny local PowerShell escapes in Supervisor gh issue/pr commands (backtick-u inside double quotes) were fixed in seconds by switching to single-quoted strings and --body-file; Supervisor also caught a 1-second race calling gh pr checks --watch immediately after gh pr create before GitHub registered check runs.",
+    "token_efficiency": "Fresh 0%-context visible Orca YOLO pane (term_b5cdb623); retired Wave 58 predecessor pane (term_e03f55a1) closed cleanly on startup (ptyKilled: true). Pre-fetching all 75 Windows + 75 macOS TEST_SHARD_TIMINGS_MS spans before Driver A launch kept Driver A 100% offline (finished in 5m56s, 90.7k tokens; Driver B finished in 3m44s, 72.2k tokens). Both Drivers launched via piped-stdin '$prompt | codex exec ... -' with <5s UserPromptSubmit verification and zero stalls. Completed Wave 59 compaction-free at 351 KB / 172 transcript lines (compacted: false), rotating cleanly into a new visible pane for Wave 60.",
+    "unexpected_footguns": "1) PowerShell double-quoted strings interpret backtick-u (`u) as an invalid Unicode escape sequence; always write PR/issue bodies via write_file and pass --body-file. 2) gh api .../jobs/<id>/logs rejects ANSI escape sequences unless --allow-escape-sequences is passed. 3) Local opengrep-cli binary/cache was absent on this Windows host (check-candidate.mjs script_sast_sinks + Aikido Security: check code covered all changed scripts cleanly). 4) All 3 worktree retirements (#500, #499, archive-wave-59) succeeded with zero node_modules junction errors.",
+    "headroom_pressure": "HEADROOM RESTORED: scripts/check-candidate.mjs dropped from 48,789 B (711 B margin) down to 45,724 B (3,776 B margin below 49,500 B warning), with scripts/spec-semantic-lint.mjs cleanly isolated at 3,200 B. All specs healthy: native-test-scheduling/spec.md at 34,247 B (4,003 B below 38,250 B warning), contained-independent-review 32,746 B, openspec-integration 32,344 B, delivery-wiki 31,525 B, release-train-supervision 29,986 B. Package file counts unchanged and clean (openspec-delivery 44/49, autonomous-implementation-review 42/50, wiki-delivery-sync 37/50, release-train-supervisor 23/50). runbooks/pitfalls.md stays minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "0 Decision Cards fired across Wave 59 (pre-authorized Wave-Train bounds; parallel Driver launches, 3x Claude Opus 5.5 R1 reviews, ordered publication, batched archive, 4-profile local skill sync, and retrospective all executed cleanly unattended).",
+    "plan_overhaul_actions": "1) Minted Priority-95 Wave 60 speed brief in briefs/next/ (track: loop-improvement): ci-win-shard-protected-finish-briefs-separation-and-w59-recalibration-01m9fe27g3c2eatvzgnm0ajmxd to separate protected-finish.test.mjs and delivery-operations-briefs.test.mjs on win32/8 (eliminating PR #502's 5m16s windows-latest 7/8 outlier), recalibrate scripts/shard-weights.json from Wave 57-59 runs (48479797995, 48490642657, 48494840076), and fix Claude Opus 5.5's minor Wave 56-57 -> Wave 56-59 spec wording note. 2) Minted Priority-90 Wave 60 speed brief in briefs/next/ (track: loop-improvement): lineage-fixture-monolith-split-and-worker-rebalance-01m9fe27j1mx5edpbyqvdxhck3 to split oversized monolithic fixtures in item55-pr-fix-lineage-goal-first.test.mjs (#1 slowest Windows suite at 167.6s, 1.57x worker imbalance) and item55-pr-fix-lineage-task-guided.test.mjs (121.2s single fixture, 1.41x worker imbalance) and rebalance their 4-worker LPT shards. 3) Verified both Wave 60 briefs are 100% file- and spec-disjoint via overlap-check and wave-plan --readiness-lint (mode: parallel, 2 Drivers, 0 sharedCompanions, 0 readiness warnings). 4) No new pitfalls added to runbooks/pitfalls.md (7/15 [external] rules clean). 5) Rotating into fresh 0%-context visible Orca YOLO successor for Wave 60 (waves_remaining: 2, monotonic deadline 2026-12-10T19:41:09.000Z)."
+  }
+}

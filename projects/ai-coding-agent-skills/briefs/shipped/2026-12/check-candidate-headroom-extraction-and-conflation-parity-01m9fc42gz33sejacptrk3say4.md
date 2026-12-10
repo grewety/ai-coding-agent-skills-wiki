@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-headroom-extraction-and-conflation-parity
 change_id: check-candidate-headroom-extraction-and-conflation-parity-01m9fc42gz33sejacptrk3say4
 github_issue: 500
-lane: now
-status: active
-stage: implementing
-worktree_head: 852d367b38d2989aea5ebc0d25ed7a3d354f80b9
-next_action: Launch Driver B for spec-semantic-lint extraction and conflation parity
+lane: shipped
+status: shipped
+stage: merged-awaiting-archive
+prs: "501, 503"
+worktree_head: f1791b5bf3689744291e8f9ce5eb67de43524da0
+next_action: Batched OpenSpec archive after PR #502 merges
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/spec-semantic-lint.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 4043336a
+receipt_sha256: none
+summary: "Extracted checkModifiedSpecSemantics into scripts/spec-semantic-lint.mjs (re-exported from scripts/check-candidate.mjs, restoring headroom 48,789 B -> 45,724 B), completed reversed uncertain/absent/missing conflation parity, and added bounded pure-lint archived-delta replay tests (73 deltas in 14.1 ms; Issue #500, PR #501 at f1791b5b, Archive PR #503 at 4043336a)."
 ---
 
 # Change Brief: Extract Spec Semantic Lint for Check-Candidate Script Headroom and Complete Reversed Conflation Parity

@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: ci-win-shard-delivery-ops-operator-separation-and-w58-recalibration
 change_id: ci-win-shard-delivery-ops-operator-separation-and-w58-recalibration-01m9fc42f0tpj3zb7b95sfes4m
 github_issue: 499
-lane: now
-status: active
-stage: implementing
-worktree_head: 852d367b38d2989aea5ebc0d25ed7a3d354f80b9
-next_action: Pre-fetch hosted shard timings and launch Driver A
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "502, 503"
+worktree_head: 940e25f736f69862069b188c449d5134eccc009a
+next_action: Wait for PR #502 hosted CI and Aikido checks to settle, then merge and archive both changes
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/shard-weights.json, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 4043336a
+receipt_sha256: none
+summary: "Separated delivery-operations.test.mjs and operator-workflow.test.mjs on win32/8 (cutting windows-latest 5/8 from 5m26s to 2m52s) and recalibrated scripts/shard-weights.json with principled 1:2:3 linear recency across all three post-sharding runs 48468286599/48479797995/48490642657 (156.6s Windows modeled peak, 30.4% headroom, 190.9s max replay; Issue #499, PR #502 at 0db608cf, Archive PR #503 at 4043336a)."
 ---
 
 # Change Brief: Separate Delivery Operations from Operator Workflow on Windows Shards and Recalibrate from Post-Split Wave 57-58 Runs
