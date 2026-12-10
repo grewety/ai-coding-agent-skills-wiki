@@ -14,7 +14,7 @@ depends_on: none
 worktree_head: 892ecb67c22109e9f5509b1e7988199d79a16530
 next_action: Driver B implementing #528 in linked worktree
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, tests/pr-watch-snapshot.test.mjs
-scope_specs: none
+scope_specs: pr-watch-snapshot
 updated: 2026-12-10
 ---
 
