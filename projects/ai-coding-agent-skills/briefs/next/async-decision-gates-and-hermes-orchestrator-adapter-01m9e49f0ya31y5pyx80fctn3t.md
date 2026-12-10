@@ -12,7 +12,7 @@ prs: []
 worktree_head: null
 next_action: Ready for Wave 55 dispatch (unblocked after Wave 54 PR #479/#480 shipped)
 priority: 60
-depends_on: zero-token-heartbeat-signal-harvesters-and-roi-ledger-01m9e49cp3pxqh8d0rrcc3mb76
+depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/hermes-orchestrator.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/templates/decision-card.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: release-train-supervision
 updated: 2026-12-10
