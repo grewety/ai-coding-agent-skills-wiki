@@ -4,8 +4,9 @@ type: project
 repo: grewety/ai-coding-agent-skills
 parallel_companions: .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, scripts/AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, packages/delivery-wiki-cli/package.json
 repo_visibility: public
+trusted_approvers: forgegod:574518
 optional_checks: Aikido Security: Deep Review
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # `grewety/ai-coding-agent-skills`
