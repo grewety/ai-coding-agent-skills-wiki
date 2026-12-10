@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-10-w62",
+  "date": "2026-12-10",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-10-w62-verification.json",
+    "sha256": "c3064fef778f746528c2360555c7ce98e775be0b16659c6b027a822b57f70fe0"
+  },
+  "friction": {
+    "status": "unavailable",
+    "evidence": {
+      "source": "waves/wave-2026-12-10-w62-friction.json",
+      "sha256": "38904f92ff5fb87317ed5ae8b4fc6f9706dad2a3c773db0ff821f26e1f0edcf6"
+    },
+    "reason": "incomplete_or_invalid",
+    "receipt_retries": null,
+    "counts": null
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 62 shipped wiki-script-headroom-and-intake-hardening-01m9g2bhj5khf0v8bvhc6jt51e (#515, PR #516 at c20ce2f5, Archive PR #517 at 3bef0239 in 30s) in ~74m wall-clock. Codex gpt-6.2-sol Driver completed in 15m58s (157.6k tokens); Claude Opus 5.5 R1 approved in 1m19s; 1-line CI fix + local 55-test supervisor suite + R2 0-finding approval took ~6m; Archive + Claude closure review + PR #517 took ~2m. The dominant bottleneck (~40m, >55% of wall-clock) was GitHub Actions hosted macOS runner acquisition queueing: all 8/8 Windows shards (3m02s-4m35s), Ubuntu (2m32s), and Aikido (50s) finished in 4m35s, while macos-latest (3/4) and (4/4) starved past GitHub's 15-minute runner acquisition limit twice (RUNNER_OUTAGE_RERUNNABLE), requiring two reruns. Total macOS CPU time across all 4 shards was 14m27s (~9.5m actual tests + ~5m duplicated setup/build); minted macos-ci-two-shard-queue-relief-01m9gc64vzbdev1n27c3s91pf5 to halve concurrent macOS runner slots (4 -> 2 shards, ~5.5-6m/shard) and cut PR CI wall-clock 6x.",
+    "preventable_roundtrips": "One preventable CI roundtrip (+6m): extracting evidenceOption from wiki.mjs into wiki-help.mjs left a dangling reference at wiki.mjs:247 that passed check:candidate (ok: true) and the 9-file local test batch (which omitted tests/delivery-operations-supervisor.test.mjs), failing 4 tests on PR #516's first push (while 1,320/1,324 Ubuntu tests and Aikido passed). Fixed cleanly in b587d03 (55/55 local pass, Claude R2 0-finding approve in 21s). Minted priority-95 candidate-static-scope-lint-and-script-cap-gate-01m9gc64syeh83r3y0gy0v48kg to add a <1s zero-dependency static undefined-identifier lint (script_static_scope) to scripts/check-candidate.mjs and tighten tests/well-known-skills.test.mjs to enforce wiki.mjs <= 37,500 B and other wiki scripts <= 38,500 B.",
+    "token_efficiency": "Fresh Wave 62 Supervisor session stayed compaction-free (compacted: false, 419 KB / 251 transcript lines); proactive rotation triggered at wave boundary (session-rotation.mjs shouldRotate: true, waves_remaining: 4) into a fresh 0%-context visible Orca YOLO Supervisor pane for Wave 63. Driver spent 157.6k tokens total with zero wasted review rounds (R1 approve 1m19s, R2 0-finding approve 21s, Archive closure 0-finding approve 26s).",
+    "unexpected_footguns": "1) Refactoring shared CLI variables across ESM scripts in wiki-delivery-sync can leave ReferenceErrors in untested subcommand branches unless tests/delivery-operations-supervisor.test.mjs runs or check-candidate performs static scope validation. 2) GitHub Actions hosted macOS runner acquisition cancels queued jobs at 15m01s even when job timeout-minutes is 40, causing cascading reruns whenever 4 macOS shards compete concurrently.",
+    "headroom_pressure": "ACUTE SCRIPT HEADROOM RESOLVED: wiki.mjs dropped 41,460 B -> 37,063 B (-4,397 B, 437 B under 37,500 B target / 4,437 B under 41,500 B cap) and lib.mjs dropped 41,140 B -> 37,506 B (-3,634 B); every single script across all 20 wiki-delivery-sync scripts is now <= 38,021 B (wiki-overlap.mjs 38,021 B, wiki-env-probe.mjs 37,951 B, wiki-claims.mjs 37,632 B, scaffold.mjs 37,197 B, wiki-check.mjs 37,164 B) with zero new files (38/50). All other skill packages, specs, and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) remain well within caps.",
+    "unnecessary_interruptions": "0 unnecessary operator interruptions or Decision Cards across Wave 62 execution, CI remediation, macOS outage reruns, archive, and profile sync.",
+    "plan_overhaul_actions": "1) Shipped wiki-script-headroom-and-intake-hardening-01m9g2bhj5khf0v8bvhc6jt51e (#515) into briefs/shipped/2026-12/, pruned shipped depends_on on #358 (record-io-sast-audit-and-containment-verification-01m9fypbewed3cjj5xrqdpdg3x), synced all 4 local skill profiles (wiki-delivery-sync 1.16.1, delivery-operations 1.23.1), and retired all worktrees cleanly. 2) Minted priority-95 loop-improvement brief candidate-static-scope-lint-and-script-cap-gate-01m9gc64syeh83r3y0gy0v48kg in briefs/next/ (100% file-disjoint from #358, unlocking 2-Driver parallel Wave 63 with zero sharedCompanions). 3) Minted priority-90 macos-ci-two-shard-queue-relief-01m9gc64vzbdev1n27c3s91pf5 in briefs/next/ (depends_on candidate-static-scope-lint, queued for Wave 64 to cut PR CI wall-clock 6x). 4) Minted priority-70 issue-intake-label-snapshot-and-admission-pin-hardening-01m9gc64y47dh82dd4qgjzdf24 in briefs/later/ to track PR #516 R1's remaining 2 low advisory notes. 5) runbooks/pitfalls.md stays minimal at 7/15 [external] rules (0 prose workarounds added)."
+  }
+}

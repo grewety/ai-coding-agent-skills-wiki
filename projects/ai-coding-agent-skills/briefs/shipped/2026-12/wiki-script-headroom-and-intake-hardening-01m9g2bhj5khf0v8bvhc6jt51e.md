@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: wiki-script-headroom-and-intake-hardening
 change_id: wiki-script-headroom-and-intake-hardening-01m9g2bhj5khf0v8bvhc6jt51e
 github_issue: 515
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: "516"
+prs: "516, 517"
 track: loop-improvement
 priority: 96
 depends_on: none
@@ -17,6 +17,10 @@ next_action: Waiting for PR #516 CI and Aikido checks to settle
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs
 scope_specs: none
 updated: 2026-12-10
+shipped_date: 2026-12-10
+shipped_commit: 3bef0239
+receipt_sha256: none
+summary: "Recovered wiki.mjs (41,460 B -> 37,063 B) and lib.mjs (41,140 B -> 37,506 B) headroom keeping all 20 wiki scripts <= 38,021 B and 38/50 files, narrowed wiki-issue-intake.mjs GraphQL revision check to ignore comment-only updatedAt churn with 10-page open-issue pagination bound, enforced intake source_issue_sha256 pins in wiki-check.mjs, and bumped wiki-delivery-sync 1.16.1 / delivery-operations 1.23.1 (Issue #515, PR #516 at c20ce2f5, Archive PR #517 at 3bef0239)."
 ---
 
 # Change Brief: Extract `wiki.mjs` & `lib.mjs` Script Headroom and Harden Issue-Intake Availability
