@@ -10,7 +10,7 @@ status: ready
 stage: brief
 track: security
 priority: 80
-depends_on: trusted-github-issue-intake-and-approval-gate-01m9fypbaqbm4w5dpb2g25dpey
+depends_on: wiki-script-headroom-and-intake-hardening-01m9g2bhj5khf0v8bvhc6jt51e
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/record-io.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/record-io.mjs, tests/record-io-containment.test.mjs
 scope_specs: none
 updated: 2026-12-10
