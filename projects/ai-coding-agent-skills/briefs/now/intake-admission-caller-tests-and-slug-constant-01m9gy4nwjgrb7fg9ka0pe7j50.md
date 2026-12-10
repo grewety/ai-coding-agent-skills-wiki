@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: intake-admission-caller-tests-and-slug-constant
 change_id: intake-admission-caller-tests-and-slug-constant-01m9gy4nwjgrb7fg9ka0pe7j50
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 533
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 65
 depends_on: none
+worktree_head: 86eb056763b802eef192a9f449a7741339f59f4c
+next_action: Driver B implementing #533 in linked worktree
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, tests/wiki-issue-intake.mjs
 scope_specs: none
 updated: 2026-12-10

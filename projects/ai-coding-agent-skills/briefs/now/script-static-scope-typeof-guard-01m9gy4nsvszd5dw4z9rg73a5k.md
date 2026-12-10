@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: script-static-scope-typeof-guard
 change_id: script-static-scope-typeof-guard-01m9gy4nsvszd5dw4z9rg73a5k
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 532
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 70
 depends_on: none
+worktree_head: 86eb056763b802eef192a9f449a7741339f59f4c
+next_action: Driver A implementing #532 in linked worktree
 scope_paths: scripts/script-static-scope.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-10
