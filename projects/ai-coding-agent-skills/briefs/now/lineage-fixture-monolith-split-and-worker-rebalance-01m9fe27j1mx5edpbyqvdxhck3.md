@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: lineage-fixture-monolith-split-and-worker-rebalance
 change_id: lineage-fixture-monolith-split-and-worker-rebalance-01m9fe27j1mx5edpbyqvdxhck3
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 505
+lane: now
+status: active
+stage: implementing
+prs: ""
+worktree_head: 4043336a26eafc1ae64e3ca8140375a78b9c88c6
+next_action: Driver B splitting PR-fix lineage monoliths and rebalancing 4-worker shards (#505)
 track: loop-improvement
 priority: 90
 depends_on: none

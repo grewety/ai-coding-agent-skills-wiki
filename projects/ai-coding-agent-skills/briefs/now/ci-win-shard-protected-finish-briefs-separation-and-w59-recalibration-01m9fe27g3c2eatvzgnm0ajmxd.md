@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-win-shard-protected-finish-briefs-separation-and-w59-recalibration
 change_id: ci-win-shard-protected-finish-briefs-separation-and-w59-recalibration-01m9fe27g3c2eatvzgnm0ajmxd
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 504
+lane: now
+status: active
+stage: implementing
+prs: ""
+worktree_head: 4043336a26eafc1ae64e3ca8140375a78b9c88c6
+next_action: Driver A implementing W57-W59 shard recalibration and protected-finish/briefs separation (#504)
 track: loop-improvement
 priority: 95
 depends_on: none
