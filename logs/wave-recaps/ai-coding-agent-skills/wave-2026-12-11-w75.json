@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w75",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w75-verification.json",
+    "sha256": "d612c2b8ca7e9db6481a7b9683b2e1dac76ddb7fa4d667c0dd6667519d2f6c9c"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w75-friction.json",
+      "sha256": "2a17ef419ef9334c7233ef3bd92661b5254287f7f5061b18f67f491d1cb7ca7c"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 75 shipped 3 parallel changes (#588 PR #591 at e7391d09, #589 PR #592 at 01f57391, #590 PR #593 at a38c9ac2) plus batched Archive PR #594 (f5ce462d) in ~32m end-to-end (including 10m21s parallel Drivers, 30s-1m03s Claude Opus 5.5 R1 approvals with 0 blocking findings, 2m29s/3m28s/3m06s/56s CI runs, post-merge Verify skills 48738166167 in 46s, Publish skills 48738166057 in 1m53s, 4-profile local sync, and 189/189 live Pages parity). Live Blacksmith Windows CI impact confirmed across 5 back-to-back runs (48736097437, 48736637290, 48736671974, 48737242998, 48737281511): Shard 6/6 dropped -50s from Wave 74's 163-169s peak down to 117s median (109-122s), and macOS stayed fast at 122s/108s median. New CI critical path surfaced across all 5 runs: Blacksmith Windows Shard 1/6 (152s median, 130-162s; 129s test step on 48736671974) and Shard 4/6 (149s median, 136-167s; 112s test step) run +50-53s slower than Shard 5/6 (99s median, 98-111s; 74s test step), because 1/6 stacks 6 heavy subprocess suites (protected-finish, item55-pr-fix-lineage-task-guided, item55-finish-credits, gate-capture, implementer-runtime, run-implementer) and 4/6 stacks low-touch-delivery + delivery-operations + openspec-orchestration-core + openspec-worker-continuation while 5/6 carries only 11 lighter suites. Targeted as Wave 76 priority-95 brief.",
+    "preventable_roundtrips": "All 3 changes passed Claude Opus 5.5 R1 on the first round with 0 blocking findings (W75-A 56s, W75-B 1m03s, W75-C 30s), and all 4 PRs passed CI on the first try with 0 flakes. #589's retryable pr-watch --settle-all fix eliminated the observation-1 Incomplete check-run rollup abort live on both PR #593 and Archive PR #594 (56s first-try settle). Two small preventable local roundtrips occurred: (1) W75-B's phase-brief.md inadvertently added '(<= 6,500)' next to openspec-delivery SKILL.md caps even though check-candidate.mjs enforces the 6,499-char cap only on autonomous-implementation-review/SKILL.md, causing Driver W75-B to split 381 lines out of SKILL.md into references/operator-workflow.md (caught immediately by Supervisor git show --stat before R1 and reverted via a 2m amend); (2) Supervisor initially invoked pr-watch on evidence-cli.mjs instead of delivery-cli.mjs (6s fail-fast, immediately corrected). W75-B R1 low #1 also identified a ~2s real-clock wall-time regression in tests/delivery-preflight.test.mjs:102 (missing fake clock injection), targeted in Wave 76-B.",
+    "token_efficiency": "Fresh 0%-context Wave 75 Supervisor closed the retired Wave 74 pane (term_5db5def2-7303-4a75-adfb-01c810381b25) on boot, stayed well below 65% context with zero compactions (402 KB / 206 lines transcript), launched 3 parallel gpt-6.2-sol Drivers in visible Orca panes with <= 250-char file-pointer prompts and tui-idle fast-wakeups, overlapped W75-A/B/C Claude Opus 5.5 R1 reviews with PR #591 CI, serialized PR publication after rebase to avoid stale-base CI runs, and closed each Driver pane + retired each worktree immediately on merge.",
+    "unexpected_footguns": "1) openspec-delivery/SKILL.md is intentionally 29,379 chars on main (check-candidate.mjs enforces 6,499 chars only on autonomous-implementation-review/SKILL.md); phase-briefs must never add '(<= 6,500)' to openspec-delivery briefs. 2) W75-B R1 low #1 caught that tests/delivery-preflight.test.mjs:102 uses the real clock (Date.now/setTimeout), so retrying settle-all mismatches added ~2s real wall time; targeted in Wave 76-B. 3) W75-A R1 low #2 caught that blacksmithWindowsReplayCeilings is duplicated unexported between scripts/test-shard.mjs and tests/test-shard.test.mjs and indexes by runs position without length guard; targeted in Wave 76-A. 4) Remaining 72 bare recursive rm/rmSync sites exist across 44 smaller test files (9 three-site, 8 two-site, 27 one-site suites); 55 of them targeted across Wave 76-B and Wave 76-C.",
+    "headroom_pressure": "All scripts, specs, packages, and pitfalls remain cleanly within caps: scripts/test-shard.mjs 19,655 B, scripts/check-candidate.mjs 39,852 B, scripts/run-readonly-review.mjs 38,244 B, evidence-cli.mjs 41,984 B, change-guard.mjs 40,945 B (all well under 49,500 B). Largest spec openspec/specs/native-test-scheduling/spec.md moved from 37,281 B to 37,877 B (+596 B; 623 B headroom below 38,500 B soft / 7,123 B below 45,000 B hard cap — Wave 76-A should keep its spec delta tightly worded/trimmed to stay <= 38,500 B). Test inventory remains 75 files; openspec-delivery is 44/50 files; runbooks/pitfalls.md stays at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 75; all 3 changes, W75-B pre-review scope cleanup, independent Claude Opus 5.5 reviews, serialized PR merges, batched Archive PR #594, 4-profile local sync, and 189/189 live Pages byte parity completed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #588 (PR #591 at e7391d09), #589 (PR #592 at 01f57391, openspec-delivery 1.24.10), and #590 (PR #593 at a38c9ac2) via batched Archive PR #594 (f5ce462d), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48738166167), Publish skills (48738166057), and 189/189 live Pages parity. 2) Minted 3 disjoint Wave 76 loop-improvement briefs into next/: priority-95 blacksmith-windows-shard1-and-shard4-tail-rebalance-and-ceiling-pinning (rebalance win32/6 1/6 & 4/6 149-152s tails against 5/6 99s, export & pin blacksmithWindowsReplayCeilings, tighten native-test-scheduling spec <= 38,500 B), priority-85 delivery-preflight-fake-clock-and-three-site-tempdir-cleanup-retries (inject fake clock in delivery-preflight settle-all test to recover ~2s wall time + harden all 9 three-site recursive cleanup suites), and priority-75 harden-remaining-two-site-and-one-site-tempdir-cleanup-retries (harden all 8 two-site + 12 core one-site recursive cleanup suites = 28 sites). 3) Kept #356 and #357 quarantined in later/ (needs-details). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

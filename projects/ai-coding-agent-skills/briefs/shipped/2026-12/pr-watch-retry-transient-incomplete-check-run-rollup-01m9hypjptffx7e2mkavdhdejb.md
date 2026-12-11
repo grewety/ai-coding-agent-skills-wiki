@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-retry-transient-incomplete-check-run-rollup
 change_id: pr-watch-retry-transient-incomplete-check-run-rollup-01m9hypjptffx7e2mkavdhdejb
-github_issue: "#589"
-prs: none
-lane: now
-status: active
+github_issue: 589
+prs: "592, 594"
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 3646731865348824fb85d57e049fb4b6cf854a8a
 next_action: Driver W75-B implementing retryable rollup lag in pr-watch & 1.24.10 sync
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/evidence-cli.mjs, skills/software-development/openspec-delivery/SKILL.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, skills/software-development/AGENTS.md, docs/worker-runtime.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/openspec-installation.md, tests/pr-watch.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 01f57391
+receipt_sha256: none
+summary: "Made transient GraphQL-vs-REST check-run rollup lag retryable during pr-watch --settle-all while preserving fail-closed exact-head verification and bumping openspec-delivery to 1.24.10 (Issue #589, PR #592 at 01f57391, Archive PR #594 at f5ce462d)"
 ---
 
 # Change Brief: Retry Transient GraphQL-vs-REST Check-Run Rollup Lag in `pr-watch`

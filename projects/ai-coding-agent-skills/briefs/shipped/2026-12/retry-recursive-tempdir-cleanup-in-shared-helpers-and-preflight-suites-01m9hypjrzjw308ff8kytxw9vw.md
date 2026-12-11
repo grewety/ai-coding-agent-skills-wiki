@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: retry-recursive-tempdir-cleanup-in-shared-helpers-and-preflight-suites
 change_id: retry-recursive-tempdir-cleanup-in-shared-helpers-and-preflight-suites-01m9hypjrzjw308ff8kytxw9vw
-github_issue: "#590"
-prs: none
-lane: now
-status: active
+github_issue: 590
+prs: "593, 594"
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 3646731865348824fb85d57e049fb4b6cf854a8a
 next_action: Driver W75-C hardening 28 recursive tempdir cleanup sites
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: tests/delivery-preflight.test.mjs, tests/herdr-lifecycle-watch.test.mjs, tests/git-fixture-template.mjs, tests/delivery-runtime-setup.mjs, tests/implementer-runtime-fixtures.mjs, tests/test-shards.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: a38c9ac2
+receipt_sha256: none
+summary: "Added maxRetries: 6, retryDelay: 50 across 28 remaining bare recursive rm/rmSync teardown sites in shared test fixture helpers and delivery-preflight/herdr-lifecycle-watch suites (Issue #590, PR #593 at a38c9ac2, Archive PR #594 at f5ce462d)"
 ---
 
 # Change Brief: Retry Recursive Tempdir Cleanup in Shared Test Helpers and High-Churn Suites

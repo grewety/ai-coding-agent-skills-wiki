@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-windows-six-shard-rebalance-and-protected-finish-separation
 change_id: blacksmith-windows-six-shard-rebalance-and-protected-finish-separation-01m9hypjms8z5g3bxgj01vw381
-github_issue: "#588"
-prs: none
-lane: now
-status: active
+github_issue: 588
+prs: "591, 594"
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: 3646731865348824fb85d57e049fb4b6cf854a8a
 next_action: Driver W75-A implementing win32/6 rebalance & protected-finish separation
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: e7391d09
+receipt_sha256: none
+summary: "Separated protected-finish and delivery-runtime on win32/6 and rebalanced Blacksmith Windows 6-shard layout, cutting live Shard 6/6 from 163-169s to 117s median across 5 runs (Issue #588, PR #591 at e7391d09, Archive PR #594 at f5ce462d)"
 ---
 
 # Change Brief: Rebalance Blacksmith Windows 6-Shard Layout and Separate Protected Finish from Delivery Runtime
