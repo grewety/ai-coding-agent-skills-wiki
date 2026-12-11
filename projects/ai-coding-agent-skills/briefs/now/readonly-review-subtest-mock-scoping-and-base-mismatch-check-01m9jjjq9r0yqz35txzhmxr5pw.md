@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-subtest-mock-scoping-and-base-mismatch-check
 change_id: readonly-review-subtest-mock-scoping-and-base-mismatch-check-01m9jjjq9r0yqz35txzhmxr5pw
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/653
+lane: now
+status: implementing
+stage: implementing
+worktree_head: 061bc6c452b9ee23acfeb32ba67c5a748f8b2d67
+next_action: Driver W84-C implementing candidate-base parity, subtest mock scoping, and worktree recovery hints
 track: loop-improvement
 priority: 85
 depends_on: none

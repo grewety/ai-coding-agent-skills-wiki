@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-shard5-seed-stability-and-shard1-balance
 change_id: test-shard-win32-shard5-seed-stability-and-shard1-balance-01m9jjjq5c3k0x40pqqkw6p4bf
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/651
+lane: now
+status: implementing
+stage: implementing
+worktree_head: 061bc6c452b9ee23acfeb32ba67c5a748f8b2d67
+next_action: Driver W84-A implementing Shard 5 seed anchor and Shard 1/6 balance audit
 track: loop-improvement
 priority: 100
 depends_on: none
