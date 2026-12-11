@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-preflight-fake-clock-and-three-site-tempdir-cleanup-retries
 change_id: delivery-preflight-fake-clock-and-three-site-tempdir-cleanup-retries-01m9j0yqm32apqsx4a3ebsqgw3
-github_issue: null
+github_issue: "#596"
+prs: none
 lane: now
-status: ready
-stage: brief
+status: active
+stage: implementing
+worktree_head: f5ce462db270b2d660edc445d36742b7e2492cb0
+next_action: Driver W76-B injecting fake clock in delivery-preflight test and hardening 9 three-site cleanup suites
 track: loop-improvement
 priority: 85
 depends_on: none

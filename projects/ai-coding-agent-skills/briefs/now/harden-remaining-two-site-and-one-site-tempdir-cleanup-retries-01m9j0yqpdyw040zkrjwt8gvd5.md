@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: harden-remaining-two-site-and-one-site-tempdir-cleanup-retries
 change_id: harden-remaining-two-site-and-one-site-tempdir-cleanup-retries-01m9j0yqpdyw040zkrjwt8gvd5
-github_issue: null
+github_issue: "#597"
+prs: none
 lane: now
-status: ready
-stage: brief
+status: active
+stage: implementing
+worktree_head: f5ce462db270b2d660edc445d36742b7e2492cb0
+next_action: Driver W76-C hardening 8 two-site and 12 one-site recursive tempdir cleanup suites
 track: loop-improvement
 priority: 75
 depends_on: none

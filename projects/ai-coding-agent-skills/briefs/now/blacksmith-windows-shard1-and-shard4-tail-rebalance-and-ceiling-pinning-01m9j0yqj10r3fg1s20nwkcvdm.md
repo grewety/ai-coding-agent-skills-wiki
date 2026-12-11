@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-windows-shard1-and-shard4-tail-rebalance-and-ceiling-pinning
 change_id: blacksmith-windows-shard1-and-shard4-tail-rebalance-and-ceiling-pinning-01m9j0yqj10r3fg1s20nwkcvdm
-github_issue: null
+github_issue: "#595"
+prs: none
 lane: now
-status: ready
-stage: brief
+status: active
+stage: implementing
+worktree_head: f5ce462db270b2d660edc445d36742b7e2492cb0
+next_action: Driver W76-A implementing win32/6 shard 1/6 & 4/6 rebalance and replay ceiling pinning
 track: loop-improvement
 priority: 95
 depends_on: none
