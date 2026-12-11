@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: native-test-scheduling-spec-headroom-relief
 change_id: native-test-scheduling-spec-headroom-relief-01m9k5vy2xfppjchtweam3tgaf
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 709
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: e94a3101
+next_action: Driver W92-C authoring native-test-scheduling delta spec relieving projected size <35,000 B
 track: loop-improvement
 priority: 75
 depends_on: none

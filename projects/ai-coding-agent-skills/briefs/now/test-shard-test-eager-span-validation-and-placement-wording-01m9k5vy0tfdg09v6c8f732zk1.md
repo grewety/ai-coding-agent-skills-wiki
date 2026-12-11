@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-test-eager-span-validation-and-placement-wording
 change_id: test-shard-test-eager-span-validation-and-placement-wording-01m9k5vy0tfdg09v6c8f732zk1
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 708
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: e94a3101
+next_action: Driver W92-B converting checkedSpans to eager validation and restoring outside shard 4/6 wording (<40,500 B)
 track: loop-improvement
 priority: 85
 depends_on: none

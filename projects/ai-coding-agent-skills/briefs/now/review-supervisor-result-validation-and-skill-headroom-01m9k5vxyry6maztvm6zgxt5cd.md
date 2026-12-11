@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: review-supervisor-result-validation-and-skill-headroom
 change_id: review-supervisor-result-validation-and-skill-headroom-01m9k5vxyry6maztvm6zgxt5cd
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 707
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: e94a3101
+next_action: Driver W92-A implementing superviseReview validation, SKILL.md headroom relief, and version bump 0.38.11 / 1.28.11
 track: loop-improvement
 priority: 95
 depends_on: none
