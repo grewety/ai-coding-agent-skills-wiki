@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: workflow-guard-multihop-quoted-literal-and-expression-edge-fixtures
 change_id: workflow-guard-multihop-quoted-literal-and-expression-edge-fixtures-01m9hwye556vkwz43nwz30n8ft
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#583"
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: ea5279c9db1892393e344c60c73019b7688d8dfd
+next_action: Driver W74-C implementing multi-hop quoted-literal and expression edge fixtures in workflow-hardening.test.mjs
 track: loop-improvement
 priority: 75
 depends_on: none

@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: retry-recursive-tempdir-cleanup-across-remaining-test-suites
 change_id: retry-recursive-tempdir-cleanup-across-remaining-test-suites-01m9hwye33yceqvmb724mmc73p
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#582"
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: ea5279c9db1892393e344c60c73019b7688d8dfd
+next_action: Driver W74-B implementing retry-resilient recursive tempdir cleanup across 5 test suites
 track: loop-improvement
 priority: 85
 depends_on: none

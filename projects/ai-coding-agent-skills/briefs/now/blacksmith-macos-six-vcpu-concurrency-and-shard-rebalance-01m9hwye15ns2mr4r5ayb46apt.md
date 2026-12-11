@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-macos-six-vcpu-concurrency-and-shard-rebalance
 change_id: blacksmith-macos-six-vcpu-concurrency-and-shard-rebalance-01m9hwye15ns2mr4r5ayb46apt
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#581"
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: ea5279c9db1892393e344c60c73019b7688d8dfd
+next_action: Driver W74-A implementing 6-vCPU macOS concurrency, darwin/2 rebalance, and spec delta
 track: loop-improvement
 priority: 95
 depends_on: none
