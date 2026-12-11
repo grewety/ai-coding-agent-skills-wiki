@@ -5,11 +5,11 @@ project: ai-coding-agent-skills
 slug: managed-ci-runners-avrea-vs-blacksmith-benchmark
 change_id: managed-ci-runners-avrea-vs-blacksmith-benchmark-01m9hcs0ymkk3bapqb7wbtbcz9
 github_issue: null
-lane: later
-status: brief
+lane: next
+status: ready
 stage: brief
 track: loop-improvement
-priority: 50
+priority: 90
 depends_on: none
 scope_paths: .github/workflows/ci-runner-benchmark.yml, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs
 scope_specs: ci-supply-chain
@@ -20,10 +20,14 @@ updated: 2026-12-11
 
 ## Goal
 
-Run a controlled, reversible `workflow_dispatch` A/B benchmark comparing managed third-party GitHub Actions runners (**Avrea** and **Blacksmith**) against our current 10-job free GitHub-hosted baseline (`1 ubuntu-latest + 1 macos-latest + 8 windows-latest`) before making any changes to required `verify` checks:
+Run a controlled, reversible `workflow_dispatch` A/B benchmark comparing managed third-party GitHub Actions runners (**Avrea** and **Blacksmith**) against our current 10-job free GitHub-hosted baseline (`1 ubuntu-latest + 1 macos-latest + 8 windows-latest`) before making any changes to required `verify` checks (operator confirmed C1: both GitHub Apps installed, billing/spend caps configured):
 
 1. **Isolated `workflow_dispatch` benchmark workflow (`.github/workflows/ci-runner-benchmark.yml`):**
    - Triggered ONLY via manual `workflow_dispatch` with explicit provider selection (`provider: github | avrea | blacksmith`, plus optional OS/shard inputs) — never runs on external fork `pull_request` events and never blocks required `verify` checks.
+   - Operator-approved runner labels:
+     - **Avrea:** `avrea-ubuntu-latest-4-vcpu`, `avrea-macos-latest`, `avrea-windows-latest`
+     - **Blacksmith:** `blacksmith-4vcpu-ubuntu-2404`, `blacksmith-6vcpu-macos-latest`, `blacksmith-4vcpu-windows-2025`
+     - **GitHub-hosted baseline:** `ubuntu-latest`, `macos-latest`, `windows-latest`
    - Measures wall-clock duration, queue wait, `TEST_SHARD_TIMINGS_MS` per-file timings, and flake rate across Linux, macOS (Apple Silicon), and Windows Server.
 2. **Windows fixture & supply-chain parity audit:**
    - Verify whether Avrea and Blacksmith Windows Server images provide the exact tools required by our test suite (`git` `usr/bin`, Python 3 x64 in `RUNNER_TOOL_CACHE` or PATH, `.NET` `csc.exe` for `review-direct-fixture.mjs`, `icacls`, Defender exclusion handling) without weakening SHA-pinned Actions or `persist-credentials: false`.
