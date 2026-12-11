@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: harden-remaining-script-recursive-cleanup-retries-and-deduplicate-agent-setup
 change_id: harden-remaining-script-recursive-cleanup-retries-and-deduplicate-agent-setup-01m9j57xtyjeynyhnw71g1d08w
 github_issue: 611
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W78-C hardening last 6 script recursive cleanup retries and deduplicating agent-setup
 worktree_head: 1a674380f9285f19dc1901d11685fb24ed7cd458
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/build-distribution.mjs, scripts/build-well-known-skills.mjs, scripts/check-candidate.mjs, scripts/install-local-skills.mjs, scripts/worktree-lifecycle.mjs, tests/agent-setup.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: b076c58bd43e20ed0667c910070535d2ab4b3ff6
+receipt_sha256: none
+prs: "612, 615"
+summary: "Hardened all 6 remaining top-level scripts/*.mjs recursive rm/rmSync sites with maxRetries:6/retryDelay:50 and deduplicated nested Windows retry in tests/agent-setup.test.mjs"
 ---
 
 # Change Brief: Harden Remaining 6 Script Recursive Tempdir Cleanup Retries and Deduplicate agent-setup Nested Retry

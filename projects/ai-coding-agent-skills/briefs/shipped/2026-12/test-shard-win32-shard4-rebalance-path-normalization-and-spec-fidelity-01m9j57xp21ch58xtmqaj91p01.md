@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: test-shard-win32-shard4-rebalance-path-normalization-and-spec-fidelity
 change_id: test-shard-win32-shard4-rebalance-path-normalization-and-spec-fidelity-01m9j57xp21ch58xtmqaj91p01
 github_issue: 609
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W78-A implementing Shard 4/6 rebalance, ./tests/ normalization, and spec fidelity
 worktree_head: 1a674380f9285f19dc1901d11685fb24ed7cd458
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 7a3470cf0a4f72af1308ec1e9bd003a6a214dcf2
+receipt_sha256: none
+prs: "613, 615"
+summary: "Rebalanced win32/6 Shard 4/6 onto 5/6, normalized ./tests/ and .\\tests\\ targeted paths, verified shipped seed groups, and restored RFC 2119 SHALL + scenario clauses in native-test-scheduling (38,235 B)"
 ---
 
 # Change Brief: Rebalance win32/6 Shard 4/6 Tail, Normalize ./tests/ Targeted Paths, and Restore Normative Spec Clauses

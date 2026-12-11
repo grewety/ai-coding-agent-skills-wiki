@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: readonly-review-oauth-refresh-env-canonical-profile-and-child-settlement
 change_id: readonly-review-oauth-refresh-env-canonical-profile-and-child-settlement-01m9j57xr7b3923cd54en74y6g
 github_issue: 610
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W78-B hardening default OAuth refresh env, canonical profile guard, and child settlement
 worktree_head: 1a674380f9285f19dc1901d11685fb24ed7cd458
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: a89a307190a112db8e4c7fd321eb8255b4bdf8b0
+receipt_sha256: none
+prs: "614, 615"
+summary: "Hardened default Claude OAuth refresh with canonical profile containment, sanitized PATH/temp/CA/proxy env forwarding, bounded 1s SIGKILL child settlement, and offline scratch-retry unit coverage"
 ---
 
 # Change Brief: Harden Default OAuth Refresh Env, Canonical Profile Guard, Child Settlement, and Scratch-Retry Coverage

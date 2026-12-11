@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w78",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w78-verification.json",
+    "sha256": "951817c8dff63698b6fed24865cb0f2a12f8c2d133b980cf884d3e98b80fec7e"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w78-friction.json",
+      "sha256": "c695fff9c4311a88755f32fe5c66ce709b9dc45188a3b1d4d430b5e20d71f677"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj008xbt2fzpae9aqkzg",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w78-friction.json",
+        "sha256": "c695fff9c4311a88755f32fe5c66ce709b9dc45188a3b1d4d430b5e20d71f677"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj008xbt2fzpae9aqkzg",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w78-friction.json",
+        "sha256": "c695fff9c4311a88755f32fe5c66ce709b9dc45188a3b1d4d430b5e20d71f677"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 78 shipped 3 parallel changes (#611 PR #612 at b076c58b, #609 PR #613 at 7a3470cf, #610 PR #614 at a89a3071) plus batched Archive PR #615 (286fd9e1) in ~28m end-to-end (parallel Drivers: W78-C 5m27s, W78-B 5m30s + 4m25s R1 remediation, W78-A 7m07s; Claude Opus 5.5 reviews: W78-C R1 36s approve, W78-A R1 52s approve, W78-B R1 1m08s changes-requested -> R2 53s approve; PR CI runs: #612 2m22s, #613 3m08s, #614 3m23s, Archive PR #615 33s; post-merge Verify skills 48754268843 in 32s, Publish skills 48754268977 in 119s, 4-profile local sync, and 189/189 live Pages byte parity). Using W77-A's `node scripts/test-shard.mjs --files ...` cut all 3 Driver runs to 5.5–7.1m (vs. 7.4–12.0m in Wave 77). Live Blacksmith Windows `win32/6` timings on PR #613 (48752640190) and PR #614 (48753331793) exposed the next CI critical path: Shards 4/6 (160s, 164s) and 6/6 (138s, 171s) ran +25–37s slower than 1/6–3/6 (124–141s) because `delivery-operations-supervisor.test.mjs` (67–69s) + `item55-pr-fix-lineage-task-guided.test.mjs` (56–61s) + `check-candidate` (16–18s) + `test-shard` (16s) remain stacked on 4/6 while `item55-pr-fix-lineage-goal-first` (54–66s) + `run-readonly-review` (34–43s) + `worktree-lifecycle` (31–38s) + `gate-capture` (26–33s) stack on 6/6; targeted as Wave 79 priority-95 brief.",
+    "preventable_roundtrips": "W78-B R1 independent review caught 1 genuine medium security-invariant issue (`PATH` and TLS CA env vars were forwarded without filtering out relative paths or paths resolving inside the excluded repo/Git roots), resolved cleanly in a 4m25s R1 remediation + 53s R2 approval without touching CI. Zero CI flakes and zero throwaway stale-base CI runs occurred thanks to serialized PR publication. One 2s local CLI friction occurred when running W78-B R2 review with `--base origin/main` after PR #612 had advanced `origin/main`, returning an opaque `Git identity or bounded object read failed` error; immediately resolved via exact base `1a674380` and targeted for explicit ancestry diagnostics in Wave 79-B.",
+    "token_efficiency": "Fresh 0%-context Wave 78 Supervisor closed the retired Wave 77 pane (`term_56c5bc42-9014-4277-bd50-37c46a9f0206`) on boot, stayed well below 65% context with zero compactions (433 KB / 231 lines transcript at closeout), launched 3 parallel `gpt-6.2-sol` Drivers in visible Orca panes with <= 250-char file-pointer prompts and `tui-idle` fast-wakeups, overlapped W78-C R1 + PR #612 CI with W78-A/B reviews and W78-B R1 remediation, overlapped PR #613 CI with W78-B R1 fix + R2 review, and closed each Driver pane + retired each worktree immediately on settlement.",
+    "unexpected_footguns": "1) W78-A R1 low #1/#2/#3 surfaced that Shard 4/6 assertions checked suite names rather than quantitative load balance, `partitionWindowsJobs` validated seeds against hardcoded `hotspotGroups.get('win32/6')` instead of its `separate` argument, and the spec delta used delta-relative phrasing ('move from shard 4 to shard 5'); all 3 targeted in Wave 79-A. 2) W78-B R2 low #2/#3/#4 surfaced that `HOME`/`USERPROFILE`/`APPDATA`/`LOCALAPPDATA`/`SystemRoot` are not yet routed through `externalPath`, quoted Windows `PATH` entries fail `path.isAbsolute`, and truthy non-function `refreshOAuth` values are swallowed; all 3 plus explicit base-ancestry error diagnostics targeted in Wave 79-B. 3) W78-C R1 low #1 and a recursive scan surfaced the last 3 subdirectory bare recursive `rm`/`rmSync` calls in `scripts/installers/stage.mjs:180` and `tests/helpers/private-temp.mjs:21,45`; targeted with a permanent `check-candidate.mjs` static regression guard in Wave 79-C.",
+    "headroom_pressure": "All scripts, specs, packages, and pitfalls remain cleanly within caps: `scripts/test-shard.mjs` 24,449 B, `scripts/run-readonly-review.mjs` 43,247 B, `scripts/check-candidate.mjs` 39,914 B (all well below 49,500 B). `openspec/specs/native-test-scheduling/spec.md` shrank from 38,245 B to 38,235 B (265 B below 38,500 B soft cap / 6,765 B below 45,000 B hard cap) while restoring all RFC 2119 `SHALL` and scenario clauses. `openspec/specs/worktree-readonly-review/spec.md` is 22,454 B; `openspec-integration` 32,344 B; `delivery-wiki` 33,013 B; `release-train-supervision` 29,986 B. Test inventory remains 75 files; `openspec-delivery` 44/50 files; `runbooks/pitfalls.md` stays at 7/15 active `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 78; all 3 changes, W78-B's zero-drift R1 security-invariant fix and R2 approval, serialized PR merges, batched Archive PR #615, 4-profile local sync, and 189/189 live Pages byte parity completed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #611 (PR #612 at b076c58b), #609 (PR #613 at 7a3470cf), and #610 (PR #614 at a89a3071) via batched Archive PR #615 (286fd9e1), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48754268843), Publish skills (48754268977), and 189/189 live Pages byte parity. 2) Minted 3 100%-disjoint Wave 79 loop-improvement briefs into `next/`: priority-95 `test-shard-win32-six-shard-live-rebalance-and-seed-guard-fidelity` (rebalance live 4/6 + 6/6 tail onto lighter 2/6 + 3/6 + close W78-A R1 lows #1-#3), priority-85 `readonly-review-env-containment-quoted-path-and-base-ancestor-diagnostics` (close W78-B R2 lows #2-#4 + explicit base-ancestor error diagnostics), and priority-75 `harden-subdir-recursive-cleanup-retries-and-add-check-candidate-guard` (harden last 3 subdirectory `rm`/`rmSync` sites in `scripts/` + `tests/` and add permanent `check-candidate.mjs` static guard). 3) `runbooks/pitfalls.md` remains minimal at 7/15 `[external]` rules."
+  }
+}
