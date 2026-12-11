@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-non-tautological-stability-and-max-sum-pin
 change_id: test-shard-non-tautological-stability-and-max-sum-pin-01m9jmppesr8wd36tw1a5ez73s
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/659
-lane: now
-status: implementing
+github_issue: 659
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: ae29f00aa1e5ec53869b2866a209b87a955bcb3f
 next_action: Driver W85-C implementing non-mutating Shard 5 stability tests and win32/6 176,800 ms max sum pin
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: d9bb3c86
+receipt_sha256: none
+prs: "662, 664"
+summary: "Hardened non-mutating Shard 5/6 perturbation stability tests with isolated blacksmithWindowsWeights override and pinned win32/6 176,800 ms max sum ceiling"
 ---
 
 # Change Brief: Pin Win32 Max Shard Sum and Harden Non-Mutating Shard 5 Stability Tests

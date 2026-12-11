@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-transient-http-retry-resilience
 change_id: pr-watch-transient-http-retry-resilience-01m9jmppce774hf9xzk730r43j
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/658
-lane: now
-status: implementing
+github_issue: 658
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: ae29f00aa1e5ec53869b2866a209b87a955bcb3f
 next_action: Driver W85-B implementing bounded transient GitHub poll error retries in delivery-cli pr-watch
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/evidence-cli.mjs, tests/pr-watch.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 56475561
+receipt_sha256: none
+prs: "663, 664"
+summary: "Added bounded 2-retry tolerance for transient GitHub poll errors in delivery-cli pr-watch while preserving fail-closed permanent error handling (live-dogfooded on Archive PR #664)"
 ---
 
 # Change Brief: Tolerate Bounded Transient GitHub Poll Errors in PR-Watch

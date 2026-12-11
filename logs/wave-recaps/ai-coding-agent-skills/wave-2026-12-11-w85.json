@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w85",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w85-verification.json",
+    "sha256": "7ad4f98ad529e695a932c205ea1a5f6aba31d9915be673015b13dfe8b76b58b2"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w85-friction.json",
+      "sha256": "c2e252c5b3da3f8668fe45612353a334e54209d105c6979239e001fabb2775a5"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 85 shipped 3 parallel changes (#660 PR #661 at 9b26b6bf, #659 PR #662 at d9bb3c86, #658 PR #663 at 56475561) plus batched Archive PR #664 (b31ba4e1) in ~32m end-to-end with zero CI flakes, zero CI reruns, and zero review re-rounds: all 3 parallel gpt-6.2-sol Drivers finished in 5m30s (W85-A), 6m15s (W85-B), and 6m50s (W85-C); all 3 passed R1 independent review with 0 critical/high/medium findings (W85-A 36.8s and W85-C 67.0s via read-only AgY claude-opus-5-5-medium after live-reproducing Claude OAuth allowed_warning on ae29f00a, then W85-B 1m19s via live Claude Opus 5.5 dogfooding W85-A's newly merged fix cleanly); Blacksmith CI settled in 3m05s on PR #661 (win32/6 117s-180s, Shard 6/6 180s), 3m22s on PR #662 (win32/6 131s-168s), 3m05s on PR #663 (win32/6 131s-150s, 19s spread), and 30s on Archive PR #664 (dogfooding W85-B's updated pr-watch); post-merge Verify skills (48798181905) + Publish skills (48798181787) settled in 2m09s, 4-profile install:local --update succeeded, and 189/189 live GitHub Pages byte parity passed.",
+    "preventable_roundtrips": "Zero CI flakes and zero review rework rounds. Two tooling friction points added ~2m of preventable overhead: (1) run-readonly-review.mjs --client agy failed closed with 'Isolated reviewer authentication requires GEMINI_API_KEY' when used as a host-auth fallback before W85-A merged, requiring an ad-hoc agy --print wrapper (targeted in Wave 86-B priority 95 via --client agy --host-auth). (2) W85-A live-reproduced the ae29f00a Claude OAuth allowed_warning rejection once before shipping its own fix, which then worked on the first try during W85-B live dogfooding.",
+    "token_efficiency": "Fresh 0%-context Wave 85 Supervisor closed retired Wave 84 pane (term_74f0581b-d1fa-4589-819a-4435088b969e) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=279-char file-pointer prompts and tui-idle fast-wakeups, overlapped W85-A and W85-C R1 reviews, overlapped W85-B's live Claude Opus 5.5 dogfood review with PR #662 CI (zero critical-path delay), serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, closed each Driver pane and retired each worktree immediately on settlement, and completed with zero compactions before rotating cleanly to Wave 86.",
+    "unexpected_footguns": "1) run-readonly-review.mjs --client agy lacked --host-auth support and demanded GEMINI_API_KEY even when host agy CLI was logged in; targeted in Wave 86-B. 2) W85-B R1 low #1 noted isTransientPollError matches transport tokens against error.message when stderr is empty, which could false-positive on repos named after transport codes (e.g. owner/ECONNRESET); targeted in Wave 86-A. 3) W85-A R1 low #1 noted malformed near-miss non-40-char repository.base hex strings bypass parity checks silently; targeted in Wave 86-B. 4) W85-C R1 low #1 noted blacksmithWindowsWeights lacks input validation unlike blacksmithWindowsHotspots; targeted in Wave 86-C.",
+    "headroom_pressure": "One script hit high cap pressure on b31ba4e1: skills/software-development/openspec-delivery/scripts/evidence-cli.mjs is 41,752 B against the 42,000 B cap (99.4%, 248 B remaining — promoted to Wave 86-A priority 100 to extract pr-watch polling helpers into external-verification.mjs at 34,792 B and reclaim >= 3 KB headroom). All other caps remain healthy: openspec/specs/native-test-scheduling/spec.md 37,707 B (793 B below 38,500 B soft cap); scripts/check-candidate.mjs 44,054 B (89.0%); scripts/recursive-cleanup-check.mjs 13,665 B; scripts/run-readonly-review.mjs 40,620 B (82.1%); scripts/readonly-review-env.mjs 4,980 B; scripts/test-shard.mjs 27,386 B; scripts/worktree-lifecycle.mjs 29,116 B; openspec/specs/worktree-readonly-review/spec.md 24,387 B; 75 test files; openspec-delivery 44/50 files; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 85; all 3 changes, AgY read-only fallback for W85-A/W85-C, live Claude Opus 5.5 dogfooding on W85-B, serial zero-throwaway PR merges, batched Archive PR #664, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 7 to 6; deadline unchanged at 2026-12-12T00:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #660 (PR #661 at 9b26b6bf), #659 (PR #662 at d9bb3c86), and #658 (PR #663 at 56475561) via batched Archive PR #664 (b31ba4e1), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48798181905), Publish skills (48798181787), and 189/189 live Pages byte parity. 2) Minted 3 100%-disjoint loop-improvement briefs into next/ (headroom, speed, and R1 lows first) for 3-way parallel Wave 86: priority-100 pr-watch-transient-classifier-precision-and-evidence-cli-headroom (reclaiming >= 3 KB on evidence-cli.mjs and fixing repo-name false positives), priority-95 readonly-review-agy-host-auth-and-malformed-base-warning (eliminating GEMINI_API_KEY fallback friction and malformed-base bypass), priority-90 test-shard-weights-validation-and-win32-shard6-audit (validating blacksmithWindowsWeights and auditing Shard 6/6 180s tail), alongside priority-80 check-candidate-sync-read-mock-positive-control queued for Wave 87. 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

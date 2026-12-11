@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-overage-warning-and-base-parity-edge-tests
 change_id: readonly-review-overage-warning-and-base-parity-edge-tests-01m9jmppa9b50w1h9tsjpm3n9m
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/660
-lane: now
-status: implementing
+github_issue: 660
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: ae29f00aa1e5ec53869b2866a209b87a955bcb3f
 next_action: Driver W85-A implementing Claude overageStatus=allowed_warning acceptance, prompt/verdict collision diagnostics, and base-parity edge tests
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 9b26b6bf
+receipt_sha256: none
+prs: "661, 664"
+summary: "Accepted Claude overageStatus=allowed_warning with isUsingOverage=true, clarified prompt vs verdict output collisions, and added base-parity edge tests (live-dogfooded on W85-B)"
 ---
 
 # Change Brief: Accept Claude Overage Warning Status and Cover Base-Parity Edge Cases
