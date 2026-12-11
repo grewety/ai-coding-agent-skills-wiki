@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-script-headroom-and-skill-char-guard
 change_id: openspec-delivery-script-headroom-and-skill-char-guard-01m9k87tbfhzfj7mxnmbk9bkye
 github_issue: 714
-lane: now
-status: active
-stage: implementing
-next_action: Running Wave 93-A Codex Driver in linked worktree
-worktree_head: aafa9015abf9b83fdfd261c3daf7786e800f72e9
+prs: "719, 720"
+lane: shipped
+status: shipped
+stage: merged
+next_action: Merged as PR #719 (d747fb9d); awaiting Wave 93 batched Archive PR
+worktree_head: d747fb9dd21e7df957dfa91fa7c49fc5f73772f2
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: d747fb9dd21e7df957dfa91fa7c49fc5f73772f2
+receipt_sha256: f61122d65d65c81a6b08a96906b67a24c5a327c7
+summary: "Relieved openspec-delivery delivery-cli.mjs (41,959 -> 40,155 B) and protected-finish.mjs (41,597 -> 40,381 B), tightened reviewer SKILL.md cap to <=5,500 chars, bumped openspec-delivery/openspec-development to 1.24.15."
 ---
 
 # Change Brief: Relieve `openspec-delivery` Script Byte Headroom and Tighten `SKILL.md` Test Cap

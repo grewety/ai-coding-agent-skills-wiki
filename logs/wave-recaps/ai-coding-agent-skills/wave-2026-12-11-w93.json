@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w93",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w93-verification.json",
+    "sha256": "fbfb234cb0d2d4766ffcb99f7b36a19f4ed72c1c964bd6448141cdb95c3b17be"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w93-friction.json",
+      "sha256": "941f6a765704b47a9f8bb0e777b36e99f3e7b93dde583cfb47969dfffe42b6c5"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj00rxn12h4ye76yemfn",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w93-friction.json",
+        "sha256": "941f6a765704b47a9f8bb0e777b36e99f3e7b93dde583cfb47969dfffe42b6c5"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj00rxn12h4ye76yemfn",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w93-friction.json",
+        "sha256": "941f6a765704b47a9f8bb0e777b36e99f3e7b93dde583cfb47969dfffe42b6c5"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 93 shipped all 3 parallel loop-improvement changes (#716 PR #717 at 3634d8aa, #715 PR #718 at 8345addb, #714 PR #719 at d747fb9d) plus batched Archive PR #720 (f61122d6) in ~26m end-to-end with zero CI failures and zero PR-fix roundtrips: parallel gpt-6.2-sol Drivers finished in 3m14s (W93-C), 4m00s (W93-B), and 10m08s (W93-A); R1 Claude Opus 5.5 reviews approved all 3 on first pass in 36s (W93-C, 2 info low), 39s (W93-B, 2 low), and 1m03s (W93-A, 0 findings); fast docs-only PR #717 settled in 17s and merged before W93-B pushed; PR #718 settled all 9 Blacksmith jobs + Aikido in 4m00s (overlapped with W93-A finish + R1 review); PR #719 settled all 9 Blacksmith jobs + Aikido in 4m17s (exercising W93-B's newly merged skill-script caps live); batched Archive PR #720 settled in 43s; post-merge Verify skills (48861193278) + Publish skills (48861193403) settled in 2m22s, live Pages parity verified 189/189 matched, and 4-profile install:local --all --update synced all 9 packages.",
+    "preventable_roundtrips": "Zero CI failures and zero code-rework roundtrips across all 4 PRs (#717-#720). Only minor local CLI friction (<20s total): 1) W93-A R1 review stopped in 5s when --base aafa9015 disagreed with check-candidate.json's base 3634d8aa (resolved by rebasing W93-A onto origin/main and refreshing check-candidate before running R1 review); 2) checked --help once on delivery-cli.mjs pr-watch and verify-pages-parity.mjs before passing exact CLI flags.",
+    "token_efficiency": "Fresh 0%-context Wave 93 Supervisor closed retiring Wave 92 pane (term_3f1ef7fe-561e-4c44-8765-b4a003d4b15a) on boot, pre-checked all 13 1.24.14 companion references via git grep before claiming briefs, launched 3 parallel gpt-6.2-sol Drivers via <=220-char file-pointer prompts with tui-idle fast-wakeups, overlapped W93-C fast docs-only PR #717 and W93-B PR #718 with W93-A execution/review so zero critical-path time was wasted, audited live repo script/spec headroom during PR #719 CI, and minted + overlap-checked all 3 Wave 94 briefs during main Verify/Publish CI waits with zero context compactions.",
+    "unexpected_footguns": "1) After W93-C merged and advanced origin/main to 3634d8aa, running check-candidate.mjs --base origin/main on un-rebased W93-A recorded base 3634d8aa in check-candidate.json, causing run-readonly-review.mjs --base aafa9015 to fail closed until W93-A rebased onto origin/main. 2) W93-B R1 Claude review noted two clean follow-ups: checkByteCaps covered *.mjs but omitted the 4 packaged reviewer *.py scripts (capped at 41,500 B in AGENTS.md), and the new unit test ran checkByteCaps against the live repo root instead of a synthetic fixture. Both are captured directly in Wave 94-B brief check-candidate-py-caps-and-fixture-determinism-01m9ka5d5ayq9n53az32c3s9w7.",
+    "headroom_pressure": "Wave 93 eliminated the acute openspec-delivery script hotspot: delivery-cli.mjs dropped 41,959 -> 40,155 B (+1,845 B margin below 42,000 B), protected-finish.mjs dropped 41,597 -> 40,381 B (+1,619 B margin), autonomous-implementation-review/SKILL.md is locked at <=5,500 chars (5,467 chars), and openspec/specs/native-test-scheduling/spec.md sits at 35,037 B (<35,100 B, >3,200 B below warning). Live audit identified the next acute tier for Wave 94: four autonomous-implementation-review scripts at 99.3%-99.6% of their 41,500 B cap (review-direct-worktree.mjs 41,325 B, review-spend.mjs 41,311 B, review-candidate.mjs 41,265 B, review-inputs.mjs 41,204 B) plus openspec/specs/openspec-integration/spec.md at 32,344 / 34,500 B (93.8%). Next tier after Wave 94: wiki-delivery-sync/scripts/{wiki.mjs 37,063/37,500 B, wiki-overlap.mjs 38,021/38,500 B, wiki-env-probe.mjs 37,951/38,500 B} and openspec-delivery/scripts/pr-fix-lineage.mjs (41,408/42,000 B). 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 93; all 3 changes, R1 Claude Opus 5.5 reviews, serial rebases/merges, batched Archive PR #720, 4-profile local sync, main Verify/Publish CI, and 189/189 live Pages parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 9 to 8; monotonic deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #716 (PR #717 at 3634d8aa), #715 (PR #718 at 8345addb), and #714 (PR #719 at d747fb9d) via batched Archive PR #720 (f61122d6), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48861193278), Publish skills (48861193403), and 189/189 live Pages parity. 2) Minted 3 new 100%-disjoint loop-improvement briefs into next/ for a full 3-way parallel Wave 94: priority-95 autonomous-implementation-review-script-headroom-relief-01m9ka5d3bjcyh7s07eznm9g9e (relieve review-direct-worktree, review-spend, review-candidate, review-inputs to <40,000 B and bump autonomous-implementation-review 0.38.12 / autonomous-orchestration 1.28.12), priority-85 check-candidate-py-caps-and-fixture-determinism-01m9ka5d5ayq9n53az32c3s9w7 (cover reviewer *.py scripts in checkByteCaps and make the unit test fixture-only), and priority-75 openspec-integration-spec-headroom-relief-01m9ka5d7b9sx56838vd69zk3f (relieve openspec-integration/spec.md 32,344 -> <30,500 B via fast docs-only delta spec; overlap-check ok across all 3, zero readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

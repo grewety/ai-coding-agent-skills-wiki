@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: native-test-scheduling-spec-wording-precision
 change_id: native-test-scheduling-spec-wording-precision-01m9k87tfvjx5vvtn5crqc3psg
 github_issue: 716
-lane: now
-status: active
-stage: implementing
-next_action: Running Wave 93-C Codex Driver in linked worktree
-worktree_head: aafa9015abf9b83fdfd261c3daf7786e800f72e9
+prs: "717, 720"
+lane: shipped
+status: shipped
+stage: merged
+next_action: Merged as PR #717 (3634d8aa); awaiting Wave 93 batched Archive PR
+worktree_head: 3634d8aa3f7064a6b8a017b45a01f3ca535df1d3
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: none
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 3634d8aa3f7064a6b8a017b45a01f3ca535df1d3
+receipt_sha256: f61122d65d65c81a6b08a96906b67a24c5a327c7
+summary: "Closed all 4 Wave 92-C wording advisories on native-test-scheduling/spec.md via delta spec (synced to 35,037 B < 35,100 B)."
 ---
 
 # Change Brief: Restore Precision in `native-test-scheduling` Spec Wording

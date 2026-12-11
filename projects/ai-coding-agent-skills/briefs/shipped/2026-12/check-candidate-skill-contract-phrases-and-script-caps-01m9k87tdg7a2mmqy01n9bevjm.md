@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-skill-contract-phrases-and-script-caps
 change_id: check-candidate-skill-contract-phrases-and-script-caps-01m9k87tdg7a2mmqy01n9bevjm
 github_issue: 715
-lane: now
-status: active
-stage: implementing
-next_action: Running Wave 93-B Codex Driver in linked worktree
-worktree_head: aafa9015abf9b83fdfd261c3daf7786e800f72e9
+prs: "718, 720"
+lane: shipped
+status: shipped
+stage: merged
+next_action: Merged as PR #718 (8345addb); awaiting Wave 93 batched Archive PR
+worktree_head: 8345addbd86a06280ab2c4e4f3b9efc1f8b23a58
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 8345addbd86a06280ab2c4e4f3b9efc1f8b23a58
+receipt_sha256: f61122d65d65c81a6b08a96906b67a24c5a327c7
+summary: Added 3 missing autonomous-implementation-review/SKILL.md contract regexes and packaged skill-script hard byte caps in check-candidate-contracts.mjs with regression tests.
 ---
 
 # Change Brief: Guard Reviewer `SKILL.md` Contract Phrases and Skill Script Byte Caps in `check-candidate`
