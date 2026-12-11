@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: publish-skills-blacksmith-ubuntu-and-ci-spec-alignment
 change_id: publish-skills-blacksmith-ubuntu-and-ci-spec-alignment-01m9hnzffyzgrhxfx642m4rbky
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 560
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 71-A Driver implementing in isolated worktree"
+worktree_head: 8c07dcfbf1db60c56392610d8c0ade2758d02f87
 track: loop-improvement
 priority: 95
 depends_on: none

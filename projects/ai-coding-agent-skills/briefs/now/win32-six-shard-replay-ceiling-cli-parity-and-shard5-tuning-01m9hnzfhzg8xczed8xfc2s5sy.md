@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: win32-six-shard-replay-ceiling-cli-parity-and-shard5-tuning
 change_id: win32-six-shard-replay-ceiling-cli-parity-and-shard5-tuning-01m9hnzfhzg8xczed8xfc2s5sy
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 561
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 71-B Driver implementing in isolated worktree"
+worktree_head: 8c07dcfbf1db60c56392610d8c0ade2758d02f87
 track: loop-improvement
 priority: 85
 depends_on: none

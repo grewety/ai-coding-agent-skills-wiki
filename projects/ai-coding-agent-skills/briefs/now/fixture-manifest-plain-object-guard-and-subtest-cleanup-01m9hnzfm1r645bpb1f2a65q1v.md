@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: fixture-manifest-plain-object-guard-and-subtest-cleanup
 change_id: fixture-manifest-plain-object-guard-and-subtest-cleanup-01m9hnzfm1r645bpb1f2a65q1v
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 562
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 71-C Driver implementing in isolated worktree"
+worktree_head: 8c07dcfbf1db60c56392610d8c0ade2758d02f87
 track: loop-improvement
 priority: 75
 depends_on: none
