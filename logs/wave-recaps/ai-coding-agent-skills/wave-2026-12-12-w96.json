@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w96",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w96-verification.json",
+    "sha256": "1abca93c11399ef18f6a1090e1f3ba0cbfc8da30b47c7552823d7c7e830dbe9b"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w96-friction.json",
+      "sha256": "d40d3bcbf1b7589a48e457106b35e8f190f626c7a4437fcf711354294e35f0dc"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 96 shipped W96-B (#736) and W96-A (#735) cleanly with zero rework roundtrips and measured/dropped infeasible W96-C (#737): W96-B committed at acc82bba in 4m23s, passed R1 Claude Opus 5.5 in 1m31s, and merged PR #738 (89657a41) after all 9 Blacksmith jobs + Aikido in 3m22s; W96-A committed in 14m35s, rebased cleanly onto 89657a41 (401431cf, passing W96-B's updated script_sast_sinks guard offline in 148ms), passed R1 Claude Opus 5.5 in 58s with 0 findings, and merged PR #739 (a9e54f1e) after all 9 Blacksmith jobs + Aikido in 3m22s. W96-C was the wave's wall-time drag (~24m across two Codex runs) before live inspection proved openspec/specs/delivery-wiki/spec.md (33,013 / 36,000 B, +2,987 B headroom, 0 headroomAlerts) is already compressed to telegraphic shorthand across all 43 requirements so < 31,500 B is infeasible without violating openspec_metadata Scenario list bullets or dropping normative clauses; Issue #737 was closed not planned and logged cleanly. Batched Archive PR #740 (41711e40) settled in 33s; post-merge Verify skills (48901765337) + Publish skills (48901765392) settled in 1m31s, live Pages parity verified 189/189 matched, and 4-profile install:local --all --update synced all 9 packages.",
+    "preventable_roundtrips": "Zero review/CI rework roundtrips on shipped work (2-for-2 first-round R1 Claude Opus 5.5 approvals — W96-A had 0 findings and W96-B had 3 low advisories targeted directly in Wave 97-B; 0 Aikido PR threads; 0 CI retries). Two preventable planning lessons surfaced: 1) W96-C was minted purely from raw byte percentage (33,013 / 36,000 B) without checking actual prose density; pre-inspecting openspec/specs/native-test-scheduling/spec.md (35,037 B) confirmed full multi-sentence English prose before minting Wave 97-C, preventing a repeat stall. 2) W96-A's literal git grep missed regex-escaped version pins in tests/release-notes.test.mjs (/1\\.24\\.15/); Wave 97-A preflight used regex-aware grep (0\\\\?\\.38\\\\?\\.12|1\\\\?\\.28\\\\?\\.12) to capture all 14 companions up front including tests/release-notes.test.mjs.",
+    "token_efficiency": "Fresh 0%-context Wave 96 Supervisor closed retired Wave 95 pane (term_49c2e65f-673a-42a1-b6a1-b038883b1ee9) on boot, overlapped W96-B review/PR/CI/merge and W96-A review/PR/CI/merge with W96-C execution, replaced W96-C's stalled 16m48s gpt-6.2-sol medium reasoning pass with incremental gpt-6.2-sol low before proving infeasibility and halting burn, ran live script/spec byte headroom + prose-density preflight during PR/Archive CI waits, and shipped Wave 96 briefs + minted/validated all 3 Wave 97 briefs during post-merge Verify/Publish CI with zero context compactions.",
+    "unexpected_footguns": "1) openspec/specs/delivery-wiki/spec.md was already compressed to telegraphic shorthand across all 43 requirements (+2,987 B headroom, 0 headroomAlerts); attempting to force < 31,500 B caused gpt-6.2-sol medium to stall 16m48s in a single reasoning turn and drove gpt-6.2-sol low to strip '- ' scenario list bullets (caught immediately by openspec_metadata Scenario list bullets). 2) tests/release-notes.test.mjs stores version assertions as escaped regex literals (1\\.24\\.15), missed by literal git grep unless backslash-tolerant regex grep is used. 3) scripts/verify-pages-parity.mjs expects positional ABSOLUTE_DIRECTORY BASE_URL arguments rather than --repo/--json flags.",
+    "headroom_pressure": "Wave 96 eliminated the acute openspec-delivery script hotspot (pr-fix-lineage.mjs 41,408->39,976 B, change-guard.mjs 40,945->39,913 B, finish-readiness.mjs 40,853->39,630 B — all < 40,000 B under the 42,000 B cap). Live main audit (41711e40) identifies the next acute tier for Wave 97: autonomous-implementation-review scripts at 98.6%-98.9% of their 41,500 B cap (worker-handoff.mjs 41,035 B, review-direct-adapters.mjs 40,975 B, review-preflight.mjs 40,958 B, review-direct-supervisor.mjs 40,903 B) and openspec/specs/native-test-scheduling/spec.md at 35,037 B (largest spec in repo, confirmed full multi-sentence English prose). 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across all changes, PRs, measured drop of infeasible W96-C, and archive closeout (pure Zero-Touch Wave-Train execution under carried bounds).",
+    "plan_overhaul_actions": "1) Shipped #735 (PR #739 at a9e54f1e) and #736 (PR #738 at 89657a41) via batched Archive PR #740 (41711e40), closed #737 not planned with measured-drop log (logs/2026-12/2026-12-12-wave96c-delivery-wiki-spec-headroom-measured-and-dropped.md), verified all 3 issues CLOSED, synced all 4 local profiles (9 packages each), and verified Verify skills (48901765337), Publish skills (48901765392), and 189/189 live Pages parity. 2) Minted 3 new 100%-disjoint, 0-shared-companion loop-improvement briefs into next/ for a full 3-way parallel Wave 97: priority-95 autonomous-implementation-review-script-headroom-relief-01m9krhv5n27ea7he72dcrae1j (relieve worker-handoff.mjs, review-direct-adapters.mjs, review-preflight.mjs, review-direct-supervisor.mjs <40,000 B; bump autonomous-implementation-review 0.38.13 / autonomous-orchestration 1.28.13 across all 14 pre-verified companions including tests/release-notes.test.mjs), priority-85 check-candidate-skill-sink-keyword-and-computed-methods-01m9krhv7pqy67dfhdkyesx17w (close all 3 Wave 96-B R1 advisories: property-position keyword-named methods, computed/string-literal method keys, and private/generator method fixtures), and priority-75 native-test-scheduling-spec-headroom-relief-01m9krhva5780xh2z99g28qvsc (reclaim >=3,000 B from full-prose native-test-scheduling/spec.md 35,037-><32,000 B while keeping '- **WHEN**'/'- **THEN**' bullets intact; overlap-check ok across all 3, 0 readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

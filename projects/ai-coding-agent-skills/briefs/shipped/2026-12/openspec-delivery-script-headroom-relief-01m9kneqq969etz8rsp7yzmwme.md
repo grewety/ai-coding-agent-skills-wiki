@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-script-headroom-relief
 change_id: openspec-delivery-script-headroom-relief-01m9kneqq969etz8rsp7yzmwme
-github_issue: "#735"
-lane: now
-status: active
-stage: implementing
-next_action: Driver implementing openspec-delivery script headroom relief (< 40,000 B) and 1.24.16 version sync
-worktree_head: ae0b5977
+github_issue: 735
+lane: shipped
+status: shipped
+stage: merged
+prs: "739, 740"
+next_action: PR #739 merged at a9e54f1e; awaiting W96-C for batched archive
+worktree_head: a9e54f1edf2c57ca16e71373624c6465026c67e0
 track: loop-improvement
 priority: 95
 depends_on: none
-scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/scripts/pr-fix-lineage.mjs, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/finish-readiness.mjs, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/scripts/pr-fix-lineage.mjs, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/finish-readiness.mjs, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: a9e54f1edf2c57ca16e71373624c6465026c67e0
+receipt_sha256: none
+summary: "Relieved pr-fix-lineage.mjs (39,976 B), change-guard.mjs (39,913 B), and finish-readiness.mjs (39,630 B) headroom < 40,000 B; synced openspec-delivery 1.24.16 / openspec-development 1.24.16 across all 13 companions (Issue #735, PR #739 at a9e54f1e, Archive PR #740 at 41711e40)"
 ---
 
 # Change Brief: Relieve `openspec-delivery` Script Byte Headroom
