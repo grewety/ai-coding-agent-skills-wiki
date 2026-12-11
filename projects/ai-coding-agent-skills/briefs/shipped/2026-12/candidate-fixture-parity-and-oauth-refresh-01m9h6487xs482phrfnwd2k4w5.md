@@ -4,19 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: candidate-fixture-parity-and-oauth-refresh
 change_id: candidate-fixture-parity-and-oauth-refresh-01m9h6487xs482phrfnwd2k4w5
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/537
-lane: now
-status: implementing
+github_issue: 537
+lane: shipped
+status: shipped
 stage: pr-open
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/540
+prs: "540, 541"
 worktree_head: 9d296d4b8ebcb2889b529089c7cfe4f5363602c6
 next_action: Waiting for PR #540 hosted CI and Aikido checks to settle (Claude Opus 5.5 R1 approved, rebased on 5bf22ca3)
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 49cc9fd2
+receipt_sha256: none
+summary: "Added 268ms fixture_duration_parity preflight check in scripts/check-candidate.mjs, hardened expired Claude host OAuth recovery guidance and bounded injectable refreshOAuth seam in scripts/run-readonly-review.mjs, restored options.evidenceOption in check-candidate.test.mjs, and switched release-notes.test.mjs to content-addressed slug matching (Issue #537, PR #540 at 93ec6766, Archive PR #541 at 49cc9fd2)."
 ---
 
 # Change Brief: Add Calibrated Fixture Parity Check to `check-candidate` and Harden Claude OAuth Refresh Hint

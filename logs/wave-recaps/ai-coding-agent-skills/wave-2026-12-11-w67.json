@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w67",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w67-verification.json",
+    "sha256": "269b7470af3cff9745e5633b9eabba6e0a8daff326306959a612f06ed3cdafb9"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w67-friction.json",
+      "sha256": "19e6fc62396fdb35f573e9771ab96cfd3314661251ccae22697e56d97d8312cd"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9h6cj00xhy3rjp6cs72cgmw",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w67-friction.json",
+        "sha256": "19e6fc62396fdb35f573e9771ab96cfd3314661251ccae22697e56d97d8312cd"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9h6cj00xhy3rjp6cs72cgmw",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w67-friction.json",
+        "sha256": "19e6fc62396fdb35f573e9771ab96cfd3314661251ccae22697e56d97d8312cd"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 67 shipped 2 parallel changes — macos-timings-ci-spec-parity-and-active-run-fixture (#538, PR #539 at 5bf22ca3) and candidate-fixture-parity-and-oauth-refresh (#537, PR #540 at 93ec6766) plus batched Archive PR #541 (49cc9fd2, 21s fast-path PR CI) — in ~39m total wall-clock (down from ~43m in W66 and ~70m in W65). Single-job macos-latest cleared both PRs with ZERO starvation reruns (10m17s on PR #539 with live TEST_SHARD_TIMINGS_MS verified across 75 files; 13m43s on PR #540), while Ubuntu (3m36s-3m56s) and all 8 Windows shards (2m58s-4m51s) finished under 5m with 0 flakes. Parallel Codex gpt-6.2-sol Drivers finished in 5m05s (#538, 125.0k tokens) and 10m31s (#537, 122.3k tokens), and overlapping PR #539 CI with Driver A let #537 rebase cleanly onto 5bf22ca3 before opening PR #540 (zero stale-base CI waste). macOS (10-14m) is now the sole CI tail; operator-approved C1 brief managed-ci-runners-avrea-vs-blacksmith-benchmark-01m9hcs0ymkk3bapqb7wbtbcz9 is promoted at priority 90 for Wave 68 to A/B benchmark Avrea vs. Blacksmith vs. GitHub-hosted runners.",
+    "preventable_roundtrips": "Zero CI failures and zero review rejections: #538 R1 (1m02s), #537 R1 (1m35s), and batched Archive PR #541 closure (43s) all passed Claude Opus 5.5 on the first pass with 0 critical/high/medium findings. One minor scope stop occurred on Driver A (#537) because tests/fixture-shards.json lists 5 legacy uncalibrated suites not enforced by tests/test-shard.test.mjs; Supervisor aligned the legacy exclusion set directly in 2m without spawning a second Driver pass, bringing fixture_duration_parity to 268ms on Windows.",
+    "token_efficiency": "Fresh 0%-context Wave 67 Supervisor closed retired Wave 66 pane (term_a1298622-31ae-4789-a77c-b2e8311a350f) on startup, stayed well under 65% context with zero compactions, used strictly reactive timers, handled operator interactive Avrea/Blacksmith org audits and C1 promotion in parallel with Wave 67 without stalling CI, and rotates cleanly into a fresh 0%-context Wave 68 visible pane (waves_remaining: 4).",
+    "unexpected_footguns": "1) tests/fixture-shards.json contains 15 suites while only 10 are calibrated in tests/fixture-durations.json (5 legacy suites have 43 unrecorded fixtures). 2) node:module registerHooks requires Node >=22.15 while package.json declares >=22. 3) scripts/check-candidate.mjs reached 49,386 B against the 49,500 B headroom warning threshold (114 B remaining). 4) GitHub org runner-group REST inspection required admin:org on the Windows gh keyring; audit confirmed both Blacksmith (3 public-enabled org runner groups) and Avrea (repo-level JIT app) are installed and ready.",
+    "headroom_pressure": "Headroom near-miss on scripts/check-candidate.mjs at 49,386/49,500 B (99.8% of headroom warning, 114 B remaining) — immediately addressed by priority-80 Wave 68 brief check-candidate-headroom-and-fixture-sum-parity-01m9hdzqyph11k248j4v99vv5a to extract scripts/fixture-duration-parity.mjs and recover >4 KB headroom. All 9 skill packages, scripts/run-readonly-review.mjs (38,244 B), specs, and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) remain well within caps.",
+    "unnecessary_interruptions": "Zero unnecessary interruptions during Wave 67 delivery; Decision Cards A/B/C were strictly operator-initiated infrastructure choices on Avrea vs. Blacksmith managed CI runner evaluation and C1 promotion.",
+    "plan_overhaul_actions": "1) Shipped #538 (PR #539 at 5bf22ca3) and #537 (PR #540 at 93ec6766) via batched Archive PR #541 (49cc9fd2, 21s fast-path CI), synced all 4 local skill profiles, and retired all 3 worktrees cleanly. 2) Promoted operator-approved priority-90 brief managed-ci-runners-avrea-vs-blacksmith-benchmark-01m9hcs0ymkk3bapqb7wbtbcz9 into next/ after live-verifying both Avrea and Blacksmith org installations. 3) Minted and promoted file-disjoint priority-80 brief check-candidate-headroom-and-fixture-sum-parity-01m9hdzqyph11k248j4v99vv5a into next/ to recover >4 KB headroom on scripts/check-candidate.mjs, add Node <22.15 registerHooks guard, and enforce fixture-shards.json worker-sum parity locally (forming a 2-Driver parallel Wave 68). 4) runbooks/pitfalls.md stays minimal at 7/15 [external] rules."
+  }
+}

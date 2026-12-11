@@ -4,19 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: macos-timings-ci-spec-parity-and-active-run-fixture
 change_id: macos-timings-ci-spec-parity-and-active-run-fixture-01m9h331q13jcn49cangthx3xq
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/538
-lane: now
-status: implementing
+github_issue: 538
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 track: loop-improvement
 priority: 60
 depends_on: none
 scope_paths: .github/workflows/ci.yml, tests/pr-watch-snapshot.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: ci-supply-chain, native-test-scheduling
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/539
+prs: "539, 541"
 worktree_head: 5bf22ca3e964128dba4117d3adafe8c4a2e97453
 next_action: Merged to main at 5bf22ca3; awaiting PR #540 merge for batched Wave 67 archive PR
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 49cc9fd2
+receipt_sha256: none
+summary: "Restored TEST_SHARD_TIMINGS on unsharded macos-latest CI job (live-verified across 75 files), aligned ci-supply-chain (10-job matrix) and native-test-scheduling (replay titles) specs, and fixed activeFailure/activeThread workflow fixtures in pr-watch-snapshot.test.mjs (Issue #538, PR #539 at 5bf22ca3, Archive PR #541 at 49cc9fd2)."
 ---
 
 # Change Brief: Restore macOS Timings Env, CI Spec Matrix Count, and Active-Run Fixture
