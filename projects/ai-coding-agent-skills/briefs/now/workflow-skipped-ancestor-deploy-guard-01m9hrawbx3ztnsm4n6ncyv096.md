@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: workflow-skipped-ancestor-deploy-guard
 change_id: workflow-skipped-ancestor-deploy-guard-01m9hrawbx3ztnsm4n6ncyv096
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 569
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Codex Driver (gpt-6.2-sol) implementing Wave 72-C (#569) in linked worktree"
+worktree_head: 0f6b77ffb838e44e5fe57bd3c2f512262e4e1e51
 track: loop-improvement
 priority: 75
 depends_on: none

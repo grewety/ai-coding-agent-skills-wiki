@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-matrix-parity-extraction-and-primitive-shape-tests
 change_id: check-candidate-matrix-parity-extraction-and-primitive-shape-tests-01m9hraw9x297n4qqtg3v0y5gj
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 568
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Codex Driver (gpt-6.2-sol) implementing Wave 72-B (#568) in linked worktree"
+worktree_head: 0f6b77ffb838e44e5fe57bd3c2f512262e4e1e51
 track: loop-improvement
 priority: 85
 depends_on: none

@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-win32-six-shard-recalibration-from-live-timings
 change_id: blacksmith-win32-six-shard-recalibration-from-live-timings-01m9hraw7zbh9ms5xdg0mgnjwf
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 567
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Codex Driver (gpt-6.2-sol) implementing Wave 72-A (#567) in linked worktree"
+worktree_head: 0f6b77ffb838e44e5fe57bd3c2f512262e4e1e51
 track: loop-improvement
 priority: 95
 depends_on: none
