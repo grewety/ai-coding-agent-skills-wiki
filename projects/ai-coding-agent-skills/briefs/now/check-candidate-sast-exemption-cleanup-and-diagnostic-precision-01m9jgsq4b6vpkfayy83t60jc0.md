@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-sast-exemption-cleanup-and-diagnostic-precision
 change_id: check-candidate-sast-exemption-cleanup-and-diagnostic-precision-01m9jgsq4b6vpkfayy83t60jc0
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 644
+lane: now
+status: implementing
+stage: implementation
+worktree_head: 0bde4a12697ad4a0389dcb151625758108f15aea
+next_action: Driver W83-A implementing SAST exemption cleanup, diagnostic precision, and retry validation
 track: loop-improvement
 priority: 100
 depends_on: none

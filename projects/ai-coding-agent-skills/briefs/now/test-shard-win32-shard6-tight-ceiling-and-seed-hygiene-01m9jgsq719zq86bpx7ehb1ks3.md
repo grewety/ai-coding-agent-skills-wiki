@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-shard6-tight-ceiling-and-seed-hygiene
 change_id: test-shard-win32-shard6-tight-ceiling-and-seed-hygiene-01m9jgsq719zq86bpx7ehb1ks3
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 645
+lane: now
+status: implementing
+stage: implementation
+worktree_head: 0bde4a12697ad4a0389dcb151625758108f15aea
+next_action: Driver W83-B tightening Shard 6/6 ceiling, trimming redundant seeds, and unifying spec independence wording
 track: loop-improvement
 priority: 95
 depends_on: none

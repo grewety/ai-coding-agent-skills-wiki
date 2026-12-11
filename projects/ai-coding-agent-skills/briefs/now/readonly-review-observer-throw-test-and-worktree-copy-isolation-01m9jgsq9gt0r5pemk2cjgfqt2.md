@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-observer-throw-test-and-worktree-copy-isolation
 change_id: readonly-review-observer-throw-test-and-worktree-copy-isolation-01m9jgsq9gt0r5pemk2cjgfqt2
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 646
+lane: now
+status: implementing
+stage: implementation
+worktree_head: 0bde4a12697ad4a0389dcb151625758108f15aea
+next_action: Driver W83-C adding throwing-observer test and worktree copy-mode diagnostics
 track: loop-improvement
 priority: 85
 depends_on: none
