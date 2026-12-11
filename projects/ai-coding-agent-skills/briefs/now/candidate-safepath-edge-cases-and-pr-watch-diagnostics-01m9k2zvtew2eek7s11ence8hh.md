@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: candidate-safepath-edge-cases-and-pr-watch-diagnostics
 change_id: candidate-safepath-edge-cases-and-pr-watch-diagnostics-01m9k2zvtew2eek7s11ence8hh
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 702
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 9f228bc0
+next_action: Driver W91-C expanding safePath rejection coverage and pr-watch pair diagnostics
 track: loop-improvement
 priority: 75
 depends_on: none

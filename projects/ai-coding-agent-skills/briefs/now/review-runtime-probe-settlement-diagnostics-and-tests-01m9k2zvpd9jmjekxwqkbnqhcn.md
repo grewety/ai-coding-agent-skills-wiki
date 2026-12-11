@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: review-runtime-probe-settlement-diagnostics-and-tests
 change_id: review-runtime-probe-settlement-diagnostics-and-tests-01m9k2zvpd9jmjekxwqkbnqhcn
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 700
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 9f228bc0
+next_action: Driver W91-A implementing review-runtime probe settlement diagnostics + version bump 0.38.10 / 1.28.10
 track: loop-improvement
 priority: 95
 depends_on: none
