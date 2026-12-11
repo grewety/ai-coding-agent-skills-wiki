@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-headroom-and-fixture-sum-parity
 change_id: check-candidate-headroom-and-fixture-sum-parity-01m9hdzqyph11k248j4v99vv5a
 github_issue: 543
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Codex Driver extracting fixture-duration-parity.mjs, adding worker-sum parity and Node <22.15 guard in linked worktree"
-worktree_head: 49cc9fd274c6026b51c96a540636a5cc5cffbf02
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "#544"
+next_action: "Merged at 175654e9; awaiting PR #545 merge for batched Wave 68 archive"
+worktree_head: 175654e97c36dd422ebc81d394406851d54fc07e
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/fixture-duration-parity.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: acad8e6c
+receipt_sha256: none
+summary: "Extracted scripts/fixture-duration-parity.mjs (4,546 B) and scripts/candidate-subprocess.mjs, reducing scripts/check-candidate.mjs from 49,386 B to 44,665 B (4,835 B headroom), enforced local fixture-shards.json worker-sum parity across all 9 CI suites (253 ms on Windows), and added Node <22.15 registerHooks guard (Issue #543, PR #544 at 175654e9, Archive PR #546 at acad8e6c)."
 ---
 
 # Change Brief: Recover `check-candidate.mjs` Headroom and Enforce Fixture Shard Sum Parity

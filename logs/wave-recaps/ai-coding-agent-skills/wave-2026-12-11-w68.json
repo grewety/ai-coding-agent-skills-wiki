@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w68",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w68-verification.json",
+    "sha256": "92b1a516133de91f0a79be31035f84654fc3cabb3e62688b4e00bec6ed5a44ec"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w68-friction.json",
+      "sha256": "12958f4977e6f3f44812979029760a8bfdb723828666b112a821b8a25aa2db77"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 68 shipped 2 parallel changes (#543 PR #544 at 175654e9, #542 PR #545 at a6950a4e) plus batched Archive PR #546 (acad8e6c) AND executed 4 live workflow_dispatch A/B runner benchmarks in ~48m total wall-clock. Parallel Codex gpt-6.2-sol Drivers finished in 7m40s (#543) and 7m45s (#542). Hosted macos-latest remained the sole CI bottleneck (9m40s on PR #544, 13m+ on PR #545), which our live A/B benchmark decisively solved: Blacksmith finished the entire 10-job matrix in 5m02s (1m42s Ubuntu, 4m17s unsharded macOS, 1m32s-2m25s Windows with 100% tool parity) vs. Avrea 7m45s (Ubuntu failed mount-overlap, macOS 7m02s) and GitHub >13m. Wave 69-A immediately adopts Blacksmith (1 Ubuntu + 2 macOS + 6 Windows = 9 jobs, projected ~2m30s wall-clock — a ~5x PR CI speedup) with automatic fork-safe fallback to free GitHub-hosted runners.",
+    "preventable_roundtrips": "Zero CI failures and zero flakes across PR #544, PR #545, and Archive PR #546 (all 10+10 native jobs and fast-path archive green on first run). #543 passed Claude Opus 5.5 R1 in 39s (0 medium+ findings) and Archive PR #546 passed closure review in 31s (0 findings). #542 required 1 quick 35s R2 incremental pass after R1 (1m08s) caught a genuine pwsh LASTEXITCODE propagation bug and embedded double-quote stripping on pwsh <7.3 in ci-runner-benchmark.yml — fixed directly by Supervisor in <1m without spawning a second Driver.",
+    "token_efficiency": "Fresh 0%-context Wave 68 Supervisor closed retired Wave 67 pane (term_74aa4406-403f-437f-b7b0-850a4da15a3c) on startup, stayed well below 65% context with zero compactions, used Orca tui-idle fast-wakeups (<1s wake) + reactive schedule floors, overlapped PR #544 CI with #542 R1/R2 review (zero stale-base CI waste), overlapped batched Wave 68 archive + closure review + Publish skills with the live A/B benchmarks, and rotates cleanly into a fresh 0%-context Wave 69 visible pane.",
+    "unexpected_footguns": "1) Running npm run test:shard under Git Bash (shell: bash) on Windows in ci-runner-benchmark.yml triggered identical tests/gate-capture.test.mjs provenance failures (tests 11-12) across all 3 providers (github, avrea, blacksmith), whereas ci.yml default pwsh passed 100% — tracked in Wave 69-A (switch benchmark Windows workload to pwsh) and Wave 69-B (shell-agnostic Windows provenance in evidence-retention.mjs). 2) avrea-ubuntu-latest-4-vcpu failed tests/agy-implementer.test.mjs (implementer-sandbox.mjs:318 mount-overlap check) — tracked in Wave 69-B. 3) verify-pages-parity.mjs requires an absolute directory path before the URL (189/189 matched once passed). 4) WinGet catalog has not published OpenAI.Codex 0.175.0 yet (latest in winget remains 0.174.0).",
+    "headroom_pressure": "Eliminated the Wave 67 headroom near-miss: scripts/check-candidate.mjs dropped from 49,386 B to 44,665 B (4,835 B headroom below 49,500 B warning threshold) via extraction of scripts/fixture-duration-parity.mjs (4,546 B) and scripts/candidate-subprocess.mjs. All 9 skill packages, specs, scripts, and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) are cleanly within caps.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 68; all operator interactions were operator-initiated questions/grants (Codex update request, macOS shard history question, autonomous runner adoption + macOS split grant, and +10 waves / +3h budget extension).",
+    "plan_overhaul_actions": "1) Shipped #543 (PR #544 at 175654e9) and #542 (PR #545 at a6950a4e) via batched Archive PR #546 (acad8e6c), synced all 4 local profiles, verified Publish skills (48702806714) and 189/189 live Pages parity, and recorded the live A/B benchmark Go decision in references/managed-ci-runners-avrea-vs-blacksmith-benchmark.md. 2) Minted priority-95 adopt-blacksmith-managed-ci-runners-01m9hh86wpzf2sypgbchc1zk41 (1 Ubuntu + 2 macOS + 6 Windows on Blacksmith with fork-safe GitHub-hosted fallback), priority-85 fix-gate-capture-bash-provenance-and-sandbox-mount-parity-01m9hh86yzwgy1kkhqxm1xdknz (Windows Git Bash gate-capture + Linux container sandbox mount-overlap), and priority-75 fixture-parity-worker-count-and-minimum-check-01m9hh8716aan019t1wtkrmaf0 in next/. 3) Promoted #354 (aikido-insecure-cicd-pipeline-triage-01m9fypbgyesff2tjg6ydkhfpt) into next/ sequenced after Blacksmith adoption (Wave 70). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

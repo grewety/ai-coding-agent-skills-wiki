@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: managed-ci-runners-avrea-vs-blacksmith-benchmark
 change_id: managed-ci-runners-avrea-vs-blacksmith-benchmark-01m9hcs0ymkk3bapqb7wbtbcz9
 github_issue: 542
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Codex Driver implementing workflow_dispatch benchmark, spec delta, and tests in linked worktree"
-worktree_head: 49cc9fd274c6026b51c96a540636a5cc5cffbf02
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "#545"
+next_action: "Waiting for PR #545 native CI + Aikido checks to settle before squash-merge and live A/B benchmark dispatches"
+worktree_head: 525ca34cad0943893b97d52b1e14d6a0e2598b4e
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: .github/workflows/ci-runner-benchmark.yml, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs
 scope_specs: ci-supply-chain
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: acad8e6c
+receipt_sha256: none
+summary: "Added isolated workflow_dispatch CI runner A/B benchmark (.github/workflows/ci-runner-benchmark.yml) with supply-chain tests and ran live GitHub vs. Avrea vs. Blacksmith benchmarks (Blacksmith won decisively: 5m02s total, 1m42s Ubuntu, 4m17s unsharded macOS, 1m32s-2m25s Windows with 100% tool parity; Go decision recorded in references/managed-ci-runners-avrea-vs-blacksmith-benchmark.md; Issue #542, PR #545 at a6950a4e, Archive PR #546 at acad8e6c)."
 ---
 
 # Change Brief: Managed CI Runners A/B Benchmark (Avrea vs. Blacksmith vs. GitHub-Hosted)
