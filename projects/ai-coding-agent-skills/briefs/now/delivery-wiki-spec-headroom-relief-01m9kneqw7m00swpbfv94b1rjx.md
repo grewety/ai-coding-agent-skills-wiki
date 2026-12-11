@@ -4,16 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-spec-headroom-relief
 change_id: delivery-wiki-spec-headroom-relief-01m9kneqw7m00swpbfv94b1rjx
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#737"
+lane: now
+status: active
+stage: implementing
+next_action: Driver authoring delivery-wiki delta spec to reclaim byte headroom (< 31,500 B)
+worktree_head: ae0b5977
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: none
 scope_specs: delivery-wiki
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Change Brief: Relieve `delivery-wiki` Spec Byte Headroom

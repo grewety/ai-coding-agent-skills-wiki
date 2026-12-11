@@ -4,16 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-sinks-precision-and-hints
 change_id: check-candidate-skill-sinks-precision-and-hints-01m9kneqsstnhrjye1vc1p66et
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#736"
+lane: now
+status: active
+stage: implementing
+next_action: Driver tightening skill sink method detection, warning-only lstat/size checks, and remediation hints in check-candidate
+worktree_head: ae0b5977
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Change Brief: Tighten Skill Sink Method Detection and Remediation Hints in `check-candidate`
