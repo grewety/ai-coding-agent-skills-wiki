@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-overage-warning-and-base-parity-edge-tests
 change_id: readonly-review-overage-warning-and-base-parity-edge-tests-01m9jmppa9b50w1h9tsjpm3n9m
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/660
+lane: now
+status: implementing
+stage: implementing
+worktree_head: ae29f00aa1e5ec53869b2866a209b87a955bcb3f
+next_action: Driver W85-A implementing Claude overageStatus=allowed_warning acceptance, prompt/verdict collision diagnostics, and base-parity edge tests
 track: loop-improvement
 priority: 100
 depends_on: none

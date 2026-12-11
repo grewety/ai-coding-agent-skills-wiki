@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-non-tautological-stability-and-max-sum-pin
 change_id: test-shard-non-tautological-stability-and-max-sum-pin-01m9jmppesr8wd36tw1a5ez73s
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/659
+lane: now
+status: implementing
+stage: implementing
+worktree_head: ae29f00aa1e5ec53869b2866a209b87a955bcb3f
+next_action: Driver W85-C implementing non-mutating Shard 5 stability tests and win32/6 176,800 ms max sum pin
 track: loop-improvement
 priority: 90
 depends_on: none

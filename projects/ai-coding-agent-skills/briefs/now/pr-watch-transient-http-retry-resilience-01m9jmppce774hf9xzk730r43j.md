@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-transient-http-retry-resilience
 change_id: pr-watch-transient-http-retry-resilience-01m9jmppce774hf9xzk730r43j
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/658
+lane: now
+status: implementing
+stage: implementing
+worktree_head: ae29f00aa1e5ec53869b2866a209b87a955bcb3f
+next_action: Driver W85-B implementing bounded transient GitHub poll error retries in delivery-cli pr-watch
 track: loop-improvement
 priority: 95
 depends_on: none
