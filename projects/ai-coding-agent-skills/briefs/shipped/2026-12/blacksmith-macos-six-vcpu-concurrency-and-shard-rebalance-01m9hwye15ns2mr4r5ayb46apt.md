@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-macos-six-vcpu-concurrency-and-shard-rebalance
 change_id: blacksmith-macos-six-vcpu-concurrency-and-shard-rebalance-01m9hwye15ns2mr4r5ayb46apt
-github_issue: "#581"
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: ea5279c9db1892393e344c60c73019b7688d8dfd
-next_action: Driver W74-A implementing 6-vCPU macOS concurrency, darwin/2 rebalance, and spec delta
+github_issue: 581
+lane: shipped
+status: shipped
+stage: merged
+prs: "586, 587"
+worktree_head: 4710b0b1ca8dd45176f063f6c46131b94ae7429e
+next_action: Squash-merged PR #586 at 4710b0b1; creating batched Wave 74 Archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 4710b0b1ca8dd45176f063f6c46131b94ae7429e
+receipt_sha256: none
+summary: "Raised sharded darwin concurrency limit 4->6, rebalanced darwin/2 Blacksmith cohorts (cutting live macOS 2/2 from 168-172s to 109-110s; PR #586 123s/109s, main 131s/110s), added test-shards rmSync retry, pinned hostedWindowsSixShardCeilings, and aligned native-test-scheduling spec to 37,281 B (Issue #581, PR #586 at 4710b0b1, Archive PR #587 at 36467318)"
 ---
 
 # Change Brief: Unlock 6-vCPU Blacksmith macOS Concurrency and Rebalance Darwin/2 Shards
@@ -29,7 +34,7 @@ Eliminate the remaining Blacksmith macOS `2/2` CI critical path observed on live
    - Add `{ recursive: true, force: true, maxRetries: 6, retryDelay: 50 }` to `rmSync(root, ...)` in `tests/test-shards.mjs:420` so fixture runner teardown is resilient to macOS APFS / Windows `ENOTEMPTY`/`EBUSY`.
    - Update `tests/native-test-scheduling.test.mjs` for the sharded macOS `6`-process platform limit (e.g. `parallelism: 8` -> `6`, `parallelism: 3` -> `3`).
 2. **Rebalance `darwin/2` cohorts in `scripts/test-shard.mjs` to eliminate the `+42 s` CPU-sum / `+44–58 s` wall-time skew on shard `2/2`:**
-   - Replace the legacy 6-suite `blacksmithMacosCohorts[1]` bundle on `darwin/2` (which forced `protected-finish`, `low-touch-delivery`, `delivery-operations-briefs`, `delivery-runtime`, `review-direct-receipts`, and `item55-goal-first` onto shard `2/2` together) with balanced `darwin/2` separation rules (keeping `lineageSuites` apart and `reviewSuites` apart) so both Blacksmith macOS shards balance tightly on both summed CPU work (`<= 255 s` each across median weights, `<= 270 s` across the five recorded Blacksmith runs) and peak lane load, targeting live Blacksmith macOS shards `<= ~130 s` without changing `darwin/4`, `win32/6`, or `win32/8` assignments.
+   - Replace the legacy 6-suite `blacksmithMacosCohorts[1]` bundle on `darwin/2` (which forced `protected-finish`, `low-touch-delivery`, `delivery-operations-briefs`, `delivery-runtime`, `review-direct-receipts`, and `item55-goal-first` onto shard `2/2` together) with balanced `darwin/2` separation rules (keeping `lineageSuites` apart and `reviewSuites` apart) so both Blacksmith macOS shards balance tightly on both summed CPU work (`<= 255 s` each across median weights, `<= 270 s` across runs `48717129518`, `48716512369`, `48717735568`, `48720658192`, and `<= 277.3 s` on run `48723594760` whose combined spans total `554.475 s`) and peak lane load, targeting live Blacksmith macOS shards `<= ~130 s` without changing `darwin/4`, `win32/6`, or `win32/8` assignments.
 3. **Close PR #579 R1 low findings #1 & #3 in `tests/test-shard.test.mjs` and `openspec/specs/native-test-scheduling/spec.md`:**
    - Pin the exact `hostedWindowsSixShardCeilings` values via `assert.deepEqual` in `tests/test-shard.test.mjs` so accidental constant loosening cannot silently pass both scorer and test.
    - Author an OpenSpec spec delta for `openspec/specs/native-test-scheduling/spec.md` (`skip_specs` omitted / `false`) updating `Bounded native fixture concurrency` (sharded macOS limit `6` instead of `4`) and aligning the `Balanced macOS replay estimates` summed-work + peak ceilings with `tests/test-shard.test.mjs`, keeping projected `openspec/specs/native-test-scheduling/spec.md` strictly `<= 38,500 B`.

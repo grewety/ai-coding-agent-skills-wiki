@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: retry-recursive-tempdir-cleanup-across-remaining-test-suites
 change_id: retry-recursive-tempdir-cleanup-across-remaining-test-suites-01m9hwye33yceqvmb724mmc73p
-github_issue: "#582"
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: ea5279c9db1892393e344c60c73019b7688d8dfd
-next_action: Driver W74-B implementing retry-resilient recursive tempdir cleanup across 5 test suites
+github_issue: 582
+lane: shipped
+status: shipped
+stage: merged
+prs: "585, 587"
+worktree_head: b62b22d37b27af7702715ea11ee1ebb54212dec6
+next_action: Squash-merged PR #585 at b62b22d3; awaiting W74-A PR #586 merge for batched Wave 74 Archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/pages-parity.test.mjs, tests/ci-supply-chain.test.mjs, tests/implementer-sandbox.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: b62b22d37b27af7702715ea11ee1ebb54212dec6
+receipt_sha256: none
+summary: "Routed recursive tempdir cleanup through removeScratch in delivery-operations/wave-train and added maxRetries:6/retryDelay:50 across 20 cleanup sites in 5 high-churn test suites (Issue #582, PR #585 at b62b22d3, Archive PR #587 at 36467318)"
 ---
 
 # Change Brief: Retry Recursive Tempdir Cleanup Across Remaining Test Suites

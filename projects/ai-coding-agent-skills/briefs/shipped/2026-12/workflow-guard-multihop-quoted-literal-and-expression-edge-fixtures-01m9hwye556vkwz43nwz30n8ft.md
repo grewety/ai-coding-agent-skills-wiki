@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: workflow-guard-multihop-quoted-literal-and-expression-edge-fixtures
 change_id: workflow-guard-multihop-quoted-literal-and-expression-edge-fixtures-01m9hwye556vkwz43nwz30n8ft
-github_issue: "#583"
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: ea5279c9db1892393e344c60c73019b7688d8dfd
-next_action: Driver W74-C implementing multi-hop quoted-literal and expression edge fixtures in workflow-hardening.test.mjs
+github_issue: 583
+lane: shipped
+status: shipped
+stage: merged
+prs: "584, 587"
+worktree_head: e13893a33b65628277a77e5b675e100bca662ff6
+next_action: Squash-merged PR #584 at e13893a3; awaiting W74-A and W74-B for batched Wave 74 Archive PR
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: tests/workflow-hardening.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: e13893a33b65628277a77e5b675e100bca662ff6
+receipt_sha256: none
+summary: "Restored 5-job multi-hop quoted-literal workflow-guard fixture and pinned scanner token-polarity behavior for comparison and function-argument edge forms (Issue #583, PR #584 at e13893a3, Archive PR #587 at 36467318)"
 ---
 
 # Change Brief: Pin Multi-Hop Quoted-Literal and Expression Edge Fixtures in Workflow Guard

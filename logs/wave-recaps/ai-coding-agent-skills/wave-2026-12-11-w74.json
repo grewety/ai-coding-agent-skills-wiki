@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w74",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w74-verification.json",
+    "sha256": "37c5880e71c70397875e8823dafbce2ed38c937d7fcbbe0a23af499d19fa4dc0"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w74-friction.json",
+      "sha256": "56b249db32eef45b4b93a88eaf00a99084ce33a3fd7fc7e7361da03ba597e6a6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 74 shipped 3 parallel changes (#583 PR #584 at e13893a3, #582 PR #585 at b62b22d3, #581 PR #586 at 4710b0b1) plus batched Archive PR #587 (36467318) in ~27m end-to-end (2m faster than Wave 73's 29m), including post-merge Verify skills (48732963296 in 28s), Publish skills (48732962953 in 1m48s — 1m38s build + 10s deploy), 4-profile local sync, and 189/189 live Pages byte parity. Major live CI speedup confirmed across two back-to-back Blacksmith runs: PR #586 (48732054208) dropped macOS 2/2 from 168-172s down to 109s (1/2 123s, 2/2 109s) and main 4710b0b1 (48732546094) confirmed 131s / 110s, eliminating macOS as the CI critical path (-59 to -63s tail reduction). New CI critical path identified from Wave 74 live runs: Blacksmith Windows 6/6 hit 169s (48731491241) and 163s (48732054208) and 4/6 hit 139-149s while 3/6 finished in 98-113s (+41-71s spread). Root cause: win32/6 Shard 6/6 carries the heaviest modeled sum (181.7s vs 168.3s-174.3s) and packs both protected-finish.test.mjs (49.9s) and delivery-runtime.test.mjs (50.2s) onto one shard even though win32/8 separates them. Targeted as Wave 75 priority-95 brief blacksmith-windows-six-shard-rebalance-and-protected-finish-separation-01m9hypjms8z5g3bxgj01vw381.",
+    "preventable_roundtrips": "W74-B (#582, 40s) and W74-C (#583, 43s) passed Claude Opus 5.5 R1 on the first round with 0 blocking findings; W74-A (#581) had one productive R1->R2 cycle (1m22s R1 caught legacy hosted darwin/2 clauses in the unmodified 'Duration-weighted test-file partitioning with hotspot separation' requirement; 2m50s R2 remediation + 50s R2 incremental review yielded 0-finding approval). All 4 PRs passed CI on the first try (3m04s, 3m23s, 3m07s, ~30s) with 0 flakes. One preventable local CLI roundtrip: pr-watch --settle-all on freshly opened Archive PR #587 exited immediately on observation 1 with state 'unverified' ('Incomplete check-run rollup') because evidence-cli.mjs:167 throws on a transient ~100ms GraphQL-vs-REST check-run count lag instead of retrying like lines 195-200 do; a retry 2s later settled immediately. Targeted as Wave 75 priority-85 brief pr-watch-retry-transient-incomplete-check-run-rollup-01m9hypjptffx7e2mkavdhdejb.",
+    "token_efficiency": "Fresh 0%-context Wave 74 Supervisor closed retired Wave 73 pane (term_006d679c-6d15-4340-b1de-86221b9598e9) on boot, stayed comfortably below 65% context with zero compactions, launched 3 parallel gpt-6.2-sol Drivers in visible Orca panes with <= 500-char file pointers and tui-idle fast-wakeups, overlapped W74-C R1 + PR #584 CI with W74-A/B execution and reviews, used --prior-review/--prior-head incremental R2 review on W74-A before serialized rebase (avoiding stale-base CI runs across all 3 PRs), and closed each Driver pane + retired each worktree immediately on merge.",
+    "unexpected_footguns": "1) evidence-cli.mjs:167 throws fatal 'Incomplete check-run rollup' on observation 1 when GraphQL statusCheckRollup lags REST check-runs right after PR creation; targeted in Wave 75-B. 2) Merging PR #584 advanced origin/main while W74-B was still based on ea5279c9, causing run-readonly-review.mjs --base origin/main to fail fast before rebase; rebasing W74-B onto origin/main before R1 solved it cleanly and avoided double-checking. 3) verify-pages-parity.mjs takes positional ABSOLUTE_DIRECTORY BASE_URL (not --json); invoked directly against a temporary build-distribution --out dir with 189/189 parity. 4) Remaining bare recursive rm/rmSync teardown calls exist in shared helpers (git-fixture-template, delivery-runtime-setup, implementer-runtime-fixtures, test-shards) and high-count suites (delivery-preflight 12, herdr-lifecycle-watch 9); targeted in Wave 75-C.",
+    "headroom_pressure": "All scripts, specs, packages, and pitfalls remain within caps: scripts/check-candidate.mjs 39,852 B, scripts/run-readonly-review.mjs 38,244 B (well under 49,500 B). Largest spec openspec/specs/native-test-scheduling/spec.md moved from 36,502 B to 37,281 B (+779 B, 1,219 B headroom below 38,500 B soft / 7,719 B below 45,000 B hard cap — Wave 75-A will keep its delta concise). Test inventory remains 75 files; all 9 skill packages and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) are cleanly within caps.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 74; all 3 changes, W74-A R2 remediation (zero-drift spec alignment), independent Claude Opus 5.5 reviews, serialized PR merges, batched Archive PR #587, 4-profile local sync, and 189/189 live Pages byte parity completed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #583 (PR #584 at e13893a3), #582 (PR #585 at b62b22d3), and #581 (PR #586 at 4710b0b1) via batched Archive PR #587 (36467318), verified all 3 issues closed, synced all 4 local profiles, verified Verify skills (48732963296), Publish skills (48732962953), and 189/189 live Pages parity. 2) Minted 3 disjoint Wave 75 loop-improvement briefs into next/: priority-95 blacksmith-windows-six-shard-rebalance-and-protected-finish-separation-01m9hypjms8z5g3bxgj01vw381 (separate protected-finish and delivery-runtime on win32/6 and rebalance Blacksmith Windows shards to cut 163-169s tail toward <= 140s), priority-85 pr-watch-retry-transient-incomplete-check-run-rollup-01m9hypjptffx7e2mkavdhdejb (treat transient GraphQL-vs-REST check-run rollup lag as retryable inside pr-watch --settle-all + bump openspec-delivery to 1.24.10 across companions), and priority-75 retry-recursive-tempdir-cleanup-in-shared-helpers-and-preflight-suites-01m9hypjrzjw308ff8kytxw9vw (harden 28 remaining recursive tempdir cleanup sites across shared helpers and delivery-preflight/herdr-lifecycle-watch). 3) Kept #356 and #357 quarantined in later/ (needs-details). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}
