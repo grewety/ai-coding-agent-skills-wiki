@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-steady-state-spec-and-option-validation-cleanup
 change_id: test-shard-steady-state-spec-and-option-validation-cleanup-01m9jchj4tpq197wcak2tfb1ak
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/632
+lane: now
+status: implementing
+stage: implementing
+worktree_head: a5644c169a064e733adab6c4a06f0cdc9762431a
+next_action: Driver W81-C implementing steady-state spec tightening and partitionTestFiles option validation
 track: loop-improvement
 priority: 85
 depends_on: none

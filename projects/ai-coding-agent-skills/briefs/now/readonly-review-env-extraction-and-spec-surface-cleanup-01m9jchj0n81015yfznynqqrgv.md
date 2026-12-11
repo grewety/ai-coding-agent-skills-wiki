@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-env-extraction-and-spec-surface-cleanup
 change_id: readonly-review-env-extraction-and-spec-surface-cleanup-01m9jchj0n81015yfznynqqrgv
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/630
+lane: now
+status: implementing
+stage: implementing
+worktree_head: a5644c169a064e733adab6c4a06f0cdc9762431a
+next_action: Driver W81-A implementing readonly-review-env extraction and Wave 80-A spec/export cleanup
 track: loop-improvement
 priority: 100
 depends_on: none

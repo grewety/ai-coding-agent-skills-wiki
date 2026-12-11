@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: recursive-cleanup-cold-scan-speed-and-sast-guard-hardening
 change_id: recursive-cleanup-cold-scan-speed-and-sast-guard-hardening-01m9jchj2qgrq5rpnavjbqrdzz
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/631
+lane: now
+status: implementing
+stage: implementing
+worktree_head: a5644c169a064e733adab6c4a06f0cdc9762431a
+next_action: Driver W81-B implementing cold-scan speed fix, readFile SAST guard, and Wave 80-C R2 cleanups
 track: loop-improvement
 priority: 95
 depends_on: none
