@@ -4,15 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: harden-subdir-recursive-cleanup-retries-and-add-check-candidate-guard
 change_id: harden-subdir-recursive-cleanup-retries-and-add-check-candidate-guard-01m9j727fnck1erxgcene8e0fx
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#618"
+lane: now
+status: in-progress
+stage: implementing
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: scripts/installers/stage.mjs, tests/helpers/private-temp.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs
 scope_specs: none
+worktree_head: 286fd9e171cc6da5e445200eef2d56d05a9b27ce
+next_action: Driver W79-C implementing and verifying local candidate commit
 updated: 2026-12-11
 ---
 

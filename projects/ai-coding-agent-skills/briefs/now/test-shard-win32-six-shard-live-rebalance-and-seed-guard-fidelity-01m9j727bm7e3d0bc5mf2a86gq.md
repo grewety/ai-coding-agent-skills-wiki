@@ -4,15 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-six-shard-live-rebalance-and-seed-guard-fidelity
 change_id: test-shard-win32-six-shard-live-rebalance-and-seed-guard-fidelity-01m9j727bm7e3d0bc5mf2a86gq
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#616"
+lane: now
+status: in-progress
+stage: implementing
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
+worktree_head: 286fd9e171cc6da5e445200eef2d56d05a9b27ce
+next_action: Driver W79-A implementing and verifying local candidate commit
 updated: 2026-12-11
 ---
 
