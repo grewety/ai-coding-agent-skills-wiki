@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: blacksmith-windows-shard1-and-shard4-tail-rebalance-and-ceiling-pinning
 change_id: blacksmith-windows-shard1-and-shard4-tail-rebalance-and-ceiling-pinning-01m9j0yqj10r3fg1s20nwkcvdm
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 track: loop-improvement

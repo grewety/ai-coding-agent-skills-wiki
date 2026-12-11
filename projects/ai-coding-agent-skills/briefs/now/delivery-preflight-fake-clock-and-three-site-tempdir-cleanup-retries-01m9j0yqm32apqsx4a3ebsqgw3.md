@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: delivery-preflight-fake-clock-and-three-site-tempdir-cleanup-retries
 change_id: delivery-preflight-fake-clock-and-three-site-tempdir-cleanup-retries-01m9j0yqm32apqsx4a3ebsqgw3
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 track: loop-improvement

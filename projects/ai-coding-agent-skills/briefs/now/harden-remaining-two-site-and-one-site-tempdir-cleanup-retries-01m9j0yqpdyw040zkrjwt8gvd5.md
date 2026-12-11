@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: harden-remaining-two-site-and-one-site-tempdir-cleanup-retries
 change_id: harden-remaining-two-site-and-one-site-tempdir-cleanup-retries-01m9j0yqpdyw040zkrjwt8gvd5
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 track: loop-improvement
