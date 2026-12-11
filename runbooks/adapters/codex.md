@@ -12,6 +12,7 @@ Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such 
    ```sh
    codex --approve-for-me -C "$CHANGE_WORKTREE" --add-dir "$CHANGE_RECORDS" --add-dir "$REPO_ROOT"
    ```
+   - On Windows (`win32`), never pass `--add-dir` on owner-private roots (`$RECORDS_ROOT`, which stamps Codex's sandbox SID onto NTFS ACLs), and provision Codex Driver worktrees with `worktree-lifecycle.mjs create --copy-node-modules` (retiring with `--remove-copied-node-modules`) so sandboxed Drivers do not fail on out-of-workspace NTFS junctions or empty primary `node_modules` via `npm ci`.
    - `--approve-for-me` (or **Approve for me** in desktop permissions) keeps the workspace sandbox active while routing eligible approval requests to Codex Auto-review. The operator still owns exact-plan approval, `finish`, and paid overrides.
    - Use `/status` inside the CLI to confirm active writable roots. Protected `.git` metadata writes, network calls, and paths outside writable roots still route through Auto-review.
 2. **Use `$` for skill commands:** invoke `$openspec-propose`, `$openspec-next`, and `$openspec-delivery` (`/` triggers Codex built-in TUI commands). Inside double-quoted shell strings, escape as `\$openspec-...` and place `--` before the prompt.

@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-win32-shard6-rebalance-and-spec-wording-precision
 change_id: test-shard-win32-shard6-rebalance-and-spec-wording-precision-01m9jegfh2fq3q0aad7e3k84af
 github_issue: 637
-lane: now
-status: implementing
-stage: implementation
-worktree_head: cf45ed2646f4ff0171bd2a69596d49c5b754f2a2
-next_action: Driver W82-A implementing Shard 6/6 rebalance and spec wording precision
+prs: "641, 643"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: 58f0dbd4dd3821e2f5e5f2fc5afbfe79d2c2b067
+next_action: PR #641 squash-merged at 58f0dbd4; awaiting Wave 82 batched archive PR
 track: loop-improvement
 priority: 100
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 58f0dbd4dd3821e2f5e5f2fc5afbfe79d2c2b067
+receipt_sha256: none
+summary: "Rebalanced Blacksmith Windows win32/6 Shard 6/6 (dropping live Shard 6/6 from 160s avg / 166s peak to 142s-145s across PR #641/#642), closed all 3 W81-C R1 lows, and reduced native-test-scheduling spec to 37,823 B (Issue #637, PR #641 at 58f0dbd4, Archive PR #643 at 0bde4a12)."
 ---
 
 # Change Brief: Rebalance Blacksmith Windows Shard 6/6 and Restore Native Test Scheduling Spec Precision

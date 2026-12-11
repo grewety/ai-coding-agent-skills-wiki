@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: readonly-review-ancestry-observer-seam-and-prior-head-tests
 change_id: readonly-review-ancestry-observer-seam-and-prior-head-tests-01m9jegfnpbf4d0h2dk4gbf3qk
 github_issue: 639
-lane: now
-status: implementing
-stage: implementation
-worktree_head: cf45ed2646f4ff0171bd2a69596d49c5b754f2a2
-next_action: Driver W82-C replacing readAncestry with observer seam and covering prior-head ancestry calls
+prs: "640, 643"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: 321319dca5231460f4ca016fced046d768d8c247
+next_action: PR #640 squash-merged at 321319dc; awaiting Wave 82 batched archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 321319dca5231460f4ca016fced046d768d8c247
+receipt_sha256: none
+summary: "Replaced bypassable readAncestry override with read-only argument observer callback in scripts/run-readonly-review.mjs (40,063 B) and covered all 3 --prior-head ancestry calls plus fail-closed divergence in tests/run-readonly-review.test.mjs (Issue #639, PR #640 at 321319dc, Archive PR #643 at 0bde4a12)."
 ---
 
 # Change Brief: Replace Readonly-Review readAncestry Override with Observer Seam and Cover All Prior-Head Ancestry Calls

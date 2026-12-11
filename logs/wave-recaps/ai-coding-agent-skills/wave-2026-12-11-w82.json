@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w82",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w82-verification.json",
+    "sha256": "39d9950cb90cfb2b52a19b6758349333c55fc408c3c8c743e04e8690f2f3e9fc"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w82-friction.json",
+      "sha256": "1c905d734b5cb4095b00fd5113a97e9472ed82a12cf3c5b5c6c1c1abd60d3b81"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj0031757brs5b6d9k3s",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w82-friction.json",
+        "sha256": "1c905d734b5cb4095b00fd5113a97e9472ed82a12cf3c5b5c6c1c1abd60d3b81"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-ci-failure-01m9h6cj00a7h1m7tjz4cxr459",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w82-friction.json",
+        "sha256": "1c905d734b5cb4095b00fd5113a97e9472ed82a12cf3c5b5c6c1c1abd60d3b81"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj0031757brs5b6d9k3s",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w82-friction.json",
+        "sha256": "1c905d734b5cb4095b00fd5113a97e9472ed82a12cf3c5b5c6c1c1abd60d3b81"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 82 shipped 3 parallel changes (#639 PR #640 at 321319dc, #637 PR #641 at 58f0dbd4, #638 PR #642 at 18d270ea) plus batched Archive PR #643 (0bde4a12) in ~35m end-to-end: parallel gpt-6.2-sol Drivers finished in 5m00s (W82-C), 8m56s (W82-A), and 9m12s (W82-B); all 3 passed Claude Opus 5.5 R1 review on the first round with 0 high/medium findings (W82-C 28s, W82-A 57s, W82-B 1m35s); PR #640 ran pre-rebalance CI in ~3m15s (win32/6 Shard 6/6 at 149s vs 1/6 at 99s), PR #641 ran post-rebalance CI in 2m55s (win32/6 Shard 6/6 dropped to 142s vs Wave 81's 160s avg / 166s peak, shards spread 121s-150s), PR #642 passed Aikido + 5/6 Windows + Linux + macOS (Shard 6/6 at 145s, 5/6 at 145s, 1/6 at 127s) with 1 transient Windows shard 4/6 smoke-adapter flake cleared on a 3m04s --failed rerun, Archive PR #643 settled in 41s, and post-merge Verify skills (48780835409), Publish skills (48780835445), 4-profile install:local --update, and 189/189 live GitHub Pages byte parity all passed. Live dogfooding of W82-B on the brand-new cold archive-wave-82 worktree confirmed 0 warnings, 0 headroomAlerts, recursive_cleanup_retries 22 ms (down from 235 ms in Wave 81), and script_static_scope 165 ms (down from 353 ms).",
+    "preventable_roundtrips": "1) Passing --link-node-modules when creating Windows Codex Driver worktrees caused sandboxed Drivers (W82-A, W82-C) to see an unreachable out-of-workspace NTFS junction and run npm ci --offline locally, which emptied primary/node_modules through the junction and caused our first run-readonly-review.mjs launch to fail with ERR_MODULE_NOT_FOUND (yaml) until restored in 1s via npm ci --offline. Updated runbooks/adapters/codex.md to mandate --copy-node-modules (and --remove-copied-node-modules on retire) for Windows Codex Driver worktrees and minted Wave 83-C to harden worktree-lifecycle.mjs diagnostics and round-trip copy tests. 2) Initial PR #640 watch script checked .checkRuns on pr-watch-snapshot.mjs output (which emits top-level state/mergeStateStatus) instead of combining pr-watch-snapshot.mjs state with gh api check-runs, adding ~2m idle wait before merge; fixed immediately for PR #641/#642/#643. 3) Zero review re-rounds, zero direct main-spec edits, and zero Aikido SAST findings occurred across all 4 PRs.",
+    "token_efficiency": "Fresh 0%-context Wave 82 Supervisor closed retired Wave 81 pane (term_9e7cd270-0824-4752-9894-ed77a43e6704) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=250-char file-pointer prompts and tui-idle fast-wakeups, overlapped W82-C R1 review and PR #640 CI with W82-A/W82-B execution and R1 reviews, serialized PR pushes strictly after preceding squash merges for zero throwaway CI runs, closed each Driver pane and retired each worktree immediately on settlement, and completed with zero compactions (rotating cleanly to fresh Wave 83 Supervisor).",
+    "unexpected_footguns": "1) Windows Codex sandbox cannot traverse out-of-workspace NTFS junctions created by --link-node-modules, causing sandboxed Drivers to treat node_modules as empty and run npm ci, emptying primary/node_modules through the junction and triggering worktree-lifecycle retire's real-directory guard (resolved immediately via npm ci --offline + --remove-copied-node-modules, documented in runbooks/adapters/codex.md, and targeted in Wave 83-C). 2) Transient Windows shard 4/6 flake in tests/implementer-runtime.test.mjs ('Windows smoke adapter returns the bounded worker result shape', duration_ms 183ms, outcome supervisor-failed) on PR #642 cleared on --failed rerun (logged for Pitfall #6 escalation if it recurs). 3) verify-pages-parity.mjs takes positional ABSOLUTE_DIRECTORY BASE_URL arguments and is not wrapped in package.json scripts.",
+    "headroom_pressure": "All caps remain healthy on 0bde4a12: openspec/specs/native-test-scheduling/spec.md dropped from 37,911 B to 37,823 B (677 B below 38,500 B soft cap); scripts/check-candidate.mjs 43,455 B (87.8%, 6,045 B below 49,500 B cap); scripts/recursive-cleanup-check.mjs 11,131 B; scripts/run-readonly-review.mjs 40,063 B (80.9%); scripts/readonly-review-env.mjs 4,980 B; scripts/test-shard.mjs 26,960 B; scripts/worktree-lifecycle.mjs 28,642 B; delivery-wiki 33,013 B; contained-independent-review 32,746 B; openspec-integration 32,344 B; release-train-supervision 29,986 B; worktree-readonly-review 24,387 B; 75 test files; openspec-delivery 44/50; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 82; all 3 changes, primary node_modules restoration, PR #642 transient Windows shard 4/6 --failed rerun, serial zero-throwaway PR merges, batched Archive PR #643, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 10 to 9; deadline unchanged at 2026-12-12T00:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #637 (PR #641 at 58f0dbd4), #638 (PR #642 at 18d270ea), and #639 (PR #640 at 321319dc) via batched Archive PR #643 (0bde4a12), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48780835409), Publish skills (48780835445), and 189/189 live Pages byte parity. 2) Updated runbooks/adapters/codex.md to require --copy-node-modules / --remove-copied-node-modules for Windows Codex Driver worktrees. 3) Minted 3 100%-disjoint Wave 83 loop-improvement briefs into next/ (speed & unblocking first, deleting superseded raw wave-* stubs): priority-100 check-candidate-sast-exemption-cleanup-and-diagnostic-precision (close all 6 W82-B R1 low advisories cleanly while keeping check-candidate.mjs < 44,500 B), priority-95 test-shard-win32-shard6-tight-ceiling-and-seed-hygiene (close all 3 W82-A R1 low advisories: tighten shard 6/6 regression ceiling, trim redundant non-heavy seeds, unify remaining independence wording while keeping spec < 37,800 B), and priority-85 readonly-review-observer-throw-test-and-worktree-copy-isolation (close W82-C R1 low #1 throwing-observer test + harden worktree-lifecycle copy-mode diagnostics and round-trip tests). 4) runbooks/pitfalls.md remains at 7/15 [external] rules."
+  }
+}

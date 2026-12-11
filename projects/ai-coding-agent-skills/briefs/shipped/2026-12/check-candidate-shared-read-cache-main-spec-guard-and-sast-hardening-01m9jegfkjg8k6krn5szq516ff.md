@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-shared-read-cache-main-spec-guard-and-sast-hardening
 change_id: check-candidate-shared-read-cache-main-spec-guard-and-sast-hardening-01m9jegfkjg8k6krn5szq516ff
 github_issue: 638
-lane: now
-status: implementing
-stage: implementation
-worktree_head: cf45ed2646f4ff0171bd2a69596d49c5b754f2a2
-next_action: Driver W82-B implementing shared read cache, main-spec guard, and SAST/cleanup hardening
+prs: "642, 643"
+lane: shipped
+status: shipped
+stage: pr-checks
+worktree_head: 778130fec9828c50ebc8a9ffdd4fa376ed51cc6c
+next_action: Waiting for PR #642 CI and Aikido checks to settle before squash merge
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 18d270ead4a762509e0f5221bcd4a72e3e3812de
+receipt_sha256: none
+summary: "Added shared per-run file read cache (eliminating cold-worktree recursive_cleanup_retries headroom alert: 235 ms -> 22 ms on cold archive-wave-82), added local non-archive main_spec_edits guard, and closed W81-B R1 lows #1/#3/#4 (Issue #638, PR #642 at 18d270ea, Archive PR #643 at 0bde4a12)."
 ---
 
 # Change Brief: Add Check-Candidate Shared Read Cache, Non-Archive Main-Spec Guard, and SAST/Cleanup Hardening
