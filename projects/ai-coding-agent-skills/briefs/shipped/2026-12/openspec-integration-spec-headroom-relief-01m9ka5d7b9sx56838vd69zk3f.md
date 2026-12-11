@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: openspec-integration-spec-headroom-relief
 change_id: openspec-integration-spec-headroom-relief-01m9ka5d7b9sx56838vd69zk3f
 github_issue: 723
-lane: now
-status: active
-stage: implementing
-next_action: Running Wave 94-C Codex gpt-6.2-sol Driver in linked worktree
-worktree_head: f61122d65d65c81a6b08a96906b67a24c5a327c7
+lane: shipped
+status: shipped
+stage: pr-open
+prs: "726, 727"
+next_action: Waiting for rebased PR #726 docs-only CI to settle on 9a7da365
+worktree_head: 9a7da3659274fe959064ada4a0016d1c0db012fa
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: none
 scope_specs: openspec-integration
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: f013c8a8d2d22ab5e544c6bc4f7415d2dac6c827
+receipt_sha256: none
+summary: "Relieved openspec-integration/spec.md byte headroom from 32,344 B to 30,499 B (+4,001 B margin below 34,500 B cap)"
 ---
 
 # Change Brief: Relieve `openspec-integration` Spec Byte Headroom

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w94",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w94-verification.json",
+    "sha256": "41e41318fb0e1112f3885d24a22a1fc43e4ee98c4ba75b328e85e448b7e4f0b4"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w94-friction.json",
+      "sha256": "7097352499353b9dc7b58fb93cc6835f63cfe4424a336295f5c5e0247532f78d"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 1,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj00jr0kq768phtegk15",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w94-friction.json",
+        "sha256": "7097352499353b9dc7b58fb93cc6835f63cfe4424a336295f5c5e0247532f78d"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-security-finding-01m9h6cj00gz155na2vpe8q9y4",
+      "slug": "wave-security-finding",
+      "kind": "security_finding",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w94-friction.json",
+        "sha256": "7097352499353b9dc7b58fb93cc6835f63cfe4424a336295f5c5e0247532f78d"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded security finding."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj00jr0kq768phtegk15",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w94-friction.json",
+        "sha256": "7097352499353b9dc7b58fb93cc6835f63cfe4424a336295f5c5e0247532f78d"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 94 shipped all 3 parallel loop-improvement changes (#722 PR #724 at 22379d91, #721 PR #725 at 228b2ac2, #723 PR #726 at f013c8a8) plus batched Archive PR #727 (96f1bf64) cleanly. W94-B finished in 2m21s, R1 Claude Opus 5.5 approved in 32s, and PR #724 settled all 9 Blacksmith jobs + Aikido in 4m35s (overlapped with W94-A and W94-C). W94-A took ~25m across 4 large scripts + 13 companions, R1 approved in 1m56s, PR #725 passed all 9 Blacksmith jobs + Aikido check-code in 4m16s, then required one 5m Aikido-fix attempt (R2 delta approved in 44s, CI 3m23s) plus Decision Card A for 4 medium Aikido false-positive threads. W94-C stalled ~16m reasoning over 2 dropped 'the' words in scenario headings until unstuck via --interrupt + 2-heading nudge (finished in 1m28s), needed one R1->R2 wording-precision roundtrip (R2 approved in 47s), and fast docs-only PR #726 settled in 55s after rebasing onto PR #725. Batched Archive PR #727 settled in 42s; post-merge Verify skills (48888215397) + Publish skills (48888215365) settled in 2m40s, live Pages parity verified 189/189 matched, and 4-profile install:local --all --update synced all 9 packages.",
+    "preventable_roundtrips": "Three preventable roundtrips surfaced and are directly targeted in Wave 95: 1) W94-A extracted new dynamic-path readFileSync/writeFile/open/openSync wrappers in skills/autonomous-ai-agents/autonomous-implementation-review/scripts/, triggering 4 medium aikido-pr-checks[bot] detect-non-literal-fs-filename threads (checkScriptSinks in scripts/check-candidate.mjs only scanned root scripts/*.mjs, missing skills/**/scripts/*.mjs); Wave 95-B extends checkScriptSinks to catch newly added dynamic-path fs wrappers in changed skill scripts offline in <100ms. 2) W94-C stalled 16m reasoning internally after check-candidate reported 2 dropped 'the' words in scenario headings; interrupting stalled Codex reasoning turns earlier when file mtimes stop advancing recovers >12m immediately. 3) W94-A brief listed 2 obsolete test filenames (tests/low-touch-review.test.mjs, tests/direct-cli-reviewer.test.mjs); Wave 95 briefs were verified against live tests/*.test.mjs before minting.",
+    "token_efficiency": "Fresh 0%-context Wave 94 Supervisor closed retired Wave 93 pane (term_98badbab-112d-4e07-a422-12183d4d60ce) on boot, pre-checked all 0.38.11/1.28.11 companion references via git grep before claiming briefs, overlapped W94-B PR #724 CI with W94-A/W94-C execution, held fast docs-only PR #726 behind PR #725 to avoid a redundant 4m Blacksmith rebase/CI cycle, audited live script/spec headroom during Archive PR #727 CI, and minted + overlap-checked all 3 Wave 95 briefs during post-merge Verify/Publish CI waits with zero context compactions.",
+    "unexpected_footguns": "1) aikido-pr-checks[bot] flags any added/modified line calling writeFile, open, openSync, handle.writeFile, readFileSync, or createReadStream with a non-literal first argument (even handle.writeFile(value) where value is content, not a path, and pre-existing main lines pulled into a diff hunk), blocking merge via unresolved threads even when Aikido Security: check code passes. 2) brief-ship rejects multiline YAML arrays (prs:\\n  - 725) and requires inline frontmatter (prs: [725, 727]). 3) Two test filenames cited in the Wave 94-A brief were obsolete; Drivers auto-discovered the live suites, and Wave 95 briefs now verify exact test filenames up front.",
+    "headroom_pressure": "Wave 94 relieved the acute reviewer script hotspot (review-direct-worktree.mjs 41,325->39,990 B, review-spend.mjs 41,311->39,995 B, review-candidate.mjs 41,265->39,945 B, review-inputs.mjs 41,204->39,981 B) and openspec/specs/openspec-integration/spec.md (32,344->30,499 B, +4,001 B below 34,500 B cap). Live audit identified the next acute tier for Wave 95: wiki-delivery-sync scripts at 98.6%-98.8% of their ceilings (wiki.mjs 37,063/37,500 B, wiki-overlap.mjs 38,021/38,500 B, wiki-env-probe.mjs 37,951/38,500 B). Next tier queued after Wave 95: openspec-delivery/scripts/{pr-fix-lineage.mjs 41,408/42,000 B, change-guard.mjs 40,945, finish-readiness.mjs 40,853} and autonomous-implementation-review/scripts/{worker-handoff.mjs 41,035/41,500 B, review-direct-adapters.mjs 40,975, review-preflight.mjs 40,958, review-direct-supervisor.mjs 40,903}. 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "One genuine governance Decision Card (Decision Card A) was emitted for the 4 medium aikido-pr-checks[bot] false-positive dispositions on PR #725 per AGENTS.md/PROJECT.md security-disposition rules (operator approved A1). Wave 95-B adds offline dynamic-path fs sink detection on changed skills/**/scripts/*.mjs in check-candidate.mjs so future refactors avoid introducing Aikido-triggering wrappers in the first place.",
+    "plan_overhaul_actions": "1) Shipped #722 (PR #724 at 22379d91), #721 (PR #725 at 228b2ac2), and #723 (PR #726 at f013c8a8) via batched Archive PR #727 (96f1bf64), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48888215397), Publish skills (48888215365), and 189/189 live Pages parity. 2) Minted 3 new 100%-disjoint loop-improvement briefs into next/ for a full 3-way parallel Wave 95: priority-95 wiki-delivery-sync-script-headroom-relief-01m9kk63kjr240h5n9r2kmkkja (relieve wiki.mjs <36,000 B and wiki-overlap.mjs/wiki-env-probe.mjs <37,000 B, bump wiki-delivery-sync 1.16.5 / delivery-operations 1.23.6), priority-85 check-candidate-skill-sinks-and-py-fixture-coverage-01m9kk63npag2amgfg66twtx27 (guard newly added dynamic-path fs wrappers in changed skills/**/scripts/*.mjs and add second reviewer .py fixture in checkByteCaps tests), and priority-75 openspec-integration-spec-wording-precision-01m9kk63qsmhp7fxcnazg3qd87 (restore all 6 Wave 94-C R2 low wording-precision qualifiers via minimal fast docs-only delta spec; overlap-check ok across all 3, zero readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

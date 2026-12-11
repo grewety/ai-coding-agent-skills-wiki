@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-py-caps-and-fixture-determinism
 change_id: check-candidate-py-caps-and-fixture-determinism-01m9ka5d5ayq9n53az32c3s9w7
 github_issue: 722
-lane: now
-status: active
-stage: implementing
-next_action: Running Wave 94-B Codex gpt-6.2-sol Driver in linked worktree
-worktree_head: f61122d65d65c81a6b08a96906b67a24c5a327c7
+lane: shipped
+status: shipped
+stage: merged
+prs: "724, 727"
+next_action: Merged in PR #724 at 22379d91; awaiting batched Wave 94 archive PR
+worktree_head: null
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 22379d914ea8bca15e35ac9f0d889d9a559acf07
+receipt_sha256: none
+summary: "Extended checkByteCaps to enforce 41,500 B cap on reviewer .py scripts and made the byte-cap regression test purely fixture-driven"
 ---
 
 # Change Brief: Enforce Reviewer Python Script Caps and Fixture-Only Byte-Cap Tests

@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: autonomous-implementation-review-script-headroom-relief
 change_id: autonomous-implementation-review-script-headroom-relief-01m9ka5d3bjcyh7s07eznm9g9e
 github_issue: 721
-lane: now
-status: active
-stage: implementing
-next_action: Running Wave 94-A Codex gpt-6.2-sol Driver in linked worktree
-worktree_head: f61122d65d65c81a6b08a96906b67a24c5a327c7
+lane: shipped
+status: shipped
+stage: merged
+prs: "725, 727"
+next_action: Merged in PR #725 at 228b2ac2; awaiting batched Wave 94 archive PR
+worktree_head: null
 track: loop-improvement
 priority: 95
 depends_on: none
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-spend.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-spend.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 228b2ac2176097a46f43d3c247fbb385dd419943
+receipt_sha256: none
+summary: "Relieved 4 reviewer scripts to <40,000 B (39,945-39,995 B) and bumped autonomous-implementation-review 0.38.12 / autonomous-orchestration 1.28.12"
 ---
 
 # Change Brief: Relieve `autonomous-implementation-review` Script Byte Headroom
