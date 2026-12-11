@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: fix-gate-capture-bash-provenance-and-sandbox-mount-parity
 change_id: fix-gate-capture-bash-provenance-and-sandbox-mount-parity-01m9hh86yzwgy1kkhqxm1xdknz
 github_issue: 548
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 69-B Codex gpt-6.2-sol Driver fixing Git Bash gate-capture provenance and Linux sandbox mount-overlap parity"
-worktree_head: acad8e6c75eb479dd268b58fdc1cfcbc76f55302
+lane: shipped
+status: shipped
+stage: merged
+prs: "551, 553"
+next_action: "Merged PR #551 (a12d31f5) on 9-job Blacksmith CI in 3m24s; awaiting Wave 69 batched closure archive"
+worktree_head: a12d31f53b310e4aeaf8e27fc66ae1fbace4d02f
 track: loop-improvement
 priority: 85
 depends_on: none
-scope_paths: skills/software-development/openspec-delivery/scripts/evidence-retention.mjs, tests/gate-capture.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-sandbox.mjs, tests/agy-implementer.test.mjs
+scope_paths: skills/software-development/openspec-delivery/scripts/evidence-cli.mjs, tests/gate-capture.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-sandbox.mjs, tests/agy-implementer.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: a12d31f5
+receipt_sha256: none
+summary: Resolved Windows Git Bash case-insensitive PATH/SYSTEMROOT lookup in evidence-cli.mjs and Linux /dev/shm scratch parity in implementer-sandbox.mjs with regression tests.
 ---
 
 # Change Brief: Fix Windows Git Bash Gate-Capture Provenance and Linux Sandbox Mount-Overlap Parity

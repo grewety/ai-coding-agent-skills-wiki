@@ -10,7 +10,7 @@ status: ready
 stage: brief
 track: security
 priority: 80
-depends_on: adopt-blacksmith-managed-ci-runners-01m9hh86wpzf2sypgbchc1zk41
+depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/workflows/ci-runner-benchmark.yml, .github/workflows/publish-skills.yml, .github/workflows/release.yml, tests/ci-supply-chain.test.mjs
 scope_specs: ci-supply-chain
 updated: 2026-12-11

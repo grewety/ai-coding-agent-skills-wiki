@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: adopt-blacksmith-managed-ci-runners
 change_id: adopt-blacksmith-managed-ci-runners-01m9hh86wpzf2sypgbchc1zk41
 github_issue: 547
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 69-A Codex gpt-6.2-sol Driver implementing Blacksmith CI adoption with fork-safe fallback"
-worktree_head: acad8e6c75eb479dd268b58fdc1cfcbc76f55302
+lane: shipped
+status: shipped
+stage: merged
+prs: "550, 553"
+next_action: "Merged PR #550 (22fc54f4) on 9-job Blacksmith CI in 3m07s; awaiting Wave 69 batched closure archive"
+worktree_head: 22fc54f4c26a339f4f464318079e64f00de12d11
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/workflows/ci-runner-benchmark.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: ci-supply-chain, native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 22fc54f4
+receipt_sha256: none
+summary: Adopted 9-job Blacksmith managed CI matrix (1 Ubuntu + 2 macOS + 6 Windows) with fail-closed 10-job GitHub-hosted fork fallback; cut full native PR CI from 10-14m to 3m07s-3m24s.
 ---
 
 # Change Brief: Adopt Blacksmith Managed CI Runners (2x macOS, 6x Windows, 1x Ubuntu) with Fork-Safe Fallback

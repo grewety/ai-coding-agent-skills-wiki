@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w69",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w69-verification.json",
+    "sha256": "5536402788343302a5133f6c2f624dd716cfc522936049ce7e9fa97ddb42d601"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w69-friction.json",
+      "sha256": "09aae67a92d23c91494b8ef9c2f9c85cdf14739f75e468bc6eb4ffc9371eb150"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 69 shipped 3 parallel changes (#547 PR #550 at 22fc54f4, #548 PR #551 at a12d31f5, #549 PR #552 at 31eba572) plus batched Archive PR #553 (f76d3c2f) in ~37m end-to-end (~42m including main Publish skills 48708753503 + 189/189 Pages parity). Adopting Blacksmith CI first cut full native PR CI from 10-14m to 3m07s (#550), 3m24s (#551), and 3m07s (#552) with 0 flakes (Ubuntu 1m32s-1m37s, 2-shard macOS 1m56s-2m32s, 6-shard Windows 1m51s-2m52s). Remaining critical-path tail: blacksmith-4vcpu-windows-2025 (4/6) consistently finished 21-38s behind other Windows shards and macOS (2m36s-2m52s) because win32/6 uses the generic greedy partitioner instead of hotspot-aware partitionWindowsJobs — targeted as Wave 70 priority-90 brief blacksmith-six-shard-windows-rebalance-01m9hkn5n223dxm51td59t6w2r.",
+    "preventable_roundtrips": "Zero CI failures, zero flakes, zero Driver rework rounds, and zero medium+ independent review findings across all 3 changes + batched archive. Claude Opus 5.5 approved all 3 implementation candidates + exact-SHA rebased heads and archive on first pass (34s-1m18s). Actionable low-severity review notes (expectedWorkerCounts missing-key check in fixture-duration-parity.mjs, unused ubuntu-latest entry in check-candidate.mjs:646, and /dev/shm writability probe in tests/agy-implementer.test.mjs) are consolidated into Wave 70 priority-75 brief fixture-parity-manifest-completeness-and-shm-probe-01m9hkn5q5kjyy3x1ce7cq7410.",
+    "token_efficiency": "Fresh 0%-context Wave 69 Supervisor closed retired Wave 68 pane (term_3b1896c7-cfc4-4e53-9cfb-d4a4afffdf14) on boot, stayed well under 65% context with zero compactions, ran 3 parallel gpt-6.2-sol Drivers in visible Orca terminals (4m08s, 8m50s, 10m08s) with tui-idle fast-wakeups, and published W69-A first so W69-B and W69-C ran on 3m Blacksmith CI. Lesson: deferring queued sibling #2/#3 Claude reviews until after rebase onto predecessor merge (since run-readonly-review --prior-head rejects rewritten rebase ancestry) avoids redundant pre-rebase reviews when PR #1 CI is already ~3m.",
+    "unexpected_footguns": "1) W69-B (#548) traced the Windows Git Bash gate-capture failure to case-sensitive PATH/SYSTEMROOT lookup in evidence-cli.mjs (not evidence-retention.mjs) and the Avrea Linux mount-overlap failure to /dev/shm scratch paths in implementer-sandbox.mjs; updated brief scope_paths cleanly. 2) run-readonly-review.mjs --prior-head rejects rebased commits (expected fail-closed ancestry check). 3) Publish skills on main took 3m29s build on GitHub-hosted ubuntu-latest plus Pages concurrency wait behind the prior merge.",
+    "headroom_pressure": "scripts/check-candidate.mjs is 45,322 B (< 45,500 B target, 4,178 B below 49,500 B warning threshold). Promoted specs: openspec/specs/ci-supply-chain/spec.md (18,963 B) and openspec/specs/native-test-scheduling/spec.md (35,892 B, ~80% of 45,000 B cap — monitor). Test inventory remains 75 files; all 9 skill packages and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) are cleanly within caps.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 69; full 3-PR wave executed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #547 (PR #550 at 22fc54f4), #548 (PR #551 at a12d31f5), and #549 (PR #552 at 31eba572) via batched Archive PR #553 (f76d3c2f), closed all 3 issues, synced all 4 local profiles, verified Verify skills (48708753607), Publish skills (48708753503), and 189/189 live Pages parity. 2) Unblocked #354 (aikido-insecure-cicd-pipeline-triage-01m9fypbgyesff2tjg6ydkhfpt, priority 80) in next/. 3) Minted priority-90 blacksmith-six-shard-windows-rebalance-01m9hkn5n223dxm51td59t6w2r and priority-75 fixture-parity-manifest-completeness-and-shm-probe-01m9hkn5q5kjyy3x1ce7cq7410 into next/ for a 3-Driver disjoint parallel Wave 70 (overlap-check & readiness-lint verified). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

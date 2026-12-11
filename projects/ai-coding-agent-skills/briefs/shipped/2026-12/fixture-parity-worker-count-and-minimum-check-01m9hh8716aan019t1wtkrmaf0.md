@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: fixture-parity-worker-count-and-minimum-check
 change_id: fixture-parity-worker-count-and-minimum-check-01m9hh8716aan019t1wtkrmaf0
 github_issue: 549
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 69-C Codex gpt-6.2-sol Driver enforcing fixed worker counts and registered > workers checks locally"
-worktree_head: acad8e6c75eb479dd268b58fdc1cfcbc76f55302
+lane: shipped
+status: shipped
+stage: merged
+prs: "552, 553"
+next_action: "Merged PR #552 (31eba572) on 9-job Blacksmith CI in 3m07s; awaiting Wave 69 batched closure archive"
+worktree_head: 31eba572efaf065ebc9996678583fe01eef8f979
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: scripts/fixture-duration-parity.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 31eba572
+receipt_sha256: none
+summary: "Enforced exact fixed worker counts for all 9 calibrated suites and registered > workers locally in scripts/fixture-duration-parity.mjs."
 ---
 
 # Change Brief: Enforce Exact Fixture Worker Count and Minimum Registered Fixture Checks Locally
