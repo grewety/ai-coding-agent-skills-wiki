@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: complete-remaining-recursive-tempdir-cleanup-retries-across-all-test-suites
 change_id: complete-remaining-recursive-tempdir-cleanup-retries-across-all-test-suites-01m9j38x9eqdz4pm031wek89dy
-github_issue: "#604"
-lane: now
-status: implementing
+github_issue: 604
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: e42ecc00
 next_action: Driver W77-C hardening all 31 remaining recursive tempdir cleanup sites across 20 test suites in worktree
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: tests/agent-setup.test.mjs, tests/agy-implementer.test.mjs, tests/claude-packaging.test.mjs, tests/external-verification.test.mjs, tests/generator-safety.test.mjs, tests/git-environment.test.mjs, tests/herdr-selection.test.mjs, tests/intent-driven-adr.test.mjs, tests/local-profile-installation.test.mjs, tests/low-touch-delivery.test.mjs, tests/native-installation.test.mjs, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/openspec-metadata.test.mjs, tests/openspec-naming.test.mjs, tests/openspec-routing.test.mjs, tests/orca-environment-support.test.mjs, tests/planning-boundary.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 9f6bf8db
+receipt_sha256: 1a674380
+prs: "607, 608"
+summary: "Added maxRetries: 6, retryDelay: 50 to all 31 remaining bare recursive rm/rmSync calls across 20 test suites preserving force semantics and reaching 100% retry coverage across all 75 tests/*.test.mjs files (Issue #604, PR #607 at 9f6bf8db, Archive PR #608 at 1a674380)"
 ---
 
 # Change Brief: Complete Remaining 31 Recursive Tempdir Cleanup Retries Across All 20 Remaining Test Suites

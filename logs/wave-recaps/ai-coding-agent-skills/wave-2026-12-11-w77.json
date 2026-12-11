@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w77",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w77-verification.json",
+    "sha256": "32f987888fc2644354b3df2c2b9fda5c57f85b19627d5549bfbb67653d0af674"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w77-friction.json",
+      "sha256": "a513c4bea84cc4d1920fbf8468eeeb3d9b0b19f916bb2d27576e42eb26888038"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 77 shipped 3 parallel changes (#602 PR #605 at 84f5ce5e, #603 PR #606 at 8f205c9d, #604 PR #607 at 9f6bf8db) plus batched Archive PR #608 (1a674380) in ~29m end-to-end (-24% faster than Wave 76's 38m; parallel Drivers: W77-A 7m25s, W77-B 9m12s, W77-C 12m0s; Claude Opus 5.5 R1 approvals: W77-A 55s, W77-B 1m11s, W77-C 47s, all 0 blocking findings; PR CI runs: 2m47s, 2m46s, 3m06s, Archive PR #608 42s; post-merge Verify skills 48749365237 in 40s, Publish skills 48749365142 in 118s, 4-profile local sync, and 189/189 live Pages byte parity). Giving W77-C the private-fixture runner command up front cut Driver C from 14-21m down to 12m0s, and W77-A's shipped `node scripts/test-shard.mjs --files ...` now makes targeted Windows verification a 1-command default for all future waves. Live Blacksmith Windows CI timings across all 3 Wave 77 PR runs (48747392081, 48747981822, 48748539911) exposed the next CI critical path: Shard 4/6 was the slowest shard on every run (148s, 141s, 155s -> 148s median), while Shard 5/6 ran 118s median (128s, 118s, 116s; -30s slack) and Shard 6/6 ran 124s median (124s, 110s, 134s; -24s slack) — targeted as Wave 78 priority-95 brief.",
+    "preventable_roundtrips": "Zero review rounds failed, zero CI flakes occurred, zero Claude OAuth refresh roundtrips were needed (and W77-B now automates bounded 10s OAuth refresh on expiry), and holding PR #606/#607 creation until the preceding PR merged eliminated all throwaway stale-base CI runs. One minor CLI syntax probe (`brief-move --change` vs `--change-id`) cost 1s locally and was immediately resolved via `--help`.",
+    "token_efficiency": "Fresh 0%-context Wave 77 Supervisor closed the retired Wave 76 pane (`term_305881de-d318-47b8-9a2c-cdc1202ea1c3`) on boot, stayed well below 65% context with zero compactions (358 KB / 189 lines transcript at closeout), launched 3 parallel `gpt-6.2-sol` Drivers in visible Orca panes with <= 250-char file-pointer prompts and `tui-idle` fast-wakeups, overlapped W77-A R1 + PR #605 CI with W77-B/C execution and R1 reviews, serialized PR #606/#607 after rebase to avoid stale-base CI runs, and closed each Driver pane + retired each worktree immediately on completion.",
+    "unexpected_footguns": "1) W77-A R1 low #1/#2/#3 surfaced that tightening `Measured shard file durations` in `native-test-scheduling/spec.md` dropped normative `SHALL` wording on 3 sentences and 2 scenario clauses, that shipped `blacksmithWindowsSeedGroups` lacked a direct unit assertion, and that `--files` strips `tests/` but not `./tests/`; all 3 targeted in Wave 78-A. 2) W77-B R1 low #1-#4 surfaced that `CLAUDE_CONFIG_DIR` is checked lexically rather than via `realpath` before refresh, that dropping `PATH`/`TEMP`/`TMP`/proxy/CA vars can hurt Windows/proxied default refresh, that abort rejects before awaiting SIGKILLed child exit, and that `launchWindowsHostClaude` scratch-retry options lack a direct unit test; all 4 targeted in Wave 78-B. 3) W77-C R1 low #1 surfaced that adding `maxRetries: 6, retryDelay: 50` to `tests/agent-setup.test.mjs:31` nested synchronous retries inside its 11-attempt 5.5s loop, and a static scan found the last 6 bare recursive `rm`/`rmSync` calls in `scripts/*.mjs` (`build-distribution`, `build-well-known-skills`, `check-candidate` x2, `install-local-skills`, `worktree-lifecycle`); all targeted in Wave 78-C.",
+    "headroom_pressure": "All scripts, specs, packages, and pitfalls remain cleanly within caps: `scripts/test-shard.mjs` 24,087 B, `scripts/run-readonly-review.mjs` 40,399 B, `scripts/check-candidate.mjs` 39,852 B (all well below 49,500 B). `openspec/specs/native-test-scheduling/spec.md` moved from 38,089 B to 38,245 B (255 B below 38,500 B soft cap / 6,755 B below 45,000 B hard cap — Wave 78-A enforces `<= 38,500 B` while restoring normative `SHALL` clauses). `openspec/specs/worktree-readonly-review/spec.md` is 20,778 B; `openspec-integration` 32,344 B; `delivery-wiki` 33,013 B; `release-train-supervision` 29,986 B. Test inventory remains 75 files; `openspec-delivery` 44/50 files; `runbooks/pitfalls.md` stays at 7/15 active `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 77; all 3 changes, independent Claude Opus 5.5 reviews, serialized PR merges, batched Archive PR #608, 4-profile local sync, and 189/189 live Pages byte parity completed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #602 (PR #605 at 84f5ce5e), #603 (PR #606 at 8f205c9d), and #604 (PR #607 at 9f6bf8db) via batched Archive PR #608 (1a674380), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48749365237), Publish skills (48749365142), and 189/189 live Pages parity. 2) Minted 3 100%-disjoint Wave 78 loop-improvement briefs into `next/`: priority-95 `test-shard-win32-shard4-rebalance-path-normalization-and-spec-fidelity` (rebalance Shard 4/6 148s tail onto 5/6 118s + close W77-A R1 low #1-#3), priority-85 `readonly-review-oauth-refresh-env-canonical-profile-and-child-settlement` (close W77-B R1 low #1-#4), and priority-75 `harden-remaining-script-recursive-cleanup-retries-and-deduplicate-agent-setup` (harden last 6 bare recursive `rm`/`rmSync` sites in `scripts/*.mjs` + close W77-C R1 low #1). 3) Kept #356 and #357 quarantined in `later/`. 4) `runbooks/pitfalls.md` remains minimal at 7/15 `[external]` rules."
+  }
+}

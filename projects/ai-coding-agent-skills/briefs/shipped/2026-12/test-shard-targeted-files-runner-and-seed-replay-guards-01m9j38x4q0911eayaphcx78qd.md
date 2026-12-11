@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-targeted-files-runner-and-seed-replay-guards
 change_id: test-shard-targeted-files-runner-and-seed-replay-guards-01m9j38x4q0911eayaphcx78qd
-github_issue: "#602"
-lane: now
-status: implementing
+github_issue: 602
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: e42ecc00
 next_action: Driver W77-A implementing --files runner, seed/replay guards, and spec delta in worktree
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 84f5ce5e
+receipt_sha256: 1a674380
+prs: "605, 608"
+summary: "Added --files/--file targeted private-runner mode in scripts/test-shard.mjs, validated blacksmithWindowsSeedGroups against win32/6 hotspot rules, exported pure assertBlacksmithWindowsReplayConfig, and synced native-test-scheduling spec at 38,245 B (Issue #602, PR #605 at 84f5ce5e, Archive PR #608 at 1a674380)"
 ---
 
 # Change Brief: Add Targeted-Files Private Runner Mode and Seed/Replay Guards to test-shard

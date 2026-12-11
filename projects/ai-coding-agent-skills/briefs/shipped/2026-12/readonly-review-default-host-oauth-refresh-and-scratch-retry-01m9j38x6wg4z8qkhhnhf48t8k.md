@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-default-host-oauth-refresh-and-scratch-retry
 change_id: readonly-review-default-host-oauth-refresh-and-scratch-retry-01m9j38x6wg4z8qkhhnhf48t8k
-github_issue: "#603"
-lane: now
-status: implementing
+github_issue: 603
+lane: shipped
+status: shipped
 stage: implementing
 worktree_head: e42ecc00
 next_action: Driver W77-B implementing default host OAuth refresh, scratch retries, and spec delta in worktree
@@ -16,6 +16,11 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 8f205c9d
+receipt_sha256: 1a674380
+prs: "606, 608"
+summary: "Wired default bounded 10s host OAuth refresh for --host-auth CLI invocations and added maxRetries: 6, retryDelay: 50 to launchWindowsHostClaude scratch cleanup in scripts/run-readonly-review.mjs with offline regression tests and worktree-readonly-review spec sync (Issue #603, PR #606 at 8f205c9d, Archive PR #608 at 1a674380)"
 ---
 
 # Change Brief: Wire Default Bounded Host OAuth Refresh and Scratch Cleanup Retries in run-readonly-review
