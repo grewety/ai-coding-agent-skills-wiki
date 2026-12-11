@@ -4,16 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: candidate-fixture-parity-and-oauth-refresh
 change_id: candidate-fixture-parity-and-oauth-refresh-01m9h6487xs482phrfnwd2k4w5
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/537
+lane: now
+status: implementing
+stage: implementing
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
-updated: 2026-12-10
+worktree_head: 6f47521e051a6c9d8abd23fb0d67792210f20b96
+next_action: Parallel Codex Driver A implementing fixture_duration_parity and OAuth refresh hardening
+updated: 2026-12-11
 ---
 
 # Change Brief: Add Calibrated Fixture Parity Check to `check-candidate` and Harden Claude OAuth Refresh Hint

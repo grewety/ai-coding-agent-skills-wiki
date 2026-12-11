@@ -4,16 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: macos-timings-ci-spec-parity-and-active-run-fixture
 change_id: macos-timings-ci-spec-parity-and-active-run-fixture-01m9h331q13jcn49cangthx3xq
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/538
+lane: now
+status: implementing
+stage: implementing
 track: loop-improvement
 priority: 60
 depends_on: none
 scope_paths: .github/workflows/ci.yml, tests/pr-watch-snapshot.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: ci-supply-chain, native-test-scheduling
-updated: 2026-12-10
+worktree_head: 6f47521e051a6c9d8abd23fb0d67792210f20b96
+next_action: Parallel Codex Driver B implementing macOS timings env, CI spec parity, and active-run fixture
+updated: 2026-12-11
 ---
 
 # Change Brief: Restore macOS Timings Env, CI Spec Matrix Count, and Active-Run Fixture
