@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: readonly-review-agy-live-qualification-and-dry-run-parity
 change_id: readonly-review-agy-live-qualification-and-dry-run-parity-01m9jsy2jx2dx98xkczbsgxn7d
 github_issue: 672
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: f1c4603c3412a7e6c8553a0ff6b1d4ace7fd60ed
-next_action: Driver W87-A implementing host-AgY Windows env/settings fix and dry-run prompt parity
+lane: shipped
+status: shipped
+stage: merged
+prs: "677, 678"
+worktree_head: c18347bf01a2e193e6a53ffd668765ffcc74e334
+next_action: PR #677 merged at c18347bf; creating Wave 87 batched archive PR
 track: loop-improvement
 priority: 100
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, scripts/readonly-review-env.mjs, tests/run-readonly-review.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: c18347bf01a2e193e6a53ffd668765ffcc74e334
+receipt_sha256: none
+summary: "Qualified live Windows host-AgY review (request-review + validated Windows APPDATA/LOCALAPPDATA/TEMP/TMP + SystemRoot fallback + denied_actions guard; live 1m13s claude-opus-5-5-medium verdict), aligned --dry-run committed-diff parity, and reduced run-readonly-review.mjs to 41,872 B (#672, PR #677, Archive PR #678 at d0a015b7)"
 ---
 
 # Change Brief: Qualify Live Host-AgY Review on Windows and Align Dry-Run Prompt Parity

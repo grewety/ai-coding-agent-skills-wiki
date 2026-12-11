@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-weights-single-read-and-test-file-headroom
 change_id: test-shard-weights-single-read-and-test-file-headroom-01m9jsy2nghvfgsgtkrejzy0cp
 github_issue: 673
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: f1c4603c3412a7e6c8553a0ff6b1d4ace7fd60ed
-next_action: Driver W87-B implementing single-read blacksmithWeights validation and test-shard headroom reclaim
+lane: shipped
+status: shipped
+stage: merged
+prs: "#676, #678"
+worktree_head: 4086f4f90bfb977ffa4ba9d0da62bc3184299415
+next_action: PR #676 merged at 4086f4f9; awaiting W87-A and Wave 87 batched archive PR
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 4086f4f90bfb977ffa4ba9d0da62bc3184299415
+receipt_sha256: none
+summary: "Eliminated double-index reads during blacksmithWindowsWeights validation with getter-backed regression test and reclaimed 3,054 B on tests/test-shard.test.mjs (49,478 B -> 46,424 B, 79 tests, 4 layouts 100% identical; #673, PR #676, Archive PR #678 at d0a015b7)"
 ---
 
 # Change Brief: Single-Read Blacksmith Weights Validation and Reclaim `test-shard.test.mjs` Headroom

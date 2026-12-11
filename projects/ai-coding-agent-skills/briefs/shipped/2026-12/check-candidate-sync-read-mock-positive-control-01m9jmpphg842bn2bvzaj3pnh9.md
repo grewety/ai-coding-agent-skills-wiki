@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-sync-read-mock-positive-control
 change_id: check-candidate-sync-read-mock-positive-control-01m9jmpphg842bn2bvzaj3pnh9
 github_issue: 674
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: f1c4603c3412a7e6c8553a0ff6b1d4ace7fd60ed
-next_action: Driver W87-C implementing check-candidate sync-read mock positive control and openSync/readSync guard
+lane: shipped
+status: shipped
+stage: merged
+prs: "#675, #678"
+worktree_head: ffd1ba1ec253e75711e1c2577df315c093a44d5d
+next_action: PR #675 merged at ffd1ba1e; awaiting Wave 87 batched archive PR
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: ffd1ba1ec253e75711e1c2577df315c093a44d5d
+receipt_sha256: none
+summary: "Added explicit positive control to fs.readFileSync mock and guarded fs.openSync/readSync/closeSync against redundant cached script reads in tests/check-candidate.test.mjs while leaving scripts/check-candidate.mjs untouched at 44,054 B (#674, PR #675, Archive PR #678 at d0a015b7)"
 ---
 
 # Change Brief: Add Positive Control and Sync-API Coverage for Check-Candidate Shared-Read Test

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w87",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w87-verification.json",
+    "sha256": "f67d72f4c9c91b3200d66bf3bc3896d929ec6bd15d5e80512b11518361c23b0f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w87-friction.json",
+      "sha256": "f616da60f19e6ed40be3be3ad049d3ff56617dec042d7bc720e573a46238a3fc"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 87 shipped 3 parallel changes (#674 PR #675 at ffd1ba1e, #673 PR #676 at 4086f4f9, #672 PR #677 at c18347bf) plus batched Archive PR #678 (d0a015b7) in ~49m end-to-end with zero CI flakes and zero CI reruns: parallel gpt-6.2-sol Drivers finished in 4m45s (W87-C), 6m30s (W87-B), and 7m25s (W87-A); W87-C and W87-B passed R1 Claude Opus 5.5 read-only review in 48s and 49s (0 critical/high/medium); W87-A passed R1 Claude review in 55s, then live Windows host-AgY dogfooding exposed that toolPermission: 'strict' auto-denies headless read_file on agy 1.5.25; a single warm-pane R2 remediation (~5m15s) restored toolPermission: 'request-review', closed all 3 R1 lows, passed R2 Claude review in 1m06s, and passed live Windows end-to-end run-readonly-review.mjs --client agy --host-auth --model claude-opus-5-5-medium qualification in 1m13s (exit 0, valid exact-HEAD verdict, Windows Job quiescence); Blacksmith CI settled in 2m45s on PR #675, 3m23s on PR #676, 3m46s on PR #677, and 43s on Archive PR #678; post-merge Verify skills (48818908783) + Publish skills (48818908660) + 189/189 live GitHub Pages byte parity settled in 2m18s, and 4-profile install:local --all --update succeeded.",
+    "preventable_roundtrips": "Zero CI flakes and zero CI reruns. One R2 roundtrip occurred on W87-A (#672) because Driver A switched toolPermission from 'request-review' to 'strict' without live agy 1.5.25 verification; Supervisor live Windows qualification caught the auto-denied read_file immediately (17s exit with denied_actions: ['read_file']) before PR creation, saving a broken merge. Also, live Windows qualification revealed that gemini-4-carbon-medium takes ~48s/turn on 100k-token multi-file worktree reviews (exceeding 180s-240s bounds), whereas claude-opus-5-5-medium via agy --host-auth completed cleanly in 1m13s and supervised 1-turn gemini-4-carbon-medium settled in 5.82s.",
+    "token_efficiency": "Fresh 0%-context Wave 87 Supervisor closed retired Wave 86 pane (term_2db99143-eb9e-472f-a0d7-77eb31d019f9) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=241-char file-pointer prompts and tui-idle fast-wakeups, overlapped W87-C PR #675 CI with W87-B R1 review and W87-A R1 review, overlapped W87-B PR #676 CI with W87-A live probes and warm-pane R2 remediation (avoiding cold-start rework), serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, retired each worktree immediately on merge, and completed cleanly with zero compactions before rotating to Wave 88.",
+    "unexpected_footguns": "1) On live agy 1.5.25, toolPermission: 'strict' auto-denies read_file even when permissions.allow includes read_file(*) or read_file(**), returning status: SUCCESS with response: '' and denied_actions: [{action: 'read_file'}]; toolPermission: 'request-review' + allowNonWorkspaceAccess: false + explicit allow/deny is required and verified live. 2) Running a background live agy probe with cwd inside W87-C's worktree briefly held a Windows directory handle during worktree-lifecycle retire until the probe was cancelled and pruned. 3) gemini-4-carbon-medium on multi-file 100k-token worktree reviews exceeded 180s-240s wall bounds (~48s/turn), whereas claude-opus-5-5-medium via agy --host-auth settled in 1m13s. 4) W87-A R2 lows #1/#2 (raw ENOENT on missing host home dir; unvalidated Windows HOME parity) and W87-B live AgY low #1 / R1 low #1 (hotspotNeighbors missing-suite index -1 guard; only 76 B below 46,500 B on tests/test-shard.test.mjs) were captured directly into disjoint Wave 88 briefs.",
+    "headroom_pressure": "Wave 87 reclaimed 1,148 B on scripts/run-readonly-review.mjs (43,020 B -> 41,872 B, 84.6% of 49,500 B cap; scripts/readonly-review-env.mjs 7,428 B) and 3,054 B on tests/test-shard.test.mjs (49,478 B -> 46,424 B, 76 B below the 46,500 B target — Wave 88 brief queued to reclaim >= 2 KB further to < 44,500 B). All other caps remain healthy on d0a015b7: scripts/test-shard.mjs 28,225 B; scripts/check-candidate.mjs 44,054 B (89.0%); scripts/recursive-cleanup-check.mjs 13,665 B; scripts/worktree-lifecycle.mjs 29,116 B; skills/software-development/openspec-delivery/scripts/evidence-cli.mjs 37,242 B; external-verification.mjs 39,413 B; openspec/specs/worktree-readonly-review/spec.md 26,213 B; openspec/specs/native-test-scheduling/spec.md 37,707 B; 75 test files; openspec-delivery 44/50 files; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 87; all 3 changes, W87-A R2 zero-drift live-qualification remediation, serial zero-throwaway PR merges, batched Archive PR #678, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 15 to 14; deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #674 (PR #675 at ffd1ba1e), #673 (PR #676 at 4086f4f9), and #672 (PR #677 at c18347bf) via batched Archive PR #678 (d0a015b7), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48818908783), Publish skills (48818908660), and 189/189 live Pages byte parity. 2) Minted 2 new 100%-disjoint loop-improvement briefs into next/ to form a full 3-way parallel Wave 88: priority-95 readonly-review-agy-home-validation-and-windows-home-guard (W87-A R2 lows #1/#2), priority-85 test-shard-hotspot-presence-assertion-and-extra-headroom (W87-B live AgY low #1 + R1 low #1 reclaiming < 44,500 B), paired with existing priority-75 pr-watch-http-stderr-precision-and-eof-coverage (overlap-check ok across all 3). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}
