@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: harden-remaining-two-site-and-one-site-tempdir-cleanup-retries
 change_id: harden-remaining-two-site-and-one-site-tempdir-cleanup-retries-01m9j0yqpdyw040zkrjwt8gvd5
 github_issue: "#597"
-prs: none
-lane: now
-status: active
-stage: implementing
-worktree_head: f5ce462db270b2d660edc445d36742b7e2492cb0
-next_action: Driver W76-C hardening 8 two-site and 12 one-site recursive tempdir cleanup suites
+prs: "#598"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: ff0c999c1f3567ecc1557bd2c471d3f7e59def06
+next_action: PR #598 merged; awaiting batched Wave 76 archive PR
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: tests/openspec-workspace.test.mjs, tests/publishing.test.mjs, tests/record-io-containment.test.mjs, tests/terminal-adapters.test.mjs, tests/delivery-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/worker-handoff.test.mjs, tests/run-implementer.test.mjs, tests/pr-watch.test.mjs, tests/run-readonly-review.test.mjs, tests/check-candidate.test.mjs, tests/gate-capture.test.mjs, tests/change-guard.test.mjs, tests/evidence-retention.test.mjs, tests/implementer-runtime.test.mjs, tests/implementer-claims.test.mjs, tests/low-touch-review.test.mjs, tests/item55-finish-credits.test.mjs, tests/item55-review-concurrency.test.mjs, tests/xdg-records.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: e42ecc004b9ffec29d6dcf2d0b5b7acb81c87948
+receipt_sha256: none
+summary: Harden Remaining 2-Site and Core 1-Site Recursive Tempdir Cleanups Across Test Suites
 ---
 
 # Change Brief: Harden Remaining 2-Site and Core 1-Site Recursive Tempdir Cleanups Across Test Suites

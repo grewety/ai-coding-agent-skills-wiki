@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: blacksmith-windows-shard1-and-shard4-tail-rebalance-and-ceiling-pinning
 change_id: blacksmith-windows-shard1-and-shard4-tail-rebalance-and-ceiling-pinning-01m9j0yqj10r3fg1s20nwkcvdm
 github_issue: "#595"
-prs: none
-lane: now
-status: active
-stage: implementing
-worktree_head: f5ce462db270b2d660edc445d36742b7e2492cb0
-next_action: Driver W76-A implementing win32/6 shard 1/6 & 4/6 rebalance and replay ceiling pinning
+prs: "#599"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: 48b0b4f7cc2188e536fe6d462b0e027b5a05a7d5
+next_action: PR #599 merged; awaiting batched Wave 76 archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: e42ecc004b9ffec29d6dcf2d0b5b7acb81c87948
+receipt_sha256: none
+summary: Rebalance Blacksmith Windows Shards 1/6 and 4/6 Against 5/6 and Pin Replay Ceilings
 ---
 
 # Change Brief: Rebalance Blacksmith Windows Shards 1/6 and 4/6 Against 5/6 and Pin Replay Ceilings

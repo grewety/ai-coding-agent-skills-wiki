@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w76",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w76-verification.json",
+    "sha256": "bc02019634ba3e1d3b38fc4d7ed8ce5890735e060e27b9f6fa289e15ecd9cd5a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w76-friction.json",
+      "sha256": "0b73fe04e5260023f03ad74efcc351786295f5bd4c2bd6ee8ccb1e36eda1700e"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 76 shipped 3 parallel changes (#597 PR #598 at ff0c999c, #595 PR #599 at 48b0b4f7, #596 PR #600 at 497e0e09) plus batched Archive PR #601 (e42ecc00) in ~38m end-to-end (parallel Drivers: W76-C 14m, W76-A 15m, W76-B 21m; Claude Opus 5.5 R1 approvals: W76-C 37s, W76-A 58s, W76-B 46s, all 0 blocking findings; PR CI runs: 2m49s, 2m29s, 3m05s, Archive PR #601 49s; post-merge Verify skills 48744371862 in 55s, Publish skills 48744371942 in 121s, 4-profile local sync, and 189/189 live Pages byte parity). Live Blacksmith Windows CI impact confirmed across 3 post-merge runs (48742834381, 48743313936, 48743399838): Shard 1/6 dropped -24s from 152s to 128s median, Shard 4/6 dropped -7s from 149s to 142s median, Shard 5/6 soaked up work from 99s to 132s median, collapsing the 6-shard median spread from +53s down to just 14s (128-142s medians across all 6 shards). New critical path surfaced inside Driver local verification: W76-B (21m) and W76-C (14m) lost +6-10m each because bare `node --test <suites...>` on Windows failed `privatePath()` directory-custody checks under `%TEMP%`, forcing manual reruns through the repository's private-fixture runner. Targeted as Wave 77 priority-95 brief (`--files` private-runner mode in `scripts/test-shard.mjs`).",
+    "preventable_roundtrips": "All 3 changes passed Claude Opus 5.5 R1 on the first round with 0 blocking findings and all 4 PRs passed CI on the first try with 0 flakes. Two preventable local roundtrips surfaced: (1) Both W76-A and W76-C R1 invocations initially aborted in 6s on expired Claude host OAuth (`scripts/run-readonly-review.mjs` already implements bounded 10s `AbortController` `refreshOAuth` in `hostOAuthToken()`, yet the CLI entrypoint leaves `refreshOAuth` undefined, forcing a manual `claude -p \"Reply with OK.\"` shell refresh) — targeted directly in Wave 77-B (`priority: 85`); (2) Running bare `node --test` on Windows-custody suites (`protected-finish`, `intent-driven-adr`, etc.) in Driver worktrees caused avoidable local failures before switching to the private-fixture runner — targeted in Wave 77-A (`priority: 95`).",
+    "token_efficiency": "Fresh 0%-context Wave 76 Supervisor closed the retired Wave 75 pane (`term_d2875c17-ed81-4b39-a49f-a180f56ab90a`) on boot, stayed well below 65% context with zero compactions (420 KB / 233 lines transcript), launched 3 parallel `gpt-6.2-sol` Drivers in visible Orca panes with <= 250-char file-pointer prompts and `tui-idle` fast-wakeups, overlapped PR #598 CI with W76-A R1 and W76-B execution, overlapped PR #599 CI with W76-B R1, serialized PR merges after rebase to avoid stale-base CI runs, and closed each Driver pane + retired each worktree immediately on completion.",
+    "unexpected_footguns": "1) `scripts/run-readonly-review.mjs` line 730 calls `runReview(process.argv.slice(2))` without a default `refreshOAuth` callback even though `hostOAuthToken()` already supports a bounded 10s refresh hook, causing cold expired-OAuth aborts on `--host-auth`, and `launchWindowsHostClaude` `rm(scratch, { recursive: true, force: true })` lacks `maxRetries: 6, retryDelay: 50`; both targeted in Wave 77-B. 2) W76-A R1 low findings #1/#2 caught that `blacksmithWindowsSeedGroups` is not validated against `win32/6` `separate` hotspot rules before seeding and that `tests/test-shard.test.mjs:398` mutates the shared `blacksmithWindows.runs` JSON module instance; both targeted in Wave 77-A. 3) W76-B/C R1 low findings + static scan revealed exactly 31 bare single-line recursive `rm`/`rmSync` sites remain across 20 test suites (15 remaining 1-site suites + 16 mid-test setup removals across 5 suites); all 31 targeted in Wave 77-C for 100% test-suite coverage. 4) `delivery-cli.mjs pr-watch` outputs JSON to stdout (no `--out` flag) and `verify-pages-parity.mjs` takes positional directory + URL args (no `--json` flag); both immediately corrected.",
+    "headroom_pressure": "All scripts, specs, packages, and pitfalls remain cleanly within caps: `scripts/test-shard.mjs` 21,506 B, `scripts/check-candidate.mjs` 39,852 B, `scripts/run-readonly-review.mjs` 38,244 B, `evidence-cli.mjs` 41,984 B, `change-guard.mjs` 40,945 B (all well below 49,500 B). Largest spec `openspec/specs/native-test-scheduling/spec.md` moved from 37,877 B to 38,089 B (+212 B; 411 B below 38,500 B soft cap / 6,911 B below 45,000 B hard cap — Wave 77-A enforces `<= 38,500 B`). `openspec/specs/worktree-readonly-review/spec.md` is 19,869 B. Test inventory remains 75 files; `openspec-delivery` is 44/50 files; `runbooks/pitfalls.md` stays at 7/15 active `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 76; all 3 changes, OAuth token refresh recovery, independent Claude Opus 5.5 reviews, serialized PR merges, batched Archive PR #601, 4-profile local sync, and 189/189 live Pages byte parity completed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #597 (PR #598 at ff0c999c), #595 (PR #599 at 48b0b4f7), and #596 (PR #600 at 497e0e09) via batched Archive PR #601 (e42ecc00), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48744371862), Publish skills (48744371942), and 189/189 live Pages parity. 2) Minted 3 100%-disjoint Wave 77 loop-improvement briefs into `next/` (overlap-check ok): priority-95 `test-shard-targeted-files-runner-and-seed-replay-guards` (`--files` private-fixture runner to cut Windows Driver verification time by 6-10m + close W76-A R1 low #1/#2), priority-85 `readonly-review-default-host-oauth-refresh-and-scratch-retry` (wire default bounded 10s `refreshOAuth` in `run-readonly-review.mjs` CLI + scratch `rm` retries), and priority-75 `complete-remaining-recursive-tempdir-cleanup-retries-across-all-test-suites` (harden all 31 remaining bare recursive `rm`/`rmSync` calls across 20 test suites to reach 100% coverage). 3) Kept #356 and #357 quarantined in `later/`. 4) `runbooks/pitfalls.md` remains minimal at 7/15 `[external]` rules."
+  }
+}

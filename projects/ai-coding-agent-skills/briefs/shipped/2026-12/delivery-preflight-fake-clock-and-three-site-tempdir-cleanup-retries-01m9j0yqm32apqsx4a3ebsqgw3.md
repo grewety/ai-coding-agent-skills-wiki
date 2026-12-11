@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: delivery-preflight-fake-clock-and-three-site-tempdir-cleanup-retries
 change_id: delivery-preflight-fake-clock-and-three-site-tempdir-cleanup-retries-01m9j0yqm32apqsx4a3ebsqgw3
 github_issue: "#596"
-prs: none
-lane: now
-status: active
-stage: implementing
-worktree_head: f5ce462db270b2d660edc445d36742b7e2492cb0
-next_action: Driver W76-B injecting fake clock in delivery-preflight test and hardening 9 three-site cleanup suites
+prs: "#600"
+lane: shipped
+status: shipped
+stage: pr-ci
+worktree_head: e837c0a7e21ed25def931d10db5ef60ff35386d4
+next_action: Watching PR #600 CI (--settle-all) for squash merge
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: tests/delivery-preflight.test.mjs, tests/openspec-metadata.test.mjs, tests/openspec-delivery.test.mjs, tests/worktree-lifecycle.test.mjs, tests/low-touch-delivery.test.mjs, tests/intent-driven-adr.test.mjs, tests/documentation.test.mjs, tests/protected-finish.test.mjs, tests/executable-specs-and-tdd.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: e42ecc004b9ffec29d6dcf2d0b5b7acb81c87948
+receipt_sha256: none
+summary: Inject Fake Clock in Delivery Preflight Settle-All Test and Harden 3-Site Recursive Tempdir Cleanups
 ---
 
 # Change Brief: Inject Fake Clock in Delivery Preflight Settle-All Test and Harden 3-Site Recursive Tempdir Cleanups
