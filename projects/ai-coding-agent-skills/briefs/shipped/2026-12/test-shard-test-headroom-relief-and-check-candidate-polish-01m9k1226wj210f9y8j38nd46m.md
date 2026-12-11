@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-test-headroom-relief-and-check-candidate-polish
 change_id: test-shard-test-headroom-relief-and-check-candidate-polish-01m9k1226wj210f9y8j38nd46m
-github_issue: "#694"
-lane: now
-status: active
-stage: implementing
+github_issue: 694
+prs: "#698, #699"
+lane: shipped
+status: shipped
+stage: shipped-pending-closeout
 track: loop-improvement
 priority: 85
 depends_on: none
-worktree_head: d66afea4
-next_action: Driver W90-B reclaiming test-shard.test.mjs headroom and polishing check-candidate.mjs
+worktree_head: ace3887e
+next_action: Post-merge Verify/Publish CI and live Pages parity check before wave-close
 scope_paths: tests/test-shard.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: ace3887e
+receipt_sha256: none
+summary: "Shipped Wave 90 3-way parallel loop-improvement changes (#693 PR #697 at 342adc72, #694 PR #698 at ace3887e, #695 PR #696 at b44dca67) + batched Archive PR #699 (9f228bc0) with 189/189 live Pages parity and 4-profile local sync"
 ---
 
 # Change Brief: Reclaim `test-shard.test.mjs` Byte Headroom and Polish `check-candidate`

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w90",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w90-verification.json",
+    "sha256": "bc5e43085813a9b26628afad2d51463df7677bf74382db35118852b7a9febe3c"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w90-friction.json",
+      "sha256": "e458ead790f6c7e44bcadb49de6fac074e6c1d1f22fcb0567ee7b148eaa53029"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01m9h6cj00ayzsfc738zz5mt6x",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w90-friction.json",
+        "sha256": "e458ead790f6c7e44bcadb49de6fac074e6c1d1f22fcb0567ee7b148eaa53029"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 90 shipped 3 parallel loop-improvement changes (#695 PR #696 at b44dca67, #693 PR #697 at 342adc72, #694 PR #698 at ace3887e) plus batched Archive PR #699 (9f228bc0) in ~30m end-to-end with zero review rework: parallel gpt-6.2-sol Drivers finished in 4m04s (W90-C), 5m41s (W90-A), and ~11m15s (W90-B, extra time from iterative byte trimming and sandboxed Windows scratch permission/PATH retries); all 3 passed R1 Claude Opus 5.5 independent read-only review on the first pass in 41s (W90-C), 34s (W90-A, 0 findings), and 59s (W90-B); PR #696 hit one unrelated Windows shard 1/6 flake (3m22s + 3m29s rerun), PR #697 settled in 3m47s, PR #698 settled in 4m51s, Archive PR #699 settled in 43s; post-merge Verify skills (48838417940) + Publish skills (48838417510) + 189/189 live GitHub Pages byte parity settled in 4m15s, and 4-profile install:local --all --update succeeded.",
+    "preventable_roundtrips": "Zero review rework rounds across all 3 changes. One CI rerun (3m29s) occurred on PR #696 due to an unrelated Windows shard 1/6 transient flake in compact approach receipt survives sealed export and offline replay (review-runtime.mjs:99-100: claude did not settle successfully while reporting native help in 1,025ms), which masked proc.outcome/quiescent/code. Captured as priority-95 Wave 91 brief review-runtime-probe-settlement-diagnostics-and-tests to expose exact settlement telemetry without weakening custody.",
+    "token_efficiency": "Fresh 0%-context Wave 90 Supervisor closed retired Wave 89 pane (term_7b3bdd14-2e76-47f0-be87-0cbbecf4073a) on boot, launched 3 parallel gpt-6.2-sol Drivers via positional <=280-char file-pointer prompts with tui-idle fast-wakeups, overlapped W90-C R1 review + PR #696 CI with W90-A completion/R1 review and W90-B completion/R1 review, serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, retired every Driver pane and worktree immediately, traced the Windows shard 1/6 flake and minted/validated all 3 Wave 91 briefs while CI/Publish ran, and completed cleanly with zero compactions before rotating to Wave 91.",
+    "unexpected_footguns": "1) Unrelated Windows shard 1/6 flake on PR #696 (claude did not settle successfully while reporting native help in 1,025ms) hid proc.outcome/quiescent/code in review-runtime.mjs:99-100 (captured in W91-A). 2) W90-B sandboxed Codex hit Windows scratch directory trust check and npx openspec PATH lookup retries during local verification before converging cleanly. 3) Passing quoted github_issue: \"#NNN\" in active brief frontmatter rendered double-hash (##NNN) in wiki.mjs view; normalized to integer github_issue: NNN before brief-ship. 4) Wave 90 R1 low advisories (tests/test-shard.test.mjs 10 B margin under 42k + phrasing/literal expected timings; tests/check-candidate.test.mjs remaining safePath branches; tests/pr-watch.test.mjs per-pair diagnostics) were captured into Wave 91-B and Wave 91-C.",
+    "headroom_pressure": "Wave 90-A cut scripts/run-readonly-review.mjs by 12,621 B (41,872 B -> 29,251 B, 59.1% of 49,500 B cap) via scripts/readonly-review-verdict.mjs (12,957 B, 26.2%); Wave 90-B cut tests/test-shard.test.mjs by 2,502 B (44,492 B -> 41,990 B, 2,510 B below 44,500 B ceiling, targeted to < 40,500 B in Wave 91-B). Remaining top scripts are all well below 75% (check-candidate.mjs 35,737 B / 72.2%, install-local-skills.mjs 33,663 B / 68.0%, run-readonly-review.mjs 29,251 B / 59.1%). openspec/specs/native-test-scheduling/spec.md remains at 37,707 B (543 B below 38,250 B warning threshold). 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 90; all 3 changes, R1 Claude Opus 5.5 reviews, 1 transient CI rerun, serial zero-throwaway PR merges, batched Archive PR #699, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 12 to 11; deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #695 (PR #696 at b44dca67), #693 (PR #697 at 342adc72), and #694 (PR #698 at ace3887e) via batched Archive PR #699 (9f228bc0), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48838417940), Publish skills (48838417510), and 189/189 live Pages byte parity. 2) Minted 3 new 100%-disjoint loop-improvement briefs into next/ for a full 3-way parallel Wave 91: priority-95 review-runtime-probe-settlement-diagnostics-and-tests (surfacing outcome/quiescent/code on native metadata probe failures + autonomous-implementation-review 0.38.10 / autonomous-orchestration 1.28.10), priority-85 test-shard-test-diagnostic-polish-and-extra-headroom (W90-B R1 low #1-#3, trimming tests/test-shard.test.mjs < 40,500 B), and priority-75 candidate-safepath-edge-cases-and-pr-watch-diagnostics (W90-C R1 low #1-#2; overlap-check ok across all 3, zero readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

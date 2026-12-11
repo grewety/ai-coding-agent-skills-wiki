@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-verdict-helper-extraction-and-headroom-relief
 change_id: readonly-review-verdict-helper-extraction-and-headroom-relief-01m9k1224vf4ygxszemc62mknd
-github_issue: "#693"
-lane: now
-status: active
-stage: implementing
+github_issue: 693
+prs: "697, 699"
+lane: shipped
+status: shipped
+stage: shipped-pending-closeout
 track: loop-improvement
 priority: 95
 depends_on: none
-worktree_head: d66afea4
-next_action: Driver W90-A implementing verdict helper extraction in isolated worktree
+worktree_head: 342adc72
+next_action: Post-merge Verify/Publish CI and live Pages parity check before wave-close
 scope_paths: scripts/run-readonly-review.mjs, scripts/readonly-review-verdict.mjs, scripts/AGENTS.md, tests/run-readonly-review.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 342adc72
+receipt_sha256: none
+summary: "Shipped Wave 90 3-way parallel loop-improvement changes (#693 PR #697 at 342adc72, #694 PR #698 at ace3887e, #695 PR #696 at b44dca67) + batched Archive PR #699 (9f228bc0) with 189/189 live Pages parity and 4-profile local sync"
 ---
 
 # Change Brief: Extract `readonly-review` Verdict Helpers for Byte-Cap Headroom Relief

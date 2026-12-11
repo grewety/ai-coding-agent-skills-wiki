@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-econnreset-precedence-and-candidate-contracts-tests
 change_id: pr-watch-econnreset-precedence-and-candidate-contracts-tests-01m9k12291ztrr8q049t8kgchn
-github_issue: "#695"
-lane: now
-status: active
-stage: implementing
+github_issue: 695
+prs: "#696, #699"
+lane: shipped
+status: shipped
+stage: shipped-pending-closeout
 track: loop-improvement
 priority: 75
 depends_on: none
-worktree_head: d66afea4
-next_action: Driver W90-C expanding pr-watch transport precedence and check-candidate-contracts export tests
+worktree_head: b44dca67
+next_action: Post-merge Verify/Publish CI and live Pages parity check before wave-close
 scope_paths: tests/pr-watch.test.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: b44dca67
+receipt_sha256: none
+summary: "Shipped Wave 90 3-way parallel loop-improvement changes (#693 PR #697 at 342adc72, #694 PR #698 at ace3887e, #695 PR #696 at b44dca67) + batched Archive PR #699 (9f228bc0) with 189/189 live Pages parity and 4-profile local sync"
 ---
 
 # Change Brief: Expand `pr-watch` Transport Precedence and Pin `check-candidate-contracts` Exports
