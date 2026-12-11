@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: fixture-parity-worker-count-and-minimum-check
 change_id: fixture-parity-worker-count-and-minimum-check-01m9hh8716aan019t1wtkrmaf0
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 549
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 69-C Codex gpt-6.2-sol Driver enforcing fixed worker counts and registered > workers checks locally"
+worktree_head: acad8e6c75eb479dd268b58fdc1cfcbc76f55302
 track: loop-improvement
 priority: 75
 depends_on: none

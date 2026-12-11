@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-gate-capture-bash-provenance-and-sandbox-mount-parity
 change_id: fix-gate-capture-bash-provenance-and-sandbox-mount-parity-01m9hh86yzwgy1kkhqxm1xdknz
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 548
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 69-B Codex gpt-6.2-sol Driver fixing Git Bash gate-capture provenance and Linux sandbox mount-overlap parity"
+worktree_head: acad8e6c75eb479dd268b58fdc1cfcbc76f55302
 track: loop-improvement
 priority: 85
 depends_on: none

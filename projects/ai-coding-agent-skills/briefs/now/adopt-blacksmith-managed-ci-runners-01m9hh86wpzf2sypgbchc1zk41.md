@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: adopt-blacksmith-managed-ci-runners
 change_id: adopt-blacksmith-managed-ci-runners-01m9hh86wpzf2sypgbchc1zk41
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 547
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 69-A Codex gpt-6.2-sol Driver implementing Blacksmith CI adoption with fork-safe fallback"
+worktree_head: acad8e6c75eb479dd268b58fdc1cfcbc76f55302
 track: loop-improvement
 priority: 95
 depends_on: none
