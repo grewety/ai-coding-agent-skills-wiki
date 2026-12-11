@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-default-host-oauth-refresh-and-scratch-retry
 change_id: readonly-review-default-host-oauth-refresh-and-scratch-retry-01m9j38x6wg4z8qkhhnhf48t8k
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#603"
+lane: now
+status: implementing
+stage: implementing
+worktree_head: e42ecc00
+next_action: Driver W77-B implementing default host OAuth refresh, scratch retries, and spec delta in worktree
 track: loop-improvement
 priority: 85
 depends_on: none

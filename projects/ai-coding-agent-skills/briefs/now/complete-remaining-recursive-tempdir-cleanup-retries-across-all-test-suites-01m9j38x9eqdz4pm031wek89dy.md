@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: complete-remaining-recursive-tempdir-cleanup-retries-across-all-test-suites
 change_id: complete-remaining-recursive-tempdir-cleanup-retries-across-all-test-suites-01m9j38x9eqdz4pm031wek89dy
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#604"
+lane: now
+status: implementing
+stage: implementing
+worktree_head: e42ecc00
+next_action: Driver W77-C hardening all 31 remaining recursive tempdir cleanup sites across 20 test suites in worktree
 track: loop-improvement
 priority: 75
 depends_on: none
