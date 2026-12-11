@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-helper-extraction-and-headroom-relief
 change_id: check-candidate-helper-extraction-and-headroom-relief-01m9jywj8ayam249wrrh426pgy
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#686"
+lane: now
+status: active
+stage: implementing
+worktree_head: 4a79e945ee8a07efaec2e883cc7c013869b07b01
+next_action: Driver W89-A implementing check-candidate helper extraction and tests
 track: loop-improvement
 priority: 95
 depends_on: none

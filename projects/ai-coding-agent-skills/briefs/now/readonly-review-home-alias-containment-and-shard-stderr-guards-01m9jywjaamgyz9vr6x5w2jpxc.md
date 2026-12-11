@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-home-alias-containment-and-shard-stderr-guards
 change_id: readonly-review-home-alias-containment-and-shard-stderr-guards-01m9jywjaamgyz9vr6x5w2jpxc
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#687"
+lane: now
+status: active
+stage: implementing
+worktree_head: 4a79e945ee8a07efaec2e883cc7c013869b07b01
+next_action: Driver W89-B implementing HOME alias containment and shard stderr guards
 track: loop-improvement
 priority: 85
 depends_on: none

@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-remove-dead-eof-code-and-transport-precedence-test
 change_id: pr-watch-remove-dead-eof-code-and-transport-precedence-test-01m9jywjcbq1kck2vkwzkjpsa7
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#688"
+lane: now
+status: active
+stage: implementing
+worktree_head: 4a79e945ee8a07efaec2e883cc7c013869b07b01
+next_action: Driver W89-C implementing pr-watch EOF cleanup, transport precedence test, and 1.24.14 companions
 track: loop-improvement
 priority: 75
 depends_on: none
