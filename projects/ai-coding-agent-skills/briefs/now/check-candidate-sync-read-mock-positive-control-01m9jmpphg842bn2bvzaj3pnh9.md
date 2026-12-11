@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-sync-read-mock-positive-control
 change_id: check-candidate-sync-read-mock-positive-control-01m9jmpphg842bn2bvzaj3pnh9
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 674
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: f1c4603c3412a7e6c8553a0ff6b1d4ace7fd60ed
+next_action: Driver W87-C implementing check-candidate sync-read mock positive control and openSync/readSync guard
 track: loop-improvement
 priority: 80
 depends_on: none

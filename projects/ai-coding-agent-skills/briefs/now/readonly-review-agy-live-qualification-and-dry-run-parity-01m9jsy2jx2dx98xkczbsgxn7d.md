@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-agy-live-qualification-and-dry-run-parity
 change_id: readonly-review-agy-live-qualification-and-dry-run-parity-01m9jsy2jx2dx98xkczbsgxn7d
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 672
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: f1c4603c3412a7e6c8553a0ff6b1d4ace7fd60ed
+next_action: Driver W87-A implementing host-AgY Windows env/settings fix and dry-run prompt parity
 track: loop-improvement
 priority: 100
 depends_on: none

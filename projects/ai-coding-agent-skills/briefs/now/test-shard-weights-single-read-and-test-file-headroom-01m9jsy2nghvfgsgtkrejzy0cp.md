@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-weights-single-read-and-test-file-headroom
 change_id: test-shard-weights-single-read-and-test-file-headroom-01m9jsy2nghvfgsgtkrejzy0cp
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 673
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: f1c4603c3412a7e6c8553a0ff6b1d4ace7fd60ed
+next_action: Driver W87-B implementing single-read blacksmithWeights validation and test-shard headroom reclaim
 track: loop-improvement
 priority: 90
 depends_on: none
