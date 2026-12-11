@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: retry-tempdir-cleanup-on-enotempty-ebusy-in-delivery-fixtures
 change_id: retry-tempdir-cleanup-on-enotempty-ebusy-in-delivery-fixtures-01m9hv03degrjhgj0wmvr8dv9m
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#575"
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 81aadcddabcb03df2575f05bda18f1e13ca5ecbf
+next_action: Driver W73-B implementing removeScratch retry helper in delivery fixtures
 track: loop-improvement
 priority: 85
 depends_on: none

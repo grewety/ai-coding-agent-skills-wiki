@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: workflow-guard-grouped-negation-and-cancelled-override-fixtures
 change_id: workflow-guard-grouped-negation-and-cancelled-override-fixtures-01m9hv03fd3z6tq23vrjszzm60
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#576"
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 81aadcddabcb03df2575f05bda18f1e13ca5ecbf
+next_action: Driver W73-C implementing grouped negation scanner and fixtures in workflow-hardening.test.mjs
 track: loop-improvement
 priority: 75
 depends_on: none
