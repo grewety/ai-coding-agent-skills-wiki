@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: harden-subdir-recursive-cleanup-retries-and-add-check-candidate-guard
 change_id: harden-subdir-recursive-cleanup-retries-and-add-check-candidate-guard-01m9j727fnck1erxgcene8e0fx
-github_issue: "#618"
-lane: now
-status: in-progress
-stage: implementing
+github_issue: 618
+lane: shipped
+status: shipped
+stage: pr-open
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: scripts/installers/stage.mjs, tests/helpers/private-temp.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs
 scope_specs: none
-worktree_head: 286fd9e171cc6da5e445200eef2d56d05a9b27ce
-next_action: Driver W79-C implementing and verifying local candidate commit
+prs: "621, 622"
+worktree_head: ebd1339ac96ffe924eae9a84e45a2d7358d0e2f1
+next_action: Waiting for PR #621 CI and Aikido checks to settle
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 2294e91d3abde13bf71f459e8ae57670aed707b6
+receipt_sha256: none
+summary: Hardened last 3 subdirectory recursive rm/rmSync sites with retries and added permanent 28ms recursive_cleanup_retries guard to check-candidate.mjs
 ---
 
 # Change Brief: Harden Remaining Subdirectory Recursive Cleanup Retries and Add Permanent check-candidate Regression Guard

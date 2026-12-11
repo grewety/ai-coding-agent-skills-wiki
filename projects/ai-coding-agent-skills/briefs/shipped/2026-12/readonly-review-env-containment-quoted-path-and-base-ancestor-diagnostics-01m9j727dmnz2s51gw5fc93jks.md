@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-env-containment-quoted-path-and-base-ancestor-diagnostics
 change_id: readonly-review-env-containment-quoted-path-and-base-ancestor-diagnostics-01m9j727dmnz2s51gw5fc93jks
-github_issue: "#617"
-lane: now
-status: in-progress
-stage: implementing
+github_issue: 617
+lane: shipped
+status: shipped
+stage: merged
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
-worktree_head: 286fd9e171cc6da5e445200eef2d56d05a9b27ce
-next_action: Driver W79-B implementing and verifying local candidate commit
+prs: "619, 622"
+worktree_head: 9005a2121c3352af2247f40abbacbaf4f109d04a
+next_action: Merged at 9005a212; awaiting batched Wave 79 Archive PR
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 9005a2121c3352af2247f40abbacbaf4f109d04a
+receipt_sha256: none
+summary: "Hardened OAuth refresh profile env containment, stripped matched Windows PATH quotes, validated refreshOAuth type, and added explicit base/prior-head ancestry diagnostics"
 ---
 
 # Change Brief: Harden Refresh Profile Env Containment, Strip Quoted Windows PATH Entries, Validate refreshOAuth, and Clarify Base-Ancestor Errors

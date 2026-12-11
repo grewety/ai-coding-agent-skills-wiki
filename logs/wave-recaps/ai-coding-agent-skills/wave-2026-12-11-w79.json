@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w79",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w79-verification.json",
+    "sha256": "213b4cb8be61c7044bb0302374fff98ff6aa8e70ada987f33c24c48bbe0daa7f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w79-friction.json",
+      "sha256": "fc8831bdb67cdd360803aed5703ec3eab679978acada1b1fe1cca859f3d4f2de"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj004kbtzxknntypraxn",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w79-friction.json",
+        "sha256": "fc8831bdb67cdd360803aed5703ec3eab679978acada1b1fe1cca859f3d4f2de"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj004kbtzxknntypraxn",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w79-friction.json",
+        "sha256": "fc8831bdb67cdd360803aed5703ec3eab679978acada1b1fe1cca859f3d4f2de"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 79 shipped 3 parallel changes (#617 PR #619 at 9005a212, #616 PR #620 at 2996a0f7, #618 PR #621 at 2294e91d) plus batched Archive PR #622 (90d3b7da) in ~39m end-to-end (parallel Drivers: W79-B 6m00s + 2m10s R1 fix, W79-C 10m40s + 5m00s R1 fix, W79-A 18m00s constraint search; Claude Opus 5.5 reviews: W79-B R1 1m03s -> R2 37s approve, W79-C R1 1m17s -> R2 58s approve, W79-A R1 49s approve; PR CI runs: #619 3m05s, #620 3m42s, #621 3m06s, Archive PR #622 43s; post-merge Verify skills 48761274400 in 30s, Publish skills 48761274347 in 2m06s, 4-profile local sync, and 189/189 live Pages byte parity). W79-A cut Blacksmith Windows `win32/6` Shard 6/6 from 171s down to 132–140s (-31s) and Shard 3/6 to 117–140s while 1/6 ran 105s and 2/6 ran 109s on PR #621; Shard 4/6 (146s on #620, 162s on #621) remains the last +53s Windows tail and is targeted in Wave 80-B.",
+    "preventable_roundtrips": "Claude Opus 5.5 independent reviews caught two high-value defects before CI: 1) W79-B R1 caught a high cross-platform POSIX test failure (`tests/run-readonly-review.test.mjs:796` expected trailing-quote POSIX PATH entry to be dropped, fixed in 2m10s + 37s R2 approve, resulting in first-try green Linux/macOS/Windows CI on PR #619); 2) W79-C R1 caught `recursive_cleanup_retries` taking 238ms vs. the `<100ms` hard invariant plus an out-of-scope edit to `scripts/matrix-parity.mjs`, fixed via concurrent reads + fast prefilter (`238ms -> 28ms`, 8.5x speedup) and scope revert. Zero CI failures and zero stale-base throwaway CI runs occurred across all 4 PRs.",
+    "token_efficiency": "Fresh 0%-context Wave 79 Supervisor closed the retired Wave 78 pane (`term_a384a3c2-0309-4fcc-beb5-fc3f84e97d09`) on boot, launched 3 parallel `gpt-6.2-sol` Drivers in visible Orca tabs with <= 250-char file-pointer prompts and `tui-idle` fast-wakeups, overlapped W79-B R1/R2 + PR #619 CI with W79-A/C work, overlapped W79-A R1 + W79-C R2 reviews in parallel, closed each Driver pane + retired each worktree immediately on settlement, and reached wave closeout cleanly with zero compactions (534 KB / 298 lines transcript; rotating cleanly to fresh Wave 80 Supervisor).",
+    "unexpected_footguns": "Live dogfooding immediately caught a Windows `MAX_PATH` regression introduced in PR #619 (`9005a212`): `requireAncestor` in `scripts/run-readonly-review.mjs:322` invokes `git rev-list --max-count=1 --ancestry-path <base>..<head>` without a trailing `--`. Under `runGit`'s isolated `GIT_CONFIG_NOSYSTEM=1` (no `core.longpaths`), Git calls `stat(cwd + '/' + '<40>..<40>')` to disambiguate pathspec vs. revision, exceeding Windows 260-char `MAX_PATH` on standard 189-char ADR 005 linked worktrees (272 > 260) and failing with `fatal: failed to stat '...': Filename too long` -> `Git identity or bounded object read failed`. Diagnosed immediately, unblocked W79-A R1 and W79-C R2 using verified `286fd9e1` `run-readonly-review.mjs`, and queued as Wave 80 priority-100 fix (`readonly-review-rev-list-pathspec-and-windows-quoted-path-edge-cases-01m9j9emw9r0h3zk8j3k5pfcdp`) with `--` pathspec separation and a long-worktree regression test.",
+    "headroom_pressure": "Headroom audit flagged `scripts/check-candidate.mjs` at 45,916 B / 49,500 B (92.8% of cap, > 90% threshold) after adding `recursive_cleanup_retries`; targeted for modular extraction into `scripts/recursive-cleanup-check.mjs` in Wave 80-C (`check-candidate-cleanup-guard-extraction-and-budget-hardening-01m9j9en0dep0e60r10m5gmqc8`, bringing `check-candidate.mjs` below 42,500 B). All other files stay comfortably below caps: `scripts/test-shard.mjs` 25,337 B, `scripts/run-readonly-review.mjs` 44,113 B (89.1%), `openspec/specs/native-test-scheduling/spec.md` shrank to 38,198 B (302 B below 38,500 B soft cap / 6,802 B below 45,000 B hard cap), `openspec/specs/worktree-readonly-review/spec.md` 23,625 B, `openspec-integration` 32,344 B, `delivery-wiki` 33,013 B, `release-train-supervision` 29,986 B. Test inventory stays at 75 files; `openspec-delivery` 44/50; `runbooks/pitfalls.md` stays minimal at 7/15 active `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 79; all 3 changes, both zero-drift R1 independent-review remediations (W79-B POSIX test fix, W79-C 238ms -> 28ms perf & scope fix), serialized PR merges, batched Archive PR #622, 4-profile local sync, and 189/189 live Pages byte parity executed cleanly under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #617 (PR #619 at 9005a212), #616 (PR #620 at 2996a0f7), and #618 (PR #621 at 2294e91d) via batched Archive PR #622 (90d3b7da), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48761274400), Publish skills (48761274347), and 189/189 live Pages byte parity. 2) Minted 3 100%-disjoint Wave 80 loop-improvement briefs into `next/` (superseded any raw `wave-cli-error-*` stub): priority-100 `readonly-review-rev-list-pathspec-and-windows-quoted-path-edge-cases-01m9j9emw9r0h3zk8j3k5pfcdp` (fix `rev-list ... --` Windows MAX_PATH regression + quote-aware Windows PATH parsing), priority-90 `test-shard-win32-shard4-final-rebalance-and-comment-surface-cleanup-01m9j9emy9wknc3j2rtj1bdc0j` (rebalance remaining 4/6 162s tail + close W79-A R1 lows #1-#3), and priority-80 `check-candidate-cleanup-guard-extraction-and-budget-hardening-01m9j9en0dep0e60r10m5gmqc8` (extract `scripts/recursive-cleanup-check.mjs` to relieve 92.8% headroom pressure + reject `maxRetries: 0` + symlink/budget hardening). 3) `runbooks/pitfalls.md` remains at 7/15 `[external]` rules."
+  }
+}

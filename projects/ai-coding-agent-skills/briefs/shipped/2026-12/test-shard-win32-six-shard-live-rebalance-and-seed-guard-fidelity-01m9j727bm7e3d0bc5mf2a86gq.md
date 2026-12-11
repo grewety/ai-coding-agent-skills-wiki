@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-six-shard-live-rebalance-and-seed-guard-fidelity
 change_id: test-shard-win32-six-shard-live-rebalance-and-seed-guard-fidelity-01m9j727bm7e3d0bc5mf2a86gq
-github_issue: "#616"
-lane: now
-status: in-progress
-stage: implementing
+github_issue: 616
+lane: shipped
+status: shipped
+stage: merged
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
-worktree_head: 286fd9e171cc6da5e445200eef2d56d05a9b27ce
-next_action: Driver W79-A implementing and verifying local candidate commit
+prs: "620, 622"
+worktree_head: 2996a0f7307f399e354e6dc9935dff4d4c2fb1df
+next_action: Merged at 2996a0f7; awaiting batched Wave 79 Archive PR
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 2996a0f7307f399e354e6dc9935dff4d4c2fb1df
+receipt_sha256: none
+summary: "Rebalanced win32/6 shards 4/6 and 6/6, wired separate into seed guard, added quantitative load-balance tests, and updated native-test-scheduling spec to steady-state wording (38,198 B)"
 ---
 
 # Change Brief: Rebalance win32/6 Shards 4/6 and 6/6 Against Live Wave 78 Timings and Close Seed-Guard and Steady-State Spec Advisories
