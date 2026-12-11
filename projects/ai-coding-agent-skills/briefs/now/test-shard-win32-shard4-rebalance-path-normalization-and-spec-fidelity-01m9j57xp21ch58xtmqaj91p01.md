@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-shard4-rebalance-path-normalization-and-spec-fidelity
 change_id: test-shard-win32-shard4-rebalance-path-normalization-and-spec-fidelity-01m9j57xp21ch58xtmqaj91p01
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 609
+lane: now
+status: in-progress
+stage: implementing
+next_action: Driver W78-A implementing Shard 4/6 rebalance, ./tests/ normalization, and spec fidelity
+worktree_head: 1a674380f9285f19dc1901d11685fb24ed7cd458
 track: loop-improvement
 priority: 95
 depends_on: none

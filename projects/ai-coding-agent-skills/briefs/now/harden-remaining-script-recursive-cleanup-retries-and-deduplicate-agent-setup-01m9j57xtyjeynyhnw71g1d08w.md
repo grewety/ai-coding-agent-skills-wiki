@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: harden-remaining-script-recursive-cleanup-retries-and-deduplicate-agent-setup
 change_id: harden-remaining-script-recursive-cleanup-retries-and-deduplicate-agent-setup-01m9j57xtyjeynyhnw71g1d08w
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 611
+lane: now
+status: in-progress
+stage: implementing
+next_action: Driver W78-C hardening last 6 script recursive cleanup retries and deduplicating agent-setup
+worktree_head: 1a674380f9285f19dc1901d11685fb24ed7cd458
 track: loop-improvement
 priority: 75
 depends_on: none

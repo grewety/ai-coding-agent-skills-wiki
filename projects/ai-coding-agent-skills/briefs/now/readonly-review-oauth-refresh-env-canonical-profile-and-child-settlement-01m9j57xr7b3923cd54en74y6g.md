@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-oauth-refresh-env-canonical-profile-and-child-settlement
 change_id: readonly-review-oauth-refresh-env-canonical-profile-and-child-settlement-01m9j57xr7b3923cd54en74y6g
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 610
+lane: now
+status: in-progress
+stage: implementing
+next_action: Driver W78-B hardening default OAuth refresh env, canonical profile guard, and child settlement
+worktree_head: 1a674380f9285f19dc1901d11685fb24ed7cd458
 track: loop-improvement
 priority: 85
 depends_on: none
