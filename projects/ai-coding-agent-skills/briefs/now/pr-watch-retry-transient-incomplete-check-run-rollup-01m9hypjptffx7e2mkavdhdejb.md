@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-retry-transient-incomplete-check-run-rollup
 change_id: pr-watch-retry-transient-incomplete-check-run-rollup-01m9hypjptffx7e2mkavdhdejb
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#589"
+prs: none
+lane: now
+status: active
+stage: implementing
+worktree_head: 3646731865348824fb85d57e049fb4b6cf854a8a
+next_action: Driver W75-B implementing retryable rollup lag in pr-watch & 1.24.10 sync
 track: loop-improvement
 priority: 85
 depends_on: none

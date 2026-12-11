@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: retry-recursive-tempdir-cleanup-in-shared-helpers-and-preflight-suites
 change_id: retry-recursive-tempdir-cleanup-in-shared-helpers-and-preflight-suites-01m9hypjrzjw308ff8kytxw9vw
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#590"
+prs: none
+lane: now
+status: active
+stage: implementing
+worktree_head: 3646731865348824fb85d57e049fb4b6cf854a8a
+next_action: Driver W75-C hardening 28 recursive tempdir cleanup sites
 track: loop-improvement
 priority: 75
 depends_on: none

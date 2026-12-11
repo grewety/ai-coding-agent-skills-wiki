@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-windows-six-shard-rebalance-and-protected-finish-separation
 change_id: blacksmith-windows-six-shard-rebalance-and-protected-finish-separation-01m9hypjms8z5g3bxgj01vw381
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#588"
+prs: none
+lane: now
+status: active
+stage: implementing
+worktree_head: 3646731865348824fb85d57e049fb4b6cf854a8a
+next_action: Driver W75-A implementing win32/6 rebalance & protected-finish separation
 track: loop-improvement
 priority: 95
 depends_on: none
