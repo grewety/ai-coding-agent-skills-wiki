@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-weights-validation-and-win32-shard6-audit
 change_id: test-shard-weights-validation-and-win32-shard6-audit-01m9jpt79bsa1km1r0r1hv1vb2
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/667
-lane: now
-status: implementing
-stage: implementing
-worktree_head: b31ba4e18151dbbfd34e69229546830d53956351
-next_action: Driver W86-C validating blacksmithWindowsWeights override and auditing win32/6 Shard 6 tail
+lane: shipped
+status: shipped
+stage: archive-queued
+prs: "669, 671"
+summary: Validate blacksmithWindowsWeights Override and Audit win32/6 Shard 6 Tail
+worktree_head: 63b5414b56650e993951b1c5513e36f6e4374703
+next_action: Merged PR #669 at 63b5414b and retired worktree; queued for batched Wave 86 archive PR
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 63b5414b
+receipt_sha256: none
 ---
 
 # Change Brief: Validate `blacksmithWindowsWeights` Override and Audit `win32/6` Shard 6 Tail

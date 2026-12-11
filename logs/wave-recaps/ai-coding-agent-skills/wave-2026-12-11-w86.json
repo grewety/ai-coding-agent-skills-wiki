@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w86",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w86-verification.json",
+    "sha256": "e00f981b24669f018443ee4ba86eadf926253fe8f3d0eae4be9aeed4fdb08ad3"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w86-friction.json",
+      "sha256": "d47370d04110a1169728e08313845680564d646a95af916b04a180a7c100e630"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 86 shipped 3 parallel changes (#665 PR #668 at 933aa3e5, #667 PR #669 at 63b5414b, #666 PR #670 at 726c5e3e) plus batched Archive PR #671 (f1c4603c) in ~42m end-to-end with zero CI flakes and zero CI reruns: parallel gpt-6.2-sol Drivers finished in 4m21s (W86-A), 5m30s (W86-C), and 9m30s (W86-B); W86-A and W86-C passed R1 Claude Opus 5.5 read-only review in 44s and 50s (0 critical/high/medium); W86-B required 2 fast remediation rounds (R1 1m07s caught missing worktree-readonly-review spec delta + --sandbox/clean-checkout guard; R2 1m11s caught missing committed diff in host-AgY prompt; R3 approved cleanly); Blacksmith CI settled in 2m30s on PR #668 (win32/6 138s-162s, 24s spread, Shard 6/6 140s), 4m00s on PR #669 (win32/6 153s-209s), 3m32s on PR #670 (win32/6 127s-172s, Shard 6/6 127s fastest), and 43s on Archive PR #671 (dogfooding W86-A's updated pr-watch); post-merge Verify skills (48808403667) + Publish skills (48808403665) settled in 1m49s, 4-profile install:local --all --update succeeded, and 189/189 live GitHub Pages byte parity passed.",
+    "preventable_roundtrips": "Zero CI flakes and zero CI reruns. Two preventable review roundtrips occurred on W86-B (#666): (1) The W86-B brief specified skip_specs: true even though openspec/specs/worktree-readonly-review/spec.md explicitly stated 'SHALL accept --host-auth only for Claude'; R1 Claude Opus 5.5 caught the spec contradiction immediately, requiring an R2 spec delta (which archived cleanly in PR #671). (2) R2 caught that run-readonly-review.mjs only appended the committed diff when directClaude was true, omitting it for hostAgy despite denying command(*). Also, live Windows dogfooding of --client agy --host-auth timed out under supervise despite standalone agy succeeding in 3.85s-12.5s; queued for Wave 87-A priority 100.",
+    "token_efficiency": "Fresh 0%-context Wave 86 Supervisor closed retired Wave 85 pane (term_df13264e-a102-4588-b607-e68a3a81ad03) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=260-char file-pointer prompts and tui-idle fast-wakeups, overlapped W86-A PR #668 CI with W86-C R1 review and W86-B completion, overlapped PR #669 CI with W86-B R1/R2 review/remediation, kept W86-B's warm Driver pane open across R1->R2->R3 to eliminate cold-start rework, serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, retired each worktree immediately on merge, and completed cleanly with zero compactions before rotating to Wave 87.",
+    "unexpected_footguns": "1) W86-B brief had skip_specs: true while changing a normative SHALL ('accept --host-auth only for Claude') in worktree-readonly-review/spec.md; resolved by adding a proper spec delta. 2) Live Windows dogfood of run-readonly-review.mjs --client agy --host-auth --model gemini-4-carbon-medium timed out (>3m) under supervise while standalone agy with identical --settings and minimal env succeeded in 3.85s-12.5s; targeted in Wave 87-A (priority 100) alongside Windows APPDATA/LOCALAPPDATA/TEMP forwarding and --dry-run prompt parity (R3 lows #1/#2). 3) W86-C R1 low #2 noted double-index reads during blacksmithWindowsWeights validation and low #3 noted tests/test-shard.test.mjs reached 49,478 B (22 B under 49,500 B); targeted in Wave 87-B (priority 90). 4) W86-A R1 lows #1/#2 noted HTTP status fallback reading error.message and untested error.code === 'EOF'; queued in priority-75 brief for Wave 88. 5) Minor CLI flag checks: delivery-cli.mjs pr-watch uses stdout (no --output), install-local-skills.mjs uses --all or claude-code (not claude), verify-pages-parity.mjs uses positional args.",
+    "headroom_pressure": "Wave 86-A reclaimed 4,510 B on skills/software-development/openspec-delivery/scripts/evidence-cli.mjs (41,752 B -> 37,242 B, 88.7% of 42,000 B cap; external-verification.mjs 39,413 B, 93.8%). One test file approached 49.5 KB: tests/test-shard.test.mjs is 49,478 B (uncapped by checkByteCaps, but promoted to Wave 87-B priority 90 to reclaim >= 3 KB headroom < 46,500 B). All other caps remain healthy on f1c4603c: scripts/run-readonly-review.mjs 43,020 B (86.9% of 49,500 B); scripts/readonly-review-env.mjs 4,980 B; scripts/test-shard.mjs 28,188 B; scripts/check-candidate.mjs 44,054 B (89.0%); scripts/recursive-cleanup-check.mjs 13,665 B; scripts/worktree-lifecycle.mjs 29,116 B; openspec/specs/worktree-readonly-review/spec.md 26,213 B (after promoting W86-B spec delta); openspec/specs/native-test-scheduling/spec.md 37,707 B; 75 test files; openspec-delivery 44/50 files; runbooks/pitfalls.md stays minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 86; all 3 changes, W86-B R2/R3 zero-drift remediations (including adding the spec delta while keeping openspec/specs/** untouched on the feature PR), serial zero-throwaway PR merges, batched Archive PR #671, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 16 to 15; deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #665 (PR #668 at 933aa3e5), #667 (PR #669 at 63b5414b), and #666 (PR #670 at 726c5e3e) via batched Archive PR #671 (f1c4603c), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48808403667), Publish skills (48808403665), and 189/189 live Pages byte parity. 2) Minted 3 100%-disjoint loop-improvement briefs into next/ for 3-way parallel Wave 87 + Wave 88 queue: priority-100 readonly-review-agy-live-qualification-and-dry-run-parity (fixing live Windows host-AgY timeout + --dry-run prompt parity), priority-90 test-shard-weights-single-read-and-test-file-headroom (single-read weights validation + reclaiming >= 3 KB on tests/test-shard.test.mjs), pairing with priority-80 check-candidate-sync-read-mock-positive-control for Wave 87, plus priority-75 pr-watch-http-stderr-precision-and-eof-coverage queued for Wave 88. 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: readonly-review-agy-host-auth-and-malformed-base-warning
 change_id: readonly-review-agy-host-auth-and-malformed-base-warning-01m9jpt76jgyvwp4sv29nejbay
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/666
-lane: now
-status: implementing
-stage: implementing
-worktree_head: b31ba4e18151dbbfd34e69229546830d53956351
-next_action: Driver W86-B implementing --client agy --host-auth fallback and malformed repository.base parity guard
+lane: shipped
+status: shipped
+stage: archived
+prs: "670, 671"
+summary: Add Host-Auth AgY Fallback and Malformed Base Parity Guard in run-readonly-review
+worktree_head: 726c5e3e60f4bb34a9b376c304635de4cc3e49a5
+next_action: Monitoring PR #670 CI checks (--settle-all) before squash merge
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 726c5e3e
+receipt_sha256: none
 ---
 
 # Change Brief: Add Host-Auth AgY Fallback and Malformed Base Parity Guard in `run-readonly-review`

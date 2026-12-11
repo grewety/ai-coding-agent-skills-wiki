@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: pr-watch-transient-classifier-precision-and-evidence-cli-headroom
 change_id: pr-watch-transient-classifier-precision-and-evidence-cli-headroom-01m9jpt7456dnhqnejb3fxc5ap
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/665
-lane: now
-status: implementing
-stage: implementing
-worktree_head: b31ba4e18151dbbfd34e69229546830d53956351
-next_action: Driver W86-A extracting pr-watch helpers, tightening transient classifier, and syncing 1.24.12 companions
+lane: shipped
+status: shipped
+stage: archive-queued
+prs: "668, 671"
+summary: Tighten PR-Watch Transient Classifier and Reclaim evidence-cli.mjs Headroom
+worktree_head: 933aa3e5ab92943b0ee00a92702772a3284ffd11
+next_action: Merged PR #668 at 933aa3e5 and retired worktree; queued for batched Wave 86 archive PR
 track: loop-improvement
 priority: 100
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/evidence-cli.mjs, skills/software-development/openspec-delivery/scripts/external-verification.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, tests/pr-watch.test.mjs, .claude-plugin/marketplace.json, AGENTS.md, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 933aa3e5
+receipt_sha256: none
 ---
 
 # Change Brief: Tighten PR-Watch Transient Classifier and Reclaim `evidence-cli.mjs` Headroom
