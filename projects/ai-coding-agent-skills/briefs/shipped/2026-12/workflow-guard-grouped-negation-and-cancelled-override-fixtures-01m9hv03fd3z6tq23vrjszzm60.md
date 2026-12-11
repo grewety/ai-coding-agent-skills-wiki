@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: workflow-guard-grouped-negation-and-cancelled-override-fixtures
 change_id: workflow-guard-grouped-negation-and-cancelled-override-fixtures-01m9hv03fd3z6tq23vrjszzm60
-github_issue: "#576"
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 81aadcddabcb03df2575f05bda18f1e13ca5ecbf
-next_action: Driver W73-C implementing grouped negation scanner and fixtures in workflow-hardening.test.mjs
+github_issue: 576
+lane: shipped
+status: shipped
+stage: merged
+prs: "577, 580"
+worktree_head: 71893d45609fdd50cf34da610b4698f582227f31
+next_action: PR #577 merged at 71893d45; queued for Wave 73 batched Archive PR
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: tests/workflow-hardening.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 71893d45609fdd50cf34da610b4698f582227f31
+receipt_sha256: ea5279c9db1892393e344c60c73019b7688d8dfd
+summary: Replaced local negation lookbehind with parenthesis- and quote-aware status polarity scanner and added grouped-negation + intermediate cancelled() override fixtures
 ---
 
 # Change Brief: Handle Grouped Negations and Cancelled Overrides in Workflow Ancestor Guard

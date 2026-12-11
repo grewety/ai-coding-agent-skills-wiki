@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: retry-tempdir-cleanup-on-enotempty-ebusy-in-delivery-fixtures
 change_id: retry-tempdir-cleanup-on-enotempty-ebusy-in-delivery-fixtures-01m9hv03degrjhgj0wmvr8dv9m
-github_issue: "#575"
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 81aadcddabcb03df2575f05bda18f1e13ca5ecbf
-next_action: Driver W73-B implementing removeScratch retry helper in delivery fixtures
+github_issue: 575
+lane: shipped
+status: shipped
+stage: merged
+prs: "578, 580"
+worktree_head: 9457ddbd97e43594bc886a68f9f903d14da30730
+next_action: PR #578 merged at 9457ddbd; queued for Wave 73 batched Archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: tests/delivery-operations-fixture.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 9457ddbd97e43594bc886a68f9f903d14da30730
+receipt_sha256: ea5279c9db1892393e344c60c73019b7688d8dfd
+summary: "Added retry-resilient removeScratch helper (maxRetries 6, retryDelay 50) across delivery-operations fixture and supervisor teardown hooks with unit test"
 ---
 
 # Change Brief: Retry Transient ENOTEMPTY/EBUSY Tempdir Cleanup in Delivery Fixtures

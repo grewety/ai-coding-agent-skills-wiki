@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w73",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w73-verification.json",
+    "sha256": "7c0af261db5a98a63bf16af9d92db1b01e71ee4bd9a1628d20d8164fc5711c4a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w73-friction.json",
+      "sha256": "4893cf87a97909c68cfceeeefd028843a4fc792b61dd6492d2b187dfa6b0f9d8"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 73 shipped 3 parallel changes (#576 PR #577 at 71893d45, #575 PR #578 at 9457ddbd, #574 PR #579 at b6ecfe79) plus batched Archive PR #580 (ea5279c9) in ~29m end-to-end (11m faster than Wave 72's 40m), including post-merge Verify skills (48728824687 in 33s), Publish skills (48728824603 in 1m51s — 1m43s build + 8s deploy), 4-profile local sync, and 189/189 live Pages byte parity. All 3 Drivers finished in 4m04s-7m26s, passed Claude Opus 5.5 R1 on first round (27s, 1m07s, 1m11s), and all 4 PRs passed CI on the first try (2m09s, 2m47s, 3m40s, 30s) with 0 flakes. Critical path finding from live post-calibration Blacksmith macOS runs (PR #579 run 48727883219: shard 1/2 110s [99s test, 225s sum] vs shard 2/2 168s [158s test, 267s sum]; b6ecfe79 main run 48728438459: shard 1/2 128s vs shard 2/2 172s): two concrete bottlenecks keep macOS 2/2 44-58s slower than 1/2 — (1) tests/test-shards.mjs:23 caps sharded darwin platformLimit at 4 even on 6-vCPU Blacksmith macOS (leaving 2/6 vCPUs idle), and (2) scripts/test-shard.mjs:42-46 blacksmithMacosCohorts[1] forces 6 heavy I/O suites onto shard 2/2 together. Targeted directly as Wave 74 priority-95 brief blacksmith-macos-six-vcpu-concurrency-and-shard-rebalance-01m9hwye15ns2mr4r5ayb46apt.",
+    "preventable_roundtrips": "Zero review roundtrips (3/3 Claude Opus 5.5 R1 approvals with 0 blocking findings) and zero CI reruns across all 4 PRs. Pre-fetching 5 complete Blacksmith macOS timing runs with space-delimited 'TEST_SHARD_TIMINGS_MS ' saved Driver W73-A ~3m compared to Wave 72. One minor 5s local CLI stumble: capturing npm run check:candidate output via pipe included the 2-line npm banner, rejected by run-readonly-review.mjs; switched to 'node scripts/check-candidate.mjs --base origin/main --json --out <path>' cleanly for all remaining candidates. Low review findings from PR #579 (#1 pinned hostedWindowsSixShardCeilings assertion, #3 darwin/2 summed ceiling spec alignment), PR #578 (remaining recursive rm teardown calls in other test suites), and PR #577 (#1 expression edge fixtures, #2 multi-hop quoted-literal fixture) are cleanly batched into disjoint Wave 74 briefs.",
+    "token_efficiency": "Fresh 0%-context Wave 73 Supervisor closed retired Wave 72 pane (term_0c31c119-626a-4d42-a81f-f691a429d633) on boot, stayed well under 65% context with zero compactions, launched 3 parallel gpt-6.2-sol Drivers in visible Orca panes using <= 500-char file pointers and tui-idle fast-wakeups, overlapped W73-C R1 review + PR #577 CI with W73-A/W73-B execution and R1 reviews, serialized rebases before pushing PR #578 and PR #579 (zero wasted stale-base CI runs), and closed each Driver pane + retired each worktree immediately on PR merge.",
+    "unexpected_footguns": "1) PowerShell 'gh api .../logs' returns a string array rather than a single string, making '-split' miss TEST_SHARD_TIMINGS_MS lines; switched to a small Node execFileSync('gh', ['run','view','--job','--log']) script which parsed all 5 runs (75 files each) cleanly. 2) npm run check:candidate stdout includes an npm banner that breaks JSON parsers; always use 'node scripts/check-candidate.mjs --json --out <file>'. 3) Modeled 2-lane balance (123.2s/123.2s) masked real 6-vCPU Blacksmith macOS skew (110s vs 168s) because darwin sharded concurrency was capped at 4 and blacksmithMacosCohorts[1] crowded 6 heavy I/O suites onto shard 2/2; targeted in Wave 74-A.",
+    "headroom_pressure": "All scripts, specs, packages, and pitfalls remain comfortably within limits: scripts/check-candidate.mjs 39,852 B, scripts/run-readonly-review.mjs 38,244 B, scripts/test-shard.mjs 18,607 B (all well below 49,500 B). Largest spec openspec/specs/native-test-scheduling/spec.md moved from 35,892 B to 36,502 B (+610 B, comfortably below 38,500 B soft / 45,000 B hard cap). Test inventory remains 75 files; all 9 skill packages and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) are cleanly within caps.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 73; all 3 changes, independent Claude Opus 5.5 reviews, serialized PR merges, batched Archive PR #580, 4-profile local sync, and 189/189 live Pages byte parity completed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #576 (PR #577 at 71893d45), #575 (PR #578 at 9457ddbd), and #574 (PR #579 at b6ecfe79) via batched Archive PR #580 (ea5279c9), verified all 3 issues closed, synced all 4 local profiles, verified Verify skills (48728824687), Publish skills (48728824603), and 189/189 live Pages parity. 2) Minted 3 disjoint Wave 74 loop-improvement briefs into next/: priority-95 blacksmith-macos-six-vcpu-concurrency-and-shard-rebalance-01m9hwye15ns2mr4r5ayb46apt (raise sharded darwin concurrency 4->6, rebalance darwin/2 cohorts to cut 168-172s tail, add test-shards.mjs rmSync retry, pin hostedWindowsSixShardCeilings, align spec delta), priority-85 retry-recursive-tempdir-cleanup-across-remaining-test-suites-01m9hwye33yceqvmb724mmc73p (extend retry-resilient recursive tempdir cleanup across delivery-operations, pages-parity, ci-supply-chain, and implementer-sandbox suites), and priority-75 workflow-guard-multihop-quoted-literal-and-expression-edge-fixtures-01m9hwye556vkwz43nwz30n8ft (close PR #577 R1 low #1 & #2). 3) Kept #356 and #357 quarantined in later/ (needs-details). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

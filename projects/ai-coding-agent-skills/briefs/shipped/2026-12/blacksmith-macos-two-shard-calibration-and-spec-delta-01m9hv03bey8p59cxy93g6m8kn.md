@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-macos-two-shard-calibration-and-spec-delta
 change_id: blacksmith-macos-two-shard-calibration-and-spec-delta-01m9hv03bey8p59cxy93g6m8kn
-github_issue: "#574"
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 81aadcddabcb03df2575f05bda18f1e13ca5ecbf
-next_action: Driver W73-A implementing Blacksmith darwin/2 calibration, spec delta, and shared hosted ceilings
+github_issue: 574
+lane: shipped
+status: shipped
+stage: merged
+prs: "579, 580"
+worktree_head: b6ecfe7921748afdaa2e872a9b5bc5a60f7a3949
+next_action: PR #579 merged at b6ecfe79; preparing Wave 73 batched Archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: b6ecfe7921748afdaa2e872a9b5bc5a60f7a3949
+receipt_sha256: ea5279c9db1892393e344c60c73019b7688d8dfd
+summary: "Calibrated Blacksmith darwin/2 shard weights (123.2s/123.2s median, 139.3s worst replay), synced native-test-scheduling spec delta (36,502 B), and shared hostedWindowsSixShardCeilings"
 ---
 
 # Change Brief: Calibrate Blacksmith macOS 2-Shard Weights with Spec Delta and Shared Ceilings
