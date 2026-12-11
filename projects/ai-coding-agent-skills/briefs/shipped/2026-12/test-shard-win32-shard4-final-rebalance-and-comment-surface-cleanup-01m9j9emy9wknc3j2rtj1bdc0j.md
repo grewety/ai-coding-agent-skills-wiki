@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-shard4-final-rebalance-and-comment-surface-cleanup
 change_id: test-shard-win32-shard4-final-rebalance-and-comment-surface-cleanup-01m9j9emy9wknc3j2rtj1bdc0j
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/624
-lane: now
-status: implementing
-stage: implementing
-worktree_head: 90d3b7daba83e86cc09c29d4bd80f1ccd6a18465
-next_action: Driver W80-B rebalancing win32/6 Shard 4/6 and closing Wave 79-A advisories
+github_issue: 624
+prs: "628, 629"
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+worktree_head: d6bf31d73cc0bbca31a3d4a6427519f702e56785
+next_action: PR #628 merged at d6bf31d7; watching batched Wave 80 Archive PR #629
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: d6bf31d73cc0bbca31a3d4a6427519f702e56785
+receipt_sha256: none
+summary: "Rebalance win32/6 Shard 4/6 (150-162s -> 119s live, PR CI 2m42s), strengthen Shard 4/6 & 6/6 assertions, clean seed comment, keep partitionWindowsJobs private"
 ---
 
 # Change Brief: Rebalance Remaining win32/6 Shard 4/6 Tail and Close Wave 79-A Comment, Export, and Bound Advisories

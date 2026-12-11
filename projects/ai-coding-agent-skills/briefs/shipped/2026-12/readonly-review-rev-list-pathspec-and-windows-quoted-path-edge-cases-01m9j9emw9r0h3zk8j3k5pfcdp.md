@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-rev-list-pathspec-and-windows-quoted-path-edge-cases
 change_id: readonly-review-rev-list-pathspec-and-windows-quoted-path-edge-cases-01m9j9emw9r0h3zk8j3k5pfcdp
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/623
-lane: now
-status: implementing
-stage: implementing
-worktree_head: 90d3b7daba83e86cc09c29d4bd80f1ccd6a18465
-next_action: Driver W80-A implementing rev-list -- pathspec fix and quote-aware Windows PATH parsing
+github_issue: 623
+prs: "626, 629"
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+worktree_head: a9dad39d3fbc6d6f0b1ee66b30852a0016ac43ae
+next_action: PR #626 merged at a9dad39d; queued for batched Wave 80 archive PR
 track: loop-improvement
 priority: 100
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: a9dad39d3fbc6d6f0b1ee66b30852a0016ac43ae
+receipt_sha256: none
+summary: Fix Windows MAX_PATH rev-list -- pathspec separator and harden quote-aware Windows PATH parsing
 ---
 
 # Change Brief: Fix rev-list Windows MAX_PATH Pathspec Separator and Harden Windows Quoted PATH Parsing

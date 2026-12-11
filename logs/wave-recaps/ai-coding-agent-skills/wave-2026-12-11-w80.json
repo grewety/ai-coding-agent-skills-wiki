@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w80",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w80-verification.json",
+    "sha256": "f3dd0edc359ca3fbfd706aa1d38758c5e4b0165565a2505e98f001b79795307f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w80-friction.json",
+      "sha256": "1f59f0b5f93aed3735168e34dbf83fa80b85efa396236b797a2bbbb2b02b5c22"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 1,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj005zey6bgqzhnkpqb8",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w80-friction.json",
+        "sha256": "1f59f0b5f93aed3735168e34dbf83fa80b85efa396236b797a2bbbb2b02b5c22"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m9h6cj00cnxp3y0h3dqy0jqe",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w80-friction.json",
+        "sha256": "1f59f0b5f93aed3735168e34dbf83fa80b85efa396236b797a2bbbb2b02b5c22"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-security-finding-01m9h6cj007r1qfnd2hmp1q1ex",
+      "slug": "wave-security-finding",
+      "kind": "security_finding",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w80-friction.json",
+        "sha256": "1f59f0b5f93aed3735168e34dbf83fa80b85efa396236b797a2bbbb2b02b5c22"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded security finding."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj005zey6bgqzhnkpqb8",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w80-friction.json",
+        "sha256": "1f59f0b5f93aed3735168e34dbf83fa80b85efa396236b797a2bbbb2b02b5c22"
+      }
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m9h6cj00cnxp3y0h3dqy0jqe",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w80-friction.json",
+        "sha256": "1f59f0b5f93aed3735168e34dbf83fa80b85efa396236b797a2bbbb2b02b5c22"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 80 shipped 3 parallel changes (#623 PR #626 at a9dad39d, #625 PR #627 at 88fc56c5, #624 PR #628 at d6bf31d7) plus batched Archive PR #629 (a5644c16) in ~38m end-to-end (parallel Drivers: W80-A 6m45s, W80-C 7m15s + 6m00s SAST PR-fix, W80-B 25m00s layout search; Claude Opus 5.5 reviews: W80-A R1 47s approve, W80-C R1 1m24s approve -> R2 1m08s approve via main's fixed runner, W80-B R1 58s approve; PR CI: #626 3m08s, #627 R1 3m07s -> R2 2m45s, #628 2m42s, Archive PR #629 38s; post-merge Verify skills 48769367324 45s, Publish skills 48769367360 2m04s, 4-profile local sync, and 189/189 live GitHub Pages byte parity). Live W80-B CI on PR #628 cut Blacksmith Windows win32/6 Shard 4/6 from 150-162s down to 119s (-31 to -43s), clustering all 6 Windows shards tightly at 108s/118s/133s/119s/139s/138s and dropping total PR CI wall time to 2m42s. However, Archive PR #629 validation on a cold Windows worktree surfaced a 246ms recursive_cleanup_retries headroom alert after W80-C R2 added per-file sync realpathSync/lstatSync; targeted in Wave 81-B (recursive-cleanup-cold-scan-speed-and-sast-guard-hardening-01m9jchj2qgrq5rpnavjbqrdzz) to restore <50ms cold scans.",
+    "preventable_roundtrips": "PR #627 passed CI in 3m07s on R1 but blocked on 1 Aikido SAST thread (scripts/check-candidate.mjs:80: Potential file inclusion attack on raw `file => readFile(file, ...)` lambda), adding ~12m for a zero-drift remediation (safePath + inside validation + R2 review 1m08s + R2 CI 2m45s, which completely cleared the Aikido thread with zero ignores). Wave 81-B adds a local `script_sast_sinks` rule in `scripts/check-candidate.mjs` catching unguarded parameter-to-`readFile`/`readFileSync` lambdas in <100ms locally before pushing. Zero test failures and zero stale-base throwaway CI runs occurred across all 4 PRs.",
+    "token_efficiency": "Fresh 0%-context Wave 80 Supervisor closed retired Wave 79 pane (term_07ee7766-d9a0-4911-80a1-459c7963170f) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=250-char file-pointer prompts and tui-idle fast-wakeups, overlapped W80-A/W80-C R1 reviews with W80-B, overlapped PR #626 CI with W80-C R1 + W80-B, overlapped PR #627 R2 CI with W80-B R1, closed each Driver pane and retired each worktree immediately on settlement, and completed with zero compactions (483 KB / 264 lines transcript; rotating cleanly to fresh Wave 81 Supervisor).",
+    "unexpected_footguns": "1) Transient GitHub GraphQL HTTP 502/504 timeouts hit `gh pr checks --watch`, `gh pr merge`, and `gh pr create` during PR #627/#628 settlement while GitHub REST endpoints remained healthy; verified live REST state and completed merges/creates cleanly via GitHub REST API with explicit $LASTEXITCODE checks. 2) Live dogfooding immediately verified W80-A's `rev-list ... --` fix on 189-char Windows linked worktrees during W80-C R2 (1m08s) and W80-B R1 (58s) with zero MAX_PATH errors. 3) Cold-worktree NTFS latency pushed `recursive_cleanup_retries` to 246ms during Archive PR #629 validation after W80-C R2 added per-file sync `realpathSync`/`lstatSync`.",
+    "headroom_pressure": "W80-C relieved `scripts/check-candidate.mjs` from 45,916 B (92.8%) down to 40,743 B (82.3%, 8,757 B headroom) with `scripts/recursive-cleanup-check.mjs` at 8,254 B. Headroom audit flagged `scripts/run-readonly-review.mjs` crossing the 90% threshold at 44,629 B / 49,500 B (90.2%); targeted in Wave 81-A (`readonly-review-env-extraction-and-spec-surface-cleanup-01m9jchj0n81015yfznynqqrgv`) to extract `scripts/readonly-review-env.mjs` and bring `run-readonly-review.mjs` strictly below 40,000 B. Other caps stay healthy: `scripts/test-shard.mjs` 26,255 B, `openspec/specs/native-test-scheduling/spec.md` 38,215 B (285 B below 38,500 B soft cap, targeted for steady-state tightening in Wave 81-C), `worktree-readonly-review/spec.md` 24,285 B, `delivery-wiki` 33,013 B, `contained-independent-review` 32,746 B, `openspec-integration` 32,344 B, `release-train-supervision` 29,986 B; 75 test files; `openspec-delivery` 44/50; `runbooks/pitfalls.md` stays at 7/15 active `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 80; all 3 changes, the zero-drift Aikido SAST remediation on PR #627, the REST API fallback on transient GitHub GraphQL 504s, batched Archive PR #629, 4-profile local sync, and 189/189 live Pages byte parity executed cleanly under the standing Wave-Train grant (extended mid-wave by operator +10 waves / +10h to waves_remaining 11 after Wave 80, deadline 2026-12-12T00:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #623 (PR #626 at a9dad39d), #625 (PR #627 at 88fc56c5), and #624 (PR #628 at d6bf31d7) via batched Archive PR #629 (a5644c16), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48769367324), Publish skills (48769367360), and 189/189 live Pages byte parity. 2) Minted 3 100%-disjoint Wave 81 loop-improvement briefs into `next/` (and deleted superseded raw `wave-*` stubs): priority-100 `readonly-review-env-extraction-and-spec-surface-cleanup-01m9jchj0n81015yfznynqqrgv` (extract `scripts/readonly-review-env.mjs` to relieve 90.2% headroom + close W80-A R1 lows), priority-95 `recursive-cleanup-cold-scan-speed-and-sast-guard-hardening-01m9jchj2qgrq5rpnavjbqrdzz` (fix 246ms cold-worktree scan spike + add local `readFile` SAST sink check + close W80-C R2 lows), and priority-85 `test-shard-steady-state-spec-and-option-validation-cleanup-01m9jchj4tpq197wcak2tfb1ak` (tighten steady-state `native-test-scheduling` spec wording + validate `blacksmithWindowsHotspots` + close W80-B R1 lows). 3) `runbooks/pitfalls.md` remains at 7/15 `[external]` rules."
+  }
+}
