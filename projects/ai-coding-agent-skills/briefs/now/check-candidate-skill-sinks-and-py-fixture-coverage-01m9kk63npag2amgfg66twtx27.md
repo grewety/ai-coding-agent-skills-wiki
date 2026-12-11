@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-sinks-and-py-fixture-coverage
 change_id: check-candidate-skill-sinks-and-py-fixture-coverage-01m9kk63npag2amgfg66twtx27
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 729
+lane: now
+status: active
+stage: implementing
+next_action: Driver W95-B implementing checkScriptSinks skill-script diff guard and py fixture coverage
+worktree_head: 96f1bf64603084e032ee02722830f88c3d797cdd
 track: loop-improvement
 priority: 85
 depends_on: none

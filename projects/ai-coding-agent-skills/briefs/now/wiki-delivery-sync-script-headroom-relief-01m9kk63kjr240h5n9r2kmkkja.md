@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-script-headroom-relief
 change_id: wiki-delivery-sync-script-headroom-relief-01m9kk63kjr240h5n9r2kmkkja
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 728
+lane: now
+status: active
+stage: implementing
+next_action: Driver W95-A implementing wiki-delivery-sync script headroom relief and companion bumps
+worktree_head: 96f1bf64603084e032ee02722830f88c3d797cdd
 track: loop-improvement
 priority: 95
 depends_on: none

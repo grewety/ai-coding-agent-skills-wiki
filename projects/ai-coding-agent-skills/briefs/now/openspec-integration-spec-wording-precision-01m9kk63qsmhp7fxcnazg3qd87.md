@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-integration-spec-wording-precision
 change_id: openspec-integration-spec-wording-precision-01m9kk63qsmhp7fxcnazg3qd87
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 730
+lane: now
+status: active
+stage: implementing
+next_action: Driver W95-C authoring surgical 6-requirement delta spec for openspec-integration wording precision
+worktree_head: 96f1bf64603084e032ee02722830f88c3d797cdd
 track: loop-improvement
 priority: 75
 depends_on: none
