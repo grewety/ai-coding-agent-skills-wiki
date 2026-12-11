@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-headroom-and-fixture-sum-parity
 change_id: check-candidate-headroom-and-fixture-sum-parity-01m9hdzqyph11k248j4v99vv5a
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 543
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Codex Driver extracting fixture-duration-parity.mjs, adding worker-sum parity and Node <22.15 guard in linked worktree"
+worktree_head: 49cc9fd274c6026b51c96a540636a5cc5cffbf02
 track: loop-improvement
 priority: 80
 depends_on: none

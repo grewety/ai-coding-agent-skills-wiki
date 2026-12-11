@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: managed-ci-runners-avrea-vs-blacksmith-benchmark
 change_id: managed-ci-runners-avrea-vs-blacksmith-benchmark-01m9hcs0ymkk3bapqb7wbtbcz9
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 542
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Codex Driver implementing workflow_dispatch benchmark, spec delta, and tests in linked worktree"
+worktree_head: 49cc9fd274c6026b51c96a540636a5cc5cffbf02
 track: loop-improvement
 priority: 90
 depends_on: none
