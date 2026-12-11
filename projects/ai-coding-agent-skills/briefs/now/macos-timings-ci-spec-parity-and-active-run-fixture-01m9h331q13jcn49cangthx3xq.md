@@ -7,14 +7,15 @@ change_id: macos-timings-ci-spec-parity-and-active-run-fixture-01m9h331q13jcn49c
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/538
 lane: now
 status: implementing
-stage: implementing
+stage: pr-open
 track: loop-improvement
 priority: 60
 depends_on: none
 scope_paths: .github/workflows/ci.yml, tests/pr-watch-snapshot.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: ci-supply-chain, native-test-scheduling
-worktree_head: 6f47521e051a6c9d8abd23fb0d67792210f20b96
-next_action: Parallel Codex Driver B implementing macOS timings env, CI spec parity, and active-run fixture
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/539
+worktree_head: 61d95ce2b64be1e83ff2592388639e034d6bcdd1
+next_action: Waiting for PR #539 hosted CI and Aikido checks to settle (Claude Opus 5.5 R1 approved)
 updated: 2026-12-11
 ---
 
