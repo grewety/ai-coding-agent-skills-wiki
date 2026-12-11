@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: blacksmith-win32-six-shard-recalibration-from-live-timings
 change_id: blacksmith-win32-six-shard-recalibration-from-live-timings-01m9hraw7zbh9ms5xdg0mgnjwf
 github_issue: 567
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Codex Driver (gpt-6.2-sol) implementing Wave 72-A (#567) in linked worktree"
-worktree_head: 0f6b77ffb838e44e5fe57bd3c2f512262e4e1e51
+lane: shipped
+status: shipped
+stage: merged
+prs: "572, 573"
+next_action: "Merged at cfb521cf (PR #572); awaiting batched Wave 72 archive"
+worktree_head: cfb521cf05d122331f624cb217f7df91adc4b806
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: cfb521cf05d122331f624cb217f7df91adc4b806
+receipt_sha256: none
+summary: "Recalibrated win32/6 shard weights from live Wave 71 Blacksmith timings, cutting worst modeled peak by 22.18s (122.84s -> 100.66s) and live Blacksmith Windows peak to 149s while preserving Wave 57-59 and win32/8 ceilings"
 ---
 
 # Change Brief: Recalibrate win32/6 Shard Weights from Live Blacksmith Timings

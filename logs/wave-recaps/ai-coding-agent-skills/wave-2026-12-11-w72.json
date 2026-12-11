@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w72",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w72-verification.json",
+    "sha256": "4e1ffcdf2c8f71ae055072b899c9429e7d2724aaae2a6f5ba197177fdbf6c29a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w72-friction.json",
+      "sha256": "b3b3b62602ccb4fdf7eec7e97a1b8899708b5217e2b276bb74f52486eae5306d"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01m9h6cj00bkb6hrka8fjz9rx3",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w72-friction.json",
+        "sha256": "b3b3b62602ccb4fdf7eec7e97a1b8899708b5217e2b276bb74f52486eae5306d"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 72 shipped 3 parallel changes (#568 PR #570 at b6b551f2, #569 PR #571 at 5fef9d52, #567 PR #572 at cfb521cf) plus batched Archive PR #573 (81aadcdd) in ~40m end-to-end (~42m including post-merge Verify skills 48724524015, Publish skills 48724524114 in 1m45s — 94s build + 11s deploy — and 189/189 live Pages byte parity). Highlight wins: (1) #567 recalibrated win32/6 from live Wave 71 Blacksmith spans, cutting worst modeled Windows two-lane peak by 22.18s (122.84s -> 100.66s) and bringing live Blacksmith Windows peak down to 149s (101s-149s vs Wave 71's 155s-164s), plus cached refinement scores cutting tests/test-shard.test.mjs runtime from 17.4s to 12.4s. (2) Driver W72-B finished in 3m48s and merged first-try in 3m04s CI. New CI critical path: Blacksmith macOS 2-shard (2/2 at 160s, 1/2 at 151s on PR #572 run 48723594760) is now slower than all 6 Windows shards (101s-149s) because darwin/2 still uses legacy hosted smoothing per native-test-scheduling spec. Targeted as Wave 73 priority-95 brief blacksmith-macos-two-shard-calibration-and-spec-delta-01m9hv03bey8p59cxy93g6m8kn.",
+    "preventable_roundtrips": "Three high-value catches occurred during Wave 72: (1) Claude Opus 5.5 R1/R2 on #569 caught two real GitHub Actions semantic subtleties before PR open — explicit success() still skips on skipped indirect ancestors (actions/runner#491), and intermediate job M must detect ANY explicit status function overriding implicit success() (e.g. success() || needs.x.result == 'skipped') while keeping strict skip-safe checks on downstream J; approved on R3 (46s). (2) Claude Opus 5.5 R1 on #567 caught a spec conflict (overriding darwin/2 weights contradicted openspec/specs/native-test-scheduling/spec.md under skip_specs: true); scoped strictly to win32/6 and approved on R2 (1m30s). (3) PR #571 hit one unrelated macOS APFS teardown flake (ENOTEMPTY: rmdir .../delivery-operations-Nq3CEp/vault/.git/objects/pack at tests/delivery-operations-fixture.mjs:59, lacking maxRetries/retryDelay), costing a 3m CI rerun; permanently targeted as Wave 73 priority-85 brief retry-tempdir-cleanup-on-enotempty-ebusy-in-delivery-fixtures-01m9hv03degrjhgj0wmvr8dv9m. PR #570, PR #572, and Archive PR #573 passed CI on the first try.",
+    "token_efficiency": "Fresh 0%-context Wave 72 Supervisor closed retired Wave 71 pane (term_128da701-3763-44e7-8640-e4ac34b5e399) on boot, stayed well below 65% context with zero compactions, launched 3 parallel gpt-6.2-sol Drivers in visible Orca terminals with tui-idle fast-wakeups, overlapped W72-B R1 review + PR #570 CI with W72-C R1/R2 remediation + Driver W72-A execution, rebased W72-C onto PR #570 merge before R2 and rebased W72-A onto PR #571 merge before R2, and wrote all issue/PR/remediation files via write_file + --body-file. Minor timing-log footgun: pre-fetched wave71-timings.json searched for 'TEST_SHARD_TIMINGS_MS=' instead of space-delimited 'TEST_SHARD_TIMINGS_MS ', causing Driver A to re-fetch logs itself (+~3m); noted explicitly in Wave 73-A brief.",
+    "unexpected_footguns": "1) TEST_SHARD_TIMINGS_MS lines in GitHub Actions logs are space-delimited ('TEST_SHARD_TIMINGS_MS {...}'), not '='-delimited; fixed in Wave 73-A brief guidance. 2) Bare rm(dir, { recursive: true, force: true }) in tests/delivery-operations-fixture.mjs and tests/delivery-operations-supervisor.test.mjs flakes with ENOTEMPTY on macOS APFS when exiting git processes finish touching .git/objects/pack; targeted in Wave 73-B. 3) delivery-cli.mjs pr-watch returned transient 'Incomplete check-run rollup' right as a gh run rerun settled, verified cleanly via pr-watch-snapshot.mjs + gh run view. 4) Grouped negations like !(x || failure()) in tests/workflow-hardening.test.mjs need parenthesis-aware polarity tracking; targeted in Wave 73-C.",
+    "headroom_pressure": "Huge headroom win: Wave 72-B (#568) extracted scripts/matrix-parity.mjs (5,943 B) and cut scripts/check-candidate.mjs from 45,366 B down to 39,852 B (-5,514 B; 9,648 B below 49,500 B warning cap). scripts/test-shard.mjs is 18,419 B (well under 49,500 B). Largest spec openspec/specs/native-test-scheduling/spec.md remains 35,892 B (~80% of 45,000 B cap; Wave 73-A spec delta capped <= 38,500 B). Test inventory remains 75 files; all 9 skill packages and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) are cleanly within caps.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 72; all 3 PRs, intra-wave review remediations (#569 R1/R2, #567 R1), PR #571 macOS flake rerun, batched Archive PR #573, 4-profile local sync, and live Pages parity executed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #567 (PR #572 at cfb521cf), #568 (PR #570 at b6b551f2), and #569 (PR #571 at 5fef9d52) via batched Archive PR #573 (81aadcdd), verified all 3 issues closed, synced all 4 local profiles, verified Verify skills (48724524015), Publish skills (48724524114 — 94s build + 11s deploy), and 189/189 live Pages byte parity. 2) Minted 3 disjoint Wave 73 loop-improvement briefs into next/: priority-95 blacksmith-macos-two-shard-calibration-and-spec-delta-01m9hv03bey8p59cxy93g6m8kn (eliminate 160s macOS CI critical path + spec delta + shared hosted ceilings), priority-85 retry-tempdir-cleanup-on-enotempty-ebusy-in-delivery-fixtures-01m9hv03degrjhgj0wmvr8dv9m (eliminate macOS ENOTEMPTY teardown flake), and priority-75 workflow-guard-grouped-negation-and-cancelled-override-fixtures-01m9hv03fd3z6tq23vrjszzm60 (close PR #571 R3 low grouped-negation gap). 3) Kept #356 and #357 quarantined in later/ (needs-details). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

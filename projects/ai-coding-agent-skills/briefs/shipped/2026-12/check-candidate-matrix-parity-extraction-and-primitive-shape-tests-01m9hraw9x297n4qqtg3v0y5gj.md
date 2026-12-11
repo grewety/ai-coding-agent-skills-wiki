@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-matrix-parity-extraction-and-primitive-shape-tests
 change_id: check-candidate-matrix-parity-extraction-and-primitive-shape-tests-01m9hraw9x297n4qqtg3v0y5gj
 github_issue: 568
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Codex Driver (gpt-6.2-sol) implementing Wave 72-B (#568) in linked worktree"
-worktree_head: 0f6b77ffb838e44e5fe57bd3c2f512262e4e1e51
+lane: shipped
+status: shipped
+stage: merged
+prs: "570, 573"
+next_action: "Merged at b6b551f2 (PR #570); awaiting batched Wave 72 archive"
+worktree_head: b6b551f2bfb8c6bce30ad1bcb96222ded62691e6
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/matrix-parity.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: b6b551f2bfb8c6bce30ad1bcb96222ded62691e6
+receipt_sha256: none
+summary: "Extracted checkMatrixParity into scripts/matrix-parity.mjs (5,943 B), reducing scripts/check-candidate.mjs from 45,366 B to 39,852 B (-5,514 B), and added primitive JSON manifest shape-guard tests"
 ---
 
 # Change Brief: Extract checkMatrixParity for Headroom and Add Primitive Manifest Shape Tests
