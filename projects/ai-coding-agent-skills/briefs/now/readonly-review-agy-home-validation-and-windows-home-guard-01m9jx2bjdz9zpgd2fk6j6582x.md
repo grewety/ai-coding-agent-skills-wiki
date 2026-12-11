@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-agy-home-validation-and-windows-home-guard
 change_id: readonly-review-agy-home-validation-and-windows-home-guard-01m9jx2bjdz9zpgd2fk6j6582x
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 679
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: d0a015b737f222ee44147474446c103ef14f2dac
+next_action: Running Wave 88-A gpt-6.2-sol Driver in linked worktree
 track: loop-improvement
 priority: 95
 depends_on: none

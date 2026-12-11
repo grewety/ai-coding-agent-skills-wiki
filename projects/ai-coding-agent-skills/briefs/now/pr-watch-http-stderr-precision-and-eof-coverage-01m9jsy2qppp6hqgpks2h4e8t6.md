@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-http-stderr-precision-and-eof-coverage
 change_id: pr-watch-http-stderr-precision-and-eof-coverage-01m9jsy2qppp6hqgpks2h4e8t6
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 681
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: d0a015b737f222ee44147474446c103ef14f2dac
+next_action: Running Wave 88-C gpt-6.2-sol Driver in linked worktree
 track: loop-improvement
 priority: 75
 depends_on: none

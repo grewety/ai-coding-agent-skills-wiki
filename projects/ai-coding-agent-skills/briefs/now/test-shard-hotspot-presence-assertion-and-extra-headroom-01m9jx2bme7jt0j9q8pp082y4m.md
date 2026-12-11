@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-hotspot-presence-assertion-and-extra-headroom
 change_id: test-shard-hotspot-presence-assertion-and-extra-headroom-01m9jx2bme7jt0j9q8pp082y4m
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 680
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: d0a015b737f222ee44147474446c103ef14f2dac
+next_action: Running Wave 88-B gpt-6.2-sol Driver in linked worktree
 track: loop-improvement
 priority: 85
 depends_on: none
