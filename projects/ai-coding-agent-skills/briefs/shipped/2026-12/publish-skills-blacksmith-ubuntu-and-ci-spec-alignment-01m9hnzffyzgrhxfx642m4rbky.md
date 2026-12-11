@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: publish-skills-blacksmith-ubuntu-and-ci-spec-alignment
 change_id: publish-skills-blacksmith-ubuntu-and-ci-spec-alignment-01m9hnzffyzgrhxfx642m4rbky
 github_issue: 560
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 71-A Driver implementing in isolated worktree"
-worktree_head: 8c07dcfbf1db60c56392610d8c0ade2758d02f87
+lane: shipped
+status: shipped
+stage: merged
+prs: "564, 566"
+next_action: "Merged at 0aaae235; queued for batched Wave 71 archive PR"
+worktree_head: 0aaae235949965b2b370b87113e32b02dbefd912
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: .github/workflows/publish-skills.yml, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs
 scope_specs: ci-supply-chain
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 0aaae235949965b2b370b87113e32b02dbefd912
+receipt_sha256: none
+summary: "Routed trusted main Publish skills build to blacksmith-4vcpu-ubuntu-2404 (cutting closeout build from ~3m30s to 1m42s-1m47s and total Publish skills from 4m17s to ~2m05s), kept workflow_dispatch exact-ref preflight and deploy on ubuntu-latest with explicit !cancelled() && needs.build.result == 'success', and aligned ci-supply-chain spec (Issue #560, PR #564 at 0aaae235, Archive PR #566 at 0f6b77ff)."
 ---
 
 # Change Brief: Run Publish Skills Build on Blacksmith Ubuntu and Align Benchmark Spec

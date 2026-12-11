@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: fixture-manifest-plain-object-guard-and-subtest-cleanup
 change_id: fixture-manifest-plain-object-guard-and-subtest-cleanup-01m9hnzfm1r645bpb1f2a65q1v
 github_issue: 562
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 71-C Driver implementing in isolated worktree"
-worktree_head: 8c07dcfbf1db60c56392610d8c0ade2758d02f87
+lane: shipped
+status: shipped
+stage: merged
+prs: "565, 566"
+next_action: "Merging PR #565 and running batched Wave 71 archive PR"
+worktree_head: 687f7a867bc051de73fc7df2a5429bd93c4ea136
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: scripts/fixture-duration-parity.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 18a24f95f1f0eba0030362e0f9f64ceb3c5da9c4
+receipt_sha256: none
+summary: "Added plain-object JSON shape guards for fixture-shards.json and fixture-durations.json in scripts/fixture-duration-parity.mjs (6,169 B, 244 ms on Windows) and subtest.after(() => putShards()) cleanup + null/array coverage in tests/check-candidate.test.mjs (Issue #562, PR #565 at 18a24f95, Archive PR #566 at 0f6b77ff)."
 ---
 
 # Change Brief: Guard Fixture Manifest Plain-Object Shape and Subtest Cleanup

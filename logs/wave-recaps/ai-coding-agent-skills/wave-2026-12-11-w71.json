@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w71",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w71-verification.json",
+    "sha256": "4d4e3df8247d6e325c00dd838f7527ec0a30bfe916966d0df7cd18580cd25cc1"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w71-friction.json",
+      "sha256": "0893c2b5752c5701dac6b47c15f9849df49703b867be9b61659c4c94e09e0072"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01m9h6cj00z77gaqpvkkg74d3q",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w71-friction.json",
+        "sha256": "0893c2b5752c5701dac6b47c15f9849df49703b867be9b61659c4c94e09e0072"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 71 shipped 3 parallel changes (#560 PR #564 at 0aaae235, #561 PR #563 at bedbfd7f, #562 PR #565 at 18a24f95) plus batched Archive PR #566 (0f6b77ff) in ~34m end-to-end (~37m including post-merge Publish skills 48718677264 + Verify skills 48718677418 + 189/189 live Pages byte parity). Highlight win: PR #564 moved Publish skills build on main to blacksmith-4vcpu-ubuntu-2404 and immediately cut live closeout Publish skills wall time by >2 minutes (from 4m17s on Wave 70 to 2m10s on 0aaae235 and ~2m02s on 0f6b77ff, with build in 1m42s-1m47s and deploy in 13s-14s). Remaining biggest CI bottleneck: Blacksmith Windows 6-shard tail still hit 2m35s (PR #563) and 2m44s (PR #565) on shard 5/6 vs 1m44s-2m27s on shards 1-4 and 6; PR #565 TEST_SHARD_TIMINGS_MS revealed item55-pr-fix-lineage-task-guided (58.5s) + delivery-operations-briefs (46.1s) + worktree-lifecycle (37.6s) + review-git-safety (22.3s) piling up on shard 5/6 because scripts/shard-weights.json still uses legacy Wave 57-59 GitHub-hosted Windows spans. Targeted as Wave 72 priority-95 brief blacksmith-win32-six-shard-recalibration-from-live-timings-01m9hraw7zbh9ms5xdg0mgnjwf.",
+    "preventable_roundtrips": "Two high-value catches occurred during Wave 71: (1) Claude Opus 5.5 R1 caught a genuine high-severity bug on #560 (41s): deploy lacked an explicit status function, so GitHub Actions implicit success() would have skipped live Pages deploy whenever indirect ancestor check_dispatch was skipped on push to main (actions/runner#491). Fixed in 2m22s and approved with 0 findings on R2 (29s); live Publish skills 48716955721 and 48718677264 confirmed deploy ran cleanly in 13s-14s. Converted into Wave 72 priority-75 static workflow graph guard workflow-skipped-ancestor-deploy-guard-01m9hrawbx3ztnsm4n6ncyv096 so implicit-success indirect-ancestor bugs are caught in <1s locally. (2) PR #563 initially failed blacksmith-4vcpu-ubuntu-2404 (/bin/sh: 1: npm: not found) because total === 6 spawned npm via shell: true instead of runCli(process.execPath) (predicted by Claude Opus 5.5 R1 low finding #1); fixed in 1m46s by using runCli uniformly plus package.json script verification, then passed 9/9 Blacksmith jobs in 3m15s. PR #565 and Archive PR #566 passed R1 (28s, 33s) and CI on the first try with 0 flakes.",
+    "token_efficiency": "Fresh 0%-context Wave 71 Supervisor closed retired Wave 70 pane (term_e6efd13a-27d1-438a-b4b9-8fb07f851534) on boot, stayed well below 65% context with zero compactions, launched 3 parallel gpt-6.2-sol Drivers in visible Orca terminals (all 3 completed in 4m36s-5m18s) with tui-idle fast-wakeups, overlapped #560 R1 remediation with #561 R1 review, overlapped #561 CI-fix with #560 R2 review + PR #564 CI, deferred #562 review until post-rebase onto #561 merge (zero redundant pre-rebase reviews), and wrote all PR/issue bodies via write_file + --body-file with zero shell-escaping retries.",
+    "unexpected_footguns": "1) GitHub Actions implicit success() checks indirect ancestors through intermediate !cancelled() jobs (actions/runner#491), caught by Claude Opus 5.5 R1 before merge and now slated for a permanent static check in tests/workflow-hardening.test.mjs. 2) Calling spawnSync('npm ...', { shell: true }) inside node --test fails on Blacksmith Ubuntu (/bin/sh: 1: npm: not found); always invoke scripts via process.execPath + package.json script assertion. 3) Legacy Wave 57-59 GitHub-hosted Windows spans in scripts/shard-weights.json mispredict Blacksmith 4-vCPU NVMe Windows shard 5/6 timing by ~45s; targeted for Wave 72 priority-95 recalibration.",
+    "headroom_pressure": "scripts/check-candidate.mjs remains at 45,366 B (only 134 B below the 45,500 B soft target, 4,134 B below 49,500 B warning threshold) — targeted as Wave 72 priority-85 brief check-candidate-matrix-parity-extraction-and-primitive-shape-tests-01m9hraw9x297n4qqtg3v0y5gj to drop strictly < 40,500 B while adding primitive JSON shape-guard tests from PR #565 R1 low finding #2. Other files well within caps: scripts/fixture-duration-parity.mjs 6,169 B, scripts/test-shard.mjs 15,246 B, promoted openspec/specs/ci-supply-chain/spec.md 22,351 B, openspec/specs/native-test-scheduling/spec.md 35,892 B (~80% of 45,000 B cap — continue monitoring). Test inventory remains 75 files; all 9 skill packages and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) are cleanly within caps.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 71; all 3 PRs, both intra-wave remediations (#560 R1 high catch and #561 Ubuntu CI fix), batched Archive PR #566, 4-profile local sync, and live Pages parity executed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #560 (PR #564 at 0aaae235), #561 (PR #563 at bedbfd7f), and #562 (PR #565 at 18a24f95) via batched Archive PR #566 (0f6b77ff), verified all 3 issues closed, synced all 4 local profiles, verified Publish skills (48718677264 — 1m42s Blacksmith build + 14s deploy), Verify skills (48718677418), and 189/189 live Pages byte parity. 2) Minted 3 disjoint Wave 72 briefs into next/: priority-95 blacksmith-win32-six-shard-recalibration-from-live-timings-01m9hraw7zbh9ms5xdg0mgnjwf (eliminate 45s Blacksmith shard 5/6 tail), priority-85 check-candidate-matrix-parity-extraction-and-primitive-shape-tests-01m9hraw9x297n4qqtg3v0y5gj (reclaim >=5KB headroom in check-candidate.mjs + PR #565 primitive shape tests), and priority-75 workflow-skipped-ancestor-deploy-guard-01m9hrawbx3ztnsm4n6ncyv096 (permanent <1s static guard for actions/runner#491). 3) Kept #356 and #357 quarantined in later/ (needs-details). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

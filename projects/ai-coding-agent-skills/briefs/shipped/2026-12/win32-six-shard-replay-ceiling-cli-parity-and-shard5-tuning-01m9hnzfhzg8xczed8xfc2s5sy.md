@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: win32-six-shard-replay-ceiling-cli-parity-and-shard5-tuning
 change_id: win32-six-shard-replay-ceiling-cli-parity-and-shard5-tuning-01m9hnzfhzg8xczed8xfc2s5sy
 github_issue: 561
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 71-B Driver implementing in isolated worktree"
-worktree_head: 8c07dcfbf1db60c56392610d8c0ade2758d02f87
+lane: shipped
+status: shipped
+stage: merged
+prs: "563, 566"
+next_action: "Merged at bedbfd7f; queued for batched Wave 71 archive PR"
+worktree_head: bedbfd7f23f6ab68be1bff6021df9e33c3d55f6d
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/shard-weights.json, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: bedbfd7f23f6ab68be1bff6021df9e33c3d55f6d
+receipt_sha256: none
+summary: "Locked win32/6 replay-ceiling bounds and uniform Node CLI + package.json i/6 parity coverage in tests/test-shard.test.mjs, separated Low-Touch Delivery and Candidate Review in scripts/test-shard.mjs (lowering modeled win32/6 peak/span while keeping win32/8 identical; Issue #561, PR #563 at bedbfd7f, Archive PR #566 at 0f6b77ff)."
 ---
 
 # Change Brief: Lock win32/6 Replay Ceiling, CLI Parity, and Tune Shard 5/6 Tail
