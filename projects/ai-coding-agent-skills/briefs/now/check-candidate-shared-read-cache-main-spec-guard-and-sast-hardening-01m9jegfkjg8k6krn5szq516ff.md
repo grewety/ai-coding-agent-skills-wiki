@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-shared-read-cache-main-spec-guard-and-sast-hardening
 change_id: check-candidate-shared-read-cache-main-spec-guard-and-sast-hardening-01m9jegfkjg8k6krn5szq516ff
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 638
+lane: now
+status: implementing
+stage: implementation
+worktree_head: cf45ed2646f4ff0171bd2a69596d49c5b754f2a2
+next_action: Driver W82-B implementing shared read cache, main-spec guard, and SAST/cleanup hardening
 track: loop-improvement
 priority: 95
 depends_on: none

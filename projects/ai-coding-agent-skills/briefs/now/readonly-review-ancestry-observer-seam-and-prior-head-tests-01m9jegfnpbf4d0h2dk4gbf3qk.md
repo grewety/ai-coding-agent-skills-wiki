@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-ancestry-observer-seam-and-prior-head-tests
 change_id: readonly-review-ancestry-observer-seam-and-prior-head-tests-01m9jegfnpbf4d0h2dk4gbf3qk
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 639
+lane: now
+status: implementing
+stage: implementation
+worktree_head: cf45ed2646f4ff0171bd2a69596d49c5b754f2a2
+next_action: Driver W82-C replacing readAncestry with observer seam and covering prior-head ancestry calls
 track: loop-improvement
 priority: 85
 depends_on: none

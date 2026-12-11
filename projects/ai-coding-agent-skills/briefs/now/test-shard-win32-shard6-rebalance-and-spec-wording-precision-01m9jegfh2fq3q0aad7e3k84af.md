@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-shard6-rebalance-and-spec-wording-precision
 change_id: test-shard-win32-shard6-rebalance-and-spec-wording-precision-01m9jegfh2fq3q0aad7e3k84af
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 637
+lane: now
+status: implementing
+stage: implementation
+worktree_head: cf45ed2646f4ff0171bd2a69596d49c5b754f2a2
+next_action: Driver W82-A implementing Shard 6/6 rebalance and spec wording precision
 track: loop-improvement
 priority: 100
 depends_on: none
