@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-test-diagnostic-polish-and-extra-headroom
 change_id: test-shard-test-diagnostic-polish-and-extra-headroom-01m9k2zvrfy4xkw1xg9t74g0a7
 github_issue: 701
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 9f228bc0
-next_action: Driver W91-B trimming tests/test-shard.test.mjs < 40,500 B and closing W90-B R1 low advisories
+prs: "705, 706"
+lane: shipped
+status: shipped
+stage: pr-watch
+worktree_head: d57a0418
+next_action: Waiting for PR #705 CI and Aikido checks to settle before squash merge
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 7fe01699
+receipt_sha256: none
+summary: "Trimmed tests/test-shard.test.mjs by 1,511 B (41,990 B -> 40,479 B, 4,021 B below ceiling), restored natural shard placement diagnostic phrasing, and restored independent expected TEST_SHARD_TIMINGS_MS JSON literal (Issue #701, PR #705 at 7fe01699, Archive PR #706 at e94a3101)."
 ---
 
 # Change Brief: Polish `test-shard.test.mjs` Diagnostics and Reclaim Extra Headroom

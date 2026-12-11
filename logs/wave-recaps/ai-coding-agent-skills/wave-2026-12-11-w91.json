@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w91",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w91-verification.json",
+    "sha256": "5ebef3a118cd2394afd34967f79f73679900a8d801574da093733d0f08eb6064"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w91-friction.json",
+      "sha256": "21b30bcfd865471c742697112f84fb7760b046975f696f94d386dc04058d2305"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 91 shipped 3 parallel loop-improvement changes (#702 PR #703 at 2151ad72, #700 PR #704 at 00e29c99, #701 PR #705 at 7fe01699) plus batched Archive PR #706 (e94a3101) in ~30m end-to-end with zero review rework and zero CI flakes: parallel gpt-6.2-sol Drivers finished in 3m19s (W91-C), 5m49s (W91-A), and 13m51s (W91-B, iterative byte-trimming on tests/test-shard.test.mjs down 1,511 B to 40,479 B); all 3 passed R1 Claude Opus 5.5 independent read-only review on the first pass in 30s (W91-C), 43s (W91-A), and 51s (W91-B); PR #703 settled in 3m47s, PR #704 settled in 5m30s, PR #705 settled in 4m36s, Archive PR #706 settled in 55s; post-merge Verify skills (48847588997) + Publish skills (48847589103) settled in 2m08s, live GitHub Pages parity verified 189/189 matched, and 4-profile install:local --all --update synced all 9 packages.",
+    "preventable_roundtrips": "Zero review rework rounds and zero CI reruns across all 3 feature PRs and the Archive PR. Three minor CLI/syntax roundtrips occurred in the Supervisor session (brief-move uses --change-id/--lane rather than --change/--to; wiki frontmatter parser rejects multiline YAML prs lists and requires inline prs: [n, n]; verify-pages-parity.mjs takes positional directory/base rather than --dir/--directory), each resolved in <5s without affecting Driver or CI latency. W91-B again hit the Windows sandbox temp-dir trust check before elevating cleanly; explicit openspec PATH guidance eliminated npx PATH retries.",
+    "token_efficiency": "Fresh 0%-context Wave 91 Supervisor closed retired Wave 90 pane (term_3a4cff74-03e1-4cb0-82bb-bbec3e827082) on boot, launched 3 parallel gpt-6.2-sol Drivers via positional <=250-char file-pointer prompts with tui-idle fast-wakeups, overlapped W91-C R1 review + PR #703 CI with W91-A completion/R1 review + PR #704 CI and W91-B completion/R1 review, serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, retired every Driver pane and worktree immediately, audited repo headroom and minted/validated all 3 Wave 92 briefs during PR #705 and main CI waits, and completed with zero compactions before rotating to Wave 92.",
+    "unexpected_footguns": "1) Multi-line YAML prs list in briefs/now/ caused wiki.mjs brief-ship to report Malformed frontmatter line; keeping inline prs: [n, n] resolved it immediately. 2) autonomous-implementation-review/SKILL.md bumped 1 char (5,787 -> 5,788) from 0.38.9 -> 0.38.10, leaving only 12 chars below the 5,800-char headroom warning threshold (captured as priority-95 Wave 92-A alongside superviseReview field validation). 3) Wave 91 R1 low advisories (unvalidated superviseReview outcome/code/signal types + darwin spawnSync mock gap in tests/review-direct-runtime.test.mjs; lazy checkedSpans generator + negative placement wording in tests/test-shard.test.mjs) were captured directly into Wave 92-A and Wave 92-B.",
+    "headroom_pressure": "Wave 91-B trimmed tests/test-shard.test.mjs by 1,511 B (41,990 B -> 40,479 B, now 4,021 B below the 44,500 B ceiling). Two remaining headroom hotspots identified for immediate Wave 92 relief: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md at 5,788/5,800 chars (12 chars margin, targeted < 5,500 chars in Wave 92-A) and openspec/specs/native-test-scheduling/spec.md at 37,707/38,250 B (543 B margin, targeted < 35,000 B via delta spec in Wave 92-C). Top scripts remain well below 75% (check-candidate.mjs 35,737 B / 72.2%, install-local-skills.mjs 33,663 B / 68.0%, review-runtime.mjs 40,452 B / 81.7% of 49,500 B). 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 91; all 3 changes, R1 Claude Opus 5.5 reviews, serial zero-throwaway PR merges, batched Archive PR #706, 4-profile local sync, main CI/Publish verification, and 189/189 live Pages parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 11 to 10; deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #702 (PR #703 at 2151ad72), #700 (PR #704 at 00e29c99), and #701 (PR #705 at 7fe01699) via batched Archive PR #706 (e94a3101), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48847588997), Publish skills (48847589103), and 189/189 live Pages byte parity. 2) Minted 3 new 100%-disjoint loop-improvement briefs into next/ for a full 3-way parallel Wave 92: priority-95 review-supervisor-result-validation-and-skill-headroom (relieve SKILL.md 5,788 -> <5,500 chars + strict superviseReview field validation + test isolation + autonomous-implementation-review 0.38.11 / autonomous-orchestration 1.28.11), priority-85 test-shard-test-eager-span-validation-and-placement-wording (W91-B R1 low #1-#2, eager checkedSpans + exact outside shard 4/6 phrasing keeping < 40,500 B), and priority-75 native-test-scheduling-spec-headroom-relief (delta spec relieving 37,707 -> <35,000 B via fast docs-only CI; overlap-check ok across all 3, zero readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

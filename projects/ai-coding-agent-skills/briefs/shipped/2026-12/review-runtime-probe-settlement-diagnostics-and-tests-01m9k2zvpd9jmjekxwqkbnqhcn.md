@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: review-runtime-probe-settlement-diagnostics-and-tests
 change_id: review-runtime-probe-settlement-diagnostics-and-tests-01m9k2zvpd9jmjekxwqkbnqhcn
 github_issue: 700
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 9f228bc0
-next_action: Driver W91-A implementing review-runtime probe settlement diagnostics + version bump 0.38.10 / 1.28.10
+prs: "704, 706"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: 00e29c99
+next_action: Squash-merged PR #704 at 00e29c99; awaiting PR #705, batched Wave 91 archive PR, and brief-ship
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 00e29c99
+receipt_sha256: none
+summary: "Surfaced bounded settlement telemetry (outcome, quiescent, code, optional signal) on native metadata probe failures in review-runtime.mjs (40,452 B), added deterministic unit tests in tests/review-direct-runtime.test.mjs, and bumped autonomous-implementation-review 0.38.10 / autonomous-orchestration 1.28.10 (Issue #700, PR #704 at 00e29c99, Archive PR #706 at e94a3101)."
 ---
 
 # Change Brief: Surface Settlement Telemetry in `review-runtime` Native Metadata Probes

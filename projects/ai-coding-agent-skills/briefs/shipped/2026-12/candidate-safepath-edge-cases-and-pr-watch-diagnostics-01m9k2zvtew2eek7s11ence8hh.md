@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: candidate-safepath-edge-cases-and-pr-watch-diagnostics
 change_id: candidate-safepath-edge-cases-and-pr-watch-diagnostics-01m9k2zvtew2eek7s11ence8hh
 github_issue: 702
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: 9f228bc0
-next_action: Driver W91-C expanding safePath rejection coverage and pr-watch pair diagnostics
+prs: "703, 706"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: 2151ad72
+next_action: Squash-merged PR #703 at 2151ad72; awaiting batched Wave 91 archive PR and brief-ship
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: tests/check-candidate.test.mjs, tests/pr-watch.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 2151ad72
+receipt_sha256: none
+summary: "Added 6 remaining safePath rejection branch tests in tests/check-candidate.test.mjs and per-pair (stderr, status) diagnostic labels on observations and sleeps assertions in tests/pr-watch.test.mjs (Issue #702, PR #703 at 2151ad72, Archive PR #706 at e94a3101)."
 ---
 
 # Change Brief: Expand `safePath` Edge-Case Coverage and `pr-watch` Failure Diagnostics
