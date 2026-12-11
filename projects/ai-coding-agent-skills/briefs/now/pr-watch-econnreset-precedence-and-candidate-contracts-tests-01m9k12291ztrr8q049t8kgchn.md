@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-econnreset-precedence-and-candidate-contracts-tests
 change_id: pr-watch-econnreset-precedence-and-candidate-contracts-tests-01m9k12291ztrr8q049t8kgchn
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#695"
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 75
 depends_on: none
+worktree_head: d66afea4
+next_action: Driver W90-C expanding pr-watch transport precedence and check-candidate-contracts export tests
 scope_paths: tests/pr-watch.test.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11

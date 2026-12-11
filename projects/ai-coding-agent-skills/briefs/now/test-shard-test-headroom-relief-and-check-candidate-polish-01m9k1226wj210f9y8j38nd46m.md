@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-test-headroom-relief-and-check-candidate-polish
 change_id: test-shard-test-headroom-relief-and-check-candidate-polish-01m9k1226wj210f9y8j38nd46m
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#694"
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 85
 depends_on: none
+worktree_head: d66afea4
+next_action: Driver W90-B reclaiming test-shard.test.mjs headroom and polishing check-candidate.mjs
 scope_paths: tests/test-shard.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
 updated: 2026-12-11
