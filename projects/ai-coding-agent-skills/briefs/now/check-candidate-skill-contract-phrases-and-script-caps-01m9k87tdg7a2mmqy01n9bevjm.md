@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-contract-phrases-and-script-caps
 change_id: check-candidate-skill-contract-phrases-and-script-caps-01m9k87tdg7a2mmqy01n9bevjm
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 715
+lane: now
+status: active
+stage: implementing
+next_action: Running Wave 93-B Codex Driver in linked worktree
+worktree_head: aafa9015abf9b83fdfd261c3daf7786e800f72e9
 track: loop-improvement
 priority: 85
 depends_on: none
