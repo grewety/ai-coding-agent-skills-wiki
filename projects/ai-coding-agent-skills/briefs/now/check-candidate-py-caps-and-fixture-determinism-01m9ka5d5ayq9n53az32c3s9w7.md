@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-py-caps-and-fixture-determinism
 change_id: check-candidate-py-caps-and-fixture-determinism-01m9ka5d5ayq9n53az32c3s9w7
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 722
+lane: now
+status: active
+stage: implementing
+next_action: Running Wave 94-B Codex gpt-6.2-sol Driver in linked worktree
+worktree_head: f61122d65d65c81a6b08a96906b67a24c5a327c7
 track: loop-improvement
 priority: 85
 depends_on: none

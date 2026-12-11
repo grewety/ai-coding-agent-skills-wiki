@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: autonomous-implementation-review-script-headroom-relief
 change_id: autonomous-implementation-review-script-headroom-relief-01m9ka5d3bjcyh7s07eznm9g9e
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 721
+lane: now
+status: active
+stage: implementing
+next_action: Running Wave 94-A Codex gpt-6.2-sol Driver in linked worktree
+worktree_head: f61122d65d65c81a6b08a96906b67a24c5a327c7
 track: loop-improvement
 priority: 95
 depends_on: none
