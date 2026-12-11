@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: readonly-review-agy-home-validation-and-windows-home-guard
 change_id: readonly-review-agy-home-validation-and-windows-home-guard-01m9jx2bjdz9zpgd2fk6j6582x
 github_issue: 679
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: d0a015b737f222ee44147474446c103ef14f2dac
-next_action: Running Wave 88-A gpt-6.2-sol Driver in linked worktree
+lane: shipped
+status: shipped
+stage: merged
+prs: "683, 685"
+worktree_head: cab296fd8af5098af3dac0a4ddf9d839a36b4191
+next_action: Merged PR #683 at cab296fd; awaiting batched Wave 88 archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/readonly-review-env.mjs, tests/run-readonly-review.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: cab296fd8af5098af3dac0a4ddf9d839a36b4191
+receipt_sha256: none
+summary: "Hardened AgY host home validation and Windows HOME directory parity (#679, PR #683, Archive PR #685)"
 ---
 
 # Change Brief: Harden AgY Host Home Validation and Windows `HOME` Parity

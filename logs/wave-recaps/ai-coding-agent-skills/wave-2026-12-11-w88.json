@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w88",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w88-verification.json",
+    "sha256": "a7a0faf14938dc803b90f4ade239f833456dfda860f378d70f74368a14e746ab"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w88-friction.json",
+      "sha256": "1ac8e0a15404a4a09e7be1cab47383ee1355b793899b77709f568cefeafcd05f"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 88 shipped 3 parallel changes (#681 PR #682 at 1d4b6544, #679 PR #683 at cab296fd, #680 PR #684 at a5b2d38e) plus batched Archive PR #685 (4a79e945) in ~30m end-to-end with zero CI flakes and zero CI reruns: parallel gpt-6.2-sol Drivers finished in 5m05s (W88-C), 7m05s (W88-A), and 8m00s (W88-B); W88-C and W88-A passed R1 Claude Opus 5.5 read-only review in 49s and 44s (0 critical/high/medium); W88-B R1 review (43s) caught 1 medium regex-prefix assertion weakening on tests/test-shard.test.mjs:911 (--file vs --files), fixed in a 1m40s warm-pane R2 remediation and approved via R2 delta review in 30s (overlapped completely with PR #682 and PR #683 CI); Blacksmith CI settled in 2m0s on PR #682, 3m34s on PR #683, 3m19s on PR #684, and 42s on Archive PR #685; post-merge Verify skills (48825019382) + Publish skills (48825019419) + 189/189 live GitHub Pages byte parity settled in 2m25s, and 4-profile install:local --all --update succeeded.",
+    "preventable_roundtrips": "Zero CI flakes and zero CI reruns. One R2 roundtrip occurred on W88-B (#680) when consolidating --file and --files into a loop used an unanchored /Missing value for --file/ prefix regex instead of matching ${flag} exactly; caught in 43s by R1 Claude Opus 5.5 review and resolved in 1m40s warm-pane remediation + 30s delta review with zero critical-path delay because PR #682 and PR #683 CI ran in parallel. Minor Supervisor CLI friction: two 1-second syntax mismatches (wiki.mjs brief-move uses --change-id/--lane, and pr-watch runs via delivery-cli.mjs pr-watch --settle-all rather than evidence-cli.mjs) were resolved immediately.",
+    "token_efficiency": "Fresh 0%-context Wave 88 Supervisor closed retired Wave 87 pane (term_f8f102b7-82e7-4ef8-9cee-d4faf875c0b5) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=338-char file-pointer prompts and tui-idle fast-wakeups, overlapped W88-C PR #682 CI with W88-A R1 review, W88-B R1 review, and W88-B R2 remediation, overlapped W88-A PR #683 CI with W88-B R2 delta review, serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, retired every worktree and Driver pane immediately on merge, and completed cleanly with zero compactions before rotating to Wave 89.",
+    "unexpected_footguns": "1) Running check-candidate.mjs --base origin/main on W88-B after PR #682 advanced origin/main caused run-readonly-review.mjs --base d0a015b7 to fail fast on mismatched --check-candidate base SHA; re-running check-candidate.mjs --base <branch-base-sha> resolved it in 3s. 2) Local opengrep-cli was not present on PATH or under ~/.cache/aikido-mcp; check-candidate script_sast_sinks plus hosted Aikido Security: check code verified zero findings across all 4 PRs. 3) Across PRs #677, #682, and #683, Windows 6-shard weights remained tightly balanced (~2m22s-2m52s nominal), with occasional 45s Blacksmith VM variance spikes rotating across shards 1/6 and 6/6 rather than a single misweighted shard. 4) Wave 88 R1/R2 low advisories (HOME: gitAlias canonical containment test, rejected --shard stderr diagnostic check, unreachable error.code === 'EOF' in external-verification.mjs + transport-token precedence test) and headroom pressure on scripts/check-candidate.mjs (44,054 B, 89.0%) were captured into 3 disjoint Wave 89 briefs.",
+    "headroom_pressure": "Wave 88 reclaimed 2,027 B on tests/test-shard.test.mjs (46,424 B -> 44,397 B, cleanly below the 44,500 B target) and 17 B on skills/software-development/openspec-delivery/scripts/external-verification.mjs (39,413 B -> 39,396 B); scripts/readonly-review-env.mjs grew modestly (7,428 B -> 7,849 B, 15.9% of cap) while scripts/run-readonly-review.mjs stayed untouched at 41,872 B (84.6%). Primary remaining headroom pressure is scripts/check-candidate.mjs at 44,054 B (89.0% of the 49,500 B cap) — prioritized at 95 for Wave 89 helper extraction to drop < 38,000 B. All other caps remain healthy on 4a79e945: scripts/test-shard.mjs 28,225 B; scripts/worktree-lifecycle.mjs 29,116 B; scripts/recursive-cleanup-check.mjs 13,665 B; 75 test files; openspec-delivery 44/50 files (version 1.24.13); runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 88; all 3 changes, W88-B R2 zero-drift assertion remediation, serial zero-throwaway PR merges, batched Archive PR #685, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 14 to 13; deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #681 (PR #682 at 1d4b6544), #679 (PR #683 at cab296fd), and #680 (PR #684 at a5b2d38e) via batched Archive PR #685 (4a79e945), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48825019382), Publish skills (48825019419), and 189/189 live Pages byte parity. 2) Minted 3 new 100%-disjoint loop-improvement briefs into next/ for a full 3-way parallel Wave 89: priority-95 check-candidate-helper-extraction-and-headroom-relief (dropping scripts/check-candidate.mjs from 44,054 B / 89.0% to < 38,000 B), priority-85 readonly-review-home-alias-containment-and-shard-stderr-guards (W88-A R1 low #1 + W88-B R2 low #1), and priority-75 pr-watch-remove-dead-eof-code-and-transport-precedence-test (W88-C R1 lows #1/#2 + openspec-delivery 1.24.14; overlap-check ok across all 3). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-hotspot-presence-assertion-and-extra-headroom
 change_id: test-shard-hotspot-presence-assertion-and-extra-headroom-01m9jx2bme7jt0j9q8pp082y4m
 github_issue: 680
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: d0a015b737f222ee44147474446c103ef14f2dac
-next_action: Running Wave 88-B gpt-6.2-sol Driver in linked worktree
+lane: shipped
+status: shipped
+stage: pr-open
+prs: "684, 685"
+worktree_head: df1dabf1589102512f5670520c9e6ad9f8242df8
+next_action: Watching PR #684 CI and Aikido checks settle
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: a5b2d38e1b96545fee43d48e4b7b1b49c589bff1
+receipt_sha256: none
+summary: "Enforced hotspot shard-membership assertions and reclaimed 2,027 B headroom in test-shard.test.mjs (#680, PR #684, Archive PR #685)"
 ---
 
 # Change Brief: Enforce Hotspot Presence Assertions and Extra Headroom in `test-shard.test.mjs`

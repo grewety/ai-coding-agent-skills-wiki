@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: pr-watch-http-stderr-precision-and-eof-coverage
 change_id: pr-watch-http-stderr-precision-and-eof-coverage-01m9jsy2qppp6hqgpks2h4e8t6
 github_issue: 681
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: d0a015b737f222ee44147474446c103ef14f2dac
-next_action: Running Wave 88-C gpt-6.2-sol Driver in linked worktree
+lane: shipped
+status: shipped
+stage: merged
+prs: "682, 685"
+worktree_head: 1d4b6544bad96425422d68723fcfe588ad3666ab
+next_action: Merged PR #682 at 1d4b6544; awaiting batched Wave 88 archive PR
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/external-verification.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, tests/pr-watch.test.mjs, .claude-plugin/marketplace.json, AGENTS.md, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 1d4b6544bad96425422d68723fcfe588ad3666ab
+receipt_sha256: none
+summary: "Restricted pr-watch HTTP transient matching to stderr, covered EOF, and synced openspec-delivery 1.24.13 (#681, PR #682, Archive PR #685)"
 ---
 
 # Change Brief: Restrict PR-Watch HTTP Classifier to Stderr and Cover `EOF` Code
