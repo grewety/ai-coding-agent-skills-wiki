@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-win32-shard6-tight-ceiling-and-seed-hygiene
 change_id: test-shard-win32-shard6-tight-ceiling-and-seed-hygiene-01m9jgsq719zq86bpx7ehb1ks3
 github_issue: 645
-lane: now
-status: implementing
-stage: implementation
-worktree_head: 0bde4a12697ad4a0389dcb151625758108f15aea
-next_action: Driver W83-B tightening Shard 6/6 ceiling, trimming redundant seeds, and unifying spec independence wording
+prs: "648, 650"
+lane: shipped
+status: shipped
+stage: archive-pending
+worktree_head: ab453b101e7fb870b14cd0f1ae7f51cb7b47afca
+next_action: PR #648 merged at ab453b10; awaiting Wave 83 batched archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: ab453b10
+receipt_sha256: none
+summary: "Pinned Blacksmith Windows win32/6 Shard 6/6 modeled bounds (171,800 ms / 85,900 ms), pruned 8 redundant replay seeds (54 -> 46), and unified native-test-scheduling independence wording (37,707 B)"
 ---
 
 # Change Brief: Tighten Win32 Shard 6/6 Ceiling, Trim Redundant Seeds, and Unify Spec Independence Wording

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w83",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w83-verification.json",
+    "sha256": "7215ce1f83bae5e92f750664c0d647256ea70cc68ef9f30aa648a4ab9d745d24"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w83-friction.json",
+      "sha256": "6da8c4dc22d76b75a59862d937512fc1ecb89ee65b2762479cb8c43a32f33f3b"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 83 shipped 3 parallel changes (#646 PR #647 at 71c512fb, #645 PR #648 at ab453b10, #644 PR #649 at c2128a08) plus batched Archive PR #650 (061bc6c4) in ~27m end-to-end (down from ~35m in Wave 82) with zero flakes, zero CI reruns, and zero review re-rounds: parallel gpt-6.2-sol Drivers finished in 4m30s (W83-C), 6m48s (W83-B), and 10m04s (W83-A); all 3 passed Claude Opus 5.5 R1 review on the first round with 0 critical/high/medium findings (W83-C 39s, W83-B 48s, W83-A 1m31s); Blacksmith CI settled in 2m52s on PR #647 (win32/6 spread 117s-150s), 3m07s on PR #648 (win32/6 Shard 1/6 at 161s, Shard 6/6 at 150s, spread 116s-161s), 2m52s on PR #649 (win32/6 spread 109s-146s, Shard 6/6 at 136s), and 44s on Archive PR #650; post-merge Verify skills (48785822842) + Publish skills (48785822753) settled in 1m58s, 4-profile install:local --update succeeded, and 189/189 live GitHub Pages byte parity passed. Live dogfooding of W83-A on the fresh cold Windows archive-wave-83 worktree confirmed 0 warnings, 0 headroomAlerts, recursive_cleanup_retries 22 ms (115 files), script_static_scope 170 ms (106 files), and script_sast_sinks 85 ms.",
+    "preventable_roundtrips": "Zero review re-rounds, zero CI flakes/reruns, zero Aikido SAST findings, and zero node_modules junction failures across all 4 PRs (mandating --copy-node-modules on all 3 Windows Codex Driver worktrees eliminated Wave 82's junction hazard completely). One minor coverage gap surfaced during W83-A R1 review: check-candidate.json had been captured against origin/main (71c512fb) right after PR #647 merged while run-readonly-review.mjs was invoked against the exact pre-rebase base 0bde4a12, causing the reviewer to flag the base mismatch in coverage_limitations. Minted Wave 84-C to enforce matching --check-candidate repository base in run-readonly-review.mjs.",
+    "token_efficiency": "Fresh 0%-context Wave 83 Supervisor closed retired Wave 82 pane (term_1e02a898-3cea-47df-aa8f-399b64cae7a0) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=250-char file-pointer prompts and tui-idle fast-wakeups, overlapped PR #647 CI and W83-B/W83-A R1 reviews with active Driver execution, serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, closed each Driver pane and retired each worktree immediately on settlement, and completed with zero compactions (rotating cleanly to fresh Wave 84 Supervisor).",
+    "unexpected_footguns": "1) W83-B R1 low #1 noted that pruning test-shard.test.mjs from the Shard 5/6 seed group leaves its spec-mandated Shard 5/6 placement reliant on incidental finishLayout/improve output rather than a deterministic seed; targeted in Wave 84-A alongside auditing PR #648's Shard 1/6 161s peak. 2) W83-A R1 lows noted that releaseReadLine raw-line matching could be shifted by an earlier block comment/template literal, constantRetry unary +/- precedence differs from JS syntax on -2 ** 2, and the shared-read test only mocked async fs/promises reads rather than also guarding against redundant readFileSync calls; all 3 targeted in Wave 84-B. 3) W83-C R1 lows noted subtest mock scoping on parent t.mock and Windows-specific phrasing on cross-platform retire recovery hints; targeted in Wave 84-C alongside run-readonly-review.mjs --check-candidate base-mismatch validation.",
+    "headroom_pressure": "All caps remain healthy on 061bc6c4: openspec/specs/native-test-scheduling/spec.md dropped from 37,823 B to 37,707 B (793 B below 38,500 B soft cap); scripts/check-candidate.mjs 43,744 B (88.4%, 5,756 B below 49,500 B cap); scripts/recursive-cleanup-check.mjs 13,345 B; scripts/run-readonly-review.mjs 40,063 B (80.9%); scripts/readonly-review-env.mjs 4,980 B; scripts/test-shard.mjs 26,727 B; scripts/worktree-lifecycle.mjs 29,102 B; delivery-wiki 33,013 B; contained-independent-review 32,746 B; openspec-integration 32,344 B; release-train-supervision 29,986 B; worktree-readonly-review 24,387 B; 75 test files; openspec-delivery 44/50; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 83; all 3 changes, serial zero-throwaway PR merges, batched Archive PR #650, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 9 to 8; deadline unchanged at 2026-12-12T00:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #644 (PR #649 at c2128a08), #645 (PR #648 at ab453b10), and #646 (PR #647 at 71c512fb) via batched Archive PR #650 (061bc6c4), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48785822842), Publish skills (48785822753), and 189/189 live Pages byte parity. 2) Minted 3 100%-disjoint Wave 84 loop-improvement briefs into next/ (speed & unblocking first, closing all 8 Wave 83 R1 low advisories plus the check-candidate base-mismatch review gap): priority-100 test-shard-win32-shard5-seed-stability-and-shard1-balance, priority-95 check-candidate-shared-read-coverage-and-comment-safe-exemption, and priority-85 readonly-review-subtest-mock-scoping-and-base-mismatch-check. 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

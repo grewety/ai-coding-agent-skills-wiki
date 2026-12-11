@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-sast-exemption-cleanup-and-diagnostic-precision
 change_id: check-candidate-sast-exemption-cleanup-and-diagnostic-precision-01m9jgsq4b6vpkfayy83t60jc0
 github_issue: 644
-lane: now
-status: implementing
-stage: implementation
-worktree_head: 0bde4a12697ad4a0389dcb151625758108f15aea
-next_action: Driver W83-A implementing SAST exemption cleanup, diagnostic precision, and retry validation
+prs: "649, 650"
+lane: shipped
+status: shipped
+stage: archive-pending
+worktree_head: c2128a081057f0a68ba0aa003aced9dc7e9744ac
+next_action: PR #649 merged at c2128a08; awaiting Wave 83 batched archive PR
 track: loop-improvement
 priority: 100
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: c2128a08
+receipt_sha256: none
+summary: "Replaced bypassable releaseHelper SAST exemption with exact-line scoping, restored regularRepositoryFile paths, hardened explicit filesystemReason allowlist + tagged read failures, and rejected unary/binary zero retry expressions"
 ---
 
 # Change Brief: Harden Check-Candidate SAST Exemption, Cleanup Diagnostics, and Retry Validation

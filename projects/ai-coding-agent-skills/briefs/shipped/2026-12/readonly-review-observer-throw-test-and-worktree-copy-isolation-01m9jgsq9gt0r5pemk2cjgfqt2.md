@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: readonly-review-observer-throw-test-and-worktree-copy-isolation
 change_id: readonly-review-observer-throw-test-and-worktree-copy-isolation-01m9jgsq9gt0r5pemk2cjgfqt2
 github_issue: 646
-lane: now
-status: implementing
-stage: implementation
-worktree_head: 0bde4a12697ad4a0389dcb151625758108f15aea
-next_action: Driver W83-C adding throwing-observer test and worktree copy-mode diagnostics
+prs: "647, 650"
+lane: shipped
+status: shipped
+stage: archive-pending
+worktree_head: 71c512fbca89a37409cc43815a1ea62219491f4d
+next_action: PR #647 merged at 71c512fb; awaiting Wave 83 batched archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs, tests/run-readonly-review.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 71c512fb
+receipt_sha256: none
+summary: "Added fail-closed throwing observeAncestryArgs unit test, enriched worktree retire refusal with empty-primary recovery guidance, and added copy-mode round-trip isolation tests"
 ---
 
 # Change Brief: Add Readonly-Review Throwing-Observer Test and Harden Worktree Copy-Mode Diagnostics
