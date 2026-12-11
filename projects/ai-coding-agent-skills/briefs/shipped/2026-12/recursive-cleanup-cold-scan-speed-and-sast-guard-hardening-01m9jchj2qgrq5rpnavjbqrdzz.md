@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: recursive-cleanup-cold-scan-speed-and-sast-guard-hardening
 change_id: recursive-cleanup-cold-scan-speed-and-sast-guard-hardening-01m9jchj2qgrq5rpnavjbqrdzz
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/631
-lane: now
-status: implementing
-stage: implementing
-worktree_head: a5644c169a064e733adab6c4a06f0cdc9762431a
-next_action: Driver W81-B implementing cold-scan speed fix, readFile SAST guard, and Wave 80-C R2 cleanups
+github_issue: 631
+lane: shipped
+status: shipped
+stage: merged
+prs: "634, 636"
+worktree_head: 14aafb9d80bb4b3f2aa7a4211028bd9f71abdfb1
+next_action: PR #634 squash-merged at 14aafb9d; awaiting batched Wave 81 Archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 14aafb9d80bb4b3f2aa7a4211028bd9f71abdfb1
+receipt_sha256: none
+summary: "Cached per-directory canonical containment in scripts/check-candidate.mjs (42,357 B; warm scan 31-38 ms), added local script_sast_sinks guard for raw param-to-readFile/readFileSync callbacks, and closed W80-C R2 lows #1/#2/#4 in scripts/recursive-cleanup-check.mjs (8,810 B) and tests/check-candidate.test.mjs (#631, PR #634 at 14aafb9d, Archive PR #636 at cf45ed26)"
 ---
 
 # Change Brief: Eliminate Cold-Worktree Cleanup Scan Spike, Add Local readFile SAST Guard, and Close Wave 80-C R2 Advisories

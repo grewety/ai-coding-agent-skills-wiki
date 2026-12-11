@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w81",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w81-verification.json",
+    "sha256": "f664ee8de8ede0a549af4ddabff75a9c6e690d2736fbf72796f97b6c13de834c"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w81-friction.json",
+      "sha256": "ba61df9700f8501a1c506b45f1bef0173efd0421a6bd0350366e62a273255065"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 1,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9h6cj00e163vvbmnkcma05j",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w81-friction.json",
+        "sha256": "ba61df9700f8501a1c506b45f1bef0173efd0421a6bd0350366e62a273255065"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-scope-drift-01m9h6cj00s73dvv965y2cs70v",
+      "slug": "wave-scope-drift",
+      "kind": "scope_drift",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w81-friction.json",
+        "sha256": "ba61df9700f8501a1c506b45f1bef0173efd0421a6bd0350366e62a273255065"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the observed scope drift."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9h6cj00e163vvbmnkcma05j",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w81-friction.json",
+        "sha256": "ba61df9700f8501a1c506b45f1bef0173efd0421a6bd0350366e62a273255065"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 81 shipped 3 parallel changes (#632 PR #633 at 88f4e44e, #631 PR #634 at 14aafb9d, #630 PR #635 at a51ab0d5) plus batched Archive PR #636 (cf45ed26) in ~29m end-to-end (-9m vs Wave 80's 38m): parallel gpt-6.2-sol Drivers completed in 6m08s (W81-C), 7m08s + 1m33s main-spec revert amend (W81-A), and 7m15s (W81-B); all 3 passed Claude Opus 5.5 R1 review on the first round with 0 high/medium findings (W81-C 46s, W81-B 1m52s, W81-A 37s); PR CI ran cleanly with zero throwaway stale-base runs (PR #633 3m20s, PR #634 3m03s, PR #635 3m18s, Archive PR #636 38s); post-merge Verify skills (48774650826, 35s), Publish skills (48774650925, 2m30s), 4-profile install:local --update, and 189/189 live GitHub Pages byte parity all passed. Live Blacksmith Windows win32/6 shard telemetry across all 3 PRs (#633/#634/#635) exposed Shard 6/6 as the consistent critical-path bottleneck (averages: 1/6 124s, 2/6 131s, 3/6 129s, 4/6 122s, 5/6 141s, 6/6 160s — peaking at 166s on PR #635, +38s above 4/6); targeted in Wave 82-A (priority 100) to rebalance Shard 6/6 onto 4/6 or 1/6 and shave ~25-35s off every PR CI run. Additionally, live dogfooding on brand-new archive-wave-81 worktree proved that even after removing per-file realpathSync/lstatSync in W81-B, the very first cold NTFS read across 115 files still hit 235 ms (headroomAlerts=1, dropping to 38 ms warm) because check-candidate.mjs reads the same ~115 .mjs files 4 separate times across checks; targeted in Wave 82-B (priority 95) via shared file-content caching and cold-worktree scan optimization.",
+    "preventable_roundtrips": "W81-A edited openspec/specs/worktree-readonly-review/spec.md directly alongside its change delta under openspec/changes/.../specs/worktree-readonly-review/spec.md; Supervisor pre-review diff inspection caught it locally and triggered a 1m33s Driver revert/amend before invoking Claude Opus 5.5, preventing a review roundtrip. Wave 82-B adds a deterministic check-candidate.mjs guard rejecting direct edits to openspec/specs/<cap>/spec.md when an active change delta for <cap> exists in the same non-archive candidate. Zero CI failures, zero Aikido SAST findings, and zero review re-rounds occurred across all 4 PRs.",
+    "token_efficiency": "Fresh 0%-context Wave 81 Supervisor closed retired Wave 80 pane (term_a07b29de-9921-4540-a002-e0e7b892362b) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=250-char file-pointer prompts and tui-idle fast-wakeups, overlapped W81-C R1 review and PR #633 CI with W81-A amend/R1 and W81-B R1, serialized PR pushes strictly after preceding squash merges for zero throwaway CI runs, closed each Driver pane and retired each worktree immediately on settlement, and completed with zero compactions (397 KB / 207 lines transcript; rotating cleanly to fresh Wave 82 Supervisor).",
+    "unexpected_footguns": "1) W81-A's direct edit to openspec/specs/worktree-readonly-review/spec.md passed check-candidate.mjs because archive_projection did not flag simultaneous direct main-spec edits in non-archive branches (targeted in Wave 82-B). 2) Cold Windows NTFS worktree first-read latency on archive-wave-81 still reached 235 ms across 115 files even without per-file realpathSync/lstatSync (warm scans 31-38 ms), proving that disk-read amplification across check-candidate.mjs checks and cold NTFS Defender scan latency are the root cause (targeted in Wave 82-B). 3) worktree-lifecycle.mjs retire requires --force-branch on verified squash-merged branches (handled cleanly on first retry and applied to W81-B, W81-A, and archive-wave-81).",
+    "headroom_pressure": "W81-A relieved scripts/run-readonly-review.mjs from 44,629 B (90.2%) down to 39,989 B (80.8%, 9,511 B headroom below 49,500 B) with scripts/readonly-review-env.mjs at 4,980 B. W81-C relieved openspec/specs/native-test-scheduling/spec.md from 38,215 B down to 37,911 B (589 B below 38,500 B soft cap). All other caps remain healthy on cf45ed26: scripts/check-candidate.mjs 42,357 B (85.6%), scripts/recursive-cleanup-check.mjs 8,810 B, scripts/test-shard.mjs 26,509 B, delivery-wiki 33,013 B, contained-independent-review 32,746 B, openspec-integration 32,344 B, release-train-supervision 29,986 B, worktree-readonly-review 24,387 B; 75 test files; openspec-delivery 44/50; runbooks/pitfalls.md stays at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 81; all 3 changes, W81-A's pre-review main-spec revert, serial zero-throwaway PR merges, batched Archive PR #636, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 11 to 10; deadline unchanged at 2026-12-12T00:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #632 (PR #633 at 88f4e44e), #631 (PR #634 at 14aafb9d), and #630 (PR #635 at a51ab0d5) via batched Archive PR #636 (cf45ed26), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48774650826), Publish skills (48774650925), and 189/189 live Pages byte parity. 2) Minted 3 100%-disjoint Wave 82 loop-improvement briefs into next/ (speed-first priority order, deleting superseded raw wave-* stubs): priority-100 test-shard-win32-shard6-rebalance-and-spec-wording-precision (rebalance Blacksmith Windows win32/6 Shard 6/6 from 160s avg / 166s peak onto 4/6 + close all 3 W81-C R1 lows while keeping spec < 38,000 B), priority-95 check-candidate-shared-read-cache-main-spec-guard-and-sast-hardening (share JS file-read cache & fix cold-worktree 235 ms headroom alert, add non-archive direct main-spec edit guard, and close W81-B R1 lows #1/#3/#4), and priority-85 readonly-review-ancestry-observer-seam-and-prior-head-tests (replace readAncestry bypass option with read-only observer seam and cover all 3 --prior-head rev-list -- calls; W81-A R1 lows #1/#2). 3) runbooks/pitfalls.md remains at 7/15 [external] rules."
+  }
+}

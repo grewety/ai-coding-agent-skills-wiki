@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-env-extraction-and-spec-surface-cleanup
 change_id: readonly-review-env-extraction-and-spec-surface-cleanup-01m9jchj0n81015yfznynqqrgv
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/630
-lane: now
-status: implementing
-stage: implementing
-worktree_head: a5644c169a064e733adab6c4a06f0cdc9762431a
-next_action: Driver W81-A implementing readonly-review-env extraction and Wave 80-A spec/export cleanup
+github_issue: 630
+lane: shipped
+status: shipped
+stage: merged
+prs: "635, 636"
+worktree_head: a51ab0d55154279982ff2b4846db3df75c4ee86d
+next_action: PR #635 squash-merged at a51ab0d5; awaiting batched Wave 81 Archive PR
 track: loop-improvement
 priority: 100
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, scripts/readonly-review-env.mjs, scripts/AGENTS.md, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: a51ab0d55154279982ff2b4846db3df75c4ee86d
+receipt_sha256: none
+summary: "Extracted scripts/readonly-review-env.mjs (4,980 B), reducing scripts/run-readonly-review.mjs from 44,629 B (90.2%) to 39,989 B (80.8%), kept requireAncestor private, documented unmatched-quote fail-closed PATH behavior in worktree-readonly-review/spec.md, and clarified cross-platform rev-list -- tests (#630, PR #635 at a51ab0d5, Archive PR #636 at cf45ed26)"
 ---
 
 # Change Brief: Extract Readonly-Review Env Helper for Headroom and Close Wave 80-A Spec and Export Advisories

@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-steady-state-spec-and-option-validation-cleanup
 change_id: test-shard-steady-state-spec-and-option-validation-cleanup-01m9jchj4tpq197wcak2tfb1ak
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/632
-lane: now
-status: implementing
-stage: implementing
-worktree_head: a5644c169a064e733adab6c4a06f0cdc9762431a
-next_action: Driver W81-C implementing steady-state spec tightening and partitionTestFiles option validation
+github_issue: 632
+lane: shipped
+status: shipped
+stage: merged
+prs: "633, 636"
+worktree_head: 88f4e44ecfae0b9ec93df0261c9866d6c1fb57bd
+next_action: PR #633 squash-merged at 88f4e44e; awaiting batched Wave 81 Archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 88f4e44ecfae0b9ec93df0261c9866d6c1fb57bd
+receipt_sha256: none
+summary: "Replaced historical migration wording with steady-state assertions, tightened native-test-scheduling/spec.md from 38,215 B to 37,911 B (zero dropped scenarios, identical layouts), added TypeError validation + spec docs for partitionTestFiles blacksmithWindowsHotspots, and completed blacksmithWindowsSeedGroups comment (#632, PR #633 at 88f4e44e, Archive PR #636 at cf45ed26)"
 ---
 
 # Change Brief: Tighten Steady-State Native Test Scheduling Spec Wording and Validate partitionTestFiles Options
