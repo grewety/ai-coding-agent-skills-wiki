@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-script-headroom-relief
 change_id: wiki-delivery-sync-script-headroom-relief-01m9kk63kjr240h5n9r2kmkkja
 github_issue: 728
-lane: now
-status: active
-stage: implementing
-next_action: Driver W95-A implementing wiki-delivery-sync script headroom relief and companion bumps
-worktree_head: 96f1bf64603084e032ee02722830f88c3d797cdd
+lane: shipped
+status: shipped
+stage: shipped
+prs: "733, 734"
+next_action: Shipped via PR #733 (4b947ac2) and batched Archive PR #734 (ae0b5977)
+worktree_head: ae0b59770733574dbc2df640bebecde4711ca089
 track: loop-improvement
 priority: 95
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 4b947ac2908513282637d6dc3c7f9eeb7605ff7d
+receipt_sha256: none
+summary: "Relieved wiki.mjs (35,896 B), wiki-overlap.mjs (36,948 B), and wiki-env-probe.mjs (34,027 B) headroom; bumped wiki-delivery-sync 1.16.5 / delivery-operations 1.23.6"
 ---
 
 # Change Brief: Relieve `wiki-delivery-sync` Script Byte Headroom

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w95",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w95-verification.json",
+    "sha256": "2e228ca3694058247e07bcc18cc6ecff2102cf3121ca8ffc9f7ea0e990e91237"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w95-friction.json",
+      "sha256": "b96888460286c7cee7db89aa5a446f8786e0cdb61f0175b5530281de0fb31676"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 95 completed end-to-end in ~31m wall time with zero rework roundtrips and zero operator interruptions: W95-C (#730) committed in 4m11s, passed R1 Claude Opus 5.5 in 39s, and merged fast docs-only PR #731 (be658b91) in 33s while W95-A and W95-B were still running; W95-B (#729) committed in 7m14s, rebased cleanly onto be658b91 before review (avoiding a post-review rebase), passed R1 Claude Opus 5.5 in 1m31s, and merged PR #732 (84c55c8d) after all 9 Blacksmith jobs + Aikido in 3m26s; W95-A (#728) committed in 16m24s (critical path across 3 wiki scripts + 22 companions), rebased cleanly onto 84c55c8d (and passed W95-B's brand-new offline packaged-skill script_sast_sinks guard with 0 warnings!), passed R1 Claude Opus 5.5 in 1m05s, and merged PR #733 (4b947ac2) after all 9 Blacksmith jobs + Aikido in 3m47s. Batched Archive PR #734 (ae0b5977) settled in 33s; post-merge Verify skills (48894163953) + Publish skills (48894163895) settled in 2m15s, live Pages parity verified 189/189 matched, and 4-profile install:local --all --update synced all 9 packages.",
+    "preventable_roundtrips": "Zero rework roundtrips occurred in Wave 95 (3-for-3 first-round R1 Claude Opus 5.5 approvals, 0 Aikido PR threads, 0 CI retries, 0 stalled Codex turns). Merging fast docs-only PR #731 first and PR #732 second while slower W95-A was still executing eliminated every stale-base rebase/CI cycle and let W95-A validate offline against W95-B's new skill-script sink guard before push. Wave 95-B R1 Claude Opus 5.5 surfaced 3 actionable low precision advisories (shorthand object/class method detection in scriptCallbackRanges, warning-only lstat/size guards for packaged skill scripts, and package-appropriate remediation hints instead of root-only readClosed/writeClosed text), all targeted directly in Wave 96-B.",
+    "token_efficiency": "Fresh 0%-context Wave 95 Supervisor closed retired Wave 94 pane (term_ba2188f0-b841-4678-a8b2-fa9d10479601) on boot, pre-verified all 1.16.4/1.23.5 companion references via git grep before claiming briefs, overlapped W95-C PR #731 and W95-B PR #732 reviews/CI/merges with W95-A execution, audited live script/spec byte headroom during PR #733 CI, pre-verified Wave 96-A 1.24.15 companions and live test filenames during Archive PR #734 CI, and shipped Wave 95 briefs + minted/overlap-checked all 3 Wave 96 briefs during post-merge Verify/Publish CI waits with zero context compactions.",
+    "unexpected_footguns": "Two minor local CLI ergonomics notes caused zero wave delay: 1) local opengrep-cli binary/rules cache is not installed on this Windows host (Aikido cloud check-code + W95-B's new offline script_sast_sinks guard covered PR diffs cleanly with 0 threads); 2) W95-A moved workspaceOverview into wiki-help.mjs (32,402 B, within 38,500 B cap) and touched tests/documentation.test.mjs, and W95-B added an optional includeFunctions=false parameter to scripts/recursive-cleanup-check.mjs (both 100% file-disjoint, recorded in brief scope_paths before R1 review). Also note W95-A's Codex sandbox required adding Git for Windows shell tools to PATH for the 10-suite shard; CI ran cleanly across all 9 Linux/macOS/Windows jobs.",
+    "headroom_pressure": "Wave 95 relieved the acute wiki-delivery-sync script hotspot (wiki.mjs 37,063->35,896 B, wiki-overlap.mjs 38,021->36,948 B, wiki-env-probe.mjs 37,951->34,027 B, wiki-help.mjs 32,402 B) and finalized openspec/specs/openspec-integration/spec.md wording precision at 30,552 / 34,500 B (+3,948 B headroom). Live audit identified the next acute tier for Wave 96: openspec-delivery scripts at 97.3%-98.6% of their 42,000 B ceiling (pr-fix-lineage.mjs 41,408 B, change-guard.mjs 40,945 B, finish-readiness.mjs 40,853 B) and openspec/specs/delivery-wiki/spec.md at 33,013 / 36,000 B (91.7%, tightest spec in repo). Queued for Wave 97: autonomous-implementation-review tier-2 scripts (worker-handoff.mjs 41,035/41,500 B, review-direct-adapters.mjs 40,975, review-preflight.mjs 40,958, review-direct-supervisor.mjs 40,903) and wiki-delivery-sync tier-2 (wiki-claims.mjs 37,632/38,500 B, lib.mjs 37,506). 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across all 3 changes, 4 PRs, and archive closeout (pure Zero-Touch Wave-Train execution under carried bounds).",
+    "plan_overhaul_actions": "1) Shipped #728 (PR #733 at 4b947ac2), #729 (PR #732 at 84c55c8d), and #730 (PR #731 at be658b91) via batched Archive PR #734 (ae0b5977), verified all 3 issues CLOSED, synced all 4 local profiles (9 packages each), verified Verify skills (48894163953), Publish skills (48894163895), and 189/189 live Pages parity. 2) Minted 3 new 100%-disjoint, 0-shared-companion loop-improvement briefs into next/ for a full 3-way parallel Wave 96: priority-95 openspec-delivery-script-headroom-relief-01m9kneqq969etz8rsp7yzmwme (relieve pr-fix-lineage.mjs, change-guard.mjs, finish-readiness.mjs <40,000 B; bump openspec-delivery 1.24.16 / openspec-development 1.24.16), priority-85 check-candidate-skill-sinks-precision-and-hints-01m9kneqsstnhrjye1vc1p66et (close Wave 95-B R1 advisories #1/#3/#4: shorthand methods, warning-only packaged lstat/size checks, package-appropriate remediation hints), and priority-75 delivery-wiki-spec-headroom-relief-01m9kneqw7m00swpbfv94b1rjx (reclaim delivery-wiki/spec.md headroom 33,013-><31,500 B via fast docs-only delta spec; overlap-check ok across all 3, 0 readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

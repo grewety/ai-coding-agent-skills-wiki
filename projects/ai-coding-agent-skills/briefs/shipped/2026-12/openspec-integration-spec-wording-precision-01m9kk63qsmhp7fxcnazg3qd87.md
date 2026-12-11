@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: openspec-integration-spec-wording-precision
 change_id: openspec-integration-spec-wording-precision-01m9kk63qsmhp7fxcnazg3qd87
 github_issue: 730
-lane: now
-status: active
-stage: implementing
-next_action: Driver W95-C authoring surgical 6-requirement delta spec for openspec-integration wording precision
-worktree_head: 96f1bf64603084e032ee02722830f88c3d797cdd
+lane: shipped
+status: shipped
+stage: shipped
+prs: "731, 734"
+next_action: Shipped via PR #731 (be658b91) and batched Archive PR #734 (ae0b5977)
+worktree_head: ae0b59770733574dbc2df640bebecde4711ca089
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: none
 scope_specs: openspec-integration
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: be658b9193e660868967058bfb17661724f5c416
+receipt_sha256: none
+summary: "Restored all six Wave 94-C R2 wording-precision qualifiers in openspec/specs/openspec-integration/spec.md (30,552 B)"
 ---
 
 # Change Brief: Restore `openspec-integration` Spec Wording Precision

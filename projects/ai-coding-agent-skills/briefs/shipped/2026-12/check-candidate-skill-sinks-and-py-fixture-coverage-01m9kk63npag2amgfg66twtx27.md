@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-skill-sinks-and-py-fixture-coverage
 change_id: check-candidate-skill-sinks-and-py-fixture-coverage-01m9kk63npag2amgfg66twtx27
 github_issue: 729
-lane: now
-status: active
-stage: implementing
-next_action: Driver W95-B implementing checkScriptSinks skill-script diff guard and py fixture coverage
-worktree_head: 96f1bf64603084e032ee02722830f88c3d797cdd
+lane: shipped
+status: shipped
+stage: shipped
+prs: "732, 734"
+next_action: Shipped via PR #732 (84c55c8d) and batched Archive PR #734 (ae0b5977)
+worktree_head: ae0b59770733574dbc2df640bebecde4711ca089
 track: loop-improvement
 priority: 85
 depends_on: none
-scope_paths: scripts/check-candidate.mjs, tests/check-candidate.test.mjs
+scope_paths: scripts/check-candidate.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 84c55c8d15f0afe889bcbeb9706736ec644f1e11
+receipt_sha256: none
+summary: "Guarded newly added dynamic-path fs wrappers in changed skills/**/scripts/*.mjs and added bounded-worker.py fixture coverage"
 ---
 
 # Change Brief: Guard Skill Dynamic FS Sinks and Reviewer Python Fixtures in `check-candidate`
