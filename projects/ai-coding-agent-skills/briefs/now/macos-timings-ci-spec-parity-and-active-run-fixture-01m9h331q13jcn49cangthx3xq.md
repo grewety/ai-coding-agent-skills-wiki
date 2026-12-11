@@ -7,15 +7,15 @@ change_id: macos-timings-ci-spec-parity-and-active-run-fixture-01m9h331q13jcn49c
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/538
 lane: now
 status: implementing
-stage: pr-open
+stage: merged-pending-archive
 track: loop-improvement
 priority: 60
 depends_on: none
 scope_paths: .github/workflows/ci.yml, tests/pr-watch-snapshot.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: ci-supply-chain, native-test-scheduling
 prs: https://github.com/grewety/ai-coding-agent-skills/pull/539
-worktree_head: 61d95ce2b64be1e83ff2592388639e034d6bcdd1
-next_action: Waiting for PR #539 hosted CI and Aikido checks to settle (Claude Opus 5.5 R1 approved)
+worktree_head: 5bf22ca3e964128dba4117d3adafe8c4a2e97453
+next_action: Merged to main at 5bf22ca3; awaiting PR #540 merge for batched Wave 67 archive PR
 updated: 2026-12-11
 ---
 

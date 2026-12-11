@@ -7,14 +7,15 @@ change_id: candidate-fixture-parity-and-oauth-refresh-01m9h6487xs482phrfnwd2k4w5
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/537
 lane: now
 status: implementing
-stage: implementing
+stage: pr-open
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, tests/check-candidate.test.mjs, tests/run-readonly-review.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
-worktree_head: 6f47521e051a6c9d8abd23fb0d67792210f20b96
-next_action: Parallel Codex Driver A implementing fixture_duration_parity and OAuth refresh hardening
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/540
+worktree_head: 9d296d4b8ebcb2889b529089c7cfe4f5363602c6
+next_action: Waiting for PR #540 hosted CI and Aikido checks to settle (Claude Opus 5.5 R1 approved, rebased on 5bf22ca3)
 updated: 2026-12-11
 ---
 
