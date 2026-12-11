@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w84",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w84-verification.json",
+    "sha256": "4925fd58bad38883edd3fac93bd4e2e348fa33f5d688f63a0f1a40da106629af"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w84-friction.json",
+      "sha256": "7e70ee1012f42e55d2439400e5c545cf70354dc4d8e2b24d4c5348a119083e07"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 84 shipped 3 parallel changes (#653 PR #654 at 6f31c24b, #651 PR #655 at 46600cff, #652 PR #656 at 186b483b) plus batched Archive PR #657 (ae29f00a) in ~32m end-to-end with zero CI flakes, zero CI reruns, and zero review re-rounds: parallel gpt-6.2-sol Drivers finished in 5m50s (W84-C), 7m50s (W84-A), and 9m10s (W84-B); all 3 passed R1 independent review with 0 critical/high/medium findings (W84-C 43s via Claude Opus 5.5, W84-A 1m04s and W84-B 1m06s via fallback AgY claude-opus-5-5-medium after Claude OAuth overageStatus=allowed_warning rejection); Blacksmith CI settled in 2m47s on PR #654 (win32/6 spread 129s-155s), ~3m13s on PR #655 (win32/6 spread 134s-171s, Shard 6/6 171s), 3m22s on PR #656 (win32/6 spread 135s-167s, Shard 1/6 167s), and 43s on Archive PR #657; post-merge Verify skills (48792290022) + Publish skills (48792290199) settled in 2m15s, 4-profile install:local --update succeeded, and 189/189 live GitHub Pages byte parity passed. Live dogfooding of W84-B on the fresh cold Windows archive-wave-84 worktree confirmed 0 warnings, 0 headroomAlerts, recursive_cleanup_retries 22ms (115 files), script_static_scope 200ms (106 files), and script_sast_sinks 101ms.",
+    "preventable_roundtrips": "Zero CI flakes and zero review rework rounds, plus W84-C's new --check-candidate repository.base parity check eliminated Wave 83's base-mismatch coverage limitation on its very first dogfood run. Two live tooling friction points added ~3m of preventable overhead: (1) Claude OAuth emitted rate_limit_event with overageStatus=allowed_warning and isUsingOverage=true after 59s-72s of completed reviews on W84-A and W84-B, which run-readonly-review.mjs:254-255 falsely rejected because allowedOverage only checked overageStatus === 'allowed' (plus --prompt-out had already been written, triggering 'Review output file already exists' on immediate retry); targeted in Wave 85-A (priority 100). (2) delivery-cli.mjs pr-watch aborted immediately as state=unverified on a single transient GitHub GraphQL HTTP 499 on PR #655 poll #7; targeted in Wave 85-B (priority 95).",
+    "token_efficiency": "Fresh 0%-context Wave 84 Supervisor closed retired Wave 83 pane (term_70249f11-f1be-49f5-97bb-c6438041413e) on boot, launched 3 parallel gpt-6.2-sol Drivers with <=305-char file-pointer prompts and tui-idle fast-wakeups, overlapped PR #654 CI with W84-A/W84-B reviews, rebased W84-A onto 6f31c24b before its R1 review so PR #655 pushed immediately on approval, serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, closed each Driver pane and retired each worktree immediately on settlement, and completed with zero compactions (rotating cleanly to fresh Wave 85 Supervisor).",
+    "unexpected_footguns": "1) run-readonly-review.mjs allowedOverage check missed overageStatus === 'allowed_warning' when isUsingOverage === true, rejecting valid completed Claude OAuth reviews; targeted in Wave 85-A. 2) Headless agy --print with agy-readonly-settings.json auto-denied read_file without an explicit permissions.allow list for read-only tools (resolved cleanly with explicit allow=[read_file(*),grep_search(*),find_by_name(*),list_dir(*)] and deny=[command(*),write_file(*),edit_file(*)]). 3) Single transient GitHub GraphQL HTTP 499 aborted pr-watch on PR #655 poll #7; targeted in Wave 85-B. 4) W84-A R1 lows noted in-place mutation of the imported JSON weights singleton and unpinned 176,800 ms win32/6 max sum improvement (targeted in Wave 85-C); W84-B R1 low noted lack of positive control on the fs.readFileSync mock (targeted in Wave 86-A).",
+    "headroom_pressure": "All caps remain healthy on ae29f00a: openspec/specs/native-test-scheduling/spec.md 37,707 B (793 B below 38,500 B soft cap); scripts/check-candidate.mjs 44,054 B (89.0%, 5,446 B below 49,500 B cap); scripts/recursive-cleanup-check.mjs 13,665 B; scripts/run-readonly-review.mjs 40,483 B (81.8%); scripts/readonly-review-env.mjs 4,980 B; scripts/test-shard.mjs 27,042 B; scripts/worktree-lifecycle.mjs 29,116 B; skills/software-development/openspec-delivery/scripts/evidence-cli.mjs 41,984 B (84.8%); openspec/specs/worktree-readonly-review/spec.md 24,387 B; 75 test files; openspec-delivery 44/50 files; runbooks/pitfalls.md remains minimal at 7/15 active [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 84; all 3 changes, automatic fallback to read-only AgY claude-opus-5-5-medium after Claude OAuth allowed_warning rejection, pr-watch resume after transient HTTP 499, serial zero-throwaway PR merges, batched Archive PR #657, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 8 to 7; deadline unchanged at 2026-12-12T00:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #653 (PR #654 at 6f31c24b), #651 (PR #655 at 46600cff), and #652 (PR #656 at 186b483b) via batched Archive PR #657 (ae29f00a), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48792290022), Publish skills (48792290199), and 189/189 live Pages byte parity. 2) Minted 4 100%-disjoint loop-improvement briefs into next/ (speed & unblocking first, targeting Wave 84 live friction and all R1 low advisories): priority-100 readonly-review-overage-warning-and-base-parity-edge-tests, priority-95 pr-watch-transient-http-retry-resilience, priority-90 test-shard-non-tautological-stability-and-max-sum-pin (3-way parallel Wave 85), plus priority-80 check-candidate-sync-read-mock-positive-control (queued for Wave 86). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

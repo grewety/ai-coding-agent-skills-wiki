@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-shard5-seed-stability-and-shard1-balance
 change_id: test-shard-win32-shard5-seed-stability-and-shard1-balance-01m9jjjq5c3k0x40pqqkw6p4bf
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/651
-lane: now
-status: implementing
-stage: implementing
-worktree_head: 061bc6c452b9ee23acfeb32ba67c5a748f8b2d67
-next_action: Driver W84-A implementing Shard 5 seed anchor and Shard 1/6 balance audit
+github_issue: 651
+prs: "655, 657"
+lane: shipped
+status: shipped
+stage: awaiting-archive
+worktree_head: 46600cffe6dcc8d98c1229be6351da460df5fd9e
+next_action: Batched Wave 84 archive PR after #656 merges
 track: loop-improvement
 priority: 100
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 46600cff
+receipt_sha256: none
+summary: "Re-anchored test-shard.test.mjs in win32/6 Shard 5/6 seed group with perturbation regression, refined Shard 4/6 seed lowering modeled max sum to 176,800 ms, and clarified modeled-vs-live Shard 6/6 comments (Issue #651, PR #655 at 46600cff, Archive PR #657 at ae29f00a)."
 ---
 
 # Change Brief: Stabilize Win32 Shard 5 Seed Anchor and Audit Shard 1/6 Balance

@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-subtest-mock-scoping-and-base-mismatch-check
 change_id: readonly-review-subtest-mock-scoping-and-base-mismatch-check-01m9jjjq9r0yqz35txzhmxr5pw
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/653
-lane: now
-status: implementing
-stage: implementing
-worktree_head: 061bc6c452b9ee23acfeb32ba67c5a748f8b2d67
-next_action: Driver W84-C implementing candidate-base parity, subtest mock scoping, and worktree recovery hints
+github_issue: 653
+prs: "654, 657"
+lane: shipped
+status: shipped
+stage: awaiting-archive
+worktree_head: 6f31c24b0975f55db4bcc33cc5a71f4ec72487bd
+next_action: Batched Wave 84 archive PR after #655 and #656 merge
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs, scripts/worktree-lifecycle.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 6f31c24b
+receipt_sha256: none
+summary: "Enforced --check-candidate repository.base SHA parity in run-readonly-review.mjs, scoped observeAncestryArgs subtest mocks to st.mock.fn, and polished cross-platform worktree retire recovery hints with unreadable-primary test (Issue #653, PR #654 at 6f31c24b, Archive PR #657 at ae29f00a)."
 ---
 
 # Change Brief: Enforce Readonly-Review Candidate-Base Parity, Scope Subtest Mocks, and Polish Worktree Recovery Hints

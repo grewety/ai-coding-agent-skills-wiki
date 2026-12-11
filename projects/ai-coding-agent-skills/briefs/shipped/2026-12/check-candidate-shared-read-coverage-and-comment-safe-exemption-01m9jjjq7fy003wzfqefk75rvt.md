@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-shared-read-coverage-and-comment-safe-exemption
 change_id: check-candidate-shared-read-coverage-and-comment-safe-exemption-01m9jjjq7fy003wzfqefk75rvt
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/652
-lane: now
-status: implementing
-stage: implementing
-worktree_head: 061bc6c452b9ee23acfeb32ba67c5a748f8b2d67
-next_action: Driver W84-B implementing token-scoped releaseReadLine, retry precedence, and sync-read coverage
+github_issue: 652
+prs: "656, 657"
+lane: shipped
+status: shipped
+stage: pr-checks
+worktree_head: fc6d7dc411d204c26cdca9ac5703c1392ec9a3c1
+next_action: Watch PR #656 checks to settle and merge
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 186b483b
+receipt_sha256: none
+summary: "Made releaseReadLine token-scoped and comment/template-safe, rejected unparenthesized unary +/- before ** in constantRetry with BigInt tests, and expanded shared-read test to guard sync readFileSync calls (Issue #652, PR #656 at 186b483b, Archive PR #657 at ae29f00a)."
 ---
 
 # Change Brief: Harden Check-Candidate Token-Scoped Exemption, Shared Sync/Async Read Coverage, and Retry Precedence
