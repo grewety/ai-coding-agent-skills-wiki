@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: aikido-insecure-cicd-pipeline-triage
 change_id: aikido-insecure-cicd-pipeline-triage-01m9fypbgyesff2tjg6ydkhfpt
 github_issue: 354
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 70-B Driver auditing workflows and implementing remediations"
-worktree_head: f76d3c2fccd451923f70da25c5a630a68e3881a3
+lane: shipped
+status: shipped
+stage: shipped
+prs: "#557, #559"
+next_action: none
+worktree_head: 6108b5b7ae4a892752d08bbecd5f1e89a934a6ee
 track: security
 priority: 80
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/workflows/ci-runner-benchmark.yml, .github/workflows/publish-skills.yml, .github/workflows/release.yml, tests/ci-supply-chain.test.mjs
 scope_specs: ci-supply-chain
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 6108b5b7ae4a892752d08bbecd5f1e89a934a6ee
+receipt_sha256: none
+summary: "Audited all four GitHub Actions workflows for Aikido High #354 and hardened trust boundaries in publish-skills.yml, release.yml, and ci-runner-benchmark.yml with tests and ci-supply-chain spec updates (Issue #354, PR #557 at 6108b5b7, Archive PR #559 at 8c07dcfb)."
 ---
 
 # Change Brief: Aikido High Triage — Insecure CI/CD Pipeline (#354)

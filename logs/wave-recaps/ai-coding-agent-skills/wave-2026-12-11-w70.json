@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w70",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w70-verification.json",
+    "sha256": "37457fb150384e30494925350f0bd6240b97f76350b0be18f8ee3d4088564063"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w70-friction.json",
+      "sha256": "5ddb8810fead330b80b27a6f9de7f8ebe36bb3ba658a974f3ec170a204650352"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 70 shipped 3 parallel changes (#554 PR #556 at b5d4cbf6, #354 PR #557 at 6108b5b7, #555 PR #558 at b1e61114) plus batched Archive PR #559 (8c07dcfb) in ~30m end-to-end (~34m including main Publish skills 48713372374 + 189/189 live Pages parity). All 3 PRs ran on 9-job Blacksmith CI in 3m07s-3m39s with 0 flakes. Rebalancing win32/6 (#554) dropped shard 4/6 from 2m36s-2m52s to 2m14s-2m29s and brought PR #558 Windows shards to 1m55s-2m23s (all faster than macOS 2/2 2m27s), though shard 5/6 still hit 2m40s (#556) and 2m54s (#557). Remaining biggest wave-closeout bottleneck: Publish skills build on main still runs on GitHub-hosted ubuntu-latest (3m30s) vs 1m21s-1m50s on Blacksmith Ubuntu — targeted as Wave 71 priority-95 brief publish-skills-blacksmith-ubuntu-and-ci-spec-alignment-01m9hnzffyzgrhxfx642m4rbky.",
+    "preventable_roundtrips": "Zero CI failures, zero flakes, zero Driver rework rounds, and zero medium+ independent review findings across all 3 changes + batched archive. Claude Opus 5.5 approved all 3 candidates and the archive on Round 1 (46s, 1m42s, 38s, 36s). Supervisor also verified pinned upstream GitHub Action schemas (upload-artifact@cf430e03, download-artifact@9000827c, deploy-pages@368f8252) directly via gh api before opening PR #557, avoiding any blind merge risk on release.yml/publish-skills.yml. All actionable low-severity R1 notes from PR #556, #557, and #558 are captured into 3 disjoint Wave 71 briefs.",
+    "token_efficiency": "Fresh 0%-context Wave 70 Supervisor closed retired Wave 69 pane (term_a9a94712-ffe5-4c17-ac15-b6c61168fb13) on boot, stayed well below 65% context with zero compactions, launched 3 parallel gpt-6.2-sol Drivers in visible Orca terminals (4m06s, 5m01s, 7m49s) with tui-idle fast-wakeups, and deferred sibling #2/#3 Claude Opus 5.5 reviews until after rebase onto each predecessor merge (zero redundant pre-rebase reviews). One minor shell-escaping retry on PR #557 body was immediately resolved by switching to --body-file.",
+    "unexpected_footguns": "1) PowerShell double-quoted here-string expanded backtick-u inside PR #557 body text; writing PR bodies via file-writing tool + --body-file avoids shell escaping completely. 2) win32/6 shard 5/6 packs low-touch-delivery.test.mjs + review-candidate.test.mjs + item55-pr-fix-lineage-task-guided.test.mjs + item55-finish-credits.test.mjs + evidence-retention.test.mjs and still occasionally hits 2m40s-2m54s on Blacksmith; targeted for Wave 71-B analysis.",
+    "headroom_pressure": "scripts/check-candidate.mjs is 45,366 B (< 45,500 B target, 4,134 B below 49,500 B warning threshold); scripts/test-shard.mjs is 14,865 B; scripts/fixture-duration-parity.mjs is 5,929 B. Promoted specs: openspec/specs/ci-supply-chain/spec.md (21,434 B) and openspec/specs/native-test-scheduling/spec.md (35,892 B, ~80% of 45,000 B cap — monitor). Test inventory remains 75 files; all 9 skill packages and runbooks/pitfalls.md (7/15 active [external] rules, 0 untracked, 0 shipped-fix links) remain cleanly within caps.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 70; full 3-PR wave including Aikido High #354 security hardening + audit disposition comment executed end-to-end under the standing Wave-Train grant with zero governance drift.",
+    "plan_overhaul_actions": "1) Shipped #554 (PR #556 at b5d4cbf6), #354 (PR #557 at 6108b5b7, posted audit disposition comment on #354), and #555 (PR #558 at b1e61114) via batched Archive PR #559 (8c07dcfb), closed all 3 issues, synced all 4 local profiles, verified Verify skills (48713372382), Publish skills (48713372374 — live-verifying hardened publish-skills.yml), and 189/189 live Pages parity. 2) Minted 3 disjoint Wave 71 briefs into next/: priority-95 publish-skills-blacksmith-ubuntu-and-ci-spec-alignment-01m9hnzffyzgrhxfx642m4rbky (~2m faster Publish skills + PR #557 spec alignment), priority-85 win32-six-shard-replay-ceiling-cli-parity-and-shard5-tuning-01m9hnzfhzg8xczed8xfc2s5sy (PR #556 replay-ceiling/CLI parity + shard 5/6 tuning), and priority-75 fixture-manifest-plain-object-guard-and-subtest-cleanup-01m9hnzfm1r645bpb1f2a65q1v (PR #558 plain-object guard + subtest cleanup). 3) Kept #356 and #357 quarantined in later/ (needs-details). 4) runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

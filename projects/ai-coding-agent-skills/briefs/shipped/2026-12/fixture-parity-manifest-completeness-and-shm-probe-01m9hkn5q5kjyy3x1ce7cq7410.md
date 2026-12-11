@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: fixture-parity-manifest-completeness-and-shm-probe
 change_id: fixture-parity-manifest-completeness-and-shm-probe-01m9hkn5q5kjyy3x1ce7cq7410
 github_issue: 555
-lane: now
-status: active
-stage: implementing
-prs: none
-next_action: "Wave 70-C Driver implementing in linked worktree"
-worktree_head: f76d3c2fccd451923f70da25c5a630a68e3881a3
+lane: shipped
+status: shipped
+stage: shipped
+prs: "#558, #559"
+next_action: none
+worktree_head: b1e611147bddb62a2fec033b28e533fc4fe22191
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: scripts/fixture-duration-parity.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/agy-implementer.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: b1e611147bddb62a2fec033b28e533fc4fe22191
+receipt_sha256: none
+summary: "Enforced missing-key manifest completeness in scripts/fixture-duration-parity.mjs, cleaned checkMatrixParity in scripts/check-candidate.mjs (45,366 B), and guarded Linux /dev/shm probe in tests/agy-implementer.test.mjs (Issue #555, PR #558 at b1e61114, Archive PR #559 at 8c07dcfb)."
 ---
 
 # Change Brief: Enforce Fixture Manifest Completeness, Clean Matrix Parity, and Guard Linux /dev/shm Probe
