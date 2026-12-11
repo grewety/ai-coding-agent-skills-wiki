@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-weights-validation-and-win32-shard6-audit
 change_id: test-shard-weights-validation-and-win32-shard6-audit-01m9jpt79bsa1km1r0r1hv1vb2
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/667
+lane: now
+status: implementing
+stage: implementing
+worktree_head: b31ba4e18151dbbfd34e69229546830d53956351
+next_action: Driver W86-C validating blacksmithWindowsWeights override and auditing win32/6 Shard 6 tail
 track: loop-improvement
 priority: 90
 depends_on: none

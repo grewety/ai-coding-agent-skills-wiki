@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-agy-host-auth-and-malformed-base-warning
 change_id: readonly-review-agy-host-auth-and-malformed-base-warning-01m9jpt76jgyvwp4sv29nejbay
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/666
+lane: now
+status: implementing
+stage: implementing
+worktree_head: b31ba4e18151dbbfd34e69229546830d53956351
+next_action: Driver W86-B implementing --client agy --host-auth fallback and malformed repository.base parity guard
 track: loop-improvement
 priority: 95
 depends_on: none
