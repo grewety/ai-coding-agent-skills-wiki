@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: review-supervisor-result-validation-and-skill-headroom
 change_id: review-supervisor-result-validation-and-skill-headroom-01m9k5vxyry6maztvm6zgxt5cd
 github_issue: 707
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: e94a3101
-next_action: Driver W92-A implementing superviseReview validation, SKILL.md headroom relief, and version bump 0.38.11 / 1.28.11
+prs: "711, 713"
+lane: shipped
+status: shipped
+stage: archived
+worktree_head: aafa9015
+next_action: Shipped via PR #711 (1af4b671) and Archive PR #713 (aafa9015)
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 1af4b671
+receipt_sha256: none
+summary: "Bounded superviseReview result field types/allowlists with deterministic unit tests, trimmed autonomous-implementation-review/SKILL.md from 5,788 to 5,467 chars, and bumped autonomous-implementation-review 0.38.11 / autonomous-orchestration 1.28.11 (PR #711 at 1af4b671, Archive PR #713 at aafa9015)"
 ---
 
 # Change Brief: Validate `superviseReview` Result Fields and Relieve `SKILL.md` Headroom

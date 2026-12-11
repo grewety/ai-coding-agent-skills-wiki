@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w92",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w92-verification.json",
+    "sha256": "26e6391dc8f1d490bde15a25c83db8a837332b796ff983cd5edf860c70e5fe7e"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w92-friction.json",
+      "sha256": "f4d576d37e37cc516bfe63888d89ce696c7547da276d29a59d1ef3c3de0deb67"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj00b3w7bk6thshmb2pp",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w92-friction.json",
+        "sha256": "f4d576d37e37cc516bfe63888d89ce696c7547da276d29a59d1ef3c3de0deb67"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-ci-failure-01m9h6cj00nmfxbtz5zh7k11st",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w92-friction.json",
+        "sha256": "f4d576d37e37cc516bfe63888d89ce696c7547da276d29a59d1ef3c3de0deb67"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9h6cj00b3w7bk6thshmb2pp",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-11-w92-friction.json",
+        "sha256": "f4d576d37e37cc516bfe63888d89ce696c7547da276d29a59d1ef3c3de0deb67"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 92 shipped 3 parallel loop-improvement changes (#708 PR #710 at 34b56073, #709 PR #712 at 5bac0bc8, #707 PR #711 at 1af4b671) plus batched Archive PR #713 (aafa9015) in ~38m end-to-end: parallel gpt-6.2-sol Drivers finished in 3m43s (W92-B), 7m34s (W92-A), and 8m43s (W92-C); R1 Claude Opus 5.5 reviews approved all 3 in 34s (W92-B, 0 findings on retry), 50s (W92-A, 2 low), and 1m01s (W92-C, 4 low); PR #710 settled in 3m36s, fast docs-only PR #712 settled in 30s (overlapped with W92-A PR-fix Driver 4m32s + R2 Claude review 1m08s), PR #711 R2 settled in 4m11s, Archive PR #713 settled in 55s; post-merge Verify skills (48855226318) + Publish skills (48855226393) settled in 2m03s, live Pages parity verified 189/189 matched, and 4-profile install:local --all --update synced all 9 packages.",
+    "preventable_roundtrips": "One major preventable CI roundtrip (~10m total): PR #711 (W92-A) failed 3 exact SKILL.md regex assertions on remote CI (tests/openspec-routing.test.mjs, tests/openspec-orchestration-core.test.mjs, tests/skills.test.mjs) because scripts/check-candidate-contracts.mjs lacked those 3 patterns on reviewerRoot/SKILL.md and they were omitted from the targeted Driver shard. Converted directly into priority-85 Wave 93-B brief check-candidate-skill-contract-phrases-and-script-caps-01m9k87tdg7a2mmqy01n9bevjm to catch all 3 offline in <10ms. Two minor Supervisor retries occurred: brief-move required --project (<5s) and W92-B R1 Claude review hit permission_denials=1 (denied_tools=Read) plus existing --prompt-out guard before passing with 0 findings in 34s.",
+    "token_efficiency": "Fresh 0%-context Wave 92 Supervisor closed retiring Wave 91 pane (term_51324fdc-1574-454d-9443-671bdef96a13) on boot, launched 3 parallel gpt-6.2-sol Drivers via <=220-char positional file-pointer prompts with tui-idle fast-wakeups, overlapped W92-C fast docs-only PR #712 merge (30s) with W92-A PR-fix remediation so zero critical-path time was wasted, serialized PR pushes after merges for zero throwaway base-drift CI runs, audited repo script/spec headroom during PR #711 CI, minted and validated all 3 Wave 93 briefs during main CI waits, and stayed compact with zero compactions before rotating to Wave 93.",
+    "unexpected_footguns": "1) Tightening autonomous-implementation-review/SKILL.md broke 3 regex assertions outside check-candidate-contracts.mjs (/A planning-only request stops after proposal\\/spec\\/design\\/tasks/, /without Hermes or Herdr/, /qualified terminal adapter/), proving contract regexes enforced by tests must be mirrored in check-candidate-contracts.mjs. 2) scripts/check-candidate-contracts.mjs checkByteCaps previously audited only top-level scripts/*.mjs and openspec/specs/*/spec.md, missing packaged skill scripts where openspec-delivery/scripts/delivery-cli.mjs sat at 41,959/42,000 B (only 41 B remaining). 3) run-readonly-review.mjs --prompt-out fails closed if the file already exists, so retries must use a distinct retry prompt filename.",
+    "headroom_pressure": "Wave 92 relieved both prior acute hotspots: autonomous-implementation-review/SKILL.md dropped 321 chars (5,788 -> 5,467 chars, 333 chars below the 5,800 warning) and openspec/specs/native-test-scheduling/spec.md dropped 2,721 B (37,707 -> 34,986 B, 3,264 B below the 38,250 warning); tests/test-shard.test.mjs stays at 40,492 B (<40,500 B). Live audit surfaced the next acute script ceiling hotspot: openspec-delivery/scripts/delivery-cli.mjs at 41,959/42,000 B (41 B margin) and protected-finish.mjs at 41,597/42,000 B (403 B margin), targeted for immediate relief in Wave 93-A (alongside tightening tests/well-known-skills.test.mjs reviewer SKILL.md cap to <=5,500). Next tier: autonomous-implementation-review/scripts/{review-direct-worktree,review-spend,review-candidate,review-inputs}.mjs at 41,204-41,325/41,500 B (candidate for Wave 94). 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 92; all 3 changes, R1/R2 Claude Opus 5.5 reviews, W92-A deterministic CI PR-fix remediation, serial merges, batched Archive PR #713, 4-profile local sync, main CI/Publish verification, and 189/189 live Pages parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 10 to 9; deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #708 (PR #710 at 34b56073), #709 (PR #712 at 5bac0bc8), and #707 (PR #711 at 1af4b671) via batched Archive PR #713 (aafa9015), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48855226318), Publish skills (48855226393), and 189/189 live Pages parity. 2) Minted 3 new 100%-disjoint loop-improvement briefs into next/ for a full 3-way parallel Wave 93: priority-95 openspec-delivery-script-headroom-and-skill-char-guard-01m9k87tbfhzfj7mxnmbk9bkye (relieve delivery-cli.mjs 41,959 -> <40,200 B and protected-finish.mjs 41,597 -> <40,500 B, lock reviewer SKILL.md <=5,500 in tests/well-known-skills.test.mjs, bump openspec-delivery/openspec-development 1.24.15), priority-85 check-candidate-skill-contract-phrases-and-script-caps-01m9k87tdg7a2mmqy01n9bevjm (add the 3 missing reviewer SKILL.md regexes + skill-script hard byte caps in scripts/check-candidate-contracts.mjs with regression tests), and priority-75 native-test-scheduling-spec-wording-precision-01m9k87tfvjx5vvtn5crqc3psg (close all 4 W92-C R1 wording advisories via fast docs-only delta spec keeping <35,100 B; overlap-check ok across all 3, zero readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

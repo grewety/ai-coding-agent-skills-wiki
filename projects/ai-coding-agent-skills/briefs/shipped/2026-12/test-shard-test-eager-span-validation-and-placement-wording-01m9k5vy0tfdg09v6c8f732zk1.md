@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-test-eager-span-validation-and-placement-wording
 change_id: test-shard-test-eager-span-validation-and-placement-wording-01m9k5vy0tfdg09v6c8f732zk1
 github_issue: 708
-lane: now
-status: in-progress
-stage: implementing
-worktree_head: e94a3101
-next_action: Driver W92-B converting checkedSpans to eager validation and restoring outside shard 4/6 wording (<40,500 B)
+prs: "710, 713"
+lane: shipped
+status: shipped
+stage: archived
+worktree_head: aafa9015
+next_action: Shipped via PR #710 (34b56073) and Archive PR #713 (aafa9015)
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 34b56073
+receipt_sha256: none
+summary: "Converted checkedSpans in tests/test-shard.test.mjs to eager full-inventory validation and restored exact outside shard 4/6 phrasing at 40,492 B (PR #710 at 34b56073, Archive PR #713 at aafa9015)"
 ---
 
 # Change Brief: Make `checkedSpans` Validation Eager and Restore Shard Placement Phrasing
