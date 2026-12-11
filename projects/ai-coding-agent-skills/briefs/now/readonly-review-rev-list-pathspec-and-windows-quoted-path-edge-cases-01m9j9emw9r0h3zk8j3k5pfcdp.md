@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-rev-list-pathspec-and-windows-quoted-path-edge-cases
 change_id: readonly-review-rev-list-pathspec-and-windows-quoted-path-edge-cases-01m9j9emw9r0h3zk8j3k5pfcdp
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/623
+lane: now
+status: implementing
+stage: implementing
+worktree_head: 90d3b7daba83e86cc09c29d4bd80f1ccd6a18465
+next_action: Driver W80-A implementing rev-list -- pathspec fix and quote-aware Windows PATH parsing
 track: loop-improvement
 priority: 100
 depends_on: none

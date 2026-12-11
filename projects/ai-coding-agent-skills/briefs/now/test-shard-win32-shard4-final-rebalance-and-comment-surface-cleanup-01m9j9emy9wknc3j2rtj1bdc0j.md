@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win32-shard4-final-rebalance-and-comment-surface-cleanup
 change_id: test-shard-win32-shard4-final-rebalance-and-comment-surface-cleanup-01m9j9emy9wknc3j2rtj1bdc0j
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/624
+lane: now
+status: implementing
+stage: implementing
+worktree_head: 90d3b7daba83e86cc09c29d4bd80f1ccd6a18465
+next_action: Driver W80-B rebalancing win32/6 Shard 4/6 and closing Wave 79-A advisories
 track: loop-improvement
 priority: 90
 depends_on: none

@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-cleanup-guard-extraction-and-budget-hardening
 change_id: check-candidate-cleanup-guard-extraction-and-budget-hardening-01m9j9en0dep0e60r10m5gmqc8
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/625
+lane: now
+status: implementing
+stage: implementing
+worktree_head: 90d3b7daba83e86cc09c29d4bd80f1ccd6a18465
+next_action: Driver W80-C extracting scripts/recursive-cleanup-check.mjs and hardening cleanup check
 track: loop-improvement
 priority: 80
 depends_on: none
