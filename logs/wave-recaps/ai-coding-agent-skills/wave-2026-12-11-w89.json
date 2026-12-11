@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-11-w89",
+  "date": "2026-12-11",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-11-w89-verification.json",
+    "sha256": "22f38db1fcb44eadfa2f0884f82adc5af56d9bc46ee788f5ffccacd0e74f56c7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-11-w89-friction.json",
+      "sha256": "f004da0d5c3ec9a8fbc7ea781940b62cdbd563a88f7b40ee9896ceb9be81d566"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 89 shipped 3 parallel changes (#688 PR #689 at 26008249, #686 PR #690 at 0ee48b90, #687 PR #691 at d1119374) plus batched Archive PR #692 (d66afea4) in ~30m end-to-end with zero review rework, zero CI flakes, and zero CI reruns: parallel gpt-6.2-sol Drivers finished in 4m09s (W89-C), 5m04s (W89-A), and 6m11s (W89-B); all 3 passed R1 Claude Opus 5.5 independent read-only review on the first pass in 30s (W89-C), 41s (W89-A), and 31s (W89-B, 0 findings); Blacksmith CI settled in 3m20s on PR #689, 3m33s on PR #690, 3m57s on PR #691, and 42s on Archive PR #692; post-merge Verify skills (48831892746) + Publish skills (48831892937) + 189/189 live GitHub Pages byte parity settled in 2m28s, and 4-profile install:local --all --update succeeded.",
+    "preventable_roundtrips": "Zero review rework rounds, zero CI flakes, and zero CI reruns across all 4 PRs. Minor 1-second Supervisor CLI syntax retries (passing --body-file for PowerShell issue bodies with backticks, piping delivery-cli.mjs pr-watch stdout instead of --out, using single-line prs frontmatter in briefs for wiki.mjs brief-ship, and positional args for verify-pages-parity.mjs) were resolved immediately with negligible wall-clock impact.",
+    "token_efficiency": "Fresh 0%-context Wave 89 Supervisor closed retired Wave 88 pane (term_0aca0045-b9a5-4401-8164-2d24238bbccf) on boot, launched 3 parallel gpt-6.2-sol Drivers via positional <=330-char file-pointer prompts and tui-idle fast-wakeups, overlapped W89-C R1 review + PR #689 CI with W89-A R1 review, W89-B completion, and W89-B R1 review, serialized all 3 PR pushes strictly after preceding squash merges for zero throwaway CI runs, retired every worktree and Driver pane immediately on merge, minted and validated Wave 90 briefs while post-merge Publish skills ran, and completed cleanly with zero compactions before rotating to Wave 90.",
+    "unexpected_footguns": "1) PowerShell double-quoted strings with inline backticks mangled gh issue create --body for W89-C; writing issue bodies to scratch files and passing --body-file prevented quoting issues cleanly. 2) wiki.mjs frontmatter parser expects single-line prs: \"#NNN\" rather than multiline YAML lists (brief-ship failed fast with Malformed frontmatter line until normalized). 3) Pinning --base 4a79e945 explicitly on check-candidate.mjs before run-readonly-review.mjs eliminated Wave 88's base-SHA drift footgun completely. 4) Wave 89 R1 low advisories (ECONNRESET/TLS handshake timeout stderr precedence test in tests/pr-watch.test.mjs, leftover double blank line at scripts/check-candidate.mjs:485) plus acute headroom pressure on tests/test-shard.test.mjs (44,492 B, only 8 B below 44,500 B) and scripts/run-readonly-review.mjs (41,872 B, 84.6% of 49,500 B cap) were captured into 3 disjoint Wave 90 briefs.",
+    "headroom_pressure": "Wave 89-A cut scripts/check-candidate.mjs by 8,316 B (44,054 B -> 35,738 B, 72.2% of the 49,500 B cap) via scripts/check-candidate-contracts.mjs (9,089 B, 18.4%); Wave 89-C trimmed external-verification.mjs to 39,392 B (openspec-delivery 1.24.14, 44/50 files). Primary remaining headroom pressures on d66afea4: (a) scripts/run-readonly-review.mjs at 41,872 B (84.6% of 49,500 B cap — now #1 largest script, prioritized at 95 for Wave 90 verdict-helper extraction to < 32,000 B); (b) tests/test-shard.test.mjs at 44,492 B (8 B below 44,500 B target — prioritized at 85 for Wave 90 consolidation to < 42,000 B); (c) openspec/specs/native-test-scheduling/spec.md at 37,707 B (543 B below 38,250 B warning threshold, monitored for future spec-sync cleanup). All other caps remain healthy (75 test files; runbooks/pitfalls.md minimal at 7/15 [external] rules, 0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards emitted during Wave 89; all 3 changes, R1 Claude Opus 5.5 reviews, serial zero-throwaway PR merges, batched Archive PR #692, 4-profile local sync, and 189/189 live Pages byte parity executed unattended under the standing Wave-Train grant (waves_remaining decrements from 13 to 12; deadline unchanged at 2026-12-12T12:28:15.000Z).",
+    "plan_overhaul_actions": "1) Shipped #688 (PR #689 at 26008249), #686 (PR #690 at 0ee48b90), and #687 (PR #691 at d1119374) via batched Archive PR #692 (d66afea4), verified all 3 issues CLOSED, synced all 4 local profiles, verified Verify skills (48831892746), Publish skills (48831892937), and 189/189 live Pages byte parity. 2) Minted 3 new 100%-disjoint loop-improvement briefs into next/ for a full 3-way parallel Wave 90: priority-95 readonly-review-verdict-helper-extraction-and-headroom-relief (cutting scripts/run-readonly-review.mjs from 41,872 B to < 32,000 B), priority-85 test-shard-test-headroom-relief-and-check-candidate-polish (reclaiming >= 2,500 B on tests/test-shard.test.mjs to < 42,000 B + cleaning scripts/check-candidate.mjs:485), and priority-75 pr-watch-econnreset-precedence-and-candidate-contracts-tests (W89-C R1 low #1 + direct exports tests for scripts/check-candidate-contracts.mjs; overlap-check ok across all 3, zero version-bump churn). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

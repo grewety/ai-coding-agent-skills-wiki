@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: readonly-review-home-alias-containment-and-shard-stderr-guards
 change_id: readonly-review-home-alias-containment-and-shard-stderr-guards-01m9jywjaamgyz9vr6x5w2jpxc
-github_issue: "#687"
-lane: now
-status: active
-stage: implementing
-worktree_head: 4a79e945ee8a07efaec2e883cc7c013869b07b01
-next_action: Driver W89-B implementing HOME alias containment and shard stderr guards
+github_issue: 687
+lane: shipped
+status: shipped
+stage: finishing
+prs: "691, 692"
+worktree_head: 5daa749091f17a7397539311768110e7ebfc0333
+next_action: Watching PR #691 CI checks (pr-watch --settle-all)
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: tests/run-readonly-review.test.mjs, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: d1119374addcd2c8c3f40010b57a3406d97ee8fd
+receipt_sha256: none
+summary: "Pinned Windows HOME external alias containment in tests/run-readonly-review.test.mjs and stderr diagnostics on rejected --shard indices in tests/test-shard.test.mjs (44,492 B)"
 ---
 
 # Change Brief: Pin AgY `HOME` Alias Containment and Test-Shard Rejected-Index Stderr

@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-helper-extraction-and-headroom-relief
 change_id: check-candidate-helper-extraction-and-headroom-relief-01m9jywj8ayam249wrrh426pgy
-github_issue: "#686"
-lane: now
-status: active
-stage: implementing
-worktree_head: 4a79e945ee8a07efaec2e883cc7c013869b07b01
-next_action: Driver W89-A implementing check-candidate helper extraction and tests
+github_issue: 686
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "690, 692"
+worktree_head: null
+next_action: PR #690 merged at 0ee48b90; awaiting batched Wave 89 archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, scripts/AGENTS.md, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 0ee48b90d66fe0b639e6422cc36dfe9660acf019
+receipt_sha256: none
+summary: "Extracted check-candidate contract helpers into scripts/check-candidate-contracts.mjs (9,089 B), cutting scripts/check-candidate.mjs from 44,054 B to 35,738 B"
 ---
 
 # Change Brief: Extract `check-candidate` Helpers for Byte-Cap Headroom Relief

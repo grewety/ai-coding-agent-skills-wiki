@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: pr-watch-remove-dead-eof-code-and-transport-precedence-test
 change_id: pr-watch-remove-dead-eof-code-and-transport-precedence-test-01m9jywjcbq1kck2vkwzkjpsa7
-github_issue: "#688"
-lane: now
-status: active
-stage: implementing
-worktree_head: 4a79e945ee8a07efaec2e883cc7c013869b07b01
-next_action: Driver W89-C implementing pr-watch EOF cleanup, transport precedence test, and 1.24.14 companions
+github_issue: 688
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "689, 692"
+worktree_head: null
+next_action: PR #689 merged at 26008249; awaiting batched Wave 89 archive PR
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/external-verification.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, tests/pr-watch.test.mjs, .claude-plugin/marketplace.json, AGENTS.md, CHANGELOG.md, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: none
 updated: 2026-12-11
+shipped_date: 2026-12-11
+shipped_commit: 2600824924db9d0df04639c0c28b2a00eedfe2a9
+receipt_sha256: none
+summary: "Removed unreachable EOF error.code from pr-watch, pinned transport-token stderr precedence, synced openspec-delivery 1.24.14 (external-verification.mjs 39,392 B)"
 ---
 
 # Change Brief: Remove Unreachable `EOF` Error Code and Pin Transport-Token Precedence in `pr-watch`
