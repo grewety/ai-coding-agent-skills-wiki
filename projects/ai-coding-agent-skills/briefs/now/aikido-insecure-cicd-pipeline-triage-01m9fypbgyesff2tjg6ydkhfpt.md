@@ -5,9 +5,12 @@ project: ai-coding-agent-skills
 slug: aikido-insecure-cicd-pipeline-triage
 change_id: aikido-insecure-cicd-pipeline-triage-01m9fypbgyesff2tjg6ydkhfpt
 github_issue: 354
-lane: next
-status: ready
-stage: brief
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 70-B Driver auditing workflows and implementing remediations"
+worktree_head: f76d3c2fccd451923f70da25c5a630a68e3881a3
 track: security
 priority: 80
 depends_on: none

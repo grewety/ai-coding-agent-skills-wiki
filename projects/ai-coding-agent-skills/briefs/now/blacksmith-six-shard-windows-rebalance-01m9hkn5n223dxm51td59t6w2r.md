@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: blacksmith-six-shard-windows-rebalance
 change_id: blacksmith-six-shard-windows-rebalance-01m9hkn5n223dxm51td59t6w2r
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 554
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 70-A Driver implementing in linked worktree"
+worktree_head: f76d3c2fccd451923f70da25c5a630a68e3881a3
 track: loop-improvement
 priority: 90
 depends_on: none

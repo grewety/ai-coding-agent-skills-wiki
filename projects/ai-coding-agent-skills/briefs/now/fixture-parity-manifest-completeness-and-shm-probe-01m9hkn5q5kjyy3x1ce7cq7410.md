@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: fixture-parity-manifest-completeness-and-shm-probe
 change_id: fixture-parity-manifest-completeness-and-shm-probe-01m9hkn5q5kjyy3x1ce7cq7410
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 555
+lane: now
+status: active
+stage: implementing
+prs: none
+next_action: "Wave 70-C Driver implementing in linked worktree"
+worktree_head: f76d3c2fccd451923f70da25c5a630a68e3881a3
 track: loop-improvement
 priority: 75
 depends_on: none
