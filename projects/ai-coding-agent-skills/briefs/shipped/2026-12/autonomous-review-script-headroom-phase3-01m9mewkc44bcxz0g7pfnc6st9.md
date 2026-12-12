@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: autonomous-review-script-headroom-phase3
 change_id: autonomous-review-script-headroom-phase3-01m9mewkc44bcxz0g7pfnc6st9
 github_issue: 782
-lane: now
-status: active
-stage: implementing
-next_action: Running Codex Driver (medium) in linked worktree to compact top 4 scripts < 39,200 B and sync 0.38.15/1.28.15
-worktree_head: 983475d74056403e54b0bfbfda7268bfcb4afdb9
+lane: shipped
+status: shipped
+stage: pr
+prs: "786, 787"
+next_action: Watching PR #786 CI checks and Aikido settlement before squash merge
+worktree_head: 992f83f50d7b1ba0cac733efcdbd22780b3c47dc
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-spend.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs/worker-runtime.md, docs/openspec-workflow.md, docs/claude-reviewer.md, docs/claude-installation.md, docs/openspec-installation.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 8fb8a226
+receipt_sha256: none
+summary: "Compacted top 4 autonomous-implementation-review scripts below 39,200 B in-file with zero behavioral change and synchronized 0.38.15/1.28.15"
 ---
 
 # Change Brief: Relieve `autonomous-implementation-review` Top 4 Script Headroom (`< 39,200 B`)

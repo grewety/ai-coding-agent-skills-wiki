@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w103",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w103-verification.json",
+    "sha256": "826e5b3e2f2182aaf7d92c5db14423e24aaa8e39cce7443e951327e1a8028c51"
+  },
+  "friction": {
+    "status": "unavailable",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w103-friction.json",
+      "sha256": "9cff662253b03ea840687fdcdb9d7cf5cf92119a64d23ebb8cec2467fba651c3"
+    },
+    "reason": "incomplete_or_invalid",
+    "receipt_retries": null,
+    "counts": null
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 103 shipped #784 (PR #785 at 75ed2aaa) and #782 (PR #786 at 8fb8a226) plus batched Archive PR #787 (a8531c25) with 3/3 first-try Claude Opus 5.5 R1 approvals (36s, 43s, 22s), zero CI failures, and zero Aikido threads. W103-C (#784) finished in 3m53s (53.7k tokens) and merged in 3m02s; W103-A (#782) took 38m46s (244.3k tokens) because running full npm test inside Windows Codex sandbox failed 20 unrelated wiki shell fixtures (missing sh.exe on PATH) during an 11m33s run and forced a second 10m52s full rerun (22.5m of avoidable test time). Post-merge Verify skills (48946376442) and Publish skills (48946376488) settled green in 1m35s with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "1) W103-A's 22.5m double full npm test run was 100% avoidable: targeted test-shard.mjs covers affected suites in <90s while GitHub CI runs the 9-shard cross-OS matrix in ~2m10s, and adding Git\\usr\\bin to PATH (or skipping full unrelated wiki runs locally) prevents Windows sh.exe failures. 2) W103-B (#783) halted cleanly before commit after discovering 46 inline switch-normative comments add +2,953 B to archived openspec-integration/spec.md (33,601 B vs <32,000 B Hard Invariant, while prose-only is 30,648 B); live openspec 2.3.0 verification proved delta-preamble comments above ## MODIFIED Requirements validate cleanly and are stripped on archive (HAS_COMMENT=false), enabling Wave 104-A to unblock #783 with zero dead comments in specs. 3) Updated Codex CLI from 0.174.0 to 0.177.3 via npm between waves.",
+    "token_efficiency": "Fresh 0%-context Wave 103 Supervisor closed retired Wave 102 pane (term_848b91b9-9758-4a37-8166-73b9592099de) on boot, used git diff -w (55 KB vs 337 KB raw tab diff) for W103-A's Opus 5.5 R1 review (43s, 0 medium/high/critical), overlapped W103-C review and PR #785 merge while W103-A ran, batched both archives into PR #787, and ran an agy Gemini 4 Neon (XHigh) read-only headroom architecture study to stop recurring compaction waves.",
+    "unexpected_footguns": "1) Inline per-requirement <!-- switch-normative: ... --> comments inside ## MODIFIED Requirements are copied verbatim by openspec archive into openspec/specs/, inflating openspec-integration by +2,953 B. 2) Windows Codex sandbox drops Git\\usr\\bin (sh.exe) from PATH, failing 20 wiki shell tests during full npm test. 3) wiki-check requires inline scalar frontmatter for prs (prs: \"#785\"), not a YAML block list. 4) agy headless -p requires --model before -p, rejects --effort max alongside -xhigh model suffix, and requires --dangerously-skip-permissions when custom read tools run headlessly.",
+    "headroom_pressure": "The agy Gemini 4 Neon (XHigh) architecture study plus direct inspection of local Hermes tools/skills_guard.py (line 615: MAX_FILE_COUNT=50, MAX_TOTAL_SIZE_KB=5120, MAX_SINGLE_FILE_KB=256) proved the 40-42 KB script squeeze is a self-imposed cap ratchet (internal runtime/sink limits are 55,000 B / 65,536 B; Direct-CLI whole-file limit is 131,072 B). Distributed-only minification is rejected because Claude Marketplace, npx skills, install:local, tests, and Aikido read skills/ directly with byte-for-byte dist parity. Recommended Option D (Hybrid: recalibrate per-script caps to 50 KB hard / 46 KB warn, unlock 2-3 file slots under Hermes 50-file cap, ban tab hacks, revert the 4 tab-indented files, and optionally split true monoliths in Wave 105) requires an Operator Decision Card because it modifies normative OpenSpec caps.",
+    "unnecessary_interruptions": "Zero human Decision Cards during Wave 103 execution, PR merges (#785-#787), batched archive, 4-profile sync, and Pages parity verification; one legitimate governance Decision Card (Decision Card A) emitted at wave boundary for normative script byte-cap and file-count recalibration per the operator's architectural study request.",
+    "plan_overhaul_actions": "1) Shipped #782 (PR #786 at 8fb8a226, Archive PR #787 at a8531c25) and #784 (PR #785 at 75ed2aaa, Archive PR #787 at a8531c25), verified both issues CLOSED, synced all 4 local profiles, and confirmed Verify skills (48946376442), Publish skills (48946376488), and 189/189 live GitHub Pages byte parity. 2) Deferred #783 (openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp) back to next/ with depends_on pointing to newly minted Wave 104-A brief spec-semantic-lint-preamble-optins-and-w103-r1-polish-01m9mk2a50sep1dxx6axrebt9d (priority 95). 3) Held off minting any further manual script-compaction briefs pending operator selection on Decision Card A (Option D Hybrid 50 KB / 46 KB warn recalibration vs alternatives). 4) Updated Codex CLI 0.174.0 -> 0.177.3 in local host setup; runbooks/pitfalls.md remains minimal at 7/15 [external] rules."
+  }
+}

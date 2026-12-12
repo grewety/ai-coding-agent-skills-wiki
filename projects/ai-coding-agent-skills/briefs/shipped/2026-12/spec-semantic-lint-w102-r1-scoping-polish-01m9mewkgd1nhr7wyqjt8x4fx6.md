@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: spec-semantic-lint-w102-r1-scoping-polish
 change_id: spec-semantic-lint-w102-r1-scoping-polish-01m9mewkgd1nhr7wyqjt8x4fx6
 github_issue: 784
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged
-prs: "#785"
+prs: "785, 787"
 next_action: Merged PR #785 at 75ed2aaa; waiting for W103-A (#782) before batched OpenSpec archive
 worktree_head: 75ed2aaa146722235a0acb9b5be4ee64b1406179
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: scripts/spec-semantic-lint.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 75ed2aaa
+receipt_sha256: none
+summary: Scoped switch-normative strictly to requirement statements and normalized requirement headings for shared-name drop-only checks with unit tests
 ---
 
 # Change Brief: Tighten `spec-semantic-lint` `switch-normative` Block Scoping & Normalized Heading Lookup (Wave 102-A R1)
