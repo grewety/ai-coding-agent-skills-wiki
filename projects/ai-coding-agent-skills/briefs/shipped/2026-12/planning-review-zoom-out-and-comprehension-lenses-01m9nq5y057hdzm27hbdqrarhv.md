@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: planning-review-zoom-out-and-comprehension-lenses
 change_id: planning-review-zoom-out-and-comprehension-lenses-01m9nq5y057hdzm27hbdqrarhv
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/877
-lane: now
-status: in-progress
+github_issue: 877
+lane: shipped
+status: shipped
 stage: implementing
-prs: []
+prs: "878, 879"
 next_action: Driver W122-A running propose -> finish-ready
 priority: 80
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/orchestration-core.mjs, skills/software-development/openspec-delivery/references/delivery-policy.md, docs/openspec-review-configuration.md, NOTICE, CHANGELOG.md, .claude-plugin/marketplace.json, tests/
 scope_specs: contained-independent-review, openspec-planning-and-freeze
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 4e174403
+receipt_sha256: none
+summary: "Zoom-Out and Comprehension lenses (EGM, Apache-2.0) in the single planning review packet; advisory unless charter drift or unimplementable ambiguity; legacy prompts replay byte-for-byte"
 ---
 
 # Change Brief: Planning Review Zoom-Out and Comprehension Lenses
