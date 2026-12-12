@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: preflight-and-review-lens-followups
 change_id: preflight-and-review-lens-followups-01m9nxr6ksrags2qkdethzebvb
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/880
-lane: now
-status: in-progress
+github_issue: 880
+lane: shipped
+status: shipped
 stage: implementing
-prs: []
+prs: "882, 884"
 next_action: Driver W123-A running propose -> finish-ready
 priority: 90
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-receipt.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, docs/claude-reviewer.md, docs/openspec-review-configuration.md, tests/review-candidate.test.mjs
 scope_specs: delivery-preflight-automation, contained-independent-review
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 9e3d69144559cba2ebb7a2ea9119914578c50308
+receipt_sha256: none
+summary: "Preflight one-way ratchet, split preflight scenario, ratchet boundary test, planning-rubric negative/legacy replay tests and historical rubric set, AgY regeneration docs, worker-handoff authority order"
 ---
 
 # Change Brief: Preflight ratchet and planning-lens review follow-ups

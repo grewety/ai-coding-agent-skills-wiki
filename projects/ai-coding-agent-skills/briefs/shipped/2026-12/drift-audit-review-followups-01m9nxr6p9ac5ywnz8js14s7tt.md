@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: drift-audit-review-followups
 change_id: drift-audit-review-followups-01m9nxr6p9ac5ywnz8js14s7tt
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/881
-lane: now
-status: in-progress
+github_issue: 881
+lane: shipped
+status: shipped
 stage: implementing
-prs: []
+prs: "883, 884"
 next_action: Driver W123-B running propose -> finish-ready
 priority: 90
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, docs/delivery-operations.md, tests/delivery-operations-supervisor.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 2b83835ade005769b3aadcf2bb0846712812abfd
+receipt_sha256: none
+summary: "Drift-audit follow-ups: spec-ahead citations, deterministic fail-closed summary hygiene shared with the vault, quoted summaries in Later briefs, implicit activation docs, malformed-brief diagnostics, negative-path tests"
 ---
 
 # Change Brief: Drift audit review follow-ups
