@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w120",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w120-verification.json",
+    "sha256": "51500f421b1d9ebd85a38939899847e11921cb75bad29342f30f19a1cf66c824"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w120-friction.json",
+      "sha256": "de977025cd80bd897834a98c010ca4f37646264656bc11b95d2cc2ccd3f2df62"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 120 shipped #867 (PR #869 at edd99a5a) and #868 (PR #870 at d314a7fe) plus batched Archive PR #871 (b3d9c344) in ~26m end-to-end (17:31Z-17:57Z) with ZERO CI failures, ZERO Aikido PR threads, and ZERO review retries. Parallel GPT-6.3-Astra medium Drivers finished in 6m11s (W120-A #867, 53.5k tokens) and 7m15s (W120-B #868, 71.8k tokens). Parallel Claude Opus 5.5 R1 reviews approved both on first round (46s for W120-A, 1m09s for W120-B; 0 critical/high/medium findings). PR #869 cleared Linux/macOS/Windows CI + Aikido in <3m and merged at edd99a5a; PR #870 rebased cleanly onto edd99a5a (1471246b, 0 conflicts), cleared rebased CI + Aikido in <3m, and merged at d314a7fe. Batched Archive PR #871 passed Opus 5.5 closure review (26s, 0 findings) overlapped inside CI, merged at b3d9c344, synced all 4 local profiles (9/9 each), passed main Verify skills (49006557378) and Publish skills (49006557454), and verified 192/192 live GitHub Pages byte parity.",
+    "preventable_roundtrips": "1) W120-A Driver caught locally that tests/openspec-delivery.test.mjs copies scripts/worktree-lifecycle.mjs into a scratch checkout fixture and needed scripts/worktree-lifecycle-helpers.mjs added to its copy list; fixing that 1 line before Opus 5.5 review and PR push avoided a guaranteed CI roundtrip. 2) W120-B achieved zero roundtrips across Driver, Opus 5.5 R1, CI, and Aikido by pre-grepping all 14 version-pin locations and preserving verbatim moves with zero added FS/process sinks.",
+    "token_efficiency": "Fresh 0%-context Wave 120 Supervisor closed retired Wave 119 pane (term_8753db18) on boot, ran both Drivers and both Opus 5.5 R1 reviews in parallel, overlapped Archive PR #871 Opus 5.5 closure review inside CI, and batched both archives into PR #871. Zero context compactions.",
+    "unexpected_footguns": "1) Extracting a new root helper module (scripts/worktree-lifecycle-helpers.mjs) required updating the explicit fixture file copy list in tests/openspec-delivery.test.mjs:225; future root-script extractions should grep tests/ for literal script filename copy lists. 2) Operator flagged that consecutive sub-33 KB headroom waves had become self-perpetuating busywork (>12 KB below the real 46,000 B warning / 50,000 B hard cap); added an explicit anti-self-perpetuation stop rule to AGENTS.md and runbooks/supervisor-dispatch.md (2649a6c).",
+    "headroom_pressure": "Zero headroom pressure repo-wide (0 headroomAlerts). Every .mjs script in the repo is now <= 33,246 B (>12.7 KB below the enforced 46,000 B warning threshold and >16.7 KB below the 50,000 B hard cap), autonomous-implementation-review stays 44/45 files (+0), openspec-delivery stays 45/46 files, all 22/22 specs stay well below cap, and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero unnecessary engineering confirmation cards; Decision Card A fired cleanly in direct response to the operator's strategic question on headroom-wave purpose and later/ brief status (operator selected A1 and confirmed #356/#357 superseded).",
+    "plan_overhaul_actions": "1) Shipped #867 (PR #869 at edd99a5a, Archive PR #871 at b3d9c344) and #868 (PR #870 at d314a7fe, Archive PR #871 at b3d9c344), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (49006557378), Publish skills (49006557454), and 192/192 live Pages byte parity. 2) Verified #356 and #357 CLOSED on GitHub after operator Aikido retest and deleted both superseded briefs/later/ files via git rm (07ee268). 3) Committed the anti-self-perpetuation stop rule in AGENTS.md + runbooks/supervisor-dispatch.md and SOUL.md pragmatic senior-engineer defaults in _meta/voice.md (2649a6c). 4) Per operator decision A1 and the anti-self-perpetuation stop rule, minted ZERO synthetic headroom-split briefs for Wave 121, leaving briefs/next/ empty and halting the Wave-Train cleanly without rotating."
+  }
+}

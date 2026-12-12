@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: air-remaining-5-33kb-pure-helper-split
 change_id: air-remaining-5-33kb-pure-helper-split-01m9nmnxchz8jr2qx1ae07qzv5
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/868
-lane: now
-status: in-progress
-stage: reviewing
-worktree_head: 646306ae88928fc7c7da0f28e85a02744daeb748
-next_action: Running Claude Opus 5.5 R1 review on 646306ae
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/870
+worktree_head: 1471246b73338bfe84bdab3248ab7e9865bf6834
+next_action: Waiting for rebased PR #870 CI and Aikido checks on 1471246b
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/review-candidate.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-direct-runtime.test.mjs, tests/openspec-orchestration-core.test.mjs, tests/low-touch-review.test.mjs, tests/implementer-runtime.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: d314a7feadc347a948b6bb79e6692f6df1751510
+receipt_sha256: none
+summary: "Split All 5 Remaining AIR >33.0 KB Scripts (+0 Files) Below 32.2 KB"
 ---
 
 # Change Brief: Split All 5 Remaining AIR `>33.0 KB` Scripts (`+0` Files) Below 32.2 KB

@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: root-scripts-top2-33kb-pure-helper-split
 change_id: root-scripts-top2-33kb-pure-helper-split-01m9nmnxag2jgnekqsg6rwtjh3
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/867
-lane: now
-status: in-progress
-stage: reviewing
-worktree_head: 8de92052c4ea97988a632c10b2d8ed600c3477d8
-next_action: Running Claude Opus 5.5 R1 review on 8de92052
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "869, 871"
+worktree_head: edd99a5a2184abad89a01c61fec40337057eea67
+next_action: Merged at edd99a5a; waiting for PR #870 before batched archive
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/install-local-skills.mjs, scripts/install-local-skills-helpers.mjs, scripts/worktree-lifecycle.mjs, scripts/worktree-lifecycle-helpers.mjs, tests/local-profile-installation.test.mjs, tests/worktree-lifecycle.test.mjs, tests/openspec-delivery.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: edd99a5a2184abad89a01c61fec40337057eea67
+receipt_sha256: none
+summary: "Split Top 2 Root >33.0 KB Scripts (install-local-skills & worktree-lifecycle) Below 32.0 KB"
 ---
 
 # Change Brief: Split Top 2 Root `>33.0 KB` Scripts (`install-local-skills` & `worktree-lifecycle`) Below 32.0 KB
