@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-di-linux-env-and-scoped-sinks-polish
 change_id: test-shard-di-linux-env-and-scoped-sinks-polish-01m9nfc0spxwwrs8hp3c1hgtt0
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 852
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: 0ed24761d48426fd5d5aa753ca8ad6aa8c8e82d9
+next_action: GPT-6.3-Astra Driver implementing Wave 117-A (#852) in isolated worktree
 track: loop-improvement
 priority: 96
 depends_on: none
