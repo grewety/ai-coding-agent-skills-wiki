@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: reviewer-remaining-monoliths-split-and-w111-polish
 change_id: reviewer-remaining-monoliths-split-and-w111-polish-01m9n4gdt844jsy79ra7bge1nx
 github_issue: 828
-lane: now
-status: active
-stage: implementing
-next_action: Driver W112-B splitting remaining 4 reviewer monoliths (+0 files) & closing W111-B R2 advisories
-worktree_head: 743f54fa
+prs: "830, 831"
+lane: shipped
+status: shipped
+stage: merged
+next_action: PR #830 merged at 193d9461; creating batched Wave 112 archive PR
+worktree_head: 193d946140376d095501dfe5d9c49990b2922d90
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/low-touch-review.test.mjs, tests/review-candidate.test.mjs, tests/review-direct-runtime.test.mjs, tests/terminal-adapters.test.mjs, tests/worker-handoff.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 193d9461
+receipt_sha256: none
+summary: "Split remaining 4 autonomous-implementation-review 39.9 KB monoliths below 34 KB (+0 files, 44/45), broke remaining ESM import cycles (0 cycles / 494 exports), closed W111-B R2 advisories, and bumped 0.38.19/1.28.19 (#828, PR #830, Archive #831)"
 ---
 
 # Change Brief: Split Remaining 4 Reviewer Monoliths (`+0` Files) & Close Wave 111-B R2 Advisories

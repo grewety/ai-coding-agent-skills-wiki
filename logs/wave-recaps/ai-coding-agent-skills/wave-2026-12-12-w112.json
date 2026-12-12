@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w112",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w112-verification.json",
+    "sha256": "76c7dc74e0dc2c752d3986a0ea413094fad5e517c78f7559a4306d3541838afe"
+  },
+  "friction": {
+    "status": "unavailable",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w112-friction.json",
+      "sha256": "dad6eadae8fb3f3dc86af56f8fd0f193536c98bc9e4f744f89e93673f8672eef"
+    },
+    "reason": "incomplete_or_invalid",
+    "receipt_retries": null,
+    "counts": null
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 112 shipped #827 (PR #829 at c4c45345) and #828 (PR #830 at 193d9461) plus batched Archive PR #831 (4a060542) in ~38m end-to-end (13:17Z-13:55Z) with zero CI failures, zero human Decision Cards, and zero Windows retire errors. Parallel GPT-6.3-Astra medium Drivers finished in 4m47s (W112-A #827) and 14m31s (W112-B #828). Overlapping W112-A Opus 5.5 R1 (1m25s) and PR #829 CI (4m09s) inside W112-B execution allowed PR #829 to merge BEFORE PR #830 opened, so W112-B rebased cleanly onto c4c45345 BEFORE Opus 5.5 R1 (1m28s, approve) — eliminating an entire review round. PR #830 CI passed in 2m51s, but Aikido posted 4 PR threads on pre-existing open/openSync/handle.writeFile lines moved into implementer-state.mjs (~8m total remediation: 4m57s Driver B fix + 2m52s re-CI with 1m09s Opus 5.5 R2 overlapped inside CI). Batched Archive PR #831 passed Opus 5.5 closure review (31s, 0 findings) and CI (43s), followed by 4-profile sync (9/9), Verify skills (48982227472), Publish skills (48982227511), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "One ~8m preventable roundtrip on PR #830: moving pre-existing readClosed/writeClosed/readGitMetadata (open, openSync, handle.writeFile) into implementer-state.mjs passed check-candidate.mjs locally (0 errors) but triggered 4 Aikido PR SAST threads. Restoring those FS helpers verbatim to their original files caused Aikido to auto-delete all 4 threads (mergeStateStatus: CLEAN) with zero suppressions. Captured permanently in Wave 113-A (check-candidate-skill-open-sinks-and-retire-polish-01m9n8mj7feq1t51dz77dp6ssd) to extend check-candidate.mjs lintScriptSinks to catch added open/openSync/handle.writeFile calls in skills/** locally in <1s.",
+    "token_efficiency": "Fresh 0%-context Wave 112 Supervisor closed retired Wave 111 pane (term_55548360) on boot, pre-grepped all 14 exact 0.38.18/1.28.18 version pins before claim, rebased W112-B onto c4c45345 before Opus 5.5 R1 (avoiding a redundant review round), overlapped Opus 5.5 R2 and closure review completely inside PR CI watches, and batched both archives into PR #831. Zero context compactions.",
+    "unexpected_footguns": "1) Aikido PR SAST posts blocking PR review threads (mergeStateStatus: BLOCKED) on newly added open/openSync/handle.writeFile lines in moved skill helpers even while Aikido Security: check code reports pass; auto-deletes threads once those lines are restored to their original files. Captured in Wave 113-A. 2) W112-A Opus 5.5 R1 noted transient-error regex matching against full error messages (risking path-name false matches like .../EPERM) and Windows read-only checked-out files burning all 5 unlinkSync retries in residual cleanup (both captured in Wave 113-A). 3) W112-A's new Windows worktree retire retry guard dogfooded cleanly across all 3 Wave 112 worktrees (W112-A, W112-B, archive) with zero Permission denied failures.",
+    "headroom_pressure": "Milestone: all 4 remaining 39.9 KB autonomous-implementation-review monoliths dropped to 31.8-33.9 KB (+0 files, staying 44/45, SKILL.md 5,467 chars), and ZERO scripts anywhere in the repository exceed 39.1 KB. Tightest remaining scripts are now top 3 openspec-delivery scripts at 37.2-39.1 KB (\u001bxternal-verification.mjs 39,085 B, \records-maintenance.mjs 37,334 B, \u001bvidence-cli.mjs 37,242 B), targeted by Wave 113-B (+0 files, staying 45/45, zero added FS sinks). All 22/22 specs remain well below cap (0 headroomAlerts), and \runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 112 claiming, parallel Driver execution, zero-drift PR #830 Aikido SAST remediation, Opus 5.5 R1/R2/closure reviews, PR #829-#831 merges, batched archive, issue closures (#827, #828), 4-profile sync, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #827 (PR #829 at c4c45345, Archive PR #831 at 4a060542) and #828 (PR #830 at 193d9461, Archive PR #831 at 4a060542), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (48982227472), Publish skills (48982227511), and 192/192 live Pages parity. 2) Minted Wave 113-A (check-candidate-skill-open-sinks-and-retire-polish-01m9n8mj7feq1t51dz77dp6ssd, priority 96, next/) to shift-left Aikido open/openSync/handle.writeFile added-line detection in skills/** and close both W112-A R1 advisories in worktree-lifecycle.mjs. 3) Minted 100%-disjoint Wave 113-B (delivery-top-scripts-pure-helper-split-01m9n8mj9df8k1wja221hvc73c, priority 95, next/, zero sharedCompanions with W113-A) to drop the top 3 openspec-delivery scripts below 34 KB (+0 files, staying 45/45, zero added FS sinks). 4) Carried waves_remaining decremented 10 -> 9; rotating to fresh 0%-context Wave 113 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

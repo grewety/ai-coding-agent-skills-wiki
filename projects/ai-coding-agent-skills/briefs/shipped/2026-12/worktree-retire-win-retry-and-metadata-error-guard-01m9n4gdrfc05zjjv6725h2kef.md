@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: worktree-retire-win-retry-and-metadata-error-guard
 change_id: worktree-retire-win-retry-and-metadata-error-guard-01m9n4gdrfc05zjjv6725h2kef
 github_issue: 827
-lane: now
-status: active
-stage: implementing
-next_action: Driver W112-A implementing Windows worktree retire retry & non-Error metadata guard
-worktree_head: 743f54fa
+prs: "829, 831"
+lane: shipped
+status: shipped
+stage: merged
+next_action: PR #829 merged at c4c45345; awaiting W112-B merge for batched archive PR
+worktree_head: c4c4534588fba1379fbde59089ad2a640242ea1f
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/worktree-lifecycle.mjs, scripts/validate-openspec-metadata.mjs, tests/worktree-lifecycle.test.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: c4c45345
+receipt_sha256: none
+summary: "Added bounded Windows worktree retire retry & verified residual cleanup in worktree-lifecycle.mjs and guarded non-Error throws in validate-openspec-metadata.mjs (#827, PR #829, Archive #831)"
 ---
 
 # Change Brief: Harden Windows Worktree Retire Retry & Guard Non-Error Metadata Throws
