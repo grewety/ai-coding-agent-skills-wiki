@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: reviewer-top-monoliths-pure-helper-split
 change_id: reviewer-top-monoliths-pure-helper-split-01m9n36g1868e67d6jg9mmzgab
 github_issue: 823
-lane: now
-status: active
-stage: implementing
-worktree_head: c9efa2678b74b23dc01c2541dd3a10df15183f0b
-next_action: Wave 111-B GPT-6.3-Astra Driver implementing #823 in isolated worktree
+prs: "825, 826"
+lane: shipped
+status: shipped
+stage: pr-checks
+worktree_head: e438523c42de8b328214eb0f93a2eee755f14b8c
+next_action: Waiting for PR #825 checks & post-rebase exact-head Opus 5.5 R2 on e438523c
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/low-touch-review.test.mjs, tests/review-candidate.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: c11c9b4ee6bdf624ef5f6d1206fd9ae4f0387826
+receipt_sha256: none
+summary: "Extracted pure helpers from review-direct-worktree, review-spend, and review-preflight into existing modules (+0 files, 44/45; 0.38.18 / 1.28.18) (#823)"
 ---
 
 # Change Brief: Extract Pure Helpers from Top 3 Reviewer Monoliths into Existing Modules (`+0` Files)

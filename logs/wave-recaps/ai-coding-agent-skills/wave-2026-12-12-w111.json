@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w111",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w111-verification.json",
+    "sha256": "4b8df8f54a66b612611b673596ad24f903622581a4ca2511c4fb4fc1911fc4f0"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w111-friction.json",
+      "sha256": "9c448432b2db689d54ce6d82aea217dcb33d6bdb6a128413330cc73f7394da89"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 111 shipped #822 (PR #824 at f4335cf4) and #823 (PR #825 at c11c9b4e) plus batched Archive PR #826 (743f54fa) in ~21m end-to-end (12:25Z-12:46Z, beating Wave 110's 28m by ~7m) with zero CI failures, zero Aikido SAST findings, zero review rework rounds, and zero human Decision Cards. Parallel GPT-6.3-Astra medium Drivers finished in 3m26s (W111-A #822) and 7m44s (W111-B #823). Overlapping W111-A Opus 5.5 R1 (57s) and PR #824 CI (3m03s) directly inside W111-B execution + Opus 5.5 R1 (56s) allowed PR #824 to merge BEFORE PR #825 was opened — so W111-B rebased cleanly onto f4335cf4 in 12s and ran GitHub PR CI ONCE (3m03s) with exact-head Opus 5.5 R2 (50s) overlapped completely inside CI. Batched Archive PR #826 completed Opus 5.5 closure review (29s, 0 findings) and CI (39s), followed by 4-profile local sync (9/9 packages), Verify skills (48975631827), Publish skills (48975631794), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "Zero code rework roundtrips across both Drivers and all three Opus 5.5 reviews (R1 approve on #822, R1+R2 approve on #823, closure approve on #826). Merging PR #824 before opening PR #825 saved an entire 3m rebased PR CI roundtrip compared to Wave 110. Two minor supervisor CLI syntax misses (2s total): YAML list syntax for `prs:` in brief frontmatter (use inline `prs: 824`) and positional args on `verify-pages-parity.mjs`.",
+    "token_efficiency": "Fresh 0%-context Wave 111 Supervisor closed retired Wave 110 pane (term_60360cbe) on boot, pre-grepped all 14 exact 0.38.17/1.28.17 version pins before claim, locked autonomous-implementation-review/SKILL.md body untouched (5,467 chars), used Orca tui-idle fast wakeups, ran exact-head Opus 5.5 reviews in parallel with PR watches, and batched both archives into PR #826. Zero context compactions.",
+    "unexpected_footguns": "1) Immediately after closing Driver B's pane and merging PR #825, `worktree-lifecycle.mjs retire` hit a transient Windows `Permission denied` on `git worktree remove`, leaving the worktree deregistered from `git worktree list` while its directory and local branch lingered (requiring fallback quarantine + `git branch -D`). Captured in Wave 112-A (`worktree-retire-win-retry-and-metadata-error-guard-01m9n4gdrfc05zjjv6725h2kef`). 2) W111-A R1 noted `readText` in `scripts/validate-openspec-metadata.mjs` accesses `error.code`/`error.message` without guarding non-`Error` throws (also captured in Wave 112-A). 3) W111-B R2 noted `review-schemas.mjs` import ordering in `review-direct-worktree.mjs`, two remaining internal cycles (`review-inputs <-> review-direct-supervisor` and `review-inputs <-> review-preflight`), and direct unit test coverage for token-budget/citation branches (captured in Wave 112-B).",
+    "headroom_pressure": "Top 3 autonomous-implementation-review monoliths dropped cleanly below 34 KB (+0 new files, staying 44/45): `review-direct-worktree.mjs` (40,071 -> 33,637 B), `review-spend.mjs` (40,040 -> 33,480 B), `review-preflight.mjs` (40,019 -> 32,337 B), while destination modules stayed below 33 KB (`review-schemas.mjs` 32,293 B, `review-direct-adapters.mjs` 31,862 B). Tightest remaining scripts in the repo are the last 4 reviewer monoliths at 39,945-39,963 B (`worker-handoff.mjs`, `review-runtime.mjs`, `terminal-adapters.mjs`, `review-candidate.mjs`), targeted by Wave 112-B (+0 files, staying 44/45). All 22/22 specs remain well below cap (0 headroomAlerts), and `runbooks/pitfalls.md` remains minimal at 7/15 `[external]` rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 111 claiming, parallel Driver execution, Opus 5.5 R1/R2/closure reviews, PR #824-#826 merges, batched archive, issue closures (#822, #823), 4-profile sync, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #822 (PR #824 at f4335cf4, Archive PR #826 at 743f54fa) and #823 (PR #825 at c11c9b4e, Archive PR #826 at 743f54fa), verified both issues CLOSED, synced all 4 local profiles (9/9 packages), and verified Verify skills (48975631827), Publish skills (48975631794), and 192/192 live Pages parity. 2) Minted Wave 112-A brief `worktree-retire-win-retry-and-metadata-error-guard-01m9n4gdrfc05zjjv6725h2kef` (priority 95, next/) to add bounded Windows retry/cleanup in `scripts/worktree-lifecycle.mjs` retire and guard non-Error throws in `scripts/validate-openspec-metadata.mjs`. 3) Minted 100%-disjoint Wave 112-B brief `reviewer-remaining-monoliths-split-and-w111-polish-01m9n4gdt844jsy79ra7bge1nx` (priority 94, next/, zero sharedCompanions with W112-A) to drop the remaining 4 reviewer monoliths below 35 KB (+0 files, staying 44/45) and close all Wave 111-B R2 advisories. 4) Carried `waves_remaining` decremented 1 -> 0: halting Wave-Train cleanly after wiki main CI verification."
+  }
+}

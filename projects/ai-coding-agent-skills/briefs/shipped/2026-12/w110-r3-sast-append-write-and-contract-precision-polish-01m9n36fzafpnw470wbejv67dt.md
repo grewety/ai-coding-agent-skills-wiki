@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: w110-r3-sast-append-write-and-contract-precision-polish
 change_id: w110-r3-sast-append-write-and-contract-precision-polish-01m9n36fzafpnw470wbejv67dt
 github_issue: 822
-lane: now
-status: active
-stage: implementing
-worktree_head: c9efa2678b74b23dc01c2541dd3a10df15183f0b
-next_action: Wave 111-A GPT-6.3-Astra Driver implementing #822 in isolated worktree
+prs: "824, 826"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: f4335cf41ab58898219db4f331d9eea202b75187
+next_action: Merged PR #824 at f4335cf4 (#822 CLOSED); awaiting PR #825 to batch archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, scripts/validate-openspec-metadata.mjs, tests/check-candidate.test.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: f4335cf41ab58898219db4f331d9eea202b75187
+receipt_sha256: none
+summary: "Closed R3 SAST append/stream added-line parity, exact BigInt byte-limit contracts, and wrapped metadata error cause/stack (#822)"
 ---
 
 # Change Brief: Close Wave 110-A R3 SAST Sink Parity, Contract Precision & Error Stack Wrapping Advisories
