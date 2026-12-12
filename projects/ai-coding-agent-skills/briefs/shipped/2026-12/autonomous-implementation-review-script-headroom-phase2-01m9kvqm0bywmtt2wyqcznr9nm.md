@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: autonomous-implementation-review-script-headroom-phase2
 change_id: autonomous-implementation-review-script-headroom-phase2-01m9kvqm0bywmtt2wyqcznr9nm
-github_issue: "#748"
-lane: now
-status: active
-stage: implementing
-next_action: Driver W98-A refactoring orchestration-core, review-runtime, and terminal-adapters < 40,000 B in-file and syncing 0.38.14/1.28.14
-worktree_head: 9bcc48b8a6000d12813b22929acdb24d5296f5d5
+github_issue: 748
+lane: shipped
+status: shipped
+stage: finishing
+prs: "753, 754"
+next_action: Waiting for PR #753 CI and Aikido checks to settle before squash merge
+worktree_head: 9114d922c36f750956910f0e9e8f879d24187638
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/orchestration-core.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, AGENTS.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: a0873932
+receipt_sha256: none
+summary: "Relieved orchestration-core.mjs (39,814 B), review-runtime.mjs (39,959 B), and terminal-adapters.mjs (39,957 B) headroom < 40,000 B strictly in-file (100% of reviewer scripts now < 40,000 B); synced autonomous-implementation-review 0.38.14 / autonomous-orchestration 1.28.14 across all 14 companions (Issue #748, PR #753 at a0873932, Archive PR #754 at 8f56ad1f)"
 ---
 
 # Change Brief: Relieve Remaining `autonomous-implementation-review` Script Byte Headroom

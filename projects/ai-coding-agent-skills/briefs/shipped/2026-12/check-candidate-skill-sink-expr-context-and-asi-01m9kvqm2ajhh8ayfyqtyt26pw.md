@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-sink-expr-context-and-asi
 change_id: check-candidate-skill-sink-expr-context-and-asi-01m9kvqm2ajhh8ayfyqtyt26pw
-github_issue: "#749"
-lane: now
-status: active
-stage: implementing
-next_action: Driver W98-B hardening object-literal expression context and class ASI in recursive-cleanup-check + fixtures
-worktree_head: 9bcc48b8a6000d12813b22929acdb24d5296f5d5
+github_issue: 749
+lane: shipped
+status: shipped
+stage: merged
+prs: "751, 754"
+next_action: Merged at 26ad76df; awaiting W98-C and W98-A merges for batched Wave 98 archive PR
+worktree_head: 26ad76dff2f2cf7d262b84fad88cc86952a6ec33
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 26ad76df
+receipt_sha256: none
+summary: "Broadened check-candidate object-literal expression context after spread, for-of, and relational operators, handled class-body ASI after un-semicoloned class fields, and pinned positive/negative fixtures in tests/check-candidate.test.mjs (Issue #749, PR #751 at 26ad76df, Archive PR #754 at 8f56ad1f)"
 ---
 
 # Change Brief: Harden `check-candidate` Skill Sink Object-Literal Expression Context and Class ASI

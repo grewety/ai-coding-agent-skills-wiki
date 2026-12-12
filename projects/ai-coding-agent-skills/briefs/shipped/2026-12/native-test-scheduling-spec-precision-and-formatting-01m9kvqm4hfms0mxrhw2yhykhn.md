@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: native-test-scheduling-spec-precision-and-formatting
 change_id: native-test-scheduling-spec-precision-and-formatting-01m9kvqm4hfms0mxrhw2yhykhn
-github_issue: "#750"
-lane: now
-status: active
-stage: implementing
-next_action: Driver W98-C restoring native-test-scheduling precision qualifiers, blank lines, and ASCII apostrophes < 32,000 B
-worktree_head: 9bcc48b8a6000d12813b22929acdb24d5296f5d5
+github_issue: 750
+lane: shipped
+status: shipped
+stage: merged
+prs: "752, 754"
+next_action: Merged at b824a476; awaiting W98-A PR #753 merge for batched Wave 98 archive PR
+worktree_head: b824a476a83f655ae881ce20c94fbe6ddf17fc1e
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: none
 scope_specs: native-test-scheduling
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: b824a476
+receipt_sha256: none
+summary: "Restored all Wave 97-C R1/Archive R1 wording precision qualifiers, canonical blank lines after all 80 Scenario headings, and ASCII apostrophes on openspec/specs/native-test-scheduling/spec.md (31,999 B < 32,000 B) via clean OpenSpec delta (Issue #750, PR #752 at b824a476, Archive PR #754 at 8f56ad1f)"
 ---
 
 # Change Brief: Restore `native-test-scheduling` Spec Precision Qualifiers and Formatting Under 32 KB

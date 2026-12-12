@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w98",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w98-verification.json",
+    "sha256": "f6619fe7d69840d2fd9bc0e2eb32be4502de2ff3b00ce71105f5d6c7e3dffee2"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w98-friction.json",
+      "sha256": "bba8e1781053f3dcf1d6db8af38007b96ed7751f82e618711c30f621f270c5e6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 98 shipped all 3 disjoint briefs (#748, #749, #750) in ~29m total wall time (down from 52m in Wave 97) with zero CI failures and zero Aikido PR threads: W98-B (#749) committed at c2dfa06d in 3m52s, passed R1 Claude Opus 5.5 in 1m43s, and merged PR #751 (26ad76df) in 4m11s; W98-C (#750, gpt-6.2-sol low) committed at b8ae2d52 in 5m49s, passed R1 Claude Opus 5.5 in 53s, received a 4-line qualifier polish (c20b473b) passing R2 delta review in 33s, rebased cleanly onto post-#751 main (e8dfa395), and merged PR #752 (b824a476) via fast docs-only CI in 32s; W98-A (#748) was the critical path at 9m21s implementation (strictly in-file, zero scope rework), passed R1 Claude Opus 5.5 in 54s, rebased cleanly onto post-#752 main (9114d922), and merged PR #753 (a0873932) in 2m54s. Batched Archive PR #754 (8f56ad1f) passed closure R1 review in 57s (after one 1m2s permission_denials=1 retry) and fast docs-only CI in 40s; post-merge Verify skills (48912385012) + Publish skills (48912385088) settled green with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "Embedding the explicit strictly-in-file consolidation invariant from Wave 97 retrospective eliminated the 15m sibling-script rework completely on W98-A (first-try R1 approve in 54s). Two minor roundtrips occurred: (1) W98-C's initial pass dropped 4 minor precision/style qualifiers while offsetting bytes, taking a 33s R2 delta review after a 4-line surgical polish; (2) Archive R1 review hit one transient permission_denials=1 (denied_tools=Read) stop after 1m2s, and retrying with the same --prompt-out path failed fast on overwrite guard before succeeding in 57s on fresh output paths.",
+    "token_efficiency": "Fresh 0%-context Wave 98 Supervisor closed retired Wave 97 pane (term_7d2565ed-1044-4879-b4b0-50f1847b19eb) on boot, piped phase briefs directly over stdin into ephemeral codex exec Drivers (zero TUI paste stalls, instant completion wakeups, zero NTFS ACL writes on owner-private $RECORDS_ROOT), overlapped W98-B/W98-C reviews and serialized PR merges with W98-A execution so zero stale-base CI reruns occurred, and completed Wave 99 headroom + 22-spec formatting audits during PR #753 and post-merge CI waits with zero context compactions.",
+    "unexpected_footguns": "1) scripts/run-readonly-review.mjs hit a single permission_denials=1 (denied_tools=Read) on the linked archive worktree during R1 before succeeding cleanly on retry; its --prompt-out guard also rejects reusing an existing prompt file on retry (use fresh retry filenames). 2) Auditing all 22 openspec/specs/*/spec.md files confirmed 0/22 contain typographic quotes (U+2018/U+2019/U+201C/U+201D) while 19/22 have mixed historical blank-line styles, guiding Wave 99-C to enforce non-regression (rejecting newly introduced typographic quotes and stripped scenario blank lines relative to base) in scripts/spec-semantic-lint.mjs.",
+    "headroom_pressure": "Wave 98 relieved the last 3 autonomous-implementation-review scripts < 40,000 B (orchestration-core.mjs 40,623->39,814 B, review-runtime.mjs 40,452->39,959 B, terminal-adapters.mjs 40,316->39,957 B), bringing 100% of autonomous-implementation-review scripts strictly < 40,000 B. Live main audit (8f56ad1f) confirms ONLY 3 skill scripts across the entire repository remain > 40,000 B, all in openspec-delivery (protected-finish.mjs 40,381 B, delivery-preflight.mjs 40,361 B, delivery-cli.mjs 40,155 B — targeted in Wave 99-A). openspec/specs/native-test-scheduling/spec.md sits at 31,999/32,000 B with 0 headroomAlerts, 80/80 blank lines, and 0 typographic apostrophes. 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across all 3 changes, W98-C R1 qualifier polish, 4 PR merges, batched archive, and release verification (pure Zero-Touch Wave-Train execution under carried bounds).",
+    "plan_overhaul_actions": "1) Shipped all 3 Wave 98 briefs (#748 via PR #753 at a0873932, #749 via PR #751 at 26ad76df, #750 via PR #752 at b824a476) via batched Archive PR #754 (8f56ad1f), verified Issues #748-#750 closed, synced all 4 local profiles (9 packages each), and verified Verify skills (48912385012), Publish skills (48912385088), and 189/189 live GitHub Pages parity. 2) Minted 3 new 100%-disjoint, 0-shared-companion loop-improvement briefs into next/ for a full 3-way parallel Wave 99: priority-95 openspec-delivery-script-headroom-phase2-01m9kxnmkaqccr4nhxxbyherdp (relieve protected-finish.mjs, delivery-preflight.mjs, delivery-cli.mjs < 40,000 B strictly in-file so 100% of all skill scripts sit < 40,000 B; bump openspec-delivery 1.24.17 / openspec-development 1.24.17 across all 13 pre-verified companions), priority-85 check-candidate-class-field-asi-and-for-await-fixtures-01m9kxnmng0hhdrrrszjdeb14z (close all 3 Wave 98-B R1 advisories on scripts/recursive-cleanup-check.mjs and tests/check-candidate.test.mjs), and priority-75 spec-semantic-lint-ascii-quotes-and-scenario-blanks-01m9kxnmr6gcrvcfr9kfaanrxf (enforce ASCII quotes and preserved scenario blank lines in scripts/spec-semantic-lint.mjs + tests/openspec-metadata.test.mjs so Wave 97-C formatting regressions fail offline in < 1s). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}
