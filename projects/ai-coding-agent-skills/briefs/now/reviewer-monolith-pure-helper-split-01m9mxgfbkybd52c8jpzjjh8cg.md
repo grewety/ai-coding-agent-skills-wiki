@@ -4,14 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: reviewer-monolith-pure-helper-split
 change_id: reviewer-monolith-pure-helper-split-01m9mxgfbkybd52c8jpzjjh8cg
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 807
+lane: now
+status: active
+stage: implementing
+next_action: Driver implementing A1 Phase 2A pure helper extractions + version/inventory sync
+worktree_head: 8f162d02638e97985116d92eabc2865e74046d42
 track: loop-improvement
 priority: 95
 depends_on: none
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery/scripts/delegated-delivery.mjs, skills/software-development/openspec-delivery/SKILL.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-reviewer.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-direct-runtime.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/openspec-delivery/scripts/delegated-delivery.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-reviewer.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-direct-runtime.test.mjs, tests/implementer-runtime.test.mjs
 scope_specs: none
 updated: 2026-12-12
 ---

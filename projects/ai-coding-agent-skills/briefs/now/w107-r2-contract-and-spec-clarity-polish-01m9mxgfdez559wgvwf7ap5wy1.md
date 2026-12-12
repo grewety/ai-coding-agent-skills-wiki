@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: w107-r2-contract-and-spec-clarity-polish
 change_id: w107-r2-contract-and-spec-clarity-polish-01m9mxgfdez559wgvwf7ap5wy1
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 808
+lane: now
+status: active
+stage: implementing
+next_action: Driver implementing unit-scoped script threshold checks and Wave 107 R2 spec qualifiers
+worktree_head: 8f162d02638e97985116d92eabc2865e74046d42
 track: loop-improvement
 priority: 94
 depends_on: none
