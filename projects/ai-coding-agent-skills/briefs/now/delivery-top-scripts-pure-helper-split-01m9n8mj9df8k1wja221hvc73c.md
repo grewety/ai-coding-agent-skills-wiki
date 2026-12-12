@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-top-scripts-pure-helper-split
 change_id: delivery-top-scripts-pure-helper-split-01m9n8mj9df8k1wja221hvc73c
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#833"
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+worktree_head: 4a060542839a24b18da50224c2a7f1e8d06d2341
+next_action: Implementing W113-B (#833) in worktree via Codex GPT-6.3-Astra Driver
 track: loop-improvement
 priority: 95
 depends_on: none

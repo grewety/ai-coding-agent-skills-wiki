@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-open-sinks-and-retire-polish
 change_id: check-candidate-skill-open-sinks-and-retire-polish-01m9n8mj7feq1t51dz77dp6ssd
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#832"
+lane: now
+status: in-progress
+stage: implementing
+prs: none
+worktree_head: 4a060542839a24b18da50224c2a7f1e8d06d2341
+next_action: Implementing W113-A (#832) in worktree via Codex GPT-6.3-Astra Driver
 track: loop-improvement
 priority: 96
 depends_on: none
