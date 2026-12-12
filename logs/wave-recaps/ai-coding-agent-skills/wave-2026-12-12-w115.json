@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w115",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w115-verification.json",
+    "sha256": "8eb0ab2a91e0e8174944ffc175570304af7a5dbe41d5ada03b3f8bcff52612b7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w115-friction.json",
+      "sha256": "94492dc569cc6d4a1d8d5d43b12887296ff7874464a46310b00ff470b8279566"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 115 shipped #842 (PR #844 at 377bf355) and #843 (PR #845 at 14a2ee5d) plus batched Archive PR #846 (573d8dc9) in ~24m end-to-end (15:00Z-15:24Z, 4m faster than Wave 114) with ZERO CI failures, ZERO Aikido PR threads, ZERO retry roundtrips, and ZERO human Decision Cards. Parallel GPT-6.3-Astra medium Drivers finished in 5m29s (W115-A #842) and ~8m40s (W115-B #843, -5m35s vs W114-B thanks to pre-populated Windows sh.exe PATH hint and pre-grepped version pins). Overlapping W115-A Opus 5.5 R1 (1m9s, approve) and PR #844 CI (3m38s) with W115-B execution + W115-B Opus 5.5 R1 (1m3s, approve) let PR #844 merge first, W115-B rebase cleanly onto 377bf355 and dogfood W115-A's new check-candidate-sinks.mjs (0 failures), and pass PR #845 CI + Aikido in 2m36s on first push. Batched Archive PR #846 passed Opus 5.5 closure review (28s, 0 findings) overlapped inside CI (43s), followed by 4-profile sync (9/9), Verify skills (48991001996), Publish skills (48991002033, 1m35s), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "Zero PR or review roundtrips across Wave 115: pre-grepping both literal and regex-escaped 0.38.19/1.28.19 pins caught tests/release-notes.test.mjs:58-59 before dispatch, embedding the Windows C:\\Program Files\\Git\\usr\\bin PATH hint in W115-B's phase brief eliminated the ~3-4m test-shard rerun, enforcing ZERO added FS sinks kept Aikido green on first push, and rebasing W115-B onto merged PR #844 before opening PR #845 eliminated stale-base CI reruns.",
+    "token_efficiency": "Fresh 0%-context Wave 115 Supervisor closed retired Wave 114 pane (term_7f90f1fd) on boot, pre-grepped all 13 version pins (literal + regex-escaped) before launch, overlapped both Opus 5.5 R1 reviews with live execution/CI, overlapped Opus 5.5 closure review inside Archive PR #846 CI, and batched both archives into PR #846. Zero context compactions.",
+    "unexpected_footguns": "1) Plain git grep 0\\.38\\.19 missed regex-escaped 0\\.38\\.19 in tests/release-notes.test.mjs:58-59; using 0\\\\?\\.38\\\\?\\.19 caught all 13 files before launch. 2) W115-A Opus 5.5 R1 noted 4 low advisories: tests/test-shards.mjs:457 Linux parallel-shard path skipped childEnvironment; scripts/check-candidate-sinks.mjs dropped runtime const fs = await import('node:fs') / require('node:fs') namespace tracking and recursed into non-promises nested keys (e.g. constants); and suiteHint scanned all suites with readClosed on simple typos while missing re-exports and dynamic imports — all 4 targeted in Wave 116-A. 3) W115-B Opus 5.5 R1 noted coupling reviewer parsers into run-implementer.mjs (whose digest is pinned as verifierSha256) and thin edge-case tests for exportable/exportPath/bytesIn/reviewDiffFilters/reviewManifest (tracked for future reviewer cohesion polish).",
+    "headroom_pressure": "Top 3 autonomous-implementation-review scripts dropped from 34.1-37.3 KB to 33.2-33.4 KB (+0 files, staying 44/45), so zero script repo-wide exceeds 36 KB. Largest remaining scripts repo-wide are openspec-delivery's 6 scripts at 34.1-35.9 KB (evidence-retention.mjs 35,936 B, pr-fix-lineage.mjs 34,657 B, finish-readiness.mjs 34,569 B, change-guard.mjs 34,245 B, delivery-cli.mjs 34,196 B, delivery-evaluation.mjs 34,145 B — targeted by Wave 116-B, +0 files at 45/45, zero added FS sinks) and delivery-operations's 4 scripts at 34.0-35.9 KB (wiki.mjs, wave-train.mjs, herdr-windows-run.mjs, wiki-env-probe.mjs — queued next). All 22/22 specs remain well below cap (0 headroomAlerts) and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 115 claiming, parallel Driver execution, Opus 5.5 R1/closure reviews, PR #844-#846 merges, batched archive, issue closures (#842, #843), 4-profile sync, Verify/Publish skills, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #842 (PR #844 at 377bf355, Archive PR #846 at 573d8dc9) and #843 (PR #845 at 14a2ee5d, Archive PR #846 at 573d8dc9), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (48991001996), Publish skills (48991002033), and 192/192 live Pages byte parity. 2) Minted Wave 116-A (`test-shard-linux-env-and-sinks-runtime-fs-polish-01m9ndq1n895f8jyn1gbbjrahx`, priority 96, next/) to close all 4 Wave 115-A Opus 5.5 R1 advisories in scripts/test-shard.mjs, scripts/check-candidate-sinks.mjs, and tests/test-shards.mjs. 3) Minted 100%-disjoint Wave 116-B (`openspec-delivery-remaining-34kb-pure-helper-split-01m9ndq1qea8kjfjhz7t96h2m4`, priority 95, next/, zero sharedCompanions with W116-A) to drop openspec-delivery's 6 remaining >34 KB scripts below 33.5 KB (+0 files at 45/45, zero added FS sinks, bumping 1.24.22 -> 1.24.23). 4) Carried waves_remaining decremented 7 -> 6; rotating to fresh 0%-context Wave 116 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

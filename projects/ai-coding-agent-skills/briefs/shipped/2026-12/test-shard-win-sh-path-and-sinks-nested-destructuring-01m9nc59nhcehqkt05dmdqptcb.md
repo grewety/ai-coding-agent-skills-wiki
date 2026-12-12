@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-win-sh-path-and-sinks-nested-destructuring
 change_id: test-shard-win-sh-path-and-sinks-nested-destructuring-01m9nc59nhcehqkt05dmdqptcb
 github_issue: 842
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: 61cd579dc3b18ac460dab1cd4088a4aae588b2ae
-next_action: GPT-6.3-Astra Driver implementing W115-A (#842)
+lane: shipped
+status: shipped
+stage: merged
+prs: "844, 846"
+worktree_head: 377bf3558737d4c570f709c1717fdb0d59edcdea
+next_action: PR #844 merged at 377bf355; awaiting batched archive after W115-B merges
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/check-candidate-sinks.mjs, tests/test-shard.test.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 377bf355
+receipt_sha256: none
+summary: "Auto-resolved Git usr/bin sh.exe on Windows test-shard child PATH with covering-suite hints for helper files and added nested destructuring & imported-namespace scoping in check-candidate-sinks (#842, PR #844, Archive #846)"
 ---
 
 # Change Brief: Auto-Resolve Windows Git `sh.exe` in `test-shard` & Close Nested SAST Destructuring

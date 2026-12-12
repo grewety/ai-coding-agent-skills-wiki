@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: reviewer-top-scripts-pure-helper-split
 change_id: reviewer-top-scripts-pure-helper-split-01m9nc59qswb07ewa39ve9d9tg
 github_issue: 843
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: 61cd579dc3b18ac460dab1cd4088a4aae588b2ae
-next_action: GPT-6.3-Astra Driver implementing W115-B (#843)
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "845, 846"
+worktree_head: 607a9f04cee10bec0e932664fadc8c638ad1439c
+next_action: Waiting for PR #845 Verify skills and Aikido checks
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/review-candidate.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 14a2ee5d
+receipt_sha256: none
+summary: "Extracted pure helpers from top 3 autonomous-implementation-review scripts below 33.5 KB (+0 files at 44/45, zero added FS sinks) and synced 0.38.20 / autonomous-orchestration 1.28.20 (#843, PR #845, Archive #846)"
 ---
 
 # Change Brief: Split Top 3 Reviewer Scripts (`+0` Files) Below 34 KB
