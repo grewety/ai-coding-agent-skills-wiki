@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: skill-body-size-cap-for-all-skills
 change_id: skill-body-size-cap-for-all-skills-01m9nq5y4zpnhaqzfkvmbjzwj4
-github_issue: null
-lane: next
-status: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/873
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W121-B running propose -> finish-ready
 priority: 60
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs, AGENTS.md, CHANGELOG.md

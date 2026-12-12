@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-closeout-spec-code-drift-audit
 change_id: wave-closeout-spec-code-drift-audit-01m9nq5y2gyb26jarm95v28pht
-github_issue: null
-lane: next
-status: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/872
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W121-A running propose -> finish-ready
 priority: 70
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations-supervisor.test.mjs
