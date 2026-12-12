@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-preamble-optins-and-w103-r1-polish
 change_id: spec-semantic-lint-preamble-optins-and-w103-r1-polish-01m9mk2a50sep1dxx6axrebt9d
-github_issue: "#788"
-lane: now
-status: active
-stage: implementing
-worktree_head: a8531c25f59eb2926b44e4f103638366718adc4e
-next_action: Launch Wave 104-A Codex Driver in isolated worktree
+github_issue: 788
+lane: shipped
+status: shipped
+stage: merged
+prs: "790, 792"
+worktree_head: 7ada3fabf130cf0a56f699b0d01eed249d6e22c7
+next_action: Merged PR #790 at 7ada3fab; awaiting Wave 104 batched archive after W104-B (#789) merges
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/spec-semantic-lint.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 7ada3fabf130cf0a56f699b0d01eed249d6e22c7
+receipt_sha256: none
+summary: Accepted delta-preamble switch-normative opt-ins and closed Wave 103-C R1 advisories in spec-semantic-lint.mjs
 ---
 
 # Change Brief: Support Delta-Preamble `switch-normative` Opt-Ins & Close Wave 103-C R1 Advisories

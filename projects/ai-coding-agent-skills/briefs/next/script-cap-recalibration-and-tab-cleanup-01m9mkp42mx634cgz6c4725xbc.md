@@ -10,7 +10,7 @@ status: ready
 stage: brief
 track: loop-improvement
 priority: 94
-depends_on: upgrade-openspec-2-4-prerequisites-01m9mk8vm1rgmmx2xr2yj2t9vy
+depends_on: none
 scope_paths: scripts/check-candidate-contracts.mjs, openspec/specs/openspec-integration, openspec/specs/contained-independent-review, openspec/specs/delivery-wiki, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-spend.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs/worker-runtime.md, docs/openspec-workflow.md, docs/claude-reviewer.md, docs/claude-installation.md, docs/openspec-installation.md, tests/check-candidate.test.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs, tests/release-notes.test.mjs
 scope_specs: openspec-integration, contained-independent-review, delivery-wiki
 updated: 2026-12-12

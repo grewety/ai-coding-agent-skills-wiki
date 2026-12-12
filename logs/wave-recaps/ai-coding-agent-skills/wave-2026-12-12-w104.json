@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w104",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w104-verification.json",
+    "sha256": "b9c1c6c268f49e224c9f0e791463aa31be29e0adf23caa5c782ee0cf402eee7a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w104-friction.json",
+      "sha256": "2d1347be982391dbd449fd322c51c2b696397fc705279db0eebd41fb136227c5"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 1,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9krs900mxf7wx82hnf2rqrx",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w104-friction.json",
+        "sha256": "2d1347be982391dbd449fd322c51c2b696397fc705279db0eebd41fb136227c5"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-scope-drift-01m9krs900r4kna73212g1wcef",
+      "slug": "wave-scope-drift",
+      "kind": "scope_drift",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w104-friction.json",
+        "sha256": "2d1347be982391dbd449fd322c51c2b696397fc705279db0eebd41fb136227c5"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the observed scope drift."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9krs900mxf7wx82hnf2rqrx",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w104-friction.json",
+        "sha256": "2d1347be982391dbd449fd322c51c2b696397fc705279db0eebd41fb136227c5"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 104 shipped #788 (PR #790 at 7ada3fab) and #789 (PR #791 at 30941fbf) plus batched Archive PR #792 (34d38b19) in ~41m end-to-end with zero CI failures and zero Aikido threads. W104-A (#788) completed in ~9m, passed Claude Opus 5.5 R1 in 44s, and merged in 3m14s; W104-B (#789) completed in ~19m + 1m41s SKILL.md scope polish, passed live Linux npm run test:openspec (OpenSpec 2.4.0) in 42s via WSL2 Ubuntu, passed Claude Opus 5.5 R1 (1m10s) and R2 exact-head (38s), and merged in 3m12s. Archive PR #792 passed Opus 5.5 R1 (0 findings, 41s) and CI in 49s. Post-merge Verify skills (48955198877) and Publish skills (48955198823) settled green in 1m41s with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "1) W104-B's phase-brief.md included an over-broad <= 6,500-char SKILL.md hint (which applies to release-train-supervisor/SKILL.md, not openspec-delivery or openspec-next), causing the Driver to relocate 455 lines into references/; Opus 5.5 R1 caught the scope drift cleanly and a 1m41s surgical restoration + 38s R2 cut the diff from 141 KB to 71 KB (+29/-6 in skills/). 2) On Windows, tests/ci-supply-chain.test.mjs failed 5 initial shell tests because bash resolved to WSL's System32\\bash.exe instead of Git for Windows bash.exe, and scripts/test-shard.mjs rejected fixture helper tests/delivery-runtime-setup.mjs. 3) Pre-probing @fission-ai/openspec@2.4.0 in isolated WSL2 Ubuntu (~8s) before launching W104-B gave the Driver exact Linux SHA-256 hashes and CLI outputs up front, eliminating Windows Codex network-sandbox friction.",
+    "token_efficiency": "Fresh 0%-context Wave 104 Supervisor closed retired Wave 103 pane (term_d79aea93-a767-4444-9dd7-9cfa9529d52f) on boot, overlapped W104-A R1 review and PR #790 merge while W104-B executed, overlapped live WSL2 test:openspec (42s) with W104-B R1 review, and batched both archives into PR #792. No context compaction occurred.",
+    "unexpected_footguns": "1) Windows PATH resolves bash to System32\\bash.exe (WSL stub) ahead of Git for Windows Git\\usr\\bin\\bash.exe, failing 5 tests/ci-supply-chain.test.mjs tests unless Git Bash is prepended. 2) worktree-lifecycle.mjs retire --delete-branch requires --force-branch after squash merges. 3) Touching docs/openspec-operator-tutorial.md surfaced a preexisting /private/host/roles.json example under check-candidate export_host_paths (replaced with /absolute/path/to/roles.json).",
+    "headroom_pressure": "openspec/specs/openspec-integration/spec.md is now 31,252 B (< 32,000 B, 748 B headroom — fits Wave 105 script-cap-recalibration and #783 MUST->SHALL +50 B, keep future deltas concise); ci-supply-chain/spec.md is 22,351 B; scripts/spec-semantic-lint.mjs is 6,961 B; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (needs_pruning: false).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 104 execution, R1/R2 independent reviews, live Linux 2.4.0 verification, PR #790-#792 merges, batched archive, 4-profile sync, and 189/189 Pages parity verification.",
+    "plan_overhaul_actions": "1) Shipped #788 (PR #790 at 7ada3fab, Archive PR #792 at 34d38b19) and #789 (PR #791 at 30941fbf, Archive PR #792 at 34d38b19), verified both issues CLOSED, synced all 4 local profiles, and verified Verify skills (48955198877), Publish skills (48955198823), and 189/189 live Pages parity. 2) Pruned shipped depends_on links in briefs/next/, unblocking script-cap-recalibration-and-tab-cleanup-01m9mkp42mx634cgz6c4725xbc (priority 94, Wave 105-A) and leaving #783 (openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp) queued behind it. 3) Minted 100%-disjoint Wave 105-B loop-improvement brief spec-semantic-lint-w104-r1-and-win-bash-ci-fix-01m9mqtb737dj1jrg17f4bfae6 (priority 93) to fix Windows Git-Bash resolution in tests/ci-supply-chain.test.mjs and close both Wave 104-A R1 advisories in scripts/spec-semantic-lint.mjs, enabling a 2-Driver parallel Wave 105 with zero readiness warnings."
+  }
+}

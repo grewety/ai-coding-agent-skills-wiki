@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: upgrade-openspec-2-4-prerequisites
 change_id: upgrade-openspec-2-4-prerequisites-01m9mk8vm1rgmmx2xr2yj2t9vy
-github_issue: "#789"
-lane: now
-status: active
-stage: implementing
-worktree_head: a8531c25f59eb2926b44e4f103638366718adc4e
-next_action: Launch Wave 104-B Codex Driver in isolated worktree
+github_issue: 789
+lane: shipped
+status: shipped
+stage: pr-open
+prs: "791, 792"
+worktree_head: 36cdaef436b23060a088e9478ccc279e016f7515
+next_action: Waiting for PR #791 CI and Aikido checks to settle
 track: product
 priority: 96
 depends_on: none
 scope_paths: .github/workflows/ci.yml, skills/software-development/openspec-delivery, skills/software-development/openspec-next, skills/software-development/AGENTS.md, scripts/build-release-notes.mjs, docs/openspec-installation.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-operator-tutorial.md, docs/openspec-operator-runbook.md, docs/claude-installation.md, docs/configurable-backends.md, docs/getting-started.md, docs/worker-runtime.md, openspec/specs/openspec-integration, openspec/specs/ci-supply-chain, tests/openspec-cli-compatibility.mjs, tests/openspec-cli-lifecycle.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-runtime-setup.mjs, tests/agent-setup.test.mjs, tests/ci-supply-chain.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md
 scope_specs: openspec-integration, ci-supply-chain
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 30941fbf92e675bd2be8bf2988f93cb3b8c8c941
+receipt_sha256: none
+summary: "Adopted @fission-ai/openspec 2.4.0 with live Linux verification, fail-closed presets/dedicated-store governance, and update --dry-run --json asks support"
 ---
 
 # Change Brief: Upgrade OpenSpec Prerequisites to `2.4.0` (Presets, Dedicated Store Checkouts, Update Asks)

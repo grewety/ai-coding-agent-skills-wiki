@@ -10,7 +10,7 @@ status: ready
 stage: brief
 track: loop-improvement
 priority: 90
-depends_on: spec-semantic-lint-preamble-optins-and-w103-r1-polish-01m9mk2a50sep1dxx6axrebt9d, script-cap-recalibration-and-tab-cleanup-01m9mkp42mx634cgz6c4725xbc
+depends_on: script-cap-recalibration-and-tab-cleanup-01m9mkp42mx634cgz6c4725xbc
 scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/lossless-closeout-evidence/spec.md, openspec/specs/openspec-protected-finish/spec.md
 scope_specs: openspec-integration, lossless-closeout-evidence, openspec-protected-finish
 updated: 2026-12-12
