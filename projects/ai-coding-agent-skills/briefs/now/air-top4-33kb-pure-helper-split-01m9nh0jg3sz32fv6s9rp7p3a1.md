@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: air-top4-33kb-pure-helper-split
 change_id: air-top4-33kb-pure-helper-split-01m9nh0jg3sz32fv6s9rp7p3a1
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 track: loop-improvement

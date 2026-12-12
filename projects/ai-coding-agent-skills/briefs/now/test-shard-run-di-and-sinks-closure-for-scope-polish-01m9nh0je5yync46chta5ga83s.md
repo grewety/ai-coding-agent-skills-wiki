@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: test-shard-run-di-and-sinks-closure-for-scope-polish
 change_id: test-shard-run-di-and-sinks-closure-for-scope-polish-01m9nh0je5yync46chta5ga83s
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 track: loop-improvement
