@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-remaining-34kb-pure-helper-split
 change_id: openspec-delivery-remaining-34kb-pure-helper-split-01m9ndq1qea8kjfjhz7t96h2m4
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 848
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: 573d8dc912519144c6ac46116601c1a96ae436a2
+next_action: GPT-6.3-Astra Driver implementing W116-B (#848)
 track: loop-improvement
 priority: 95
 depends_on: none

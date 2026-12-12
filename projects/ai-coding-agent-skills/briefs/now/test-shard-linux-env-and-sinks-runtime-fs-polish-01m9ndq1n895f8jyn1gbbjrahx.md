@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-linux-env-and-sinks-runtime-fs-polish
 change_id: test-shard-linux-env-and-sinks-runtime-fs-polish-01m9ndq1n895f8jyn1gbbjrahx
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 847
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: 573d8dc912519144c6ac46116601c1a96ae436a2
+next_action: GPT-6.3-Astra Driver implementing W116-A (#847)
 track: loop-improvement
 priority: 96
 depends_on: none
