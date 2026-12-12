@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-win-sh-path-and-sinks-nested-destructuring
 change_id: test-shard-win-sh-path-and-sinks-nested-destructuring-01m9nc59nhcehqkt05dmdqptcb
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 842
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: 61cd579dc3b18ac460dab1cd4088a4aae588b2ae
+next_action: GPT-6.3-Astra Driver implementing W115-A (#842)
 track: loop-improvement
 priority: 96
 depends_on: none

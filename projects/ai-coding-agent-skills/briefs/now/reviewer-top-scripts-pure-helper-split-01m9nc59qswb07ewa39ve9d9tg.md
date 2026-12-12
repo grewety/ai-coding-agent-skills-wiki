@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: reviewer-top-scripts-pure-helper-split
 change_id: reviewer-top-scripts-pure-helper-split-01m9nc59qswb07ewa39ve9d9tg
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 843
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: 61cd579dc3b18ac460dab1cd4088a4aae588b2ae
+next_action: GPT-6.3-Astra Driver implementing W115-B (#843)
 track: loop-improvement
 priority: 95
 depends_on: none
