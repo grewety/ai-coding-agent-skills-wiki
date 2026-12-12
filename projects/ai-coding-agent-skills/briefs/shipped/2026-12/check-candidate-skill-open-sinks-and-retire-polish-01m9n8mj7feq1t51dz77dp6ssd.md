@@ -4,19 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-open-sinks-and-retire-polish
 change_id: check-candidate-skill-open-sinks-and-retire-polish-01m9n8mj7feq1t51dz77dp6ssd
-github_issue: "#832"
-lane: now
-status: in-progress
-stage: implementing
-prs: none
-worktree_head: 4a060542839a24b18da50224c2a7f1e8d06d2341
-next_action: Implementing W113-A (#832) in worktree via Codex GPT-6.3-Astra Driver
+github_issue: 832
+lane: shipped
+status: shipped
+stage: merged
+prs: "834, 836"
+worktree_head: 46adaf3ca4b8df2c51d03874278d95ee2a98fc8f
+next_action: PR #834 merged at 46adaf3c; awaiting W113-B (#833) merge for batched Wave 113 archive
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/worktree-lifecycle.mjs, tests/check-candidate.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 46adaf3c
+receipt_sha256: none
+summary: "Extended check-candidate lintScriptSinks to block added dynamic-path open/openSync/.writeFile calls in skills/** and closed both W112-A worktree-lifecycle retire advisories (#832, PR #834, Archive #836)"
 ---
 
 # Change Brief: Shift-Left Skill `open`/`writeFile` SAST Parity & Worktree Retire Error/Read-Only Polish

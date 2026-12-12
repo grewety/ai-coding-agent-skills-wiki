@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w113",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w113-verification.json",
+    "sha256": "73a22f83b3e8e22a1a92f50030e9e0fd8380412af889cd536faf05d0374f08d3"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w113-friction.json",
+      "sha256": "b7ff8336ff528cc4da1eb067ede9ac5aaf4acf7c3726c40de1edef297b744e86"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 113 shipped #832 (PR #834 at 46adaf3c) and #833 (PR #835 at e7f43931) plus batched Archive PR #836 (2034410e) in ~26m end-to-end (14:00Z-14:26Z) — 32% faster than Wave 112 (~38m) — with ZERO CI failures, ZERO Aikido PR threads, ZERO retry roundtrips, and ZERO human Decision Cards. Parallel GPT-6.3-Astra medium Drivers finished in 5m27s (W113-A #832) and ~8m0s (W113-B #833). Overlapping W113-A Opus 5.5 R1 (1m43s, approve) and PR #834 CI (2m57s) with W113-B execution allowed PR #834 to merge BEFORE W113-B review, so W113-B rebased onto 46adaf3c cleanly, dogfooded W113-A's new check-candidate lintScriptSinks check directly (0 failures), passed Opus 5.5 R1 in 55s (approve), and passed PR #835 CI + Aikido in 2m57s on first push. Batched Archive PR #836 passed Opus 5.5 closure review (30s, 0 findings) overlapped inside CI (50s), followed by 4-profile sync (9/9), Verify skills (48985169279), Publish skills (48985169308), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "Zero preventable roundtrips across Wave 113: pre-grepping all 14 exact 1.24.21 pins (including regex-escaped tests/release-notes.test.mjs), enforcing ZERO added FS sinks in W113-B's phase brief, and rebasing W113-B onto merged PR #834 before Opus 5.5 R1 eliminated both Aikido PR SAST threads and post-rebase re-review rounds. Captured W113-A Opus 5.5 R1's two remaining lexical SAST edge cases (bare/destructured writeFile + renamed destructured opens, and full call-argument span added-line checking) in Wave 114-A.",
+    "token_efficiency": "Fresh 0%-context Wave 113 Supervisor closed retired Wave 112 pane (term_3b3c5506) on boot, pre-grepped all 14 version pins before launch, rebased W113-B before Opus 5.5 R1 (single review pass per PR), overlapped Opus 5.5 closure review inside Archive PR #836 CI, and batched both archives into PR #836. Zero context compactions.",
+    "unexpected_footguns": "1) Global PATH still resolves openspec 2.2.0 while package checks expect 2.4.0 (Drivers found 2.4.0 in local npm cache; archive-change.mjs worked cleanly with skip_specs: true). 2) W113-A Opus 5.5 R1 identified two lexical edge cases in lintScriptSinks (bare/destructured writeFile + renamed opens, and checking added lines only through the first comma rather than the full call argument span) plus an overstating comment on Windows chmodSync in worktree-lifecycle.mjs — all three captured in Wave 114-A. 3) W113-A's hardened worktree-lifecycle.mjs dogfooded cleanly across all 3 Wave 113 worktree retirements on Windows with zero errors.",
+    "headroom_pressure": "All 3 top openspec-delivery scripts dropped from 37.2-39.1 KB to 29.4-32.9 KB (+0 files, staying 45/45, zero scripts in openspec-delivery > 35.9 KB). Tightest remaining scripts repo-wide are now scripts/check-candidate.mjs (39,481 B, #1 largest script) and top 5 wiki-delivery-sync scripts (36.9-37.6 KB: wiki-claims.mjs, lib.mjs, wiki-check.mjs, scaffold.mjs, wiki-overlap.mjs), targeted in parallel by Wave 114-A and Wave 114-B (+0 files, 38/45). All 22/22 specs remain well below cap (0 headroomAlerts), and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 113 claiming, parallel Driver execution, Opus 5.5 R1/closure reviews, PR #834-#836 merges, batched archive, issue closures (#832, #833), 4-profile sync, Verify/Publish skills, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #832 (PR #834 at 46adaf3c, Archive PR #836 at 2034410e) and #833 (PR #835 at e7f43931, Archive PR #836 at 2034410e), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (48985169279), Publish skills (48985169308), and 192/192 live Pages byte parity. 2) Minted Wave 114-A (`check-candidate-sink-module-split-and-full-span-sast-01m9nabn1fnth4cr6brszxmn5x`, priority 96, next/) to split SAST sink linting out of #1 largest script scripts/check-candidate.mjs (39.5 KB -> <30 KB) into scripts/check-candidate-sinks.mjs and close all 3 W113-A Opus 5.5 R1 advisories. 3) Minted 100%-disjoint Wave 114-B (`wiki-delivery-sync-top-scripts-pure-helper-split-01m9nabn3xebkh50hc3m7kp69a`, priority 95, next/, zero sharedCompanions with W114-A) to drop the top 5 wiki-delivery-sync scripts below 34 KB (+0 files, staying 38/45, zero added FS sinks, bumping 1.16.5 -> 1.16.6 / delivery-operations 1.23.6 -> 1.23.7). 4) Carried waves_remaining decremented 9 -> 8; rotating to fresh 0%-context Wave 114 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

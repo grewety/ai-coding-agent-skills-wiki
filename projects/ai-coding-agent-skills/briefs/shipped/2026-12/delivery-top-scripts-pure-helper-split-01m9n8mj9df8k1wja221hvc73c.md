@@ -4,19 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-top-scripts-pure-helper-split
 change_id: delivery-top-scripts-pure-helper-split-01m9n8mj9df8k1wja221hvc73c
-github_issue: "#833"
-lane: now
-status: in-progress
-stage: implementing
-prs: none
-worktree_head: 4a060542839a24b18da50224c2a7f1e8d06d2341
-next_action: Implementing W113-B (#833) in worktree via Codex GPT-6.3-Astra Driver
+github_issue: 833
+lane: shipped
+status: shipped
+stage: merged
+prs: "835, 836"
+worktree_head: e7f43931af04d51044dc5d0b095c21d1315ae8e4
+next_action: PR #835 merged at e7f43931; creating batched Wave 113 Archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/openspec-delivery.test.mjs, tests/change-guard.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: e7f43931
+receipt_sha256: none
+summary: "Extracted pure non-FS helpers from top 3 openspec-delivery scripts (39.1/37.3/37.2 KB -> 32.4/29.4/32.9 KB, +0 files at 45/45, 0 added FS sinks) and bumped openspec-delivery/openspec-development to 1.24.22 (#833, PR #835, Archive #836)"
 ---
 
 # Change Brief: Split Top 3 OpenSpec Delivery Scripts (`+0` Files) Below 34 KB
