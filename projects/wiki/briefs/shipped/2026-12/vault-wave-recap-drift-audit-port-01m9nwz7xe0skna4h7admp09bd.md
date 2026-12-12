@@ -5,8 +5,8 @@ project: wiki
 slug: vault-wave-recap-drift-audit-port
 change_id: vault-wave-recap-drift-audit-port-01m9nwz7xe0skna4h7admp09bd
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W-wiki-A porting drift audit into scripts/wiki-wave-recap.mjs
 priority: 90
@@ -14,6 +14,10 @@ depends_on: none
 scope_paths: scripts/wiki-wave-recap.mjs, scripts/wiki.mjs, scripts/wiki.test.mjs, runbooks/supervisor-dispatch.md
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 828eac2
+receipt_sha256: none
+summary: "Ported the wave-closeout spec-vs-code drift audit (wiki-delivery-sync 1.17.0, PR #875) into the vault's forked wave-recap runtime; session rotation untouched"
 ---
 
 # Change Brief: Port wave-closeout drift audit into the vault wave-recap runtime
