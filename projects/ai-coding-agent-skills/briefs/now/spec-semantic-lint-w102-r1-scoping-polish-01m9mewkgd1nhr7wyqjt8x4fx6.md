@@ -7,10 +7,10 @@ change_id: spec-semantic-lint-w102-r1-scoping-polish-01m9mewkgd1nhr7wyqjt8x4fx6
 github_issue: 784
 lane: now
 status: active
-stage: pr
+stage: merged
 prs: "#785"
-next_action: Watching PR #785 CI checks and Aikido settlement before squash merge
-worktree_head: ada96389972ea07643985b42650d0dc7dc9d2171
+next_action: Merged PR #785 at 75ed2aaa; waiting for W103-A (#782) before batched OpenSpec archive
+worktree_head: 75ed2aaa146722235a0acb9b5be4ee64b1406179
 track: loop-improvement
 priority: 85
 depends_on: none
