@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-only-and-keyword-guards
 change_id: spec-semantic-lint-only-and-keyword-guards-01m9m42xm8e3gxg30sa3dnyy4w
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/769
+lane: now
+status: active
+stage: implementing
+worktree_head: e0d7bcb6d356a80c69504b05d785840d0c4a6675
+next_action: Running Wave 101-A Codex Driver in isolated worktree
 track: loop-improvement
 priority: 95
 depends_on: none

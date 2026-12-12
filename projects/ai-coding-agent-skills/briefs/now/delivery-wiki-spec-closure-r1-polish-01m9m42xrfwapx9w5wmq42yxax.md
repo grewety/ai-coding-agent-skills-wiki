@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-spec-closure-r1-polish
 change_id: delivery-wiki-spec-closure-r1-polish-01m9m42xrfwapx9w5wmq42yxax
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/771
+lane: now
+status: active
+stage: implementing
+worktree_head: e0d7bcb6d356a80c69504b05d785840d0c4a6675
+next_action: Running Wave 101-C Codex Driver in isolated worktree
 track: loop-improvement
 priority: 75
 depends_on: none

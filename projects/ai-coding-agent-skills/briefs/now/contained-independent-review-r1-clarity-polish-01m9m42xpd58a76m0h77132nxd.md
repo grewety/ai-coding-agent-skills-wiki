@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: contained-independent-review-r1-clarity-polish
 change_id: contained-independent-review-r1-clarity-polish-01m9m42xpd58a76m0h77132nxd
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/770
+lane: now
+status: active
+stage: implementing
+worktree_head: e0d7bcb6d356a80c69504b05d785840d0c4a6675
+next_action: Running Wave 101-B Codex Driver in isolated worktree
 track: loop-improvement
 priority: 85
 depends_on: none
