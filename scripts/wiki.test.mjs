@@ -1505,18 +1505,36 @@ test("wave-recap scopes drift to shipped specs and binds requests to committed f
   assert.equal(Object.hasOwn(recap(), "drift"), false);
 });
 
+test("wave-recap accepts ordinary prose and the host account name in drift summaries", (t) => {
+  const { root, recap } = driftFixture(t);
+  const { requests } = recap().drift;
+  const results = requests.map(({ request_id }) => ({ request_id, findings: [] }));
+  const summaries = ["A / B", "~5 items", "returns /api/x", "see docs/delivery-operations.md",
+    "A \\ B", "uses ~ for approximation", "node admin dev"];
+  try {
+    summaries.push("Expected " + userInfo().username + " to work");
+  } catch (error) {
+    if (error.code !== "ERR_SYSTEM_ERROR") throw error;
+  }
+  results[0].findings = summaries.map((summary, i) => ({ key: "case-" + i, type: "contradiction",
+    confirmed: true, summary, citations: [requests[0].spec + ":1", "src.mjs:1"] }));
+  writeFileSync(path.join(root, "results.json"), JSON.stringify(results));
+  assert.deepEqual(recap("--findings", "results.json").drift.findings.map((item) => item.summary), summaries);
+});
+
 test("wave-recap rejects private drift summaries before writing any output", (t) => {
   const { root, briefs, recap } = driftFixture(t);
   const { requests } = recap().drift;
   const results = requests.map(({ request_id }) => ({ request_id, findings: [] }));
-  for (const value of ["C:\\work", "D:/work", "\\\\server\\share", "/opt/work",
+  for (const value of ["C:\\work", "D:/work", "\\\\server", "/root/",
     ["", "Users", "fixture"].join("/"), ["", "home", "fixture"].join("/"),
-    "~/work", "~fixture/work", "username=fixture", userInfo().username]) {
+    "~/work", "~\\work", "$HOME", "${HOME}", "$env:USERPROFILE", "%USERPROFILE%",
+    "%HOMEPATH%", "$USER", "%USERNAME%", "username=fixture"]) {
     results[0].findings = [{ key: "disabled", type: "contradiction", confirmed: false,
       summary: "Observed " + value, citations: [requests[0].spec + ":1", "src.mjs:1"] }];
     writeFileSync(path.join(root, "results.json"), JSON.stringify(results));
     assert.throws(() => recap("--findings", "results.json", "--write-recap", "--write-briefs"),
-      /Invalid drift summary/);
+      /Unsafe drift summary\. Remove private paths, usernames and sensitive data\./);
     assert.equal(existsSync(path.join(root, "logs/wave-recaps/demo/audit.json")), false);
     assert.deepEqual(readdirSync(path.join(briefs, "later")), []);
   }

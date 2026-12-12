@@ -1,5 +1,4 @@
 import { constants, closeSync, fstatSync, openSync, readSync } from "node:fs";
-import { userInfo } from "node:os";
 import path from "node:path";
 import { assertFileSnapshot, atomicWrite, briefIdClaims, fileSnapshot, generateChangeId, git, lanes,
   markdownOutsideCode, matchesBriefIdentity, parseFrontmatter, projectNames, projectRepository, readText,
@@ -178,11 +177,13 @@ function driftRequest(snapshot, capability, waveDigest, allSpecs) {
 }
 
 function checkDriftSummary(summary) {
-  const localPath = /\b[a-z]:[\\/]|\\\\|(?<![\w.-])[\\/~]|(?:\$HOME\b|%USERPROFILE%|\$env:USERPROFILE\b)/i;
-  const username = userInfo().username.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  if (localPath.test(summary) || /\buser[ _-]?name\s*[:=]/i.test(summary) ||
-      new RegExp("(?<![\\w-])" + username + "(?![\\w-])", "i").test(summary)) {
-    throw new Error("Invalid drift summary: remove absolute paths, home directories and usernames");
+  const windowsPath = /[A-Za-z]:[\\/]|\\\\[^\\/\s]+/;
+  const homePath = /(?<![\w.-])\/(?:(?:Users|home)\/[^/\s]+|root\/)|~[\\/]/;
+  const homeVariable = /\$(?:HOME\b|\{HOME\}|env:USERPROFILE\b|USER\b)|%(?:USERPROFILE|HOMEPATH|USERNAME)%/i;
+  const account = /@[\w.-]+|\b(?:user(?:name)?|login|account)\s*[:=]|\busername\s+\S/i;
+  if (windowsPath.test(summary) || homePath.test(summary) ||
+      homeVariable.test(summary) || account.test(summary)) {
+    throw new Error("Unsafe drift summary. Remove private paths, usernames and sensitive data.");
   }
 }
 
