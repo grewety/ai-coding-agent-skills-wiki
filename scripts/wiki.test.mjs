@@ -1510,6 +1510,7 @@ test("wave-recap accepts ordinary prose and the host account name in drift summa
   const { requests } = recap().drift;
   const results = requests.map(({ request_id }) => ({ request_id, findings: [] }));
   const summaries = ["A / B", "~5 items", "returns /api/x", "see docs/delivery-operations.md",
+    "see https://example.com/spec", "bump @types/node", "the username field is ignored", "account: missing",
     "A \\ B", "uses ~ for approximation", "node admin dev"];
   try {
     summaries.push("Expected " + userInfo().username + " to work");
@@ -1526,15 +1527,17 @@ test("wave-recap rejects private drift summaries before writing any output", (t)
   const { root, briefs, recap } = driftFixture(t);
   const { requests } = recap().drift;
   const results = requests.map(({ request_id }) => ({ request_id, findings: [] }));
-  for (const value of ["C:\\work", "D:/work", "\\\\server", "/root/",
-    ["", "Users", "fixture"].join("/"), ["", "home", "fixture"].join("/"),
-    "~/work", "~\\work", "$HOME", "${HOME}", "$env:USERPROFILE", "%USERPROFILE%",
-    "%HOMEPATH%", "$USER", "%USERNAME%", "username=fixture"]) {
+  for (const summary of [
+    ["C:", "Users", "x", "repo"].join("\\"), "d:/work", "\\\\server\\share",
+    ["", "Users", "alice", "x"].join("/"), ["", "home", "bob", "x"].join("/"),
+    "/root/.ssh", "~/notes", "~\\notes", "$HOME/x", "${HOME}", "$env:USERPROFILE",
+    "%USERPROFILE%", "%HOMEPATH%", "$USER", "%USERNAME%", "username: alice", "user_name=alice",
+  ]) {
     results[0].findings = [{ key: "disabled", type: "contradiction", confirmed: false,
-      summary: "Observed " + value, citations: [requests[0].spec + ":1", "src.mjs:1"] }];
+      summary, citations: [requests[0].spec + ":1", "src.mjs:1"] }];
     writeFileSync(path.join(root, "results.json"), JSON.stringify(results));
     assert.throws(() => recap("--findings", "results.json", "--write-recap", "--write-briefs"),
-      /Unsafe drift summary\. Remove private paths, usernames and sensitive data\./);
+      /Unsafe drift summary\. Remove private paths, usernames and sensitive data\./, summary);
     assert.equal(existsSync(path.join(root, "logs/wave-recaps/demo/audit.json")), false);
     assert.deepEqual(readdirSync(path.join(briefs, "later")), []);
   }
