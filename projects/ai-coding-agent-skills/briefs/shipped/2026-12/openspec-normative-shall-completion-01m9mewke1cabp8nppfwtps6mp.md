@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: openspec-normative-shall-completion
 change_id: openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp
 github_issue: 783
-lane: now
-status: in-progress
-stage: implementing
+lane: shipped
+status: shipped
+stage: merged
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/lossless-closeout-evidence/spec.md, openspec/specs/openspec-protected-finish/spec.md
 scope_specs: openspec-integration, lossless-closeout-evidence, openspec-protected-finish
-worktree_head: 2fcd79c4
-next_action: Driver W106-A authoring OpenSpec deltas and running local verification
+worktree_head: 9139dade
+prs: "799, 801"
+summary: Complete SHALL Normative Standardization Across Last 3 Specs (22/22 Zero MUST)
+next_action: Shipped in Wave 106
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 9139dade
+receipt_sha256: none
 ---
 
 # Change Brief: Complete `SHALL` Normative Standardization Across Last 3 Specs (22/22 Zero `MUST`)

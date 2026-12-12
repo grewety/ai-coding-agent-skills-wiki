@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w106",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w106-verification.json",
+    "sha256": "365332332ccdc19a5906d0822cf0053c80e4acabccfffa285b894ce28c4f39dd"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w106-friction.json",
+      "sha256": "71f37157fd8cf3ddeb325b65b63982ba6fffca4d808f1e5df1eafd0d54393e62"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 106 shipped #783 (PR #799 at 9139dade) and #798 (PR #800 at b9f4b77f) plus batched Archive PR #801 (6d8ba1b6) in ~22m end-to-end (down from ~31m in Wave 105) with zero CI failures, zero Aikido threads, zero rebase-R2 overhead, and zero human Decision Cards. W106-A (#783) finished in 3m42s, passed Claude Opus 5.5 R1 in 33s (0 findings), and merged PR #799 in 45s. Sequencing PR #800 push AFTER PR #799 merged eliminated both the stale-base CI run and the duplicate post-rebase R2 review from Wave 105: W106-B (#798) finished in 6m09s, rebased cleanly onto 9139dade in <1s, passed Claude Opus 5.5 R1 in 1m11s (approve, 0 critical/high/medium), and merged PR #800 in ~3m40s. Archive PR #801 passed Opus 5.5 R1 in 42s and CI in ~50s; post-merge Verify skills (48960729235) and Publish skills (48960729230) passed with 189/189 live GitHub Pages parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "Zero review or CI roundtrips occurred across all 3 PRs (#799, #800, #801). Pre-computing the exact 46 switch-normative requirement headings for W106-A and the exact AGENTS.md cap lines for W106-B before writing phase-brief.md enabled single-pass execution. Deferring W106-B's R1 review and PR push until PR #799 merged saved ~11m compared to Wave 105 (avoiding both a stale-base CI run and a forced full R2 review).",
+    "token_efficiency": "Fresh 0%-context Wave 106 Supervisor closed retired Wave 105 pane (term_7591ce4e-1c4f-475b-8c37-b863daa57f8a) on boot, pre-computed exact spec MUST counts and AGENTS.md cap lines once, ran both Drivers in parallel via Orca tui-idle fast wakeups, overlapped PR #799 docs-only CI with W106-B's final minute, and batched both archives into PR #801. Zero context compactions and small transcript footprint.",
+    "unexpected_footguns": "1) An inline Node verification one-liner on openspec/specs/ tripped on the .gitkeep file because it didn't filter for directories (trivial 1-line fix in ad-hoc check). 2) verify-pages-parity.mjs takes positional ABSOLUTE_DIRECTORY BASE_URL arguments rather than --dist/--out flags; checking --help first avoids a 1-second syntax retry. 3) Claude Opus 5.5 R1 on W106-B flagged 3 low-severity future-proofing gaps (setext === headings in spec-semantic-lint.mjs, broad warn-at-N / unformatted legacy cap regexes and single-package pinning in check-candidate-contracts.mjs) — folded directly into Wave 107.",
+    "headroom_pressure": "All 22/22 repository OpenSpec specs are now at 0 standalone MUST tokens with 0 leaked preamble comments (openspec-integration archived at 31,321 B, 679 B headroom below 32,000 B). Three specs remain tight against 32,000 B: native-test-scheduling (31,999 B, 1 B headroom), delivery-wiki (31,997 B, 3 B headroom), and contained-independent-review (31,865 B, 135 B headroom); wiki-delivery-sync remains at 38/38 packaged files. Both Wave 107 briefs eliminate all four pinch points in one parallel wave. runbooks/pitfalls.md remains minimal at 7/15 [external] rules (needs_pruning: false).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 106 execution, R1 reviews, PR #799-#801 merges, batched archive, 4-profile local sync, and 189/189 live GitHub Pages parity verification.",
+    "plan_overhaul_actions": "1) Shipped #783 (PR #799 at 9139dade, Archive PR #801 at 6d8ba1b6 — 22/22 specs now 0 standalone MUST) and #798 (PR #800 at b9f4b77f, Archive PR #801 at 6d8ba1b6), verified both issues CLOSED, synced all 4 local profiles (9/9 packages), and verified Verify skills (48960729235), Publish skills (48960729230), and 189/189 live Pages parity. 2) Promoted delivery-wiki-spec-and-package-headroom-01m9msv0sm9g7xpm5a39y3trbz (priority 95, Wave 107-A) from later/ to next/, expanding scope_paths to include scripts/check-candidate-contracts.mjs and tests/check-candidate.test.mjs so it raises wiki-delivery-sync's limit 38->42 and closes W106-B R1's check-candidate-contracts.mjs advisories in one change. 3) Minted 100%-disjoint Wave 107-B brief spec-semantic-lint-setext-and-spec-headroom-01m9mv9yn40fhfm96ynfaqbg0k (priority 94, next/) to relieve native-test-scheduling (31,999 B -> <30,000 B) and contained-independent-review (31,865 B -> <30,000 B) and close W106-B R1's CommonMark setext === underline preamble gap."
+  }
+}
