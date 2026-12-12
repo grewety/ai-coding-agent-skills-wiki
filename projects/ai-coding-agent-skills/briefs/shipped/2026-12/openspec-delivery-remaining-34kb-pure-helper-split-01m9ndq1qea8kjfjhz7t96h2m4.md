@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-remaining-34kb-pure-helper-split
 change_id: openspec-delivery-remaining-34kb-pure-helper-split-01m9ndq1qea8kjfjhz7t96h2m4
 github_issue: 848
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: 573d8dc912519144c6ac46116601c1a96ae436a2
-next_action: GPT-6.3-Astra Driver implementing W116-B (#848)
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "850, 851"
+worktree_head: a95061f02bfa91a5648acd258165c17e2f7af740
+next_action: Merged at a95061f0; creating batched archive PR
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/openspec-delivery.test.mjs, tests/evidence-retention.test.mjs, tests/change-guard.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-status.test.mjs, tests/protected-finish.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: a95061f02bfa91a5648acd258165c17e2f7af740
+receipt_sha256: none
+summary: "Extracted pure helpers from all 6 remaining >34 KB openspec-delivery scripts below 33.2 KB (+0 files at 45/45, zero added FS sinks) and synced 1.24.23 (#848, PR #850, Archive #851)"
 ---
 
 # Change Brief: Split Remaining 6 OpenSpec-Delivery `>34 KB` Scripts (`+0` Files) Below 33.5 KB

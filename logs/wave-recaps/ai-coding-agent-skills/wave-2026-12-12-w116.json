@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w116",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w116-verification.json",
+    "sha256": "967e4ad734e214af73e775df0cd9a0e43d2e51569ed5d37c1ac980d073042e9f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w116-friction.json",
+      "sha256": "887a5d94de39e3334682532935d904c395086c057f8f17bdb304427809027f00"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 116 shipped #847 (PR #849 at 55b43ea5) and #848 (PR #850 at a95061f0) plus batched Archive PR #851 (0ed24761) in ~24m end-to-end (15:29Z-15:53Z) with ZERO CI failures, ZERO Aikido PR threads, ZERO retry roundtrips, and ZERO human Decision Cards. Parallel GPT-6.3-Astra medium Drivers via piped-stdin codex exec finished in 3m26s (W116-A #847, 37k tokens) and 10m47s (W116-B #848, 93k tokens). Overlapping W116-A Opus 5.5 R1 (1m10s, approve) and PR #849 CI (2m36s) with W116-B execution let PR #849 merge at 55b43ea5 before W116-B finished, so W116-B rebased cleanly onto 55b43ea5, dogfooded W116-A's new check-candidate-sinks.mjs (0 failures), passed Opus 5.5 R1 (1m07s, approve), and cleared PR #850 CI + Aikido in 2m52s on first push. Batched Archive PR #851 passed Opus 5.5 closure review (24s, 0 findings) overlapped inside CI (43s), followed by 4-profile sync (9/9), Verify skills (48993901827), Publish skills (48993901833, 1m39s), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "Zero PR or review roundtrips across Wave 116: pre-grepping all 13 literal + regex-escaped 1.24.22 version pins and listing the 13 shared mirrored modules up front let W116-B pass all 13 targeted suites and Aikido on first push; piping phase-brief.md directly into codex exec - avoided Windows stdin EOF stalls and eliminated out-of-worktree brief reads. Caught one minor startup friction on initial codex exec launch without stdin pipe (killed and relaunched within 15s using piped stdin '-').",
+    "token_efficiency": "Fresh 0%-context Wave 116 Supervisor closed retired Wave 115 pane (term_21f8d06e) on boot, pre-grepped all 13 version pins and exact script byte sizes before dispatch, ran W116-A in 37k tokens and W116-B in 93k tokens, overlapped W116-A Opus 5.5 R1 + PR #849 CI inside W116-B execution, overlapped Opus 5.5 closure review inside Archive PR #851 CI, and batched both archives into PR #851. Zero context compactions.",
+    "unexpected_footguns": "1) Background codex exec with a positional prompt waits on open pipe stdin ('Reading additional input from stdin...') unless stdin is piped and closed via '$prompt | codex exec ... -'. 2) W116-A Opus 5.5 R1 noted 3 minor low advisories: tests/test-shard.test.mjs:891 used a brittle runTestFiles.toString() regex on non-Linux hosts; scripts/test-shard.mjs:523 referencesHelper skipped template-literal dynamic imports; and scripts/check-candidate-sinks.mjs:85 added runtime fs namespaces to a file-wide set without block scoping — all 3 targeted in Wave 117-A. 3) W116-B Opus 5.5 R1 noted reordering existing node:fs/node:child_process imports in finish-readiness.mjs showed sink names on added lines in raw git diff (Wave 117-B explicitly forbids reordering unrelated fs/child_process imports) and tests/openspec-delivery.test.mjs grew to 34.8 KB.",
+    "headroom_pressure": "All 6 openspec-delivery >34 KB scripts dropped cleanly below 33.2 KB (32.3-33.2 KB, +0 files staying 45/45, zero added FS sink calls). Only 4 scripts in the ENTIRE repository remain above 34 KB, all in delivery-operations: wiki.mjs (35,896 B), wave-train.mjs (35,321 B), herdr-windows-run.mjs (34,865 B), and wiki-env-probe.mjs (34,027 B) — all 4 targeted by Wave 117-B (+0 files, zero added FS sinks), after which ZERO scripts repo-wide will exceed 34 KB. All 22/22 specs remain well below cap (0 headroomAlerts) and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 116 claiming, parallel Driver execution, Opus 5.5 R1/closure reviews, PR #849-#851 merges, batched archive, issue closures (#847, #848), 4-profile sync, Verify/Publish skills, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #847 (PR #849 at 55b43ea5, Archive PR #851 at 0ed24761) and #848 (PR #850 at a95061f0, Archive PR #851 at 0ed24761), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (48993901827), Publish skills (48993901833), and 192/192 live Pages byte parity. 2) Minted Wave 117-A (`test-shard-di-linux-env-and-scoped-sinks-polish-01m9nfc0spxwwrs8hp3c1hgtt0`, priority 96, next/) to close all 3 Wave 116-A Opus 5.5 R1 advisories cleanly with zero file overlap. 3) Minted 100%-disjoint Wave 117-B (`delivery-operations-remaining-34kb-pure-helper-split-01m9nfc0vqfw1x5kmfxbwbd77t`, priority 95, next/, zero sharedCompanions with W117-A) to drop the final 4 >34 KB scripts in the repository below 33.5 KB (+0 files, zero added FS sinks, bumping wiki-delivery-sync 1.16.7 / release-train-supervisor 1.14.4 / delivery-operations 1.23.8). 4) Carried waves_remaining decremented 6 -> 5; rotating to fresh 0%-context Wave 117 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

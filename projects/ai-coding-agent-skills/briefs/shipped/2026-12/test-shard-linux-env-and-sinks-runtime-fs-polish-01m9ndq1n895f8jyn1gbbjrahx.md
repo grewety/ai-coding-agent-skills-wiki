@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-linux-env-and-sinks-runtime-fs-polish
 change_id: test-shard-linux-env-and-sinks-runtime-fs-polish-01m9ndq1n895f8jyn1gbbjrahx
 github_issue: 847
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: 573d8dc912519144c6ac46116601c1a96ae436a2
-next_action: GPT-6.3-Astra Driver implementing W116-A (#847)
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "849, 851"
+worktree_head: 55b43ea516774f80ed6fcd40d441771e4be4655d
+next_action: Merged at 55b43ea5; awaiting W116-B for batched archive
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/check-candidate-sinks.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 55b43ea516774f80ed6fcd40d441771e4be4655d
+receipt_sha256: none
+summary: "Threaded childEnvironment into Linux parallel shards, broadened suiteHint (re-exports/dynamic imports + typo guard), and tracked runtime fs namespaces + scoped nested destructuring in check-candidate-sinks (#847, PR #849, Archive #851)"
 ---
 
 # Change Brief: Linux Shard Env Parity, Scoped Nested SAST Destructuring & Suite-Hint Polish
