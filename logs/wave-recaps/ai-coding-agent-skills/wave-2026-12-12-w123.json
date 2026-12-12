@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w123",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w123-verification.json",
+    "sha256": "bfaceb261e43ff361169e24a923b6e118dfcce6b85f05595bc6c3a5284f52e64"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w123-friction.json",
+      "sha256": "6f003c4dbe0ef9eb03271b42e18ab712950e308ca450629fe351054a54bf9afa"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 123 shipped three review follow-ups in parallel: product #880 (PR #882 at 9e3d6914), product #881 (PR #883 at 2b83835a), the wiki vault follow-up (bcdbdde), and the batch archive PR #884 (4d3a30aa). Drivers finished first passes in about 3 to 12 minutes. Fix-before-publication added one fix turn for A, two for W and three for B (the third followed B's own R1, which ran after the rebase). The critical path was B: fix turns, the rebase onto #882, R1, the fix, R2, then sequential PR CI and archive CI (about 4 to 5 minutes each).",
+    "preventable_roundtrips": "The two vault fix turns came from an under-specified hygiene rule in the phase brief. It said fail-closed rejection of paths and usernames without pinning the exact patterns, so each runtime invented its own over-broad checks. Pinning one exact rule shared by both runtimes in fix turn 2 ended the churn. Lesson: when two runtimes must implement the same validation, the phase brief pins the exact patterns and a table of accepted and rejected cases up front.",
+    "token_efficiency": "All 9 independent reviews this wave had 0 permission denials after the Wave 122 allowlist and one-command-per-call fix, against 3 of 5 with denials before. Review cost was about $5.5 across 9 Opus runs. The Supervisor continues in place after the earlier compaction. Rotation stays refused by the harness, and the new rule (continue only while context < 65% and with no compaction, otherwise halt) now applies: this session has compacted, so the train halts after this wave instead of claiming Wave 124.",
+    "unexpected_footguns": "1) The B rebase hit union conflicts in four version-literal files (CHANGELOG, README and two docs), because both changes bumped adjacent version lines. A scripted union resolved them, and range-diff showed only the companion union. 2) The phase-brief hygiene wording (fail-closed on usernames) led one Driver to match the host userInfo() name, which made the result depend on the machine. The fix was to pin a deterministic rule.",
+    "headroom_pressure": "None. check-candidate reported ok with 0 failures, 0 warnings and empty headroomAlerts at every gate. SAST counts matched main: 7=7 for A, 14=14 for B.",
+    "unnecessary_interruptions": "None. There were no operator Decision Cards during execution, and all fix turns and the rebase union were zero-drift defaults under the new fix-before-publication rule.",
+    "plan_overhaul_actions": "Policy updates (e6f1168): the AGENTS.md rule to fix Low findings before publication with runbook section 2.7, pre-approved companion blocks, reviewer hygiene, waiting for check-run registration, the drift-audit step moved into section 8 step 1, session-rotation.mjs as the rotation writer, and the refused-launch fallback. No new briefs: every finding this wave was fixed in-branch, and next/ is empty. Pitfalls stay at 7 of 15, all [external]."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "0278cae2ac48ac8bd7e7ed9f0ee8be14f49ad747c7d55d6b74bf28dfafba106e",
+        "capability": "contained-independent-review",
+        "head": "4d3a30aafc53d0d5cc2488b4b6a179ca4de7633a",
+        "spec": "openspec/specs/contained-independent-review/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "6d933d7e1a460baeca699fa1b43a60e1407ed5a595b83b09db48e38544c3259d",
+        "capability": "delivery-preflight-automation",
+        "head": "4d3a30aafc53d0d5cc2488b4b6a179ca4de7633a",
+        "spec": "openspec/specs/delivery-preflight-automation/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "4f6f7506cfaa18c6e01d3c51f94edcf39e8d732d853086f46252f0e9c708fd5d",
+        "capability": "delivery-wiki",
+        "head": "4d3a30aafc53d0d5cc2488b4b6a179ca4de7633a",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w123-drift-findings.json",
+      "sha256": "9be708c39c2524fdfbf551f4cfe9d1fae86730c3c1af424e821ff19b7452b8f5"
+    }
+  }
+}
