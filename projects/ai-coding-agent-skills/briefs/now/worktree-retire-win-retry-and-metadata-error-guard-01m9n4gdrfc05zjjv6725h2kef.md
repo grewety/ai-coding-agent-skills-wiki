@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: worktree-retire-win-retry-and-metadata-error-guard
 change_id: worktree-retire-win-retry-and-metadata-error-guard-01m9n4gdrfc05zjjv6725h2kef
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 827
+lane: now
+status: active
+stage: implementing
+next_action: Driver W112-A implementing Windows worktree retire retry & non-Error metadata guard
+worktree_head: 743f54fa
 track: loop-improvement
 priority: 95
 depends_on: none

@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: reviewer-remaining-monoliths-split-and-w111-polish
 change_id: reviewer-remaining-monoliths-split-and-w111-polish-01m9n4gdt844jsy79ra7bge1nx
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 828
+lane: now
+status: active
+stage: implementing
+next_action: Driver W112-B splitting remaining 4 reviewer monoliths (+0 files) & closing W111-B R2 advisories
+worktree_head: 743f54fa
 track: loop-improvement
 priority: 94
 depends_on: none
