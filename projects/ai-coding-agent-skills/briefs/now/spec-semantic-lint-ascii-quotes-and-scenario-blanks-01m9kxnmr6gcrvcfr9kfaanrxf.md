@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-ascii-quotes-and-scenario-blanks
 change_id: spec-semantic-lint-ascii-quotes-and-scenario-blanks-01m9kxnmr6gcrvcfr9kfaanrxf
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 757
+lane: now
+status: active
+stage: implementing
+worktree_head: 8f56ad1f7fbc196b3f0f5573c1b8b696acaaa1d2
+next_action: Running Wave 99-C Codex Driver (ASCII quotes + preserved scenario blank lines in spec-semantic-lint)
 track: loop-improvement
 priority: 75
 depends_on: none

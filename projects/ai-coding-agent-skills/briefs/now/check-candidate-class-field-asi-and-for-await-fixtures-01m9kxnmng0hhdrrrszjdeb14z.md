@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-class-field-asi-and-for-await-fixtures
 change_id: check-candidate-class-field-asi-and-for-await-fixtures-01m9kxnmng0hhdrrrszjdeb14z
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 756
+lane: now
+status: active
+stage: implementing
+worktree_head: 8f56ad1f7fbc196b3f0f5573c1b8b696acaaa1d2
+next_action: Running Wave 99-B Codex Driver (class-field ASI boundary + for-await/.of fixtures)
 track: loop-improvement
 priority: 85
 depends_on: none

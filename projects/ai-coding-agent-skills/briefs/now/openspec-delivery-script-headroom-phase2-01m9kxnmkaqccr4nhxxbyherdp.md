@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-script-headroom-phase2
 change_id: openspec-delivery-script-headroom-phase2-01m9kxnmkaqccr4nhxxbyherdp
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 755
+lane: now
+status: active
+stage: implementing
+worktree_head: 8f56ad1f7fbc196b3f0f5573c1b8b696acaaa1d2
+next_action: Running Wave 99-A Codex Driver (openspec-delivery script headroom < 40,000 B + 1.24.17 sync)
 track: loop-improvement
 priority: 95
 depends_on: none
