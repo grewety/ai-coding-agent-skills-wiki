@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w121",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w121-verification.json",
+    "sha256": "86304beec6973409e1bd25e9ba846ca8ab24aed5bd98840d1a7e6b1d420368e1"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w121-friction.json",
+      "sha256": "a0b877b2e33f989e05f569e7b35fdf157e65941ec3f3ffac9e450228360802c4"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 1
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-governance-observation-01m9krs900ghq2wr3t3stkwgnw",
+      "slug": "wave-governance-observation",
+      "kind": "governance_observation",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w121-friction.json",
+        "sha256": "a0b877b2e33f989e05f569e7b35fdf157e65941ec3f3ffac9e450228360802c4"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the prospective governance change."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 121 shipped #873 (PR #874 at 27c32bf9) and #872 (PR #875 at cba01f7f) plus batched Archive PR #876 (4df02cfb) in ~38m end-to-end (18:17Z claim to 18:55Z archive merge) with zero CI failures, zero Aikido threads and zero review retries. Parallel GPT-6.3-Astra medium Drivers: W121-B finished in ~6m, W121-A in ~12m (larger: 31 files, CLI parser + recap ingestion + docs). Opus 5.5 R1 reviews approved both first round (B $0.61, A $1.16; 0 critical/high/medium). PR #874 CI ~4m. A rebased onto 27c32bf9 with one CHANGELOG union conflict (range-diff verified CHANGELOG-only delta), CI ~4m. Archive closure review (Opus 5.5, $0.42, 0 findings, 11/11 R100 moves) overlapped inside archive CI. Critical path was Driver A plus sequential PR CI; no stage needs sharding.",
+    "preventable_roundtrips": "1) Driver A paused twice in the first 2 minutes to ask for allowlist extensions (wiki.mjs/wiki-help.mjs CLI parser and version-pinned tests; then scaffold.mjs/docs/documentation.test version literals). runbooks/supervisor-dispatch.md §2.5 already requires grepping tests/ for literal version/inventory assertions before dispatch and the skill ships scripts/companion-preflight.mjs; the Supervisor skipped that step. Process miss, not a tooling gap: run companion-preflight before writing skill-touching phase briefs. 2) No CI or review roundtrips.",
+    "token_efficiency": "Single Supervisor session, no compaction. Review prompts were compact (14-18 KB) versus 50 KB in Wave 120 because the diff is read by the reviewer from the pinned worktree instead of being inlined. One wasted monitor cycle: the ad-hoc pane-wait script mis-parsed Orca terminal read JSON (result.terminal.tail) and woke immediately; fixed in-session. The A review reported its Bash tool denied (no git), while the closure review ran git fine: the run-claude-review allowlist pattern is fragile for compound commands; coverage was still adequate (Read/Grep over the pinned worktree).",
+    "unexpected_footguns": "1) The wiki vault runs a legacy runtime baseline (wiki upgrade --dry-run reports baseline status legacy, skill_version 1.8.1) while wiki-delivery-sync is now 1.17.0, so the drift-audit step shipped in #875 is not reachable from this vault's scripts/wiki.mjs wave-recap until the vault is upgraded; the upgrade would rewrite customized policy files (AGENTS.md, _meta/voice.md), so it needs operator direction (governance observation). 2) gh pr checks --watch exits immediately when a freshly opened PR has not yet registered its checks; wait for the check-run to appear first. 3) Codex TUI question dialogs keep the pane in 'Working' state; monitors must also wake on the '? N question' marker.",
+    "headroom_pressure": "Zero headroomAlerts. New SKILL.md caps (#874): openspec-delivery 30,154 B at its fail-only ratchet; wiki-delivery-sync 16,291 B and all others well under the 20,400 B warning. Promoted specs: release-train-supervision 30,616 B, delivery-wiki 30,444 B, delivery-preflight-automation 10,817 B. Touched scripts: scaffold.mjs 33,221 B, wiki.mjs 33,015 B, wiki-help.mjs 32,658 B, wiki-wave-recap.mjs 23,425 B, check-candidate.mjs 30,258 B, all below the 46,000 B warning. pitfalls.md 7/15.",
+    "unnecessary_interruptions": "Zero operator Decision Cards. Both Driver allowlist questions were answered by the Supervisor under the zero-drift default (audit-noted), and a standing companion grant stopped further questions.",
+    "plan_overhaul_actions": "1) Shipped #873 and #872, closed both issues, archived in #876, synced local profiles. 2) Remaining next/ brief: planning-review-zoom-out-and-comprehension-lenses-01m9nq5y057hdzm27hbdqrarhv (operator-adopted EGM brief, priority 80) becomes Wave 122 as a single-Driver wave. 3) The legacy-vault-runtime governance observation is retained in later/ with gate human-required (operator decides whether and how to upgrade the vault runtime); no product brief minted. 4) No synthetic briefs: the 7 low review findings are advisory and do not meet the real-trigger bar."
+  }
+}

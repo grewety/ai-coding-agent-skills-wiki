@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: skill-body-size-cap-for-all-skills
 change_id: skill-body-size-cap-for-all-skills-01m9nq5y4zpnhaqzfkvmbjzwj4
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/873
-lane: now
-status: in-progress
+github_issue: 873
+lane: shipped
+status: shipped
 stage: implementing
-prs: []
+prs: "874, 876"
 next_action: Driver W121-B running propose -> finish-ready
 priority: 60
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs, AGENTS.md, CHANGELOG.md
 scope_specs: delivery-preflight-automation
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 27c32bf9
+receipt_sha256: none
+summary: "Default 24,000 B SKILL.md cap with 85% warning for every packaged skill; fail-only ratchet for openspec-delivery at 30,154 B"
 ---
 
 # Change Brief: SKILL.md Size Cap for All Skills

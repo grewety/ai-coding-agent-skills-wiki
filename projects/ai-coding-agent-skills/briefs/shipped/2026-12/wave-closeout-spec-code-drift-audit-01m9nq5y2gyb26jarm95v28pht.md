@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-closeout-spec-code-drift-audit
 change_id: wave-closeout-spec-code-drift-audit-01m9nq5y2gyb26jarm95v28pht
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/872
-lane: now
-status: in-progress
+github_issue: 872
+lane: shipped
+status: shipped
 stage: implementing
-prs: []
+prs: "875, 876"
 next_action: Driver W121-A running propose -> finish-ready
 priority: 70
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations-supervisor.test.mjs
 scope_specs: release-train-supervision, delivery-wiki
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: cba01f7f
+receipt_sha256: none
+summary: Wave-closeout spec-vs-code drift audit scoped to shipped scope_specs (opt-in --all-specs); confirmed cited findings become deduplicated Later briefs
 ---
 
 # Change Brief: Wave-Closeout Spec-vs-Code Drift Audit
