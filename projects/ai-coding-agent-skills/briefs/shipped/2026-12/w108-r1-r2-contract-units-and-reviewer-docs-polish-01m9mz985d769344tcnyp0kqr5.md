@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: w108-r1-r2-contract-units-and-reviewer-docs-polish
 change_id: w108-r1-r2-contract-units-and-reviewer-docs-polish-01m9mz985d769344tcnyp0kqr5
 github_issue: 813
-lane: now
-status: active
-stage: implementing
-worktree_head: df8bd6ca9fa392461908abc347bc61dc8fdc44b1
-next_action: Dispatch parallel Codex Driver (gpt-6.3-astra medium) for W109-B
+lane: shipped
+status: shipped
+stage: pr
+prs: "814, 816"
+worktree_head: c6222e08891b8819054ef36d408dbda9ebec1d6a
+next_action: Waiting for PR #814 CI and Aikido rescan on c6222e08
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: scripts/check-candidate-contracts.mjs, scripts/validate-openspec-metadata.mjs, skills/autonomous-ai-agents/AGENTS.md, tests/check-candidate.test.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 976b3373
+receipt_sha256: none
+summary: "Enforced compact/alternate byte units (KB/KiB/MB/MiB/kilobytes/megabytes) and reviewer SKILL.md 5,500-char parity in check-candidate-contracts, added OpenSpec 2.4+ x-issue diagnostic and readClosed safety in validate-openspec-metadata"
 ---
 
 # Change Brief: Enforce Compact Byte Units, `SKILL.md` Limit Parity, and OpenSpec 2.4 `x-issue` Diagnostics

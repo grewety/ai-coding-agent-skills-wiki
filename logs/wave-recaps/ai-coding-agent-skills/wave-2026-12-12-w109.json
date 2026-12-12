@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w109",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w109-verification.json",
+    "sha256": "89686aa322d8df478542a22ef2c400efdc74309db19072c2d3d97b97c873afa2"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w109-friction.json",
+      "sha256": "46135e9dcc224f24e95ca6abae8b9bfbde2ca7f3cdac819fd20058edc668bde3"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 1,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-security-finding-01m9krs900a81nzrcsn1225hec",
+      "slug": "wave-security-finding",
+      "kind": "security_finding",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w109-friction.json",
+        "sha256": "46135e9dcc224f24e95ca6abae8b9bfbde2ca7f3cdac819fd20058edc668bde3"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded security finding."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 109 shipped #812 (PR #815 at cf417217) and #813 (PR #814 at 976b3373) plus batched Archive PR #816 (53ac5c7d) in ~32m end-to-end with zero CI failures, zero stale-base CI reruns, and zero human Decision Cards. Parallel GPT-6.3-Astra medium Drivers finished initial builds in 2m41s (W109-B #813) and ~8m (W109-A #812). Overlapping W109-B Opus 5.5 R1 (56s), R1 polish (1m55s), R2 (56s), PR #814 CI (3m14s), and Aikido readClosed fix (1m09s) directly against W109-A execution + SKILL.md scope revert + Opus 5.5 R1 (1m01s) and PR #815 CI (3m14s) eliminated stale-base reruns: after PR #815 merged first (cf417217), W109-B rebased cleanly in 11s, ran post-rebase gates (29s) in parallel with Opus 5.5 review (1m13s), passed PR #814 CI + Aikido rescan (3m04s, 0 unresolved threads), batched Archive PR #816 passed Opus 5.5 in 24s and CI in 50s, and post-merge Verify skills (48970387956), Publish skills (48970387997), 4-profile sync (9/9 packages), and 192/192 live Pages parity passed on first try.",
+    "preventable_roundtrips": "Two preventable ~3-5m roundtrips occurred and both now have concrete engineering fixes: 1) On PR #814 (W109-B), editing decodeText(await readFile(...), relative) in scripts/validate-openspec-metadata.mjs passed local check-candidate script_sast_sinks (which only checked callbacks on existing root scripts) then triggered 2 hosted Aikido file-inclusion threads, requiring a 1m09s switch to readClosed + 3m04s CI rerun. Minted Wave 110-A brief root-script-sast-added-lines-and-w109-contract-polish-01m9n18bdjckwq6ymscj4dr4cg (priority 95) to lint added/modified raw fs sinks in root scripts/*.mjs locally in <4s. 2) On W109-A, the Supervisor phase-brief mistakenly copied SKILL.md <= 5,500 chars (which applies only to autonomous-implementation-review, not 30 KB openspec-delivery), causing Driver A to slim SKILL.md and spend 3m44s reverting it before R1; Wave 110-B explicitly locks openspec-delivery/SKILL.md body untouched.",
+    "token_efficiency": "Fresh 0%-context Wave 109 Supervisor closed retired Wave 108 pane (term_aadbfb9e-85a5-4a79-a623-9b0d4db58664) on boot, pre-grepped all exact openspec-delivery 1.24.19 version pins and tests/release-notes.test.mjs file-count lines before claim, used Orca tui-idle fast wakeups, overlapped post-rebase gates with Opus 5.5 exact-head review, and batched both archives into PR #816. Zero context compactions.",
+    "unexpected_footguns": "1) Local script_sast_sinks in scripts/check-candidate.mjs runs callbacksOnly on modified existing root scripts, missing modified top-level readFile(file) lines that hosted Aikido flags on PR diffs. 2) openspec-delivery/SKILL.md is ~30 KB by design (only autonomous-implementation-review enforces <= 5,500 chars); copying the 5,500-char invariant into openspec-delivery phase briefs triggers unintended SKILL.md refactoring. 3) scripts/validate-openspec-metadata.mjs now uses readClosed with resolved realpath(root) (safe on macOS /var symlinked temp dirs), though Wave 109-B R3 noted readClosed errors should be wrapped with relative file paths.",
+    "headroom_pressure": "Major script headroom gain in openspec-delivery (45/46 files, 1 slot still in reserve): protected-finish.mjs dropped 39,983 -> 33,827 B (-6.2 KB), delivery-cli.mjs dropped 39,958 -> 34,196 B (-5.8 KB), delivery-preflight.mjs dropped 39,979 -> 33,523 B (-6.5 KB), with new pure delivery-evaluation.mjs at 15,377 B and operator-planning.mjs at 28,912 B. Three openspec-delivery monoliths remain near 40 KB (pr-fix-lineage.mjs 39,976 B, change-guard.mjs 39,913 B, finish-readiness.mjs 39,630 B), now targeted by Wave 110-B (+0 files, extracting into delivery-evaluation.mjs). All 22/22 OpenSpec specs remain <= 31,321 B (0 headroomAlerts), and runbooks/pitfalls.md remains minimal at 7/15 [external] rules (needs_pruning: false).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 109 claiming, parallel Driver execution, W109-A SKILL.md scope revert, W109-B R1 polish and Aikido readClosed fix, PR #814-#816 merges, batched archive, issue closures (#812, #813), 4-profile sync, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #812 (PR #815 at cf417217, Archive PR #816 at 53ac5c7d) and #813 (PR #814 at 976b3373, Archive PR #816 at 53ac5c7d), verified both issues CLOSED, synced all 4 local profiles (9/9 packages), and verified Verify skills (48970387956), Publish skills (48970387997), and 192/192 live Pages parity. 2) Minted Wave 110-A brief root-script-sast-added-lines-and-w109-contract-polish-01m9n18bdjckwq6ymscj4dr4cg (priority 95, next/) to lint added/modified root-script fs sinks locally in check-candidate.mjs and close W109-B R3 advisories (46,0000 malformed comma-group, float tolerance, single 5,500 constant, filename-qualified readClosed errors). 3) Minted 100%-disjoint Wave 110-B brief delivery-lineage-guard-pure-split-and-eval-tests-01m9n18bfcfk78c9j5v20vzn7t (priority 94, next/, zero sharedCompanions with W110-A) to drop pr-fix-lineage/change-guard/finish-readiness below 35 KB (+0 files into delivery-evaluation.mjs) and add direct negative unit tests for delivery-evaluation.mjs (W109-A R1 advisory)."
+  }
+}

@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: delivery-monolith-pure-helper-split
 change_id: delivery-monolith-pure-helper-split-01m9mxgffa8qe5tbndvh9bphzj
 github_issue: 812
-lane: now
-status: active
-stage: implementing
-worktree_head: df8bd6ca9fa392461908abc347bc61dc8fdc44b1
-next_action: Dispatch parallel Codex Driver (gpt-6.3-astra medium) for W109-A
+lane: shipped
+status: shipped
+stage: merged
+prs: "815, 816"
+worktree_head: cf417217781b2c610680a5feb58aa33b8f8bcd96
+next_action: PR #815 merged (cf417217); awaiting W109-B PR #814 merge for batched Wave 109 archive
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/protected-finish.test.mjs, tests/delivery-preflight.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: cf417217
+receipt_sha256: none
+summary: "Extracted pure delivery-evaluation.mjs (+1 file, 45/46) and consolidated operator-planning.mjs helpers in openspec-delivery 1.24.20 (protected-finish 33.8 KB, delivery-cli 34.2 KB, delivery-preflight <34 KB)"
 ---
 
 # Change Brief: Extract Pure Evaluation & Planning Helpers from `openspec-delivery` Monoliths (`A1` Phase 2B)
