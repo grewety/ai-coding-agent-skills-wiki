@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w102",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w102-verification.json",
+    "sha256": "5d384e4e4f6b8545417ebda20061273e289f26cbd5e98b38cdd8d7635abc9a39"
+  },
+  "friction": {
+    "status": "unavailable",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w102-friction.json",
+      "sha256": "2ed3562dd27fc8e72e272506f365d024a92a15cc4f7e3a59caca506106061c89"
+    },
+    "reason": "incomplete_or_invalid",
+    "receipt_retries": null,
+    "counts": null
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 102 shipped both disjoint briefs (#777, #778) end-to-end in ~19m wall time (faster than Wave 101's 24m) with 3/3 first-try Claude Opus 5.5 R1 approvals, zero CI failures, zero Aikido PR threads, and a single batched Archive PR (#781): W102-B (#778) committed cd88808c in 2m27s (low reasoning, 46.3k tokens, delivery-wiki/spec.md projected 31,981 B), passed Opus 5.5 R1 approve in 35s, and merged PR #779 (8c3f55f6) in 56s (docs-only CI); W102-A (#777) committed 63dadbe4 in 5m1s (medium reasoning, 76.3k tokens, spec-semantic-lint.mjs 5,664 B, recursive-cleanup-check.mjs 19,065 B), rebased cleanly onto 8c3f55f6 (d37e9c44) in 34s, passed Opus 5.5 R1 approve in 1m14s, and merged PR #780 (68c351a4) in 2m54s (full 11-job cross-OS CI); Batched Archive PR #781 (73e85c2c -> 983475d7) archived both changes and passed Opus 5.5 closure R1 approve in 55s, settling in 45s. Post-merge Verify skills (48941268831) + Publish skills (48941268811, 1m32s build + 9s deploy) settled green with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "Zero review rework rounds and zero stale-base CI reruns across all 3 PRs (#779-#781). One local launch hiccup caught within 6s: running `codex exec` inside Antigravity `run_command` with a positional prompt left the non-TTY stdin pipe open (`Reading additional input from stdin...`); piping `Get-Content -Raw <phase-brief.md> | codex exec ... -` closed EOF immediately and eliminated an extra file read turn inside Codex. Also invoking `gh pr checks --watch` 0s after `gh pr create` returned `no checks reported` once before GitHub registered the checks; a 5s pause before watching prevents that retry.",
+    "token_efficiency": "Fresh 0%-context Wave 102 Supervisor closed retired Wave 101 pane (term_6b3fa4d6-6ad2-45de-8e25-2a9cf38b9c17) on boot, used low reasoning for W102-B (46.3k tokens, down from Wave 101-C's 70.1k) and medium reasoning for W102-A (76.3k tokens, down from Wave 101-A's 122.5k), overlapped W102-B review and PR #779 merge while W102-A implemented, batched both archives into one PR (#781) instead of two, and completed the Wave 102 headroom audit during post-merge main CI wait with zero context compactions.",
+    "unexpected_footguns": "1) `codex exec` inside a non-TTY subprocess with an open stdin pipe stalls on `Reading additional input from stdin...` unless stdin is piped (`Get-Content -Raw <file> | codex exec ... -`). 2) `codex 0.174.0` uses `--approve-for-me` (not `--full-auto`) plus `--add-dir <repo>` for linked-worktree git commits (never `--add-dir` on owner-private `$RECORDS_ROOT`). 3) `opengrep-cli` is absent from `%USERPROFILE%\\.cache\\aikido-mcp` on this Windows host (hosted `Aikido Security: check code` covered PR #780 cleanly). 4) `wiki.mjs brief-move` uses `--change-id` (not `--id`), and `verify-pages-parity.mjs` takes positional `<distDir> <baseUrl>` (no `--json` flag).",
+    "headroom_pressure": "All 22/22 openspec/specs/*/spec.md remain strictly < 32,000 B (tightest: native-test-scheduling 31,999 B, delivery-wiki 31,981 B with 0 MUST, contained-independent-review 31,861 B, openspec-integration 30,552 B with 50 MUST; only 3/22 specs still have any MUST: openspec-integration 50, lossless-closeout-evidence 1, openspec-protected-finish 1). All 111/111 skill scripts remain < 40,000 B, BUT 4 autonomous-implementation-review scripts sit only 5-19 B below the 40,000 B cap (review-spend.mjs 39,995 B, review-preflight.mjs 39,992 B, review-direct-worktree.mjs 39,990 B, review-inputs.mjs 39,981 B), creating immediate headroom pressure promoted to priority 95 for Wave 103. All repo scripts < 38,000 B (check-candidate.mjs 37,815 B, spec-semantic-lint.mjs 5,664 B, recursive-cleanup-check.mjs 19,065 B), 75 test files preserved, and runbooks/pitfalls.md remains minimal at 7/15 `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across both changes, 3 PR merges, 1 batched OpenSpec archive, 4-profile local sync, live Pages parity verification, and Wave 103 planning (pure Zero-Touch Wave-Train execution under carried bounds; rotating cleanly with waves_remaining: 9).",
+    "plan_overhaul_actions": "1) Shipped both Wave 102 briefs (#777 via PR #780 at 68c351a4; #778 via PR #779 at 8c3f55f6; batched Archive PR #781 at 983475d7), verified Issues #777-#778 CLOSED, synced all 4 local profiles (9 packages each), and verified Verify skills (48941268831), Publish skills (48941268811), and 189/189 live GitHub Pages byte parity. 2) Minted 3 new 100%-disjoint, 0-shared-companion loop-improvement briefs into `next/` for a fast 3-way parallel Wave 103: priority-95 `autonomous-review-script-headroom-phase3-01m9mewkc44bcxz0g7pfnc6st9` (relieves review-spend/preflight/direct-worktree/inputs from 39,981-39,995 B to < 39,200 B + version 0.38.15/1.28.15 sync), priority-90 `openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp` (completes 22/22 zero-MUST SHALL standardization across openspec-integration, lossless-closeout-evidence, and openspec-protected-finish using Wave 102-A's new switch-normative opt-in), and priority-85 `spec-semantic-lint-w102-r1-scoping-polish-01m9mewkgd1nhr7wyqjt8x4fx6` (closes both actionable Wave 102-A R1 advisories: statement-local switch-normative scoping and normalized requirement heading comparison). 3) `runbooks/pitfalls.md` stays minimal at 7/15 `[external]` rules with zero pruning needed."
+  }
+}

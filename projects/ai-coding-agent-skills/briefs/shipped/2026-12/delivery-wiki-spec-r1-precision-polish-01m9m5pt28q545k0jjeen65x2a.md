@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: delivery-wiki-spec-r1-precision-polish
 change_id: delivery-wiki-spec-r1-precision-polish-01m9m5pt28q545k0jjeen65x2a
 github_issue: 778
-lane: now
-status: active
-stage: implementing
-worktree_head: 5ee83f6b
-next_action: Running Codex Driver (low) in isolated worktree for #778
+lane: shipped
+status: shipped
+stage: merged
+prs: "779, 781"
+worktree_head: 8c3f55f6
+next_action: Merged PR #779 at 8c3f55f6; waiting for batched OpenSpec archive with W102-A (#777)
 track: loop-improvement
 priority: 80
 depends_on: none
 scope_paths: openspec/specs/delivery-wiki/spec.md
 scope_specs: delivery-wiki
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 8c3f55f6
+receipt_sha256: none
+summary: "Restored all 4 Wave 101-C R1/Archive clarity phrases in openspec/specs/delivery-wiki/spec.md (31,981 B < 32,000 B, 0 MUST) via 4-requirement OpenSpec delta (Issue #778, PR #779 at 8c3f55f6, Archive PR #781 at 983475d7)"
 ---
 
 # Change Brief: Polish `delivery-wiki` Spec Wave 101-C R1/Archive Clarity Advisories (`< 32,000 B`)

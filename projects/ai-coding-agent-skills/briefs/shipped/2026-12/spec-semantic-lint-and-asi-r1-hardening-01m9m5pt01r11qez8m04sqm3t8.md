@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: spec-semantic-lint-and-asi-r1-hardening
 change_id: spec-semantic-lint-and-asi-r1-hardening-01m9m5pt01r11qez8m04sqm3t8
 github_issue: 777
-lane: now
-status: active
-stage: implementing
-worktree_head: 5ee83f6b
-next_action: Running Codex Driver (medium) in isolated worktree for #777
+lane: shipped
+status: shipped
+stage: merged
+prs: "780, 781"
+worktree_head: 68c351a4
+next_action: Merged PR #780 at 68c351a4; running batched OpenSpec archive with W102-B (#778)
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/spec-semantic-lint.mjs, scripts/recursive-cleanup-check.mjs, tests/openspec-metadata.test.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 68c351a4
+receipt_sha256: none
+summary: "Hardened scripts/spec-semantic-lint.mjs (5,664 B) with switch-normative opt-in, line-scoped inline code spans, and independent req/scenario drop-only scoping, and tightened ASI class-field method range starts in scripts/recursive-cleanup-check.mjs (19,065 B) (Issue #777, PR #780 at 68c351a4, Archive PR #781 at 983475d7)"
 ---
 
 # Change Brief: Harden `spec-semantic-lint` (`switch-normative`, Inline Markup, `drop-only` Scoping) & ASI Range Precision (Wave 101-A R1)
