@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w97",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w97-verification.json",
+    "sha256": "284aeb697bb8d9eaa2f0223a2c86a1394901f069b3f76f776266c7b12c5f5b5e"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w97-friction.json",
+      "sha256": "55c036b8f673d2ddfd42a252da38d279e34924aa628ad3993ad72e57f3ad4f21"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 97 shipped all 3 disjoint briefs (#741, #742, #743) in ~52m wall time with zero CI failures and zero Aikido PR threads: W97-B (#742) committed at 8bd1cc68 in 4m52s, passed R1 Claude Opus 5.5 on retry in 2m3s (after an initial 1m31s transient exit-1), and merged PR #744 (4996430f) in 3m23s; W97-C (#743, gpt-6.2-sol low) committed at 0d49cee6 in 8m23s (reclaiming 3,070 B: 35,037->31,967 B), passed R1 Claude Opus 5.5 in 1m16s, rebased cleanly to dd47032a, and merged PR #745 (e5878e78) via fast docs-only CI in 33s; W97-A (#741) was the critical path (~34m across initial 13m45s implementation, ~15m in-file scope fix after moving helpers pushed review-spend.mjs to 41,407 B, 2m16s R1 Claude Opus 5.5 review catching a dropped core.bare=false guard, 4m25s R1 fix + regression tests, and 32s R2 0-finding approval), merging PR #746 (98408ee5) in 3m22s. Batched Archive PR #747 (9bcc48b8) passed closure R1 review in 1m6s and docs-only CI in 43s; post-merge Verify skills (48908722961) + Publish skills (48908723018) settled in 1m39s with 189/189 live Pages parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "Two preventable roundtrips occurred on W97-A: (1) Without an explicit 'strictly in-file consolidation only (do NOT move helpers into sibling scripts)' invariant in the brief/phase-brief, W97-A shifted helpers into review-spend.mjs (41,407/41,500 B), review-direct-receipt.mjs, and review-direct-worktree.mjs, costing ~15m to revert and re-trim in-file; Wave 98-A embeds an explicit strictly-in-file hard invariant up front. (2) W97-A's R1 refactor dropped the core.bare === 'false' check in review-preflight.mjs:656 (caught immediately by Claude Opus 5.5 R1 and pinned with a new regression test in tests/review-git-safety.test.mjs, plus null-event guards and tests in tests/review-candidate.test.mjs). W97-B also hit one transient Claude CLI exit-1 after 1m31s before passing cleanly on retry.",
+    "token_efficiency": "Fresh 0%-context Wave 97 Supervisor closed retired Wave 96 pane (term_b8a32ab0-babe-4325-a91e-df82dc4075f5) on boot, used gpt-6.2-sol low for W97-C (completing 3,070 B spec tightening in 8m23s vs Wave 96-C's 24m stall), overlapped W97-B/W97-C reviews and PR merges with W97-A execution, ran Wave 98 headroom + prose-density preflight during PR #746's 3m22s CI wait (confirming contained-independent-review/spec.md is already telegraphic and skipping it), and shipped Wave 97 briefs + minted/validated all 3 Wave 98 briefs during post-merge Verify/Publish CI with zero context compactions.",
+    "unexpected_footguns": "1) Moving helpers into sibling reviewer scripts during headroom relief creates a byte-cap shell game (pushing review-spend.mjs to 41,407/41,500 B) and expands diff scope beyond the brief; fixed by enforcing strictly in-file consolidation in Wave 98-A. 2) W97-C's prose tightening stripped blank lines after #### Scenario: headings and introduced typographic apostrophes (’) alongside 5 minor precision-qualifier drifts flagged by Claude Opus 5.5 R1/Archive reviews; targeted directly in Wave 98-C. 3) scripts/run-readonly-review.mjs hit one transient Claude CLI exit-1 after 1m31s with healthy OAuth; clean retry succeeded in 2m3s. 4) opengrep-cli cache was absent on this Windows host, relying cleanly on offline script_sast_sinks + hosted Aikido Security: check code (0 findings across all 4 PRs).",
+    "headroom_pressure": "Wave 97 relieved all 4 tightest autonomous-implementation-review scripts < 40,000 B (worker-handoff.mjs 41,035->39,963 B, review-direct-adapters.mjs 40,975->39,959 B, review-preflight.mjs 40,958->39,992 B, review-direct-supervisor.mjs 40,903->39,903 B) and relieved openspec/specs/native-test-scheduling/spec.md by 3,070 B (35,037->31,967 B). Live main audit (9bcc48b8) identifies the last 3 autonomous-implementation-review scripts > 40,000 B (orchestration-core.mjs 40,623 B, review-runtime.mjs 40,452 B, terminal-adapters.mjs 40,316 B — targeted in Wave 98-A so 100% of reviewer scripts sit < 40,000 B) followed by openspec-delivery scripts (protected-finish.mjs 40,381 B, delivery-preflight.mjs 40,361 B, delivery-cli.mjs 40,155 B) for Wave 99. 75 test files unchanged; runbooks/pitfalls.md remains minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across all 3 changes, W97-A in-file scope fix and R1 remediation, 4 PR merges, batched archive, and release verification (pure Zero-Touch Wave-Train execution under carried bounds).",
+    "plan_overhaul_actions": "1) Shipped all 3 Wave 97 briefs (#741 via PR #746 at 98408ee5, #742 via PR #744 at 4996430f, #743 via PR #745 at e5878e78) via batched Archive PR #747 (9bcc48b8), closed Issues #741-#743, synced all 4 local profiles (9 packages each), and verified Verify skills (48908722961), Publish skills (48908723018), and 189/189 live Pages parity. 2) Minted 3 new 100%-disjoint, 0-shared-companion loop-improvement briefs into next/ for a full 3-way parallel Wave 98: priority-95 autonomous-implementation-review-script-headroom-phase2-01m9kvqm0bywmtt2wyqcznr9nm (relieve orchestration-core.mjs, review-runtime.mjs, terminal-adapters.mjs <40,000 B via strictly in-file consolidation; bump autonomous-implementation-review 0.38.14 / autonomous-orchestration 1.28.14 across all 14 pre-verified companions), priority-85 check-candidate-skill-sink-expr-context-and-asi-01m9kvqm2ajhh8ayfyqtyt26pw (close all 3 Wave 97-B R1 advisories: spread/of/relational object-literal context, class-body ASI after un-semicoloned fields, and method-body control-flow negative fixture), and priority-75 native-test-scheduling-spec-precision-and-formatting-01m9kvqm4hfms0mxrhw2yhykhn (close all Wave 97-C R1 and Archive R1 wording-precision, blank-line, and ASCII-apostrophe advisories while keeping projected spec <32,000 B; overlap-check ok across all 3, 0 readiness warnings). 3) runbooks/pitfalls.md remains at 7/15 [external] rules with zero pruning needed."
+  }
+}

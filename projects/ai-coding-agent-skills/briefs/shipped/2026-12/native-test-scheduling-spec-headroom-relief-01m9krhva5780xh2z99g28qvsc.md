@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: native-test-scheduling-spec-headroom-relief
 change_id: native-test-scheduling-spec-headroom-relief-01m9krhva5780xh2z99g28qvsc
-github_issue: "#743"
-lane: now
-status: active
-stage: implementing
-next_action: Driver W97-C authoring native-test-scheduling delta spec < 32,000 B
-worktree_head: 41711e40a486be98b4bb4863376a839a6b5a24ec
+github_issue: 743
+lane: shipped
+status: shipped
+stage: merged
+prs: "745, 747"
+next_action: PR #745 merged at e5878e78; awaiting batched Wave 97 archive PR
+worktree_head: e5878e7863cdee99b28f53a004f893b32c54d977
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: none
 scope_specs: native-test-scheduling
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: e5878e7863cdee99b28f53a004f893b32c54d977
+receipt_sha256: none
+summary: "Reclaimed 3,070 B on openspec/specs/native-test-scheduling/spec.md (35,037 B -> 31,967 B) via clean OpenSpec delta preserving all 20 requirement headings, 80 scenario headings, and scenario list bullets (Issue #743, PR #745 at e5878e78, Archive PR #747 at 9bcc48b8)"
 ---
 
 # Change Brief: Relieve `native-test-scheduling` Spec Byte Headroom

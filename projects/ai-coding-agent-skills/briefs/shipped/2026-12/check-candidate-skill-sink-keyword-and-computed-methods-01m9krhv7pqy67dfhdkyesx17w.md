@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-sink-keyword-and-computed-methods
 change_id: check-candidate-skill-sink-keyword-and-computed-methods-01m9krhv7pqy67dfhdkyesx17w
-github_issue: "#742"
-lane: now
-status: active
-stage: implementing
-next_action: Driver W97-B implementing keyword-named and computed/string-literal skill sink method detection + fixtures
-worktree_head: 41711e40a486be98b4bb4863376a839a6b5a24ec
+github_issue: 742
+lane: shipped
+status: shipped
+stage: merged
+prs: "744, 747"
+next_action: PR #744 merged at 4996430f; awaiting batched Wave 97 archive PR
+worktree_head: 4996430f47e554460a993378e22060f2b1b4bfb3
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 4996430f47e554460a993378e22060f2b1b4bfb3
+receipt_sha256: none
+summary: "Distinguished keyword-named object/class methods from control-flow blocks, recognized computed-key and quoted-key shorthand methods in scriptCallbackRanges, and pinned full method-form fixtures in tests/check-candidate.test.mjs (Issue #742, PR #744 at 4996430f, Archive PR #747 at 9bcc48b8)"
 ---
 
 # Change Brief: Cover Keyword-Named and Computed Skill Sink Methods in `check-candidate`
