@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-spec-and-package-headroom
 change_id: delivery-wiki-spec-and-package-headroom-01m9msv0sm9g7xpm5a39y3trbz
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 802
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 95
 depends_on: none
+worktree_head: 6d8ba1b6
+next_action: Wave 107-A Driver implementing delivery-wiki spec headroom, 42-file limit, and check-candidate-contracts fixes
 scope_paths: openspec/specs/delivery-wiki, AGENTS.md, scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-12

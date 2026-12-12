@@ -4,13 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-setext-and-spec-headroom
 change_id: spec-semantic-lint-setext-and-spec-headroom-01m9mv9yn40fhfm96ynfaqbg0k
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 803
+lane: now
+status: active
+stage: implementing
 track: loop-improvement
 priority: 94
 depends_on: none
+worktree_head: 6d8ba1b6
+next_action: Wave 107-B Driver implementing setext preamble lint fix and native-test-scheduling/contained-independent-review spec headroom
 scope_paths: openspec/specs/native-test-scheduling, openspec/specs/contained-independent-review, scripts/spec-semantic-lint.mjs, tests/openspec-metadata.test.mjs
 scope_specs: native-test-scheduling, contained-independent-review
 updated: 2026-12-12
