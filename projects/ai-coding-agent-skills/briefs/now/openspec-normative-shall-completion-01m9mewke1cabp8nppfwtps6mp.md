@@ -5,14 +5,16 @@ project: ai-coding-agent-skills
 slug: openspec-normative-shall-completion
 change_id: openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp
 github_issue: 783
-lane: next
-status: ready
-stage: brief
+lane: now
+status: in-progress
+stage: implementing
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/lossless-closeout-evidence/spec.md, openspec/specs/openspec-protected-finish/spec.md
 scope_specs: openspec-integration, lossless-closeout-evidence, openspec-protected-finish
+worktree_head: 2fcd79c4
+next_action: Driver W106-A authoring OpenSpec deltas and running local verification
 updated: 2026-12-12
 ---
 

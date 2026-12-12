@@ -4,15 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-commonmark-and-agents-cap-guard
 change_id: spec-semantic-lint-commonmark-and-agents-cap-guard-01m9msq1yq48953zg47c2xv01a
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 798
+lane: now
+status: in-progress
+stage: implementing
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: scripts/check-candidate-contracts.mjs, scripts/spec-semantic-lint.mjs, tests/check-candidate.test.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
+worktree_head: 2fcd79c4
+next_action: Driver W106-B implementing AGENTS.md cap guard, CommonMark preamble fix, and tests
 updated: 2026-12-12
 ---
 
