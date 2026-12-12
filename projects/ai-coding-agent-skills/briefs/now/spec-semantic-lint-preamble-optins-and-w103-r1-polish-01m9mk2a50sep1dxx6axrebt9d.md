@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-preamble-optins-and-w103-r1-polish
 change_id: spec-semantic-lint-preamble-optins-and-w103-r1-polish-01m9mk2a50sep1dxx6axrebt9d
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#788"
+lane: now
+status: active
+stage: implementing
+worktree_head: a8531c25f59eb2926b44e4f103638366718adc4e
+next_action: Launch Wave 104-A Codex Driver in isolated worktree
 track: loop-improvement
 priority: 95
 depends_on: none
