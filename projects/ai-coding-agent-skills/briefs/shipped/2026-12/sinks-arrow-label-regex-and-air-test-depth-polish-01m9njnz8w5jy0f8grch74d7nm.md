@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: sinks-arrow-label-regex-and-air-test-depth-polish
 change_id: sinks-arrow-label-regex-and-air-test-depth-polish-01m9njnz8w5jy0f8grch74d7nm
 github_issue: 862
-lane: now
-status: active
-stage: implementing
-next_action: GPT-6.3-Astra Driver implementing Wave 119-A (#862)
-worktree_head: 2823eab6e2e283cb4a2c68985c6420715e989ff7
+prs: "865, 866"
+lane: shipped
+status: shipped
+stage: finishing
+next_action: PR #865 open; waiting for Verify skills & Aikido checks to settle
+worktree_head: 7aa2784e57b58fc8d82b6e2fcfbc9a44988666ad
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/check-candidate-sinks.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs, tests/review-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: daf6b89e715de667bab52d9c4cd7fe452cf51c5d
+receipt_sha256: none
+summary: "Closed all 4 Wave 118 Opus 5.5 low advisories (expression-bodied arrow boundary, labeled braceless loops, bare regex-literal ASI, direct legacyReplayResult/checkLocalFixBinding/checkCitationScope tests) and dropped check-candidate-sinks.mjs to 15,104 B"
 ---
 
 # Change Brief: Arrow/Label/Regex Sink Scoping Polish & AIR Extracted Helper Test Depth

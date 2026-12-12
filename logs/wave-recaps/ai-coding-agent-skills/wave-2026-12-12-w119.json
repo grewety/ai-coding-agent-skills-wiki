@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w119",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w119-verification.json",
+    "sha256": "2b5ea74c297d2eeae588dc64f4567b56b8a89618d17a1938b9b9252ef6f8efa8"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w119-friction.json",
+      "sha256": "3462be06eec3b8694ead8622d919f5caea997e12ba504ceeeced805b6f7b9108"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 119 shipped #863 (PR #864 at b35b02a4) and #862 (PR #865 at daf6b89e) plus batched Archive PR #866 (0112b3ad) in ~32m end-to-end (16:55Z-17:27Z) with ZERO CI failures, ZERO Aikido PR threads, and ZERO human Decision Cards. Parallel GPT-6.3-Astra medium Drivers via piped-stdin codex exec finished in 7m44s (W119-A #862, 50.6k tokens) and 14m33s (W119-B #863, 75.5k tokens, including the full 10-suite 155-test verification shard). W119-B passed Claude Opus 5.5 R1 (57s, approve) and cleared PR #864 CI + Aikido in 4m26s on first push, merging at b35b02a4 while W119-A completed its R2 fix (4m06s, 65.4k tokens) and passed Opus 5.5 R2 (1m19s, approve, 0 findings). W119-A then rebased cleanly onto b35b02a4 without stale-base CI waste and cleared PR #865 CI + Aikido in 2m53s on first push. Batched Archive PR #866 passed Opus 5.5 closure review (40s, 0 findings) overlapped inside CI (35s), followed by 4-profile sync (9/9 each), Verify skills (49003665685), Publish skills (49003665698, 1m39s), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "1) W119-B achieved zero roundtrips across Driver, Opus 5.5 R1 (57s), CI, and Aikido by pre-grepping all 13 literal + regex-escaped 1.24.23 pins and listing safe openspec-delivery-exclusive destination modules while forbidding edits to the 13 shared mirrored modules and unrelated fs/process imports. 2) W119-A required one productive R2 review roundtrip (4m06s Driver + 1m19s R2) because the initial concise-arrow implementation introduced a hiddenNamespace receiver guard that weakened fail-level blocking member-call checks on parameter receivers (fs => fs.writeFile(p)) and hoisted var bindings; future security-scanner briefs should explicitly state that parameter-shadowing isolation applies only to destructured/aliased namespace extraction and never suppresses direct blocking member-call checks. 3) Passing default bounds to verify-pages-parity.mjs avoids Invalid parity bounds rejections on overly large retry/delay arguments.",
+    "token_efficiency": "Fresh 0%-context Wave 119 Supervisor closed retired Wave 118 pane (term_50d3eb95) on boot, overlapped W119-A R1 review + R2 fix + R2 review inside W119-B execution and PR #864 CI, avoided a duplicate stale-base CI run on PR #865 by rebasing immediately after PR #864 merged, overlapped Opus 5.5 closure review inside Archive PR #866 CI, and batched both archives into PR #866. Zero context compactions.",
+    "unexpected_footguns": "1) W119-A Opus 5.5 R1 caught a real medium security-gate regression in scripts/check-candidate-sinks.mjs:196 (hiddenNamespace guard lowered scrutiny when a concise-arrow parameter was named fs), plus 3 low findings (parity test, hoisted var interaction, checkCitationScope standalone/packetRetry/localFix negative tests) — all 4 closed in R2 with 0 findings. 2) W119-B Opus 5.5 R1 noted 3 minor low advisories: modest spare headroom on pr-fix-lineage.mjs (32,465 B) and protected-finish.mjs (32,243 B), a minor /re/.exec -> String().match rewrite in moved parseGuardArguments, and partial original-module export-identity checks where helpers were internal; Wave 120 briefs tighten headroom targets (< 32.0 KB / < 32.2 KB) and mandate verbatim moves with no unrequested rewrites. 3) Wave 120 readiness-lint caught two mistyped test filenames (review-direct-cli/review-runtime vs review-direct-receipts/review-direct-runtime) before commit.",
+    "headroom_pressure": "Eliminated ALL remaining >33.5 KB packaged skill scripts repo-wide: all 5 openspec-delivery >33.0 KB scripts dropped below 33.0 KB (protected-finish.mjs 32,243 B, delegated-delivery.mjs 31,837 B, delivery-preflight.mjs 30,972 B, pr-fix-lineage.mjs 32,465 B, change-guard.mjs 31,201 B; destinations 24.8-30.0 KB; +0 files staying 45/45, zero added FS sinks). Root scripts/check-candidate-sinks.mjs dropped from 15,961 B to 15,104 B (896 B below 16,000 B cap; recursive-cleanup-check.mjs 20,758 B). Remaining >33.0 KB targets repo-wide: top 2 root scripts (scripts/install-local-skills.mjs 33,663 B — #1 largest script repo-wide — and scripts/worktree-lifecycle.mjs 33,086 B, targeted in Wave 120-A) and 5 AIR packaged scripts (review-spend.mjs 33,484 B, review-stream-audit.mjs 33,443 B, review-inputs.mjs 33,392 B, orchestration-core.mjs 33,351 B, review-direct-receipt.mjs 33,235 B, targeted in Wave 120-B). All 22/22 specs stay well below cap (0 headroomAlerts) and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 119 claiming, parallel Driver execution, automatic zero-drift R2 fix for W119-A's medium scanner regression, Opus 5.5 R1/R2/closure reviews, PR #864-#866 merges, batched archive, issue closures (#862, #863), 4-profile sync, Verify/Publish skills, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #863 (PR #864 at b35b02a4, Archive PR #866 at 0112b3ad) and #862 (PR #865 at daf6b89e, Archive PR #866 at 0112b3ad), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (49003665685), Publish skills (49003665698), and 192/192 live Pages byte parity. 2) Minted Wave 120-A (root-scripts-top2-33kb-pure-helper-split-01m9nmnxag2jgnekqsg6rwtjh3, priority 96, next/) to split the only 2 root scripts >33.0 KB (install-local-skills.mjs 33,663 B and worktree-lifecycle.mjs 33,086 B) below 32.0 KB with zero added FS sinks. 3) Minted 100%-disjoint Wave 120-B (air-remaining-5-33kb-pure-helper-split-01m9nmnxchz8jr2qx1ae07qzv5, priority 95, next/, zero sharedCompanions with W120-A) to split all 5 remaining AIR >33.0 KB scripts below 32.2 KB (+0 files staying 44/45, bumping autonomous-implementation-review 0.38.22 / autonomous-orchestration 1.28.22 across all 14 pre-grepped locations, moving helpers verbatim). 4) Carried waves_remaining decremented 3 -> 2; rotating to fresh 0%-context Wave 120 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

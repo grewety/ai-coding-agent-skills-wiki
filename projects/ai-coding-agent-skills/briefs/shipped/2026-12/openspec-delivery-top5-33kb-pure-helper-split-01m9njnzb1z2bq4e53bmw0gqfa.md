@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-top5-33kb-pure-helper-split
 change_id: openspec-delivery-top5-33kb-pure-helper-split-01m9njnzb1z2bq4e53bmw0gqfa
 github_issue: 863
-lane: now
-status: active
-stage: implementing
-next_action: GPT-6.3-Astra Driver implementing Wave 119-B (#863)
-worktree_head: 2823eab6e2e283cb4a2c68985c6420715e989ff7
+prs: "864, 866"
+lane: shipped
+status: shipped
+stage: merged
+next_action: PR #864 merged at b35b02a4; awaiting PR #865 merge for batched archive PR
+worktree_head: b35b02a46e8ea953b3e8bba7f3063ce451aac06f
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/delivery-runtime.test.mjs, tests/protected-finish.test.mjs, tests/operator-workflow.test.mjs, tests/low-touch-delivery.test.mjs, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-task-guided.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: b35b02a46e8ea953b3e8bba7f3063ce451aac06f
+receipt_sha256: none
+summary: "Split all 5 openspec-delivery >33.0 KB scripts below 33.0 KB (+0 files staying 45/45, zero added FS sinks, eliminating all >33.5 KB packaged scripts repo-wide) and bumped openspec-delivery/openspec-development to 1.24.24"
 ---
 
 # Change Brief: Split Top 5 `openspec-delivery` `>33.0 KB` Scripts (`+0` Files) Below 33.0 KB
