@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-and-spec-lint-r1-polish
 change_id: check-candidate-and-spec-lint-r1-polish-01m9kzh3cy7xzm6p7eymy3ecv6
 github_issue: 764
-lane: now
-status: active
-stage: implementing
-worktree_head: 3baec22c158f261be913f74939e184b3eccc8a15
-next_action: Running Wave 100-C Codex Driver in isolated worktree
+prs: "765, 768"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: ce2a1bd85d98ee531fe78d60d7dba7c0ee51f96a
+next_action: Merged PR #765 at ce2a1bd8; waiting for W100-A/W100-B for batched archive PR
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: scripts/spec-semantic-lint.mjs, scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: ce2a1bd85d98ee531fe78d60d7dba7c0ee51f96a
+receipt_sha256: 12e32810b7b452db9b3a36708a16919e151479d329192a48d9f15230751743c8
+summary: "Replaced path-regex archived exemption with explicit { fail, formatting = true } in scripts/spec-semantic-lint.mjs (3,963 B), removed of/async from classFieldContinuations in scripts/recursive-cleanup-check.mjs (18,838 B), and pinned unit/relational key-form regressions (Issue #764, PR #765 at ce2a1bd8, Archive PR #768 at e0d7bcb6)"
 ---
 
 # Change Brief: Polish `spec-semantic-lint` Explicit Formatting Option and `check-candidate` `of`/`async` ASI Boundary

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w100",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w100-verification.json",
+    "sha256": "da99ad7bcf6a1b72e306a2218ae1152f6c04203c8b8d6c30882533efd9470596"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w100-friction.json",
+      "sha256": "de1eb30f87e5441edfa7d05cfb30eb1387b1379e7d05a7dd53fbf072d85f305a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 100 shipped all 3 disjoint briefs (#762, #763, #764) in ~74m total wall time with zero CI failures and zero Aikido PR threads, achieving the milestone of 22/22 (100%) openspec/specs/*/spec.md files strictly < 32,000 B: W100-C (#764) committed 3cabb457 in 5m7s, passed Claude Opus 5.5 R1 approve in 1m2s, and merged PR #765 (ce2a1bd8) in 2m54s (full 11-job cross-OS CI); W100-B (#763) stalled 9m+ under medium reasoning before writing specs/ and was restarted as a fast incremental low-reasoning pass that finished in 4m13s (32,746 -> 31,846 B, -900 B), rebased onto ce2a1bd8 (38ae6464), passed Claude Opus 5.5 R1 approve in 59s, and merged PR #766 (485a2a49) in 35s (fast docs-only CI); W100-A (#762) was the critical path (~61m across R1 11m4s + R2 45m45s + R1-fix 1m54s + R2/R3 reviews) because openspec/specs/delivery-wiki/spec.md was already heavily telegraphic (33,013 -> 31,970 B, -1,043 B), passed Claude Opus 5.5 R3 approve in 24s, and merged PR #767 (d2bd1963) in 46s. Batched Archive PR #768 (3e5d04ba -> e0d7bcb6) ran in 24s, passed Claude Opus 5.5 closure R1 approve in 1m7s, and settled docs-only CI in 45s; post-merge Verify skills (48924099123) + Publish skills (48924099051, 1m29s build + 12s deploy) settled green with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "W100-C (#764), W100-B (#763), and Archive PR #768 all passed Claude Opus 5.5 R1 on the first try with zero stale-base CI reruns (serialized rebases onto post-#765 and post-#766 main before review/PR). W100-A (#762) took two extra review rounds that are mechanically preventable: (1) R1 caught a medium fail-closed `only` placement drop (`only expired Parked/Later/Next leases`) plus two low `only`-drops and unannounced `SHALL -> MUST` switches — Wave 101-A adds offline `only`-exclusivity and `SHALL`/`MUST` consistency guards to `scripts/spec-semantic-lint.mjs` so these fail in < 1s offline; (2) R2 caught stale `31,863 B` / `1,150 B` figures left in `proposal.md`/`design.md`/`tasks.md` after the R1 delta fix shifted the projection to `31,970 B` — future R1-fix briefs must explicitly update artifact byte claims alongside delta edits.",
+    "token_efficiency": "Fresh 0%-context Wave 100 Supervisor closed retired Wave 99 pane (term_f838f8b5-3951-41e5-8fa7-17b91c2207c9) on boot, piped phase briefs over stdin into ephemeral `codex exec` Drivers, cancelled the stalled 9m+ medium-reasoning W100-B run early and switched to `model_reasoning_effort=low` (finishing in 4m13s and 62.9k tokens vs W100-A R2's 45m45s and 274.9k tokens on medium reasoning), overlapped W100-C/W100-B reviews and merges while W100-A iterated, completed Wave 101 headroom audit and brief minting during post-merge CI waits, and stayed compact with zero context compactions.",
+    "unexpected_footguns": "1) `openspec/specs/delivery-wiki/spec.md` lines 13-468 were already compressed into telegraphic shorthand by an earlier pass, so chasing > 1,000 B savings under `model_reasoning_effort=medium` caused W100-A R2 to churn 45m on incremental regex trims and silently swap `SHALL -> MUST` across 35 requirements and drop `only` exclusivity qualifiers. 2) On spec-prose tightening tasks, `model_reasoning_effort=medium` caused W100-B R1 to hang 9m+ in single-turn planning before writing `specs/`, whereas `model_reasoning_effort=low` with an explicit incremental procedure finished in 4m13s cleanly. 3) `scripts/verify-pages-parity.mjs` takes positional `ABSOLUTE_DIRECTORY BASE_URL` (no `--repo`/`--json` flags) and compares a clean `--out` build against live GitHub Pages.",
+    "headroom_pressure": "Wave 100 brought 22/22 (100%) of all `openspec/specs/*/spec.md` files strictly < 32,000 B (largest: `native-test-scheduling` 31,999 B, `delivery-wiki` 31,970 B, `contained-independent-review` 31,846 B, `openspec-integration` 30,552 B, `release-train-supervision` 29,986 B). All 111/111 skill scripts remain strictly < 40,000 B (tightest: `review-spend.mjs` 39,995 B, `review-preflight.mjs` 39,992 B, `review-direct-worktree.mjs` 39,990 B), all repo scripts < 38,000 B (`check-candidate.mjs` 37,815 B), 75 test files unchanged, and `runbooks/pitfalls.md` stays minimal at 7/15 `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across all 3 changes, 4 PR merges, batched archive, local 4-profile sync, live Pages parity verification, and Wave 101 planning (pure Zero-Touch Wave-Train execution under carried bounds).",
+    "plan_overhaul_actions": "1) Shipped all 3 Wave 100 briefs (#762 via PR #767 at d2bd1963, #763 via PR #766 at 485a2a49, #764 via PR #765 at ce2a1bd8) via batched Archive PR #768 (e0d7bcb6), verified Issues #762-#764 closed, synced all 4 local profiles (9 packages each), and verified Verify skills (48924099123), Publish skills (48924099051), and 189/189 live GitHub Pages byte parity. 2) Minted 3 new 100%-disjoint, 0-shared-companion loop-improvement briefs into `next/` for a fast 3-way parallel Wave 101: priority-95 `spec-semantic-lint-only-and-keyword-guards-01m9m42xm8e3gxg30sa3dnyy4w` (adds offline `only`-exclusivity & `SHALL`/`MUST` consistency guards to `scripts/spec-semantic-lint.mjs` + pins both Wave 100-C R1 test advisories), priority-85 `contained-independent-review-r1-clarity-polish-01m9m42xpd58a76m0h77132nxd` (closes both Wave 100-B R1 clarity advisories in a 2-requirement delta, fast docs-only CI), and priority-75 `delivery-wiki-spec-closure-r1-polish-01m9m42xrfwapx9w5wmq42yxax` (restores consistent `SHALL` + `short skill` qualifier on `delivery-wiki/spec.md` while staying < 32,000 B, fast docs-only CI). 3) `runbooks/pitfalls.md` remains minimal at 7/15 `[external]` rules with zero pruning needed."
+  }
+}

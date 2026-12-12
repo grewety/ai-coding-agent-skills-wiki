@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: contained-independent-review-spec-headroom-relief
 change_id: contained-independent-review-spec-headroom-relief-01m9kzh3aprx67v7e44symqt2p
 github_issue: 763
-lane: now
-status: active
-stage: implementing
-worktree_head: 3baec22c158f261be913f74939e184b3eccc8a15
-next_action: Running Wave 100-B Codex Driver in isolated worktree
+prs: "766, 768"
+lane: shipped
+status: shipped
+stage: merged
+worktree_head: 485a2a49ddedf808bcbb92e8722f065495b9b3a4
+next_action: Merged PR #766 at 485a2a49; waiting for W100-A for batched archive PR
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: openspec/specs/contained-independent-review/spec.md
 scope_specs: contained-independent-review
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 485a2a49ddedf808bcbb92e8722f065495b9b3a4
+receipt_sha256: f459bcf670396008565f78625e93b40408d368e48c8c6d6934721bd76224c7c9
+summary: "Relieved openspec/specs/contained-independent-review/spec.md byte headroom (32,746 B -> 31,846 B, -900 B) via clean OpenSpec delta preserving all 41 requirements, 97 scenarios, scenario blank lines, and ASCII quotes, bringing 22/22 specs < 32,000 B (Issue #763, PR #766 at 485a2a49, Archive PR #768 at e0d7bcb6)"
 ---
 
 # Change Brief: Relieve `contained-independent-review` Spec Byte Headroom (`< 32,000 B`)
