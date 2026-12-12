@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-normative-shall-completion
 change_id: openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 783
+lane: now
+status: active
+stage: implementing
+next_action: Running Codex Driver (low) in linked worktree to author SHALL completion deltas across last 3 specs
+worktree_head: 983475d74056403e54b0bfbfda7268bfcb4afdb9
 track: loop-improvement
 priority: 90
 depends_on: none

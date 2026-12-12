@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: autonomous-review-script-headroom-phase3
 change_id: autonomous-review-script-headroom-phase3-01m9mewkc44bcxz0g7pfnc6st9
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 782
+lane: now
+status: active
+stage: implementing
+next_action: Running Codex Driver (medium) in linked worktree to compact top 4 scripts < 39,200 B and sync 0.38.15/1.28.15
+worktree_head: 983475d74056403e54b0bfbfda7268bfcb4afdb9
 track: loop-improvement
 priority: 95
 depends_on: none

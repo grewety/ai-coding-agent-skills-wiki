@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-w102-r1-scoping-polish
 change_id: spec-semantic-lint-w102-r1-scoping-polish-01m9mewkgd1nhr7wyqjt8x4fx6
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 784
+lane: now
+status: active
+stage: implementing
+next_action: Running Codex Driver (medium) in linked worktree to tighten switch-normative scoping and normalized heading lookup
+worktree_head: 983475d74056403e54b0bfbfda7268bfcb4afdb9
 track: loop-improvement
 priority: 85
 depends_on: none
