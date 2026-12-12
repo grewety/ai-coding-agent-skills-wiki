@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: w110-r3-sast-append-write-and-contract-precision-polish
 change_id: w110-r3-sast-append-write-and-contract-precision-polish-01m9n36fzafpnw470wbejv67dt
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 822
+lane: now
+status: active
+stage: implementing
+worktree_head: c9efa2678b74b23dc01c2541dd3a10df15183f0b
+next_action: Wave 111-A GPT-6.3-Astra Driver implementing #822 in isolated worktree
 track: loop-improvement
 priority: 95
 depends_on: none

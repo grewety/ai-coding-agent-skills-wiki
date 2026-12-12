@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: reviewer-top-monoliths-pure-helper-split
 change_id: reviewer-top-monoliths-pure-helper-split-01m9n36g1868e67d6jg9mmzgab
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 823
+lane: now
+status: active
+stage: implementing
+worktree_head: c9efa2678b74b23dc01c2541dd3a10df15183f0b
+next_action: Wave 111-B GPT-6.3-Astra Driver implementing #823 in isolated worktree
 track: loop-improvement
 priority: 94
 depends_on: none
