@@ -7,13 +7,13 @@ change_id: root-scripts-top2-33kb-pure-helper-split-01m9nmnxag2jgnekqsg6rwtjh3
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/867
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 0112b3ad014e72aaf31dd66e752d64baa8a37e23
-next_action: Running parallel Codex GPT-6.3-Astra medium Driver (Wave 120-A)
+stage: reviewing
+worktree_head: 8de92052c4ea97988a632c10b2d8ed600c3477d8
+next_action: Running Claude Opus 5.5 R1 review on 8de92052
 track: loop-improvement
 priority: 96
 depends_on: none
-scope_paths: scripts/install-local-skills.mjs, scripts/install-local-skills-helpers.mjs, scripts/worktree-lifecycle.mjs, scripts/worktree-lifecycle-helpers.mjs, tests/local-profile-installation.test.mjs, tests/worktree-lifecycle.test.mjs
+scope_paths: scripts/install-local-skills.mjs, scripts/install-local-skills-helpers.mjs, scripts/worktree-lifecycle.mjs, scripts/worktree-lifecycle-helpers.mjs, tests/local-profile-installation.test.mjs, tests/worktree-lifecycle.test.mjs, tests/openspec-delivery.test.mjs
 scope_specs: none
 updated: 2026-12-12
 ---
