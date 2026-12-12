@@ -7,20 +7,91 @@
   "authority": "none",
   "evidence": {
     "source": "waves/wave-2026-12-12-w103-verification.json",
-    "sha256": "826e5b3e2f2182aaf7d92c5db14423e24aaa8e39cce7443e951327e1a8028c51"
+    "sha256": "d64100071f94b101cbcc2733691ec9a5bdbffaaa12e036d225564c6fffe05aea"
   },
   "friction": {
-    "status": "unavailable",
+    "status": "measured",
     "evidence": {
       "source": "waves/wave-2026-12-12-w103-friction.json",
-      "sha256": "9cff662253b03ea840687fdcdb9d7cf5cf92119a64d23ebb8cec2467fba651c3"
+      "sha256": "14efea5d5981f991952f871662e65163ca00bb23d5417faf4e4dc85cac742b56"
     },
-    "reason": "incomplete_or_invalid",
-    "receipt_retries": null,
-    "counts": null
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 1
+    }
   },
-  "candidates": [],
-  "provisional_hints": [],
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9krs900p89sc5s9rhmtpjzs",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w103-friction.json",
+        "sha256": "14efea5d5981f991952f871662e65163ca00bb23d5417faf4e4dc85cac742b56"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m9krs900ntmxwbd0g4hrgj8j",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w103-friction.json",
+        "sha256": "14efea5d5981f991952f871662e65163ca00bb23d5417faf4e4dc85cac742b56"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-governance-observation-01m9krs9002pj9azabfzm66dmr",
+      "slug": "wave-governance-observation",
+      "kind": "governance_observation",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w103-friction.json",
+        "sha256": "14efea5d5981f991952f871662e65163ca00bb23d5417faf4e4dc85cac742b56"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the prospective governance change."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9krs900p89sc5s9rhmtpjzs",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w103-friction.json",
+        "sha256": "14efea5d5981f991952f871662e65163ca00bb23d5417faf4e4dc85cac742b56"
+      }
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01m9krs900ntmxwbd0g4hrgj8j",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w103-friction.json",
+        "sha256": "14efea5d5981f991952f871662e65163ca00bb23d5417faf4e4dc85cac742b56"
+      }
+    }
+  ],
   "pitfalls_audit": {
     "active_count": 7,
     "target_max": 15,
