@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w107",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w107-verification.json",
+    "sha256": "392540c379598014893792da2d0fd0f5a8e5d472df840b1d3a9d4f5712bb106b"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w107-friction.json",
+      "sha256": "0e5aef7b94385dacdb20ad5bbce8739c3d49f78f0a3120ca57df28a5869673d0"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 107 shipped #802 (PR #804 at df8bc6f7) and #803 (PR #805 at 59afad2b) plus batched Archive PR #806 (8f162d02) in ~34m end-to-end with zero CI failures, zero Aikido threads, zero stale-base CI reruns, and zero human Decision Cards. Both parallel GPT-6.3-Astra medium Drivers finished in ~8m (19s apart), R1->R2 turnaround was overlapped cleanly (Driver A applied 4 R1 fixes in 1m15s while Opus 5.5 reviewed W107-B R1; Driver B applied R1 fixes in 53s while Opus 5.5 approved W107-A R2 in 48s), PR #804 CI ran in 2m21s, PR #805 CI ran in 2m52s, batched Archive PR #806 passed Opus 5.5 R1 in 51s and CI in 49s, and post-merge Verify skills (48964285519), Publish skills (48964285542), 4-profile local sync (9/9 packages), and 189/189 live GitHub Pages parity passed on first try.",
+    "preventable_roundtrips": "Zero CI or Aikido roundtrips across all 3 PRs (#804, #805, #806). Both changes had one R1->R2 Claude Opus 5.5 review round (catch: W107-A had narrowed stale-cap scanning inside clause filters and collapsed newlines before splitting; W107-B dropped 'Newly' from 'Newly governed status' during manual spec tightening). Keeping both Driver panes alive until R1 settled enabled ~1m R2 turnaround and overlapping Driver A's R2 fix with W107-B's R1 review saved ~3m of critical-path time.",
+    "token_efficiency": "Fresh 0%-context Wave 107 Supervisor closed retired Wave 106 pane (term_300755a9-0b59-4b6b-bcd6-e6604746abd1) on boot, pre-computed exact byte sizes and top verbose requirements across all 3 specs plus exact test line numbers (e.g., check-candidate.test.mjs:1740 'At most 42 files') before writing phase-brief.md, ran both Drivers in parallel with Orca tui-idle fast wakeups, sequenced W107-B's rebased R2 review after PR #804 merged, and batched both archives into PR #806. Zero context compactions.",
+    "unexpected_footguns": "1) When tightening 40+ requirements in openspec/specs deltas, small semantic qualifiers ('Newly', 'authority/execution', 'approved', 'instead') are easy to drop manually; Opus 5.5 R1 caught the retroactive 'Newly' widening cleanly. 2) Passing --prior-head to run-readonly-review.mjs after rebasing onto a newly merged sibling fails requireAncestor because the pre-rebase commit is no longer an ancestor, so post-rebase R2 correctly uses clean --base <new-main> --head <rebased-head>. 3) wiki.mjs brief-move uses --change-id/--lane (not --id/--to).",
+    "headroom_pressure": "All 22/22 OpenSpec specs are now comfortably below 32,000 B (largest: openspec-integration 31,321 B, release-train-supervision 29,986 B, delivery-wiki 29,663 B, contained-independent-review 29,582 B, native-test-scheduling 29,373 B) with 0 standalone MUST tokens and 0 headroomAlerts. wiki-delivery-sync file ceiling raised 38->42 (4 free slots under Hermes's 50-file limit). Top skill scripts sit around 39.7-40.1 KB (6 KB below 46 KB warn / 10 KB below 50 KB cap), making A1 Phase 2 pure-helper splits in autonomous-implementation-review and openspec-delivery the clean next headroom investment. runbooks/pitfalls.md remains minimal at 7/15 [external] rules (needs_pruning: false).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 107 claiming, parallel Driver execution, R1->R2 reviews, PR #804-#806 merges, batched archive, issue closures (#802, #803), 4-profile sync, and 189/189 live GitHub Pages parity verification.",
+    "plan_overhaul_actions": "1) Shipped #802 (PR #804 at df8bc6f7, Archive PR #806 at 8f162d02) and #803 (PR #805 at 59afad2b, Archive PR #806 at 8f162d02), verified both issues CLOSED, synced all 4 local profiles (9/9 packages), and verified Verify skills (48964285519), Publish skills (48964285542), and 189/189 live Pages parity. 2) Split superseded later/ stub script-monolith-pure-helper-splits-01m9mkp44h7h3msv6fga9nmrmf (deleted via git rm) into two concrete sequenced next/ briefs: reviewer-monolith-pure-helper-split-01m9mxgfbkybd52c8jpzjjh8cg (priority 95, Wave 108-A, extracting review-stream-audit.mjs + review-schemas.mjs and updating delegated-delivery.mjs) and delivery-monolith-pure-helper-split-01m9mxgffa8qe5tbndvh9bphzj (priority 90, Wave 109-A, depending on Wave 108-A to avoid delegated-delivery.mjs collisions). 3) Minted 100%-disjoint Wave 108-B brief w107-r2-contract-and-spec-clarity-polish-01m9mxgfdez559wgvwf7ap5wy1 (priority 94, next/) closing W107-A R2's unit-scoped script threshold guard in check-candidate-contracts.mjs and W107-B/Archive R1's 4 minor spec wording restorations with zero sharedCompanions."
+  }
+}

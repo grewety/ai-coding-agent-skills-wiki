@@ -5,9 +5,11 @@ project: ai-coding-agent-skills
 slug: delivery-wiki-spec-and-package-headroom
 change_id: delivery-wiki-spec-and-package-headroom-01m9msv0sm9g7xpm5a39y3trbz
 github_issue: 802
-lane: now
-status: active
-stage: implementing
+prs: "804, 806"
+lane: shipped
+status: shipped
+stage: archived
+summary: "Relieve delivery-wiki Spec (31,997 B) and wiki-delivery-sync (38/38 Files) Headroom"
 track: loop-improvement
 priority: 95
 depends_on: none
@@ -16,6 +18,9 @@ next_action: Wave 107-A Driver implementing delivery-wiki spec headroom, 42-file
 scope_paths: openspec/specs/delivery-wiki, AGENTS.md, scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: df8bc6f7
+receipt_sha256: none
 ---
 
 # Change Brief: Relieve `delivery-wiki` Spec (`31,997 B`) & `wiki-delivery-sync` (`38/38` Files) Headroom

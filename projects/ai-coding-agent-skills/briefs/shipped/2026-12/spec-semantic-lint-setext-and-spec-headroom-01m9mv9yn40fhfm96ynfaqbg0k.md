@@ -5,9 +5,11 @@ project: ai-coding-agent-skills
 slug: spec-semantic-lint-setext-and-spec-headroom
 change_id: spec-semantic-lint-setext-and-spec-headroom-01m9mv9yn40fhfm96ynfaqbg0k
 github_issue: 803
-lane: now
-status: active
-stage: implementing
+prs: [805, 806]
+lane: shipped
+status: shipped
+stage: archived
+summary: "Close CommonMark Setext Preamble Gap and Relieve native-test-scheduling & contained-independent-review Spec Headroom"
 track: loop-improvement
 priority: 94
 depends_on: none
@@ -16,6 +18,9 @@ next_action: Wave 107-B Driver implementing setext preamble lint fix and native-
 scope_paths: openspec/specs/native-test-scheduling, openspec/specs/contained-independent-review, scripts/spec-semantic-lint.mjs, tests/openspec-metadata.test.mjs
 scope_specs: native-test-scheduling, contained-independent-review
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 59afad2b
+receipt_sha256: none
 ---
 
 # Change Brief: Close CommonMark Setext Preamble Gap and Relieve `native-test-scheduling` & `contained-independent-review` Spec Headroom
