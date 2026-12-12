@@ -4,16 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: test-shard-run-di-and-sinks-closure-for-scope-polish
 change_id: test-shard-run-di-and-sinks-closure-for-scope-polish-01m9nh0je5yync46chta5ga83s
-github_issue: null
-lane: now
-status: ready
-stage: brief
+github_issue: 857
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "860, 861"
+next_action: Watching PR #860 CI and Aikido checks
+worktree_head: 927da494be161f165089507d896953092c52e024
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/check-candidate-sinks.mjs, tests/check-candidate.test.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 86d0c183dd22195ff983da2a267de248de27ba0e
+receipt_sha256: none
+summary: "Fixed closure TDZ and loop/catch sink scoping in check-candidate-sinks.mjs (15,961 B) and added cross-platform runTestFiles Linux DI tests (#857, PR #860, Archive #861)"
 ---
 
 # Change Brief: Direct `runTestFiles` Linux Branch DI Test & Closure/Loop Scoped Runtime FS Tracking

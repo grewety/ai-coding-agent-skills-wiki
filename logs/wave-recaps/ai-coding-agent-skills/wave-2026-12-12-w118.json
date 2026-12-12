@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w118",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w118-verification.json",
+    "sha256": "743d8fff9abfddc0138c614fee2ae3bbd0195735c586148d4b75ea82b544c87a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w118-friction.json",
+      "sha256": "79908dd449a011cc207e4fb4604bad6b5d180bb4d175b4aff7849bddd582e621"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 118 shipped #858 (PR #859 at 2cc7ca8a) and #857 (PR #860 at 86d0c183) plus batched Archive PR #861 (2823eab6) in ~26m end-to-end (16:26Z-16:52Z) with ZERO CI failures, ZERO Aikido PR threads, and ZERO human Decision Cards. Parallel GPT-6.3-Astra medium Drivers via piped-stdin codex exec finished in 5m39s (W118-A #857, 43.7k tokens) and 7m30s (W118-B #858, 67.7k tokens). W118-B passed Opus 5.5 R1 (1m06s, approve) and cleared PR #859 CI + Aikido in 2m54s on first push, merging at 2cc7ca8a while W118-A executed its R2 fix (3m26s, 33.8k tokens) and passed Opus 5.5 R2 (1m12s, approve). W118-A then rebased cleanly onto 2cc7ca8a, passed 172/172 tests and check-candidate, and cleared PR #860 CI + Aikido in 2m53s on first push. Batched Archive PR #861 passed Opus 5.5 closure review (27s, 0 findings) overlapped inside CI (35s), followed by 4-profile sync (9/9), Verify skills (48999871258), Publish skills (48999871322, 1m37s), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "1) W118-B achieved zero roundtrips across Driver, Opus 5.5 R1, CI, and Aikido by pre-grepping all 14 literal + regex-escaped 0.38.20/1.28.20 pins and listing safe AIR-exclusive destination modules while forbidding edits to the 13 shared mirrored modules and unrelated fs/process imports. 2) W118-A required one productive R2 review roundtrip (3m26s Driver + 1m12s R2) because the initial braceless for-body scope-end used cleanupExpressionEnd(..., /^[;}]$/), which leaked past nested braced statements and ASI lines; future parser/scanner briefs should explicitly require compound-statement recursion + ASI/semicolon-free test cases up front. 3) Checking --help on codex exec, wiki.mjs brief-move, archive-change.mjs, and verify-pages-parity.mjs eliminated all CLI flag slips.",
+    "token_efficiency": "Fresh 0%-context Wave 118 Supervisor closed retired Wave 117 pane (term_84ec20c6) on boot (preserving unrelated operator pane term_71f1aaf6), overlapped W118-A R1 review with W118-B execution, overlapped W118-B R1 + PR #859 CI + merge with W118-A R2 fix + R2 review, overlapped Opus 5.5 closure review inside Archive PR #861 CI, and batched both archives into PR #861. Zero context compactions.",
+    "unexpected_footguns": "1) W118-A Opus 5.5 R1 caught a real medium security-gate defect in scripts/check-candidate-sinks.mjs:117 (braceless for-loop body ending at first ; leaked past nested braced compound statements and ASI lines), fixed in R2. 2) W118-A Opus 5.5 R2 noted 2 low advisories in scripts/check-candidate-sinks.mjs (expression-bodied arrow function boundary at line 50; labeled braceless loops and bare regex-literal ASI ends at line 125) and scripts/check-candidate-sinks.mjs reached 15,961 B (39 B below 16,000 B cap) — both targeted with headroom extraction in Wave 119-A. 3) W118-B Opus 5.5 R1 noted 2 low test-depth advisories in tests/review-candidate.test.mjs (thin legacyReplayResult approach-mode/rejection coverage and undefined fields in checkLocalFixBinding/checkCitationScope fixtures) — also targeted in Wave 119-A.",
+    "headroom_pressure": "All 4 autonomous-implementation-review >33.5 KB scripts dropped to 29.4-32.4 KB (worker-handoff.mjs 29,412 B, review-direct-worktree.mjs 31,825 B, review-schemas.mjs 31,835 B, review-candidate.mjs 32,411 B; destination run-implementer.mjs 23,242 B; +0 files staying 44/45, zero added FS sinks). Only 3 packaged skill scripts repo-wide remain >33.5 KB — all in openspec-delivery (protected-finish.mjs 33,827 B, delegated-delivery.mjs 33,803 B, delivery-preflight.mjs 33,523 B, plus pr-fix-lineage.mjs 33,172 B and change-guard.mjs 33,115 B) — all 5 targeted in Wave 119-B (+0 files staying 45/45, bumping openspec-delivery/openspec-development 1.24.24). Root scripts/check-candidate-sinks.mjs is at 15,961/16,000 B (targeted for headroom relief in Wave 119-A). All 22/22 specs remain well below cap (0 headroomAlerts) and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 118 claiming, parallel Driver execution, automatic zero-drift R2 fix for W118-A's medium scanner defect, Opus 5.5 R1/R2/closure reviews, PR #859-#861 merges, batched archive, issue closures (#857, #858), 4-profile sync, Verify/Publish skills, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #857 (PR #860 at 86d0c183, Archive PR #861 at 2823eab6) and #858 (PR #859 at 2cc7ca8a, Archive PR #861 at 2823eab6), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (48999871258), Publish skills (48999871322), and 192/192 live Pages byte parity. 2) Minted Wave 119-A (sinks-arrow-label-regex-and-air-test-depth-polish-01m9njnz8w5jy0f8grch74d7nm, priority 96, next/) to close all 4 Wave 118 Opus 5.5 low advisories and reclaim headroom on scripts/check-candidate-sinks.mjs (< 15,600 B). 3) Minted 100%-disjoint Wave 119-B (openspec-delivery-top5-33kb-pure-helper-split-01m9njnzb1z2bq4e53bmw0gqfa, priority 95, next/, zero sharedCompanions with W119-A) to split all 5 openspec-delivery >33.0 KB scripts below 33.0 KB (+0 files staying 45/45, eliminating all >33.5 KB packaged skill scripts repo-wide, bumping openspec-delivery/openspec-development 1.24.24). 4) Carried waves_remaining decremented 4 -> 3; rotating to fresh 0%-context Wave 119 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

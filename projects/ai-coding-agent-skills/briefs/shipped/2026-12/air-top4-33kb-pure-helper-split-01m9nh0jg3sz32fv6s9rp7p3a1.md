@@ -4,16 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: air-top4-33kb-pure-helper-split
 change_id: air-top4-33kb-pure-helper-split-01m9nh0jg3sz32fv6s9rp7p3a1
-github_issue: null
-lane: now
-status: ready
-stage: brief
+github_issue: 858
+lane: shipped
+status: shipped
+stage: merged
+prs: "859, 861"
+next_action: Merged PR #859; awaiting Wave 118-A merge for batched archive
+worktree_head: f68ca3c2ffacc5846ee190136552bc6cad3f109c
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/openspec-orchestration-core.test.mjs, tests/low-touch-review.test.mjs, tests/review-direct-runtime.test.mjs, tests/review-candidate.test.mjs, tests/worker-handoff.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 2cc7ca8a8ca14b1f074213ff62678d29cb160cda
+receipt_sha256: none
+summary: "Split pure helpers from top 4 autonomous-implementation-review >33.5 KB scripts into run-implementer.mjs (29.4-32.4 KB, +0 files at 44/45, zero added FS sinks) and synced 0.38.21 / autonomous-orchestration 1.28.21 (#858, PR #859, Archive #861)"
 ---
 
 # Change Brief: Split Top 4 `autonomous-implementation-review` `>33.5 KB` Scripts (`+0` Files) Below 33.0 KB
