@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: script-cap-recalibration-and-tab-cleanup
 change_id: script-cap-recalibration-and-tab-cleanup-01m9mkp42mx634cgz6c4725xbc
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/793
+lane: now
+status: implementing
+stage: implementing
+worktree_head: 34d38b1900098778c1d281612643b5e15a81d4b4
+next_action: Wave 105-A Driver implementing script cap recalibration, file-slot updates, and 2-space cleanup
 track: loop-improvement
 priority: 94
 depends_on: none

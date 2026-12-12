@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-w104-r1-and-win-bash-ci-fix
 change_id: spec-semantic-lint-w104-r1-and-win-bash-ci-fix-01m9mqtb737dj1jrg17f4bfae6
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/794
+lane: now
+status: implementing
+stage: implementing
+worktree_head: 34d38b1900098778c1d281612643b5e15a81d4b4
+next_action: Wave 105-B Driver fixing Windows Git-Bash resolution and Wave 104-A R1 spec-lint advisories
 track: loop-improvement
 priority: 93
 depends_on: none
