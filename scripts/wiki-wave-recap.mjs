@@ -1,4 +1,5 @@
 import { constants, closeSync, fstatSync, openSync, readSync } from "node:fs";
+import { userInfo } from "node:os";
 import path from "node:path";
 import { assertFileSnapshot, atomicWrite, briefIdClaims, fileSnapshot, generateChangeId, git, lanes,
   markdownOutsideCode, matchesBriefIdentity, parseFrontmatter, projectNames, projectRepository, readText,
@@ -176,6 +177,15 @@ function driftRequest(snapshot, capability, waveDigest, allSpecs) {
   return { request_id, ...packet };
 }
 
+function checkDriftSummary(summary) {
+  const localPath = /\b[a-z]:[\\/]|\\\\|(?<![\w.-])[\\/~]|(?:\$HOME\b|%USERPROFILE%|\$env:USERPROFILE\b)/i;
+  const username = userInfo().username.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (localPath.test(summary) || /\buser[ _-]?name\s*[:=]/i.test(summary) ||
+      new RegExp("(?<![\\w-])" + username + "(?![\\w-])", "i").test(summary)) {
+    throw new Error("Invalid drift summary: remove absolute paths, home directories and usernames");
+  }
+}
+
 function validateDivergence(snapshot, request, item) {
   if (!["spec-ahead", "code-ahead", "contradiction"].includes(item?.type) ||
       typeof item.key !== "string" || !slugPattern.test(item.key) || item.key.length > 80 ||
@@ -183,6 +193,7 @@ function validateDivergence(snapshot, request, item) {
       !item.summary.trim() || item.summary.length > 500 || !Array.isArray(item.citations)) {
     throw new Error("Invalid drift finding");
   }
+  checkDriftSummary(item.summary);
   const cited = new Set();
   for (const citation of item.citations) {
     const match = typeof citation === "string" && /^([\w.@+/-]+):([1-9]\d*)$/.exec(citation);
@@ -228,13 +239,13 @@ function driftCandidates(record, drift) {
   const unique = new Map();
   for (const finding of drift.findings) {
     if (!finding.confirmed) continue;
-    const { capability, key, type, citations } = finding;
+    const { capability, key, type, summary, citations } = finding;
     const drift_key = capability + "/" + key;
     if (unique.has(drift_key)) continue;
     const slug = "drift-" + sha256Hex(drift_key).slice(0, 20);
     unique.set(drift_key, { ...candidateIdentity(record, slug), drift_key, kind: type, capability,
       count: 1, evidence: drift.evidence, status: "brief", gate: "full-delivery",
-      detail: `Verify ${type} in ${capability} (${key}). Evidence: ${citations.join(", ")}` });
+      detail: `Verify ${type} in ${capability} (${key}). ${summary.trim().replace(/\s+/g, " ")}\n\nEvidence: ${citations.join(", ")}` });
   }
   return [...unique.values()];
 }

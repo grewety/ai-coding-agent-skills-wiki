@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import childProcess, { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
-import { tmpdir } from "node:os";
+import { tmpdir, userInfo } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -1483,6 +1483,11 @@ function driftFixture(t) {
   return { root, repo, briefs, ids, recap, save };
 }
 
+test("wave-recap help documents automatic drift activation", () => {
+  assert.match(run(process.execPath, [wiki, "wave-recap", "--help"], checkout),
+    /shipped_change_ids automatically activates the drift audit without a flag/i);
+});
+
 test("wave-recap scopes drift to shipped specs and binds requests to committed files", (t) => {
   const { repo, recap, save } = driftFixture(t);
   writeFileSync(path.join(repo, "openspec/specs/alpha/spec.md"), "Uncommitted\n");
@@ -1498,6 +1503,23 @@ test("wave-recap scopes drift to shipped specs and binds requests to committed f
   assert.deepEqual(recap().drift, { scope: "shipped", requests: [], findings: [], complete: true });
   save("legacy");
   assert.equal(Object.hasOwn(recap(), "drift"), false);
+});
+
+test("wave-recap rejects private drift summaries before writing any output", (t) => {
+  const { root, briefs, recap } = driftFixture(t);
+  const { requests } = recap().drift;
+  const results = requests.map(({ request_id }) => ({ request_id, findings: [] }));
+  for (const value of ["C:\\work", "D:/work", "\\\\server\\share", "/opt/work",
+    ["", "Users", "fixture"].join("/"), ["", "home", "fixture"].join("/"),
+    "~/work", "~fixture/work", "username=fixture", userInfo().username]) {
+    results[0].findings = [{ key: "disabled", type: "contradiction", confirmed: false,
+      summary: "Observed " + value, citations: [requests[0].spec + ":1", "src.mjs:1"] }];
+    writeFileSync(path.join(root, "results.json"), JSON.stringify(results));
+    assert.throws(() => recap("--findings", "results.json", "--write-recap", "--write-briefs"),
+      /Invalid drift summary/);
+    assert.equal(existsSync(path.join(root, "logs/wave-recaps/demo/audit.json")), false);
+    assert.deepEqual(readdirSync(path.join(briefs, "later")), []);
+  }
 });
 
 test("wave-recap validates drift coverage and promotes only unique confirmed findings across active lanes", (t) => {
@@ -1517,6 +1539,10 @@ test("wave-recap validates drift coverage and promotes only unique confirmed fin
     citations: [requests[0].spec + ":1", "src.mjs:1"] };
   for (const [invalid, error] of [
     [{ type: "unknown" }, /Invalid drift finding/],
+    [{ type: null }, /Invalid drift finding/],
+    [{ key: "bad key" }, /Invalid drift finding/],
+    [{ citations: [] }, /requires spec and implementation/],
+    [{ citations: [requests[0].spec + ":1", "src.mjs:2"] }, /Invalid drift citation/],
     [{ citations: [requests[0].spec + ":1", "../src.mjs:1"] }, /Invalid drift citation/],
     [{ citations: [requests[0].spec + ":2", "src.mjs:1"] }, /Invalid drift citation/],
     [{ citations: ["src.mjs:1"] }, /requires spec and implementation/],
@@ -1528,6 +1554,13 @@ test("wave-recap validates drift coverage and promotes only unique confirmed fin
   results[0].findings = [finding, finding, { ...finding, key: "maybe", confirmed: false }];
   assert.equal(submit().candidates.length, 1);
   assert.deepEqual(later(), []);
+  for (const lane of ["now", "next", "later"]) {
+    const broken = path.join(briefs, lane, "broken.md");
+    writeFileSync(broken, "---\ntype: brief\n");
+    assert.throws(() => submit("--write-briefs"), new RegExp("Cannot verify drift duplicates in " + lane));
+    assert.deepEqual(later(), lane === "later" ? ["broken.md"] : []);
+    rmSync(broken);
+  }
   const { commit_paths, ...final } = submit("--write-recap", "--write-briefs");
   assert.equal(commit_paths.length, 2);
   assert.equal(final.drift.findings.length, 3);
@@ -1536,6 +1569,7 @@ test("wave-recap validates drift coverage and promotes only unique confirmed fin
   const [name] = later();
   let file = path.join(briefs, "later", name);
   assert.match(readFileSync(file, "utf8"), /drift_key: alpha\/disabled/);
+  assert.match(readFileSync(file, "utf8"), /\n---\n[^]*Default differs/);
   for (const lane of ["later", "next", "now"]) {
     if (lane !== "later") {
       const target = path.join(briefs, lane, name);

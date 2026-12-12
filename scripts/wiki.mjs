@@ -193,7 +193,8 @@ friction hints. Planning performs no writes or launches.`,
   "wave-recap": `Usage:
   node scripts/wiki.mjs wave-recap --project <name> --evidence-root <absolute-dir> --wave-record <relative-json> [--all-specs] [--findings <relative-json>] [--write-recap] [--write-briefs] [--prune-pitfalls] [--dry-run] [--root <dir>]
 
-Preview drift requests from shipped_change_ids in the closed record. Use --all-specs only for an approved full sweep.
+A closed wave record containing shipped_change_ids automatically activates the drift audit without a flag.
+Use --all-specs only for an approved full sweep.
 Pass --findings relative to the evidence root with one {request_id, findings: [...]} per request in a JSON array.
 Each finding needs key, type, summary, confirmed and path:line citations for both the spec and implementation.
 Emit a JSON audit. The write flags separately persist the recap and later briefs.`,
