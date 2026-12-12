@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w99",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w99-verification.json",
+    "sha256": "58c1ce7bae1adb4d689cca8bf37f5da40b598132234002b395be2d9eee767e91"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w99-friction.json",
+      "sha256": "96128982c7443a9febed3ddfbb04ea262e74a602d000ed301236f4e483bf9747"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 99 shipped all 3 disjoint briefs (#755, #756, #757) in ~32m total wall time with 100% R1 Claude Opus 5.5 first-pass approvals, zero CI failures, and zero Aikido PR threads: W99-B (#756) committed cb121d0e in 4m33s, passed R1 Claude Opus 5.5 in 58s, and merged PR #758 (08a6fc3b) in 3m30s; W99-C (#757) committed f6239ef5 in 4m41s, passed R1 Claude Opus 5.5 in 49s, rebased cleanly onto post-#758 main (98f558a6), and merged PR #759 (edc89932) in 3m10s; W99-A (#755) was the critical path at 14m34s implementation (893b972f, strictly in-file across 3 scripts + 13 release companions), passed R1 Claude Opus 5.5 with 0 findings in 1m37s, rebased cleanly onto post-#759 main (edf11368), and merged PR #760 (aa802f79) in 3m00s. Batched Archive PR #761 (a51a0869 -> 3baec22c) passed closure R1 review (0 findings) in 35s with zero permission denials and fast docs-only CI in 44s; post-merge Verify skills (48916135273) + Publish skills (48916135307) settled green with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "Zero review rework rounds and zero stale-base CI reruns occurred across all 4 PRs (#758-#761). One minor intra-Driver retry occurred in W99-A (a targeted test shard needed Git for Windows sh on PATH on retry inside the sandbox), adding ~2m to W99-A's critical path while still remaining well overlapped with W99-B/W99-C reviews and merges. All 3 feature changes and the batched archive passed Claude Opus 5.5 R1 on the first try.",
+    "token_efficiency": "Fresh 0%-context Wave 99 Supervisor closed retired Wave 98 pane (term_de72218a-bd01-41d9-bd40-1418f00d60f2) on boot, piped phase briefs directly over stdin into ephemeral codex exec Drivers (zero TUI paste stalls, instant completion wakeups, zero NTFS ACL mutations on owner-private $RECORDS_ROOT), overlapped W99-B/W99-C R1 reviews and PR #758 merge with W99-A execution, serialized PR #759 and PR #760 rebases for zero stale-base CI reruns, and completed Wave 100 spec/script headroom audits during PR #759/#760 CI waits with zero context compactions.",
+    "unexpected_footguns": "1) W99-C's initial implementation used a path-regex exemption (`archived`) inside production scripts/spec-semantic-lint.mjs so archive-replay tests in tests/check-candidate.test.mjs pass; Claude Opus 5.5 R1 flagged that an explicit `{ fail, formatting = true }` option is cleaner and safer for relative paths starting with YYYY-MM-DD- (scheduled for Wave 100-C). 2) W99-B's classFieldContinuations guard can suppress a following string-keyed method if a class-field initializer ends with ordinary identifier values `of` or `async` before a newline, and relational fixtures swapped string/computed keys for `if(file)` (both scheduled for Wave 100-C). 3) Standalone opengrep-cli was not present in ~/.cache/aikido-mcp on this host; offline script_sast_sinks + online Aikido Security: check code covered all 4 PRs cleanly.",
+    "headroom_pressure": "Wave 99 relieved the final 3 skill scripts above 40,000 B (protected-finish.mjs 40,381->39,983 B, delivery-preflight.mjs 40,361->39,979 B, delivery-cli.mjs 40,155->39,958 B), bringing 111/111 (100%) of all skill scripts strictly < 40,000 B (largest: review-spend.mjs at 39,995 B) and all repo scripts < 38,000 B (largest: check-candidate.mjs at 37,815 B). Post-Wave-99 live audit confirms ONLY 2 of 22 openspec/specs/*/spec.md files remain > 32,000 B (delivery-wiki at 33,013 B and contained-independent-review at 32,746 B — both targeted in Wave 100-A and 100-B to bring 22/22 specs < 32,000 B). 75 test files unchanged; runbooks/pitfalls.md stays minimal at 7/15 [external] rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across all 3 changes, 4 PR merges, batched archive, local profile sync, Pages parity verification, and Wave 100 planning (pure Zero-Touch Wave-Train execution under carried bounds).",
+    "plan_overhaul_actions": "1) Shipped all 3 Wave 99 briefs (#755 via PR #760 at aa802f79, #756 via PR #758 at 08a6fc3b, #757 via PR #759 at edc89932) via batched Archive PR #761 (3baec22c), verified Issues #755-#757 closed, synced all 4 local profiles (9 packages each, openspec-delivery 1.24.17), and verified Verify skills (48916135273), Publish skills (48916135307), and 189/189 live GitHub Pages byte parity. 2) Minted 3 new 100%-disjoint, 0-shared-companion loop-improvement briefs into next/ for a full 3-way parallel Wave 100: priority-95 delivery-wiki-spec-headroom-relief-01m9kzh38hm3yv9wefj8gc6mjz (33,013 B -> < 32,000 B via clean OpenSpec delta, fast docs-only CI), priority-85 contained-independent-review-spec-headroom-relief-01m9kzh3aprx67v7e44symqt2p (32,746 B -> < 32,000 B via clean OpenSpec delta, fast docs-only CI, bringing 22/22 specs < 32,000 B), and priority-75 check-candidate-and-spec-lint-r1-polish-01m9kzh3cy7xzm6p7eymy3ecv6 (closing all Wave 99-B & 99-C R1 advisories: explicit `{ fail, formatting = true }` option in scripts/spec-semantic-lint.mjs and `of`/`async` identifier ASI + relational key-form fixtures in scripts/recursive-cleanup-check.mjs + tests/). 3) runbooks/pitfalls.md remains minimal at 7/15 [external] rules with zero pruning needed."
+  }
+}

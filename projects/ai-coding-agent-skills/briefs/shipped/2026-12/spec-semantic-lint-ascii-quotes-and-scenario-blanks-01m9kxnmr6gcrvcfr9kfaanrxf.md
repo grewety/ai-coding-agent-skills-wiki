@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: spec-semantic-lint-ascii-quotes-and-scenario-blanks
 change_id: spec-semantic-lint-ascii-quotes-and-scenario-blanks-01m9kxnmr6gcrvcfr9kfaanrxf
 github_issue: 757
-lane: now
-status: active
-stage: implementing
-worktree_head: 8f56ad1f7fbc196b3f0f5573c1b8b696acaaa1d2
-next_action: Running Wave 99-C Codex Driver (ASCII quotes + preserved scenario blank lines in spec-semantic-lint)
+lane: shipped
+status: shipped
+stage: merged
+prs: "759, 761"
+worktree_head: edc899320beba9dff35bf4e387ced972e43f46da
+next_action: PR #759 merged at edc89932; awaiting batched Wave 99 archive PR and brief-ship
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: scripts/spec-semantic-lint.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: edc899320beba9dff35bf4e387ced972e43f46da
+receipt_sha256: none
+summary: "Extended checkModifiedSpecSemantics in scripts/spec-semantic-lint.mjs (4,208 B) to reject newly introduced typographic quotes and stripped scenario blank lines on active deltas, with regression tests in tests/openspec-metadata.test.mjs (Issue #757, PR #759 at edc89932, Archive PR #761 at 3baec22c)"
 ---
 
 # Change Brief: Enforce ASCII Quotes and Preserved Scenario Blank Lines in `spec-semantic-lint`

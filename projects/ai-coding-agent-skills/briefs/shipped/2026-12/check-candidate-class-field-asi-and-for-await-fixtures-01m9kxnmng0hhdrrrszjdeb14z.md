@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-class-field-asi-and-for-await-fixtures
 change_id: check-candidate-class-field-asi-and-for-await-fixtures-01m9kxnmng0hhdrrrszjdeb14z
 github_issue: 756
-lane: now
-status: active
-stage: implementing
-worktree_head: 8f56ad1f7fbc196b3f0f5573c1b8b696acaaa1d2
-next_action: Running Wave 99-B Codex Driver (class-field ASI boundary + for-await/.of fixtures)
+lane: shipped
+status: shipped
+stage: merged
+prs: "758, 761"
+worktree_head: 08a6fc3b888663a9d8d1a0ba20a448ce36661281
+next_action: PR #758 merged at 08a6fc3b; awaiting batched Wave 99 archive PR and brief-ship
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: scripts/recursive-cleanup-check.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 08a6fc3b888663a9d8d1a0ba20a448ce36661281
+receipt_sha256: none
+summary: "Narrowed class-body newline ASI boundary in scripts/recursive-cleanup-check.mjs (18,853 B) and pinned for-await, .of/?.of, relational, and multiline class-field initializer fixtures in tests/check-candidate.test.mjs (Issue #756, PR #758 at 08a6fc3b, Archive PR #761 at 3baec22c)"
 ---
 
 # Change Brief: Tighten `check-candidate` Class-Field ASI Boundary and Pin `for-await`/`.of` Fixtures
