@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-spec-closure-r1-polish
 change_id: delivery-wiki-spec-closure-r1-polish-01m9m42xrfwapx9w5wmq42yxax
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/771
-lane: now
-status: active
-stage: implementing
-worktree_head: e0d7bcb6d356a80c69504b05d785840d0c4a6675
-next_action: Running Wave 101-C Codex Driver in isolated worktree
+github_issue: 771
+lane: shipped
+status: shipped
+stage: merged
+prs: "773, 774"
+worktree_head: 31485f108c01ba3bdef85bec6e371b7ff325d9b7
+next_action: Merged via PR #773; waiting for Wave 101-A to batch-archive
 track: loop-improvement
 priority: 75
 depends_on: none
 scope_paths: openspec/specs/delivery-wiki/spec.md
 scope_specs: delivery-wiki
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 31485f10
+receipt_sha256: none
+summary: "Restored consistent SHALL normative keywords (all 38 MUST -> SHALL, 0 MUST remaining) and short skill qualifier on openspec/specs/delivery-wiki/spec.md (31,960 B < 32,000 B, 40 B headroom) via OpenSpec delta (Issue #771, PR #773 at 31485f10, Archive PR #774 at 224c76d8)"
 ---
 
 # Change Brief: Restore Consistent `SHALL` Keywords and `short skill` Qualifier in `delivery-wiki` Spec (`< 32,000 B`)

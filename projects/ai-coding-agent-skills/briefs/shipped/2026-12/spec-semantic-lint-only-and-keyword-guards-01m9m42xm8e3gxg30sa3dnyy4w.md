@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-only-and-keyword-guards
 change_id: spec-semantic-lint-only-and-keyword-guards-01m9m42xm8e3gxg30sa3dnyy4w
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/769
-lane: now
-status: active
-stage: implementing
-worktree_head: e0d7bcb6d356a80c69504b05d785840d0c4a6675
-next_action: Running Wave 101-A Codex Driver in isolated worktree
+github_issue: 769
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "775, 776"
+worktree_head: 3f826e440d0da915f529429f08dabadbd7dbc5e5
+next_action: Waiting for PR #775 full cross-OS CI and Aikido checks to settle
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/spec-semantic-lint.mjs, tests/openspec-metadata.test.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: b7e292f8
+receipt_sha256: none
+summary: "Added offline only-exclusivity and SHALL/MUST normative keyword consistency guards to scripts/spec-semantic-lint.mjs (5,054 B) under formatting !== false and pinned Wave 100-C R1 falsy formatting and ASI class-field test fixtures (Issue #769, PR #775 at b7e292f8, Archive PR #776 at 5ee83f6b)"
 ---
 
 # Change Brief: Enforce `only`-Exclusivity and Normative Keyword Consistency in `spec-semantic-lint` + Wave 100-C R1 Test Pins

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w101",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w101-verification.json",
+    "sha256": "0ee850a885d1a12aa93865a4c9fc5e3224e60707ee63afb8704bc075f6a66d20"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w101-friction.json",
+      "sha256": "d01d5cf339759d2e44e6a8c0b28b46d24d86a23814f6140ec4367eccb2d83a25"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 101 shipped all 3 disjoint briefs (#769, #770, #771) end-to-end in ~24m wall time (3x faster than Wave 100's 74m) with 5/5 first-try Claude Opus 5.5 R1 approvals, zero CI failures, and zero Aikido PR threads: W101-B (#770) committed e2f91e4 in 2m23s (low reasoning, 69.9k tokens), passed Opus 5.5 R1 approve (0 findings) in 28s, and merged PR #772 (084dc6ae) in 45s (docs-only CI); W101-C (#771) committed 6632c29 in 4m24s (low reasoning, 70.1k tokens, 31,960 B projected, 0 MUST), rebased onto 084dc6ae (c540e86b), passed Opus 5.5 R1 approve in 53s, and merged PR #773 (31485f10) in 45s; Archive PR #774 (88d5a661 -> 224c76d8) archived W101-B/C in 24s, passed Opus 5.5 closure R1 approve in 51s, and merged in 46s; W101-A (#769) committed 52e1cd3 in 6m15s (medium reasoning, 122.5k tokens, scripts/spec-semantic-lint.mjs 5,054 B), rebased onto post-#774 main (3f826e44), passed Opus 5.5 R1 approve in 1m5s, and merged PR #775 (b7e292f8) in 2m54s (full 11-job cross-OS CI); Archive PR #776 (623187ed -> 5ee83f6b) passed Opus 5.5 closure R1 approve (0 findings) in 22s and settled in 46s. Post-merge Verify skills (48926695322) + Publish skills (48926695057, 1m28s build + 12s deploy) settled green with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "Zero review rework rounds and zero stale-base CI reruns across all 5 PRs (#772-#776). One sequencing dependency surfaced cleanly before W101-A's review: because check-candidate.mjs runs archive_projection across all active changes under openspec/changes/, W101-A's new MUST->SHALL guard immediately flagged unarchived sibling W101-C (#771) on main; archiving W101-B and W101-C first via PR #774 resolved it in ~2m without touching W101-A's code, and Wave 102-A adds an explicit `<!-- switch-normative: <name> -->` opt-in so deliberate normative normalizations never block sibling lint runs.",
+    "token_efficiency": "Fresh 0%-context Wave 101 Supervisor closed retired Wave 100 pane (term_c106b378-5fb4-4085-a121-5e79566b697f) on boot, applied Wave 100's low-reasoning lesson to both spec-delta Drivers (W101-B 69.9k tokens / 2m23s, W101-C 70.1k tokens / 4m24s) while keeping medium reasoning for W101-A's code/tests (122.5k tokens / 6m15s), overlapped W101-B/C reviews and merges while W101-A implemented, and completed the headroom audit and Wave 102 brief minting during post-merge main CI waits with zero context compactions.",
+    "unexpected_footguns": "1) openspec/specs/delivery-wiki/spec.md actually held 38 standalone MUST occurrences (not 35 estimated in the brief); proactive pre-dispatch inspection caught the exact count (+38 B) before launching W101-C so the Driver hit 31,960 B with 0 MUST on the first try. 2) `worktree-lifecycle.mjs retire` requires `--force-branch` after a GitHub squash merge because the local branch commit is not an ancestor of origin/main. 3) `wiki.mjs brief-move` uses `--lane now` (not `--to`), and `brief` frontmatter `github_issue` should store the bare issue number (`769`, not full URL) so `wiki.mjs view` renders `#769` cleanly.",
+    "headroom_pressure": "All 22/22 openspec/specs/*/spec.md remain strictly < 32,000 B (tightest: native-test-scheduling 31,999 B, delivery-wiki 31,960 B with 0 MUST, contained-independent-review 31,861 B, openspec-integration 30,552 B, release-train-supervision 29,986 B). All 111/111 skill scripts remain strictly < 40,000 B (tightest: review-spend.mjs 39,995 B, review-preflight.mjs 39,992 B, review-direct-worktree.mjs 39,990 B), all repo scripts < 38,000 B (check-candidate.mjs 37,815 B, spec-semantic-lint.mjs 5,054 B), 75 test files unchanged, and runbooks/pitfalls.md remains minimal at 7/15 `[external]` rules (0 untracked, 0 shipped-fix links).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across all 3 changes, 5 PR merges, 2 OpenSpec archives, 4-profile local sync, live Pages parity verification, and Wave 102 planning (pure Zero-Touch Wave-Train execution under carried bounds; halting cleanly at waves_remaining: 0).",
+    "plan_overhaul_actions": "1) Shipped all 3 Wave 101 briefs (#769 via PR #775 at b7e292f8 + Archive PR #776 at 5ee83f6b; #770 via PR #772 at 084dc6ae + Archive PR #774 at 224c76d8; #771 via PR #773 at 31485f10 + Archive PR #774 at 224c76d8), verified Issues #769-#771 CLOSED, synced all 4 local profiles (9 packages each), and verified Verify skills (48926695322), Publish skills (48926695057), and 189/189 live GitHub Pages byte parity. 2) Minted 2 new 100%-disjoint, 0-shared-companion loop-improvement briefs into `next/` for a fast 2-way parallel Wave 102: priority-95 `spec-semantic-lint-and-asi-r1-hardening-01m9m5pt01r11qez8m04sqm3t8` (closes all 4 Wave 101-A R1 advisories: `switch-normative` opt-in, line-scoped backtick stripping, independent req/scenario `drop-only` scoping, and ASI `function` range-start precision) and priority-80 `delivery-wiki-spec-r1-precision-polish-01m9m5pt28q545k0jjeen65x2a` (closes all 4 Wave 101-C R1/Archive clarity advisories for +25 B -> 31,985 B < 32,000 B with zero speculative trimming). 3) `runbooks/pitfalls.md` stays minimal at 7/15 `[external]` rules with zero pruning needed."
+  }
+}

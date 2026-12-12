@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: contained-independent-review-r1-clarity-polish
 change_id: contained-independent-review-r1-clarity-polish-01m9m42xpd58a76m0h77132nxd
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/770
-lane: now
-status: active
-stage: implementing
-worktree_head: e0d7bcb6d356a80c69504b05d785840d0c4a6675
-next_action: Running Wave 101-B Codex Driver in isolated worktree
+github_issue: 770
+lane: shipped
+status: shipped
+stage: merged
+prs: "772, 774"
+worktree_head: 084dc6ae1cabb159a868adcc62ee9f0873962c1c
+next_action: Merged via PR #772; waiting for Wave 101 siblings to batch-archive
 track: loop-improvement
 priority: 85
 depends_on: none
 scope_paths: openspec/specs/contained-independent-review/spec.md
 scope_specs: contained-independent-review
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 084dc6ae
+receipt_sha256: none
+summary: "Restored both Wave 100-B R1 clarity phrases on openspec/specs/contained-independent-review/spec.md (31,861 B < 32,000 B, 139 B headroom) via 2-requirement OpenSpec delta (Issue #770, PR #772 at 084dc6ae, Archive PR #774 at 224c76d8)"
 ---
 
 # Change Brief: Polish `contained-independent-review` Spec Wave 100-B R1 Clarity Advisories
