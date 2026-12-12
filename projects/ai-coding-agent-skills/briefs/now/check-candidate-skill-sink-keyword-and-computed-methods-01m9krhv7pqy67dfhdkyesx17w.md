@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-sink-keyword-and-computed-methods
 change_id: check-candidate-skill-sink-keyword-and-computed-methods-01m9krhv7pqy67dfhdkyesx17w
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#742"
+lane: now
+status: active
+stage: implementing
+next_action: Driver W97-B implementing keyword-named and computed/string-literal skill sink method detection + fixtures
+worktree_head: 41711e40a486be98b4bb4863376a839a6b5a24ec
 track: loop-improvement
 priority: 85
 depends_on: none

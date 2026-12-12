@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: native-test-scheduling-spec-headroom-relief
 change_id: native-test-scheduling-spec-headroom-relief-01m9krhva5780xh2z99g28qvsc
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#743"
+lane: now
+status: active
+stage: implementing
+next_action: Driver W97-C authoring native-test-scheduling delta spec < 32,000 B
+worktree_head: 41711e40a486be98b4bb4863376a839a6b5a24ec
 track: loop-improvement
 priority: 75
 depends_on: none
