@@ -5,8 +5,8 @@ project: wiki
 slug: vault-drift-audit-review-followups
 change_id: vault-drift-audit-review-followups-01m9nxr6s1ceqa98pnpk0dc76f
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Driver W123-W fixing vault drift-audit review findings
 priority: 90
@@ -14,6 +14,10 @@ depends_on: none
 scope_paths: scripts/wiki-wave-recap.mjs, scripts/wiki.mjs, scripts/wiki.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 0ec8dbb3c1ccc2afa4011765f5ddce283105590c
+receipt_sha256: none
+summary: "Vault drift-audit review follow-ups: spec-ahead citations, deterministic fail-closed summary hygiene shared with the product rule, summaries in promoted Later briefs, negative-path tests"
 ---
 
 # Change Brief: Vault drift audit review follow-ups
