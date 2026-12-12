@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-skill-sink-expr-context-and-asi
 change_id: check-candidate-skill-sink-expr-context-and-asi-01m9kvqm2ajhh8ayfyqtyt26pw
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: "#749"
+lane: now
+status: active
+stage: implementing
+next_action: Driver W98-B hardening object-literal expression context and class ASI in recursive-cleanup-check + fixtures
+worktree_head: 9bcc48b8a6000d12813b22929acdb24d5296f5d5
 track: loop-improvement
 priority: 85
 depends_on: none
