@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-top5-33kb-pure-helper-split
 change_id: openspec-delivery-top5-33kb-pure-helper-split-01m9njnzb1z2bq4e53bmw0gqfa
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 863
+lane: now
+status: active
+stage: implementing
+next_action: GPT-6.3-Astra Driver implementing Wave 119-B (#863)
+worktree_head: 2823eab6e2e283cb4a2c68985c6420715e989ff7
 track: loop-improvement
 priority: 95
 depends_on: none

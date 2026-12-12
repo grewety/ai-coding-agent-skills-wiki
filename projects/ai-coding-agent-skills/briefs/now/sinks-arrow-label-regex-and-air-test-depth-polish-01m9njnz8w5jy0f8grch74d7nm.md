@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: sinks-arrow-label-regex-and-air-test-depth-polish
 change_id: sinks-arrow-label-regex-and-air-test-depth-polish-01m9njnz8w5jy0f8grch74d7nm
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 862
+lane: now
+status: active
+stage: implementing
+next_action: GPT-6.3-Astra Driver implementing Wave 119-A (#862)
+worktree_head: 2823eab6e2e283cb4a2c68985c6420715e989ff7
 track: loop-improvement
 priority: 96
 depends_on: none
