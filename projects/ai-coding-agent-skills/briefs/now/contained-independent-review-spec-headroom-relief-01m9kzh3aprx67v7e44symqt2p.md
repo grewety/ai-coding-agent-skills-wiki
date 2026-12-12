@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: contained-independent-review-spec-headroom-relief
 change_id: contained-independent-review-spec-headroom-relief-01m9kzh3aprx67v7e44symqt2p
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 763
+lane: now
+status: active
+stage: implementing
+worktree_head: 3baec22c158f261be913f74939e184b3eccc8a15
+next_action: Running Wave 100-B Codex Driver in isolated worktree
 track: loop-improvement
 priority: 85
 depends_on: none

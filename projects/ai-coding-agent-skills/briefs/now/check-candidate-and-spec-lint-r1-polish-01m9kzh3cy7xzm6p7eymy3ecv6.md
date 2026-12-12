@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-and-spec-lint-r1-polish
 change_id: check-candidate-and-spec-lint-r1-polish-01m9kzh3cy7xzm6p7eymy3ecv6
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 764
+lane: now
+status: active
+stage: implementing
+worktree_head: 3baec22c158f261be913f74939e184b3eccc8a15
+next_action: Running Wave 100-C Codex Driver in isolated worktree
 track: loop-improvement
 priority: 75
 depends_on: none
