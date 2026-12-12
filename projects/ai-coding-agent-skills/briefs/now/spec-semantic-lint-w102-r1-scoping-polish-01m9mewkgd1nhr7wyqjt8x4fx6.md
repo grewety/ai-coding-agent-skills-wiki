@@ -7,9 +7,10 @@ change_id: spec-semantic-lint-w102-r1-scoping-polish-01m9mewkgd1nhr7wyqjt8x4fx6
 github_issue: 784
 lane: now
 status: active
-stage: implementing
-next_action: Running Codex Driver (medium) in linked worktree to tighten switch-normative scoping and normalized heading lookup
-worktree_head: 983475d74056403e54b0bfbfda7268bfcb4afdb9
+stage: pr
+prs: "#785"
+next_action: Watching PR #785 CI checks and Aikido settlement before squash merge
+worktree_head: ada96389972ea07643985b42650d0dc7dc9d2171
 track: loop-improvement
 priority: 85
 depends_on: none
