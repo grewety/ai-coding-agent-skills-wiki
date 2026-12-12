@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w117",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w117-verification.json",
+    "sha256": "f8dd5aca7bcc9bb72610affd3f056aff403b3689738fa3d8e8f1c9550f1908b8"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w117-friction.json",
+      "sha256": "d7871597b54aa0eac1663b49644614f2ba28eae92f945e643e1dff8900be85d8"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 117 shipped #852 (PR #854 at 5c68d5de) and #853 (PR #855 at 46435025) plus batched Archive PR #856 (5b97c525) in ~24m end-to-end (15:57Z-16:21Z) with ZERO CI failures, ZERO Aikido PR threads, ZERO retry roundtrips, and ZERO human Decision Cards. Parallel GPT-6.3-Astra medium Drivers via piped-stdin codex exec finished in 5m58s (W117-A #852, 42k tokens) and 8m53s (W117-B #853, 58k tokens). Overlapping W117-A Opus 5.5 R1 (1m26s, approve) and PR #854 CI (2m13s) with W117-B execution and W117-B Opus 5.5 R1 (40s, approve) let PR #854 merge at 5c68d5de before W117-B pushed, so W117-B rebased cleanly onto 5c68d5de, dogfooded W117-A's new scoped check-candidate-sinks.mjs (0 failures), and cleared PR #855 CI + Aikido in 2m36s on first push. Batched Archive PR #856 passed Opus 5.5 closure review (33s, 0 findings) overlapped inside CI (33s), followed by 4-profile sync (9/9), Verify skills (48996777878), Publish skills (48996778029, 1m43s), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "Zero PR, review, or Driver roundtrips across Wave 117: pre-grepping all 19 literal + regex-escaped 1.16.6/1.14.3/1.23.7 version pins, listing exact safe destination modules, forbidding edits to shared record-io.mjs and unrelated fs/child_process imports, and piping phase-brief.md directly into codex exec - with --add-dir on $REPO_ROOT/.git let both Drivers pass all local gates, Opus 5.5 R1, CI, and Aikido on first push.",
+    "token_efficiency": "Fresh 0%-context Wave 117 Supervisor closed retired Wave 116 pane (term_b2bbb0fc) on boot, pre-grepped all 19 version pins before dispatch, ran W117-A in 42k tokens and W117-B in 58k tokens (37% fewer tokens than W116-B), overlapped W117-A Opus 5.5 R1 + PR #854 CI with W117-B execution + Opus 5.5 R1, overlapped Opus 5.5 closure review inside Archive PR #856 CI, and batched both archives into PR #856. Zero context compactions.",
+    "unexpected_footguns": "1) W117-A Opus 5.5 R1 noted 3 minor low advisories: scripts/check-candidate-sinks.mjs:48 applies token-order TDZ across function boundaries (hiding closures referencing later outer-scope runtime fs declarations), scripts/check-candidate-sinks.mjs:105 binds for-head and catch parameters into the enclosing block scope instead of the loop/catch body, and tests/test-shard.test.mjs:892 tests runFixtureWorkers directly rather than runTestFiles' Linux call-site branch — all 3 targeted in Wave 118-A. 2) W117-B Opus 5.5 R1 noted only 2 cosmetic low advisories (one blank line in herdr-windows-run.mjs and duplicate project-key regexes in wave-train.mjs/decision-gate-bridge.mjs). 3) Minor CLI flag slips on wiki.mjs brief-move (--change-id/--lane vs --change/--to) and verify-pages-parity.mjs positional args recovered in 1 call each.",
+    "headroom_pressure": "MILESTONE REACHED: ZERO production scripts across the ENTIRE repository exceed 34,000 B (all 4 remaining delivery-operations >34 KB scripts dropped to 31.5-32.9 KB with +0 files staying 38/45 and 23/45, zero added FS/process sinks; repo-wide maximum is now 33,870 B at worker-handoff.mjs). Next headroom tier is 4 autonomous-implementation-review scripts between 33.5 KB and 33.9 KB (worker-handoff.mjs 33,870 B, review-direct-worktree.mjs 33,637 B, review-schemas.mjs 33,594 B, review-candidate.mjs 33,515 B) — all 4 targeted in Wave 118-B (+0 files staying 44/45, zero added FS sinks, bumping autonomous-implementation-review 0.38.21 / autonomous-orchestration 1.28.21). All 22/22 specs remain well below cap (0 headroomAlerts) and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 117 claiming, parallel Driver execution, Opus 5.5 R1/closure reviews, PR #854-#856 merges, batched archive, issue closures (#852, #853), 4-profile sync, Verify/Publish skills, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #852 (PR #854 at 5c68d5de, Archive PR #856 at 5b97c525) and #853 (PR #855 at 46435025, Archive PR #856 at 5b97c525), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (48996777878), Publish skills (48996778029), and 192/192 live Pages byte parity. 2) Minted Wave 118-A (`test-shard-run-di-and-sinks-closure-for-scope-polish-01m9nh0je5yync46chta5ga83s`, priority 96, next/) to close all 3 Wave 117-A Opus 5.5 R1 advisories cleanly with zero file overlap. 3) Minted 100%-disjoint Wave 118-B (`air-top4-33kb-pure-helper-split-01m9nh0jg3sz32fv6s9rp7p3a1`, priority 95, next/, zero sharedCompanions with W118-A) to drop the 4 largest autonomous-implementation-review >33.5 KB scripts below 33.0 KB (+0 files, zero added FS sinks, bumping autonomous-implementation-review 0.38.21 / autonomous-orchestration 1.28.21). 4) Carried waves_remaining decremented 5 -> 4; rotating to fresh 0%-context Wave 118 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

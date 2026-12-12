@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: test-shard-di-linux-env-and-scoped-sinks-polish
 change_id: test-shard-di-linux-env-and-scoped-sinks-polish-01m9nfc0spxwwrs8hp3c1hgtt0
 github_issue: 852
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: 0ed24761d48426fd5d5aa753ca8ad6aa8c8e82d9
-next_action: GPT-6.3-Astra Driver implementing Wave 117-A (#852) in isolated worktree
+lane: shipped
+status: shipped
+stage: merged
+prs: "854, 856"
+worktree_head: 5c68d5deeaf9e4d566481688670c4a346d325869
+next_action: PR #854 merged at 5c68d5de; awaiting W117-B merge for batched archive PR
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/test-shard.mjs, scripts/check-candidate-sinks.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 5c68d5deeaf9e4d566481688670c4a346d325869
+receipt_sha256: none
+summary: "Added cross-platform Linux shard DI helper test, template-literal dynamic import hints in test-shard.mjs, and scope-aware runtime fs tracking in check-candidate-sinks.mjs (PR #854, Archive PR #856)"
 ---
 
 # Change Brief: Cross-Platform Linux Shard DI Test, Template-Literal Suite Hints & Scoped Runtime FS Tracking

@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: delivery-operations-remaining-34kb-pure-helper-split
 change_id: delivery-operations-remaining-34kb-pure-helper-split-01m9nfc0vqfw1x5kmfxbwbd77t
 github_issue: 853
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: 0ed24761d48426fd5d5aa753ca8ad6aa8c8e82d9
-next_action: GPT-6.3-Astra Driver implementing Wave 117-B (#853) in isolated worktree
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "855, 856"
+worktree_head: c7d9b4e50f2dbffdef490a03c96e9fd47d74028b
+next_action: Monitoring PR #855 CI and Aikido checks on c7d9b4e5
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/wiki-bootstrap-installers.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 464350250028b8dc3979a58a446329ee3f069976
+receipt_sha256: none
+summary: "Split final 4 >34 KB delivery-operations scripts below 33.5 KB (+0 files, zero added FS/process sinks, repo-wide max 33,870 B; wiki-delivery-sync 1.16.7, release-train-supervisor 1.14.4, delivery-operations 1.23.8; PR #855, Archive PR #856)"
 ---
 
 # Change Brief: Split Remaining 4 Delivery-Operations `>34 KB` Scripts (`+0` Files) Below 33.5 KB
