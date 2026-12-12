@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: w108-r1-r2-contract-units-and-reviewer-docs-polish
 change_id: w108-r1-r2-contract-units-and-reviewer-docs-polish-01m9mz985d769344tcnyp0kqr5
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 813
+lane: now
+status: active
+stage: implementing
+worktree_head: df8bd6ca9fa392461908abc347bc61dc8fdc44b1
+next_action: Dispatch parallel Codex Driver (gpt-6.3-astra medium) for W109-B
 track: loop-improvement
 priority: 94
 depends_on: none

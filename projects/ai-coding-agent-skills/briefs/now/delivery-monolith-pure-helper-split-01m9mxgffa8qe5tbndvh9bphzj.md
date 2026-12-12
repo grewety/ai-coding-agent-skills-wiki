@@ -4,14 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-monolith-pure-helper-split
 change_id: delivery-monolith-pure-helper-split-01m9mxgffa8qe5tbndvh9bphzj
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 812
+lane: now
+status: active
+stage: implementing
+worktree_head: df8bd6ca9fa392461908abc347bc61dc8fdc44b1
+next_action: Dispatch parallel Codex Driver (gpt-6.3-astra medium) for W109-A
 track: loop-improvement
 priority: 95
 depends_on: none
-scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/protected-finish.test.mjs, tests/delivery-preflight.test.mjs
 scope_specs: none
 updated: 2026-12-12
 ---
