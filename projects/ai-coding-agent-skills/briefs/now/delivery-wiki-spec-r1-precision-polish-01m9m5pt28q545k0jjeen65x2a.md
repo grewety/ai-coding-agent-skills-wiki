@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-spec-r1-precision-polish
 change_id: delivery-wiki-spec-r1-precision-polish-01m9m5pt28q545k0jjeen65x2a
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 778
+lane: now
+status: active
+stage: implementing
+worktree_head: 5ee83f6b
+next_action: Running Codex Driver (low) in isolated worktree for #778
 track: loop-improvement
 priority: 80
 depends_on: none

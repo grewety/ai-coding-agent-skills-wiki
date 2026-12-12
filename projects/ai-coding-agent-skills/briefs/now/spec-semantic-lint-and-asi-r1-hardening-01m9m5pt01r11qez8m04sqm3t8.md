@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-and-asi-r1-hardening
 change_id: spec-semantic-lint-and-asi-r1-hardening-01m9m5pt01r11qez8m04sqm3t8
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 777
+lane: now
+status: active
+stage: implementing
+worktree_head: 5ee83f6b
+next_action: Running Codex Driver (medium) in isolated worktree for #777
 track: loop-improvement
 priority: 95
 depends_on: none
