@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: spec-semantic-lint-w104-r1-and-win-bash-ci-fix
 change_id: spec-semantic-lint-w104-r1-and-win-bash-ci-fix-01m9mqtb737dj1jrg17f4bfae6
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/794
-lane: now
-status: implementing
-stage: implementing
-worktree_head: 34d38b1900098778c1d281612643b5e15a81d4b4
-next_action: Wave 105-B Driver fixing Windows Git-Bash resolution and Wave 104-A R1 spec-lint advisories
+github_issue: 794
+lane: shipped
+status: shipped
+stage: awaiting-archive
+prs: "795, 797"
+worktree_head: cd0344fc5a1147f1ac108bddff0983b8b6a26619
+next_action: Merged via PR #795 at cd0344fc; awaiting Wave 105 batched archive after PR #796 merges
 track: loop-improvement
 priority: 93
 depends_on: none
 scope_paths: scripts/spec-semantic-lint.mjs, tests/openspec-metadata.test.mjs, tests/ci-supply-chain.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: cd0344fc5a1147f1ac108bddff0983b8b6a26619
+receipt_sha256: none
+summary: "Fixed Windows Git-Bash resolution in tests/ci-supply-chain.test.mjs and closed both Wave 104-A R1 spec-semantic-lint advisories (ambiguous scenario headings, indented code/<pre> preamble scans)"
 ---
 
 # Change Brief: Close Wave 104-A R1 Spec-Lint Advisories & Fix Windows Git-Bash Resolution in CI Tests

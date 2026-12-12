@@ -9,8 +9,8 @@ lane: next
 status: ready
 stage: brief
 track: loop-improvement
-priority: 90
-depends_on: script-cap-recalibration-and-tab-cleanup-01m9mkp42mx634cgz6c4725xbc
+priority: 95
+depends_on: none
 scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/lossless-closeout-evidence/spec.md, openspec/specs/openspec-protected-finish/spec.md
 scope_specs: openspec-integration, lossless-closeout-evidence, openspec-protected-finish
 updated: 2026-12-12
@@ -23,7 +23,7 @@ updated: 2026-12-12
 Bring all **22/22** repository OpenSpec specs to **0 standalone `\bMUST\b` tokens** by normalizing the final 3 remaining specs (`openspec-integration`: 50 `MUST` -> `SHALL`, `lossless-closeout-evidence`: 1 `MUST NOT` -> `SHALL NOT`, `openspec-protected-finish`: 1 `MUST NOT` -> `SHALL NOT`) via clean OpenSpec deltas exercising Wave 102-A's new `<!-- switch-normative: <requirement> -->` opt-in:
 
 1. **Author OpenSpec deltas under `openspec/changes/openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp/specs/`:**
-   - `specs/openspec-integration/spec.md` (**NO YAML frontmatter**, `## MODIFIED Requirements` ONLY): convert all 50 standalone `\bMUST\b` occurrences to `SHALL` across the affected requirements (projected `30,552 -> 30,648 B`, `< 32,000 B` with `~1,352 B` headroom; zero speculative trimming needed). Place the required `<!-- switch-normative: <requirement-name> -->` annotations in the **delta preamble above `## MODIFIED Requirements`** (enabled by `spec-semantic-lint-preamble-optins-and-w103-r1-polish-01m9mk2a50sep1dxx6axrebt9d`) so `openspec archive` strips them completely and zero dead lint comments are copied into `openspec/specs/openspec-integration/spec.md` (Wave 103 proved inline statement comments add `+2,953 B`, pushing archived size to `33,601 B` vs the `< 32,000 B` Hard Invariant).
+   - `specs/openspec-integration/spec.md` (**NO YAML frontmatter**, `## MODIFIED Requirements` ONLY): convert all 50 standalone `\bMUST\b` occurrences to `SHALL` across the affected requirements (current main after Wave 105: `31,271 B` -> projected `~31,321 B`, `< 32,000 B` with `~679 B` headroom; zero speculative trimming needed). Place the required `<!-- switch-normative: <requirement-name> -->` annotations in the **delta preamble above `## MODIFIED Requirements`** (enabled by `spec-semantic-lint-preamble-optins-and-w103-r1-polish-01m9mk2a50sep1dxx6axrebt9d`) so `openspec archive` strips them completely and zero dead lint comments are copied into `openspec/specs/openspec-integration/spec.md` (Wave 103 proved inline statement comments add `+2,953 B`, pushing archived size to `33,601 B` vs the `< 32,000 B` Hard Invariant).
    - `specs/lossless-closeout-evidence/spec.md` (**NO YAML frontmatter**, `## MODIFIED Requirements` ONLY): in `### Requirement: Runnable lossless evidence commands`, replace the 1 standalone `MUST NOT` with `SHALL NOT` (note: base already uses `SHALL` and `MUST`, so no `switch-normative` comment needed unless required by lint).
    - `specs/openspec-protected-finish/spec.md` (**NO YAML frontmatter**, `## MODIFIED Requirements` ONLY): in `#### Scenario: Blocked sync` (find its enclosing requirement heading), replace the 1 standalone `MUST NOT` with `SHALL NOT`.
    - Include `.openspec.yaml` (`schema: spec-driven`, `created: 2026-12-12`), `proposal.md` (with `github_issue`), `design.md`, and `tasks.md` (all `[x]`, numbered `1.1`, etc.).

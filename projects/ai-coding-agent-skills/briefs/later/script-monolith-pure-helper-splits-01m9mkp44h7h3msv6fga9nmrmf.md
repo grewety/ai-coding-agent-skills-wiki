@@ -10,7 +10,7 @@ status: draft
 stage: brief
 track: loop-improvement
 priority: 75
-depends_on: script-cap-recalibration-and-tab-cleanup-01m9mkp42mx634cgz6c4725xbc
+depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/openspec-delivery
 scope_specs: none
 updated: 2026-12-12

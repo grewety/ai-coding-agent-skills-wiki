@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: script-cap-recalibration-and-tab-cleanup
 change_id: script-cap-recalibration-and-tab-cleanup-01m9mkp42mx634cgz6c4725xbc
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/793
-lane: now
-status: implementing
-stage: implementing
-worktree_head: 34d38b1900098778c1d281612643b5e15a81d4b4
-next_action: Wave 105-A Driver implementing script cap recalibration, file-slot updates, and 2-space cleanup
+github_issue: 793
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "796, 797"
+worktree_head: 58ae0db515dd14a8d498acab0e2dce1d81a4924e
+next_action: Watching PR #796 checks on 58ae0db5 after Claude Opus 5.5 R3 approve (0 findings)
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: scripts/check-candidate-contracts.mjs, openspec/specs/openspec-integration, openspec/specs/contained-independent-review, openspec/specs/delivery-wiki, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-spend.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs/worker-runtime.md, docs/openspec-workflow.md, docs/claude-reviewer.md, docs/claude-installation.md, docs/openspec-installation.md, tests/check-candidate.test.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs, tests/release-notes.test.mjs
 scope_specs: openspec-integration, contained-independent-review, delivery-wiki
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: c22e0773505c8b87324a239f121c3e16d3b3d86c
+receipt_sha256: none
+summary: "Recalibrated skill script byte caps to 50 KB hard / 46 KB warn, unlocked 46/45 file slots, synced autonomous-implementation-review 0.38.16 / autonomous-orchestration 1.28.16, and restored uniform 2-space indentation across 4 reviewer scripts"
 ---
 
 # Change Brief: Recalibrate Skill Script Caps (`50 KB` Hard / `46 KB` Warn), Unlock `46`/`45` File Slots, and Restore 2-Space Formatting (`A1`)

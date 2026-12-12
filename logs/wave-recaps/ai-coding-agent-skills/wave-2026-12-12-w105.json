@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w105",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w105-verification.json",
+    "sha256": "04dae1cd7f85169b4eea1e4b9bc97adec23600d41bb6b392de236bc680c7e5b8"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w105-friction.json",
+      "sha256": "b52637889593e6fd5778a651045be409369e1eb866366626155dcc598999f0c5"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9krs900n6x2tndndmc42q87",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w105-friction.json",
+        "sha256": "b52637889593e6fd5778a651045be409369e1eb866366626155dcc598999f0c5"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9krs900n6x2tndndmc42q87",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-12-w105-friction.json",
+        "sha256": "b52637889593e6fd5778a651045be409369e1eb866366626155dcc598999f0c5"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 105 shipped #794 (PR #795 at cd0344fc) and #793 (PR #796 at c22e0773) plus batched Archive PR #797 (2fcd79c4) in ~31m end-to-end with zero CI failures, zero Aikido threads, and zero human Decision Cards. W105-B (#794) completed in 4m 20s, passed Claude Opus 5.5 R1 in 1m 10s, and merged in 3m 22s; W105-A (#793) completed in ~6m, passed R1 in 45s, rebased onto cd0344fc after PR #795 merged, addressed 1 medium finding caught by R2 (54s) in 3m 38s, passed incremental R3 in 33s (0 findings), and merged in 2m 52s. Archive PR #797 passed Opus 5.5 R1 in 38s and CI in 48s. Post-merge Verify skills (48958396089) and Publish skills (48958396131) passed in 1m 20s with 189/189 live GitHub Pages byte parity and 4-profile install:local --all --update.",
+    "preventable_roundtrips": "1) W105-A missed updating nested skills/software-development/AGENTS.md:72 (which still cited 44 packaged files / 42,000 B after root AGENTS.md and checkByteCaps moved to 46 files / 50,000 B hard, 46,000 B warn), caught by Claude Opus 5.5 R2 and costing ~8m across fix + R3 + CI. Eliminating this permanently via a deterministic checkStaticContracts cap-parity guard in Wave 106-B (spec-semantic-lint-commonmark-and-agents-cap-guard-01m9msq1yq48953zg47c2xv01a). 2) Opening PR #796 in parallel with PR #795 under strict up-to-date ruleset triggered a stale-base 3m 06s CI run before PR #795 merged and forced a rebase + full R2 review (--prior-head cannot span a rebase); keeping Wave 105-A's Codex tab warm cut the R2 fix + incremental R3 cycle to 4m 11s total.",
+    "token_efficiency": "Fresh 0%-context Wave 105 Supervisor closed retired Wave 104 pane (term_4c187168-7c47-4247-88b5-38487458cea5) on boot, pre-grepped exact version pins and spec byte caps before writing phase-brief.md (so both Drivers finished in 4–6m on first pass), overlapped W105-B R1 review and PR #795 CI while W105-A finished, kept W105-A's Driver pane warm for fast incremental R3 (--prior-head ecdb2efc, 33s), and batched both archives into PR #797. Session size stayed healthy (~416 KB, 0 compactions).",
+    "unexpected_footguns": "1) run-readonly-review.mjs rejects --prior-head after a rebase because the pre-rebase commit is no longer an ancestor of HEAD (requires a fresh exact-head review after rebase, whereas stacking a fix commit on top of the rebased HEAD allows fast incremental --prior-head review). 2) verify-pages-parity.mjs requires the full 189-file build-distribution.mjs output rather than build-well-known-skills.mjs (169 files, index.html differs). 3) GitHub ruleset strict up-to-date transitions the second parallel PR to BEHIND immediately when the first merges.",
+    "headroom_pressure": "openspec/specs/delivery-wiki/spec.md archived at 31,997 B (only 3 B below 32,000 B) and wiki-delivery-sync ships 38/38 packaged files (0 free slots); openspec-integration/spec.md is 31,271 B (729 B headroom, fits #783 MUST->SHALL +50 B cleanly); contained-independent-review/spec.md is 31,865 B (135 B headroom). All 4 autonomous-implementation-review scripts are now cleanly 2-space indented at 38,645–40,020 B (~6–10 KB below the new 46,000 B warn / 50,000 B hard cap). runbooks/pitfalls.md remains minimal at 7/15 [external] rules (needs_pruning: false).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 105 execution, R1/R2/R3 independent reviews, rebase recovery, PR #795-#797 merges, batched archive, 4-profile local sync, and 189/189 live GitHub Pages parity verification.",
+    "plan_overhaul_actions": "1) Shipped #793 (PR #796 at c22e0773, Archive PR #797 at 2fcd79c4) and #794 (PR #795 at cd0344fc, Archive PR #797 at 2fcd79c4), verified both issues CLOSED, synced all 4 local profiles (9/9 packages updated), and verified Verify skills (48958396089), Publish skills (48958396131), and 189/189 live Pages parity. 2) Pruned satisfied depends_on links in briefs/next/ and briefs/later/, unblocking #783 (openspec-normative-shall-completion-01m9mewke1cabp8nppfwtps6mp, priority 95, Wave 106-A) and clearing depends_on on script-monolith-pure-helper-splits-01m9mkp44h7h3msv6fga9nmrmf in later/. 3) Minted 100%-disjoint Wave 106-B loop-improvement brief spec-semantic-lint-commonmark-and-agents-cap-guard-01m9msq1yq48953zg47c2xv01a (priority 94) to enforce nested skills/*/AGENTS.md cap parity in checkStaticContracts and close Wave 105-B's CommonMark ATX-heading/thematic-break preamble boundary gap, enabling a clean 2-Driver parallel Wave 106 with zero readiness warnings."
+  }
+}
