@@ -9,9 +9,9 @@ lane: next
 status: ready
 stage: brief
 track: loop-improvement
-priority: 90
-depends_on: reviewer-monolith-pure-helper-split-01m9mxgfbkybd52c8jpzjjh8cg
-scope_paths: skills/software-development/openspec-delivery, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+priority: 95
+depends_on: none
+scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 updated: 2026-12-12
 ---

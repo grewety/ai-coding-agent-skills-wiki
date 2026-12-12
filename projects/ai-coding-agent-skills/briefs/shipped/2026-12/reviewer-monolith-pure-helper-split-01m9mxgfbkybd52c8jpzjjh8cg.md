@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: reviewer-monolith-pure-helper-split
 change_id: reviewer-monolith-pure-helper-split-01m9mxgfbkybd52c8jpzjjh8cg
 github_issue: 807
-lane: now
-status: active
-stage: implementing
-next_action: Driver implementing A1 Phase 2A pure helper extractions + version/inventory sync
-worktree_head: 8f162d02638e97985116d92eabc2865e74046d42
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "810, 811"
+next_action: Waiting for PR #810 CI and Aikido checks to settle on a7a27635
+worktree_head: a7a27635b5de015f73271bddafccd7c24ec6f1df
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/openspec-delivery/scripts/delegated-delivery.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-reviewer.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-direct-runtime.test.mjs, tests/implementer-runtime.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 5994add65904767966c89f324d884f2401628017
+receipt_sha256: none
+summary: "Extracted pure review-stream-audit.mjs and review-schemas.mjs helpers (44/45 files), updated runtimeSources/delegated-delivery replay, synced versions (0.38.17/1.28.17/1.24.19)"
 ---
 
 # Change Brief: Extract Pure Stream-Audit & Schema Helpers from `autonomous-implementation-review` Monoliths (`A1` Phase 2A)

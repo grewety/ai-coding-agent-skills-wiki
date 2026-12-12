@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: w107-r2-contract-and-spec-clarity-polish
 change_id: w107-r2-contract-and-spec-clarity-polish-01m9mxgfdez559wgvwf7ap5wy1
 github_issue: 808
-lane: now
-status: active
-stage: implementing
-next_action: Driver implementing unit-scoped script threshold checks and Wave 107 R2 spec qualifiers
-worktree_head: 8f162d02638e97985116d92eabc2865e74046d42
+lane: shipped
+status: shipped
+stage: merged-pending-archive
+prs: "809, 811"
+next_action: PR #809 merged at fe429b39; awaiting W108-A merge for batched archive PR
+worktree_head: fe429b395d6ce8ef3c24b9c082691bbc480a5d84
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: scripts/check-candidate-contracts.mjs, tests/check-candidate.test.mjs, openspec/specs/delivery-wiki, openspec/specs/contained-independent-review, openspec/specs/native-test-scheduling
 scope_specs: delivery-wiki, contained-independent-review, native-test-scheduling
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: fe429b395d6ce8ef3c24b9c082691bbc480a5d84
+receipt_sha256: none
+summary: Unit-scoped script threshold checks in check-candidate-contracts.mjs and restored 4 Wave 107 R2 spec qualifiers (<29.8 KB each)
 ---
 
 # Change Brief: Unit-Scope Script Threshold Checks & Polish Wave 107 R2 Spec Qualifiers

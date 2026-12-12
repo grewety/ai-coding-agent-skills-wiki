@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w108",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w108-verification.json",
+    "sha256": "776e49f9f2d83b41650881cc022fcf3eebee98ce061f36840ae27fcc1d0c4b31"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w108-friction.json",
+      "sha256": "72b109276b38414eaeda91931181db6b185f80f8953f199e34948506228dc7bf"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 108 shipped #808 (PR #809 at fe429b39) and #807 (PR #810 at 5994add6) plus batched Archive PR #811 (df8bd6ca) in ~27m end-to-end (7m faster than Wave 107's 34m) with zero CI failures, zero Aikido threads, zero stale-base CI reruns, and zero human Decision Cards. Parallel GPT-6.3-Astra medium Drivers finished in 4m08s (W108-B #808) and ~7m40s (W108-A #807). Overlapping W108-B's Opus 5.5 R1 (1m08s), 3-edge-case polish (1m37s), Opus 5.5 R2 (52s), and PR #809 CI (2m51s) directly against W108-A's implementation + Opus 5.5 R1 (1m03s) eliminated idle wait and avoided any stale-base CI rerun: W108-A rebased cleanly onto fe429b39, ran post-rebase targeted tests (53s) in parallel with Opus 5.5 exact-head review (56s, 0 findings), passed PR #810 CI in 2m52s, batched Archive PR #811 passed Opus 5.5 R1 in 28s and CI in 54s, and post-merge Verify skills (48967077945), Publish skills (48967078056), 4-profile local sync (9/9 packages), and 191/191 live GitHub Pages parity passed on first try.",
+    "preventable_roundtrips": "Zero CI or Aikido roundtrips across all 3 PRs (#809, #810, #811). W108-A (#807) passed Opus 5.5 R1 and post-rebase R2 with 0 blocking findings (0 findings on post-rebase review). W108-B (#808) passed Opus 5.5 R1 with approve + 3 low-severity regex edge-case findings (comma-joined directives, Markdown emphasis/blockquote wrappers, shared trailing non-byte units), which Driver B closed in 1m37s while W108-A was still working. Both Drivers also had to replace issue: with OpenSpec 2.4.0's strict x-issue: key in .openspec.yaml because phase-brief.md still referenced issue:.",
+    "token_efficiency": "Fresh 0%-context Wave 108 Supervisor closed retired Wave 107 pane (term_31ab0013-40c1-4c57-aeaa-20785ee27712) on boot, pre-grepped all exact version-pin files (catching skills/autonomous-ai-agents/AGENTS.md and skills/software-development/AGENTS.md before claim) and exact spec line locations before writing phase-brief.md, ran both Drivers in parallel with Orca tui-idle fast wakeups, overlapped post-rebase test shard with Opus 5.5 exact-head review, and batched both archives into PR #811. Zero context compactions.",
+    "unexpected_footguns": "1) OpenSpec 2.4.0 strict validation requires x-issue: <n> (rejecting legacy issue: <n>) in .openspec.yaml; phase-brief templates and validate-openspec-metadata.mjs diagnostics should surface x-issue: directly. 2) Pre-flight version-pin grep caught skills/autonomous-ai-agents/AGENTS.md and skills/software-development/AGENTS.md missing from initial scope_paths (fixed before claim for Wave 108-A and preemptively added to Wave 109-A). 3) verify-pages-parity.mjs requires positional ABSOLUTE_DIRECTORY BASE_URL arguments rather than defaulting to ./dist.",
+    "headroom_pressure": "Major script headroom gain in autonomous-implementation-review (44/45 files): review-direct-adapters.mjs dropped 39,959 -> 23,911 B (-16 KB), review-direct-supervisor.mjs dropped 39,903 -> <22 KB (-18 KB), review-direct-receipt.mjs dropped 39,707 -> 28,801 B (-11 KB), orchestration-core.mjs dropped 39,814 -> 29,716 B (-10 KB), with new pure helpers review-stream-audit.mjs (37,268 B) and review-schemas.mjs (23,073 B) well below 46 KB warn / 50 KB cap. All 22/22 OpenSpec specs sit comfortably below 32,000 B (delivery-wiki 29,681 B, contained-independent-review 29,632 B, native-test-scheduling 29,398 B; 0 headroomAlerts). openspec-delivery top 5 scripts remain at 39.91-39.98 KB, now unblocked for Wave 109-A (delivery-monolith-pure-helper-split). runbooks/pitfalls.md stays minimal at 7/15 [external] rules (needs_pruning: false).",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 108 claiming, parallel Driver execution, R1->R2 reviews, PR #809-#811 merges, batched archive, issue closures (#807, #808), 4-profile sync, and 191/191 live GitHub Pages parity verification.",
+    "plan_overhaul_actions": "1) Shipped #808 (PR #809 at fe429b39, Archive PR #811 at df8bd6ca) and #807 (PR #810 at 5994add6, Archive PR #811 at df8bd6ca), verified both issues CLOSED, synced all 4 local profiles (9/9 packages), and verified Verify skills (48967077945), Publish skills (48967078056), and 191/191 live Pages parity. 2) Unblocked and promoted Wave 109-A brief delivery-monolith-pure-helper-split-01m9mxgffa8qe5tbndvh9bphzj to priority 95 and added missing skills/software-development/AGENTS.md to scope_paths. 3) Minted 100%-disjoint Wave 109-B brief w108-r1-r2-contract-units-and-reviewer-docs-polish-01m9mz985d769344tcnyp0kqr5 (priority 94, next/, zero sharedCompanions with Wave 109-A) closing W108-B R2's compact/alternate byte unit guard (47KB/KiB/kilobytes), W108-A R1's stale 5,800->5,500 SKILL.md limit in skills/autonomous-ai-agents/AGENTS.md, and OpenSpec 2.4.0 x-issue: diagnostics in scripts/validate-openspec-metadata.mjs."
+  }
+}
