@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: planning-review-zoom-out-and-comprehension-lenses
 change_id: planning-review-zoom-out-and-comprehension-lenses-01m9nq5y057hdzm27hbdqrarhv
-github_issue: null
-lane: next
-status: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/877
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W122-A running propose -> finish-ready
 priority: 80
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/orchestration-core.mjs, skills/software-development/openspec-delivery/references/delivery-policy.md, docs/openspec-review-configuration.md, NOTICE, CHANGELOG.md, .claude-plugin/marketplace.json, tests/
