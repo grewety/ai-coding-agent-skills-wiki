@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: air-remaining-5-33kb-pure-helper-split
 change_id: air-remaining-5-33kb-pure-helper-split-01m9nmnxchz8jr2qx1ae07qzv5
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/868
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 0112b3ad014e72aaf31dd66e752d64baa8a37e23
+next_action: Running parallel Codex GPT-6.3-Astra medium Driver (Wave 120-B)
 track: loop-improvement
 priority: 95
 depends_on: none

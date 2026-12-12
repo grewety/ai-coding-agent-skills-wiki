@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: root-scripts-top2-33kb-pure-helper-split
 change_id: root-scripts-top2-33kb-pure-helper-split-01m9nmnxag2jgnekqsg6rwtjh3
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/867
+lane: now
+status: in-progress
+stage: implementing
+worktree_head: 0112b3ad014e72aaf31dd66e752d64baa8a37e23
+next_action: Running parallel Codex GPT-6.3-Astra medium Driver (Wave 120-A)
 track: loop-improvement
 priority: 96
 depends_on: none
