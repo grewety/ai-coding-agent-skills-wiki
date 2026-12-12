@@ -1,8 +1,10 @@
 import { constants, closeSync, fstatSync, openSync, readSync } from "node:fs";
 import path from "node:path";
-import { assertFileSnapshot, atomicWrite, briefIdClaims, fileSnapshot, generateChangeId, lanes,
-  markdownOutsideCode, projectNames, safeVaultPath, sha256Hex, slugPattern, validCalendarDate } from "./lib.mjs";
-import { readLaneBriefs, readShippedBriefs, requireProject } from "./wiki.mjs";
+import { assertFileSnapshot, atomicWrite, briefIdClaims, fileSnapshot, generateChangeId, git, lanes,
+  markdownOutsideCode, matchesBriefIdentity, parseFrontmatter, projectNames, projectRepository, readText,
+  safeVaultPath, sha256Hex, slugPattern, validCalendarDate, validChangeId } from "./lib.mjs";
+import { boundRepositoryState, privateSafe, readBindings } from "./scaffold.mjs";
+import { projectFile, readLaneBriefs, readShippedBriefs, requireProject } from "./wiki.mjs";
 
 const digestPattern = /^[a-f0-9]{64}$/;
 const evidencePath = /^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/;
@@ -94,17 +96,147 @@ function auditFriction(root, record, inlineBytes) {
   }
 }
 
-function candidate(record, kind, count, evidence, isGovernance) {
+function candidateIdentity(record, kind) {
   const slug = `wave-${kind.replaceAll("_", "-")}`;
-  // Repeated audits of the same wave identity, closure date and event kind share an ID.
   const identity = sha256Hex(JSON.stringify([record.project, record.wave_id, kind]));
   const id = generateChangeId(slug, Date.parse(`${record.date}T00:00:00Z`), Buffer.from(identity.slice(0, 20), "hex"));
+  return { change_id: id, slug };
+}
+
+function candidate(record, kind, count, evidence, isGovernance) {
   return {
-    change_id: id, slug, kind, count, evidence,
+    ...candidateIdentity(record, kind), kind, count, evidence,
     status: isGovernance ? "observation" : "brief",
     gate: isGovernance ? "human-required" : "full-delivery",
     detail: isGovernance ? governance[kind] : operational[kind],
   };
+}
+
+function shippedCapabilities(root, { project, shipped_change_ids: ids }) {
+  if (!Array.isArray(ids) || !ids.every(validChangeId) || new Set(ids).size !== ids.length) {
+    throw new Error("Expected unique shipped_change_ids");
+  }
+  const shipped = readShippedBriefs(root, project);
+  const capabilities = new Set();
+  for (const id of ids) {
+    const matches = shipped.filter((brief) => briefIdClaims(brief).has(id));
+    const { data, file } = matches[0] ?? {};
+    if (matches.length !== 1 || !matchesBriefIdentity({ data, file }, project, "shipped") ||
+        !data.scope_specs) {
+      throw new Error("Missing or ambiguous shipped scope for " + id);
+    }
+    for (const key of data.scope_specs.split(",").map((part) => part.trim())) {
+      if (!slugPattern.test(key) || key === "null") throw new Error("Invalid shipped scope_specs");
+      if (key !== "none") capabilities.add(key);
+    }
+  }
+  return [...capabilities].sort();
+}
+
+function productSnapshot(root, project) {
+  privateSafe(root);
+  const local = readBindings(readText(safeVaultPath(root, "_meta/local.md"))).find((entry) => entry.project_key === project);
+  const profile = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data;
+  if (!local || local.repository !== projectRepository(profile, project) ||
+      boundRepositoryState(local.repository_root, local.repository, local.repository_host) !== "verified") {
+    throw new Error("Unverified drift audit repository");
+  }
+  const repo = local.repository_root;
+  const head = git(repo, ["rev-parse", "--verify", "HEAD"]).stdout.trim();
+  const tree = git(repo, ["ls-tree", "-rz", head], { maxBuffer: 64 * 1024 * 1024 }).stdout;
+  const files = new Map();
+  for (const entry of tree.split("\0")) {
+    const match = /^100(?:644|755) blob ([a-f0-9]+)\t(.+)$/.exec(entry);
+    if (match) files.set(match[2], match[1]);
+  }
+  const lines = new Map();
+  function read(file) {
+    const text = git(repo, ["cat-file", "blob", files.get(file)]).stdout;
+    lines.set(file, text ? text.replace(/\n$/, "").split("\n").length : 0);
+    return text;
+  }
+  function lineCount(file) {
+    if (!lines.has(file)) read(file);
+    return lines.get(file);
+  }
+  return { head, files, read, lineCount };
+}
+
+function driftRequest(snapshot, capability, waveDigest, allSpecs) {
+  const spec = `openspec/specs/${capability}/spec.md`;
+  if (!snapshot.files.has(spec)) throw new Error("Missing canonical spec " + spec);
+  const text = snapshot.read(spec);
+  const paths = new Set();
+  for (const [token] of text.matchAll(/[\w.@+-]+(?:\/[\w.@+-]+)*/g)) {
+    const file = token.replace(/^\.\//, "").replace(/\.$/, "");
+    if (file !== spec && snapshot.files.has(file)) paths.add(file);
+  }
+  const packet = { capability, head: snapshot.head, spec, paths: [...paths].sort() };
+  const request_id = sha256Hex(JSON.stringify([waveDigest, allSpecs, packet]));
+  return { request_id, ...packet };
+}
+
+function validateDivergence(snapshot, request, item) {
+  if (!["spec-ahead", "code-ahead", "contradiction"].includes(item?.type) ||
+      typeof item.key !== "string" || !slugPattern.test(item.key) || item.key.length > 80 ||
+      typeof item.confirmed !== "boolean" || typeof item.summary !== "string" ||
+      !item.summary.trim() || item.summary.length > 500 || !Array.isArray(item.citations)) {
+    throw new Error("Invalid drift finding");
+  }
+  const cited = new Set();
+  for (const citation of item.citations) {
+    const match = typeof citation === "string" && /^([\w.@+/-]+):([1-9]\d*)$/.exec(citation);
+    if (!match || !snapshot.files.has(match[1]) || Number(match[2]) > snapshot.lineCount(match[1])) {
+      throw new Error("Invalid drift citation");
+    }
+    cited.add(match[1]);
+  }
+  if (!cited.has(request.spec) || ![...cited].some((file) => !file.startsWith("openspec/"))) {
+    throw new Error("Drift requires spec and implementation citations");
+  }
+  const { key, type, confirmed, summary, citations } = item;
+  return { capability: request.capability, key, type, confirmed, summary, citations };
+}
+
+function auditDrift(root, record, waveDigest, evidenceRoot, allSpecs, source) {
+  let capabilities = allSpecs ? [] : shippedCapabilities(root, record);
+  const snapshot = allSpecs || capabilities.length ? productSnapshot(root, record.project) : null;
+  if (allSpecs) {
+    capabilities = [...snapshot.files.keys()].flatMap((file) => {
+      const match = /^openspec\/specs\/([^/]+)\/spec\.md$/.exec(file);
+      if (!match) return [];
+      if (!slugPattern.test(match[1])) throw new Error("Invalid canonical capability");
+      return [match[1]];
+    }).sort();
+  }
+  const requests = capabilities.map((key) => driftRequest(snapshot, key, waveDigest, allSpecs));
+  const audit = { scope: allSpecs ? "all" : "shipped", requests, findings: [], complete: !requests.length };
+  if (source === undefined) return audit;
+  const { bytes, record: results } = readVerificationRecord(evidenceRoot, source);
+  const pending = new Map(requests.map((request) => [request.request_id, request]));
+  if (!Array.isArray(results) || results.length !== requests.length) throw new Error("Incomplete drift coverage");
+  for (const result of results) {
+    const request = pending.get(result?.request_id);
+    if (!request || !Array.isArray(result.findings)) throw new Error("Unexpected drift response");
+    pending.delete(result.request_id);
+    for (const item of result.findings) audit.findings.push(validateDivergence(snapshot, request, item));
+  }
+  return { ...audit, complete: true, evidence: { source, sha256: sha256Hex(bytes) } };
+}
+
+function driftCandidates(record, drift) {
+  const unique = new Map();
+  for (const finding of drift.findings) {
+    if (!finding.confirmed) continue;
+    const { capability, key, type, citations } = finding;
+    const drift_key = capability + "/" + key;
+    if (unique.has(drift_key)) continue;
+    const slug = "drift-" + sha256Hex(drift_key).slice(0, 20);
+    unique.set(drift_key, { ...candidateIdentity(record, slug), drift_key, kind: type, capability,
+      count: 1, evidence: drift.evidence, status: "brief", gate: "full-delivery",
+      detail: `Verify ${type} in ${capability} (${key}). Evidence: ${citations.join(", ")}` });
+  }
+  return [...unique.values()];
 }
 
 const maxPitfallsTarget = 15;
@@ -266,7 +398,7 @@ export function validateRetrospective(input) {
 }
 
 /** A caller-supplied shippedIds Set must match the same vault root and shipped briefs, including shipments, and is treated as read-only. */
-export function auditWave(root, { project, evidenceRoot, waveRecord, retrospective, inlineEvidence, shipments = [], pitfallsContent, shippedIds } = {}) {
+export function auditWave(root, { project, evidenceRoot, waveRecord, allSpecs = false, findings, retrospective, inlineEvidence, shipments = [], pitfallsContent, shippedIds } = {}) {
   requireProject(root, project, "wave-recap", projectNames(root, () => {}));
   if (!path.isAbsolute(evidenceRoot ?? "")) throw new Error("An absolute --evidence-root is required");
   const { bytes, record } = inlineEvidence
@@ -286,7 +418,7 @@ export function auditWave(root, { project, evidenceRoot, waveRecord, retrospecti
   const pitfalls_audit = auditPitfalls(root, { shipments, pitfallsContent, shippedIds });
   const retroSource = retrospective !== undefined ? retrospective : record.retrospective;
   const retroCheck = retroSource !== undefined ? validateRetrospective(retroSource) : null;
-  return {
+  const recap = {
     schema_version: 1, project, wave_id: record.wave_id, date: record.date, state: record.state,
     authority: "none", evidence, friction, candidates, provisional_hints, pitfalls_audit,
     ...(retroCheck && {
@@ -294,28 +426,39 @@ export function auditWave(root, { project, evidenceRoot, waveRecord, retrospecti
       ...(retroCheck.missing.length > 0 && { missing_retrospective_questions: retroCheck.missing }),
     }),
   };
+  if (record.shipped_change_ids !== undefined || allSpecs || findings !== undefined) {
+    recap.drift = auditDrift(root, record, evidence.sha256, evidenceRoot, allSpecs, findings);
+    candidates.push(...driftCandidates(record, recap.drift));
+  }
+  return recap;
 }
 
 function laterBrief(recap, item) {
   const fields = {
-    title: `Wave feedback — ${item.kind.replaceAll("_", " ")}`, type: "brief", project: recap.project,
+    title: item.drift_key ? `Spec drift — ${item.drift_key}` : `Wave feedback — ${item.kind.replaceAll("_", " ")}`,
+    type: "brief", project: recap.project,
     slug: item.slug, change_id: item.change_id, github_issue: "null", lane: "later",
     status: item.status, gate: item.gate, track: "loop-improvement", updated: recap.date,
+    ...(item.drift_key && { drift_key: item.drift_key, scope_specs: item.capability }),
   };
   return ["---", ...Object.entries(fields).map(([key, value]) => `${key}: ${value}`), "---", "",
     `# ${fields.title}`, "", item.detail, "",
     `Wave ${recap.wave_id} recorded ${item.count} event(s).`,
     `Verification record: ${recap.evidence.source} (SHA-256 ${recap.evidence.sha256})`,
-    `Friction log: ${item.evidence.source} (SHA-256 ${item.evidence.sha256})`, "",
+    `${item.drift_key ? "Drift findings" : "Friction log"}: ${item.evidence.source} (SHA-256 ${item.evidence.sha256})`, "",
     "## Scope", "", "Verify the evidence and establish concrete scope before promotion.", "",
     "## Hard Invariants", "", "Preserve all applicable approvals, independent review, CI and security gates.", "",
   ].join("\n");
 }
 
 export function prepareWaveRecap(root, recap, { writeRecap, writeBriefs, pruning }) {
+  if ((writeRecap || writeBriefs || pruning) && recap.drift && !recap.drift.complete) {
+    throw new Error("Incomplete drift coverage");
+  }
   const { project, wave_id: wave } = recap;
   const pending = new Map();
   const add = (relative, content, acceptExisting = () => false) => {
+    if (recap.drift && Buffer.byteLength(content) > maxEvidenceBytes) throw new Error("Wave output exceeds evidence limit");
     const file = safeVaultPath(root, relative);
     try {
       const existing = readRegular(file).toString("utf8");
@@ -335,8 +478,19 @@ export function prepareWaveRecap(root, recap, { writeRecap, writeBriefs, pruning
   }
   if (writeBriefs && recap.candidates.length) {
     const occupied = new Map();
-    const briefs = [...lanes.flatMap((lane) => readLaneBriefs(root, project, lane, { includeInvalid: true })),
-      ...readShippedBriefs(root, project)];
+    const activeKeys = new Set();
+    const hasDrift = recap.candidates.some((item) => item.drift_key);
+    const briefs = lanes.flatMap((lane) => {
+      const entries = readLaneBriefs(root, project, lane, { includeInvalid: true });
+      if (hasDrift && ["now", "next", "later"].includes(lane)) {
+        for (const entry of entries) {
+          if (entry.invalid) throw new Error("Cannot verify drift duplicates in " + lane);
+          activeKeys.add(entry.data.drift_key);
+        }
+      }
+      return entries;
+    });
+    briefs.push(...readShippedBriefs(root, project));
     for (const brief of briefs) {
       for (const id of briefIdClaims(brief)) {
         if (!occupied.has(id)) occupied.set(id, []);
@@ -344,6 +498,7 @@ export function prepareWaveRecap(root, recap, { writeRecap, writeBriefs, pruning
       }
     }
     for (const item of recap.candidates) {
+      if (item.drift_key && activeKeys.has(item.drift_key)) continue;
       const relative = `projects/${project}/briefs/later/${item.change_id}.md`;
       const claims = occupied.get(item.change_id) ?? [];
       if (claims.length && (claims.length !== 1 || claims[0] !== safeVaultPath(root, relative))) {

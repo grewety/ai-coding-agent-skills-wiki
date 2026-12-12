@@ -1443,6 +1443,115 @@ test("project playbooks govern shared companions and dependency sections", () =>
   rmSync(root, { recursive: true, force: true });
 });
 
+function driftFixture(t) {
+  const { root, repo } = wavePlanFixture(t);
+  writeGitIdentity(repo);
+  for (const key of ["alpha", "beta", "other"]) {
+    const dir = path.join(repo, "openspec", "specs", key);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, "spec.md"), "See `src.mjs` and guide.md.\n");
+  }
+  writeFileSync(path.join(repo, "src.mjs"), "export const active = true;\n");
+  writeFileSync(path.join(repo, "guide.md"), "Usage\n");
+  run("git", ["add", "."], repo);
+  run("git", ["commit", "-m", "Product snapshot"], repo);
+  const briefs = path.join(root, "projects/demo/briefs");
+  const shipped = path.join(briefs, "shipped/2026-12");
+  mkdirSync(shipped, { recursive: true });
+  function ship(slug, specs) {
+    const id = slug + "-0123456789abcdefghjkmnpqrs";
+    writeFileSync(path.join(shipped, id + ".md"), [
+      "---", "type: brief", "project: demo", "slug: " + slug, "change_id: " + id,
+      "lane: shipped", "status: shipped", "scope_specs: " + specs, "---", "",
+    ].join("\n"));
+    return id;
+  }
+  ship("unrelated", "other");
+  const ids = [ship("one", "beta, none, alpha"), ship("two", "alpha")];
+  function recap(...flags) {
+    return JSON.parse(run(process.execPath, [wiki, "wave-recap", "--root", root, "--project", "demo",
+      "--wave-record", "wave.json", "--evidence-root", root, ...flags], root));
+  }
+  function save(wave_id, shipped_change_ids) {
+    const header = { schema_version: 1, project: "demo", wave_id };
+    const log = JSON.stringify({ ...header, events: [], complete: true });
+    writeFileSync(path.join(root, "log.json"), log);
+    writeFileSync(path.join(root, "wave.json"), JSON.stringify({ ...header, date: "2026-12-12",
+      state: "completed", shipped_change_ids, friction_log: { source: "log.json", sha256: sha256Hex(log) } }));
+  }
+  save("audit", ids);
+  return { root, repo, briefs, ids, recap, save };
+}
+
+test("wave-recap scopes drift to shipped specs and binds requests to committed files", (t) => {
+  const { repo, recap, save } = driftFixture(t);
+  writeFileSync(path.join(repo, "openspec/specs/alpha/spec.md"), "Uncommitted\n");
+  const { requests, complete, scope } = recap().drift;
+  assert.equal(scope, "shipped");
+  assert.equal(complete, false);
+  assert.deepEqual(requests.map((r) => r.capability), ["alpha", "beta"]);
+  assert.equal(requests[0].head, run("git", ["rev-parse", "HEAD"], repo).trim());
+  assert.deepEqual(requests[0].paths, ["guide.md", "src.mjs"]);
+  assert.deepEqual(recap("--all-specs").drift.requests.map((r) => r.capability), ["alpha", "beta", "other"]);
+  assert.throws(() => recap("--write-recap"), /Incomplete drift coverage/);
+  save("empty", []);
+  assert.deepEqual(recap().drift, { scope: "shipped", requests: [], findings: [], complete: true });
+  save("legacy");
+  assert.equal(Object.hasOwn(recap(), "drift"), false);
+});
+
+test("wave-recap validates drift coverage and promotes only unique confirmed findings across active lanes", (t) => {
+  const { root, repo, briefs, ids, recap, save } = driftFixture(t);
+  const { requests } = recap().drift;
+  const results = requests.map(({ request_id }) => ({ request_id, findings: [] }));
+  const submit = (...flags) => {
+    writeFileSync(path.join(root, "results.json"), JSON.stringify(results));
+    return recap("--findings", "results.json", ...flags);
+  };
+  const later = () => readdirSync(path.join(briefs, "later"));
+  const second = results.pop();
+  assert.throws(() => submit("--write-briefs"), /Incomplete drift coverage/);
+  results.push(second);
+  assert.deepEqual(submit("--write-briefs").commit_paths, []);
+  const finding = { key: "disabled", type: "contradiction", confirmed: true, summary: "Default differs",
+    citations: [requests[0].spec + ":1", "src.mjs:1"] };
+  for (const [invalid, error] of [
+    [{ type: "unknown" }, /Invalid drift finding/],
+    [{ citations: [requests[0].spec + ":1", "../src.mjs:1"] }, /Invalid drift citation/],
+    [{ citations: [requests[0].spec + ":2", "src.mjs:1"] }, /Invalid drift citation/],
+    [{ citations: ["src.mjs:1"] }, /requires spec and implementation/],
+    [{ citations: [requests[0].spec + ":1"] }, /requires spec and implementation/],
+  ]) {
+    results[0].findings = [{ ...finding, ...invalid }];
+    assert.throws(() => submit("--write-briefs"), error);
+  }
+  results[0].findings = [finding, finding, { ...finding, key: "maybe", confirmed: false }];
+  assert.equal(submit().candidates.length, 1);
+  assert.deepEqual(later(), []);
+  const { commit_paths, ...final } = submit("--write-recap", "--write-briefs");
+  assert.equal(commit_paths.length, 2);
+  assert.equal(final.drift.findings.length, 3);
+  assert.deepEqual(final.provisional_hints, []);
+  assert.deepEqual(JSON.parse(readFileSync(path.join(root, "logs/wave-recaps/demo/audit.json"))), final);
+  const [name] = later();
+  let file = path.join(briefs, "later", name);
+  assert.match(readFileSync(file, "utf8"), /drift_key: alpha\/disabled/);
+  for (const lane of ["later", "next", "now"]) {
+    if (lane !== "later") {
+      const target = path.join(briefs, lane, name);
+      renameWithRetry(file, target);
+      file = target;
+      writeFileSync(file, readFileSync(file, "utf8").replace(/lane: .*/, "lane: " + lane));
+    }
+    save("audit-" + lane, ids);
+    assert.throws(() => submit("--write-briefs"), /Unexpected drift response/);
+    recap().drift.requests.forEach(({ request_id }, i) => { results[i].request_id = request_id; });
+    assert.deepEqual(submit("--write-briefs").commit_paths, []);
+    assert.equal(later().length, lane === "later" ? 1 : 0);
+  }
+  assert.equal(run("git", ["status", "--porcelain"], repo), "");
+});
+
 test("wave-recap audits pitfalls and can preview and prune a shipped fix", () => {
   const root = vault();
   const evidenceRoot = mkdtempSync(path.join(canonicalTmp(), "wave-evidence-"));

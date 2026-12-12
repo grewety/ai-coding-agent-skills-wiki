@@ -133,6 +133,8 @@ When supervising 2+ concurrent Driver sessions across disjoint changes (`briefs/
 
 ## 8. Default End-of-Wave Self-Improvement Loop (Retrospective -> Briefs -> Plan Overhaul -> Pitfalls Pruning)
 
+Record verified `shipped_change_ids` (or `[]`), preview `wave-recap` without writes, then add `--findings results.json` after read-only review of each request at the verified product HEAD. Use `--all-specs` only with explicit approval.
+
 Every wave closes—**by default**, without waiting for operator prompting—with a mandatory structured self-improvement pass so the framework continuously gets faster, cheaper, and more reliable instead of accumulating prose workarounds:
 
 1. **Run `wave-recap` + the mandatory 7-Question Wave Improvement Retrospective:** Execute `node scripts/wiki.mjs wave-recap --project <name> --evidence-root <abs-dir> --wave-record <rel-json> --write-recap --write-briefs`, then systematically answer all 7 retrospective questions from the wave's observed telemetry:

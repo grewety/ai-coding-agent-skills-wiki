@@ -191,8 +191,11 @@ Provide --project, --evidence-root and --wave-record to include audited
 friction hints. Planning performs no writes or launches.`,
 
   "wave-recap": `Usage:
-  node scripts/wiki.mjs wave-recap --project <name> --evidence-root <absolute-dir> --wave-record <relative-json> [--write-recap] [--write-briefs] [--prune-pitfalls] [--dry-run] [--root <dir>]
+  node scripts/wiki.mjs wave-recap --project <name> --evidence-root <absolute-dir> --wave-record <relative-json> [--all-specs] [--findings <relative-json>] [--write-recap] [--write-briefs] [--prune-pitfalls] [--dry-run] [--root <dir>]
 
+Preview drift requests from shipped_change_ids in the closed record. Use --all-specs only for an approved full sweep.
+Pass --findings relative to the evidence root with one {request_id, findings: [...]} per request in a JSON array.
+Each finding needs key, type, summary, confirmed and path:line citations for both the spec and implementation.
 Emit a JSON audit. The write flags separately persist the recap and later briefs.`,
 
   "wave-close": `Usage:
@@ -276,6 +279,8 @@ function main() {
         events: { type: "string" },
         "write-recap": { type: "boolean" },
         "write-briefs": { type: "boolean" },
+        "all-specs": { type: "boolean" },
+        findings: { type: "string" },
         changes: { type: "string" },
         owner: { type: "string" },
         "readiness-lint": { type: "boolean" },
@@ -311,7 +316,7 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  const writeOption = optionNames.find((name) => ["write-recap", "write-briefs"].includes(name));
+  const writeOption = optionNames.find((name) => ["write-recap", "write-briefs", "all-specs", "findings"].includes(name));
   if (writeOption && command !== "wave-recap") {
     console.error(`--${writeOption} is only supported by wave-recap.`);
     process.exitCode = 1;
@@ -554,7 +559,7 @@ function main() {
       return;
     }
     if (command === "wave-recap") {
-      const supported = new Set(["project", "root", "json", "wave-record", "evidence-root", "write-recap", "write-briefs", "prune-pitfalls", "dry-run"]);
+      const supported = new Set(["project", "root", "json", "wave-record", "evidence-root", "write-recap", "write-briefs", "all-specs", "findings", "prune-pitfalls", "dry-run"]);
       if (positionals.length !== 1 || optionNames.some((name) => !supported.has(name))) {
         throw new Error("Unsupported wave-recap argument. Use --help for usage.");
       }
@@ -562,6 +567,7 @@ function main() {
         const prune = values["prune-pitfalls"] ? planPitfallsPrune(root) : null;
         const recap = auditWave(root, {
           project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
+          allSpecs: values["all-specs"], findings: values.findings,
           pitfallsContent: prune?.content, shippedIds: prune?.shippedIds,
         });
         const persist = prepareWaveRecap(root, recap, {
