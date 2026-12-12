@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w110",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w110-verification.json",
+    "sha256": "965bbc8d112ada90d61b73335d02b49968d48aa197838edc13eae3b9e50e3a64"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w110-friction.json",
+      "sha256": "e9b995dc837ee336975d622a7bdd0a0dc923c95cbf90cbda4c47fed558dfe0dc"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 110 shipped #818 (PR #819 at b15d7cb2) and #817 (PR #820 at 7e14a305) plus batched Archive PR #821 (c9efa267) in ~28m end-to-end (11:52Z-12:20Z) with zero CI failures, zero Aikido SAST findings, and zero human Decision Cards. Parallel GPT-6.3-Astra medium Drivers finished initial builds in 5m29s (W110-A #817) and 10m03s (W110-B #818). Overlapping W110-A Opus 5.5 R1 (1m03s), R1 polish (1m56s), and R2 (1m00s) directly inside W110-B execution + Opus 5.5 R1 (58s) allowed PR #819 (2m35s) and PR #820 (2m36s) to finish green within 1s of each other. Merging PR #819 first, rebasing PR #820 cleanly in 11s, overlapping post-rebase gates (32s) + Opus 5.5 R3 (58s) inside rebased PR #820 CI (2m51s), batching Archive PR #821 (33s Opus closure, 53s CI), syncing all 4 local profiles (9/9 packages), and verifying Verify skills (48973317849), Publish skills (48973317842), and 192/192 live Pages parity passed on first try.",
+    "preventable_roundtrips": "One small intra-wave polish roundtrip (1m56s, overlapped completely inside W110-B execution with 0m critical-path cost): on W110-A R1, Opus 5.5 caught that applying isAddedLine to all existing root scripts relaxed non-exempt root scripts from whole-file scanning to added-lines-only scanning; Driver A restored whole-file scanning for non-exempt scripts while keeping added-line scanning for exempt existing scripts. One minor supervisor CLI miss (1s): passing --prior-head after rebasing PR #820 onto b15d7cb2 fails ancestry check by design (use clean exact-head review without --prior-head after rebase).",
+    "token_efficiency": "Fresh 0%-context Wave 110 Supervisor closed retired Wave 109 pane (term_e8db00a0) on boot, pre-grepped all exact openspec-delivery 1.24.20 version pins before claim, locked openspec-delivery/SKILL.md body untouched in phase-brief.md (eliminating Wave 109-A's 3m44s revert waste), used Orca tui-idle fast wakeups, ran both Opus 5.5 reviews and PR watches in parallel, and batched both archives into PR #821. Zero context compactions.",
+    "unexpected_footguns": "1) After rebasing a PR branch onto updated origin/main, run-readonly-review.mjs correctly rejects --prior-head from the pre-rebase commit as non-ancestor; omit --prior-review/--prior-head for post-rebase exact-head reviews. 2) Wave 110-A R3 surfaced 3 subtle polish points: exempt root-script added-line checks cover only the 7 skillSinkMethods (missing appendFile/appendFileSync/createWriteStream), fixed 1e-6 byte tolerance accepts slightly imprecise literals like 0.04600000000001 megabytes, and mutating error.message in place leaves error.stack unqualified. All 3 are captured in Wave 111-A.",
+    "headroom_pressure": "openspec-delivery headroom relief is complete (45/46 files, 1 slot in reserve; pr-fix-lineage.mjs 34,657 B, change-guard.mjs 34,255 B, finish-readiness.mjs 34,569 B, delivery-evaluation.mjs 34,145 B; highest remaining delivery script external-verification.mjs 39,085 B). Tightest remaining scripts in the repo are now the 7 autonomous-implementation-review monoliths at 39,945-40,071 B (review-direct-worktree.mjs 40,071 B, review-spend.mjs 40,040 B, review-preflight.mjs 40,019 B), targeted by Wave 111-B (+0 files, staying 44/45). All 22/22 specs remain <= 31,321 B (0 headroomAlerts), and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 110 claiming, parallel Driver execution, W110-A R1 polish, PR #819-#821 merges, batched archive, issue closures (#817, #818), 4-profile sync, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #817 (PR #820 at 7e14a305, Archive PR #821 at c9efa267) and #818 (PR #819 at b15d7cb2, Archive PR #821 at c9efa267), verified both issues CLOSED, synced all 4 local profiles (9/9 packages), and verified Verify skills (48973317849), Publish skills (48973317842), and 192/192 live Pages parity. 2) Minted Wave 111-A brief w110-r3-sast-append-write-and-contract-precision-polish-01m9n36fzafpnw470wbejv67dt (priority 95, next/) to close all 3 Wave 110-A R3 advisories (full sinkMethods parity on exempt root-script added lines, tighter decimal byte-limit tolerance, Error cause/stack wrapping in validate-openspec-metadata.mjs). 3) Minted 100%-disjoint Wave 111-B brief reviewer-top-monoliths-pure-helper-split-01m9n36g1868e67d6jg9mmzgab (priority 94, next/, zero sharedCompanions with W111-A) to drop review-direct-worktree/review-spend/review-preflight below 35 KB (+0 files into existing modules, staying 44/45)."
+  }
+}

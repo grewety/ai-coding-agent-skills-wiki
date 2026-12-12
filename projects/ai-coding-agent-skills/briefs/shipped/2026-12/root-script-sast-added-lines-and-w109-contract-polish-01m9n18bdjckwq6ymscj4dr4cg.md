@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: root-script-sast-added-lines-and-w109-contract-polish
 change_id: root-script-sast-added-lines-and-w109-contract-polish-01m9n18bdjckwq6ymscj4dr4cg
 github_issue: 817
-lane: now
-status: active
-stage: implementing
-worktree_head: 53ac5c7d502e379ea21fa7069d206d86873a9977
-next_action: Wave 110-A GPT-6.3-Astra Driver implementing #817 in isolated worktree
+lane: shipped
+status: shipped
+stage: pr
+prs: "820, 821"
+worktree_head: d932036dc82fc7a034dd7277f8dcd039153b64df
+next_action: Rebased PR #820 onto b15d7cb2 (d932036d); running post-rebase gates, Opus 5.5 review, and CI watch
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, scripts/validate-openspec-metadata.mjs, tests/check-candidate.test.mjs, tests/openspec-metadata.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 7e14a30519be85a8e100f103ffaeef291b272ca0
+receipt_sha256: none
+summary: Extended check-candidate script_sast_sinks to catch raw dynamic-path fs sinks on added/modified lines of exempt root scripts while preserving whole-file scanning on non-exempt scripts; closed W109-B R3 contract limit and readClosed error-path advisories
 ---
 
 # Change Brief: Lint Added Root-Script SAST Sinks Locally & Polish Wave 109 Validator Edge Cases

@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: delivery-lineage-guard-pure-split-and-eval-tests
 change_id: delivery-lineage-guard-pure-split-and-eval-tests-01m9n18bfcfk78c9j5v20vzn7t
 github_issue: 818
-lane: now
-status: active
-stage: implementing
-worktree_head: 53ac5c7d502e379ea21fa7069d206d86873a9977
-next_action: Wave 110-B GPT-6.3-Astra Driver implementing #818 in isolated worktree
+lane: shipped
+status: shipped
+stage: merged
+prs: "819, 821"
+worktree_head: b15d7cb2024b3da099c54b5a776d53abaca750f7
+next_action: PR #819 merged at b15d7cb2; awaiting PR #820 merge for batched OpenSpec archive
 track: loop-improvement
 priority: 94
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/software-development/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/protected-finish.test.mjs, tests/delivery-preflight.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: b15d7cb2024b3da099c54b5a776d53abaca750f7
+receipt_sha256: none
+summary: "Extracted pure lineage/guard/readiness predicates out of pr-fix-lineage/change-guard/finish-readiness (<34.7 KB each) into delivery-evaluation and delivery-policy (+0 files, 45/46 preserved), added 10 direct unit tests, and bumped openspec-delivery/openspec-development to 1.24.21"
 ---
 
 # Change Brief: Extract Pure Lineage/Guard/Readiness Helpers into `delivery-evaluation.mjs` & Add Direct Negative Unit Tests (`A1` Phase 2C)
