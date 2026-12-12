@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-12-w114",
+  "date": "2026-12-12",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-12-w114-verification.json",
+    "sha256": "35e30f3752f0f84bb5de3da04e3c62f4e95fc0c12b5cfb0cc001d581f230316f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-12-w114-friction.json",
+      "sha256": "22f41a1272a1bc578a37197a08478979c01a69dced8cd2b68717ffd4b4c352f5"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 114 shipped #837 (PR #839 at 53051e76) and #838 (PR #840 at 68363ced) plus batched Archive PR #841 (61cd579d) in ~28m end-to-end (14:29Z-14:57Z) with ZERO CI failures, ZERO Aikido PR threads, ZERO retry roundtrips, and ZERO human Decision Cards. Parallel GPT-6.3-Astra medium Drivers finished in 5m52s (W114-A #837) and ~14m15s (W114-B #838). Overlapping W114-A Opus 5.5 R1 (1m30s, approve) and PR #839 CI (2m13s) with W114-B execution allowed PR #839 to merge BEFORE W114-B review, so W114-B rebased onto 53051e76 cleanly, dogfooded W114-A's new scripts/check-candidate-sinks.mjs directly (0 failures, 403ms), passed Opus 5.5 R1 in 1m12s (approve), and passed PR #840 CI + Aikido in 2m44s on first push. Batched Archive PR #841 passed Opus 5.5 closure review (31s, 0 findings) overlapped inside CI (40s), followed by 4-profile sync (9/9), Verify skills (48988243732), Publish skills (48988243747), and 192/192 live Pages byte parity.",
+    "preventable_roundtrips": "Zero PR or review roundtrips across Wave 114: pre-grepping all 18 exact 1.16.5/1.23.6 pins before launch caught tests/documentation.test.mjs:348 (missing from the initial W114-B scope_paths) and prevented a guaranteed CI failure, while enforcing ZERO added FS sinks in W114-B's phase brief and rebasing W114-B onto merged PR #839 before Opus 5.5 R1 kept both PRs green on first push. Locally, W114-B lost ~3-4m rerunning its targeted test shard because scripts/test-shard.mjs did not auto-resolve Git's usr/bin (sh.exe) on Windows PATH and rejected 3 helper files imported by registered suites without naming their covering suites — both targeted directly in Wave 115-A.",
+    "token_efficiency": "Fresh 0%-context Wave 114 Supervisor closed retired Wave 113 pane (term_31594c3f) on boot, pre-grepped all 18 version pins before launch, rebased W114-B before Opus 5.5 R1 (single review pass per PR), overlapped Opus 5.5 closure review inside Archive PR #841 CI, and batched both archives into PR #841. Zero context compactions.",
+    "unexpected_footguns": "1) W114-B hit missing sh.exe on Windows PATH during targeted test-shard execution and spent ~3-4m rerunning after manually prepending Git's usr/bin; also passing helper files (delivery-operations-wave-train.mjs, delivery-operations-workflows.mjs, wiki-issue-intake.mjs) to test-shard --files failed without identifying the covering .test.mjs suites — both fixed in Wave 115-A. 2) Pre-grepping 1.23.6 caught tests/documentation.test.mjs:348 before W114-B dispatch (proving pre-grep before launch is essential). 3) W114-A Opus 5.5 R1 flagged nested destructuring (const { promises: { writeFile: w } } = fs) and non-imported local `fs` destructuring scope in scripts/check-candidate-sinks.mjs — captured in Wave 115-A. 4) W114-B Opus 5.5 R1 noted long positional arg lists in validateCustody/confirmedReassignment and partial export-identity assertions in delivery-operations-briefs.test.mjs (low advisories).",
+    "headroom_pressure": "scripts/check-candidate.mjs dropped from 39,481 B (#1 largest script repo-wide) to 29,784 B (scripts/check-candidate-sinks.mjs 11,679 B), and all 5 top wiki-delivery-sync scripts dropped from 36.9-37.6 KB to 31.3-33.2 KB (+0 files, staying 38/45). Largest remaining scripts repo-wide are now autonomous-implementation-review's review-inputs.mjs (37,336 B), review-stream-audit.mjs (37,268 B), and review-direct-receipt.mjs (34,082 B) — targeted by Wave 115-B (+0 files, staying 44/45). All 22/22 specs remain well below cap (0 headroomAlerts), and runbooks/pitfalls.md stays minimal at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human Decision Cards emitted across Wave 114 claiming, parallel Driver execution, Opus 5.5 R1/closure reviews, PR #839-#841 merges, batched archive, issue closures (#837, #838), 4-profile sync, Verify/Publish skills, and 192/192 live Pages parity.",
+    "plan_overhaul_actions": "1) Shipped #837 (PR #839 at 53051e76, Archive PR #841 at 61cd579d) and #838 (PR #840 at 68363ced, Archive PR #841 at 61cd579d), verified both issues CLOSED, synced all 4 local profiles (9/9), and verified Verify skills (48988243732), Publish skills (48988243747), and 192/192 live Pages byte parity. 2) Minted Wave 115-A (`test-shard-win-sh-path-and-sinks-nested-destructuring-01m9nc59nhcehqkt05dmdqptcb`, priority 96, next/) to eliminate Wave 114-B's Windows sh.exe PATH + helper-suite hint friction in scripts/test-shard.mjs and close W114-A Opus 5.5 R1's nested-destructuring/namespace-scope advisory in scripts/check-candidate-sinks.mjs. 3) Minted 100%-disjoint Wave 115-B (`reviewer-top-scripts-pure-helper-split-01m9nc59qswb07ewa39ve9d9tg`, priority 95, next/, zero sharedCompanions with W115-A) to drop the #1/#2/#3 largest autonomous-implementation-review scripts below 34 KB (+0 files, staying 44/45, zero added FS sinks, bumping 0.38.19 -> 0.38.20 / autonomous-orchestration 1.28.19 -> 1.28.20). 4) Carried waves_remaining decremented 8 -> 7; rotating to fresh 0%-context Wave 115 Supervisor in a new visible Orca pane after wiki main CI verification."
+  }
+}

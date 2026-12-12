@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: check-candidate-sink-module-split-and-full-span-sast
 change_id: check-candidate-sink-module-split-and-full-span-sast-01m9nabn1fnth4cr6brszxmn5x
 github_issue: 837
-lane: now
-status: active
-stage: implementing
-prs: none
-worktree_head: 2034410eeaea0b5ee574e943093f9fd37a3975d9
-next_action: Codex GPT-6.3-Astra Driver implementing #837 in isolated worktree
+lane: shipped
+status: shipped
+stage: merged
+prs: "839, 841"
+worktree_head: 53051e7692199eeea6f132278ea5cd170bcb2715
+next_action: PR #839 merged at 53051e76; awaiting W114-B (#838) merge for batched Wave 114 archive
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-sinks.mjs, scripts/worktree-lifecycle.mjs, tests/check-candidate.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: none
 updated: 2026-12-12
+shipped_date: 2026-12-12
+shipped_commit: 53051e76
+receipt_sha256: none
+summary: "Extracted SAST sink linting out of check-candidate.mjs (29.8 KB) into check-candidate-sinks.mjs (11.7 KB), closed full-span/destructured SAST advisories, and clarified worktree-lifecycle Windows swap comment (#837, PR #839, Archive #841)"
 ---
 
 # Change Brief: Split `check-candidate` SAST Sink Module & Close Full-Span SAST Advisories
