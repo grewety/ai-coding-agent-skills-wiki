@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-lineage-guard-pure-split-and-eval-tests
 change_id: delivery-lineage-guard-pure-split-and-eval-tests-01m9n18bfcfk78c9j5v20vzn7t
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 818
+lane: now
+status: active
+stage: implementing
+worktree_head: 53ac5c7d502e379ea21fa7069d206d86873a9977
+next_action: Wave 110-B GPT-6.3-Astra Driver implementing #818 in isolated worktree
 track: loop-improvement
 priority: 94
 depends_on: none

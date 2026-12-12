@@ -4,10 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: root-script-sast-added-lines-and-w109-contract-polish
 change_id: root-script-sast-added-lines-and-w109-contract-polish-01m9n18bdjckwq6ymscj4dr4cg
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 817
+lane: now
+status: active
+stage: implementing
+worktree_head: 53ac5c7d502e379ea21fa7069d206d86873a9977
+next_action: Wave 110-A GPT-6.3-Astra Driver implementing #817 in isolated worktree
 track: loop-improvement
 priority: 95
 depends_on: none
