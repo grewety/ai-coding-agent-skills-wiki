@@ -4,10 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-sink-module-split-and-full-span-sast
 change_id: check-candidate-sink-module-split-and-full-span-sast-01m9nabn1fnth4cr6brszxmn5x
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 837
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: 2034410eeaea0b5ee574e943093f9fd37a3975d9
+next_action: Codex GPT-6.3-Astra Driver implementing #837 in isolated worktree
 track: loop-improvement
 priority: 96
 depends_on: none

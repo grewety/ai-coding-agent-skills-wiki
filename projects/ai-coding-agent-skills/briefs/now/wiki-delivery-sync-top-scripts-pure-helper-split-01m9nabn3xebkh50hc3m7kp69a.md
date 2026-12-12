@@ -4,14 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-top-scripts-pure-helper-split
 change_id: wiki-delivery-sync-top-scripts-pure-helper-split-01m9nabn3xebkh50hc3m7kp69a
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 838
+lane: now
+status: active
+stage: implementing
+prs: none
+worktree_head: 2034410eeaea0b5ee574e943093f9fd37a3975d9
+next_action: Codex GPT-6.3-Astra Driver implementing #838 in isolated worktree
 track: loop-improvement
 priority: 95
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs
 scope_specs: none
 updated: 2026-12-12
 ---
