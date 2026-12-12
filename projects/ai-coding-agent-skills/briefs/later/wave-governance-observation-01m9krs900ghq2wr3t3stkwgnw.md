@@ -26,6 +26,17 @@ This vault runs a legacy wiki runtime baseline: `node scripts/wiki.mjs upgrade -
 
 The upgrade path (`upgrade --establish-baseline`, then preview and confirm) would also reconcile the customized policy files (`AGENTS.md`, `_meta/voice.md`, `GLOSSARY.md`). That makes it an operator decision, not a Supervisor default.
 
+## Upgrade preview (2026-12-12, operator chose A1)
+
+- `upgrade --dry-run --establish-baseline` stops with the conflict `Missing or invalid runtime ownership manifest`, both from the vault runtime and from the installed `wiki-delivery-sync` 1.17.0. The vault has no `scripts/runtime-manifest.json`, so it is unmanaged, not a legacy-managed 1.8.1 vault.
+- `doctor --json` reports the baseline check as fail and every other check as ok or warn (`wiki-check` passes with 0 failures).
+- Every shared script differs from 1.17.0:
+  - `wiki.mjs`: 91,915 B in the vault vs 33,015 B in 1.17.0.
+  - `scaffold.mjs`: 52,773 B vs 33,221 B.
+  - `wiki-overlap.mjs`: 49,721 B vs 31,296 B.
+- The vault-only `scripts/session-rotation.mjs` and `wave-plan --emit-rotation` / `--pointer` have no 1.17.0 equivalent. AGENTS.md and `runbooks/supervisor-dispatch.md` §9 depend on them.
+- A full upgrade, or a scripts-only copy, would therefore drop capabilities the policy requires.
+
 ## Scope
 
 The operator decides one of three paths:
