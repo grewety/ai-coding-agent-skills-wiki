@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w131",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w131-verification.json",
+    "sha256": "95b290c5513c46fdf9230555babc189bbcbb52d76f7149b13bb4d4e40a0f7ce1"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w131-friction.json",
+      "sha256": "ad3c7be1a6bb7bf79d40a13c4f08d5a0583dc7d7f1c003069cceb14f3d4667be"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 131 shipped #922 (build-time CSP-safe Mermaid SVG renderer, PR #924 at 3567e3e8) and #923 (novice sample-project quickstart, npx @grewety/delivery-wiki clarity, _meta/local.md examples, and Orca/Herdr setup prompts, PR #925 at 79ad19df) plus batched archive PR #926 (d10c34ee) in ~34 minutes via 2 parallel Orca codex Drivers (run_5ddc3414a564, gpt-6.3-astra medium) and 6 cross-family host-OAuth claude-opus-5-5 reviews (charters 41s and 48s, candidate R1s 1m48s and 52s, R2 delta 49s, archive closure 36s). Critical path was Step B + R1 remediation + ordered PR #924 CI (3m01s) -> rebase #923 -> PR #925 CI (3m01s) -> archive PR #926 (44s).",
+    "preventable_roundtrips": "Three preventable roundtrips surfaced: (1) initial phase-brief.md omitted the zero-drift legacy-artifacts disposition for openspec update --dry-run --json (asks: true, changes: []) and the Step A plan-frozen vs Step B split, causing both Drivers to pause at preflight; (2) #922 R1 caught unsupported shape delimiters ([(db)], [/x/], [\\x\\]), Chromium-only typed attr() CSS, and sequence caption stroke overlap; (3) #923 R1 caught narrow bare delivery-wiki regex coverage, missing /openspec-... note for Claude users, and prose/YAML wording mismatch for projects:.",
+    "token_efficiency": "Reusing --keep-open Orca dispatches for R1 Low-finding fixes avoided cold-start discovery; ordered publication (merging PR #924 before pushing #923) avoided a stale-base CI run and verified #923's new Mermaid diagram against #922's SVG renderer before push.",
+    "unexpected_footguns": "(1) Running gh pr create --repo from outside the archive worktree hit a git.exe spawn error until executed inside the worktree; (2) openspec update --dry-run --json inside ai-coding-agent-skills still returns asks: true (legacy-artifacts for tracked .windsurf workflows) even with global skills already at 2.4.1; (3) PowerShell double quotes strip/interpret backticks when passing --summary strings to brief-ship.",
+    "headroom_pressure": "Zero headroomAlerts across PRs #924-#926. Projected specs after archive: delivery-preflight-and-parity/spec.md 11,656/45,000 B, local-skill-installation/spec.md 17,420/45,000 B; delivery-wiki/spec.md remains at 35,991/36,000 B (9 B margin); pitfalls.md has 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions during Wave 131 (#922 and #923 ran 100% zero-touch from brief claim through batched archive and issue closure).",
+    "plan_overhaul_actions": "Wave 131 shipped novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d, unblocking Wave 132 brief openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation-01m9qp79zyf9q2xefpbdrb0pnh in briefs/next/. Rotate to a fresh 0%-context Supervisor with waves_remaining=2."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "3a054d8ea37b177b38a662e44abe983481bfb96502e952551e9f9bdddd313554",
+        "capability": "delivery-preflight-and-parity",
+        "head": "d10c34ee7f1502b051d4768a773de5c4ee71f307",
+        "spec": "openspec/specs/delivery-preflight-and-parity/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "88bc6cd308a6f1f750f86a8304ecbe4777e0ea04b1d85e65d62168838b819464",
+        "capability": "local-skill-installation",
+        "head": "d10c34ee7f1502b051d4768a773de5c4ee71f307",
+        "spec": "openspec/specs/local-skill-installation/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w131-drift-findings.json",
+      "sha256": "01f801c49c43a4a3b7e208310aee03c4008be3d92f608431c5a25bdab380955f"
+    }
+  }
+}

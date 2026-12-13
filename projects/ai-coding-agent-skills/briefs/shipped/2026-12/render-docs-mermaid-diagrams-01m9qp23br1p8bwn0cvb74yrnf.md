@@ -5,15 +5,21 @@ project: ai-coding-agent-skills
 slug: render-docs-mermaid-diagrams
 change_id: render-docs-mermaid-diagrams-01m9qp23br1p8bwn0cvb74yrnf
 github_issue: 922
-lane: now
-status: active
-stage: proposing
-next_action: "Dispatch Driver for propose + implement + gates"
+lane: shipped
+status: shipped
+stage: merged
+prs: "924, 926"
+worktree_head: 73aa4dbd0d85e8f1444a0f23091858939e7cd39a
+next_action: "PR #924 merged; waiting on #923 merge for batched archive PR"
 priority: 95
 depends_on: none
 scope_paths: scripts/render-mermaid.mjs, scripts/build-docs-site.mjs, tests/docs-site.mjs
 scope_specs: delivery-preflight-and-parity
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 3567e3e8535553889c67e86d2a69e08613ff2f98
+receipt_sha256: none
+summary: Build-time CSP-safe Mermaid SVG diagram renderer (scripts/render-mermaid.mjs) and responsive theme-aware docs-lab/ HTML integration
 ---
 
 # Change Brief: Build-Time CSP-Safe Mermaid Diagram Rendering for Docs

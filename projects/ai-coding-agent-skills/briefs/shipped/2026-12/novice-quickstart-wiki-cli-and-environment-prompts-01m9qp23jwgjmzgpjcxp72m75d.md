@@ -5,15 +5,21 @@ project: ai-coding-agent-skills
 slug: novice-quickstart-wiki-cli-and-environment-prompts
 change_id: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
 github_issue: 923
-lane: now
-status: active
-stage: proposing
-next_action: "Dispatch Driver for propose + implement + gates"
+lane: shipped
+status: shipped
+stage: pr-checks
+prs: "925, 926"
+worktree_head: 81532f6e59b60d9a5cfce14d23476ed3fd91d6a3
+next_action: "Wait for PR #925 checks and merge, then run batched archive PR"
 priority: 92
 depends_on: none
 scope_paths: docs-lab/start/environment-preparation.md, docs-lab/start/installation.md, docs-lab/start/quickstart.md, docs-lab/customize/project-config.md, docs-lab/customize/reviewer-and-worker-backends.md, docs-lab/multi-repo/delivery-wiki-and-skills.md, docs-lab/multi-repo/zero-footprint-fork-contributions.md, docs-lab/reference/cli.md, docs/getting-started.md, docs/delivery-operations.md, docs/openspec-installation.md, tests/documentation.test.mjs
 scope_specs: local-skill-installation
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 79ad19dfef21d4bb4421a0a944d0097067651bd6
+receipt_sha256: none
+summary: "Novice sample-project quickstart, explicit npx @grewety/delivery-wiki CLI usage, _meta/local.md examples, and environment/Orca/Herdr setup prompts"
 ---
 
 # Change Brief: Novice Sample-Project Quickstart, `npx @grewety/delivery-wiki` Clarity & Environment/Orca/Herdr Setup Prompts
