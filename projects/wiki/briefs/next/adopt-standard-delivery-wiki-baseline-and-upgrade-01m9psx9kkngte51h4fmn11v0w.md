@@ -5,9 +5,10 @@ project: wiki
 slug: adopt-standard-delivery-wiki-baseline-and-upgrade
 change_id: adopt-standard-delivery-wiki-baseline-and-upgrade-01m9psx9kkngte51h4fmn11v0w
 github_issue: null
-lane: later
+lane: next
 status: ready
-priority: 85
+track: loop-improvement
+priority: 96
 depends_on: none
 scope_paths: _meta, scripts, runbooks/supervisor-dispatch.md
 scope_specs: none
@@ -26,8 +27,8 @@ Migrate this operational wiki (`ai-coding-agent-skills-wiki`) from its legacy fo
 
 ## Scope
 
-1. Establish `_meta/wiki-baseline.json` and run the standard `@grewety/delivery-wiki` upgrade against this vault's `scripts/` directory, replacing the legacy monolithic `scripts/*.mjs` fork with the split, managed upstream runtime (including `session-rotation.mjs`, `env-probe`, `heartbeat`, `portfolio-digest`, `issue-intake`, and full OpenSpec 2.4 store/pointer/schema/drift/lifecycle support).
-2. Preserve all vault-authored policy and content files (`AGENTS.md`, `_meta/voice.md`, gitignored `_meta/local.md`, `runbooks/**`, `projects/**`, `logs/**`, `.github/workflows/wiki-check.yml`) and update `runbooks/supervisor-dispatch.md` to document standard 1-command `delivery-wiki upgrade` after upstream `wiki-delivery-sync` releases.
+1. Run the shipped `wiki-delivery-sync` `1.21.0` (`@grewety/delivery-wiki` `1.21.0`) `adopt` workflow (`node "$WIKI_SKILL/scripts/wiki.mjs" adopt --root <vault> --dry-run` -> `--confirm --preview-id <id> --acknowledge-customizations`) against this vault to establish `_meta/baseline/1.json` and `scripts/runtime-manifest.json` and replace the legacy monolithic `scripts/*.mjs` fork (removing obsolete vault-only `scripts/*.test.mjs` if unowned) with the split, managed upstream runtime (`session-rotation.mjs`, `env-probe`, `heartbeat`, `portfolio-digest`, `issue-intake`, and full OpenSpec 2.4 store/pointer/schema/drift/lifecycle support).
+2. Preserve all vault-authored policy and content files (`AGENTS.md`, `_meta/voice.md`, gitignored `_meta/local.md`, `runbooks/**`, `projects/**`, `logs/**`, `.github/workflows/wiki-check.yml`) and update `runbooks/supervisor-dispatch.md` to document standard 1-command `delivery-wiki upgrade --replace-runtime` after upstream `wiki-delivery-sync` releases.
 3. Verify `node scripts/wiki-check.mjs --strict`, `node scripts/wiki.mjs doctor`, `node scripts/wiki.mjs reconcile`, `node scripts/wiki.mjs env-probe --json`, and the vault test suite on Linux, macOS, and Windows (`wiki-check` GitHub Actions green).
 
 ## Hard Invariants

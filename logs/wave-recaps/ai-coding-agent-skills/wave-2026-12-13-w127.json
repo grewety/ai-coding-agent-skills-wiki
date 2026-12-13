@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w127",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w127-verification.json",
+    "sha256": "abd7811386a08f723bed0d1fa75a21571425826a3316bee1f16c51aa3d08ce7f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w127-friction.json",
+      "sha256": "6b3262f6309444cfcaf8e8b4a5c504e582542b48ac9b7ab98d043213d5d9c249"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 2,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9pb6000an4mwj1fy7n6hxme",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w127-friction.json",
+        "sha256": "6b3262f6309444cfcaf8e8b4a5c504e582542b48ac9b7ab98d043213d5d9c249"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9pb6000an4mwj1fy7n6hxme",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w127-friction.json",
+        "sha256": "6b3262f6309444cfcaf8e8b4a5c504e582542b48ac9b7ab98d043213d5d9c249"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 127 ran 2 parallel supervised Orca Codex Drivers (run_599b0a175317, gpt-6.3-astra medium) across wiki and ai-coding-agent-skills in ~78m total wall time. The wiki change (codex-exec-stdin-eof-and-bundled-companion-preflight-01m9q5ws9d1scag95zfqg335d4) completed implementation + 0-finding Claude Opus 5.5 review + brief-ship in ~14m (012f5426 / cb4e0e7) while Driver 1 (#902) ran concurrently. On #902, critical path was the Windows delivery-operations-supervisor test shard (~133s per local run across R1->R4 polish) plus 2 hosted CI passes on PR #903 (2m31s) and 30s CI on Archive PR #904 (e27d08fd).",
+    "preventable_roundtrips": "Three concrete lessons surfaced: 1) On Blacksmith Windows CI runner shard 4/6, os.tmpdir() path lengths plus inline Holds pushed --pointer past 500 chars; R4 (9346eb8a) fixed renderRotationPrompt to omit inline Holds when shortest + holdText > 500 (since rotation-prompt.md line 3 already records all holds verbatim), preventing both CI and real production Wave 128 rotation failures. 2) PowerShell Start-Process -ArgumentList split an unquoted --task-title containing spaces on first launch attempt (0 side effects; passing a single quoted argument string succeeded immediately). 3) agy -p requires attaching the prompt directly to -p after --model flags.",
+    "token_efficiency": "All 6 independent Claude Opus 5.5 reviews (wiki R1 via host OAuth, #902 R1/R2/R3 via cross-family AGY claude-opus-5-5-medium fallback during temporary host-OAuth 5h cap before 09:50 Europe/Berlin reset, #902 R4 delta via host OAuth, and Archive PR #904 closure review via host OAuth) completed cleanly with 0 permission_denials. The freshly shipped non-TTY Get-Content -Raw | codex exec ... - recipe worked on the first shot for PR #903's R4 CI fix with zero stdin hang or extra TUI tabs.",
+    "unexpected_footguns": "1) Upstream wiki-claims.mjs previously included Boolean(githubIdentity(origin)) inside claimProjectConfigured, which treated every single-operator GitHub-hosted vault as claim-enabled even without owners:, wiki.claimRemote, or claims refs; #902 fixed this cleanly while preserving multi-writer roster custody. 2) Untouched tests/review-direct-runtime.test.mjs:869 (pi native version check) hit one transient Windows process-tree quiescence timeout on busy Blacksmith shard 5/6 before passing in 2m07s on rerun (logged for rule-6 recurrence watch).",
+    "headroom_pressure": "None (headroomAlerts: [] across PR #903, Archive PR #904, and all 4 candidate checks). wiki-delivery-sync 1.21.0 ships 39/40 brief-capped files (<= 42 repo cap), wiki.mjs is 34,875 B (< 36,000 B), scaffold-paths.mjs dropped from 36,951 B to 30,269 B after extracting runtime inventory helpers into wiki-runtime.mjs (25,217 B), all 21 scripts are < 37,000 B (max: wiki-env-probe.mjs 36,465 B, wiki-wave.mjs 36,298 B, scaffold.mjs 36,210 B), promoted delivery-wiki spec is 35,687/36,000 B, and pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted. Handled host-OAuth Claude 429 cross-family fallback to AGY claude-opus-5-5-medium, all R1/R2 Medium and Low review remediations, silent codex exec R4 Windows CI fix, PR #903/#904 publication and archive closure, 4-profile local skill sync, and live shaping of 4 operator-requested briefs autonomously.",
+    "plan_overhaul_actions": "1) Promoted projects/wiki/briefs/later/adopt-standard-delivery-wiki-baseline-and-upgrade-01m9psx9kkngte51h4fmn11v0w to projects/wiki/briefs/next/ per active Wave-Train hold now that wiki-delivery-sync 1.21.0 (#902) has shipped and synced locally (superseding manual vault-port waves permanently). 2) Minted and overlap-verified 4 operator-requested briefs in projects/ai-coding-agent-skills/briefs/next/: OpenSpec 2.4.1 skillsScope & config guidance (priority 94), EGM multi-agent harness manifests & install parity (priority 92), docs-lab structured documentation tree & GitHub Pages site including delivery-wiki + zero-footprint foreign-fork external stores (priority 90), and streamlined EGM-style README & specialized docs split (priority 88, sequenced after harness manifests + docs-lab). 3) Folded PowerShell Start-Process quoting & agy -p flag ordering note into runbook hygiene / superseded raw wave-cli-error stub so Wave 128 dispatches 4 parallel cross-project Drivers cleanly."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "4221f3f7a82ef42d10eb0dffba7023b8d12ad5bcbced695e5a471db33c41618b",
+        "capability": "delivery-wiki",
+        "head": "e27d08fdad434420c695467906db991b3a74f5ea",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w127-drift-findings.json",
+      "sha256": "a548b5dfdae878c0fa0dee98673f9fe4fbc26706e0dda11161956d70a314ed77"
+    }
+  }
+}
