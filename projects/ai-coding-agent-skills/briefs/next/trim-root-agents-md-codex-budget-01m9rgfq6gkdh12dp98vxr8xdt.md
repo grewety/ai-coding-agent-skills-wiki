@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: trim-root-agents-md-codex-budget
 change_id: trim-root-agents-md-codex-budget-01m9rgfq6gkdh12dp98vxr8xdt
 github_issue: null
-lane: later
+lane: next
 status: brief
 gate: full-delivery
 track: loop-improvement

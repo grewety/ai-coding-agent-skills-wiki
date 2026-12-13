@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w136",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w136-verification.json",
+    "sha256": "f199419d6f0955615e9601b6557cb909e6b3a0266188eea8af3e4fc82c6736c1"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w136-friction.json",
+      "sha256": "a53d0779ddda1426aeda11dcfdb56288ecb279c1e46081072e31223288607f3a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9pb6000m1rkpvgrwtaezphz",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w136-friction.json",
+        "sha256": "a53d0779ddda1426aeda11dcfdb56288ecb279c1e46081072e31223288607f3a"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-ci-failure-01m9pb6000he8wma87nbd3z915",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w136-friction.json",
+        "sha256": "a53d0779ddda1426aeda11dcfdb56288ecb279c1e46081072e31223288607f3a"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9pb6000m1rkpvgrwtaezphz",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w136-friction.json",
+        "sha256": "a53d0779ddda1426aeda11dcfdb56288ecb279c1e46081072e31223288607f3a"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 136 shipped openspec-delivery-foreign-upstream-contribution-custody-01m9qx5s2sd9zjtj9r0a2egkpq (#944, PR #945 18f43bac, Archive PR #946 ea7e5a21) in ~91 minutes end-to-end. Critical path was Step B multi-file implementation + Windows test suites (~27m48s), R1 review fix + silent codex exec recovery and Windows rerun (~16m24s after Orca worker disconnect), and two PR #945 CI cycles (~3m23s + ~3m54s).",
+    "preventable_roundtrips": "(1) Step A had one 48s clarification roundtrip because phase1-brief.md called the pre-charter commit a freeze commit rather than a plan-only draft commit for scripts/run-readonly-review.mjs; (2) Candidate review R1 caught 2 Medium (stale squash/rebase wording in references/guard.md and operator-workflow.md plus missing delivery-policy.md/workspace.md updates) and 6 Low items, all fixed cleanly in one bounded turn; (3) PR #945 failed only on Linux blacksmith-4vcpu-ubuntu-2404 because foreignLifecycle used ['node','--version'] under test-shards.mjs Linux PATH=/usr/bin:/bin (fixed in 1m07s / 17.5k tokens by switching to ['git','--version']). Proactive pre-launch grep caught all 5 harness manifests plus check-candidate ratchet files, yielding a 1-round 57s charter-v1 approval.",
+    "token_efficiency": "Reusing the --keep-open Orca Codex worker across Step A and Step B plus fast cross-family claude-opus-5-5 reviews (charter R1 57s, candidate R1 3m0s, incremental R2 45s, archive 36s, 0 retries) kept review spend low. Switching to silent codex exec for the R1 recovery (66.4k tokens) and gpt-6-luna low for the checkbox-only commit (33.9k tokens) and 1-line Linux PATH test fix (17.6k tokens) was fast and low-token.",
+    "unexpected_footguns": "(1) Codex CLI logged root AGENTS.md truncation (34,036 B > 32,768 B default project_doc_max_bytes) on every codex exec run; (2) Orca Codex worker term_6f1690ab exited unexpectedly (stopReason: lost) right after editing all 10 R1 fix files, recovered cleanly via silent codex exec with zero lost work; (3) test-shards.mjs sets PATH=/usr/bin:/bin on Linux for openspec-integration.test.mjs, so new gate-capture fixtures must use /usr/bin tools like git --version rather than bare node.",
+    "headroom_pressure": "Root AGENTS.md remains 34,036 B (1,268 B over Codex 32,768 B budget, 0 net byte growth in Wave 136); openspec-delivery/SKILL.md shrank and ratcheted down to 30,008 B (from 30,154 B) at 45/46 packaged files; external-verification.mjs reached 44,077 B (1,923 B under 46,000 B warn) and change-guard.mjs reached 43,975 B (2,025 B under 46,000 B warn); openspec-integration/spec.md stayed untouched at 34,355 B; modified specs stayed well below ceilings (foreign-fork-contributions 9,525 B, lossless-closeout-evidence 17,746 B, openspec-planning-and-freeze 18,266 B, openspec-protected-finish 22,788 B). check-candidate reported 0 headroomAlerts; pitfalls.md remains 7/15 active external rules.",
+    "unnecessary_interruptions": "0 Governance Decision Cards emitted; full zero-touch Wave-Train ran end-to-end from claim through archive, Pages parity check, and local skill sync.",
+    "plan_overhaul_actions": "With openspec-delivery-foreign-upstream-contribution-custody-01m9qx5s2sd9zjtj9r0a2egkpq shipped and root AGENTS.md truncation (34,036 > 32,768 B) measured again across 3 Codex runs, promote trim-root-agents-md-codex-budget-01m9rgfq6gkdh12dp98vxr8xdt (track: loop-improvement, priority: 78) from briefs/later/ to briefs/next/ for Wave 137 under auto_promote: true, and delete resolved/consolidated raw wave-* stubs."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "776f04cd30b2abdec728f4c0e1522b065ebab0feacd7fab6a1f6ffa3b8203413",
+        "capability": "foreign-fork-contributions",
+        "head": "ea7e5a21cd42f603cec8b11678f2a92697e20699",
+        "spec": "openspec/specs/foreign-fork-contributions/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      },
+      {
+        "request_id": "a52b3a31350b11376902c882bb0d1cee15598b20b5721417982ce16d80312efc",
+        "capability": "lossless-closeout-evidence",
+        "head": "ea7e5a21cd42f603cec8b11678f2a92697e20699",
+        "spec": "openspec/specs/lossless-closeout-evidence/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "5e66937163e1f10533ed6aafa4ff52af94063df31285f7acb6e3b591533cebfc",
+        "capability": "openspec-planning-and-freeze",
+        "head": "ea7e5a21cd42f603cec8b11678f2a92697e20699",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "558990cf8fb4b380bb1d853fadc1287022e50b78d174250f8c809c29e15753ca",
+        "capability": "openspec-protected-finish",
+        "head": "ea7e5a21cd42f603cec8b11678f2a92697e20699",
+        "spec": "openspec/specs/openspec-protected-finish/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w136-drift-findings.json",
+      "sha256": "46ecba1a3f162a0ebe3dcec7779650c38445ba19742cab6f587d6b2630ddba19"
+    }
+  }
+}
