@@ -1578,7 +1578,13 @@ test("brief-move and brief-ship preserve destination content when staged for com
 });
 
 test("managed runtime files match the baseline and ownership manifest", () => {
-  const baseline = JSON.parse(readFileSync(path.join(checkout, "_meta/baseline/1.json")));
+  const baselineDir = path.join(checkout, "_meta/baseline");
+  const latest = readdirSync(baselineDir)
+    .filter((name) => /^\d+\.json$/.test(name))
+    .sort((a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10))
+    .at(-1);
+  assert.ok(latest, "expected a recorded baseline generation");
+  const baseline = JSON.parse(readFileSync(path.join(baselineDir, latest)));
   const hashes = new Map(baseline.manifest.map(entry => [entry.path, entry.sha256]));
   const runtime = JSON.parse(readFileSync(path.join(checkout, "scripts/runtime-manifest.json")));
   for (const name of ["wiki", "wiki-check", "session-rotation", "wiki-env-probe", "wiki-wave-recap"]) {

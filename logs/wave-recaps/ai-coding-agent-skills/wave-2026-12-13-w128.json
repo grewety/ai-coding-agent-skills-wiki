@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w128",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w128-verification.json",
+    "sha256": "15c4f08c694a3e2d363684666c9e454b8efb44892fedfa1af6d5b768b467c4aa"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w128-friction.json",
+      "sha256": "dd9166050da46f47634e3d7ae0ba365679f652b8f7214b2c89234bea8c738648"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 1,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-schema-error-01m9pb6000jrzznnx7vdt1ne49",
+      "slug": "wave-schema-error",
+      "kind": "schema_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w128-friction.json",
+        "sha256": "dd9166050da46f47634e3d7ae0ba365679f652b8f7214b2c89234bea8c738648"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Add a targeted fixture for the schema error."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-schema-error-01m9pb6000jrzznnx7vdt1ne49",
+      "kind": "schema_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w128-friction.json",
+        "sha256": "dd9166050da46f47634e3d7ae0ba365679f652b8f7214b2c89234bea8c738648"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 128 delivered 5 parallel cross-project changes (2 in wiki + 3 in ai-coding-agent-skills) via 5 supervised Orca Codex Drivers (run_bde267059ea5, gpt-6.3-astra medium) in ~51m total wall time (~10m per shipped change!). Both wiki changes (w2 Start-Process/agy -p hygiene at 8c04ce8b and w1 @grewety/delivery-wiki 1.21.0 adoption at ba779dd0) integrated and shipped in the first 23m while product Drivers ran concurrently. Pipelining PR #908 (#906) CI (2m57s) while #905 R2 and #907 ran, then PR #909 (#905) CI (2m55s) while #907 R2 ran, then PR #910 (#907) CI (2m42s) + fast-path Archive PR #911 (42s), overlapped almost all review and CI latency.",
+    "preventable_roundtrips": "Two preventable roundtrips surfaced: 1) Both #906 and #907 briefs originally named new tests/*.test.mjs files without touching scripts/shard-weights.json, colliding with tests/test-shard.test.mjs:443 (which requires readdir(tests/*.test.mjs) to deepEqual calibrated shard-weights.json); check-candidate.mjs did not check shard-weights inventory parity, so #906 R1 caught it in independent review (and proactive Supervisor mail spared #907 an extra full review cycle by switching to tests/docs-site.mjs imported by tests/documentation.test.mjs). 2) PowerShell split an unquoted comma-separated --prs 908,911 argument into an array on first brief-ship call (quoting \"908,911\" succeeded immediately).",
+    "token_efficiency": "All 8 cross-family independent Claude Opus 5.5 reviews (w2 R1, w1 R1, #906 R1/R2, #905 R1/R2, #907 R1/R2, plus Wave 128 Archive PR #911 closure review) executed via host OAuth claude -p with 0 permission_denials and 0 receipt retries (~25-143s each). Rebasing #905 and #907 onto updated origin/main BEFORE running their R2 reviews avoided duplicate post-rebase delta reviews while guaranteeing exact-head verification.",
+    "unexpected_footguns": "1) A protected Dec-5 qualification scaffold branch origin/claims (containing only claims/README.md and claims/_probe/*) caused 1.21.0 claimProjectConfigured() to treat single-operator ownerless projects as shared-claim enabled when fetched locally; adding negative fetch refspec ^refs/heads/claims locally unblocked w1 immediately without touching the protected GitHub branch. 2) In wiki-wave-recap.mjs parsePitfallRules, markdownOutsideCode stripped inline backticked `[external]` tags before checking rule.includes('[external]'), fixed immediately on wiki main (de0b2a0) alongside a 2-second 1-command upgrade --replace-runtime from 1.21.0 to 1.22.0 (_meta/baseline/2.json).",
+    "headroom_pressure": "None (headroomAlerts: [] across all 4 product PRs #908-#911). openspec-delivery/SKILL.md stayed at its exact 30,154 B ratchet, wiki-delivery-sync 1.22.0 stayed at 39/42 packaged files with all scripts well below 46,000 B warning threshold, promoted delivery-wiki spec is 35,833/36,000 B (167 B margin — watch net growth on future delivery-wiki spec edits), release-train-supervision is 33,523/34,000 B, openspec-integration is 33,022/34,500 B, and pitfalls.md has 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across all 5 changes. Handled mechanical test companion addition (#905), minimum-floor 2.4.0 retention (#905), single-operator claims negative-refspec alignment (w1), calibrated tests/*.mjs module import alignment (#906/#907), all R1->R2 review remediations, 4-PR ordered publication + batched closure, 4-profile skill sync, and 1-command 1.21.0->1.22.0 vault runtime upgrade autonomously.",
+    "plan_overhaul_actions": "1) Unblocked streamlined-egm-style-readme-and-specialized-docs-split-01m9q9jcat5yeznzdd7tmxt1np (priority 88) in projects/ai-coding-agent-skills/briefs/next/ now that both prerequisites (#906 and #907) have shipped and archived, and fold root AGENTS.md docs-lab ownership synchronization into its scope. 2) Mint concrete loop-improvement brief check-candidate-shard-inventory-and-probe-claims-guard-01... (track: loop-improvement, priority 95, disjoint from streamlined-egm-style-readme-and-specialized-docs-split) to catch uncalibrated tests/*.test.mjs additions in <5ms during check-candidate.mjs, ignore _probe-only claims branches in single-operator claimProjectConfigured(), and recognize backticked `[external]` tags in parsePitfallRules (superseding raw wave-schema-error stub)."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "0a486641c33a64c73c5b772cba95b13bac28311196928484133da875bdf66fa1",
+        "capability": "delivery-preflight-and-parity",
+        "head": "189874b63d37eff3c8fc31ed7b6e4af38d23a70e",
+        "spec": "openspec/specs/delivery-preflight-and-parity/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "0bfb61bf7b6db48b1de5b6b3fdd3dbb204cb33284adec2570e257adeca092800",
+        "capability": "delivery-wiki",
+        "head": "189874b63d37eff3c8fc31ed7b6e4af38d23a70e",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "31edf80cafc6d6d6ab675418c6c4f1129278b45030051722791f6bd9c36c1a6b",
+        "capability": "local-skill-installation",
+        "head": "189874b63d37eff3c8fc31ed7b6e4af38d23a70e",
+        "spec": "openspec/specs/local-skill-installation/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "c495ee2add5f11c46039b69a2ec13df78a70d792b1f08937f2ebe23cfb475b25",
+        "capability": "openspec-integration",
+        "head": "189874b63d37eff3c8fc31ed7b6e4af38d23a70e",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "openspec/config.yaml"
+        ]
+      },
+      {
+        "request_id": "1885cc91d0abcfed2ce75416c779e510fe0a68eea83c9918653b0aea0ed6b0c9",
+        "capability": "release-train-supervision",
+        "head": "189874b63d37eff3c8fc31ed7b6e4af38d23a70e",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w128-drift-findings.json",
+      "sha256": "988c5cf403fe7b6165d1f6d68e9cb304937cba04dd6e8d710130ebe236f6484f"
+    }
+  }
+}

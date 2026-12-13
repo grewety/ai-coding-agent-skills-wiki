@@ -9,7 +9,7 @@ lane: next
 status: ready
 priority: 88
 depends_on: multi-agent-harness-manifests-and-install-parity-01m9q9jc6rpp0d0q8qw9ye049e, docs-lab-structured-documentation-and-pages-site-01m9q9jc8rg05jenj5d1686p9r
-scope_paths: README.md, docs/environment-preparation.md, docs/harnesses.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/delivery-operations.md, docs/getting-started.md, scripts/check-candidate-contracts.mjs, CHANGELOG.md, tests/documentation.test.mjs, tests/check-candidate.test.mjs
+scope_paths: AGENTS.md, README.md, docs/environment-preparation.md, docs/harnesses.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/delivery-operations.md, docs/getting-started.md, scripts/check-candidate-contracts.mjs, CHANGELOG.md, tests/documentation.test.mjs, tests/check-candidate.test.mjs
 scope_specs: local-skill-installation
 updated: 2026-12-13
 ---
@@ -34,7 +34,8 @@ Redesign root `README.md` after `google/elephant-goldfish-model/blob/main/README
    - **Try Your First Change** walkthrough (60-second environment check + first OpenSpec propose/apply/review/archive loop) plus a clear **"Using with a Delivery Wiki & Contributing to Foreign Forks (Zero-Footprint External Store)"** callout showing how `@grewety/delivery-wiki` + `openspec store setup` let you use the full skill suite on forked upstream projects without placing `openspec/`, `AGENTS.md`, or `_meta/local.md` inside the foreign repository.
    - **Choose a Skill / Bundle** table covering all 9 skills across the 4 opt-in bundles (`openspec-development`, `autonomous-orchestration`, `delivery-operations`, `intent-driven-testing`).
    - **Learn More** index referencing specialized technical documents (including delivery wiki + skills coordination and zero-footprint external OpenSpec stores for foreign forks) and the published `docs-lab` documentation site (`https://grewety.github.io/ai-coding-agent-skills/docs/`).
-2. **Specialized Technical Documents & Contract Assertion Alignment (`docs/*.md`, `scripts/check-candidate-contracts.mjs`, `tests/documentation.test.mjs`):**
+2. **Specialized Technical Documents, `AGENTS.md` Ownership & Contract Assertion Alignment (`AGENTS.md`, `docs/*.md`, `scripts/check-candidate-contracts.mjs`, `tests/documentation.test.mjs`):**
+   - Record root `AGENTS.md` `## Ownership` entries for `docs-lab/` and `scripts/build-docs-site.mjs` alongside the streamlined `README.md` and specialized `docs/*.md` ownership split.
    - Create/consolidate `docs/environment-preparation.md` and preserve every technical contract, security boundary, receipt schema, and bundle version pin inside the specialized guides (`docs/harnesses.md`, `docs/environment-preparation.md`, `docs/openspec-workflow.md`, `docs/claude-reviewer.md`, `docs/worker-runtime.md`, `docs/delivery-operations.md`), preserving legacy anchor targets or updating in-repo cross-links so zero internal or installer links break.
    - Update `tests/documentation.test.mjs` and `scripts/check-candidate-contracts.mjs` so version-pin and contract guards validate the specialized technical documents AND enforce a concise line/byte budget on root `README.md` so technical bloat never creeps back in.
 
