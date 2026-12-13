@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: trim-root-agents-md-codex-budget
 change_id: trim-root-agents-md-codex-budget-01m9rgfq6gkdh12dp98vxr8xdt
 github_issue: 947
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "948"
+prs: "948, 949"
 worktree_head: 394cbc0511aeb74bf7589940948d6861e20da7bc
 next_action: "Watching PR #948 CI & Aikido checks at 394cbc05"
 gate: full-delivery
@@ -18,6 +18,10 @@ depends_on: none
 scope_paths: AGENTS.md, scripts/check-candidate-contracts.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/documentation.test.mjs, tests/delivery-preflight.test.mjs
 scope_specs: delivery-preflight-automation
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: a072c63ee431d0e979a92454dbc63d62af0fb2f6
+receipt_sha256: none
+summary: "Trimmed root AGENTS.md from 34,036 B to 29,609 B (391 B under 30,000 B target, 3,159 B under Codex 32,768 B default limit) preserving all 8 HTML markers, pins, Verification, and Child DOX Index; added checkByteCaps root AGENTS.md guard (warn >= 30,720 B in headroomAlerts, fail > 32,768 B, fail closed on non-regular entries) with offline multibyte regression tests (#947, PR #948 697d72b3, Archive #949 a072c63e)."
 ---
 
 # Change Brief: Keep Root `AGENTS.md` Under Codex 32 KiB Instruction Budget
