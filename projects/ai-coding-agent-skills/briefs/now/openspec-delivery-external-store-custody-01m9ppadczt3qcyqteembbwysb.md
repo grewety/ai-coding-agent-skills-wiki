@@ -9,8 +9,8 @@ lane: now
 status: in-progress
 stage: pr-checks
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/895]
-next_action: Watching PR #895 required CI & Aikido checks on 663f844d
-worktree_head: 663f844d37a6f46b56e525be7385b76e68199c9b
+next_action: Watching PR #895 required CI & Aikido checks on bbfd3750
+worktree_head: bbfd3750ffe3f86e8f1da61a64a3145aece8a24f
 priority: 78
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-delivery/references/integration.md, skills/software-development/openspec-delivery/references/workspace.md, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/delivery-policy.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/records-maintenance.mjs, docs/openspec-workflow.md, docs/claude-installation.md, docs/openspec-installation.md, docs/worker-runtime.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, skills/software-development/AGENTS.md, tests/change-guard.test.mjs, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
