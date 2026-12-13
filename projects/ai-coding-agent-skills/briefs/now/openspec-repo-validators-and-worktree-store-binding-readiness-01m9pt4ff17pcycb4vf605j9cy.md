@@ -7,10 +7,10 @@ change_id: openspec-repo-validators-and-worktree-store-binding-readiness-01m9pt4
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/890
 lane: now
 status: in-progress
-stage: pr-checks
+stage: archiving
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/893]
-next_action: Watching PR #893 required CI & Aikido checks on 5f065158
-worktree_head: 5f0651581fa4a5564c6216e8b19681ea10e083a8
+next_action: PR #893 merged at d597ec38; queued for batched wave closure archive PR
+worktree_head: d597ec389e0b00f7672c4a90282b480ba91a8e3f
 priority: 82
 depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs
