@@ -5,8 +5,12 @@ project: wiki
 slug: orca-start-process-quoting-and-agy-print-flag-hygiene
 change_id: orca-start-process-quoting-and-agy-print-flag-hygiene-01m9qawf6dzh8rp6bb945afjsj
 github_issue: null
-lane: next
-status: ready
+prs: []
+lane: now
+status: in-progress
+stage: implementing
+next_action: Document PowerShell Start-Process quoting and agy -p flag placement in adapter runbooks
+worktree_head: null
 track: loop-improvement
 priority: 86
 depends_on: none
