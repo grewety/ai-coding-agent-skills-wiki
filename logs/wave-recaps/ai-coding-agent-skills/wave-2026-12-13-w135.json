@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w135",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w135-verification.json",
+    "sha256": "bcde18fd639ca067ba4b2291cf5e0456deaa19cc09a2d3ccdaf5b43258da0f6c"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w135-friction.json",
+      "sha256": "e9b3ec1183af9528d1434b6dd4da208d180ad6b7fec17438928ac6178910a13a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9pb6000wnbf0n3t61qe5egn",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w135-friction.json",
+        "sha256": "e9b3ec1183af9528d1434b6dd4da208d180ad6b7fec17438928ac6178910a13a"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01m9pb6000wnbf0n3t61qe5egn",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w135-friction.json",
+        "sha256": "e9b3ec1183af9528d1434b6dd4da208d180ad6b7fec17438928ac6178910a13a"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 135 shipped contributed-lane-and-foreign-fork-supervision-01m9qx5rqfeqzth1f3w4qsne07 (#941, PR #942 b1e69dfa, Archive PR #943 de3f320b) in ~85 minutes end-to-end. Critical path was Step B multi-file implementation + 2 Windows 10-suite test runs (~29m), R1 candidate review fixes (~10m), and the bounded codex exec PR #942 fix + 5m24s supervisor suite rerun (~7m14s) + PR #942 CI re-verification (~3m23s).",
+    "preventable_roundtrips": "(1) Charter review took 3 rounds + 1 spec-polish delta because cross-fork maintainer-wait states (ACTION_REQUIRED/BLOCKED), --merge-authority default backward compatibility, and per-lane upstream_pr rules were underspecified in the initial draft; (2) Candidate review R1 caught 1 Medium (non-fatal operator repo identity in pr-watch-snapshot) + 4 Low items, fixed in one bounded follow-up turn; (3) Aikido PR #942 caught handoffReady accepting CLEAN snapshots with pending/ACTION_REQUIRED required checks (fixed in one bounded codex exec turn at 6105e8fb). Proactive Supervisor pre-launch grep caught 4 missing lane/workflow files (wiki-publication-evidence.mjs, wiki-claims.mjs, wave-train.mjs, delivery-operations-workflows.mjs) before Step A freeze.",
+    "token_efficiency": "Reusing the --keep-open Orca Codex worker across Step A (4 plan commits), Step B (48 files), and Candidate R1 fixes avoided cold restarts; switching to silent codex exec for the 2-file PR #942 fix consumed only 27,122 tokens. Incremental claude-opus-5-5 --prior-review runs finished in 29-48s each with 0 retries. Pre-launch byte/version grep avoided any mechanical-companion bounces.",
+    "unexpected_footguns": "(1) Codex Drivers logged a real truncation warning on root AGENTS.md (34,036 B > 32,768 B default project_doc_max_bytes), silently cutting off the Verification and Child DOX Index sections; (2) transient .git/index.lock collision on primary product checkout right after gh pr merge #943 required a clean ff-only retry; (3) local opengrep binary existed at AppData/Local/opengrep without cached aikido-mcp rules, so Aikido PR check ran only post-push; (4) brief-ship uses --shipped-commit (not --commit-sha).",
+    "headroom_pressure": "Root AGENTS.md reached 34,036 B (exceeding Codex 32,768 B default project_doc_max_bytes by 1,268 B); wiki-delivery-sync/SKILL.md is 20,207 B (193 B under 20,400 B warning); wiki-env-probe.mjs unchanged at 45,991 B (9 B under 46,000 B warning); wiki.mjs reached 44,071 B (1,929 B under 46,000 B warning); delivery-wiki/spec.md (35,995 B) and release-train-supervision/spec.md (33,979 B) untouched; new foreign-fork-contributions/spec.md is 7,873 B and pr-watch-snapshot/spec.md is 10,142 B. check-candidate reported 0 headroomAlerts; pitfalls.md stays at 7/15 active external rules.",
+    "unnecessary_interruptions": "0 Governance Decision Cards emitted. One brief operator clarification improved live checklist visibility by separating the mandatory 7-question Wave Improvement Retrospective into its own explicit step.",
+    "plan_overhaul_actions": "With contributed-lane-and-foreign-fork-supervision-01m9qx5rqfeqzth1f3w4qsne07 shipped and wiki runtime upgraded to 1.28.0, promote its unblocked successor openspec-delivery-foreign-upstream-contribution-custody-01m9qx5s2sd9zjtj9r0a2egkpq (priority 80) from briefs/later/ to briefs/next/ for Wave 136, and consolidate the measured AGENTS.md truncation finding into a concrete engineering brief in briefs/later/ (priority 78) to keep root AGENTS.md <= 32,768 B with a check-candidate guard."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "c73d593786267bdb2d4fa349b16f610a717034534ee8e86652bf2d4609ac1dfa",
+        "capability": "foreign-fork-contributions",
+        "head": "de3f320b88c5ae007ccdbc575f08027a0ef7aa51",
+        "spec": "openspec/specs/foreign-fork-contributions/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "ffcb458ee8fec165b7dc9ee13e61218b51495b8c4f0e79940eedec4ceabe43b4",
+        "capability": "pr-watch-snapshot",
+        "head": "de3f320b88c5ae007ccdbc575f08027a0ef7aa51",
+        "spec": "openspec/specs/pr-watch-snapshot/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w135-drift-findings.json",
+      "sha256": "ae7fef229cfbc8db080b3969d1849b74a7721e4edce261007d71e2fbae6972c4"
+    }
+  }
+}
