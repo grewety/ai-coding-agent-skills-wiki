@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w134",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w134-verification.json",
+    "sha256": "9aff2f249e6fcda5e060800011422b33b2b3cc4357002587a487e96a8cc0f9af"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w134-friction.json",
+      "sha256": "9e8eb54fd5e8fc333a9139ef30d14d7a294a14007cf4b3400479601f82e52b7f"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 134 shipped external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq (#938, PR #939 f39cfbfe, Archive PR #940 a457738f) in ~82 minutes end-to-end. Critical path was the two follow-up Driver + Windows targeted test runs (~6m30s each for delivery-operations-supervisor.test.mjs + delivery-operations-wave-train.mjs) plus Aikido PR #939 re-push and CI verification.",
+    "preventable_roundtrips": "(1) Candidate review found 3 actionable Low items (missing non-2.4.1 / globalSkills:null / 3-route / symlinked-skill tests, openspec lstat error attribution + sameNativePath, and bold WHEN/THEN + independent store wording in release-train-supervision); (2) Aikido PR #939 flagged attempt() wrapping lstatSync(openspec) which swallowed errors into null before external-store fallback. Proactive Supervisor companionPreflight before launch eliminated all Charter R1 mechanical-companion bounces.",
+    "token_efficiency": "Keeping Orca --keep-open worker term_77de6ac3 alive across Step A, Step B, Low-fix R1, and Aikido PR-fix preserved warm context with zero cold restarts. Incremental --prior-review delta runs on claude-opus-5-5 completed in 45-59s each with 0 retries. Running Supervisor targeted tests in parallel with claude-opus-5-5 candidate/delta reviews saved ~3 minutes.",
+    "unexpected_footguns": "(1) readLocalFile(..., { missing: true }) returns null rather than throwing ENOENT (caught in charter-v1 review before Step B); (2) attempt() around stat(path.join(root, 'openspec')) masked lstatSync errors into null (caught by Aikido PR #939); (3) duplicate worktree_head frontmatter line crept in during an interim brief edit (caught by archive review and cleaned before brief-ship).",
+    "headroom_pressure": "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs reached 45,991 B (9 B under the 46,000 B warning threshold; 49,500 B check-candidate script headroom / 55,000 B hard cap); openspec/specs/release-train-supervision/spec.md reached 33,979 B (21 B under the brief's 34,000 B ceiling; 38,250 B repo headroom threshold); openspec/specs/openspec-integration/spec.md reached 34,355 B (under 34,500 B brief ceiling); openspec/specs/delivery-wiki/spec.md unchanged at 35,995 B. check-candidate reported 0 headroomAlerts; pitfalls.md remains 7/15 active external rules.",
+    "unnecessary_interruptions": "0 operator interruptions (0 Decision Cards). Option 1 legacy-artifacts waiver carried from handover enabled full autonomous execution from Step A through PR #939, Archive PR #940, Pages parity (239/239), 4-profile local install, wiki 1.27.0 runtime upgrade (doctor + wave-plan passing without waivers), and brief-ship.",
+    "plan_overhaul_actions": "With external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq shipped and wiki runtime upgraded to 1.27.0, promote its unblocked successor contributed-lane-and-foreign-fork-supervision-01m9qx5rqfeqzth1f3w4qsne07 from briefs/later/ to briefs/next/ for Wave 135 (holding openspec-delivery-foreign-upstream-contribution-custody-01m9qx5s2sd9zjtj9r0a2egkpq in briefs/later/ until Wave 135 ships)."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "b9f81b02b1c6ab075c034f927bd615d32b8e6f441a2369b35bc78400f2c29983",
+        "capability": "openspec-integration",
+        "head": "a457738f6057c0e87d053011989a3c97c0b777b0",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "openspec/config.yaml"
+        ]
+      },
+      {
+        "request_id": "7f54e3fbfdbac88c0889e3b25c5d37731b13b85a231de7c0c03535ee6e023e13",
+        "capability": "release-train-supervision",
+        "head": "a457738f6057c0e87d053011989a3c97c0b777b0",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w134-drift-findings.json",
+      "sha256": "b224082574c54cae1482a010fdd9da61cd53aee01fa0485f6dd2e8da3302471b"
+    }
+  }
+}
