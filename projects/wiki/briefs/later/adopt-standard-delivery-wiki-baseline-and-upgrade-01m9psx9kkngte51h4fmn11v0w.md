@@ -6,7 +6,7 @@ slug: adopt-standard-delivery-wiki-baseline-and-upgrade
 change_id: adopt-standard-delivery-wiki-baseline-and-upgrade-01m9psx9kkngte51h4fmn11v0w
 github_issue: null
 lane: later
-status: brief
+status: ready
 priority: 85
 depends_on: none
 scope_paths: _meta, scripts, runbooks/supervisor-dispatch.md

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w126",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w126-verification.json",
+    "sha256": "5b8fe7ae1178977a7ce4102e1328ab6ba6f000a7245fdf0061f154425a12fd98"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w126-friction.json",
+      "sha256": "fccf6cf774678124fe5af936c1ba0dbd317cee804d58cff17863d009b0c5aed2"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9pb6000bj15p0kaz6a1nfs9",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w126-friction.json",
+        "sha256": "fccf6cf774678124fe5af936c1ba0dbd317cee804d58cff17863d009b0c5aed2"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9pb6000bj15p0kaz6a1nfs9",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w126-friction.json",
+        "sha256": "fccf6cf774678124fe5af936c1ba0dbd317cee804d58cff17863d009b0c5aed2"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 126 executed 2 parallel supervised Orca Codex Drivers (run_6ded647a56c5, gpt-6.3-astra medium) and shipped both OpenSpec 2.4 changes plus batched archive closure in ~75m wall time (#897 PR #899 merged at 0b7d8e11 in 2m42s CI, #898 PR #900 merged at 0211c2d0 in 2m19s CI, batched 2-change archive PR #901 merged at 30b92ae3 in 18s CI) with ZERO hosted CI failures or behind-base rerun waste. Critical path was #897's Windows offline brief/bootstrap test shard (~133s per test-shard run across R1->R2->R3 polish); ordering #897 first allowed #898 to rebase directly onto wiki-delivery-sync 1.20.0 and lock cross-package lifecycle_sha256 parity with an executable test before push.",
+    "preventable_roundtrips": "Two local pre-push review roundtrips were educational: 1) On #898, editing skills/software-development/openspec-delivery/references/delivery-policy.md without initially including openspec-delivery/SKILL.md + docs/{openspec-installation,worker-runtime}.md in mechanical companions required an R1->R2 version bump to openspec-delivery 1.26.0 / openspec-development 1.26.0 per root AGENTS.md bundled-content versioning rules (same-length 1.25.0->1.26.0 kept SKILL.md at exact 30,154 B). 2) A 3m24s non-TTY codex exec stall occurred when positional $prompt was passed without closing piped stdin ('Reading additional input from stdin...'); piping stdin to '-' (Get-Content -Raw | codex exec ... -) resolved it immediately. Both are folded into a concrete projects/wiki/briefs/next/ runbook brief.",
+    "token_efficiency": "All 8 independent Claude Opus 5.5 reviews (1 charter-v1, 3 candidate rounds on #897, 3 candidate rounds on #898, and 1 batched closure review) completed with 0 permission_denials. Orca coordinator mailbox push wakeups + paired schedule watchdogs woke the Supervisor immediately on turn completion without polling loops or spurious Driver desktop notifications. Supervisor context remained well below 65% with 0 compactions and rotates cleanly at Wave 126 closeout into a fresh 0%-context Supervisor W127 visible Orca pane.",
+    "unexpected_footguns": "1) Non-TTY subshells (such as Antigravity run_command) attach a piped stdin fd (!isTTY); invoking `codex exec ... \"$FIX_PROMPT\"` then blocks waiting for EOF on stdin ('Reading additional input from stdin...'). Piping the prompt file directly into `codex exec ... -` delivers immediate EOF and avoids quoting/arg-length issues. 2) `claude -p --bare` skips Claude Code OAuth keychain login (`no_credential`), whereas omitting `--bare` uses host OAuth cleanly. 3) Direct cross-package testing of `wiki-briefs.mjs` `inspectPlanning` caught the exact `{ description?, instructions, title? }` and `{ action, mode, on }` property insertion order in `lifecycle_sha256`.",
+    "headroom_pressure": "None (`headroomAlerts: []` across PR #899, PR #900, and Archive PR #901). `wiki-delivery-sync` 1.20.0 remains at 38/46 preflight files with `wiki.mjs` at 34,787 B (< 36,000 B brief cap / 46,000 B repo warning) and `scaffold-paths.mjs` at 36,951 B (< 37,000 B brief cap; Note Wave 127's upstream-vault-rotation-and-recap brief adds `session-rotation.mjs` as file 39/40 without bloating `scaffold-paths.mjs`). `openspec-delivery/SKILL.md` stayed at exact 30,154 B, `release-train-supervisor/SKILL.md` is 7,679/24,000 B, promoted specs are well within caps (`delivery-wiki` 34,887/36,000 B, `release-train-supervision` 33,137/34,000 B, `openspec-planning-and-freeze` 16,947/45,000 B), and `pitfalls.md` stays at 7/15 rules.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted. Handled `#898` zero-drift `charter-v1` continuation, mechanical `openspec-delivery` 1.26.0 companion expansion, all Medium and concrete Low review fixes across both changes, ordered rebase + companion union-merge, batched archive closure, and 4-profile local skill sync autonomously within 1-Touch / Wave-Train bounds.",
+    "plan_overhaul_actions": "1) Pruned shipped Wave 126 `depends_on` prerequisites from `ai-coding-agent-skills/upstream-vault-rotation-and-recap-for-standard-upgrades-01m9psx9hk8ke4tkkyc98qsb5d`, unlocking it for Wave 127. 2) Minted concrete `projects/wiki/briefs/next/` loop-improvement brief for non-TTY `codex exec ... -` stdin-EOF piping, `claude -p` OAuth `--bare` avoidance, and bundled-reference mechanical companion preflight (deleting the raw `wave-cli-error-*` stub on supersede) so Wave 127 executes 2 parallel cross-project Drivers (`ai-coding-agent-skills` + `wiki`). 3) Marked `projects/wiki/briefs/later/adopt-standard-delivery-wiki-baseline-and-upgrade-01m9psx9kkngte51h4fmn11v0w` `status: ready` so `wave-plan` tracks it for immediate promotion into Wave 128 once its Wave 127 upstream prerequisite ships."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "9b3a67ede7feb348b8de3ce8640a026cf2661183b8268b3023238239740739b5",
+        "capability": "delivery-wiki",
+        "head": "30b92ae3b1ceccaa18499ad9ee51358561b6e3cf",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "1b57de60e05ba8e54d285386459019ef7b98212192e655f8d2188950df1f32b0",
+        "capability": "openspec-planning-and-freeze",
+        "head": "30b92ae3b1ceccaa18499ad9ee51358561b6e3cf",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "e62d3210265cdb50f5afae4ffdd997001b3a58d0033141be530bf842b446b5a5",
+        "capability": "release-train-supervision",
+        "head": "30b92ae3b1ceccaa18499ad9ee51358561b6e3cf",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w126-drift-findings.json",
+      "sha256": "4ed0f69be62040e5e0453fa6664c2cda8bfe751171baa95e10e766f1e0180aaf"
+    }
+  }
+}
