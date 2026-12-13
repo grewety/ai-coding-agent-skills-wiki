@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w124",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w124-verification.json",
+    "sha256": "0c1dc6d97df031067d5207983b7878cddeb7ea3b39ad83779cd1614d9830cebe"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w124-friction.json",
+      "sha256": "49217a6f9b0b543d73378f45a863d75185c42a64c09715713f9c451883b81ed3"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 124 shipped zero-footprint external OpenSpec store support across wiki-delivery-sync 1.18.0 and release-train-supervisor 1.16.0 (#885, PR #886 at b8abc548, archive PR #887 at 1012646a) in ~53m wall time while conducting a parallel OpenSpec 2.4.0 codebase gap analysis and cross-project wave overhaul. Critical path: initial 38-file Driver pass (~14m), R1 Opus review + bounded 5-item Low fix turn (~7m), R2 Opus review (~3m40s), PR #886 CI + silent codex exec Aikido remediation + R3 delta review (~11m), re-run matrix CI (~2m23s), and fast-path archive PR #887 CI (28s).",
+    "preventable_roundtrips": "Two avoidable roundtrips surfaced and were eliminated: (1) PR #886 Aikido flagged optional .openspec-store/store.yaml because the phase brief described store.yaml as optional instead of pinning OpenSpec 2.4's mandatory MetadataStateSchema; requiring store.yaml with a single matching ID in c79b5909 resolved the Aikido thread automatically. (2) Manual vault fork-port roundtrips were eliminated permanently by staging upstream-vault-rotation-and-recap-for-standard-upgrades-01m9psx9hk8ke4tkkyc98qsb5d + adopt-standard-delivery-wiki-baseline-and-upgrade-01m9psx9kkngte51h4fmn11v0w and deleting the 2 superseded manual-port briefs.",
+    "token_efficiency": "All 4 Claude Opus 5.5 reviews (R1, R2, R3 delta, closure) had 0 permission denials ($3.76 total across 45 turns). Using non-interactive codex exec (-c tui.notifications=false) for the PR #886 Aikido remediation consumed only 32.5k tokens with zero Orca tab overhead and zero polling delay. Updated wait-drivers.mjs to recognize 'Reviewing approval request (' so Codex Auto-review pauses do not cause premature Supervisor wakeups.",
+    "unexpected_footguns": "1) Standalone 'orca terminal create' tabs are treated by Orca as human-owned sessions, firing operator idle notifications on every Driver turn stop alongside Codex OSC 9 tui.notifications; fixed immediately in runbooks (orca.md, herdr.md, codex.md, supervisor-dispatch.md) and staged in orca-driver-notification-suppression-and-supervisor-only-alerts-01m9ps9cznexbtjk75ydxbfg91. 2) Passing non-discoverable helper module delivery-operations-wave-train.mjs to test-shard.mjs required falling back to the 8 discoverable *.test.mjs files.",
+    "headroom_pressure": "None. wiki-delivery-sync stayed at 38/46 files (wiki.mjs 34,013 B < 36,000 B, all split scripts <= 33,805 B), promoted specs are 32,571 B / 36,000 B (delivery-wiki) and 31,165 B / 34,000 B (release-train-supervision), check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts, and pitfalls.md stays at 7/15 rules.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted. All R1 Low fixes, the PR #886 Aikido store.yaml hardening, and archive closure ran as zero-drift defaults; operator requests (+7 waves/+4h grant, OpenSpec 2.4 readiness audit, Orca/Herdr Driver notification suppression, standard delivery-wiki upgrades, and 5-Driver cross-project parallelism) were handled live in parallel.",
+    "plan_overhaul_actions": "Decoupled and parallelized the OpenSpec 2.4 + standard-upgrade backlog across both ai-coding-agent-skills and wiki (max_drivers: 5), compressing 7+ sequential waves into 4 waves: Wave 125 runs 5 parallel Drivers (orca/herdr notification suppression, wiki runbooks OpenSpec 2.4 & silent-exec alignment, store pointer bindings & relationship health, repo metadata/worktree validators, and openspec-delivery 2-root store custody), Wave 126 runs 2 parallel Drivers (wiki nested-spec/dual-root drift/schema/lifecycle inspection + Supervisor/delivery lifecycle safeguards), Wave 127 upstreams vault session-rotation/recap into @grewety/delivery-wiki, and Wave 128 migrates this vault onto standard delivery-wiki upgrades."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "740ecad88cd0a12cf32ef2304256fc30604202058b67d8f648b51e11f5066656",
+        "capability": "delivery-wiki",
+        "head": "1012646a650d4f4d29250594bf998f83d618b253",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "88f350db07fba0458b10d19aa078455f8b5c52b91d0fb3bff0d070a740578a59",
+        "capability": "release-train-supervision",
+        "head": "1012646a650d4f4d29250594bf998f83d618b253",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w124-drift-findings.json",
+      "sha256": "ab9f2df23c3ef02b319de4a091cf63342a98d56323283cc99e3ec12c077822c9"
+    }
+  }
+}
