@@ -17,7 +17,7 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/deli
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: 1012646a650d4f4d29250594bf998f83d618b253
+shipped_commit: 3a44b3aeae694ceb1b334b8b03ebb28532b68a32
 receipt_sha256: none
 summary: "Zero-footprint external OpenSpec store support across wiki-delivery-sync 1.18.0 and release-train-supervisor 1.16.0 (#885, PR #886, Archive #887)"
 ---

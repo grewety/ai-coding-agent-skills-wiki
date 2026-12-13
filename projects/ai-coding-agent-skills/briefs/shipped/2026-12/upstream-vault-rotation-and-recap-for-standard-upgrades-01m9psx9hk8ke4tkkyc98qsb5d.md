@@ -18,7 +18,7 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/deli
 scope_specs: delivery-wiki
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: f83c2734
+shipped_commit: 6a99263b
 receipt_sha256: none
 summary: "Upstreamed session-rotation.mjs, wave-plan --emit-rotation and --pointer, wave-recap pitfalls_audit and retrospective, online main_ci checks, single-operator lane transitions, and delivery-wiki adopt and upgrade --replace-runtime in wiki-delivery-sync 1.21.0 (#902, PR #903, Archive #904)"
 ---

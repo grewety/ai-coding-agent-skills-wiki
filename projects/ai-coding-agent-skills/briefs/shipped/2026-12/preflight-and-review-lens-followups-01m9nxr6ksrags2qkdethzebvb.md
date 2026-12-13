@@ -16,7 +16,7 @@ scope_paths: scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs,
 scope_specs: delivery-preflight-automation, contained-independent-review
 updated: 2026-12-12
 shipped_date: 2026-12-12
-shipped_commit: 9e3d69144559cba2ebb7a2ea9119914578c50308
+shipped_commit: 3582aa174578637b69fa4fd267c634c802a9e4ea
 receipt_sha256: none
 summary: "Preflight one-way ratchet, split preflight scenario, ratchet boundary test, planning-rubric negative/legacy replay tests and historical rubric set, AgY regeneration docs, worker-handoff authority order"
 ---

@@ -17,8 +17,8 @@ scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/soft
 scope_specs: openspec-integration, openspec-planning-and-freeze, openspec-protected-finish, lossless-closeout-evidence
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: 134d1c923e2696e4d15e6cee4925c286c6ee3eaa
-receipt_sha256: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
+shipped_commit: 5184c273bbbde4127abb6310c7135eb5ecb28be3
+receipt_sha256: edf37d98c19b405613ec6cd2d9098e27d7672c21
 summary: "Implemented two-root external OpenSpec store custody across change-guard, delivery-preflight, delivery-cli, records-maintenance, and protected-finish in openspec-delivery 1.25.0"
 ---
 

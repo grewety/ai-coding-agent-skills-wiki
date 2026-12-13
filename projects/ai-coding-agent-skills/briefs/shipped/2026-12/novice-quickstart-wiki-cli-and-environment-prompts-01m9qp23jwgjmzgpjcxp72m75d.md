@@ -17,7 +17,7 @@ scope_paths: docs-lab/start/environment-preparation.md, docs-lab/start/installat
 scope_specs: local-skill-installation
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: 79ad19dfef21d4bb4421a0a944d0097067651bd6
+shipped_commit: c97fe94ff9f2c9caea6b5674234c85bf48a942c1
 receipt_sha256: none
 summary: "Novice sample-project quickstart, explicit npx @grewety/delivery-wiki CLI usage, _meta/local.md examples, and environment/Orca/Herdr setup prompts"
 ---

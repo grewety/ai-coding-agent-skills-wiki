@@ -16,7 +16,7 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-rec
 scope_specs: delivery-wiki
 updated: 2026-12-12
 shipped_date: 2026-12-12
-shipped_commit: 2b83835ade005769b3aadcf2bb0846712812abfd
+shipped_commit: 2bfa37c61c397a2b9463e011d4f175084de95ef1
 receipt_sha256: none
 summary: "Drift-audit follow-ups: spec-ahead citations, deterministic fail-closed summary hygiene shared with the vault, quoted summaries in Later briefs, implicit activation docs, malformed-brief diagnostics, negative-path tests"
 ---

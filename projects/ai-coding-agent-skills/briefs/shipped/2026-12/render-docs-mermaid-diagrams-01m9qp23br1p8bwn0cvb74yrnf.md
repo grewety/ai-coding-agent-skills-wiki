@@ -17,7 +17,7 @@ scope_paths: scripts/render-mermaid.mjs, scripts/build-docs-site.mjs, tests/docs
 scope_specs: delivery-preflight-and-parity
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: 3567e3e8535553889c67e86d2a69e08613ff2f98
+shipped_commit: 7cc8ae13c684c4351106801457266ff0aaf718a1
 receipt_sha256: none
 summary: Build-time CSP-safe Mermaid SVG diagram renderer (scripts/render-mermaid.mjs) and responsive theme-aware docs-lab/ HTML integration
 ---

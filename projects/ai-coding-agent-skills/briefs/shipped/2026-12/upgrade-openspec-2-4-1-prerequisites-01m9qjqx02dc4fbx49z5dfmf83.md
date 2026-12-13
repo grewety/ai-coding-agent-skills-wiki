@@ -13,11 +13,11 @@ priority: 95
 depends_on: none
 scope_paths: .github/workflows/ci.yml, AGENTS.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, docs-lab/start/environment-preparation.md, docs/claude-installation.md, docs/configurable-backends.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/getting-started.md, docs/openspec-installation.md, docs/openspec-metadata.md, docs/openspec-operator-runbook.md, docs/openspec-operator-tutorial.md, docs/openspec-workflow.md, docs/worker-runtime.md, skills/software-development/AGENTS.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-next/SKILL.md, skills/delivery-operations/AGENTS.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/agent-setup.test.mjs, tests/ci-supply-chain.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs, tests/delivery-runtime-setup.mjs, tests/openspec-cli-compatibility.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: ci-supply-chain, delivery-wiki, openspec-integration
-next_action: PR #920 merged at 129c4e69; archiving Wave 130 (#917, #918)
-worktree_head: 129c4e690a2841b0dbd0c6e182074130a44a961f
+next_action: PR #920 merged at d154b9bf; archiving Wave 130 (#917, #918)
+worktree_head: d154b9bf81fa114245c6423d4f1669432b3233a9
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: 129c4e69
+shipped_commit: d154b9bf
 receipt_sha256: none
 summary: "Upgraded OpenSpec CLI baseline, CI, docs, manifests, skills, specs, and live compatibility probe to v2.4.1 with openspec-delivery 1.28.0 and wiki-delivery-sync 1.24.0"
 ---

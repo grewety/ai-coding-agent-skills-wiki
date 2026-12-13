@@ -15,10 +15,10 @@ depends_on: none
 scope_paths: scripts/check-candidate.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, AGENTS.md, skills/delivery-operations/AGENTS.md, CHANGELOG.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/test-shard.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, delivery-preflight-automation
 next_action: Driver A implementing #912 in linked worktree
-worktree_head: 189874b63d37eff3c8fc31ed7b6e4af38d23a70e
+worktree_head: 3cc7830a4b618b986ecb4975ae187d04b9e67264
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: 4272049ca860aea50190b9766cf897a0a3975ba2
+shipped_commit: 5220f2482b403af463817b2f052a0a2b771d17ca
 receipt_sha256: none
 summary: "Added 1-2ms shard-weights inventory check in check-candidate.mjs, single-operator _probe-only claims scaffold filter in wiki-claims.mjs/doctor, backticked external pitfalls tag recognition and logs/wave-recaps/*.md check allowance in wiki-delivery-sync 1.23.0 / delivery-operations 1.30.0 (#912, PR #915, Archive #916)"
 ---

@@ -9,8 +9,8 @@ lane: shipped
 status: shipped
 stage: archiving
 prs: "892, 896"
-next_action: PR #892 merged at e27e22e7; queued for batched wave closure archive PR
-worktree_head: f6b52fa192799d12729e6761acc8476018f90211
+next_action: PR #892 merged at 898b9c49; queued for batched wave closure archive PR
+worktree_head: 02f8035071077f4e25f8a45d6e02e611a5093ea5
 track: loop-improvement
 priority: 90
 depends_on: none
@@ -18,8 +18,8 @@ scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skill
 scope_specs: release-train-supervision
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: e27e22e75e28622f5b76afb1cd1f5803bde61704
-receipt_sha256: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
+shipped_commit: 898b9c4970b8c4a47e98192f8c76e8160e5b81bf
+receipt_sha256: edf37d98c19b405613ec6cd2d9098e27d7672c21
 summary: "Suppressed Orca & Herdr Driver background notifications via worker-start/--no-notify and restricted operator alerts to Supervisor Decision Cards (release-train-supervisor 1.17.0, delivery-operations 1.26.0)"
 ---
 

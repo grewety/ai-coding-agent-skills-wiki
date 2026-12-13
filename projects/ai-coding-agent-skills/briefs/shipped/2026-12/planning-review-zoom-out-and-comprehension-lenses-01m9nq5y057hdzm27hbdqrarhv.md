@@ -16,7 +16,7 @@ scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/refere
 scope_specs: contained-independent-review, openspec-planning-and-freeze
 updated: 2026-12-12
 shipped_date: 2026-12-12
-shipped_commit: 4e174403
+shipped_commit: f7ace458
 receipt_sha256: none
 summary: "Zoom-Out and Comprehension lenses (EGM, Apache-2.0) in the single planning review packet; advisory unless charter drift or unimplementable ambiguity; legacy prompts replay byte-for-byte"
 ---

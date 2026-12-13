@@ -9,16 +9,16 @@ lane: shipped
 status: shipped
 stage: archiving
 prs: "893, 896"
-next_action: PR #893 merged at d597ec38; queued for batched wave closure archive PR
-worktree_head: f6b52fa192799d12729e6761acc8476018f90211
+next_action: PR #893 merged at ee2d312d; queued for batched wave closure archive PR
+worktree_head: 02f8035071077f4e25f8a45d6e02e611a5093ea5
 priority: 82
 depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: delivery-preflight-and-parity, native-delivery-portability
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: d597ec389e0b00f7672c4a90282b480ba91a8e3f
-receipt_sha256: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
+shipped_commit: ee2d312da3b372155e7e368516d79ca06b565cc7
+receipt_sha256: edf37d98c19b405613ec6cd2d9098e27d7672c21
 summary: "Extended repository OpenSpec validators and worktree-lifecycle.mjs for OpenSpec 2.4 metadata, nested capability specs, and dedicated store binding readiness"
 ---
 

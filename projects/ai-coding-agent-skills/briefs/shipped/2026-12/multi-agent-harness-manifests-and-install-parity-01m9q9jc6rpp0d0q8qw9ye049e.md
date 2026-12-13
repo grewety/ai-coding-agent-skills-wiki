@@ -10,14 +10,14 @@ lane: shipped
 status: shipped
 stage: merged
 next_action: Include in Wave 128 batched archive & spec promotion PR after #905 and #907 merge
-worktree_head: 956dce333e984b6649f78935ebfa6aeea6df1706
+worktree_head: 83e7f8fff2f80bf1b34381a450731f503ec678d3
 priority: 92
 depends_on: none
 scope_paths: plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/rules/openspec-skills.mdc, .windsurf/rules/openspec-skills.md, .windsurf/workflows/openspec-delivery.md, .windsurf/workflows/openspec-next.md, .windsurf/workflows/release-train-supervisor.md, com.github.copilot/agents/openspec-delivery.agent.md, com.github.copilot/agents/release-train-supervisor.agent.md, .claude-plugin/marketplace.json, AGENTS.md, docs/harnesses.md, docs/claude-installation.md, CHANGELOG.md, README.md, tests/harness-manifests.mjs, tests/claude-packaging.test.mjs, tests/documentation.test.mjs
 scope_specs: local-skill-installation
 updated: 2026-12-13
 shipped_date: 2026-12-13
-shipped_commit: 956dce333e984b6649f78935ebfa6aeea6df1706
+shipped_commit: 83e7f8fff2f80bf1b34381a450731f503ec678d3
 receipt_sha256: none
 summary: "Added portable, Codex and Cursor plugin descriptors, Windsurf/Devin and Copilot workspace pointers, docs/harnesses.md capability & isolation matrix, and manifest parity tests (#906, PR #908, Archive #911)"
 ---
