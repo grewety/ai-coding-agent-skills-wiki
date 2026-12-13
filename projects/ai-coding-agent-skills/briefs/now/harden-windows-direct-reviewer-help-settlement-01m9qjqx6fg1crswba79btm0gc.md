@@ -5,16 +5,16 @@ project: ai-coding-agent-skills
 slug: harden-windows-direct-reviewer-help-settlement
 change_id: harden-windows-direct-reviewer-help-settlement-01m9qjqx6fg1crswba79btm0gc
 github_issue: 918
-prs: []
+prs: [919]
 lane: now
-status: reviewing
-stage: reviewing
+status: finishing
+stage: pr-checks
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, AGENTS.md, CHANGELOG.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/review-direct-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: contained-independent-review
-next_action: Running independent Claude Opus 5.5 R2 delta review on 6dfa5940
+next_action: Watching PR #919 CI & Aikido checks at 6dfa5940
 worktree_head: 6dfa59402f161e48ee843562f60ecd8de40899fc
 updated: 2026-12-13
 ---
