@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-foreign-upstream-contribution-custody
 change_id: openspec-delivery-foreign-upstream-contribution-custody-01m9qx5s2sd9zjtj9r0a2egkpq
 github_issue: null
-lane: later
+lane: next
 status: brief
 priority: 80
 depends_on: contributed-lane-and-foreign-fork-supervision-01m9qx5rqfeqzth1f3w4qsne07
