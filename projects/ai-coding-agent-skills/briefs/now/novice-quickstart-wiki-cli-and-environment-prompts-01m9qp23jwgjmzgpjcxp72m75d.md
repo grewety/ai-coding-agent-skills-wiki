@@ -4,9 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: novice-quickstart-wiki-cli-and-environment-prompts
 change_id: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
-github_issue: null
-lane: next
-status: brief
+github_issue: 923
+lane: now
+status: active
+stage: proposing
+next_action: "Dispatch Driver for propose + implement + gates"
 priority: 92
 depends_on: none
 scope_paths: docs-lab/start/environment-preparation.md, docs-lab/start/installation.md, docs-lab/start/quickstart.md, docs-lab/customize/project-config.md, docs-lab/customize/reviewer-and-worker-backends.md, docs-lab/multi-repo/delivery-wiki-and-skills.md, docs-lab/multi-repo/zero-footprint-fork-contributions.md, docs-lab/reference/cli.md, docs/getting-started.md, docs/delivery-operations.md, docs/openspec-installation.md, tests/documentation.test.mjs

@@ -4,9 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: render-docs-mermaid-diagrams
 change_id: render-docs-mermaid-diagrams-01m9qp23br1p8bwn0cvb74yrnf
-github_issue: null
-lane: next
-status: brief
+github_issue: 922
+lane: now
+status: active
+stage: proposing
+next_action: "Dispatch Driver for propose + implement + gates"
 priority: 95
 depends_on: none
 scope_paths: scripts/render-mermaid.mjs, scripts/build-docs-site.mjs, tests/docs-site.mjs
