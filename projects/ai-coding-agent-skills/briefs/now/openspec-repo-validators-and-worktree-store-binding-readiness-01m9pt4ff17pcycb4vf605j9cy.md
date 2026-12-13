@@ -7,9 +7,9 @@ change_id: openspec-repo-validators-and-worktree-store-binding-readiness-01m9pt4
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/890
 lane: now
 status: in-progress
-stage: reviewing
-prs: []
-next_action: Exact-head R3 rebase review on 5f065158 before opening PR #2
+stage: pr-checks
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/893]
+next_action: Watching PR #893 required CI & Aikido checks on 5f065158
 worktree_head: 5f0651581fa4a5564c6216e8b19681ea10e083a8
 priority: 82
 depends_on: none
