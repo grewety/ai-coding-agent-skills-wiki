@@ -12,7 +12,7 @@ track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shards.mjs, tests/delivery-operations-fixture.mjs, tests/test-shard.test.mjs
-scope_specs: none
+scope_specs: native-test-scheduling
 updated: 2026-12-13
 ---
 
