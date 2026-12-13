@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w129",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w129-verification.json",
+    "sha256": "cd628f8a8c457cc9adda4cd2a23832bc4b976700d4b8bc2bb20226385047a0c9"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w129-friction.json",
+      "sha256": "f866e69d42a7d6a451545dd4dc465c90dc7a0b0425382d9e4837b4f845749842"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01m9pb60005k6nq8hscnw008ej",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w129-friction.json",
+        "sha256": "f866e69d42a7d6a451545dd4dc465c90dc7a0b0425382d9e4837b4f845749842"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 129 delivered both parallel product changes (#913 streamlined EGM README & specialized docs split, #912 shard-weights inventory guard + _probe-only claims filter + wiki-delivery-sync 1.23.0) via 2 supervised Orca Codex Drivers (run_d1ce81bc1aad, gpt-6.3-astra medium) plus 5 cross-family Claude Opus 5.5 reviews, 3 PRs (#914, #915, Archive #916), 4-profile skill sync, and standard 1.22.0->1.23.0 wiki runtime upgrade in ~47m total wall time. Critical path was #912's two local 9-suite Windows test runs (~10m + ~6m) and #914's 1 Windows shard 5/6 flake rerun (~3m); pipelining #913 R1/R2/PR #914 CI while #912 ran overlapped almost all review and CI latency.",
+    "preventable_roundtrips": "Three small roundtrips surfaced: 1) #913 R1 caught 3 dropped security disclosure sentences from base README.md; fixed in 2m R2. 2) #912 R1 caught shortened wording in the MODIFIED delivery-wiki delta spec and a deleted-working-dir edge case in doctor's claimProjects(); fixed and rebased cleanly onto #913 before R2, avoiding any post-rebase delta review. 3) #912 brief-ship rejected brackets ([external]) in --summary on first call (CLI validation rule); removing brackets succeeded immediately.",
+    "token_efficiency": "All 5 cross-family Claude Opus 5.5 reviews (#913 R1/R2, #912 R1/R2, Archive #916 closure) ran via host OAuth claude -p with 0 permission_denials and 0 retries (26s-199s each). Rebasing #912 onto merged #913 (2d2e1e1a) before R2 review verified exact merged companion parity (README.md, CHANGELOG.md, docs/environment-preparation.md) in a single pass. Supervisor rotated cleanly from Wave 128 predecessor (closed term_3a9ae18f on boot).",
+    "unexpected_footguns": "1) PR #914 Windows shard 5/6 hit an unrelated transient settlement flake in tests/review-direct-runtime.test.mjs:543 (claude did not settle successfully while reporting native help); 1st occurrence cleared on single rerun, and PR #915 passed all 9 Blacksmith jobs on first attempt. 2) Both Drivers needed Git-for-Windows sh directories added to PATH during local Windows test runs for shell-based fixtures (tests/native-installation.test.mjs and tests/wiki-bootstrap-installers.test.mjs). 3) #912's new 1.23.0 _probe-only claims filter immediately eliminated the false pending-unverifiable warning in live vault doctor on upgrade.",
+    "headroom_pressure": "No headroomAlerts across all 3 PRs (#914-#916). Note delivery-wiki/spec.md is now 35,993/36,000 B (7 B margin — still below hard cap with 0 headroomAlerts; future edits to delivery-wiki will need concise tightening or cap review). All other specs (local-skill-installation 15,849 B, delivery-preflight-automation 11,792 B), README.md (183/300 lines, 13,917/16,000 B), wiki-delivery-sync (39/42 files), and pitfalls.md (7/15 active [external] rules) have ample headroom.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted across the entire wave. Handled R1->R2 review remediations, PR #914 transient shard rerun, parallel companion rebase (#912 onto #913 including new docs/environment-preparation.md version pin), batched Archive PR #916, issue closures, 4-profile install:local --update, and 1.22.0->1.23.0 managed wiki runtime upgrade autonomously.",
+    "plan_overhaul_actions": "Both Wave 129 briefs shipped and archived, and both projects (ai-coding-agent-skills and wiki) now have 0 briefs in next/ and 0 in later/. The single transient CI flake (tests/review-direct-runtime.test.mjs:543, 1st occurrence) is logged in the Wave 129 recap and later observation rather than force-promoted, and per the Anti-Self-Perpetuation Stop Rule we do not invent synthetic backlog items to fill next/. Wave-Train halts cleanly with empty next/."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "594755b79d2c3174d2d8d4eefa1a42eeeef496ec42997c4893d5a5f0fd42202b",
+        "capability": "delivery-preflight-automation",
+        "head": "70bb6d93f4d5cc89d52f1c5458ae62aedcbdc236",
+        "spec": "openspec/specs/delivery-preflight-automation/spec.md",
+        "paths": [
+          "scripts/shard-weights.json"
+        ]
+      },
+      {
+        "request_id": "988d4a9b66d0296b5ca87aa9b3253608fd216fa2bf6c250b434b2e4cbb323dfd",
+        "capability": "delivery-wiki",
+        "head": "70bb6d93f4d5cc89d52f1c5458ae62aedcbdc236",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "86cf5ddc2c21de1f9ee3a9adf80f7995bdca1f2a098c23fdf9834c305bc3580b",
+        "capability": "local-skill-installation",
+        "head": "70bb6d93f4d5cc89d52f1c5458ae62aedcbdc236",
+        "spec": "openspec/specs/local-skill-installation/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w129-drift-findings.json",
+      "sha256": "edbc7c66be35ccb2057a6cc138e938fc106f6ff60ed9e8cc26702add13bc8b69"
+    }
+  }
+}
