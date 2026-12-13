@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: upgrade-openspec-2-4-1-prerequisites
 change_id: upgrade-openspec-2-4-1-prerequisites-01m9qjqx02dc4fbx49z5dfmf83
 github_issue: 917
-prs: [920]
-lane: now
-status: merged
+prs: "920, 921"
+lane: shipped
+status: shipped
 stage: merged
 priority: 95
 depends_on: none
@@ -16,6 +16,10 @@ scope_specs: ci-supply-chain, delivery-wiki, openspec-integration
 next_action: PR #920 merged at 129c4e69; archiving Wave 130 (#917, #918)
 worktree_head: 129c4e690a2841b0dbd0c6e182074130a44a961f
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 129c4e69
+receipt_sha256: none
+summary: "Upgraded OpenSpec CLI baseline, CI, docs, manifests, skills, specs, and live compatibility probe to v2.4.1 with openspec-delivery 1.28.0 and wiki-delivery-sync 1.24.0"
 ---
 
 # Change Brief: Upgrade OpenSpec Baseline, CI, Docs & Skills to `v2.4.1`
