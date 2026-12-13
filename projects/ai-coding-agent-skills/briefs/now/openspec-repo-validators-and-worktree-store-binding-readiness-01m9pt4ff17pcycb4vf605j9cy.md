@@ -7,10 +7,10 @@ change_id: openspec-repo-validators-and-worktree-store-binding-readiness-01m9pt4
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/890
 lane: now
 status: in-progress
-stage: finish-ready
+stage: reviewing
 prs: []
-next_action: R2 approved (72cbddaf); queued to rebase & open PR #2 after PR #892 merges
-worktree_head: 72cbddafb315b8053cc0261f66e8460d0afb15ba
+next_action: Exact-head R3 rebase review on 5f065158 before opening PR #2
+worktree_head: 5f0651581fa4a5564c6216e8b19681ea10e083a8
 priority: 82
 depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs

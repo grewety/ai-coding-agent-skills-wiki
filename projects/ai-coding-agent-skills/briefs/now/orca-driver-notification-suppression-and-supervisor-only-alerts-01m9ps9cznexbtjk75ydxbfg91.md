@@ -7,10 +7,10 @@ change_id: orca-driver-notification-suppression-and-supervisor-only-alerts-01m9p
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/888
 lane: now
 status: in-progress
-stage: pr-checks
+stage: archiving
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/892]
-next_action: Watching PR #892 required CI & Aikido checks on c65f4cc5
-worktree_head: c65f4cc58a5ed2fdafdf15459d2b1d6bac48ec75
+next_action: PR #892 merged at e27e22e7; queued for batched wave closure archive PR
+worktree_head: e27e22e75e28622f5b76afb1cd1f5803bde61704
 track: loop-improvement
 priority: 90
 depends_on: none
