@@ -3,7 +3,7 @@ title: Role-Based Agent & Model Routing Reference
 type: reference
 tags: [architecture, routing, agents, models, release-train, subscriptions]
 date: 2026-12-01
-updated: 2026-12-05
+updated: 2026-12-13
 ---
 
 # Role-Based Agent & Model Routing Reference
@@ -38,7 +38,7 @@ Because the Supervisor rotates Drivers into fresh tabs at clean phase boundaries
 
 | Phase / Task | Primary (Subscription) | Secondary / Fallback (Subscription) | Special / Overflow (Token-Priced) |
 | :--- | :--- | :--- | :--- |
-| **Supervision, Phase 1 Planning & Visual/Computer-Use** | `agy` (`gemini-pro-orchestrator-neon` / `gemini-pro-orchestrator`) or `codex -m gpt-6.1-terra` | `agy` (`gemini-4-carbon-medium` / `claude-sonnet-5-5-medium`) | `hermes` (Nous Portal) for web/research-heavy shaping |
+| **Supervision, Phase 1 Planning & Visual/Computer-Use** | `agy` (`gemini-4-hydrogen-high`, `--effort high` — permanent Supervisor default for this delivery wiki) or `codex -m gpt-6.1-terra` | `agy` (`gemini-pro-orchestrator-neon` / `gemini-4-carbon-medium` / `claude-sonnet-5-5-medium`) | `hermes` (Nous Portal) for web/research-heavy shaping |
 | **Fast Mechanical, Docs & Archive Closure Tasks** | `codex -m gpt-6-luna -c model_reasoning_effort=low` (or `Codex-Spark` where provisioned) | `agy` (`gemini-4-hydrogen-low` / `gemini-4-hydrogen-medium`) | `pi` + Kilo Gateway (`router/coding-low`) |
 | **Phase 2 Coding / Implementation / PR-Fix** | `codex -m gpt-6.2-sol` **or** `agy` (`claude-opus-5-5-medium`) | `agy` (`claude-sonnet-5-5-medium` / `gemini-4-carbon-high`) or `grok` (long-context exploration) | `pi` + Kilo Gateway (`router/coding-high` circuit-breaker failover) |
 | **Independent Code & Plan Reviews** | `codex -m gpt-6.2-astra` **or** `agy` (`claude-opus-5-5-medium` → `gemini-4-carbon-medium`) | `agy` (`gemini-4-neon-high` / `gemini-4-carbon-high`) — cross-family switch between OpenAI, Anthropic, and Gemini | `pi` + Kilo Gateway (exact token telemetry + cross-vendor independence) |
