@@ -10,7 +10,7 @@ status: in-progress
 stage: archiving
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/893]
 next_action: PR #893 merged at d597ec38; queued for batched wave closure archive PR
-worktree_head: d597ec389e0b00f7672c4a90282b480ba91a8e3f
+worktree_head: f6b52fa192799d12729e6761acc8476018f90211
 priority: 82
 depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs
