@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: check-candidate-shard-inventory-and-probe-claims-guard
 change_id: check-candidate-shard-inventory-and-probe-claims-guard-01m9qeds11jdsxebre9kqr1dsp
-github_issue: null
+github_issue: 912
 prs: []
 lane: now
-status: ready
-stage: brief
+status: in_progress
+stage: implementing
 track: loop-improvement
 priority: 95
 depends_on: none
 scope_paths: scripts/check-candidate.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, AGENTS.md, skills/delivery-operations/AGENTS.md, CHANGELOG.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/test-shard.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, delivery-preflight-automation
-next_action: Ready to propose in Wave 129
-worktree_head: null
+next_action: Driver A implementing #912 in linked worktree
+worktree_head: 189874b63d37eff3c8fc31ed7b6e4af38d23a70e
 updated: 2026-12-13
 ---
 
