@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: harden-windows-direct-reviewer-help-settlement
 change_id: harden-windows-direct-reviewer-help-settlement-01m9qjqx6fg1crswba79btm0gc
 github_issue: 918
-prs: [919]
-lane: now
-status: merged
+prs: "919, 921"
+lane: shipped
+status: shipped
 stage: merged
 track: loop-improvement
 priority: 90
@@ -17,6 +17,10 @@ scope_specs: contained-independent-review
 next_action: PR #919 merged at 127580f3; queued for batched Wave 130 Archive PR
 worktree_head: 127580f37ca6169430f44a51b01f36d10a2a1232
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 127580f3
+receipt_sha256: none
+summary: Hardened Windows Direct-CLI metadata Job-snapshot settlement and supervisor-failed diagnostics with offline regressions and autonomous-implementation-review 0.38.25
 ---
 
 # Change Brief: Harden Windows Direct-Reviewer Supervisor Help Settlement
