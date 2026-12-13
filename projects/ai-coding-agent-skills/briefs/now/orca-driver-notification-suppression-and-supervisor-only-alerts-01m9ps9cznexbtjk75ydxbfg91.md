@@ -7,10 +7,10 @@ change_id: orca-driver-notification-suppression-and-supervisor-only-alerts-01m9p
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/888
 lane: now
 status: in-progress
-stage: reviewing
-prs: []
-next_action: Running Claude Opus 5.5 R1 independent review on 5080ef34
-worktree_head: 5080ef340141b4375ead76aa69d1ed258389fcfe
+stage: pr-checks
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/892]
+next_action: Watching PR #892 required CI & Aikido checks on c65f4cc5
+worktree_head: c65f4cc58a5ed2fdafdf15459d2b1d6bac48ec75
 track: loop-improvement
 priority: 90
 depends_on: none
