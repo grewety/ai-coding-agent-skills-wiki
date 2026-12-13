@@ -8,7 +8,7 @@ github_issue: null
 lane: next
 status: ready
 priority: 70
-depends_on: openspec-pointer-bindings-references-and-relationship-health-01m9prjc66b1h94nyd3f205e5q
+depends_on: openspec-pointer-bindings-references-and-relationship-health-01m9prjc66b1h94nyd3f205e5q, orca-driver-notification-suppression-and-supervisor-only-alerts-01m9ps9cznexbtjk75ydxbfg91
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations-supervisor.test.mjs, tests/openspec-metadata.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki, delivery-preflight-and-parity
 updated: 2026-12-13

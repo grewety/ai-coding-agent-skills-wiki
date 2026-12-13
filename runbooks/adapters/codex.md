@@ -8,10 +8,11 @@ updated: 2026-12-07
 
 Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such as [Herdr](herdr.md) or [Orca](orca.md); for 4-block issue-style prompts, targeted-first TDD, reasoning-effort sizing, and token-efficiency practices, see [[references/agent-cli-token-and-speed-best-practices]]).
 
-1. **Launch in the change worktree with writable roots up front:**
+1. **Launch in the change worktree with writable roots up front (and TUI notifications disabled for Drivers):**
    ```sh
-   codex --approve-for-me -C "$CHANGE_WORKTREE" --add-dir "$CHANGE_RECORDS" --add-dir "$REPO_ROOT"
+   codex --approve-for-me -c tui.notifications=false -C "$CHANGE_WORKTREE" --add-dir "$CHANGE_RECORDS" --add-dir "$REPO_ROOT"
    ```
+   - Always pass `-c tui.notifications=false` on Supervisor-managed Codex Drivers (and launch via `ORCA orchestration worker-start` inside [Orca](orca.md)) so Driver turn completions never spam the operator with desktop/OSC 9 notifications; only the Supervisor notifies the operator when a Decision Card requires human input.
    - On Windows (`win32`), never pass `--add-dir` on owner-private roots (`$RECORDS_ROOT`, which stamps Codex's sandbox SID onto NTFS ACLs), and provision Codex Driver worktrees with `worktree-lifecycle.mjs create --copy-node-modules` (retiring with `--remove-copied-node-modules`) so sandboxed Drivers do not fail on out-of-workspace NTFS junctions or empty primary `node_modules` via `npm ci`.
    - `--approve-for-me` (or **Approve for me** in desktop permissions) keeps the workspace sandbox active while routing eligible approval requests to Codex Auto-review. The operator still owns exact-plan approval, `finish`, and paid overrides.
    - Use `/status` inside the CLI to confirm active writable roots. Protected `.git` metadata writes, network calls, and paths outside writable roots still route through Auto-review.

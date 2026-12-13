@@ -30,16 +30,17 @@ Prefer `--json` on CLI calls. On native Windows inside workspace-sandboxed harne
 
 When the Supervisor session itself runs inside Orca, use Orca's coordinator/worker mailbox instead of timer polling or terminal scraping:
 
-1. **Create a Run & start the Driver worker:**
+1. **Create a Run & start the Driver worker (DEFAULT — suppresses Driver operator notifications):**
+   - **Operator notification boundary:** Drivers are managed by the Supervisor and MUST NEVER fire desktop/sidebar notifications to the operator. Always prefer `ORCA orchestration worker-start` (passing `--from <supervisor_handle>` when `ORCA_TERMINAL_HANDLE` is absent from the tool shell) over standalone `ORCA terminal create` or `ORCA agent launch` for Drivers, because Orca treats standalone `terminal create` / `agent launch` tabs as human-owned sessions and notifies the operator on every turn stop, whereas supervised `worker-start` Dispatches route completions silently to the Supervisor coordinator. Reserve operator notifications (and `ORCA worktree set --worktree current --unread`) strictly for the **Supervisor** when pausing on a real governance **Decision Card** (clearing with `--read` once resolved).
    - **Same-project fast path (Orca 1.4.251+):** `ORCA orchestration worker-start` creates an implicit run and omits `--repo` when targeting the current repository:
      ```text
-     ORCA orchestration worker-start --spec "<self-contained phase brief + allowed scope + handover path>" --worktree current --name <change_id> --agent codex --keep-open
+     ORCA orchestration worker-start --from <supervisor_handle> --spec "<self-contained phase brief + allowed scope + handover path>" --worktree current --name <change_id> --agent codex --keep-open
      ```
    - **Explicit multi-task or cross-repo run:**
      ```text
-     ORCA orchestration run-create --objective "<change_id>"
-     ORCA orchestration task-create --spec "<short <= 500-char pointer to phase brief file on disk>"
-     ORCA orchestration worker-start --task <task_id> --worktree new-top-level --repo id:<repoId> --name <change_id> --agent codex --keep-open
+     ORCA orchestration run-create --from <supervisor_handle> --objective "<change_id>"
+     ORCA orchestration task-create --from <supervisor_handle> --spec "<short <= 500-char pointer to phase brief file on disk>"
+     ORCA orchestration worker-start --from <supervisor_handle> --task <task_id> --worktree path:<change_worktree> --name <change_id> --agent codex --model gpt-6.3-astra --effort medium --keep-open
      ```
    - **Short `--spec` / `--body` rule (Windows/Codex TUI):** Never pass multi-KB `--spec-file` bodies directly into `worker-start` or `orchestration send` — Codex TUI collapses large pastes into `[Pasted Content N chars]` and can swallow the submit Enter (`outcome_unknown` in `draft`). Always write the detailed phase brief to `$RECORDS_ROOT/changes/<change_id>/phase-brief.md` first and pass a short (`<= 500`-char) 1-line `--spec` / `--body` pointing to that file path. If a pasted draft stalls, inspect via `ORCA terminal read --terminal <handle> --screen` and send a bare `ORCA terminal send --terminal <handle> --enter`.
    - On Windows PowerShell (`pwsh`), quote group addresses (`--to "@all"`) and prefer explicit `--task-id` / `--dispatch-id` flags over raw `--payload` JSON. To release a settled worker, run `ORCA orchestration worker-stop --dispatch <dispatch_id>` (no `--run` flag).
@@ -57,7 +58,7 @@ When the Supervisor session itself runs inside Orca, use Orca's coordinator/work
 
 ## 3. Mode B — `orca-cli` Terminal Fast-Wait + Timeout Floor (External Supervisor or Raw CLI)
 
-When an external Supervisor (such as [Antigravity](antigravity.md) or [Grok Build](grok.md)) drives an Orca-managed terminal, or when the Driver is a standalone terminal session without `dispatch:<id>`:
+When an external Supervisor (such as [Antigravity](antigravity.md) or [Grok Build](grok.md)) cannot use Mode A `worker-start` and must drive a raw CLI terminal without `dispatch:<id>`, **always** disable the Driver CLI's own TUI notifications on launch (for example `codex -c tui.notifications=false ...`) and never mark Driver workspaces `--unread`; only the Supervisor emits operator notifications when presenting a Decision Card:
 
 1. **Submit with turn-start proof:**
    - Write `$RECORDS_ROOT/<change_id>/supervisor-decision.json` atomically, then send the `<= 650`-char 1-line grant/trigger:
