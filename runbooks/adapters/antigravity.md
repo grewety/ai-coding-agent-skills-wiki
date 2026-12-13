@@ -1,7 +1,7 @@
 ---
 title: Antigravity Adapter
 type: runbook
-updated: 2026-12-07
+updated: 2026-12-13
 ---
 
 # Antigravity Adapter
@@ -30,6 +30,16 @@ Antigravity (`agy`) stores Artifacts, `scratch/`, and `transcript.jsonl` under `
 Launch in the change worktree with the required writable directories, for example `agy --mode auto --add-dir <records-dir> --add-dir <repo-dir> -i`. Monitor `driver-handover.json` with the Supervisor's `180–360s` `schedule` timeout floor; `herdr agent wait` prompt idle alone is not completion because AGY background tasks can outlive a turn.
 
 For cross-provider independence, pair an `agy` Driver (`google`) with a `grok` reviewer (`xai`) configured with `proofLevel: "receipt-only"`, `packetConcurrency: 3`, and `maxBudgetUsd: 1.0`. With `costControl: "external-bound-required"`, the ledger retains `maxBudgetUsd × packets`; size the packet count within the project's `30 USD` automatic cap.
+
+### Non-interactive cross-family review
+
+`agy -p` (`--print`) consumes the next token as the prompt. `agy -p --model ...` takes `--model` as prompt text and exits with code 1. Put all options before `-p "<prompt>"`.
+
+```text
+agy --model <model> --disable-slash-commands --settings "<read-only-settings.json>" --add-dir "<review-dir>" --output-format json -p "Review the supplied diff. Report findings only. Do not edit files or run commands."
+```
+
+With `--disable-slash-commands`, `--mode plan` has no effect. Use a read-only settings file that includes `"deny": ["command(*)"]` to block commands and explicitly require read-only review in the prompt.
 
 ## Windows Sandbox & Commit Ergonomics
 

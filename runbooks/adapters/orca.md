@@ -1,7 +1,7 @@
 ---
 title: Orca Adapter
 type: runbook
-updated: 2026-12-07
+updated: 2026-12-13
 ---
 
 # Orca Adapter
@@ -44,6 +44,10 @@ When the Supervisor session itself runs inside Orca, use Orca's coordinator/work
      ```
    - **Short `--spec` / `--body` rule (Windows/Codex TUI):** Never pass multi-KB `--spec-file` bodies directly into `worker-start` or `orchestration send` — Codex TUI collapses large pastes into `[Pasted Content N chars]` and can swallow the submit Enter (`outcome_unknown` in `draft`). Always write the detailed phase brief to `$RECORDS_ROOT/changes/<change_id>/phase-brief.md` first and pass a short (`<= 500`-char) 1-line `--spec` / `--body` pointing to that file path. If a pasted draft stalls, inspect via `ORCA terminal read --terminal <handle> --screen` and send a bare `ORCA terminal send --terminal <handle> --enter`.
    - On Windows PowerShell (`pwsh`), quote group addresses (`--to "@all"`) and prefer explicit `--task-id` / `--dispatch-id` flags over raw `--payload` JSON. To release a settled worker, run `ORCA orchestration worker-stop --dispatch <dispatch_id>` (no `--run` flag).
+   - **Parallel launches in PowerShell (`pwsh`) on Windows.** `Start-Process -ArgumentList @(...)` joins elements with spaces without re-quoting them. A multiword `--task-title` or `--spec` can split into separate tokens and trigger `invalid_argument`. For each `ORCA orchestration worker-start`, pass one `-ArgumentList` string with embedded double quotes around values containing spaces. Use `--spec-file <path>` for the short pointer above and a space-free title slug.
+     ```powershell
+     Start-Process -FilePath $ORCA -WindowStyle Hidden -ArgumentList 'orchestration worker-start --from <supervisor_handle> --spec-file "dispatch notes/pointer.txt" --task-title adapter-review --worktree current --agent codex'
+     ```
 2. **End your turn immediately—never poll:**
    - Do **not** run watch scripts calling `ORCA orchestration check` (a script's plain `check` consumes unread coordinator mail so Orca cannot wake you).
    - Orca automatically wakes the Supervisor on:
