@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: windows-test-shard-sh-path
 change_id: windows-test-shard-sh-path-01m9qz1tb763bcjrqc80hghvfh
 github_issue: 931
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged
-prs: [934]
+prs: "934, 937"
 next_action: Merged PR #934 at b53eec0b; awaiting batched archive PR after #932/#933 merge
 worktree_head: b53eec0b0da67d2b9071870a8bc79372bd9c6e7f
 gate: full-delivery
@@ -18,6 +18,10 @@ depends_on: none
 scope_paths: scripts/test-shard.mjs, tests/test-shards.mjs, tests/delivery-operations-fixture.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: e217fd50ff6851651730e23d525dfca9991cffcf
+receipt_sha256: none
+summary: "Shared Windows Git sh.exe PATH fallback helper across scripts/test-shard.mjs and tests/test-shards.mjs spawnFixtureSync while preserving custom env isolation and nonstandard layout skip guard (#931, PR #934, Archive #937)."
 ---
 
 # Change Brief: Ensure Windows sh.exe PATH Resolution in Direct node --test Fixture Helpers

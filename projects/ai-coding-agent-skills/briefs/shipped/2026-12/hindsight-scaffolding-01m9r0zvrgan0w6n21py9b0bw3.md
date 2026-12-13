@@ -5,17 +5,21 @@ project: ai-coding-agent-skills
 slug: hindsight-scaffolding
 change_id: hindsight-scaffolding-01m9r0zvrgan0w6n21py9b0bw3
 github_issue: 933
-lane: now
-status: active
-stage: pr-open
-prs: [936]
-next_action: Watching PR #936 CI and Aikido checks before squash merge
-worktree_head: 33e8da8a3e2c6fdea8f9d19db259b10459dd7d02
+lane: shipped
+status: shipped
+stage: merged
+prs: "936, 937"
+next_action: Merged PR #936 at fa946c43; archiving Wave 133 changes
+worktree_head: fa946c431a433e5d6c57447c5b25bc6a390c9b59
 priority: 85
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-local.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-agents.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-agents.md, openspec/specs/delivery-wiki/spec.md, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, CHANGELOG.md, skills/delivery-operations/AGENTS.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: e217fd50ff6851651730e23d525dfca9991cffcf
+receipt_sha256: none
+summary: "Added opt-in tools-only Hindsight episodic memory scaffolding, fail-closed role exclusions, tracked leak detection/redaction in wiki-check, and synchronized wiki-delivery-sync 1.26.0 and delivery-operations 1.33.0 (#933, PR #936, Archive #937)."
 ---
 
 # Change Brief: Scaffold Opt-In Hindsight Episodic Memory Isolation & Role Gating in delivery-wiki

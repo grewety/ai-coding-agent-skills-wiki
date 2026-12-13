@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: docs-lab-promotion-and-docs-dedup
 change_id: docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp
 github_issue: 932
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged
-prs: [935]
+prs: "935, 937"
 next_action: Merged PR #935 at 25c312c1; awaiting #933 merge and batched archive PR
 worktree_head: 25c312c16e9659bb35cc21dbc602bbe6e1e2bfa6
 priority: 90
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: docs/autonomous-workflow-guide.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/configurable-backends.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/getting-started.md, docs/harnesses.md, docs/openspec-installation.md, docs/openspec-metadata.md, docs/openspec-operator-runbook.md, docs/openspec-operator-tutorial.md, docs/openspec-review-configuration.md, docs/openspec-workflow.md, docs/package-installation.md, docs/standalone-orchestration.md, docs/worker-runtime.md, docs-lab/, tests/documentation.test.mjs, tests/docs-site.mjs, tests/release-notes.test.mjs, README.md, AGENTS.md
 scope_specs: local-skill-installation
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: e217fd50ff6851651730e23d525dfca9991cffcf
+receipt_sha256: none
+summary: "Promoted all missing user/operator guides (issue-intake, heartbeat, portfolio-digest, external schedulers, Refinery, external Hindsight isolation, multi-harness, OpenSpec 2.4.1, core.longpaths, ADR 005 recovery) into the 21-page docs-lab site and deduplicated docs/*.md to linked maintainer contracts (#932, PR #935, Archive #937)."
 ---
 
 # Change Brief: Promote docs-lab User Guides and Deduplicate docs/ to Internal Contracts
