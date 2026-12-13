@@ -13,8 +13,8 @@ priority: 95
 depends_on: none
 scope_paths: .github/workflows/ci.yml, AGENTS.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, docs-lab/start/environment-preparation.md, docs/claude-installation.md, docs/configurable-backends.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/getting-started.md, docs/openspec-installation.md, docs/openspec-metadata.md, docs/openspec-operator-runbook.md, docs/openspec-operator-tutorial.md, docs/openspec-workflow.md, docs/worker-runtime.md, skills/software-development/AGENTS.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-next/SKILL.md, skills/delivery-operations/AGENTS.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/agent-setup.test.mjs, tests/ci-supply-chain.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs, tests/delivery-runtime-setup.mjs, tests/openspec-cli-compatibility.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: ci-supply-chain, delivery-wiki, openspec-integration
-next_action: Dispatching Wave 130 Driver in isolated worktree (Issue #917)
-worktree_head: null
+next_action: Driver ctx_e542d1302fe4 running propose->finish-ready in term_9af5247c (Issue #917)
+worktree_head: 70bb6d93f4d5cc89d52f1c5458ae62aedcbdc236
 updated: 2026-12-13
 ---
 
