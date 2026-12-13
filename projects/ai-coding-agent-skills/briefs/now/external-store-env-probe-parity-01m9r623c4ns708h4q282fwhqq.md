@@ -4,14 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: external-store-env-probe-parity
 change_id: external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq
-github_issue: null
-lane: next
-status: brief
+github_issue: 938
+lane: now
+status: active
+stage: implementing
+next_action: Driver Step B implementing external-store parity, pointer check, companions, and gates
+worktree_head: 94030832324ed9859e484f979d115bfff582f53c
 gate: full-delivery
 track: loop-improvement
 priority: 86
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-integration, release-train-supervision
 updated: 2026-12-13
 ---
