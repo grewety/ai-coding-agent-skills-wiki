@@ -9,8 +9,8 @@ prs: "#939"
 lane: now
 status: active
 stage: pr-checks
-next_action: Monitoring PR #939 checks (verify + Aikido) before squash merge
-worktree_head: 3f8d5e408e19f3a08e3665fbb756a4f10c7b0da8
+next_action: Monitoring PR #939 checks (verify + Aikido) at 07f3b1ad before squash merge
+worktree_head: 07f3b1ad869f2d260ed1863828d15b401e6ab579
 gate: full-delivery
 track: loop-improvement
 priority: 86
