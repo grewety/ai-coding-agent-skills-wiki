@@ -7,8 +7,8 @@ change_id: openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation-01m9qp79z
 github_issue: 928
 lane: now
 status: active
-stage: reviewing
-next_action: "Independent claude-opus-5-5 R3 delta review on 57f55898 (#928)"
+stage: fixing-r3-low
+next_action: "Fix 2 remaining R3 Low findings before publication (#928)"
 worktree_head: 57f55898744a53af68321af629fbc7115bd2771e
 priority: 89
 depends_on: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
