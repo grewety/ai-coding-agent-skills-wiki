@@ -4,13 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: orca-driver-notification-suppression-and-supervisor-only-alerts
 change_id: orca-driver-notification-suppression-and-supervisor-only-alerts-01m9ps9cznexbtjk75ydxbfg91
-github_issue: null
-lane: next
-status: ready
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/888
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W125 running propose -> finish-ready
+worktree_head: 1012646a650d4f4d29250594bf998f83d618b253
 track: loop-improvement
 priority: 90
 depends_on: none
-scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/orca.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/orca.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: release-train-supervision
 updated: 2026-12-13
 ---

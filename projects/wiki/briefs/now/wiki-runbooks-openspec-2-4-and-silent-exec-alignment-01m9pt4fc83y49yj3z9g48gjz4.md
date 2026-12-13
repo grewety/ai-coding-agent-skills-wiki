@@ -5,8 +5,11 @@ project: wiki
 slug: wiki-runbooks-openspec-2-4-and-silent-exec-alignment
 change_id: wiki-runbooks-openspec-2-4-and-silent-exec-alignment-01m9pt4fc83y49yj3z9g48gjz4
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W125 running runbook & concept docs update
 track: loop-improvement
 priority: 88
 depends_on: none

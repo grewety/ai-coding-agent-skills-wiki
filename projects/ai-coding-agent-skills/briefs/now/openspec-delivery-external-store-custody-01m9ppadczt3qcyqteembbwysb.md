@@ -4,12 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-external-store-custody
 change_id: openspec-delivery-external-store-custody-01m9ppadczt3qcyqteembbwysb
-github_issue: null
-lane: next
-status: brief
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/891
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W125 running propose -> finish-ready
+worktree_head: 1012646a650d4f4d29250594bf998f83d618b253
 priority: 78
 depends_on: none
-scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-delivery/references/integration.md, skills/software-development/openspec-delivery/references/workspace.md, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/delivery-policy.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/records-maintenance.mjs, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, skills/software-development/AGENTS.md, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-delivery/references/integration.md, skills/software-development/openspec-delivery/references/workspace.md, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/delivery-policy.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/records-maintenance.mjs, docs/openspec-workflow.md, docs/claude-installation.md, docs/openspec-installation.md, docs/worker-runtime.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, skills/software-development/AGENTS.md, tests/change-guard.test.mjs, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: openspec-integration, openspec-planning-and-freeze, openspec-protected-finish, lossless-closeout-evidence
 updated: 2026-12-13
 ---

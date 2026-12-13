@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-repo-validators-and-worktree-store-binding-readiness
 change_id: openspec-repo-validators-and-worktree-store-binding-readiness-01m9pt4ff17pcycb4vf605j9cy
-github_issue: null
-lane: next
-status: ready
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/890
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W125 running propose -> finish-ready
+worktree_head: 1012646a650d4f4d29250594bf998f83d618b253
 priority: 82
 depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs

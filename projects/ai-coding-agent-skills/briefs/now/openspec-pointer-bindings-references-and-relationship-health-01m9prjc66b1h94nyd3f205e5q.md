@@ -4,12 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-pointer-bindings-references-and-relationship-health
 change_id: openspec-pointer-bindings-references-and-relationship-health-01m9prjc66b1h94nyd3f205e5q
-github_issue: null
-lane: next
-status: ready
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/889
+lane: now
+status: in-progress
+stage: implementing
+prs: []
+next_action: Driver W125 running propose -> finish-ready
+worktree_head: 1012646a650d4f4d29250594bf998f83d618b253
 priority: 85
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations-briefs.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-13
 ---
@@ -18,13 +22,13 @@ updated: 2026-12-13
 
 ## Goal
 
-Support OpenSpec 2.4's in-repo config-only store pointer roots (`openspec/config.yaml` with `store: <id>` or `store: { id, checkout: shared | dedicated }`), local dedicated store checkout bindings (`openspec/.local/store-checkout.yaml` from `openspec store bind`), cross-store `references:` declarations, standalone/npm OpenSpec CLI capability probing (`>= 2.4.0`), and `openspec doctor`-equivalent relationship-health verification across `wiki-delivery-sync` and `worktree-lifecycle.mjs`.
+Support OpenSpec 2.4's in-repo config-only store pointer roots (`openspec/config.yaml` with `store: <id>` or `store: { id, checkout: shared | dedicated }`), local dedicated store checkout bindings (`openspec/.local/store-checkout.yaml` from `openspec store bind`), cross-store `references:` declarations, standalone/npm OpenSpec CLI capability probing (`>= 2.4.0`), and `openspec doctor`-equivalent relationship-health verification across `wiki-delivery-sync`.
 
 ## Problem Statement
 
 Layer 1 (`external-openspec-store-wiki-and-supervisor-support-01m9ppadax6npdtkmk6y2wtehd`) covers zero-footprint foreign repositories configured via `PROJECT.md` / `_meta/local.md` `openspec_store`. However, OpenSpec 2.4 also supports repositories that declare their store relationship inside `openspec/config.yaml` and `openspec/.local/store-checkout.yaml`:
 1. **Config-only pointer roots (`store: <id>` or `store: { id, checkout }`):** When a repository has `openspec/config.yaml` declaring `store:` without local `openspec/specs/` or `openspec/changes/`, `wiki-delivery-sync` must automatically resolve planning artifacts from the declared shared or dedicated store checkout (and reject conflicts if `PROJECT.md` declares a different `openspec_store`).
-2. **Dedicated checkout bindings (`openspec/.local/store-checkout.yaml`) & linked worktrees:** When `store.checkout === "dedicated"`, OpenSpec binds `<repo>/openspec/.local/store-checkout.yaml` (`{ version: 1, store, path, project }`) to the exact canonical project directory. Linked Git worktrees created by `worktree-lifecycle.mjs` lack untracked `openspec/.local/store-checkout.yaml` (or would mismatch `binding.project`), causing `openspec` commands inside Driver worktrees to fail unless verified/propagated or passed explicitly.
+2. **Dedicated checkout bindings (`openspec/.local/store-checkout.yaml`):** When `store.checkout === "dedicated"`, OpenSpec binds `<repo>/openspec/.local/store-checkout.yaml` (`{ version: 1, store, path, project }`) to the exact canonical project directory. `wiki-delivery-sync` must verify dedicated store bindings fail-closed against `store`, `path`, and canonical `project`, and document dedicated-store worktree binding / `--store` expectations in onboarding guides (while `scripts/worktree-lifecycle.mjs` propagation ships in parallel brief `openspec-repo-validators-and-worktree-store-binding-readiness-01m9pt4ff17pcycb4vf605j9cy`).
 3. **Relationship-health wrong turns (`openspec doctor` parity):** OpenSpec 2.4 flags two silent misconfigurations that `wiki.mjs doctor`, `reconcile`, and `env-probe` currently do not detect:
    - `bothShapesPointer`: `openspec/config.yaml` declares `store:` while local `openspec/specs/` or `openspec/changes/` also exist (causing OpenSpec to silently ignore `store:`).
    - `inertPointerDeclarations`: a config-only pointer `openspec/config.yaml` also declares `references:`, `presets:`, or `lifecycle:` (which OpenSpec ignores or rejects because the target store's `openspec/config.yaml` governs).
@@ -38,10 +42,10 @@ Layer 1 (`external-openspec-store-wiki-and-supervisor-support-01m9ppadax6npdtkmk
 2. **Relationship-Health & `references:` Diagnostics (`wiki.mjs`, `wiki-env-probe.mjs`):**
    - Report `bothShapesPointer`, malformed `store:` pointer values, `inertPointerDeclarations` (`references`, `presets`, `lifecycle` on a pointer-only `openspec/config.yaml`), and unresolved/unavailable `references:` store IDs in `wiki.mjs doctor`, `reconcile`, and `env-probe`.
    - Probe installed `openspec` version and binary origin (standalone vs npm wrapper, `>= 2.4.0` capability check for `store`/`doctor`/`context`) in `wiki-env-probe.mjs` with injectable test runners and zero `shell: true` calls.
-3. **Linked Worktree Dedicated-Store Handling (`scripts/worktree-lifecycle.mjs`, docs):**
-   - When `worktree-lifecycle.mjs create` runs on a repository with a verified `openspec/.local/store-checkout.yaml`, optionally propagate a worktree-bound `openspec/.local/store-checkout.yaml` (`project` set to the linked worktree's canonical path, self-ignored via `openspec/.local/.gitignore`) and clean it up safely on `retire`, or surface explicit `--store` guidance.
+3. **Dedicated-Store Worktree Guidance (`SKILL.md`, `references/local-environment-onboarding.md`, `docs/delivery-operations.md`):**
+   - Document pointer-root (`store: <id>` and `store: { id, checkout: dedicated }`) onboarding, `openspec/.local/store-checkout.yaml` canonical-directory verification, and linked-worktree `--store` / dedicated-binding propagation workflow.
 4. **Specs, Docs & Offline Regression Tests:**
-   - Update `delivery-wiki` and `native-delivery-portability` specs, `SKILL.md` / onboarding docs, and offline tests in `tests/delivery-operations-briefs.test.mjs` and `tests/worktree-lifecycle.test.mjs`.
+   - Update `delivery-wiki` spec, `SKILL.md` / onboarding docs, and offline tests in `tests/delivery-operations-briefs.test.mjs`, `tests/delivery-operations.test.mjs`, and `tests/wiki-bootstrap-installers.test.mjs`.
 
 ## Hard Invariants
 
@@ -52,7 +56,8 @@ Layer 1 (`external-openspec-store-wiki-and-supervisor-support-01m9ppadax6npdtkmk
 ## Non-Goals
 
 - Auto-cloning missing `references:` remotes over the network (`doctor` and `env-probe` remain strictly read-only on OpenSpec stores).
+- Modifying `scripts/worktree-lifecycle.mjs` or `native-delivery-portability` (owned by parallel brief `openspec-repo-validators-and-worktree-store-binding-readiness-01m9pt4ff17pcycb4vf605j9cy`).
 
 ## Done Looks Like
 
-- `wiki-delivery-sync` (`doctor`, `reconcile`, `env-probe`, `overlap-check`, `wave-plan`) and `worktree-lifecycle.mjs` seamlessly support `store: <id>` and `store: { id, checkout: dedicated }` repositories, catch `bothShapesPointer` and `inertPointerDeclarations` misconfigurations, verify `references:` availability, and pass all offline tests on Linux, macOS, and Windows.
+- `wiki-delivery-sync` (`doctor`, `reconcile`, `env-probe`, `overlap-check`, `wave-plan`) seamlessly supports `store: <id>` and `store: { id, checkout: dedicated }` repositories, catches `bothShapesPointer` and `inertPointerDeclarations` misconfigurations, verifies `references:` availability, and passes all offline tests on Linux, macOS, and Windows.
