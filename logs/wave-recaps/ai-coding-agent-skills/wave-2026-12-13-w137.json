@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w137",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w137-verification.json",
+    "sha256": "ffaedcf4c1c0168b81e6ab48d35d1f343b452b15302098dcbb321016d72ef0f1"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w137-friction.json",
+      "sha256": "2d0757e388d790f3ffbc43bae53dddd3109d7cffc21c5e854b028bae55e40a1d"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 137 shipped trim-root-agents-md-codex-budget-01m9rgfq6gkdh12dp98vxr8xdt (#947, PR #948 697d72b3, Archive PR #949 a072c63e) in ~27 minutes end-to-end (22:03Z–22:30Z). Critical path was Step B implementation + 201 scoped tests (~4m43s), PR #948 9-job Blacksmith matrix (~3m23s, first-try green), Step A planning (~2m36s), R1 candidate review (~1m44s), and bounded 1-turn Low-finding fix (~1m53s). All four cross-family claude-opus-5-5 reviews ran in 52s, 1m44s, 43s, and 28s with 0 retries.",
+    "preventable_roundtrips": "Zero CI failures and zero clarification roundtrips. Pre-launch inspection caught that checkByteCaps lives in scripts/check-candidate-contracts.mjs (tested in tests/check-candidate.test.mjs) rather than scripts/check-candidate.mjs/tests/delivery-preflight.test.mjs, preventing a scope-drift stop. Charter R1 Low #1 (fail-closed handling for non-regular/symlink root AGENTS.md) folded directly into Step B; Candidate R1 caught 4 Low wording precision items in trimmed AGENTS.md, all resolved in one 1m53s turn and approved with 0 findings on R2.",
+    "token_efficiency": "Reusing a single --keep-open Orca Codex Driver (gpt-6.3-astra medium) across Step A, Step B, the 4-item Low fix, and the 22s checkbox-only commit eliminated cold-start overhead. Passing --check-candidate JSON into run-readonly-review.mjs and pairing fast-wakeup orca terminal wait with schedule floors avoided polling loops. Fresh 0%-context successor rotation closed the retired predecessor Supervisor pane cleanly on startup.",
+    "unexpected_footguns": "(1) ai-coding-agent-skills was not yet registered in local Orca (repo add defaulted externalWorktreeVisibility to hide), requiring one-time orca repo add + orca repo set --external-worktree-visibility show before worker-start matched the ADR 005 linked worktree; (2) evidence-cli.mjs pr-watch rejected --repo (used gh pr checks --watch + pr-watch-snapshot.mjs cleanly); (3) opengrep-cli was absent on this Windows host (local script_sast_sinks + Aikido PR check code passed).",
+    "headroom_pressure": "Root AGENTS.md dropped from 34,036 B to 29,609 B (391 B below 30,000 B target, 1,111 B below 30,720 B warn, 3,159 B below Codex 32,768 B default limit). openspec/specs/delivery-preflight-automation/spec.md is 13,448 B (24,802 B below 38,250 B warn), scripts/check-candidate-contracts.mjs is 15,803 B (33,697 B below 49,500 B warn). check-candidate reported 0 headroomAlerts; pitfalls.md remains 7/15 active external rules (0 untracked, needs_pruning: false).",
+    "unnecessary_interruptions": "0 Governance Decision Cards emitted; full zero-touch Wave-Train ran from claim through PR #948, Archive PR #949, and issue #947 closure while preserving the operator's four untracked B2 security briefs in briefs/later/ untouched.",
+    "plan_overhaul_actions": "With trim-root-agents-md-codex-budget-01m9rgfq6gkdh12dp98vxr8xdt shipped, zero measured friction events, zero headroomAlerts, and briefs/next/ empty (the operator's four untracked B2 briefs in briefs/later/ are explicitly separate with no new authorization), apply the anti-self-perpetuation stop rule: leave briefs/next/ empty, do not mint synthetic briefs, and halt the Wave-Train cleanly after verifying hosted wiki-check CI."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "1d2e99880e92de7e8f5c2d725ce92feef5b968f5adc81c0a5af979daf78b610b",
+        "capability": "delivery-preflight-automation",
+        "head": "a072c63ee431d0e979a92454dbc63d62af0fb2f6",
+        "spec": "openspec/specs/delivery-preflight-automation/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "scripts/shard-weights.json"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w137-drift-findings.json",
+      "sha256": "b7cdc41ca7dbab3d31cafbcad85a9c1961629f9a5db38ed8a6e22ac48654c5e3"
+    }
+  }
+}
