@@ -1,17 +1,33 @@
 #!/usr/bin/env node
-import { safeVaultPath } from "./lib.mjs";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { inspectPlanning, validSpecKey } from "./wiki-briefs.mjs";
+import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { spawnSync } from "node:child_process";
+import {
+  checkAdapters, checkLogs, checkHot, checkOrphans, extractHeadings, matchesHeading, fail, warn,
+} from "./wiki-runtime.mjs";
+import { inspectRelationshipHealth, resolveStore, storeSettings } from "./scaffold-paths.mjs";
+import { boundRepositoryState, inspectVaultBaseline, readBindings } from "./scaffold.mjs";
+import { findLocalBinding, findLocalWorktreeBindings, localWikiBindings, projectFile } from "./wiki.mjs";
+import { lintNextBriefs } from "./wiki-overlap.mjs";
+import { checkOwnerEdits, claimProjection } from "./wiki-claims.mjs";
+import { isIntakeBriefSlug } from "./wiki-issue-intake.mjs";
 import {
   datePattern,
+  git,
+  issueBodyHashPattern,
   lanes,
   markdownOutsideCode,
   parseFrontmatter,
+  parseTrustedApprovers,
   projectPlaybook,
   projectNames,
+  projectRepository,
+  readText,
   resumeLine,
+  safeVaultPath,
   scannedFiles,
   slugPattern,
   todayUtc,
@@ -20,11 +36,13 @@ import {
   wikiSubcommands,
   yearMonthPattern,
 } from "./lib.mjs";
+export {
+  REQUIRED_ADAPTER_CAPABILITIES, checkAdapters, checkLogs, checkHot, checkOrphans, extractHeadings,
+  matchesHeading, fail, warn,
+} from "./wiki-runtime.mjs";
 
 export const MAX_MARKDOWN_BYTES = 1024 * 1024;
 export const DEFAULT_STALE_DAYS = 14;
-export const REQUIRED_ADAPTER_CAPABILITIES = ["Role", "Reactive timer", "Pane control"];
-
 const hygieneRules = [
   { rule: "home-path", re: /(?<![A-Za-z0-9._-])\/home\/[A-Za-z0-9._-]+/g },
   { rule: "mount-path", re: /(?<![A-Za-z0-9._-])\/mnt\/[a-z]\//g },
@@ -39,15 +57,6 @@ const genericWindowsHome = /(?:^|[\s"'\x60(=])(?:%USERPROFILE%|\$env:USERPROFILE
 
 const textExtensions = new Set([
   ".md", ".mjs", ".js", ".yml", ".yaml", ".json", ".txt", ".sh", ".gitignore",
-]);
-
-const topLevelEntrypoints = new Set([
-  "README.md",
-  "AGENTS.md",
-  "hot.md",
-  "index.md",
-  "log.md",
-  "GLOSSARY.md",
 ]);
 
 const checkHelp = `Usage:
@@ -140,13 +149,241 @@ export function checkVault(root, options = {}) {
   }
   for (const project of projects) {
     checkProject(project, markdown, today, staleDays, findings);
+    try {
+      const prefix = `projects/${project}/briefs/`;
+      const candidates = files.filter((file) => file.startsWith(prefix) && !indexedSymlinks.has(file))
+        .map((file) => [file, markdown.get(file)]);
+      for (const { file, detail } of checkOwnerEdits(root, project, candidates, options.claimFixture, options.owner)) {
+        findings.push(fail(file, 1, "claim-owner", detail));
+      }
+    } catch (error) {
+      findings.push(fail(`projects/${project}/PROJECT.md`, 1, "claim-owner", error.message));
+    }
   }
   checkAdapters(markdown, findings);
-  checkPitfalls(markdown, findings);
   checkLogs(markdown, findings);
   checkHot(markdown.get("hot.md"), findings);
   checkOrphans(markdown, incomingLinks, findings);
   return findings;
+}
+
+export function doctor(root, options = {}) {
+  const platform = options.platform ?? process.platform;
+  const checks = [];
+  const protection = claimProjection(root, null, [], options);
+  checks.push({
+    name: "claim-protection", status: protection.protection === "verified" ? "ok" : "warn",
+    message: protection.protection === "verified" ? `Verified claims ledger ${protection.head}` :
+      protection.result + " - " + protection.detail,
+  });
+  const baseline = inspectVaultBaseline(root);
+  const describe = (record) => record ? `${record.skill_version} ${record.baseline_revision}` : "unknown";
+  checks.push({
+    name: "baseline",
+    status: baseline.conflicts.length ? "fail" : baseline.status === "recorded" ? "ok" : "warn",
+    message: `Recorded ${describe(baseline.recorded)}; installed ${describe(baseline.installed)}. ${[...baseline.conflicts, baseline.guidance].join(" ")}`,
+  });
+
+  // 1. Node version
+  const nodeVersion = process.versions.node;
+  const major = Number(nodeVersion.split(".")[0]);
+  if (major >= 22) {
+    checks.push({ name: "node", status: "ok", message: `v${nodeVersion}` });
+  } else {
+    checks.push({ name: "node", status: "fail", message: `v${nodeVersion} (requires Node >= 22)` });
+  }
+
+  // 2. git core.hooksPath (and Windows core.longpaths)
+  const hooks = git(root, ["config", "--get", "core.hooksPath"], { allowFailure: true });
+  const hooksPath = hooks.stdout.trim();
+  if (hooks.status === 0 && hooksPath === ".githooks") {
+    checks.push({ name: "hooks", status: "ok", message: "core.hooksPath = .githooks" });
+  } else {
+    checks.push({
+      name: "hooks",
+      status: "warn",
+      message: `core.hooksPath is ${hooksPath || "unset"}. Inspect and confirm a local config change in the selected vault.`,
+    });
+  }
+  if (platform === "win32") {
+    const longpaths = git(root, ["config", "--get", "core.longpaths"], { allowFailure: true });
+    const lpValue = longpaths.stdout.trim().toLowerCase();
+    if (longpaths.status === 0 && lpValue === "true") {
+      checks.push({ name: "longpaths", status: "ok", message: "core.longpaths = true" });
+    } else {
+      checks.push({
+        name: "longpaths",
+        status: "warn",
+        message: `core.longpaths is ${lpValue || "unset"} on Windows; review your Git configuration`,
+      });
+    }
+  }
+
+  // 3. _meta/local.md repo & worktree git paths
+  const local = localWikiBindings(root);
+  addGitIdentityChecks(root, "vault", checks);
+  const repoProjects = projectNames(root).filter((name) => {
+    const file = projectFile(root, name, "PROJECT.md");
+    return existsSync(file) && projectRepository(parseFrontmatter(readText(file)).data, name);
+  });
+  if (!local) {
+    checks.push({ name: "local", status: "warn", message: "_meta/local.md not present (machine-local bindings optional)" });
+  } else {
+    const bindings = readBindings(local);
+    if (repoProjects.length === 0) {
+      checks.push({ name: "local", status: "ok", message: "_meta/local.md present (no repo-backed projects)" });
+    }
+    for (const project of repoProjects) {
+      const profile = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data;
+      const repo = projectRepository(profile, project);
+      const repoRoot = findLocalBinding(local, "Target Repository", project, repoProjects.length === 1 ? "$REPO_ROOT" : null, repo);
+      const state = repoRoot ? boundRepositoryState(repoRoot, repo, bindings.find((entry) => entry.project_key === project)?.repository_host ?? "github.com") :
+        "unconfigured in _meta/local.md";
+      if (state !== "verified") {
+        checks.push({
+          name: `local:${project}:repo`,
+          status: "fail",
+          message: `Target Repository cannot be verified (${state})`,
+        });
+      } else {
+        checks.push({ name: `local:${project}:repo`, status: "ok", message: "Target Repository is a valid git checkout" });
+        try {
+          const binding = bindings.find(entry => entry.project_key === project);
+          const store = resolveStore(root, profile, binding, options.listStores);
+          if (options.relationships !== false) {
+            const { lifecycle, findings } = inspectPlanning(store.openspecStoreRoot ?? binding.repository_root, profile, binding);
+            checks.push({ name: "local:" + project + ":lifecycle", lifecycle,
+              status: lifecycle.issues.length ? "warn" : "ok", message: lifecycle.issues.join(", ") || lifecycle.status });
+            for (const message of findings.slice(lifecycle.issues.length)) {
+              checks.push({ name: "local:" + project + ":planning", status: "warn", message });
+            }
+            for (const { code, message } of inspectRelationshipHealth(root, binding, store, options.listStores)) {
+              checks.push({ name: "local:" + project + ":" + code, status: "warn", message });
+            }
+          }
+          if (store.externalStore) checks.push({ name: `local:${project}:reciprocal`, status: "ok", message: "not-applicable (external-store)" });
+          else checks.push({ name: `local:${project}:reciprocal`, status: "warn", message: "Reciprocal private pointer requires separate verification before routing" });
+        } catch (error) {
+          checks.push({ name: `local:${project}:store`, status: "fail", message: error.message });
+        }
+        addGitIdentityChecks(repoRoot, project, checks);
+        const manifest = safeVaultPath(repoRoot, "package.json");
+        if (existsSync(manifest)) {
+          try {
+            const pkg = JSON.parse(readText(manifest));
+            const hasDependencies = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"].some((key) => Object.keys(pkg[key] ?? {}).length);
+            if (hasDependencies && !lstatSync(safeVaultPath(repoRoot, "node_modules"), { throwIfNoEntry: false })?.isDirectory()) {
+              checks.push({ name: `local:${project}:dependencies`, status: "warn", message: "Declared dependencies have no node_modules directory" });
+            }
+          } catch (error) {
+            checks.push({ name: `local:${project}:dependencies`, status: "warn", message: `Dependency readiness unavailable (${error.code ?? error.message})` });
+          }
+        }
+      }
+      const worktrees = findLocalWorktreeBindings(local, project, repoProjects.length === 1, repoProjects);
+      worktrees.forEach((binding, index) => {
+        const checkName = worktrees.length === 1 ? `local:${project}:worktree` : `local:${project}:worktree:${index + 1}`;
+        if (!existsSync(binding.path) || git(binding.path, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+          checks.push({
+            name: checkName,
+            status: "fail",
+            message: "Active Worktree path is missing or not a git worktree",
+          });
+        } else {
+          checks.push({ name: checkName, status: "ok", message: "Active Worktree is a valid git worktree" });
+        }
+      });
+    }
+  }
+
+  if (options.readinessLint) {
+    for (const project of projectNames(root)) {
+      try {
+        for (const message of lintNextBriefs(root, project, options)) checks.push({ name: `readiness:${project}`, status: "warn", message });
+      } catch (error) {
+        checks.push({ name: `readiness:${project}`, status: "warn", message: error.message });
+      }
+    }
+  }
+
+  if (!options.online) {
+    checks.push({ name: "gh", status: "skip", message: "Skipped offline. Use --online to check GitHub authentication." });
+  } else {
+    const result = spawnSync("gh", ["auth", "status"], { encoding: "utf8" });
+    if (!result.error && result.status === 0) {
+      checks.push({ name: "gh", status: "ok", message: "gh auth status ok" });
+    } else {
+      const reason = result.error?.message ||
+        (result.stderr || result.stdout || "").trim().split(/\r?\n/, 1)[0] || "gh auth status failed";
+      checks.push({ name: "gh", status: "warn", message: `gh unavailable or unauthenticated (${reason}). Run gh auth status for details.` });
+    }
+  }
+
+  // 5. Adapter file presence
+  const adaptersDir = safeVaultPath(root, "runbooks/adapters");
+  const adaptersReadme = safeVaultPath(root, "runbooks/adapters/README.md");
+  if (!existsSync(adaptersDir)) {
+    checks.push({ name: "adapters", status: "warn", message: "runbooks/adapters/ directory not present" });
+  } else if (!existsSync(adaptersReadme)) {
+    checks.push({ name: "adapters", status: "fail", message: "Missing runbooks/adapters/README.md" });
+  } else {
+    const adapterFiles = readdirSync(adaptersDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README.md")
+      .map((entry) => entry.name)
+      .sort();
+    const readmeText = readText(adaptersReadme);
+    const wikiLinked = [...readmeText.matchAll(/\[\[runbooks\/adapters\/([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)]
+      .map((m) => `${m[1].trim().replace(/\.md$/, "")}.md`);
+    const mdLinked = [...readmeText.matchAll(/\]\((?:\.\/)?(?:runbooks\/adapters\/)?([a-z0-9-]+)\.md(?:#[^)]*)?\)/g)]
+      .map((m) => `${m[1].trim()}.md`)
+      .filter((name) => name !== "README.md");
+    const linked = [...new Set([...wikiLinked, ...mdLinked])];
+    const missing = linked.filter((name) => !existsSync(path.join(adaptersDir, name)));
+    if (missing.length > 0) {
+      checks.push({ name: "adapters", status: "fail", message: `Missing adapter file(s) linked from README.md: ${missing.join(", ")}` });
+    } else if (adapterFiles.length === 0) {
+      checks.push({ name: "adapters", status: "warn", message: "No adapter files under runbooks/adapters/" });
+    } else {
+      checks.push({ name: "adapters", status: "ok", message: `${adapterFiles.length} adapter(s) present (${adapterFiles.join(", ")})` });
+    }
+  }
+
+  // 6. wiki-check
+  const findings = checkVault(root);
+  const failures = findings.filter((item) => item.severity === "fail");
+  const warnings = findings.filter((item) => item.severity === "warn");
+  if (failures.length > 0) {
+    checks.push({
+      name: "wiki-check",
+      status: "fail",
+      message: `${failures.length} failure(s), ${warnings.length} warning(s) (run: node scripts/wiki-check.mjs)`,
+    });
+  } else if (warnings.length > 0) {
+    checks.push({
+      name: "wiki-check",
+      status: "warn",
+      message: `0 failures, ${warnings.length} warning(s) (run: node scripts/wiki-check.mjs)`,
+    });
+  } else {
+    checks.push({ name: "wiki-check", status: "ok", message: "0 failures, 0 warnings" });
+  }
+
+  return {
+    ok: checks.every((check) => check.status !== "fail"),
+    checks, baseline,
+  };
+}
+
+function addGitIdentityChecks(root, label, checks) {
+  for (const [field, author] of [["name", process.env.GIT_AUTHOR_NAME], ["email", process.env.GIT_AUTHOR_EMAIL]]) {
+    const config = (key) => {
+      const result = git(root, ["config", "--get", key], { allowFailure: true });
+      return result.status === 0 ? result.stdout : undefined;
+    };
+    const value = author ?? config(`author.${field}`) ?? config(`user.${field}`) ??
+      (field === "email" ? process.env.EMAIL : undefined) ?? "";
+    if (!value.trim()) checks.push({ name: `git-identity:${label}:${field}`, status: "warn", message: `Git author ${field} is unset` });
+  }
 }
 
 function checkProject(project, markdown, today, staleDays, findings) {
@@ -173,6 +410,12 @@ function checkProject(project, markdown, today, staleDays, findings) {
   if (projectFile) {
     try {
       const { data, companions, missing } = projectPlaybook(projectFile);
+      storeSettings(data);
+      try {
+        parseTrustedApprovers(data);
+      } catch (error) {
+        findings.push(fail(`${base}/PROJECT.md`, 1, "trusted-approvers", error.message));
+      }
       if (data.type === "project" && data.repo_visibility != null && !["public", "private", "local"].includes(data.repo_visibility)) {
         findings.push(fail(`${base}/PROJECT.md`, 1, "project-schema", "repo_visibility must be public, private, or local"));
       }
@@ -189,10 +432,6 @@ function checkProject(project, markdown, today, staleDays, findings) {
 function checkBriefs(project, markdown, today, staleDays, findings) {
   const prefix = `projects/${project}/briefs/`;
   const seen = new Map();
-  const activeIds = new Set();
-  const shippedIds = new Set();
-  const parsedBriefs = [];
-
   for (const [file, text] of markdown) {
     if (!file.startsWith(prefix)) continue;
     let data;
@@ -204,13 +443,8 @@ function checkBriefs(project, markdown, today, staleDays, findings) {
     }
     const rel = file.slice(prefix.length);
     const parts = rel.split("/");
-    parsedBriefs.push({ file, parts, data });
+    validateBrief(file, project, parts, data, today, staleDays, findings);
     if (data.change_id) {
-      if (parts.length === 3 && parts[0] === "shipped") {
-        shippedIds.add(String(data.change_id).trim());
-      } else if (parts.length === 2 && lanes.includes(parts[0])) {
-        activeIds.add(String(data.change_id).trim());
-      }
       if (seen.has(data.change_id)) {
         findings.push(fail(file, 1, "duplicate-brief", `Duplicate change_id ${data.change_id} (also at ${seen.get(data.change_id)})`));
       } else {
@@ -218,26 +452,22 @@ function checkBriefs(project, markdown, today, staleDays, findings) {
       }
     }
   }
-
-  for (const { file, parts, data } of parsedBriefs) {
-    validateBrief(file, project, parts, data, today, staleDays, findings, { activeIds, shippedIds });
-  }
 }
 
-function validateBrief(file, project, parts, data, today, staleDays, findings, { activeIds = new Set(), shippedIds = new Set() } = {}) {
+function validateBrief(file, project, parts, data, today, staleDays, findings) {
+  const hasPin = Object.hasOwn(data, "source_issue_sha256");
+  if (!hasPin && parts.length === 2 && lanes.includes(parts[0]) && isIntakeBriefSlug(data.slug)) {
+    findings.push(fail(file, 1, "source-issue-sha256", "Intake briefs require source_issue_sha256"));
+  } else if (hasPin && !issueBodyHashPattern.test(data.source_issue_sha256)) {
+    findings.push(fail(file, 1, "source-issue-sha256", "source_issue_sha256 must be 64 lowercase hexadecimal characters"));
+  }
   const slug = data.slug;
   const changeId = data.change_id;
-  if (typeof data.title === "string" && /^\s*Change Brief\s+[—-]\s+Change Brief\s+[—-]/i.test(data.title)) {
-    findings.push(fail(file, 1, "duplicate-title-prefix", `Duplicate "Change Brief —" title prefix in "${data.title}"`));
-  }
-  if (data.priority !== undefined && data.priority !== null && String(data.priority).trim() !== "") {
-    const rawPrio = String(data.priority).trim();
-    if (!/^\d+$/.test(rawPrio) || !Number.isSafeInteger(Number(rawPrio))) {
-      findings.push(fail(file, 1, "invalid-priority", `Malformed priority "${rawPrio}"; expected a non-negative integer`));
-    }
-  }
   if (data.project !== project) {
     findings.push(fail(file, 1, "project-mismatch", `Brief project ${data.project ?? "missing"} must match ${project}`));
+  }
+  if (data.scope_specs !== undefined && String(data.scope_specs).split(",").some(key => !validSpecKey(key.trim()))) {
+    findings.push(fail(file, 1, "scope-specs", "Invalid scope_specs capability key"));
   }
   if (typeof slug !== "string" || !slugPattern.test(slug)) {
     findings.push(fail(file, 1, "slug", "Brief slug must be lowercase kebab-case"));
@@ -280,19 +510,6 @@ function validateBrief(file, project, parts, data, today, staleDays, findings, {
     if (data.status === "shipped" || data.status === "archived") {
       findings.push(fail(file, 1, "shipped-status", "Shipped briefs belong under briefs/shipped/YYYY-MM/"));
     }
-    if ((dirLane === "now" || dirLane === "next") && data.depends_on && !/^none$/i.test(String(data.depends_on).trim())) {
-      const deps = String(data.depends_on)
-        .split(/[\s,]+/)
-        .map((item) => item.trim())
-        .filter(Boolean);
-      for (const dep of deps) {
-        if (shippedIds.has(dep)) {
-          findings.push(warn(file, 1, "shipped-depends-on", `depends_on ${dep} has already shipped; prune it to depends_on: none`));
-        } else if (!activeIds.has(dep)) {
-          findings.push(fail(file, 1, "broken-depends-on", `depends_on references unknown or deleted brief "${dep}"`));
-        }
-      }
-    }
     if (dirLane === "now" && data.updated && datePattern.test(String(data.updated)) && datePattern.test(today)) {
       const ageDays = Math.floor((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${data.updated}T00:00:00Z`)) / 86400000);
       if (ageDays > staleDays) {
@@ -311,183 +528,7 @@ function validateBrief(file, project, parts, data, today, staleDays, findings, {
   findings.push(fail(file, 1, "brief-location", "Brief must live in briefs/{now,next,later,parked}/<change_id>.md or briefs/shipped/YYYY-MM/<change_id>.md"));
 }
 
-const MAX_PITFALLS_BUDGET = 15;
-
-export function inspectPitfallsMarkdown(markdown) {
-  const text = markdown.get("runbooks/pitfalls.md");
-  if (!text) {
-    return { present: false, activeCount: 0, targetMax: MAX_PITFALLS_BUDGET, untrackedLines: [], shippedFixMatches: [] };
-  }
-  const shippedIds = new Set();
-  for (const [file, content] of markdown) {
-    const m = file.match(/^projects\/[^/]+\/briefs\/shipped\/\d{4}-\d{2}\/([^/]+)\.md$/);
-    if (!m) continue;
-    shippedIds.add(m[1]);
-    try {
-      const id = parseFrontmatter(content).data.change_id;
-      if (id) shippedIds.add(String(id).trim());
-    } catch {
-      // Malformed frontmatter is reported separately.
-    }
-  }
-  let activeCount = 0;
-  const untrackedLines = [];
-  const shippedFixMatches = [];
-  const lines = text.split(/\r?\n/);
-  for (let i = 0; i < lines.length; i += 1) {
-    const match = lines[i].match(/^\d+\.\s+(.+)$/);
-    if (!match) continue;
-    activeCount += 1;
-    const rule = match[1];
-    const fixMatches = [...rule.matchAll(/\[fix:\s*\[\[([^\]|]+)(?:\|[^\]]+)?\]\]\]/g)];
-    const hasExternal = /\[external\]/.test(rule);
-    if (!hasExternal && fixMatches.length === 0) {
-      untrackedLines.push(i + 1);
-    }
-    for (const fm of fixMatches) {
-      const id = fm[1].trim();
-      if (shippedIds.has(id)) shippedFixMatches.push({ line: i + 1, id });
-    }
-  }
-  return { present: true, activeCount, targetMax: MAX_PITFALLS_BUDGET, untrackedLines, shippedFixMatches };
-}
-
-function checkPitfalls(markdown, findings) {
-  const audit = inspectPitfallsMarkdown(markdown);
-  if (!audit.present) return;
-  if (audit.activeCount > audit.targetMax) {
-    findings.push(
-      warn(
-        "runbooks/pitfalls.md",
-        1,
-        "pitfalls-budget",
-        `runbooks/pitfalls.md has ${audit.activeCount} active rules (target <= ${audit.targetMax}); convert fixable pitfalls into briefs and prune`,
-      ),
-    );
-  }
-  for (const line of audit.untrackedLines) {
-    findings.push(
-      warn(
-        "runbooks/pitfalls.md",
-        line,
-        "pitfalls-untracked",
-        "Pitfall rule must be tagged [external] or [fix: [[<change_id>]]]",
-      ),
-    );
-  }
-  for (const item of audit.shippedFixMatches) {
-    findings.push(
-      warn(
-        "runbooks/pitfalls.md",
-        item.line,
-        "pitfalls-shipped-fix",
-        `Linked fix brief ${item.id} has shipped; prune this workaround`,
-      ),
-    );
-  }
-}
-
-function checkAdapters(markdown, findings) {
-  const indexText = markdown.get("runbooks/adapters/README.md");
-  for (const [file, text] of markdown) {
-    if (!file.startsWith("runbooks/adapters/") || file === "runbooks/adapters/README.md") continue;
-    let data;
-    try {
-      data = parseFrontmatter(text).data;
-    } catch (error) {
-      findings.push(fail(file, 1, "frontmatter", error.message));
-      continue;
-    }
-    if (data.type !== "runbook" || !data.title) {
-      findings.push(fail(file, 1, "adapter-frontmatter", "Adapter file requires type: runbook and title frontmatter"));
-    }
-    const missing = REQUIRED_ADAPTER_CAPABILITIES.filter((cap) => {
-      const rowRe = new RegExp(`^\\|\\s*${escapeRegex(cap)}\\s*\\|.+\\|`, "im");
-      return !rowRe.test(text);
-    });
-    if (missing.length > 0) {
-      findings.push(
-        fail(
-          file,
-          1,
-          "adapter-capabilities",
-          `Adapter is missing required capability row(s): ${missing.join(", ")}`,
-        ),
-      );
-    }
-    if (indexText) {
-      const stem = file.replace(/\.md$/, "");
-      const base = path.basename(file, ".md");
-      const mdLinkRe = new RegExp(`\\]\\((?:\\./)?(?:runbooks/adapters/)?${escapeRegex(base)}\\.md(?:#[^)]*)?\\)`);
-      if (
-        !indexText.includes(`[[${stem}]]`) &&
-        !indexText.includes(`[[${stem}|`) &&
-        !indexText.includes(`[[${base}]]`) &&
-        !mdLinkRe.test(indexText)
-      ) {
-        findings.push(
-          fail(
-            file,
-            1,
-            "adapter-index",
-            `Adapter ${file} is not indexed in runbooks/adapters/README.md`,
-          ),
-        );
-      }
-    }
-  }
-}
-
-function checkLogs(markdown, findings) {
-  for (const [file, text] of markdown) {
-    if (!file.startsWith("logs/")) continue;
-    const parts = file.slice("logs/".length).split("/");
-    if (parts.length !== 2 || !yearMonthPattern.test(parts[0]) || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(parts[1])) {
-      findings.push(fail(file, 1, "log-location", "Log entries must live in logs/YYYY-MM/YYYY-MM-DD-<slug>.md"));
-      continue;
-    }
-    let data;
-    try {
-      data = parseFrontmatter(text).data;
-    } catch (error) {
-      findings.push(fail(file, 1, "frontmatter", error.message));
-      continue;
-    }
-    if (data.type !== "log-entry" || !datePattern.test(String(data.date ?? "")) || !data.project || !data.summary) {
-      findings.push(fail(file, 1, "log-frontmatter", "Log entries need type: log-entry, date, project, and summary"));
-    } else if (String(data.date).slice(0, 7) !== parts[0]) {
-      findings.push(fail(file, 1, "log-month-mismatch", `Log date ${data.date} does not match directory ${parts[0]}`));
-    }
-  }
-}
-
-function checkHot(text, findings) {
-  if (!text) {
-    findings.push(fail("hot.md", 1, "missing-hot", "Missing hot.md"));
-    return;
-  }
-  const words = text.split(/\s+/).filter(Boolean).length;
-  if (words > 500) findings.push(fail("hot.md", 1, "hot-budget", `hot.md has ${words} words; limit is 500`));
-}
-
-function checkOrphans(markdown, incomingLinks, findings) {
-  for (const file of markdown.keys()) {
-    if (isEntrypoint(file)) continue;
-    if ((incomingLinks.get(file)?.size ?? 0) === 0) {
-      findings.push(warn(file, 1, "orphan-page", "Orphan page has no incoming wikilinks"));
-    }
-  }
-}
-
-function isEntrypoint(file) {
-  if (topLevelEntrypoints.has(file)) return true;
-  if (file.startsWith("logs/")) return true;
-  if (/^projects\/[^/]+\/(?:PROJECT|TRAIN)\.md$/.test(file)) return true;
-  if (/^projects\/[^/]+\/briefs\//.test(file)) return true;
-  return false;
-}
-
-function scanHygiene(file, text, findings) {
+export function scanHygiene(file, text, findings) {
   const lines = text.split("\n");
   lines.forEach((line, index) => {
     for (const { rule, re } of hygieneRules) {
@@ -700,80 +741,9 @@ function recordIncoming(incomingLinks, targetFile, sourceFile) {
   sources.add(sourceFile);
 }
 
-function extractHeadings(text) {
-  const headings = new Set();
-  const lines = text.replace(/\r\n/g, "\n").split("\n");
-  let fenced = false;
-  for (const line of lines) {
-    if (/^(```|~~~)/.test(line.trim())) {
-      fenced = !fenced;
-      continue;
-    }
-    if (fenced) continue;
-    const match = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
-    if (!match) continue;
-    const raw = match[1].trim();
-    const plain = stripInlineMarkdown(raw);
-    headings.add(raw.toLowerCase());
-    headings.add(plain.toLowerCase());
-    headings.add(slugifyHeading(plain));
-    headings.add(githubSlugifyHeading(plain));
-  }
-  return headings;
-}
-
-function matchesHeading(headings, anchor) {
-  const clean = stripInlineMarkdown(anchor.trim());
-  return (
-    headings.has(anchor.trim().toLowerCase()) ||
-    headings.has(clean.toLowerCase()) ||
-    headings.has(slugifyHeading(clean)) ||
-    headings.has(githubSlugifyHeading(clean))
-  );
-}
-
-function stripInlineMarkdown(text) {
-  return text
-    .replace(/`([^`]*)`/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/__([^_]+)__/g, "$1")
-    .replace(/\*([^*]+)\*/g, "$1")
-    .replace(/_([^_]+)_/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .trim();
-}
-
-function slugifyHeading(text) {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .trim()
-    .replace(/\s+/g, "-");
-}
-
-function githubSlugifyHeading(text) {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^\p{L}\p{N}_ -]/gu, "")
-    .replace(/ /g, "-");
-}
-
-function escapeRegex(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 function isText(file) {
   if (file === ".gitignore") return true;
   return textExtensions.has(path.extname(file));
-}
-
-function fail(file, line, rule, message) {
-  return { severity: "fail", file, line, rule, message };
-}
-
-function warn(file, line, rule, message) {
-  return { severity: "warn", file, line, rule, message };
 }
 
 function main() {

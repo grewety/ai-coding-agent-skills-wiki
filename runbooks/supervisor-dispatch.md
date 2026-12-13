@@ -23,6 +23,17 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 
 ## 2. Driver Launch Hygiene
 
+### Upgrade the managed wiki runtime
+
+This vault records its managed `@grewety/delivery-wiki` baseline in `_meta/baseline/` and runtime hashes in `scripts/runtime-manifest.json`. After a `wiki-delivery-sync` release, use the updated CLI from a clean, backed-up checkout. Preview the replacement, review all paths for local customizations, then confirm that exact preview ID.
+
+```sh
+delivery-wiki upgrade --replace-runtime --root <vault> --dry-run
+delivery-wiki upgrade --replace-runtime --root <vault> --confirm --preview-id <id>
+```
+
+For a skill installation, substitute `node <wiki-skill>/scripts/wiki.mjs` for `delivery-wiki` in both commands. From the vault root, run `node scripts/wiki.mjs doctor`, `node scripts/wiki-check.mjs --strict` and `node --test scripts/wiki.test.mjs` before committing. Keep policy and tests outside managed files. Send runtime fixes upstream.
+
 ### Resolve the OpenSpec 2.4 planning root before launch
 
 - **In-repo.** Verify reciprocal gitignored `_meta/local.md` bindings between wiki and product. Read specs and active changes from `<product-repo>/openspec/`.

@@ -1,113 +1,29 @@
+import { installRuntime } from "./wiki-runtime.mjs";
 import { createHash } from "node:crypto";
-import { closeSync, fstatSync, linkSync, lstatSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, realpathSync, rmdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { closeSync, fstatSync, linkSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, realpathSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertUnlinkedPath, localGitEnv, parseFrontmatter, projectRepository, resumeLine, sameNativePath, slugPattern } from "./lib.mjs";
+import { parseFrontmatter, projectRepository, resumeLine, sameNativePath } from "./lib.mjs";
+import { starterDocuments, text } from "./wiki-help.mjs";
 import { checkVault } from "./wiki-check.mjs";
+import { boundRepository, git, mergeStoreOptions, resolveStore, nodeInfo, privateSafe, readBindings, safeTarget, sameNode, verifiedProjectBinding, verifyRoot } from "./scaffold-paths.mjs";
+
+import {
+  canonicalBaseline, ownershipPath, parseBaselineGeneration, parseRuntimeOwnership, runtimeNames, scriptNames,
+} from "./scaffold-paths.mjs";
+
+export { parseBaselineGeneration, parseRuntimeOwnership, canonicalBaseline, boundRepositoryState, portableAbsolute, privateSafe, readBindings, validateProject, verifyBoundRepository } from "./scaffold-paths.mjs";
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 const packageRoot = path.dirname(moduleDir);
-const scriptsV16 = ["lib.mjs", "wiki.mjs", "wiki-check.mjs", "wiki-overlap.mjs", "wiki-wave.mjs", "wiki-wave-recap.mjs", "scaffold.mjs"];
-const scriptNames = [...scriptsV16, "bootstrap.mjs"];
-const bootstrapPath = "scripts/bootstrap.mjs";
-const runtimeV16 = [...scriptsV16.map((name) => `scripts/${name}`), "assets/pre-commit", ".githooks/pre-commit"];
-const runtimeNames = [...runtimeV16, bootstrapPath];
-const runtimePreRecap = runtimeV16.filter((name) => name !== "scripts/wiki-wave-recap.mjs");
-const runtimePreWave = runtimePreRecap.filter((name) => name !== "scripts/wiki-wave.mjs");
-const ownershipPath = "scripts/runtime-manifest.json";
 const baselineDir = "_meta/baseline";
 // The runtime also runs from starter ZIPs and vaults that do not contain SKILL.md.
-const skillVersion = "1.8.1";
+const skillVersion = "1.21.0";
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const hexHash = /^[a-f0-9]{64}$/;
-const portablePath = (name) => typeof name === "string" &&
-  Buffer.from(name).toString("utf8") === name &&
-  name.split("/").every((part) => part && part !== "." && part !== ".." && !/[\\:\x00-\x1f\x7f]/.test(part));
-
-export function canonicalBaseline(entries) {
-  const seen = new Set();
-  for (const { path: name, sha256 } of entries) {
-    if (!portablePath(name) || typeof sha256 !== "string" || !hexHash.test(sha256) || seen.has(name)) {
-      throw new Error("Invalid or duplicate baseline entry");
-    }
-    seen.add(name);
-  }
-  // UTF-8 byte order preserves Unicode code point order for well-formed strings.
-  const manifest = entries.map(({ path, sha256 }) => ({ path, sha256 }))
-    .sort((a, b) => Buffer.compare(Buffer.from(a.path), Buffer.from(b.path)));
-  const baseline_revision = hash(manifest.map(({ path, sha256 }) => `${path}\0${sha256}\n`).join(""));
-  return { manifest, baseline_revision };
-}
-
-function nodeInfo(file) {
-  try { return lstatSync(file, { bigint: true }); } catch (error) { if (error.code === "ENOENT") return null; throw error; }
-}
-
-function safeTarget(root, name) {
-  const parts = name.split("/");
-  if (!name || path.isAbsolute(name) || parts.some((part) => !part || part === "." || part === ".." || part.includes("\\"))) throw new Error("Unsafe vault path");
-  let current = root;
-  for (const [index, part] of parts.entries()) {
-    current = path.join(current, part);
-    const info = nodeInfo(current);
-    if (info?.isSymbolicLink() || (info && index < parts.length - 1 && !info.isDirectory())) throw new Error(`Unsafe path: ${name}`);
-  }
-  return current;
-}
-
-function git(root, args, encoding = "utf8") {
-  const result = spawnSync("git", ["-C", root, ...args], { encoding, env: localGitEnv(), stdio: ["ignore", "pipe", "pipe"] });
-  if (result.error) throw result.error;
-  return result;
-}
-
-function verifyRoot(root) {
-  assertUnlinkedPath(root);
-  if (!nodeInfo(root)?.isDirectory()) throw new Error("Select a canonical vault directory");
-  const canonical = realpathSync.native(root);
-  if (process.platform !== "win32" && !sameNativePath(canonical, root)) throw new Error("Select a canonical vault directory");
-  const result = git(root, ["rev-parse", "--show-toplevel"]);
-  if (result.status !== 0) throw new Error("Vault must be a Git root");
-  const top = result.stdout.trim();
-  assertUnlinkedPath(top);
-  if (!sameNativePath(realpathSync.native(top), canonical)) throw new Error("Vault must be a Git root");
-  return canonical;
-}
-
-export function privateSafe(root, name = "_meta/local.md") {
-  safeTarget(root, name);
-  const tracked = git(root, ["ls-files", "--stage", "--", name]);
-  const ignored = git(root, ["check-ignore", "--quiet", "--", name]);
-  if (tracked.status !== 0 || tracked.stdout || ignored.status !== 0) throw new Error("Private note must be ignored and untracked");
-}
-
-function text(value) { return Buffer.from(value.endsWith("\n") ? value : `${value}\n`); }
-
 export function starterFiles() {
   const files = {
-    ".gitignore": text("/_meta/local.md\n/_meta/.local-tmp-*\n/.obsidian/\n/.wiki.lock\n/.wiki-scaffold.lock"),
-    "README.md": text("# Delivery wiki\n\nCoordinate work across projects without duplicating OpenSpec tasks. Start with [the guide](docs/getting-started.md), then browse [the index](index.md). Private bindings stay local.\n\n```mermaid\nflowchart LR\n  R[Product repository] --> W[Delivery wiki] --> P[Private bindings]\n```\n\n```mermaid\nflowchart LR\n  I[Intent] --> B[Brief] --> S[OpenSpec plan] --> D[Delivery]\n```\n\n## Stage 1: One repository\n\n> Inspect this repository and propose OpenSpec setup. Preview changes and obtain confirmation before writing.\n\n## Stage 2: Delivery wiki\n\n> Inspect the selected vault and repository. Preview each root separately and ask for confirmation before writing. Preserve private bindings.\n\n## Stage 3: Optional review\n\n> Inspect reviewer options and propose qualification. Do not run external review or change profiles without separate authority."),
-    "index.md": text("# Vault index\n\n[Active work](hot.md) · [Activity](log.md) · [Wiki project](projects/wiki/PROJECT.md) · [Decisions](decisions/index.md) · [Runbooks](runbooks/index.md) · [Glossary](GLOSSARY.md) · [Voice](_meta/voice.md)"),
-    "hot.md": text("# Active delivery\n\n[Vault home](index.md)\n\n```dataview\nTABLE stage, status FROM \"projects\" WHERE type = \"brief\" AND endswith(file.folder, \"/briefs/now\")\n```"),
-    "log.md": text("# Activity\n\n[Vault home](index.md)\n\n```dataview\nLIST FROM \"logs\" SORT file.name DESC\n```"),
-    "GLOSSARY.md": text("# Glossary\n\n[Vault home](index.md)\n\nA brief records intent; native OpenSpec tasks track implementation."),
-    "AGENTS.md": text("# Vault instructions\n\nRead [the index](index.md). Keep machine-local paths private. Obtain authority separately for each root and action. OpenSpec tasks are the sole mutable task authority."),
-    "_meta/voice.md": text("# Voice\n\n[Vault home](../index.md)\n\nState observations and decisions plainly."),
-    "decisions/index.md": text("# Decisions\n\n[Vault home](../index.md)"),
-    "runbooks/index.md": text("# Runbooks\n\n[Vault home](../index.md) · [Adapters](adapters/README.md)"),
-    "runbooks/adapters/README.md": text("# Optional adapters\n\n[Runbooks](../index.md)"),
-    "projects/wiki/PROJECT.md": text("---\ntype: project\n---\n# Wiki project\n\n[Train](TRAIN.md) · [Vault home](../../index.md)"),
-    "projects/wiki/TRAIN.md": text([
-      "# Wiki release train",
-      "[Project](PROJECT.md)",
-      resumeLine("wiki"),
-      "For a bounded train, explicitly request `/release-train-supervisor wave-train <project>` or `$release-train-supervisor wave-train <project>` for an eligible non-wiki project.",
-      "```dataview\nLIST FROM \"projects/wiki/briefs/now\"\n```",
-      "```dataview\nLIST FROM \"projects/wiki/briefs/shipped\"\n```",
-    ].join("\n\n")),
-    "docs/getting-started.md": text("# Getting started\n\nThis vault coordinates projects; each repository keeps its own OpenSpec records. Machine-local bindings stay private. Start with the level of automation you need.\n\n```mermaid\nflowchart LR\n  R[Product repository] --> W[Delivery wiki]\n  W --> P[Private local bindings]\n```\n\n```mermaid\nflowchart LR\n  I[Intent] --> B[Brief] --> S[OpenSpec plan] --> D[Delivery]\n```\n\n## Stage 1: One repository\n\nAsk your agent: Inspect this repository and propose an OpenSpec setup. Preview changes and obtain confirmation before writing.\n\n## Stage 2: Delivery wiki\n\nAsk your agent: Inspect the selected vault and repository, preview each root separately, and ask for confirmation before registering the project. Preserve private bindings.\n\n## Stage 3: Optional review\n\nAsk your agent: Inspect available reviewer options and propose qualification. Do not run external review or change profiles without separate authority.\n\n[Vault index](../index.md)"),
+    ...starterDocuments(),
     ".githooks/pre-commit": readFileSync(path.join(packageRoot, "assets/pre-commit")),
   };
   for (const name of scriptNames) files[`scripts/${name}`] = readFileSync(path.join(moduleDir, name));
@@ -165,13 +81,6 @@ function verifyTrackedGenerations(root, files) {
   return tracked;
 }
 
-function historicalStarterPath(name) {
-  return name !== ownershipPath && !/(?:^|\/)local\.md$/.test(name) &&
-    (!name.startsWith("_meta/") || name === "_meta/voice.md") &&
-    (!name.startsWith("projects/") || name.startsWith("projects/wiki/")) &&
-    name.split("/").every((part) => !part.startsWith(".") || [".gitignore", ".githooks", ".gitkeep"].includes(part));
-}
-
 function baselineHistory(root) {
   const directory = safeTarget(root, baselineDir);
   const info = nodeInfo(directory);
@@ -194,30 +103,7 @@ function baselineHistory(root) {
         throw new BaselineConflict(`Tracked baseline generation differs from Git: ${name}`);
       }
     }
-    const record = JSON.parse(bytes.toString("utf8"));
-    const { manifest, baseline_revision } = canonicalBaseline(record.manifest);
-    const validDate = (value) => typeof value === "string" &&
-      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) && new Date(value).toISOString() === value;
-    const event = index === 1 ? ["init", "established"] : ["upgrade"];
-    if (record.schemaVersion !== 1 || typeof record.skill_version !== "string" ||
-        !/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(record.skill_version) ||
-        !event.includes(record.event) || !validDate(record.recorded_at) ||
-        record.previous_sha256 !== (sources[`${baselineDir}/${index - 1}.json`] ?? null) ||
-        baseline_revision !== record.baseline_revision ||
-        manifest.length === 0 || manifest.some(({ path }) => !historicalStarterPath(path)) ||
-        !Array.isArray(record.customizations) || record.customizations.some((entry, i, entries) =>
-          !manifest.some(({ path }) => path === entry.path) ||
-          (record.skill_version === "1.6.0" ? runtimeV16 : runtimeNames).includes(entry.path) ||
-          !["missing", "differs"].includes(entry.status) || entries.findIndex(({ path }) => path === entry.path) !== i ||
-          (entry.sha256 !== undefined && (entry.status !== "differs" ||
-            typeof entry.sha256 !== "string" || !hexHash.test(entry.sha256))))) {
-      throw new Error("Invalid baseline evidence");
-    }
-    const canonical = { schemaVersion: 1, skill_version: record.skill_version, manifest, baseline_revision,
-      event: record.event, recorded_at: record.recorded_at, previous_sha256: record.previous_sha256,
-      customizations: record.customizations.map(({ path, status, sha256 }) =>
-        ({ path, status, ...(sha256 !== undefined ? { sha256 } : {}) })) };
-    if (!bytes.equals(text(JSON.stringify(canonical, null, 2)))) throw new Error("Noncanonical baseline evidence");
+    const canonical = parseBaselineGeneration(bytes, index, sources[`${baselineDir}/${index - 1}.json`] ?? null);
     sources[name] = hash(bytes);
     recorded = canonical;
   }
@@ -270,10 +156,6 @@ function inspect(root, files) {
     const current = info ? readFileSync(target) : null;
     return current?.equals(bytes) ? [] : [{ path: name, action: info ? "replace" : "create", ...(current ? { beforeSha256: hash(current) } : {}) }];
   });
-}
-
-function sameNode(left, right) {
-  return Boolean(left && right && left.dev === right.dev && left.ino === right.ino);
 }
 
 function assertDirectory(directory, expected) {
@@ -335,7 +217,7 @@ function createFile(root, rootIdentity, name, bytes, beforeWrite) {
     parent = directory;
   }
   const target = safeTarget(root, name);
-  const mode = name.startsWith("_meta/") || name === "local.md" ? 0o600 : name === ".githooks/pre-commit" ? 0o755 : 0o644;
+  const mode = name.startsWith("_meta/") || name === "local.md" ? 0o600 : name.startsWith(".githooks/pre-commit") ? 0o755 : 0o644;
   let fd;
   try {
     fd = openSync(target, "wx", mode);
@@ -433,7 +315,7 @@ function baselineWrite(installed, history, event, customizations) {
   };
 }
 
-function execute(root, files, options, hooks) {
+function execute(root, files, options, hooks, managed = false) {
   root = verifyRoot(root);
   const fileChanges = options.expectedChanges ?? inspect(root, files);
   const changes = options.baselineWrite ? [...fileChanges, { path: options.baselineWrite.path, action: "create" }] : fileChanges;
@@ -453,7 +335,23 @@ function execute(root, files, options, hooks) {
     // Resolve every replacement prerequisite before creating any files. In
     // particular, a new runtime script must never outlive a refused manifest replacement.
     const replacement = changes.find((item) => item.action === "replace");
-    if (replacement) {
+    if (managed) {
+      const hold = (sources) => {
+        lock.assertHeld();
+        assertDirectory(root, rootIdentity);
+        verifySources(root, sources);
+      };
+      installRuntime(fileChanges, files, {
+        hash, target: (name) => safeTarget(root, name),
+        begin: () => { started = true; }, hold,
+        verify: () => { hold(expectedSources); options.verifyPreview(); },
+        stage(temporary, bytes, item) {
+          if (item.action === "replace") hooks.beforeReplacement?.(item.path);
+          else hooks.beforeCreate?.(item.path);
+          createFile(root, rootIdentity, temporary, bytes, () => lock.assertHeld());
+        },
+      });
+    } else if (replacement) {
       hooks.beforeReplacement?.(replacement.path);
       if (options.proposeBinding && replacement.path === "_meta/local.md") {
         hooks.beforeCreate?.("private-binding");
@@ -466,7 +364,7 @@ function execute(root, files, options, hooks) {
       }
       throw new Error(`Atomic conditional replacement unavailable: ${replacement.path}`);
     }
-    for (const item of fileChanges) {
+    for (const item of managed ? [] : fileChanges) {
       hooks.beforeCreate?.(item.path);
       lock.assertHeld();
       if (!started) options.verifyPreview?.();
@@ -535,7 +433,10 @@ function previewInit(root, { skipHooks = false, initialProject } = {}) {
   const update = history.recorded ? null : baselineWrite(installed, {}, "init",
     hash(files[".gitignore"]) === installed.manifest.find(({ path }) => path === ".gitignore").sha256 ?
       [] : [{ path: ".gitignore", status: "differs", sha256: hash(files[".gitignore"]) }]);
-  if (update) requireTrackableBaseline(root, update.path);
+  if (update) {
+      requireTrackableBaseline(root, update.path);
+      if (text(JSON.stringify(update.record, null, 2)).length > 16384) throw new Error("Baseline exceeds size limit");
+    }
   const expectedSources = { ".gitignore": ignoreSha256, [ownershipPath]: ownership, ...history.sources };
   const previewId = hash(JSON.stringify({
     operation: "init", root, installed, expectedSources, changes: expectedChanges,
@@ -587,26 +488,7 @@ function runtimeOwnership(root, recorded) {
   const stat = nodeInfo(manifestFile);
   if (!stat?.isFile() || stat.size > 16384n) throw new Error("Missing or invalid runtime ownership manifest");
   const manifestBytes = readFileSync(manifestFile);
-  const previous = JSON.parse(manifestBytes);
-  if (!previous || typeof previous !== "object" || Array.isArray(previous) ||
-      Object.values(previous).some((value) => typeof value !== "string" || !hexHash.test(value)) ||
-      manifestBytes.toString("utf8").replace(/[ \r\n\t]/g, "") !== JSON.stringify(previous)) {
-    throw new Error("Ambiguous runtime ownership");
-  }
-  const owned = Object.keys(previous ?? {}).sort();
-  const owns = (inventory) => {
-    const sorted = [...inventory].sort();
-    return owned.length === sorted.length && owned.every((name, index) => name === sorted[index]);
-  };
-  const inventories = [runtimePreWave, runtimePreRecap, runtimeV16, runtimeNames];
-  // A reconciled vault can retain its baseline-verified bootstrap while restoring
-  // a pre-wave or pre-recap runtime. Historical manifests never claim it.
-  if (recorded?.manifest.some(({ path, sha256 }) => path === bootstrapPath && sha256 === previous[bootstrapPath])) {
-    inventories.push([...runtimePreWave, bootstrapPath], [...runtimePreRecap, bootstrapPath]);
-  }
-  if (!inventories.some(owns)) {
-    throw new Error("Ambiguous runtime ownership");
-  }
+  const { previous, owned } = parseRuntimeOwnership(manifestBytes, recorded);
   for (const name of runtimeNames.filter((name) => !owned.includes(name))) {
     if (nodeInfo(safeTarget(root, name))) throw new Error(`Unowned runtime path: ${name}`);
   }
@@ -616,13 +498,15 @@ function runtimeOwnership(root, recorded) {
   return { owned, sources: { ...previous, [ownershipPath]: hash(manifestBytes) } };
 }
 
-function lifecyclePreview(root, establish) {
+function lifecyclePreview(root, establish, operation) {
   const all = starterFiles();
   const baseline = inspectBaseline(root, packageBaseline(all));
   const conflicts = [];
   let runtime;
   try {
-    runtime = runtimeOwnership(root, baseline.recorded);
+    runtime = operation === "adopt" ? {
+      owned: runtimeNames, sources: { [ownershipPath]: fileDigest(root, ownershipPath) },
+    } : runtimeOwnership(root, baseline.recorded);
   } catch (error) {
     conflicts.push(error instanceof SyntaxError || error.code ? "Runtime ownership is unverifiable" : error.message);
   }
@@ -632,13 +516,13 @@ function lifecyclePreview(root, establish) {
     if (entry.vaultState === "unverifiable") conflicts.push(`Unverifiable vault path: ${entry.path}`);
   }
   if (baseline.invalid) conflicts.push(baseline.conflict);
-  if (establish && baseline.recorded) conflicts.push("A baseline is already recorded");
+  if ((establish || operation === "adopt") && baseline.recorded) conflicts.push("A baseline is already recorded");
 
   const files = Object.fromEntries([...runtimeNames, ownershipPath].map((name) => [name, all[name]]));
   const changes = runtime ? inspect(root, files) : [];
   const { installed, recorded } = baseline.report;
   const advance = recorded && (installed.baseline_revision !== recorded.baseline_revision ||
-    installed.skill_version !== recorded.skill_version);
+    installed.skill_version !== recorded.skill_version || (operation === "replace" && changes.length > 0));
   if ((establish || advance) && Object.keys(baseline.sources).length >= 1024) {
     conflicts.push("Baseline history is full; reconcile before recording another generation");
   }
@@ -648,11 +532,11 @@ function lifecyclePreview(root, establish) {
       ...(installedComparison === "differs" ? { sha256: baseline.observed[path] } : {}) }));
   const expectedSources = { ...baseline.observed, ...runtime?.sources, ...baseline.sources };
   const previewId = conflicts.length ? null : hash(JSON.stringify({
-    operation: establish ? "establish" : "upgrade", root, installed, expectedSources, changes,
+    operation: operation ?? (establish ? "establish" : "upgrade"), root, installed, expectedSources, changes,
   }));
   return {
     baseline: baseline.report, conflicts, runtimeVerified: Boolean(runtime), files, changes, previewId, expectedSources, customizations,
-    history: baseline.sources, event: establish ? "established" : advance ? "upgrade" : null,
+    history: baseline.sources, event: establish || operation === "adopt" ? "established" : advance ? "upgrade" : null,
   };
 }
 
@@ -662,33 +546,57 @@ export function inspectVaultBaseline(root) {
   return { ...baseline, runtimeVerified, conflicts };
 }
 
+export function adoptVault(root, options = {}, hooks = {}) {
+  return applyLifecycle(root, options, hooks, "adopt");
+}
+
 export function upgradeVault(root, options = {}, hooks = {}) {
+  return applyLifecycle(root, options, hooks, options.replaceRuntime === true ? "replace" : undefined);
+}
+
+function applyLifecycle(root, options, hooks, operation) {
   root = verifyRoot(root);
   const { establish = false, dryRun = false, reportConflicts = establish } = options;
-  const preview = lifecyclePreview(root, establish);
+  if (operation && establish) throw new Error("Separate runtime installation from baseline establishment");
+  const preview = lifecyclePreview(root, establish, operation);
   const { baseline, conflicts, files, changes, previewId, expectedSources, customizations, history, event } = preview;
-  const baselineAction = !event || conflicts.length ? null : !establish && changes.length ? "after runtime reconciliation" : event;
+  const baselineAction = !event || conflicts.length ? null : !operation && !establish && changes.length ? "after runtime reconciliation" : event;
   const recordPath = baselineAction ? `${baselineDir}/${Object.keys(history).length + 1}.json` : null;
   const result = { dryRun, baseline, conflicts, previewId, baselineAction,
     recordPath, changes: establish ? [] : changes, ...(baselineAction ? { customizations } : {}) };
   if (dryRun && (reportConflicts || preview.runtimeVerified)) return result;
   if (conflicts.length) throw new Error(`${conflicts.join("; ")}. Reconcile manually and preview again.`);
   const confirmation = establish ? options.confirmEstablishment : options.confirm;
-  if (!options.previewId && !reportConflicts && confirmation && changes.some(({ action }) => action === "replace")) {
+  if (!operation && !options.previewId && !reportConflicts && confirmation && changes.some(({ action }) => action === "replace")) {
     throw new Error("Atomic conditional replacement unavailable. Reconcile the runtime, then confirm a fresh preview.");
   }
   if (!confirmation || !options.previewId) throw new Error("Confirm the corresponding dry-run preview before applying");
   const assertPreview = () => {
-    if (lifecyclePreview(root, establish).previewId !== previewId) throw new Error("Package or vault changed after preview");
+    if (lifecyclePreview(root, establish, operation).previewId !== previewId) throw new Error("Package or vault changed after preview");
   };
   if (previewId !== options.previewId) throw new Error("Package or vault changed after preview");
-  if (establish && customizations.length && !options.acknowledgeCustomizations) {
+  if ((establish || operation === "adopt") && customizations.length && !options.acknowledgeCustomizations) {
     throw new Error("Acknowledge the reported unmanaged differences before establishing a baseline");
+  }
+  if (operation) {
+    const update = event && baselineWrite(baseline.installed, history, event, customizations);
+    if (update) requireTrackableBaseline(root, update.path);
+    const after = { ...expectedSources };
+    for (const [name, bytes] of Object.entries(files)) after[name] = hash(bytes);
+    const applied = execute(root, files, {
+      confirm: true, expectedChanges: changes, expectedSources,
+      verifyPreview: assertPreview, baselineWrite: update,
+      verifyBaselineWrite() {
+        verifySources(root, after);
+        if (JSON.stringify(baselineHistory(root).sources) !== JSON.stringify(history)) throw new Error("Baseline changed");
+      },
+    }, hooks, true);
+    return { ...result, changes: applied.changes, recorded: update?.record };
   }
   if (!establish && changes.length) {
     // The portable scaffold has no compare-and-swap for existing file paths.
     // Keep ownership and runtime together, and require a fresh preview after manual reconciliation.
-    execute(root, files, { ...options, expectedChanges: changes, expectedSources, verifyPreview: assertPreview }, hooks);
+    execute(root, files, { confirm: options.confirm, expectedChanges: changes, expectedSources, verifyPreview: assertPreview }, hooks);
   }
   if (event) {
     const update = baselineWrite(baseline.installed, history, event, customizations);
@@ -700,168 +608,10 @@ export function upgradeVault(root, options = {}, hooks = {}) {
   return result;
 }
 
-export function portableAbsolute(value) { return typeof value === "string" && (path.posix.isAbsolute(value) || path.win32.isAbsolute(value)); }
-
-export function validateProject(project, repository, repositoryRoot) {
-  if (!slugPattern.test(project ?? "") || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository ?? "")) throw new Error("Invalid project identity");
-  if (!portableAbsolute(repositoryRoot) || /[\r\n`]/.test(repositoryRoot)) throw new Error("Repository root must be an absolute path");
-}
-
-export function readBindings(contents) {
-  const front = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(contents.replace(/\r\n/g, "\n"));
-  if (!front) throw new Error("Private bindings have an unsupported or ambiguous format");
-  const lines = front[1].split("\n");
-  let projects;
-  if (/^projects: \[/.test(lines[0]) && lines.length === 1) {
-    const value = lines[0].slice(10);
-    projects = JSON.parse(value);
-    if (JSON.stringify(projects) !== value) throw new Error("Private bindings must use canonical JSON");
-  } else {
-    if (lines.shift() !== "projects:") throw new Error("Private bindings have an unsupported or ambiguous format");
-    projects = [];
-    for (const line of lines) {
-      const match = /^(  - |    )([a-z_]+):\s*(.+)$/.exec(line);
-      if (!match) throw new Error("Invalid private bindings YAML");
-      if (match[1] === "  - ") projects.push({});
-      const entry = projects.at(-1);
-      if (!entry || Object.hasOwn(entry, match[2])) throw new Error("Duplicate or misplaced private binding key");
-      let value = match[3].trim();
-      if (/^(?:null|~)$/i.test(value)) value = null;
-      else if (value.startsWith('"')) value = JSON.parse(value);
-      else if (value.startsWith("'")) {
-        if (!value.endsWith("'")) throw new Error("Invalid private binding scalar");
-        value = value.slice(1, -1).replace(/''/g, "'");
-      } else if (/[#{}\[\]&*!|>'"%@\x60]/.test(value)) throw new Error("Invalid private binding scalar");
-      if (typeof value !== "string") throw new Error("Invalid private binding scalar");
-      entry[match[2]] = value;
-    }
-  }
-  if (!Array.isArray(projects) || projects.some((entry) => !entry || !["project_key,project_path,repository,repository_root", "project_key,project_path,repository,repository_host,repository_root"].includes(Object.keys(entry).sort().join(",")))) throw new Error("Invalid private bindings");
-  const seen = new Set();
-  for (const entry of projects) {
-    validateProject(entry.project_key, entry.repository, entry.repository_root);
-    // Keep legacy DNS names readable so checks can report unsupported providers.
-    if (Object.hasOwn(entry, "repository_host") && !isDnsHost(entry.repository_host)) throw new Error("Invalid repository host");
-    if (entry.project_path !== `projects/${entry.project_key}` || seen.has(entry.project_key.toLowerCase())) throw new Error("Conflicting private bindings");
-    seen.add(entry.project_key.toLowerCase());
-  }
-  return projects;
-}
-
-function isDnsHost(host) {
-  return typeof host === "string" && host.length <= 253 && host === host.trim() &&
-    host.split(".").every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
-}
-
-export function isGitHubHost(host) {
-  return host === "github.com" || (isDnsHost(host) && host.endsWith(".ghe.com"));
-}
-
-export function githubRemoteIdentity(value) {
-  const match = /^(?:https:\/\/(?:(?:[\w.!$&'()*+,;=~:-]|%[\da-f]{2})+@)?([a-z0-9.-]+)(?::443)?\/|git@([a-z0-9.-]+):|ssh:\/\/(?:git@)?([a-z0-9.-]+)(?::\d+)?\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(value.trim());
-  if (!match) return null;
-  const [, httpsHost, scpHost, sshHost, repository] = match;
-  const host = (httpsHost ?? scpHost ?? sshHost).toLowerCase();
-  if (!isGitHubHost(host) || repository.split("/").some((part) => part === "." || part === "..")) return null;
-  return { host, repository };
-}
-
-export function boundRepositoryState(root, repository, host = "github.com") {
-  return boundRepository(root, repository, host).state;
-}
-
-function boundRepository(root, repository, host) {
-  try {
-    return inspectBoundRepository(root, repository, host);
-  } catch (error) {
-    if (["EACCES", "EPERM"].includes(error.code)) return { state: "access denied" };
-    if (["ENOENT", "ENOTDIR"].includes(error.code)) return { state: "missing path" };
-    if (error.code === "WIKI_SYMLINK") return { state: "unsafe checkout path" };
-    if (error.code === "WIKI_INVALID_PATH") return { state: "invalid binding" };
-    throw error;
-  }
-}
-
-function canonicalCheckoutPath(name) {
-  assertUnlinkedPath(name);
-  if (!nodeInfo(name)?.isDirectory()) return null;
-  const canonical = realpathSync.native(name);
-  if (process.platform !== "win32") return sameNativePath(canonical, name) ? canonical : null;
-
-  const original = path.normalize(name);
-  const originalRoot = path.parse(original).root;
-  const canonicalRoot = path.parse(canonical).root;
-  const originalParts = original.slice(originalRoot.length).split(path.sep).filter(Boolean);
-  const canonicalParts = canonical.slice(canonicalRoot.length).split(path.sep).filter(Boolean);
-  const unsafe = () => Object.assign(new Error("Checkout crosses a Windows volume or reparse point"), { code: "WIKI_SYMLINK" });
-  if (!sameNativePath(originalRoot, canonicalRoot) || originalParts.length !== canonicalParts.length) throw unsafe();
-  const volume = statSync(originalRoot, { bigint: true });
-  let originalPrefix = originalRoot, canonicalPrefix = canonicalRoot;
-  const shortName = /^[^ .\\/:*?"<>|+,;=\[\]]{1,8}(?:\.[^ .\\/:*?"<>|+,;=\[\]]{1,3})?$/u;
-  for (const [index, spelling] of originalParts.entries()) {
-    const expanded = canonicalParts[index];
-    if (spelling.toUpperCase() !== expanded.toUpperCase() && !shortName.test(spelling)) throw unsafe();
-    originalPrefix = path.join(originalPrefix, spelling);
-    canonicalPrefix = path.join(canonicalPrefix, expanded);
-    const entry = nodeInfo(originalPrefix);
-    const followed = statSync(originalPrefix, { bigint: true });
-    const canonicalEntry = nodeInfo(canonicalPrefix);
-    // Some Windows volume mounts appear as directories in lstat. Check the
-    // followed entry even when native realpath returns the same spelling.
-    if (!entry?.isDirectory() || !canonicalEntry?.isDirectory() || followed.dev !== volume.dev ||
-        !followed.ino || followed.ino === volume.ino || !sameNode(entry, followed) ||
-        !sameNode(followed, canonicalEntry) || !sameNativePath(realpathSync.native(originalPrefix), canonicalPrefix)) {
-      throw unsafe();
-    }
-  }
-  return canonical;
-}
-
-function inspectBoundRepository(root, repository, host) {
-  if (!isGitHubHost(host)) return { state: "unsupported remote provider" };
-  if (!root || !path.isAbsolute(root)) return { state: "invalid binding" };
-  const canonicalRoot = canonicalCheckoutPath(root);
-  if (!canonicalRoot) return { state: "missing or unsafe path" };
-  const top = git(canonicalRoot, ["rev-parse", "--show-toplevel"]);
-  const remote = git(canonicalRoot, ["remote", "get-url", "origin"]);
-  if ([top, remote].some((result) => result.status !== 0 && /permission denied|access is denied|operation not permitted|dubious ownership/i.test(result.stderr))) {
-    return { state: "access denied" };
-  }
-  const topPath = top.stdout.trim();
-  if (top.status !== 0 || !path.isAbsolute(topPath)) return { state: "checkout identity unavailable" };
-  if (!sameNativePath(canonicalCheckoutPath(topPath), canonicalRoot)) return { state: "checkout identity unavailable" };
-  if (remote.status !== 0) return { state: "remote identity unavailable" };
-  const observed = githubRemoteIdentity(remote.stdout);
-  const matches = observed?.host === host && observed.repository.toLowerCase() === repository.toLowerCase();
-  return matches ? { state: "verified", root: canonicalRoot } : { state: "repository identity mismatch" };
-}
-
-export function verifyBoundRepository(root, repository, host = "github.com") {
-  return boundRepositoryState(root, repository, host) === "verified";
-}
-
-function verifiedProjectBinding(root, { project, repository, repositoryRoot, repositoryHost }) {
-  validateProject(project, repository, repositoryRoot);
-  const selectedHost = repositoryHost === undefined ? "github.com" : repositoryHost;
-  if (!isGitHubHost(selectedHost)) throw new Error("Invalid repository host");
-  const observation = boundRepository(repositoryRoot, repository, selectedHost);
-  if (observation.state !== "verified") throw new Error(`Repository identity could not be verified (${observation.state})`);
-  validateProject(project, repository, observation.root);
-  const contains = (parent, child) => {
-    const relative = path.relative(parent, child);
-    return !path.isAbsolute(relative) && relative !== ".." && !relative.startsWith(".." + path.sep);
-  };
-  if (contains(root, observation.root) || contains(observation.root, root)) {
-    throw new Error("Vault and repository roots must differ and cannot be nested");
-  }
-  return { repository, project_key: project, project_path: `projects/${project}`, repository_root: observation.root,
-    ...(repositoryHost ? { repository_host: selectedHost } : {}) };
-}
-
-function registrationFiles(project, repository) {
+function registrationFiles(project, repository, store) {
   const base = `projects/${project}`;
   const files = {
-    [`${base}/PROJECT.md`]: text(`---\ntype: project\nrepo: ${repository}\nrepository: ${repository}\nproject_key: ${project}\n---\n# ${project}\n\n[Train](TRAIN.md) · [Vault home](../../index.md)`),
+    [`${base}/PROJECT.md`]: text(`---\ntype: project\nrepo: ${repository}\nrepository: ${repository}\nproject_key: ${project}\n${store ? `openspec_store: ${store === "null" ? JSON.stringify(store) : store}\n` : ""}---\n# ${project}\n\n[Train](TRAIN.md) · [Vault home](../../index.md)`),
     [`${base}/TRAIN.md`]: text([
       `# ${project} release train`,
       "[Project](PROJECT.md)",
@@ -888,7 +638,7 @@ export function addProject(root, { project, repository, repositoryRoot, reposito
   const local = safeTarget(root, "_meta/local.md");
   if (!nodeInfo(local)?.isFile()) throw new Error("Missing private bindings");
   const localContents = readFileSync(local, "utf8");
-  const bindings = readBindings(localContents);
+  const bindings = readBindings(localContents, root);
   const existing = bindings.find((entry) => entry.project_key.toLowerCase() === project.toLowerCase());
   if (existing && ["repository", "project_key", "project_path"].some((key) => existing[key] !== binding[key])) {
     throw new Error("Conflicting project binding");
@@ -901,13 +651,17 @@ export function addProject(root, { project, repository, repositoryRoot, reposito
       throw new Error("Conflicting project binding");
     }
   }
+  const selected = existing ?? binding;
+  const previous = JSON.stringify(selected);
+  mergeStoreOptions(selected, options);
+  let profile = {};
   const migrateHost = Boolean(existing && repositoryHost && !existing.repository_host);
   if (migrateHost) existing.repository_host = selectedHost;
   if (!existing) bindings.push(binding);
   const base = `projects/${project}`;
   const expectedSources = { "_meta/local.md": hash(Buffer.from(localContents)) };
-  const files = registrationFiles(project, repository);
-  files["_meta/local.md"] = existing && !migrateHost ? Buffer.from(localContents) :
+  const files = registrationFiles(project, repository, options.openspecStore);
+  files["_meta/local.md"] = existing && previous === JSON.stringify(selected) ? Buffer.from(localContents) :
     Buffer.from(localContents.replace(/^---\r?\n[\s\S]*?\r?\n---/, () => `---\nprojects: ${JSON.stringify(bindings)}\n---`));
   if (existing) {
     for (const name of ["PROJECT.md", "TRAIN.md"]) {
@@ -918,7 +672,11 @@ export function addProject(root, { project, repository, repositoryRoot, reposito
       if (!info.isFile()) throw new Error(`Not a regular file: ${relative}`);
       if (name === "PROJECT.md") {
         const contents = readFileSync(target);
-        if (projectRepository(parseFrontmatter(contents.toString("utf8")).data, project) !== repository) {
+        profile = parseFrontmatter(contents.toString("utf8")).data;
+        if (options.openspecStore && !profile.openspec_store) {
+          throw new Error("Reconcile openspec_store in existing PROJECT.md before registration");
+        }
+        if (projectRepository(profile, project) !== repository) {
           throw new Error("PROJECT.md disagrees with private binding");
         }
         expectedSources[relative] = hash(contents);
@@ -926,6 +684,7 @@ export function addProject(root, { project, repository, repositoryRoot, reposito
       delete files[relative];
     }
   }
+  resolveStore(root, profile, selected, hooks.listStores);
   const expectedChanges = inspect(root, files);
   rejectProjectCollisions(expectedChanges);
   const result = execute(root, files, {

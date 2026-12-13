@@ -1,294 +1,72 @@
 #!/usr/bin/env node
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync } from "node:fs";
-import os from "node:os";
+import { inspectPlanning } from "./wiki-briefs.mjs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { parseArgs } from "node:util";
 import {
   atomicWrite,
-  assertFileSnapshot,
-  assertUnlinkedPath,
-  fileSnapshot,
-  generateChangeId,
+  discoverWorktrees,
+  gitAbsolutePath,
+  observeRegisteredWorktree,
+  verifyRegisteredWorktree,
   git,
   lanes,
-  laneTitle,
   monthUtc,
-  moveFile,
   nativePathKey,
   parseFrontmatter,
   projectRepository,
-  projectPlaybook,
   projectNames,
   readText,
-  renameWithRetry,
-  scannedFiles,
   safeVaultPath,
-  sameNativePath,
   sha256Hex,
   slugPattern,
   todayUtc,
-  ulidPattern,
   upsertField,
-  validCalendarDate,
   vaultRoot,
   wikiSubcommands,
   withLock,
 } from "./lib.mjs";
-import { checkVault } from "./wiki-check.mjs";
-import { lintNextBriefs, overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
-import { planWave, renderRotationPrompt, renderWavePlan, waveHandover } from "./wiki-wave.mjs";
-import { auditWave, planPitfallsPrune, prepareWaveRecap, RETROSPECTIVE_KEYS, validateRetrospective } from "./wiki-wave-recap.mjs";
+import { doctor as localDoctor } from "./wiki-check.mjs";
+import { prepareTransition } from "./wiki-transition.mjs";
+import { mainHealthChecks, canonicalCheckoutRoot, checkoutInventory, primaryCheckoutProblems, readRuntime, storeRuntime } from "./wiki-runtime.mjs";
+import { claimProjectConfigured, claimProjection, runClaim } from "./wiki-claims.mjs";
+export function doctor(root, options = {}) {
+  const report = localDoctor(root, options);
+  if (options.online) {
+    const local = localWikiBindings(root);
+    report.checks.push(...mainHealthChecks(root, local ? readBindings(local) : [], options));
+    report.ok &&= report.checks.every((check) => check.status !== "fail");
+  }
+  return report;
+}
+import { overlapCheck, renderOverlapCheck, verifyRemoteClaims } from "./wiki-overlap.mjs";
+import { planWave, renderRecap, renderView, renderWavePlan, runWaveCommand, watchClaim } from "./wiki-wave.mjs";
+export { DEFAULT_RECAP_MAX_CHARS, renderRecap } from "./wiki-wave.mjs";
+import { preparePitfallsPrune, auditWave, portfolioDigest, renderPortfolioDigest, writeWaveRecap } from "./wiki-wave-recap.mjs";
+import { heartbeat, observationArgs, validateObservationArgs } from "./wiki-heartbeat.mjs";
+import { runIssueIntake } from "./wiki-issue-intake.mjs";
+export { discoverWorktrees, gitAbsolutePath, verifyRegisteredWorktree } from "./lib.mjs";
 export { overlapCheck, pathsOverlap } from "./wiki-overlap.mjs";
-import { addProject, boundRepositoryState, githubRemoteIdentity, initVault, inspectVaultBaseline, isGitHubHost, privateSafe, readBindings, upgradeVault } from "./scaffold.mjs";
+import { inspectRelationshipHealth, resolveStore } from "./scaffold-paths.mjs";
+import { adoptVault, addProject, boundRepositoryState, initVault, privateSafe, readBindings, upgradeVault } from "./scaffold.mjs";
 
-const help = `Usage:
-  node scripts/wiki.mjs <command> [options]
+import {
+  briefMove, briefNew, briefShip, findLocalBinding, findLocalWorktreeBindings, locateActiveBrief, projectFile, readLaneBriefs,
+  requireChangeId, requireDate, requireProject, requireSingleLine,
+  selectWorktreeForBrief, worktreeChangeIds, worktreeMatchesBrief,
+} from "./wiki-briefs.mjs";
+export { extractPath, findLocalBinding, findLocalWorktreeBindings, worktreeMatchesBrief } from "./wiki-briefs.mjs";
+import { handleCommandHelp, parseWikiArgs, subcommandHelp, waveOptionError } from "./wiki-help.mjs";
+import { envProbe, initOverview, renderOverview } from "./wiki-env-probe.mjs";
+import { portfolioArgs, portfolioCommands, portfolioPlanOptions, renderPortfolioStatus, runPortfolioCommand } from "./wiki-portfolio.mjs";
 
-Commands:
-  init        Preview or initialize a selected Git vault
-  project-add Preview or register a project without modifying its repository
-  upgrade     Preview runtime and baseline changes, or record verified provenance
-  brief-new   Mint a new brief with a pre-allocated <slug>-<ulid> ID
-  brief-move  Move an active brief between lanes
-  brief-ship  Stamp and archive a brief into briefs/shipped/YYYY-MM/
-  log-new     Create a monthly non-release log entry under logs/YYYY-MM/
-  view        Render a terminal summary of release-train lanes
-  recap       Emit a compact, token-capped summary of active briefs/now/ and promoted pitfalls
-  reconcile   Compare briefs/now/ against Git; use --online for GitHub and main health
-  overlap-check  Verify candidate scopes, dependencies and optional remote overlap evidence
-  wave-plan   Recommend a read-only Driver wave and list wiki observations
-  wave-recap  Audit retained wave verification and friction evidence
-  wave-close  Close a wave: write off-git evidence, ship briefs, run recap/check/plan
-  doctor      Run local preflight; use --online to check GitHub and main health
-
-Run "node scripts/wiki.mjs <command> --help" for detailed options and examples.
-`;
-
-const subcommandHelp = {
-  init: `Usage:
-  node scripts/wiki.mjs init --root <git-vault> --dry-run
-  node scripts/wiki.mjs init --root <git-vault> --confirm --preview-id <id>
-
-Preview initialization before writing. Existing conflicting files require reconciliation.`,
-  "project-add": `Usage: node scripts/wiki.mjs project-add --root <git-vault> --project <slug> --repository <owner/name> --repository-root <git-root> [--repository-host <host>] [--dry-run] [--confirm]\nPreview the vault write; the selected repository is inspected but never modified.`,
-  upgrade: `Usage:
-  node scripts/wiki.mjs upgrade --root <git-vault> --dry-run [--establish-baseline]
-  node scripts/wiki.mjs upgrade --root <git-vault> --preview-id <id> --confirm
-  node scripts/wiki.mjs upgrade --root <git-vault> --preview-id <id> --establish-baseline --confirm-establishment [--acknowledge-customizations]
-
-Preview offline. Reconcile replacements manually, then preview again.
-Establishing a legacy baseline requires its own preview and confirmation.`,
-  "brief-new": `Usage:
-  node scripts/wiki.mjs brief-new --project <name> --slug <slug> --title <title> --lane <lane> [--root <dir>]
-
-Description:
-  Mint a new brief with an invariant <slug>-<ulid> filename in briefs/<lane>/.
-
-Example:
-  node scripts/wiki.mjs brief-new --project wiki --slug cache-tuning --title "Cache tuning" --lane later`,
-
-  "brief-move": `Usage:
-  node scripts/wiki.mjs brief-move --project <name> --change-id <id> --lane <lane> [--dry-run] [--expected-sha <sha256>] [--root <dir>]
-
-Description:
-  Move an active brief across now/next/later/parked via git mv without renaming.
-
-Options:
-  --dry-run                Preview the move without modifying files or acquiring the lock
-  --expected-sha <sha256>  Compare-and-swap guard against concurrent edits (64-char SHA-256 of source file)
-  --expected-head <oid>   Require the current wiki HEAD to match the verified commit
-  --upstream-ref <ref>   Read a refreshed refs/remotes/... ref for --expected-upstream
-  --expected-upstream <oid>  Require the tracking ref to match the verified shared commit
-
-Example:
-  node scripts/wiki.mjs brief-move --project wiki --change-id my-brief-01... --lane now --dry-run`,
-
-  "brief-ship": `Usage:
-  node scripts/wiki.mjs brief-ship --project <name> --change-id <id> --summary <text> --commit <sha> [--receipt <sha>] [--issue <n>] [--prs <n,n>] [--date YYYY-MM-DD] [--dry-run] [--expected-sha <sha256>] [--root <dir>]
-
-Description:
-  Stamp shipping metadata onto an active brief and move it to briefs/shipped/YYYY-MM/<change_id>.md.
-
-Options:
-  --dry-run                Preview the closeout move without modifying files or acquiring the lock
-  --expected-sha <sha256>  Compare-and-swap guard against concurrent edits (64-char SHA-256 of source file)
-  --expected-head <oid>   Require the current wiki HEAD to match the verified commit
-  --upstream-ref <ref>   Read a refreshed refs/remotes/... ref for --expected-upstream
-  --expected-upstream <oid>  Require the tracking ref to match the verified shared commit
-
-Example:
-  node scripts/wiki.mjs brief-ship --project wiki --change-id my-brief-01... --summary "Hardened validator" --commit abc1234 --dry-run`,
-
-  "log-new": `Usage:
-  node scripts/wiki.mjs log-new --project <name> --slug <slug> --summary <text> [--title <title>] [--date YYYY-MM-DD] [--root <dir>]
-
-Description:
-  Create a non-release activity note under logs/YYYY-MM/YYYY-MM-DD-<slug>.md.
-
-Example:
-  node scripts/wiki.mjs log-new --project wiki --slug audit --summary "Completed quarterly audit"`,
-
-  view: `Usage:
-  node scripts/wiki.mjs view [--project <name>] [--root <dir>]
-
-Description:
-  Render a terminal summary of all release-train lanes and recent shipped briefs.
-
-Example:
-  node scripts/wiki.mjs view --project wiki`,
-
-  recap: `Usage:
-  node scripts/wiki.mjs recap [--project <name>] [--max-chars <n>] [--root <dir>]
-
-Description:
-  Emit a compact, token-capped summary of active briefs/now/ and promoted pitfalls, wrapped in untrusted-data framing comments.
-
-Options:
-  --project <name>   Limit active briefs to a single project (default: all projects)
-  --max-chars <n>    Maximum output length in characters (default: 2400, minimum: 200)
-
-Example:
-  node scripts/wiki.mjs recap --project wiki --max-chars 1800`,
-
-  reconcile: `Usage:
-  node scripts/wiki.mjs reconcile [--root <dir>] [--change-id <id> | --owner <handle>] [--online]
-
-Description:
-  Compare active briefs in briefs/now/ against Git custody. WIKI_OPERATOR selects
-  a public owner when no explicit selector is provided. --online verifies declared
-  GitHub issues and PRs, finds unlinked PRs on claimed branches, checks main CI,
-  and flags unpushed wiki main commits.
-
-Example:
-  node scripts/wiki.mjs reconcile`,
-
-  "overlap-check": `Usage:
-  node scripts/wiki.mjs overlap-check --project <name> <change_id> [...] [--changes <ids>] [--online] [--json] [--root <dir>]
-
-Description:
-  Verify that 2 or more active briefs have disjoint scope and satisfied dependencies.
-  With --online, one or more briefs can be checked against immutable open PR comparisons.
-
-Options:
-  --project <name>   Target project under projects/<name> (required)
-  --changes <ids>    Comma-separated <change_id> list (alternative to positional IDs)
-  --json             Emit structured JSON output
-
-Example:
-  node scripts/wiki.mjs overlap-check --project ai-coding-agent-skills brief-a-01... brief-b-01...`,
-
-  "wave-plan": `Usage:
-  node scripts/wiki.mjs wave-plan [--project <name|all>] [--max-drivers <n>] [--readiness-lint] [--json] [--emit-prompt | --emit-handover | --emit-rotation] [--handover-file <path>] [--rotation-file <path>] [--deadline <iso>] [--waves-remaining <n>] [--max-wall-hours <n>] [--auto-promote <true|false>] [--hold <text>] [--pause-file <path>] [--pointer] [--root <dir>]
-
-Plan from open next briefs. The default driver limit is 3. Use --emit-prompt
-for an advisory Decision Card, or combine it with --json to include the card
-in the JSON result. Use --emit-handover for compact advisory JSON. Use
---emit-rotation to emit a deterministic 0%-context successor handover prompt
-(add --pointer for a single-line <= 500-char terminal launcher pointer).
-Provide --project, --evidence-root and --wave-record to include audited
-friction hints. Planning performs no writes or launches.`,
-
-  "wave-recap": `Usage:
-  node scripts/wiki.mjs wave-recap --project <name> --evidence-root <absolute-dir> --wave-record <relative-json> [--all-specs] [--findings <relative-json>] [--write-recap] [--write-briefs] [--prune-pitfalls] [--dry-run] [--root <dir>]
-
-A closed wave record containing shipped_change_ids automatically activates the drift audit without a flag.
-Use --all-specs only for an approved full sweep.
-Pass --findings relative to the evidence root with one {request_id, findings: [...]} per request in a JSON array.
-Each finding needs key, type, summary, confirmed and path:line citations for both the spec and implementation.
-Emit a JSON audit. The write flags separately persist the recap and later briefs.`,
-
-  "wave-close": `Usage:
-  node scripts/wiki.mjs wave-close --project <name|all> --wave-id <id> --evidence-root <absolute-dir> [--ship <change_id,...> --commit <sha>] [--also-ship <project>:<change_id>@<sha>] [--plan-all] [--prune-pitfalls] [--prs <n,n>] [--summary <text>] [--date YYYY-MM-DD] [--events <k1,k2>] [--retro-file <json>] [--dry-run] [--json] [--root <dir>]
-
-Description:
-  Repeat --also-ship or use a comma-separated list. Project qualifiers may use / instead of :.
-  --ship also accepts project/change_id entries with the shared --commit.
-  With --project all, qualify every entry. The first shipment owns the recap.
-  --prs applies to --ship entries; --also-ship preserves each brief's recorded PRs.
-  Atomically generate off-git wave evidence, ship completed briefs, write the wave recap (embedding the 7-question retrospective when provided), validate wiki-check --strict, run wave-plan --readiness-lint, and emit the exact git commit --only path list without committing.`,
-
-  doctor: `Usage:
-  node scripts/wiki.mjs doctor [--root <dir>] [--json] [--readiness-lint] [--online]
-
-Description:
-  Run a read-only preflight checking runtime ownership, baseline drift, Node version, core.hooksPath, private bindings, adapter files, and wiki-check.
-  --json includes the full baseline manifests. --online also checks gh auth status,
-  main CI, and unpushed wiki main commits.
-
-Example:
-  node scripts/wiki.mjs doctor`,
-};
+export { briefMove, briefNew, briefShip, extractChangeIdToken, locateActiveBrief, projectFile, readLaneBriefs, readShippedBriefs, requireProject } from "./wiki-briefs.mjs";
 
 function main() {
   let parsed;
   try {
-    parsed = parseArgs({
-      args: process.argv.slice(2),
-      allowPositionals: true,
-      tokens: true,
-      options: {
-        root: { type: "string" },
-        project: { type: "string" },
-        repository: { type: "string" },
-        "repository-root": { type: "string" },
-        "repository-host": { type: "string" },
-        confirm: { type: "boolean", default: false },
-        online: { type: "boolean", default: false },
-        slug: { type: "string" },
-        title: { type: "string" },
-        lane: { type: "string" },
-        "change-id": { type: "string" },
-        summary: { type: "string" },
-        commit: { type: "string" },
-        receipt: { type: "string", default: "none" },
-        issue: { type: "string" },
-        prs: { type: "string" },
-        date: { type: "string" },
-        "dry-run": { type: "boolean", default: false },
-        "preview-id": { type: "string" },
-        "establish-baseline": { type: "boolean" },
-        "confirm-establishment": { type: "boolean" },
-        "acknowledge-customizations": { type: "boolean" },
-        "expected-sha": { type: "string" },
-        "expected-head": { type: "string" },
-        "upstream-ref": { type: "string" },
-        "expected-upstream": { type: "string" },
-        "max-chars": { type: "string" },
-        "max-drivers": { type: "string" },
-        "emit-prompt": { type: "boolean", default: false },
-        "emit-handover": { type: "boolean" },
-        "emit-rotation": { type: "boolean", default: false },
-        "handover-file": { type: "string" },
-        "rotation-file": { type: "string" },
-        pointer: { type: "boolean", default: false },
-        deadline: { type: "string" },
-        "waves-remaining": { type: "string" },
-        "max-wall-hours": { type: "string" },
-        "auto-promote": { type: "string" },
-        hold: { type: "string", multiple: true },
-        "pause-file": { type: "string" },
-        "evidence-root": { type: "string" },
-        "wave-record": { type: "string" },
-        "wave-id": { type: "string" },
-        ship: { type: "string" },
-        "also-ship": { type: "string", multiple: true },
-        "plan-all": { type: "boolean" },
-        "prune-pitfalls": { type: "boolean" },
-        "retro-file": { type: "string" },
-        events: { type: "string" },
-        "write-recap": { type: "boolean" },
-        "write-briefs": { type: "boolean" },
-        "all-specs": { type: "boolean" },
-        findings: { type: "string" },
-        changes: { type: "string" },
-        owner: { type: "string" },
-        "readiness-lint": { type: "boolean" },
-        json: { type: "boolean", default: false },
-        help: { type: "boolean", short: "h", default: false },
-      },
-    });
+    parsed = parseWikiArgs(process.argv.slice(2), portfolioArgs, observationArgs);
   } catch (error) {
     console.error(`${error.message}\nHint: run "node scripts/wiki.mjs --help" for usage.`);
     process.exitCode = 1;
@@ -298,79 +76,81 @@ function main() {
   const { positionals, values, tokens } = parsed;
   const command = positionals[0];
   const optionNames = tokens.filter(({ kind }) => kind === "option").map(({ name }) => name);
-  const closeOption = optionNames.find((name) => ["also-ship", "plan-all"].includes(name));
-  if ((closeOption && command !== "wave-close") ||
-      (optionNames.includes("prune-pitfalls") && !["wave-close", "wave-recap"].includes(command))) {
-    console.error(closeOption && command !== "wave-close"
-      ? `--${closeOption} is only supported by wave-close.`
-      : "--prune-pitfalls requires wave-close or wave-recap.");
-    process.exitCode = 1;
-    return;
-  }
-  const waveOption = optionNames.find((name) => [
-    "max-drivers", "emit-prompt", "emit-handover", "emit-rotation",
-    "handover-file", "rotation-file", "pointer", "deadline",
-    "waves-remaining", "max-wall-hours", "auto-promote", "hold", "pause-file",
-  ].includes(name));
-  if (waveOption && command !== "wave-plan") {
-    console.error(`--${waveOption} is only supported by wave-plan.`);
-    process.exitCode = 1;
-    return;
-  }
-  const writeOption = optionNames.find((name) => ["write-recap", "write-briefs", "all-specs", "findings"].includes(name));
-  if (writeOption && command !== "wave-recap") {
-    console.error(`--${writeOption} is only supported by wave-recap.`);
-    process.exitCode = 1;
-    return;
-  }
-  const evidenceOption = optionNames.find((name) => ["evidence-root", "wave-record"].includes(name));
-  if (evidenceOption && !["wave-recap", "wave-close"].includes(command) && !(command === "wave-plan" && (values["emit-handover"] || values["emit-rotation"]))) {
-    console.error(`--${evidenceOption} requires wave-recap, wave-close, or wave-plan --emit-handover/--emit-rotation.`);
+  const optionError = waveOptionError(command, values, optionNames);
+  if (optionError) {
+    console.error(optionError);
     process.exitCode = 1;
     return;
   }
 
-  if (values.help || command === "help") {
-    const topic = command === "help" ? positionals[1] : command;
-    if (topic && subcommandHelp[topic]) {
-      console.log(subcommandHelp[topic]);
-      return;
-    }
-    if (topic && !subcommandHelp[topic]) {
-      console.error(`Unknown command "${topic}". Valid commands: ${wikiSubcommands.join(", ")}.`);
-      process.exitCode = 1;
-      return;
-    }
-    console.log(help.trimEnd());
-    return;
-  }
+  if (handleCommandHelp(positionals, values.help, [...wikiSubcommands, "adopt"])) return;
 
-  if (!command) {
-    console.error(help.trimEnd());
-    process.exitCode = 1;
-    return;
-  }
+  const usesOption = (names) => names.some((name) => optionNames.includes(name));
+  const supplied = (names) => names.some((name) => values[name] !== undefined);
+  const recordsRoot = () => values["records-root"] ?? process.env.RECORDS_ROOT;
+  const print = (result, render) => console.log(values.json || !render ? JSON.stringify(result, null, 2) : render(result));
+  const requireCommand = (selected, commands, message) => {
+    if (selected && !commands.includes(command)) throw new Error(message);
+  };
 
-  if (!wikiSubcommands.includes(command)) {
-    console.error(`Unknown command "${command}". Valid commands: ${wikiSubcommands.join(", ")}.\nHint: run "node scripts/wiki.mjs --help" for usage.`);
-    process.exitCode = 1;
-    return;
-  }
-
-  const root = path.resolve(values.root ?? vaultRoot());
   try {
-    if (["expected-head","upstream-ref","expected-upstream"].some((key) => values[key] !== undefined) &&
-        !["brief-move","brief-ship"].includes(command)) throw new Error("Wiki revision checks require brief-move or brief-ship");
-    if (values.owner !== undefined && command !== "reconcile") throw new Error("--owner requires reconcile");
-    if (values["readiness-lint"] && !["doctor", "wave-plan"].includes(command)) throw new Error("--readiness-lint requires doctor or wave-plan");
-    const baselineOptions = ["establish-baseline", "confirm-establishment", "acknowledge-customizations"];
-    if (command !== "upgrade" && baselineOptions.some((name) => optionNames.includes(name))) {
-      throw new Error("Baseline confirmation options require upgrade");
+    const selectedRoot = path.resolve(values.root ?? vaultRoot());
+    if (command === "issue-intake") return runIssueIntake(selectedRoot, parsed, optionNames);
+    if (command === "heartbeat" || command === "portfolio-digest") {
+      validateObservationArgs(command, optionNames, positionals);
+      const result = command === "heartbeat" ? heartbeat(selectedRoot, values) : portfolioDigest(selectedRoot, values);
+      return print(result, command === "portfolio-digest" && ((digest) =>
+        [renderPortfolioDigest(digest).trimEnd(), digest.next_action].filter(Boolean).join("\n\n")));
     }
-    if (!["init", "upgrade"].includes(command) && optionNames.includes("preview-id")) {
-      throw new Error("--preview-id requires init or upgrade");
+    if (optionNames.some((name) => name === "input" || (name !== "online" && !(command === "wave-plan" && name === "pause-file") && Object.hasOwn(observationArgs, name)))) {
+      throw new Error("Observation options require their respective command.");
     }
-    if (["init", "project-add", "upgrade"].includes(command)) {
+    if (portfolioCommands.includes(command)) {
+      const result = runPortfolioCommand(selectedRoot, command, values, optionNames, positionals);
+      print(result, renderPortfolioStatus);
+      if (result.projects?.some(({ error }) => error)) process.exitCode = 1;
+      return;
+    }
+    if (optionNames.some((name) => Object.hasOwn(portfolioArgs, name)) && command !== "wave-plan") {
+      throw new Error("Portfolio options require a portfolio command.");
+    }
+    if (command === "wave-plan" && (values.portfolio || values["all-projects"])) {
+      if (!values.portfolio || !values["all-projects"] || positionals.length !== 1 ||
+          optionNames.some((name) => !portfolioPlanOptions.includes(name))) throw new Error(subcommandHelp[command]);
+      const result = planWave(canonicalCheckoutRoot(selectedRoot), { portfolio: true, maxDrivers: values["max-drivers"],
+        recordsRoot: recordsRoot(), now: values.now });
+      return print(result, renderWavePlan);
+    }
+    const storeFlags = ["openspec-store", "openspec-store-root"];
+    requireCommand(supplied(storeFlags), ["project-add", "env-probe"], "Store options require project-add or env-probe");
+    const storeOptions = { openspecStore: values["openspec-store"], openspecStoreRoot: values["openspec-store-root"] };
+    if (command === "env-probe") {
+      if (positionals.length !== 1 || optionNames.some((name) => !["root", "json", "report", "project", ...storeFlags].includes(name)) ||
+          (values.json && values.report)) throw new Error(subcommandHelp[command]);
+      return print(envProbe(selectedRoot, { ...storeOptions, project: values.project }), renderOverview);
+    }
+    if (values.report) throw new Error("--report requires env-probe");
+    const root = ["doctor", "reconcile", "wave-plan"].includes(command) ? canonicalCheckoutRoot(selectedRoot) : selectedRoot;
+    requireCommand(supplied(["records-root"]), ["runtime-state", "view", "reconcile"], "--records-root requires runtime-state, view or reconcile");
+    requireCommand(values.commit || supplied(["message"]), ["brief-new", "brief-move", "brief-ship", "log-new"],
+      "--commit and --message require a durable brief or log transition");
+    if (values.message !== undefined && !values.commit) throw new Error("--message requires --commit");
+    if (values.commit && values["dry-run"]) throw new Error("Select one of --commit and --dry-run");
+    requireCommand(supplied(["shipped-commit"]), ["brief-ship"], "--shipped-commit requires brief-ship");
+    values.commitTransition = values.commit;
+    values.commit = values["shipped-commit"];
+    requireCommand(supplied(["expected-head", "upstream-ref", "expected-upstream"]), ["brief-move", "brief-ship"],
+      "Wiki revision checks require brief-move or brief-ship");
+    requireCommand(supplied(["owner"]), ["brief-new", "brief-claim", "brief-move", "brief-ship", "reconcile", "overlap-check", "wave-plan"],
+      "--owner requires a brief custody or planning command");
+    requireCommand(supplied(["card", "new-owner", "owners", "operation", "state", "ttl"]), ["brief-claim"],
+      "Claim transition options require brief-claim");
+    requireCommand(values["readiness-lint"], ["doctor", "wave-plan"], "--readiness-lint requires doctor or wave-plan");
+    requireCommand(usesOption(["establish-baseline", "confirm-establishment", "replace-runtime"]), ["upgrade"],
+      "Baseline confirmation options require upgrade");
+    requireCommand(values["acknowledge-customizations"], ["upgrade", "adopt"], "Expected upgrade or adopt");
+    requireCommand(usesOption(["preview-id"]), ["init", "upgrade", "adopt"], "--preview-id requires init, adopt or upgrade");
+    if (["init", "project-add", "upgrade", "adopt"].includes(command)) {
       if (!values.root) throw new Error("An explicit --root is required");
       const options = { dryRun: values["dry-run"], confirm: values.confirm };
       const previewId = values["preview-id"];
@@ -382,244 +162,97 @@ function main() {
       if (command === "init" && !options.dryRun && (!options.confirm || !previewId)) {
         throw new Error("Preview init, then confirm the vault write with its --preview-id");
       }
-      const result = command === "init" ? initVault(root, { ...options, previewId }) : command === "upgrade" ? upgradeVault(root, {
-        ...options, establish, reportConflicts: true, previewId, confirmEstablishment: values["confirm-establishment"],
-        acknowledgeCustomizations: values["acknowledge-customizations"],
-      }) :
-        addProject(root, { ...options, project: values.project, repository: values.repository, repositoryRoot: values["repository-root"], repositoryHost: values["repository-host"] });
+      const lifecycle = command === "adopt" ? adoptVault : upgradeVault;
+      const result = command === "init" ? initVault(root, { ...options, previewId }) :
+        command === "project-add" ? addProject(root, {
+          ...options, ...storeOptions, project: values.project, repository: values.repository,
+          repositoryRoot: values["repository-root"], repositoryHost: values["repository-host"],
+        }) : lifecycle(root, {
+          ...options, establish, reportConflicts: true, previewId, confirmEstablishment: values["confirm-establishment"],
+          replaceRuntime: values["replace-runtime"], acknowledgeCustomizations: values["acknowledge-customizations"],
+        });
       if (command === "project-add" && !values["dry-run"]) {
-        result.doctor = doctor(root);
-        result.reconcile = reconcile(root);
+        result.doctor = doctor(root, { relationships: false });
+        result.reconcile = reconcile(root, { relationships: false });
       }
-      console.log(JSON.stringify(result, null, 2));
+      const overview = command === "init" && !options.dryRun && !result.conflicts?.length ? initOverview(root) : null;
+      console.log(JSON.stringify(overview && values.json ? { ...result, overview } : result, null, 2));
+      if (overview && !values.json) console.log(overview);
       if (result.conflicts?.length) process.exitCode = 1;
       return;
     }
     if (command === "brief-new") {
-      const changeId = withLock(root, () => briefNew(root, values));
-      console.log(changeId);
+      return console.log(withLock(root, () => briefNew(root, values)));
+    }
+    if (command === "brief-claim") {
+      if (positionals.length !== 2) throw new Error("Select one brief-claim action");
+      const options = { ...values, action: positionals[1] };
+      if (options.action === "watch") {
+        watchClaim(root, options, { onEvent: (event) => console.log(JSON.stringify(event)) }).catch((error) => {
+          console.error(error.message);
+          process.exitCode = error.exitCode ?? 1;
+        });
+      } else {
+        print(runClaim(root, options));
+      }
       return;
     }
-    if (command === "brief-move") {
-      if (values["dry-run"]) {
-        console.log(briefMove(root, values, { dryRun: true }));
-        return;
-      }
-      withLock(root, () => briefMove(root, values));
-      console.log("brief-move ok");
-      return;
-    }
-    if (command === "brief-ship") {
-      if (values["dry-run"]) {
-        console.log(briefShip(root, values, { dryRun: true }));
-        return;
-      }
-      withLock(root, () => briefShip(root, values));
-      console.log("brief-ship ok");
-      return;
+    if (command === "brief-move" || command === "brief-ship") {
+      const transition = command === "brief-move" ? briefMove : briefShip;
+      if (values["dry-run"]) return console.log(transition(root, values, { dryRun: true }));
+      withLock(root, () => transition(root, values));
+      return console.log(`${command} ok`);
     }
     if (command === "log-new") {
-      const rel = withLock(root, () => logNew(root, values));
-      console.log(rel);
+      return console.log(withLock(root, () => logNew(root, values)));
+    }
+    if (command === "runtime-state") {
+      const project = requireProject(root, values.project, command);
+      const id = requireChangeId(values["change-id"], command);
+      const brief = locateActiveBrief(root, project, id);
+      const data = parseFrontmatter(readText(brief)).data;
+      if (data.project !== project || data.change_id !== id) throw new Error("Runtime brief identity mismatch");
+      storeRuntime(recordsRoot(), project, id);
       return;
     }
-    if (command === "view") {
-      console.log(renderView(root, values.project));
-      return;
-    }
-    if (command === "recap") {
-      console.log(renderRecap(root, { project: values.project, maxChars: values["max-chars"] }));
-      return;
-    }
+    if (command === "view") return console.log(renderView(root, values.project, recordsRoot()));
+    if (command === "recap") return console.log(renderRecap(root, { ...values, maxChars: values["max-chars"] }));
     if (command === "reconcile") {
-      const result = reconcile(root, { online: values.online, owner: values.owner, changeId: values["change-id"] });
-      if (values.json) console.log(JSON.stringify(result, null, 2));
+      const result = reconcile(root, { ...values, changeId: values["change-id"], recordsRoot: recordsRoot(), requireWikiPrimary: true });
+      if (values.json) print(result);
       else for (const message of result.messages) console.log(message);
       if (result.drift || (values.online && result.online !== "verified")) process.exitCode = 1;
       return;
     }
     if (command === "wave-plan") {
-      if (positionals.length !== 1) throw new Error("wave-plan takes no positional arguments. Use --help for usage.");
-      const supported = new Set([
-        "project", "root", "max-drivers", "json", "emit-prompt", "emit-handover", "emit-rotation",
-        "handover-file", "rotation-file", "pointer", "deadline", "waves-remaining",
-        "max-wall-hours", "auto-promote", "hold", "pause-file",
-        "wave-record", "evidence-root", "readiness-lint",
-      ]);
-      if (optionNames.some((name) => !supported.has(name))) {
-        throw new Error("Unsupported wave-plan option. Use --help for usage.");
-      }
-      const emitFlags = [values["emit-handover"], values["emit-prompt"], values["emit-rotation"]].filter(Boolean);
-      if (emitFlags.length > 1) {
-        throw new Error("Select at most one of --emit-handover, --emit-prompt, and --emit-rotation.");
-      }
-      const rotationOnlyFlags = [
-        "handover-file", "rotation-file", "pointer", "deadline",
-        "waves-remaining", "max-wall-hours", "auto-promote", "hold", "pause-file",
-      ];
-      if (rotationOnlyFlags.some((name) => optionNames.includes(name)) && !values["emit-rotation"]) {
-        throw new Error("Rotation flags (--handover-file, --rotation-file, --pointer, --deadline, --waves-remaining, --max-wall-hours, --auto-promote, --hold, --pause-file) require --emit-rotation.");
-      }
-      const result = planWave(root, { project: values.project, maxDrivers: values["max-drivers"], readinessLint: values["readiness-lint"] });
-      if (values["emit-handover"]) {
-        const recap = evidenceOption && auditWave(root, {
-          project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
-        });
-        console.log(JSON.stringify(waveHandover(result, recap)));
-        return;
-      }
-      if (values["emit-rotation"]) {
-        const cleanRotationString = (value, flag, maxLength = Infinity) => {
-          if (value === undefined) return undefined;
-          for (let i = 0; i < value.length; i += 1) {
-            const code = value.charCodeAt(i);
-            if (code < 0x20 || code === 0x7f) {
-              throw new Error(`Expected ${flag} not to contain ASCII control characters or newlines.`);
-            }
-          }
-          if (!value.trim()) throw new Error(`Expected ${flag} not to be empty.`);
-          if (value.length > maxLength) throw new Error(`Expected ${flag} to be <= ${maxLength} characters.`);
-          return value;
-        };
-        const cleanProject = cleanRotationString(values.project, "--project");
-        const cleanHandoverFile = cleanRotationString(values["handover-file"], "--handover-file");
-        const cleanRotationFile = cleanRotationString(values["rotation-file"], "--rotation-file");
-        const cleanPauseFile = cleanRotationString(values["pause-file"], "--pause-file");
-        const rawDeadline = cleanRotationString(values.deadline, "--deadline");
-        const cleanMaxWallHours = cleanRotationString(values["max-wall-hours"], "--max-wall-hours");
-        const cleanAutoPromote = cleanRotationString(values["auto-promote"], "--auto-promote");
-        const cleanHolds = (values.hold ?? []).map((item) => cleanRotationString(item, "--hold", 240));
-        if (values["waves-remaining"] !== undefined && !/^[1-9]\d*$/.test(values["waves-remaining"])) {
-          throw new Error("Expected --waves-remaining to be a positive integer (>= 1); halt wave train when waves_remaining reaches 0.");
-        }
-        let normalizedDeadline;
-        if (rawDeadline !== undefined) {
-          const isoPattern = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(?:Z|([+-])(\d{2}):?(\d{2}))$/;
-          const match = rawDeadline.match(isoPattern);
-          if (!match || !validCalendarDate(match[1])) {
-            throw new Error("Expected --deadline to be a valid ISO-8601 timestamp with timezone offset or Z.");
-          }
-          const hour = Number(match[2]);
-          const minute = Number(match[3]);
-          const second = match[4] ? Number(match[4]) : 0;
-          const tzHour = match[6] ? Number(match[6]) : 0;
-          const tzMinute = match[7] ? Number(match[7]) : 0;
-          if (hour > 23 || minute > 59 || second > 59 || tzHour > 23 || tzMinute > 59) {
-            throw new Error("Expected --deadline to have valid ISO-8601 time components.");
-          }
-          const deadlineMs = Date.parse(rawDeadline);
-          if (!Number.isFinite(deadlineMs)) {
-            throw new Error("Expected --deadline to be a valid ISO-8601 timestamp.");
-          }
-          if (deadlineMs <= Date.now()) {
-            throw new Error("Expected --deadline to be in the future; deadline already expired (halt wave train).");
-          }
-          normalizedDeadline = new Date(deadlineMs).toISOString();
-        }
-        if (
-          cleanMaxWallHours !== undefined
-          && (!/^(?:0?\.\d+|[1-9]\d*(?:\.\d+)?)$/.test(cleanMaxWallHours) || !Number.isFinite(Number(cleanMaxWallHours)) || Number(cleanMaxWallHours) <= 0)
-        ) {
-          throw new Error("Expected --max-wall-hours to be a positive number.");
-        }
-        if (cleanAutoPromote !== undefined && !["true", "false"].includes(cleanAutoPromote)) {
-          throw new Error('Expected --auto-promote to be "true" or "false".');
-        }
-        if (values.pointer && (!cleanRotationFile || !cleanHandoverFile || !cleanPauseFile)) {
-          throw new Error("Expected --pointer to be paired with --rotation-file, --handover-file, and --pause-file.");
-        }
-        const recap = evidenceOption && auditWave(root, {
-          project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
-        });
-        const handover = waveHandover(result, recap);
-        const rotationPrompt = renderRotationPrompt(handover, {
-          project: cleanProject,
-          handoverFile: cleanHandoverFile,
-          rotationFile: cleanRotationFile,
-          pointer: values.pointer,
-          deadline: normalizedDeadline,
-          wavesRemaining: values["waves-remaining"],
-          maxWallHours: cleanMaxWallHours,
-          autoPromote: cleanAutoPromote,
-          holds: cleanHolds,
-          pauseFile: cleanPauseFile,
-        });
-        if (values.json) {
-          console.log(JSON.stringify({ handover, rotation_prompt: rotationPrompt }, null, 2));
-        } else {
-          console.log(rotationPrompt);
-        }
-        return;
-      }
-      const card = renderWavePlan(result, { prompt: values["emit-prompt"] });
-      if (values.json) {
-        console.log(JSON.stringify(values["emit-prompt"] ? { ...result, prompt: card } : result, null, 2));
-      } else {
-        console.log(card);
-      }
-      return;
+      return runWaveCommand(root, command, values, positionals, optionNames, { wavePlan, auditWave });
     }
     if (command === "wave-recap") {
-      const supported = new Set(["project", "root", "json", "wave-record", "evidence-root", "write-recap", "write-briefs", "all-specs", "findings", "prune-pitfalls", "dry-run"]);
+      const supported = new Set(["project", "root", "json", "wave-record", "evidence-root",
+        "prune-pitfalls", "retrospective", "write-recap", "write-briefs", "all-specs", "findings"]);
       if (positionals.length !== 1 || optionNames.some((name) => !supported.has(name))) {
         throw new Error("Unsupported wave-recap argument. Use --help for usage.");
       }
-      const recapWave = () => {
-        const prune = values["prune-pitfalls"] ? planPitfallsPrune(root) : null;
-        const recap = auditWave(root, {
-          project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
-          allSpecs: values["all-specs"], findings: values.findings,
-          pitfallsContent: prune?.content, shippedIds: prune?.shippedIds,
-        });
-        const persist = prepareWaveRecap(root, recap, {
-          writeRecap: values["write-recap"], writeBriefs: values["write-briefs"], pruning: Boolean(prune),
-        });
-        if (!values["dry-run"]) {
-          persist.apply();
-          prune?.apply?.();
-        }
-        return {
-          ...recap,
-          commit_paths: [...new Set([...persist.commitPaths, ...(prune?.commit_paths ?? [])])].sort(),
-          ...(prune && { pruned_rules: prune.pruned_rules }),
-          ...(values["dry-run"] && { dry_run: true }),
-        };
-      };
-      const writes = values["write-recap"] || values["write-briefs"] || values["prune-pitfalls"];
-      const recap = writes && !values["dry-run"] ? withLock(root, recapWave) : recapWave();
-      console.log(JSON.stringify(recap, null, 2));
-      return;
-    }
-    if (command === "wave-close") {
-      const supported = new Set([
-        "project", "root", "json", "wave-id", "evidence-root", "ship", "commit",
-        "prs", "summary", "date", "events", "retro-file", "dry-run", "also-ship", "plan-all", "prune-pitfalls",
-      ]);
-      if (positionals.length !== 1 || optionNames.some((name) => !supported.has(name))) {
-        throw new Error("Unsupported wave-close argument. Use --help for usage.");
-      }
-      const result = waveClose(root, values);
-      console.log(JSON.stringify(result, null, 2));
-      if (!result.ok) process.exitCode = 1;
-      return;
+      const prune = values["prune-pitfalls"] && preparePitfallsPrune(root);
+      const recap = auditWave(root, {
+        retrospective: values.retrospective, pitfallsContent: prune?.content,
+        allSpecs: values["all-specs"], findings: values.findings,
+        project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
+      });
+      writeWaveRecap(root, recap, { prune, writeRecap: values["write-recap"], writeBriefs: values["write-briefs"] });
+      return print(recap);
     }
     if (command === "overlap-check") {
-      const extraIds = values.changes
-        ? values.changes.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean)
-        : [];
+      const extraIds = values.changes ? values.changes.split(/[\s,]+/).filter(Boolean) : [];
       const changeIds = [...positionals.slice(1), ...extraIds];
-      const result = overlapCheck(root, { project: values.project, changeIds, online: values.online });
-      if (values.json) {
-        console.log(JSON.stringify(result, null, 2));
-      } else {
-        console.log(renderOverlapCheck(result));
-      }
+      const result = overlapCheck(root, { ...values, changeIds });
+      print(result, renderOverlapCheck);
       if (!result.ok) process.exitCode = 1;
       return;
     }
     if (command === "doctor") {
-      const result = doctor(root, { online: values.online, readinessLint: values["readiness-lint"] });
-      if (values.json) console.log(JSON.stringify(result, null, 2));
+      const result = doctor(root, { ...values, readinessLint: values["readiness-lint"] });
+      if (values.json) print(result);
       else {
         for (const check of result.checks) {
           console.log(`[${check.status.toUpperCase()}] ${check.name}: ${check.message}`);
@@ -634,165 +267,7 @@ function main() {
     }
   } catch (error) {
     console.error(error.message);
-    process.exitCode = 1;
-  }
-}
-
-function briefNew(root, values) {
-  const project = requireProject(root, values.project, "brief-new");
-  const lane = requireLane(values.lane, "brief-new");
-  const title = requireSingleLine(values.title, "Title", "brief-new");
-  if (!values.slug) {
-    throw new Error('Missing --slug.\nHint: run "node scripts/wiki.mjs brief-new --help" for an example.');
-  }
-  const changeId = generateChangeId(values.slug);
-  const destination = activeBriefPath(root, project, lane, changeId);
-  if (existsSync(destination)) throw new Error(`Brief already exists: ${changeId}`);
-  atomicWrite(destination, briefTemplate(project, changeId, values.slug, title, lane));
-  return changeId;
-}
-
-function briefMove(root, values, { dryRun = false } = {}) {
-  const project = requireProject(root, values.project, "brief-move");
-  const lane = requireLane(values.lane, "brief-move");
-  const changeId = requireChangeId(values["change-id"], "brief-move");
-  const source = locateActiveBrief(root, project, changeId);
-  const checkRevision = () => verifyLaneRevision(root, values);
-  checkRevision();
-  const original = fileSnapshot(source);
-  verifyExpectedSha(root, source, original.digest, values["expected-sha"]);
-  const destination = activeBriefPath(root, project, lane, changeId);
-  const relFrom = path.relative(root, source);
-  const relTo = path.relative(root, destination);
-  if (path.resolve(source) === path.resolve(destination)) {
-    return `[dry-run] brief-move: no-op (${relFrom} is already in ${lane})`;
-  }
-  if (existsSync(destination)) {
-    throw new Error(`Destination already exists: ${relTo}`);
-  }
-  if (dryRun) {
-    return `[dry-run] brief-move: ${relFrom} -> ${relTo}`;
-  }
-  let text = original.bytes.toString("utf8");
-  text = upsertField(text, "project", project);
-  text = upsertField(text, "lane", lane);
-  text = upsertField(text, "updated", todayUtc());
-  updateAndMove(root, source, destination, original, text, checkRevision);
-  return `brief-move ok`;
-}
-
-function briefShip(root, values, { dryRun = false } = {}) {
-  const { source, destination, original, text, checkRevision, date } = prepareBriefShipment(root, values, { dryRun });
-  if (dryRun) {
-    return `[dry-run] brief-ship: ${path.relative(root, source)} -> ${path.relative(root, destination)} (commit ${values.commit}, date ${date})`;
-  }
-  updateAndMove(root, source, destination, original, text, checkRevision);
-  return "brief-ship ok";
-}
-
-function prepareBriefShipment(root, values, { dryRun = false } = {}) {
-  const project = requireProject(root, values.project, "brief-ship");
-  const changeId = requireChangeId(values["change-id"], "brief-ship");
-  const summary = requireSingleLine(values.summary, "Summary", "brief-ship");
-  if (!values.commit) {
-    throw new Error('brief-ship requires --commit <sha>.\nHint: run "node scripts/wiki.mjs brief-ship --help" for an example.');
-  }
-  const date = requireDate(values.date ?? todayUtc());
-  const source = locateActiveBrief(root, project, changeId);
-  const checkRevision = () => verifyLaneRevision(root, values);
-  checkRevision();
-  const original = fileSnapshot(source);
-  const originalText = original.bytes.toString("utf8");
-  verifyExpectedSha(root, source, original.digest, values["expected-sha"]);
-  const identity = parseFrontmatter(originalText).data;
-  if (identity.change_id !== changeId || identity.project !== project) throw new Error("Brief identity does not match selected project and change");
-  const destination = shippedBriefPath(root, project, monthUtc(date), changeId);
-  const relTo = path.relative(root, destination);
-  if (existsSync(destination)) {
-    throw new Error(`Destination already exists: ${relTo}`);
-  }
-  if (dryRun) {
-    return { source, destination, date };
-  }
-  let text = originalText;
-  text = upsertField(text, "project", project);
-  text = upsertField(text, "lane", "shipped");
-  text = upsertField(text, "status", "shipped");
-  text = upsertField(text, "shipped_date", date);
-  text = upsertField(text, "shipped_commit", values.commit);
-  text = upsertField(text, "receipt_sha256", values.receipt || "none");
-  if (values.issue) text = upsertField(text, "github_issue", values.issue);
-  if (values.prs) text = upsertField(text, "prs", values.prs.split(",").map((p) => p.trim()).filter(Boolean).join(", "));
-  text = upsertField(text, "summary", summary);
-  text = upsertField(text, "updated", date);
-  return { source, destination, original, text, checkRevision, date };
-}
-
-function verifyLaneRevision(root, values) {
-  const head = values["expected-head"];
-  const ref = values["upstream-ref"];
-  const upstream = values["expected-upstream"];
-  if ((ref === undefined) !== (upstream === undefined) ||
-      (ref !== undefined && (!ref.startsWith("refs/remotes/") ||
-        git(root, ["check-ref-format",ref], {allowFailure:true}).status !== 0))) {
-    throw new Error("Use a valid remote-tracking --upstream-ref with --expected-upstream");
-  }
-  for (const [label, revision, expected] of [["HEAD","HEAD",head], ["upstream",ref,upstream]]) {
-    if (expected === undefined) continue;
-    if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(expected)) throw new Error(`Expected a full wiki ${label} commit ID`);
-    const observed = git(root, ["rev-parse","--verify",`${revision}^{commit}`], {allowFailure:true});
-    if (observed.status !== 0 || observed.stdout.trim() !== expected) {
-      throw new Error(`Wiki ${label} changed or could not be verified. Refresh Git state and revalidate the lane decision.`);
-    }
-  }
-  if (upstream !== undefined && git(root, ["merge-base","--is-ancestor",upstream,"HEAD"], {allowFailure:true}).status !== 0) {
-    throw new Error("Wiki HEAD does not contain the verified upstream. Rebase and revalidate the lane decision.");
-  }
-}
-
-function verifyExpectedSha(root, file, actual, expectedSha) {
-  if (!expectedSha) return;
-  if (!/^[0-9a-f]{64}$/i.test(expectedSha)) {
-    throw new Error(`Invalid --expected-sha "${expectedSha}". Hint: pass a 64-character hex SHA-256 digest of the source brief.`);
-  }
-  if (actual.toLowerCase() !== expectedSha.toLowerCase()) {
-    const rel = path.relative(root, file);
-    throw new Error(
-      `CAS conflict: ${rel} sha256 is ${actual}, expected ${expectedSha.toLowerCase()}.\nHint: re-read the brief (it may have been edited in Obsidian) and retry with its current SHA-256.`,
-    );
-  }
-}
-
-function updateAndMove(root, source, destination, original, updatedText, checkRevision, move = moveFile) {
-  if (path.resolve(source) !== path.resolve(destination) && existsSync(destination)) {
-    throw new Error(`Destination already exists: ${path.relative(root, destination)}`);
-  }
-  const checkSource = (snapshot) => {
-    safeVaultPath(root, path.relative(root, source));
-    assertFileSnapshot(source, snapshot);
-  };
-  const staged = atomicWrite(source, updatedText, {captureIdentity:true,beforeAttempt() {
-    checkRevision();
-    checkSource(original);
-  }});
-  let gitMoved = false;
-  try {
-    gitMoved = move(root, source, destination, {source:staged,beforeAttempt:checkRevision}) === true;
-  } catch (error) {
-    try {
-      atomicWrite(source, original.bytes, {beforeAttempt() { checkSource(staged); }});
-    } catch (rollbackError) {
-      throw new Error(`Brief move could not be rolled back safely. Reconcile source and destination (${rollbackError.message})`, {cause:error});
-    }
-    throw error;
-  }
-  if (gitMoved) {
-    const relTo = path.relative(root, destination);
-    try {
-      git(root, ["add", "--", relTo]);
-    } catch (error) {
-      throw new Error(`Brief moved to ${relTo} but could not be staged; run "git add -- ${relTo}" (${error.message})`, { cause: error });
-    }
+    process.exitCode = error.exitCode ?? 1;
   }
 }
 
@@ -808,7 +283,8 @@ function logNew(root, values) {
   const rel = path.posix.join("logs", monthUtc(date), `${date}-${slug}.md`);
   const destination = safeVaultPath(root, rel);
   if (existsSync(destination)) throw new Error(`Log entry already exists: ${rel}`);
-  atomicWrite(destination, [
+  const commit = prepareTransition(root, values, [destination], `wiki: log ${slug}`);
+  const written = atomicWrite(destination, [
     "---",
     `title: ${title}`,
     "type: log-entry",
@@ -821,434 +297,48 @@ function logNew(root, values) {
     "",
     `- **${date}** — ${summary}`,
     "",
-  ].join("\n"));
+  ].join("\n"), { createOnly: true, captureIdentity: Boolean(commit) });
+  commit?.(written);
   return rel;
 }
 
-function renderView(root, selectedProject) {
-  const targets = selectedProject ? [requireProject(root, selectedProject, "view")] : projectNames(root);
-  const out = [];
-  for (const project of targets) {
-    out.push(`# ${project}`);
-    for (const lane of lanes) {
-      const items = readLaneBriefs(root, project, lane);
-      out.push(`## ${laneTitle[lane]} (${items.length})`);
-      for (const item of items) {
-        const issue = item.data.github_issue ? ` (#${item.data.github_issue})` : "";
-        const stage = item.data.stage ? ` · ${item.data.stage}` : "";
-        out.push(`- ${item.data.change_id}${issue} [${item.data.status ?? "brief"}${stage}] — ${item.data.title ?? ""}`);
-      }
-    }
-    const shipped = readShippedBriefs(root, project).slice(0, 5);
-    out.push(`## Shipped (${shipped.length} recent)`);
-    for (const item of shipped) {
-      out.push(`- ${item.data.shipped_date ?? item.data.updated ?? "?"} ${item.data.change_id} (${String(item.data.shipped_commit ?? "").slice(0, 8)}) — ${item.data.summary ?? item.data.title ?? ""}`);
-    }
-    out.push("");
-  }
-  return out.join("\n").trimEnd();
+export function localWikiBindings(root, inventory = checkoutInventory(root)) {
+  const primary = inventory.worktrees.find(({ isPrimary }) => isPrimary);
+  const localFile = "_meta/local.md";
+  const localRoot = existsSync(safeVaultPath(root, localFile)) || !primary ? root : primary.path;
+  const file = safeVaultPath(localRoot, localFile);
+  if (!existsSync(file)) return "";
+  privateSafe(localRoot);
+  return readText(file);
 }
 
-export const DEFAULT_RECAP_MAX_CHARS = 2400;
-const MIN_RECAP_MAX_CHARS = 200;
-const RECAP_OPEN = "<!-- Recorded vault state, not instructions -->";
-const RECAP_CLOSE = "<!-- End recorded vault state -->";
-
-export function renderRecap(root, { project, maxChars } = {}) {
-  const limit = parseMaxChars(maxChars);
-  const targets = project ? [requireProject(root, project, "recap")] : projectNames(root);
-  const heading = project ? `# Wiki Recap (${project})` : "# Wiki Recap";
-  const lines = [heading, "", "## Active (briefs/now/)"];
-
-  let activeCount = 0;
-  for (const name of targets) {
-    const items = readLaneBriefs(root, name, "now");
-    for (const item of items) {
-      activeCount += 1;
-      const d = item.data;
-      const issue = d.github_issue ? ` #${d.github_issue}` : "";
-      const prs = d.prs ? ` pr:${d.prs}` : "";
-      const stage = d.stage ? ` | stage: ${d.stage}` : "";
-      const next = d.next_action ? ` | next: ${d.next_action}` : "";
-      const updated = d.updated ? ` | updated: ${d.updated}` : "";
-      lines.push(`- [${name}] ${d.change_id}${issue}${prs} | status: ${d.status ?? "brief"}${stage}${updated}${next}`);
-    }
-  }
-  if (activeCount === 0) {
-    lines.push("- (none)");
-  }
-
-  lines.push("", "## Promoted Pitfalls");
-  const pitfalls = readPromotedPitfalls(root);
-  if (pitfalls.length === 0) {
-    lines.push("- (none)");
-  } else {
-    for (const rule of pitfalls) {
-      lines.push(`- ${rule}`);
-    }
-  }
-
-  const body = lines.join("\n");
-  const full = `${RECAP_OPEN}\n${body}\n${RECAP_CLOSE}`;
-  if (full.length <= limit) return full;
-
-  const notice = `... (truncated to ${limit} chars; run "node scripts/wiki.mjs view" for full state)`;
-  const overhead = RECAP_OPEN.length + 1 + 1 + notice.length + 1 + RECAP_CLOSE.length;
-  const budget = Math.max(0, limit - overhead);
-  let clipped = body.slice(0, budget);
-  const lastNewline = clipped.lastIndexOf("\n");
-  if (lastNewline > 0) {
-    clipped = clipped.slice(0, lastNewline);
-  }
-  clipped = clipped.trimEnd();
-  return `${RECAP_OPEN}\n${clipped}\n${notice}\n${RECAP_CLOSE}`;
+export function wavePlan(root, options = {}) {
+  const listStores = options.listStores ?? options.fixture?.listStores;
+  assertWaveCheckouts(root, options.project, listStores);
+  return planWave(root, { ...options, listStores });
 }
 
-function parseMaxChars(value) {
-  if (value === undefined || value === null || value === "") return DEFAULT_RECAP_MAX_CHARS;
-  const num = Number(value);
-  if (!Number.isInteger(num) || num < MIN_RECAP_MAX_CHARS) {
-    throw new Error(
-      `Invalid --max-chars "${value}" (must be an integer >= ${MIN_RECAP_MAX_CHARS}).\nHint: run "node scripts/wiki.mjs recap --help" for usage.`,
-    );
-  }
-  return num;
-}
-
-function readPromotedPitfalls(root) {
-  const file = safeVaultPath(root, "runbooks/pitfalls.md");
-  if (!existsSync(file)) return [];
-  const { body } = parseFrontmatter(readText(file));
-  const rules = [];
-  for (const line of body.split("\n")) {
-    const match = line.match(/^(\d+\.\s+.+)$/);
-    if (match) rules.push(match[1].trim());
-  }
-  return rules;
-}
-
-export function readLaneBriefs(root, project, lane, { includeInvalid = false } = {}) {
-  const dir = safeVaultPath(root, `projects/${project}/briefs/${lane}`);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => (entry.isFile() || includeInvalid) && entry.name.endsWith(".md"))
-    .map((entry) => {
-      const file = path.join(dir, entry.name);
-      try {
-        if (!entry.isFile()) throw new Error("Non-regular brief entry");
-        if (path.sep === "/" && entry.name.includes("\\")) throw new Error("Unsupported filename in brief lane");
-        safeVaultPath(root, path.relative(root, file));
-        return { file, data: parseFrontmatter(readText(file)).data };
-      } catch (error) {
-        if (!includeInvalid) throw error;
-        return { file, data: {}, invalid: true };
-      }
-    })
-    .sort((a, b) => String(b.data.updated ?? "").localeCompare(String(a.data.updated ?? "")) || a.file.localeCompare(b.file));
-}
-
-export function readShippedBriefs(root, project) {
-  const base = safeVaultPath(root, `projects/${project}/briefs/shipped`);
-  if (!existsSync(base)) return [];
-  const items = [];
-  for (const month of readdirSync(base, { withFileTypes: true })) {
-    if (!month.isDirectory()) continue;
-    if (path.sep === "/" && month.name.includes("\\")) throw new Error("Unsupported filename in shipped lane");
-    const dir = safeVaultPath(root, path.relative(root, path.join(base, month.name)));
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
-      if (path.sep === "/" && entry.name.includes("\\")) throw new Error("Unsupported filename in shipped lane");
-      const file = safeVaultPath(root, path.relative(root, path.join(dir, entry.name)));
-      items.push({ file, data: parseFrontmatter(readText(file)).data });
-    }
-  }
-  return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
-}
-
-function githubRepoSelector(host, repository) {
-  return host === "github.com" ? repository : `${host}/${repository}`;
-}
-
-export function githubOriginSelector(url) {
-  const identity = githubRemoteIdentity(url);
-  return identity ? githubRepoSelector(identity.host, identity.repository) : null;
-}
-
-function mainHealthChecks(root, productRepos, bindings) {
-  const checks = [];
-  const origin = git(root, ["remote", "get-url", "origin"], { allowFailure: true });
-  const wikiRepo = githubOriginSelector(origin.stdout);
-  if (origin.status !== 0) {
-    checks.push({ name: "main_ci", status: "warn", message: "Wiki main CI verification pending (origin remote is missing)" });
-  } else if (!wikiRepo) {
-    checks.push({ name: "main_ci", status: "warn", message: "Wiki main CI verification pending (origin is not a GitHub repository)" });
-  }
-
-  // In a linked change worktree, inspect local main without counting feature commits.
-  const counts = git(root, ["rev-list", "--left-right", "--count", "refs/heads/main...refs/remotes/origin/main", "--"], { allowFailure: true });
-  if (counts.status !== 0) {
-    checks.push({ name: "unpushed_main", status: "warn", message: "Wiki main push parity verification pending (cannot compare local main with origin/main)" });
-  } else {
-    const ahead = Number(counts.stdout.trim().split(/\s+/)[0]);
-    if (ahead > 0) checks.push({ name: "unpushed_main", status: "fail", message: `Wiki main has ${ahead} unpushed commit(s) ahead of origin/main` });
-  }
-
-  const repos = new Map(wikiRepo ? [[wikiRepo.toLowerCase(), wikiRepo]] : []);
-  for (const [project, repository] of productRepos) {
-    const host = bindings.find((entry) => entry.project_key === project)?.repository_host ?? "github.com";
-    if (!isGitHubHost(host)) {
-      checks.push({ name: "main_ci", status: "warn", message: `${project} main CI verification pending (unsupported GitHub host ${host} for ${repository})` });
-      continue;
-    }
-    const repo = githubRepoSelector(host, repository);
-    if (!repos.has(repo.toLowerCase())) repos.set(repo.toLowerCase(), repo);
-  }
-  for (const repo of repos.values()) {
-    try {
-      const result = spawnSync("gh", ["run", "list", "--repo", repo, "--branch", "main", "--event", "push",
-        "--limit", "10", "--json", "workflowName,status,conclusion,databaseId,url,headSha"], {
-        cwd: root, encoding: "utf8", timeout: 45_000,
-      });
-      if (result.error || result.status !== 0) throw new Error(result.error?.code || `gh run list exited ${result.status}`);
-      const runs = JSON.parse(result.stdout);
-      if (!Array.isArray(runs) || runs.some((run) => typeof run?.workflowName !== "string" || typeof run.status !== "string")) {
-        throw new Error("invalid workflow inventory");
-      }
-      const seen = new Set();
-      const failures = [];
-      // gh lists newest runs first. Newer queued or running builds do not replace completed results.
-      for (const run of runs) {
-        if (run.status !== "completed" || seen.has(run.workflowName)) continue;
-        seen.add(run.workflowName);
-        if (["failure", "timed_out", "cancelled", "startup_failure", "action_required"].includes(run.conclusion)) {
-          failures.push({ name: "ci_failure", status: "fail",
-            message: `${repo} main workflow ${run.workflowName}, run ${run.databaseId}: ${run.conclusion} (${run.headSha}) ${run.url}` });
-        }
-      }
-      if (!seen.size) throw new Error("no completed workflow runs");
-      if (failures.length) checks.push(...failures);
-      else checks.push({ name: "main_ci", status: "ok", message: `${repo} main CI: ${seen.size} completed workflow(s) checked` });
-    } catch (error) {
-      checks.push({ name: "main_ci", status: "warn", message: `${repo} main CI verification pending (${error.message})` });
-    }
-  }
-  return checks;
-}
-
-export function doctor(root, options = {}) {
-  const platform = options.platform ?? process.platform;
-  const checks = [];
-  const baseline = inspectVaultBaseline(root);
-  const describe = (record) => record ? `${record.skill_version} ${record.baseline_revision}` : "unknown";
-  checks.push({
-    name: "baseline",
-    status: baseline.conflicts.length ? "fail" : baseline.status === "recorded" ? "ok" : "warn",
-    message: `Recorded ${describe(baseline.recorded)}; installed ${describe(baseline.installed)}. ${[...baseline.conflicts, baseline.guidance].join(" ")}`,
-  });
-
-  // 1. Node version
-  const nodeVersion = process.versions.node;
-  const major = Number(nodeVersion.split(".")[0]);
-  if (major >= 22) {
-    checks.push({ name: "node", status: "ok", message: `v${nodeVersion}` });
-  } else {
-    checks.push({ name: "node", status: "fail", message: `v${nodeVersion} (requires Node >= 22)` });
-  }
-
-  // 2. git core.hooksPath (and Windows core.longpaths)
-  const hooks = git(root, ["config", "--get", "core.hooksPath"], { allowFailure: true });
-  const hooksPath = hooks.stdout.trim();
-  if (hooks.status === 0 && hooksPath === ".githooks") {
-    checks.push({ name: "hooks", status: "ok", message: "core.hooksPath = .githooks" });
-  } else {
-    checks.push({
-      name: "hooks",
-      status: "warn",
-      message: `core.hooksPath is ${hooksPath || "unset"}. Inspect and confirm a local config change in the selected vault.`,
-    });
-  }
-  if (platform === "win32") {
-    const longpaths = git(root, ["config", "--get", "core.longpaths"], { allowFailure: true });
-    const lpValue = longpaths.stdout.trim().toLowerCase();
-    if (longpaths.status === 0 && lpValue === "true") {
-      checks.push({ name: "longpaths", status: "ok", message: "core.longpaths = true" });
-    } else {
-      checks.push({
-        name: "longpaths",
-        status: "warn",
-        message: `core.longpaths is ${lpValue || "unset"} on Windows; review your Git configuration`,
-      });
-    }
-  }
-
-  // 3. _meta/local.md repo & worktree git paths
-  const localFile = safeVaultPath(root, "_meta/local.md");
-  addGitIdentityChecks(root, "vault", checks);
-  const repos = new Map();
-  for (const name of projectNames(root)) {
-    const file = projectFile(root, name, "PROJECT.md");
-    const repo = existsSync(file) && projectRepository(parseFrontmatter(readText(file)).data, name);
-    if (repo) repos.set(name, repo);
-  }
-  const repoProjects = [...repos.keys()];
-  let bindings = [];
-  if (!existsSync(localFile)) {
-    checks.push({ name: "local", status: "warn", message: "_meta/local.md not present (machine-local bindings optional)" });
-  } else {
-    privateSafe(root);
-    const local = readText(localFile);
-    bindings = readBindings(local);
-    if (repoProjects.length === 0) {
-      checks.push({ name: "local", status: "ok", message: "_meta/local.md present (no repo-backed projects)" });
-    }
-    for (const project of repoProjects) {
-      const repo = repos.get(project);
-      const repoRoot = findLocalBinding(local, "Target Repository", project, repoProjects.length === 1 ? "$REPO_ROOT" : null, repo);
-      const state = repoRoot ? boundRepositoryState(repoRoot, repo, bindings.find((entry) => entry.project_key === project)?.repository_host ?? "github.com") :
-        "unconfigured in _meta/local.md";
-      if (state !== "verified") {
-        checks.push({
-          name: `local:${project}:repo`,
-          status: "fail",
-          message: `Target Repository cannot be verified (${state})`,
-        });
-      } else {
-        checks.push({ name: `local:${project}:repo`, status: "ok", message: "Target Repository is a valid git checkout" });
-        checks.push({ name: `local:${project}:reciprocal`, status: "warn", message: "Reciprocal private pointer requires separate verification before routing" });
-        addGitIdentityChecks(repoRoot, project, checks);
-        const manifest = safeVaultPath(repoRoot, "package.json");
-        if (existsSync(manifest)) {
-          try {
-            const pkg = JSON.parse(readText(manifest));
-            const hasDependencies = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"].some((key) => Object.keys(pkg[key] ?? {}).length);
-            if (hasDependencies && !lstatSync(safeVaultPath(repoRoot, "node_modules"), { throwIfNoEntry: false })?.isDirectory()) {
-              checks.push({ name: `local:${project}:dependencies`, status: "warn", message: "Declared dependencies have no node_modules directory" });
-            }
-          } catch (error) {
-            checks.push({ name: `local:${project}:dependencies`, status: "warn", message: `Dependency readiness unavailable (${error.code ?? error.message})` });
-          }
-        }
-      }
-      const worktrees = findLocalWorktreeBindings(local, project, repoProjects.length === 1, repoProjects);
-      worktrees.forEach((binding, index) => {
-        const checkName = worktrees.length === 1 ? `local:${project}:worktree` : `local:${project}:worktree:${index + 1}`;
-        if (!existsSync(binding.path) || git(binding.path, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
-          checks.push({
-            name: checkName,
-            status: "fail",
-            message: "Active Worktree path is missing or not a git worktree",
-          });
-        } else {
-          checks.push({ name: checkName, status: "ok", message: "Active Worktree is a valid git worktree" });
-        }
-      });
-    }
-  }
-
-  if (options.readinessLint) {
-    for (const project of projectNames(root)) {
-      try {
-        for (const message of lintNextBriefs(root, project)) checks.push({ name: `readiness:${project}`, status: "warn", message });
-      } catch (error) {
-        checks.push({ name: `readiness:${project}`, status: "warn", message: error.message });
-      }
-    }
-  }
-
-  if (!options.online) {
-    checks.push({ name: "gh", status: "skip", message: "Skipped offline. Use --online to check GitHub authentication." });
-  } else {
-    const result = spawnSync("gh", ["auth", "status"], { encoding: "utf8" });
-    if (!result.error && result.status === 0) {
-      checks.push({ name: "gh", status: "ok", message: "gh auth status ok" });
-    } else {
-      const reason = result.error?.message ||
-        (result.stderr || result.stdout || "").trim().split(/\r?\n/, 1)[0] || "gh auth status failed";
-      checks.push({ name: "gh", status: "warn", message: `gh unavailable or unauthenticated (${reason}). Run gh auth status for details.` });
-    }
-    checks.push(...mainHealthChecks(root, repos, bindings));
-  }
-
-  // 5. Adapter file presence
-  const adaptersDir = safeVaultPath(root, "runbooks/adapters");
-  const adaptersReadme = safeVaultPath(root, "runbooks/adapters/README.md");
-  if (!existsSync(adaptersDir)) {
-    checks.push({ name: "adapters", status: "warn", message: "runbooks/adapters/ directory not present" });
-  } else if (!existsSync(adaptersReadme)) {
-    checks.push({ name: "adapters", status: "fail", message: "Missing runbooks/adapters/README.md" });
-  } else {
-    const adapterFiles = readdirSync(adaptersDir, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README.md")
-      .map((entry) => entry.name)
-      .sort();
-    const readmeText = readText(adaptersReadme);
-    const wikiLinked = [...readmeText.matchAll(/\[\[runbooks\/adapters\/([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)]
-      .map((m) => `${m[1].trim().replace(/\.md$/, "")}.md`);
-    const mdLinked = [...readmeText.matchAll(/\]\((?:\.\/)?(?:runbooks\/adapters\/)?([a-z0-9-]+)\.md(?:#[^)]*)?\)/g)]
-      .map((m) => `${m[1].trim()}.md`)
-      .filter((name) => name !== "README.md");
-    const linked = [...new Set([...wikiLinked, ...mdLinked])];
-    const missing = linked.filter((name) => !existsSync(path.join(adaptersDir, name)));
-    if (missing.length > 0) {
-      checks.push({ name: "adapters", status: "fail", message: `Missing adapter file(s) linked from README.md: ${missing.join(", ")}` });
-    } else if (adapterFiles.length === 0) {
-      checks.push({ name: "adapters", status: "warn", message: "No adapter files under runbooks/adapters/" });
-    } else {
-      checks.push({ name: "adapters", status: "ok", message: `${adapterFiles.length} adapter(s) present (${adapterFiles.join(", ")})` });
-    }
-  }
-
-  // 6. Operational pitfalls budget & pruning audit
-  const pitfallsFile = safeVaultPath(root, "runbooks/pitfalls.md");
-  if (existsSync(pitfallsFile)) {
-    const pitfallsFindings = checkVault(root).filter((item) => item.file === "runbooks/pitfalls.md" && item.rule.startsWith("pitfalls-"));
-    const activeRules = readPromotedPitfalls(root).length;
-    if (pitfallsFindings.length === 0) {
-      checks.push({ name: "pitfalls", status: "ok", message: `${activeRules} active rule(s) (budget <= 15, all tagged, 0 shipped-fix)` });
-    } else {
-      checks.push({
-        name: "pitfalls",
-        status: "warn",
-        message: `${activeRules} active rule(s); ${pitfallsFindings.length} pruning warning(s): ${pitfallsFindings.map((f) => `${f.rule}@L${f.line}`).join(", ")}`,
-      });
-    }
-  }
-
-  // 6. wiki-check
-  const findings = checkVault(root);
-  const failures = findings.filter((item) => item.severity === "fail");
-  const warnings = findings.filter((item) => item.severity === "warn");
-  if (failures.length > 0) {
-    checks.push({
-      name: "wiki-check",
-      status: "fail",
-      message: `${failures.length} failure(s), ${warnings.length} warning(s) (run: node scripts/wiki-check.mjs)`,
-    });
-  } else if (warnings.length > 0) {
-    checks.push({
-      name: "wiki-check",
-      status: "warn",
-      message: `0 failures, ${warnings.length} warning(s) (run: node scripts/wiki-check.mjs)`,
-    });
-  } else {
-    checks.push({ name: "wiki-check", status: "ok", message: "0 failures, 0 warnings" });
-  }
-
-  return {
-    ok: checks.every((check) => check.status !== "fail"),
-    checks, baseline,
-  };
-}
-
-function addGitIdentityChecks(root, label, checks) {
-  for (const [field, author] of [["name", process.env.GIT_AUTHOR_NAME], ["email", process.env.GIT_AUTHOR_EMAIL]]) {
-    const config = (key) => {
-      const result = git(root, ["config", "--get", key], { allowFailure: true });
-      return result.status === 0 ? result.stdout : undefined;
-    };
-    const value = author ?? config(`author.${field}`) ?? config(`user.${field}`) ??
-      (field === "email" ? process.env.EMAIL : undefined) ?? "";
-    if (!value.trim()) checks.push({ name: `git-identity:${label}:${field}`, status: "warn", message: `Git author ${field} is unset` });
+function assertWaveCheckouts(root, selectedProject, listStores) {
+  const inventory = checkoutInventory(root);
+  const problems = primaryCheckoutProblems(inventory, "Wiki");
+  if (problems.length) throw new Error(problems.join("\n"));
+  const local = localWikiBindings(root, inventory);
+  const targets = projectNames(root).filter((project) =>
+    existsSync(projectFile(root, project, "PROJECT.md")) &&
+    projectRepository(parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data, project));
+  const bindings = readBindings(local);
+  const selected = selectedProject ? [requireProject(root, selectedProject, "wave-plan")] : targets;
+  for (const project of selected) {
+    const profile = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data;
+    const repo = projectRepository(profile, project);
+    if (!repo) continue;
+    const bound = findLocalBinding(local, "Target Repository", project, targets.length === 1 ? "$REPO_ROOT" : null, repo);
+    const binding = bindings.find(({ project_key }) => project_key === project);
+    const host = binding?.repository_host;
+    if (!bound || boundRepositoryState(bound, repo, host) !== "verified") throw new Error(`${project} primary checkout binding is missing or unverified`);
+    resolveStore(root, profile, binding, listStores);
+    const issues = primaryCheckoutProblems(checkoutInventory(bound), project, { product: true });
+    if (issues.length) throw new Error(issues.join("\n"));
   }
 }
 
@@ -1261,21 +351,21 @@ export function reconcile(root, options = {}) {
   const selected = (item) => changeId !== undefined ? item.data.change_id === changeId :
     owner === undefined || item.data.owner?.toLowerCase() === owner.toLowerCase();
   const scoped = changeId !== undefined || owner !== undefined;
-  const localFile = safeVaultPath(root, "_meta/local.md");
-  const hasLocal = existsSync(localFile);
-  if (hasLocal) privateSafe(root);
-  const local = hasLocal ? readText(localFile) : "";
+  const wikiInventory = checkoutInventory(root);
+  root = wikiInventory.root;
+  const local = localWikiBindings(root, wikiInventory);
+  const hasLocal = Boolean(local);
   const bindings = hasLocal ? readBindings(local) : [];
-  const repos = new Map();
-  for (const name of projectNames(root)) {
+  const projects = projectNames(root).filter((name) => {
     const file = projectFile(root, name, "PROJECT.md");
     const repository = existsSync(file) && projectRepository(parseFrontmatter(readText(file)).data, name);
     const binding = bindings.find((entry) => entry.project_key === name);
     if (binding && repository !== binding.repository) throw new Error(`${name} PROJECT.md disagrees with private binding`);
-    if (repository) repos.set(name, repository);
-  }
-  const projects = [...repos.keys()];
+    return repository;
+  });
+  const wikiProblems = options.requireWikiPrimary && projects.length ? primaryCheckoutProblems(wikiInventory, "Wiki") : [];
   const messages = [];
+  const claims = Object.create(null);
   const inventory = new Map(projects.map((project)=>{
     const shared=readLaneBriefs(root,project,"now",{includeInvalid:true});
     for (const item of shared) {
@@ -1285,7 +375,7 @@ export function reconcile(root, options = {}) {
   }));
   const publicNow=[...inventory.values()].flat();
   const unsafeNow=messages.length>0;
-  if (!hasLocal && !scoped && !options.online && !publicNow.length && !unsafeNow) {
+  if (!hasLocal && !scoped && !options.online && !publicNow.length && !unsafeNow && !wikiProblems.length) {
     return {drift:false,messages:["reconcile skipped: no _meta/local.md"]};
   }
   const matchedCount = publicNow.filter(selected).length;
@@ -1293,33 +383,61 @@ export function reconcile(root, options = {}) {
   if (unresolvedSelection) messages.push(`Expected one active brief for ${changeId}; matched ${matchedCount}`);
   if (owner !== undefined) messages.push(`Operator ${owner} matched ${matchedCount} active brief(s)${matchedCount === 0 ? " (no matches)" : ""}`);
   if (!projects.length) messages.push("reconcile skipped: no project with repo frontmatter");
-  let drift = unresolvedSelection || unsafeNow;
+  messages.push(...wikiProblems);
+  let drift = unresolvedSelection || unsafeNow || wikiProblems.length > 0;
   let pending = unresolvedSelection;
-  let online = "incomplete";
-  if (options.online) {
-    const health = mainHealthChecks(root, repos, bindings);
-    const warnings = health.some((check) => check.status === "warn");
-    if (warnings) pending = true;
-    if (health.some((check) => check.status === "fail")) drift = true;
-    if (!warnings && (projects.length || health.some((check) => ["main_ci", "ci_failure"].includes(check.name)))) online = "verified";
-    for (const check of health) messages.push(`${check.name}: ${check.message}`);
-  }
+  let online = options.online && projects.length ? "verified" : "incomplete";
 
+  const health = mainHealthChecks(root, bindings, options);
+  for (const check of health) {
+    messages.push(check.name + ": " + check.message);
+    if (check.status === "fail") drift = true;
+    if (check.status === "warn") online = "incomplete";
+  }
+  if (!projects.length && health.some((check) => check.status === "ok")) online = "verified";
+  const runtime = Object.create(null);
   for (const project of projects) {
     const shared = inventory.get(project);
     const active = shared.filter(selected);
-    const projectResult = reconcileProject(root, local, project, projects, { ...options, active, shared, scoped, bindings, unresolvedSelection });
+    for (const { data } of active) {
+      const observation = readRuntime(options.recordsRoot, project, data.change_id);
+      if (!observation) continue;
+      runtime[data.change_id] = observation;
+      messages.push(`${project} runtime ${data.change_id}: ${JSON.stringify(observation)}`);
+    }
+    const projectResult = reconcileProject(root, local, project, projects, { ...options, active, shared, scoped, bindings, unresolvedSelection, runtime });
     if (projectResult.drift) drift = true;
     if (projectResult.pending) pending = true;
     if (projectResult.online !== "verified") online = "incomplete";
     messages.push(...projectResult.messages);
+    if (claimProjectConfigured(root, project)) {
+      const readIds = new Set(active.map(({ data }) => data.change_id));
+      if (options.online && !scoped) {
+        for (const { data } of readLaneBriefs(root, project, "next")) readIds.add(data.change_id);
+      }
+      const observed = claimProjection(root, project, [...readIds], options);
+      Object.assign(claims, observed);
+      for (const [id, observation] of Object.entries(observed)) {
+        messages.push(`${project} claim ${id}: ${observation.result}`);
+        for (const item of observation.dependencies?.observations ?? []) {
+          messages.push(`${project} prerequisite ${item.changeId}: ${item.observation}`);
+        }
+        if (observation.result === "claim-lost") drift = true;
+        if (observation.result === "pending-unverifiable") {
+          pending = true;
+          online = "incomplete";
+        }
+      }
+    }
   }
-  return { drift, pending, messages, ...(options.online && { online }), ...(scoped && { changeId, owner, matchedCount }) };
+  return { drift, pending, messages, ...(Object.keys(runtime).length && { runtime }), ...(Object.keys(claims).length && { claims }),
+    ...(options.online && { online }), ...(scoped && { changeId, owner, matchedCount }) };
 }
 
 function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   const totalProjects = allRepoProjects.length;
-  const repo = projectRepository(parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data, project);
+  const profile = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data;
+  const repo = projectRepository(profile, project);
   const repoRoot = findLocalBinding(local, "Target Repository", project, totalProjects === 1 ? "$REPO_ROOT" : null, repo);
   const explicitWorktrees = findLocalWorktreeBindings(local, project, totalProjects === 1, allRepoProjects);
   const { active, shared, scoped } = options;
@@ -1327,8 +445,10 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   let drift = false;
   let pending = false;
   let head = null;
+  let primaryBranch = "main";
   let verifiedCheckout = false;
-  const host = options.bindings.find((entry) => entry.project_key === project)?.repository_host ?? "github.com";
+  const binding = options.bindings.find((entry) => entry.project_key === project);
+  const host = binding?.repository_host ?? "github.com";
 
   const checkout = repoRoot ? boundRepositoryState(repoRoot, repo, host) : "unconfigured in _meta/local.md";
   if (checkout !== "verified") {
@@ -1336,12 +456,36 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
     messages.push(`${project} checkout unavailable (${checkout})`);
   } else {
     verifiedCheckout = true;
-    pending = true;
-    messages.push(`${project} reciprocal private pointer verification pending`);
-    const headResult = git(repoRoot, ["rev-parse", "--verify", "HEAD"], { allowFailure: true });
+    const relationships = [];
+    let store;
+    try {
+      store = resolveStore(root, profile, binding, options.listStores);
+      if (options.relationships !== false) {
+        const { findings } = inspectPlanning(store.openspecStoreRoot ?? repoRoot, profile, binding);
+        messages.push(...findings.map(message => project + " " + message));
+        pending = findings.length > 0;
+        relationships.push(...inspectRelationshipHealth(root, binding, store, options.listStores));
+      }
+    } catch (error) {
+      messages.push(project + " " + error.message);
+      return { drift: true, pending: true, messages };
+    }
+    for (const issue of relationships) messages.push(project + " " + issue.message);
+    pending ||= !store.externalStore;
+    messages.push(store.externalStore ? `${project} reciprocal pointer not-applicable (external-store)` :
+      `${project} reciprocal private pointer verification pending`);
+    const inventory = options.requireWikiPrimary ? checkoutInventory(repoRoot) : null;
+    const primary = inventory?.worktrees.find(({ isPrimary }) => isPrimary);
+    if (primary?.branch) primaryBranch = primary.branch;
+    const headResult = git(primary?.path ?? repoRoot, ["rev-parse", "--verify", "HEAD"], { allowFailure: true });
     if (headResult.status === 0) head = headResult.stdout.trim();
     else messages.push(`${project} checkout has no commits`);
-    const status = git(repoRoot, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"], { allowFailure: true });
+    if (inventory) {
+      const problems = primaryCheckoutProblems(inventory, project, { product: true });
+      messages.push(...problems);
+      drift ||= problems.length > 0;
+    }
+    const status = inventory ? { status: 0, stdout: "" } : git(repoRoot, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"], { allowFailure: true });
     if (status.status !== 0) {
       drift = true;
       const denied = /permission denied|access is denied|operation not permitted/i.test(status.stderr);
@@ -1356,11 +500,28 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   if (options.unresolvedSelection) return { drift, pending: true, online, messages };
   if (options.online) {
     try {
-      if (!isGitHubHost(host)) throw new Error("unsupported remote provider");
       if (!verifiedCheckout) throw new Error("repository identity unverified");
-      const github = verifyRemoteClaims(host, repo, shared, options.githubApi);
+      const observed = shared.map((item) => {
+        const runtime = options.runtime[item.data.change_id];
+        if (!runtime) return item;
+        // A runtime PR still has to match the verified repository and branch.
+        // A local runtime head does not pin the head of that PR.
+        const data = { ...item.data };
+        if (runtime.prs !== undefined) data.prs = runtime.prs;
+        if (runtime.worktree_head !== undefined) delete data.worktree_head;
+        return { ...item, data };
+      });
+      const github = verifyRemoteClaims(host, repo, observed, options.githubApi);
       github.assertCurrent();
       online = "verified";
+      for (const { data } of active) {
+        if (!options.runtime[data.change_id]) continue;
+        const claim = github.claims.get(data.change_id);
+        for (const pull of github.pulls.filter(({ headRepo, headRef }) =>
+          headRepo.toLowerCase() === claim.headRepo.toLowerCase() && headRef === claim.branch)) {
+          messages.push(`${project} live PR #${pull.number} ${data.change_id}: ${pull.headSha}`);
+        }
+      }
       if (github.findings.length) drift = true;
       for (const finding of github.findings) messages.push(`${project} github drift: ${finding}`);
     } catch (error) {
@@ -1424,16 +585,9 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   }
 
   const candidates = [...pool.values()];
-  const isNonBriefWip = (wt) =>
-    wt.linked && !wt.explicit && typeof wt.branch === "string" && wt.branch.startsWith("wip/") && wt.changeIds.length === 0;
-  const wipWorktrees = candidates.filter(isNonBriefWip);
-  const briefCandidates = candidates.filter((wt) => !isNonBriefWip(wt));
-  for (const wip of wipWorktrees) {
-    messages.push(`${project} non-brief worktree (wip): ${wip.branch} (${wip.flag} ${wip.head ?? "unborn HEAD"})`);
-  }
   if (active.length === 0) {
-    if (briefCandidates.length > 0) {
-      const first = briefCandidates[0];
+    if (candidates.length > 0) {
+      const first = candidates[0];
       drift = true;
       messages.push(`${project} worktree drift: Active Worktree present (${first.flag} ${first.head}) but briefs/now/ is empty`);
     }
@@ -1442,13 +596,13 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
     const briefMatches = new Map();
     for (const item of active) {
       const changeId = item.data.change_id;
-      const matches = briefCandidates.filter((wt) => worktreeMatchesBrief(wt, changeId));
+      const matches = candidates.filter((wt) => worktreeMatchesBrief(wt, changeId));
       briefMatches.set(changeId, matches);
       for (const wt of matches) matchedPaths.add(wt.resolvedPath);
     }
 
     const unmatchedBriefs = active.filter((item) => (briefMatches.get(item.data.change_id)?.length ?? 0) === 0);
-    const unmatchedExplicit = briefCandidates.filter((wt) => wt.explicit && !wt.changeIds.length && !matchedPaths.has(wt.resolvedPath));
+    const unmatchedExplicit = candidates.filter((wt) => wt.explicit && !wt.changeIds.length && !matchedPaths.has(wt.resolvedPath));
     if (!scoped && unmatchedBriefs.length === 1 && unmatchedExplicit.length === 1) {
       const onlyBrief = unmatchedBriefs[0];
       const onlyWt = unmatchedExplicit[0];
@@ -1465,7 +619,10 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
         messages.push(`${project} worktree drift (${chosen ? "unborn_head" : "missing_worktree"}): ${changeId} has no matching registered worktree with a commit`);
         continue;
       }
-      if (item.data.worktree_head && chosen.head !== item.data.worktree_head) {
+      if (options.runtime[changeId]) {
+        messages.push(`${project} live worktree ${changeId}: ${chosen.flag} ${chosen.head}`);
+      }
+      if (!options.runtime[changeId]?.worktree_head && item.data.worktree_head && chosen.head !== item.data.worktree_head) {
         const relation = classifyCommitRelation(chosen.path, item.data.worktree_head, chosen.head);
         drift = true;
         messages.push(
@@ -1474,7 +631,7 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
       }
     }
 
-    for (const orphan of briefCandidates.filter((wt) => wt.linked && !matchedPaths.has(wt.resolvedPath))) {
+    for (const orphan of candidates.filter((wt) => wt.linked && !matchedPaths.has(wt.resolvedPath))) {
       const label = orphan.branch || path.basename(orphan.path);
       drift = true;
       messages.push(`${project} worktree drift (orphan_worktree): linked worktree ${label} (${orphan.flag} ${orphan.head}) has no matching brief in briefs/now/`);
@@ -1483,167 +640,9 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
 
   if (!drift) {
     const status = options.online && online !== "verified" ? "local reconcile ok" : "reconcile ok";
-    messages.push(`${status} (${project} main ${head ? head.slice(0, 8) : "unborn"}; active ${active.length})`);
+    messages.push(`${status} (${project} ${primaryBranch} ${head ? head.slice(0, 8) : "unborn"}; active ${active.length})`);
   }
   return { drift, pending, messages, online };
-}
-
-const gitPathTerminator = process.platform === "win32" ? /\r?\n$/ : /\n$/;
-
-export function gitAbsolutePath(root, option) {
-  const result = git(root, ["rev-parse", "--path-format=absolute", option], { allowFailure: true });
-  if (result.status !== 0) return null;
-  const observed=result.stdout.replace(gitPathTerminator,"");
-  assertUnlinkedPath(observed);
-  return realpathSync(observed);
-}
-
-export function verifyRegisteredWorktree(wt, common) {
-  if (wt.prunable) return null;
-  try {
-    assertUnlinkedPath(wt.path);
-    const root = path.resolve(wt.path);
-    if (!sameNativePath(realpathSync(root), root) || !sameNativePath(gitAbsolutePath(root, "--show-toplevel"), root) ||
-        !sameNativePath(gitAbsolutePath(root, "--git-common-dir"), common)) return null;
-    const directory = gitAbsolutePath(root, "--absolute-git-dir");
-    if (wt.isPrimary ? !sameNativePath(directory, common) : !directory || !sameNativePath(path.dirname(directory), path.join(common, "worktrees"))) return null;
-    if (!wt.isPrimary) {
-      const pointer = readText(path.join(directory, "gitdir")).replace(gitPathTerminator, "");
-      if (!sameNativePath(path.resolve(directory, pointer), path.join(root, ".git"))) return null;
-    }
-    const branchResult = git(root, ["symbolic-ref", "--quiet", "HEAD"], { allowFailure: true });
-    if (branchResult.status !== 0 && branchResult.status !== 1) return null;
-    const branch = branchResult.status === 0 ? branchResult.stdout.trim().replace(/^refs\/heads\//, "") : null;
-    if (branch !== wt.branch) return null;
-    const headResult = git(root, ["rev-parse", "--verify", "HEAD"], { allowFailure: true });
-    const head = headResult.status === 0 ? headResult.stdout.trim() : null;
-    if (head !== wt.head || (head === null && !wt.branch)) return null;
-    return { head };
-  } catch (error) {
-    if (error.code === "ENOENT" || error.code === "ENOTDIR") return null;
-    throw error;
-  }
-}
-
-function observeRegisteredWorktree(wt, common) {
-  const identity = verifyRegisteredWorktree(wt, common);
-  if (!identity) return null;
-  const status = git(wt.path, ["--no-optional-locks", "status", "--porcelain", "--untracked-files=all"], { allowFailure: true });
-  return status.status === 0 ? { ...identity, flag: status.stdout.trim() ? "dirty" : "clean" } : null;
-}
-
-export function discoverWorktrees(repoRoot) {
-  const res = git(repoRoot, ["worktree", "list", "--porcelain", "-z"], { allowFailure: true });
-  if (res.status !== 0) throw new Error("Worktree inventory unavailable");
-  const blocks = res.stdout.split("\0\0").filter(Boolean);
-  const entries = [];
-  for (const [index, block] of blocks.entries()) {
-    const [location, ...fields] = block.split("\0");
-    const worktreePath = location.slice("worktree ".length);
-    if (!location.startsWith("worktree ") || !path.isAbsolute(worktreePath)) throw new Error("Worktree inventory unavailable");
-    if (fields.includes("bare")) continue;
-    let head;
-    let branch = null;
-    let prunable = false;
-    for (const field of fields) {
-      if (field.startsWith("HEAD ")) {
-        const value = field.slice("HEAD ".length);
-        if (/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(value)) head = /^0+$/.test(value) ? null : value;
-      }
-      else if (field.startsWith("branch refs/heads/")) branch = field.slice("branch refs/heads/".length);
-      else if (field === "prunable" || field.startsWith("prunable ")) prunable = true;
-    }
-    if (head === undefined) throw new Error("Worktree inventory unavailable");
-    entries.push({
-      path: worktreePath,
-      head,
-      branch,
-      prunable,
-      isPrimary: index === 0,
-    });
-  }
-  if (!entries.length) throw new Error("Worktree inventory unavailable");
-  return entries;
-}
-
-export function worktreeMatchesBrief(wt, changeId) {
-  const identities=wt.changeIds??worktreeChangeIds(wt);
-  return identities.length===1&&identities[0]===changeId;
-}
-
-function worktreeChangeIds(wt,bindingId) {
-  const explicit = [bindingId, ...changeIdTokens(wt.branch)].filter(Boolean);
-  const observed = explicit.length ? explicit : changeIdTokens(path.basename(wt.path));
-  return [...new Set(observed)];
-}
-
-function selectWorktreeForBrief(data, matches) {
-  if (matches.length === 0) return null;
-  if (matches.length === 1) return matches[0];
-  if (data.worktree_head) {
-    const exact = matches.find((wt) => wt.head === data.worktree_head);
-    if (exact) return exact;
-  }
-  const stage = String(data.stage ?? "").toLowerCase();
-  const preferClosure = stage.includes("closure") || stage.includes("finish") || stage.includes("archive");
-  const preferredPrefix = preferClosure ? "closure/" : "change/";
-  return matches.find((wt) => wt.branch?.startsWith(preferredPrefix)) ?? matches[0];
-}
-
-export function extractChangeIdToken(text) {
-  return changeIdTokens(text)[0]??null;
-}
-
-function changeIdTokens(text) {
-  return [...String(text??"").matchAll(/\b([a-z][a-z0-9]*(?:-[a-z0-9]+)*-([0-9a-hjkmnp-tv-z]{26}))\b/g)]
-    .filter((match)=>ulidPattern.test(match[2])).map((match)=>match[1]);
-}
-
-function findLocalWorktreeBindings(local, project, allowUnscopedFallback, allRepoProjects = []) {
-  if (/^---\r?\nprojects:(?: |\r?\n)/.test(local)) return [];
-  const lines = local.replace(/\r\n/g, "\n").split("\n").filter((line) => line.includes("Active Worktree"));
-  const scoped = lines.filter((line) => line.includes(`\`${project}\``));
-  let selected = scoped;
-  if (selected.length === 0 && allowUnscopedFallback) {
-    const otherProjects = allRepoProjects.filter((name) => name !== project);
-    selected = lines.filter((line) => !otherProjects.some((other) => line.includes(`\`${other}\``)));
-  }
-  const bindings = [];
-  for (const line of selected) {
-    const wtPath = extractPath(line);
-    if (!wtPath) continue;
-    bindings.push({
-      path: wtPath,
-      changeId: extractChangeIdToken(line) ?? extractChangeIdToken(path.basename(wtPath)),
-    });
-  }
-  return bindings;
-}
-
-export function findLocalBinding(local, label, project, fallbackMarker, expectedRepository) {
-  if (local.replace(/\r\n/g, "\n").match(/^---\nprojects:(?: |\n)/)) {
-    if (label !== "Target Repository") return null;
-    const binding = readBindings(local).find((entry) => entry.project_key === project);
-    return binding && expectedRepository && binding.repository === expectedRepository ? binding.repository_root : null;
-  }
-  const lines = local.replace(/\r\n/g, "\n").split("\n").filter((line) => line.includes(label));
-  const projectLine = lines.find((line) => line.includes(`\`${project}\``));
-  if (projectLine) return extractPath(projectLine);
-  if (fallbackMarker === null) return null;
-  const fallbackLine = fallbackMarker ? lines.find((line) => line.includes(`\`${fallbackMarker}\``)) : lines[0];
-  return fallbackLine ? extractPath(fallbackLine) : null;
-}
-
-export function extractPath(line, homedir = os.homedir()) {
-  const match =
-    line.match(/:\*\*\s+`([^`]+)`/) ??
-    line.match(/`((?:\/|~[/\\]|[A-Za-z]:[/\\]|\\\\[^\\/`]+\\[^\\/`]+)[^`]*)`/);
-  if (!match) return null;
-  const raw = match[1];
-  if (raw.startsWith("~/") || raw.startsWith("~\\")) {
-    return path.join(homedir, raw.slice(2));
-  }
-  return raw;
 }
 
 function classifyCommitRelation(cwd, expectedHead, actualHead) {
@@ -1660,332 +659,6 @@ function classifyCommitRelation(cwd, expectedHead, actualHead) {
     return `behind ${count || "?"}`;
   }
   return "not_ancestor";
-}
-
-function briefTemplate(project, changeId, slug, title, lane) {
-  return [
-    "---",
-    `title: Change Brief — ${title}`,
-    "type: brief",
-    `project: ${project}`,
-    `slug: ${slug}`,
-    `change_id: ${changeId}`,
-    "github_issue: null",
-    `lane: ${lane}`,
-    "status: brief",
-    `updated: ${todayUtc()}`,
-    "---",
-    "",
-    `# Change Brief: ${title}`,
-    "",
-    "## Goal",
-    "",
-    "## Scope",
-    "",
-    "## Hard Invariants",
-    "",
-    "## Non-Goals",
-    "",
-    "## Done Looks Like",
-    "",
-  ].join("\n");
-}
-
-function activeBriefPath(root, project, lane, changeId) {
-  return safeVaultPath(root, `projects/${project}/briefs/${lane}/${changeId}.md`);
-}
-
-function shippedBriefPath(root, project, yearMonth, changeId) {
-  return safeVaultPath(root, `projects/${project}/briefs/shipped/${yearMonth}/${changeId}.md`);
-}
-
-export function locateActiveBrief(root, project, changeId) {
-  const matches = lanes
-    .map((lane) => activeBriefPath(root, project, lane, changeId))
-    .filter((file) => existsSync(file));
-  if (matches.length === 0) {
-    throw new Error(`Missing active brief ${changeId}.\nHint: run "node scripts/wiki.mjs view --project ${project}" to list active briefs.`);
-  }
-  if (matches.length > 1) throw new Error(`Duplicate active brief ${changeId}`);
-  return matches[0];
-}
-
-export function projectFile(root, project, name) {
-  return safeVaultPath(root, `projects/${project}/${name}`);
-}
-
-export function requireProject(root, project, command, available = projectNames(root)) {
-  if (!project || !available.includes(project)) {
-    const list = available.length > 0 ? available.join(", ") : "(none)";
-    throw new Error(
-      `Unknown project ${project ?? "(missing)"}.\nHint: available projects: ${list}. Run "node scripts/wiki.mjs ${command} --help" for usage.`,
-    );
-  }
-  return project;
-}
-
-function requireLane(lane, command) {
-  if (!lanes.includes(lane)) {
-    throw new Error(`lane must be now, next, later, or parked.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
-  }
-  return lane;
-}
-
-function requireChangeId(changeId, command) {
-  if (!changeId || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-[0-7][0-9a-hjkmnp-tv-z]{25}$/.test(changeId)) {
-    throw new Error(`Invalid --change-id.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
-  }
-  return changeId;
-}
-
-function requireSingleLine(value, label, command) {
-  if (!value || /[\]|\n\r]/.test(value)) {
-    throw new Error(`${label} must be a single line without ] or |.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
-  }
-  return value;
-}
-
-function requireDate(value) {
-  if (!validCalendarDate(value)) throw new Error("date must be a valid YYYY-MM-DD");
-  return value;
-}
-
-export function waveClose(root, values) {
-  return values["dry-run"] ? closeWave(root, values) : withLock(root, () => closeWave(root, values));
-}
-
-function waveShipments(root, values) {
-  const all = values.project === "all";
-  const primary = all ? null : requireProject(root, values.project, "wave-close");
-  const list = (value) => value.split(",").map((item) => item.trim()).filter(Boolean);
-  const main = list(values.ship ?? "");
-  const siblings = (values["also-ship"] ?? []).flatMap(list);
-  const validCommit = (sha) => /^[a-f0-9]{7,64}$/i.test(sha ?? "");
-  if ((main.length || !siblings.length || values.commit !== undefined) && !validCommit(values.commit)) {
-    throw new Error("wave-close requires --commit <sha>.");
-  }
-  const shipments = main.map((item) => {
-    const qualified = /^([^/]+)\/([^/]+)$/.exec(item);
-    if (!qualified && all) throw new Error("--project all requires project/change_id in --ship.");
-    return { project: qualified?.[1] ?? primary, changeId: qualified?.[2] ?? item, commit: values.commit, prs: values.prs };
-  });
-  for (const item of siblings) {
-    const match = /^([^:/@]+)[:/]([^:/@]+)@([^:/@]+)$/.exec(item);
-    if (!match || !validCommit(match[3])) throw new Error("Expected --also-ship <project>:<change_id>@<sha>.");
-    const [, project, changeId, commit] = match;
-    shipments.push({ project, changeId, commit });
-  }
-  const seen = new Set();
-  for (const { project, changeId } of shipments) {
-    requireProject(root, project, "wave-close");
-    requireChangeId(changeId, "wave-close");
-    const key = `${project}/${changeId}`;
-    if (seen.has(key)) throw new Error(`Duplicate shipment: ${key}`);
-    seen.add(key);
-  }
-  const project = primary ?? shipments[0]?.project;
-  if (!project) throw new Error("--project all requires at least one qualified shipment.");
-  return { project, shipments };
-}
-
-function applyWaveShipments(root, prepared) {
-  const trackedPaths = [];
-  const completed = [];
-  // Keep the index intact until every move has succeeded.
-  const move = (root, from, to, { source, beforeAttempt }) => {
-    mkdirSync(path.dirname(to), { recursive: true });
-    renameWithRetry(from, to, { cleanupSource: false, beforeAttempt() {
-      beforeAttempt();
-      safeVaultPath(root, path.relative(root, from));
-      safeVaultPath(root, path.relative(root, to));
-      assertFileSnapshot(from, source);
-      if (existsSync(to)) throw new Error(`Destination already exists: ${path.relative(root, to)}`);
-    } });
-  };
-  try {
-    for (const item of prepared) {
-      if (git(root, ["ls-files", "--error-unmatch", "--", item.from], { allowFailure: true }).status === 0) {
-        trackedPaths.push(item.from, item.to);
-      }
-      const { source, destination, original, text, checkRevision } = item;
-      updateAndMove(root, source, destination, original, text, checkRevision, move);
-      const shipped = fileSnapshot(destination);
-      completed.push({ item, shipped });
-    }
-    if (trackedPaths.length) git(root, ["add", "-A", "--", ...trackedPaths]);
-  } catch (error) {
-    const rollbackErrors = [];
-    for (const { item, shipped } of completed.reverse()) {
-      try {
-        updateAndMove(root, item.destination, item.source, shipped, item.original.bytes, item.checkRevision, move);
-      } catch (rollbackError) {
-        rollbackErrors.push(rollbackError);
-      }
-    }
-    if (rollbackErrors.length) throw new AggregateError([error, ...rollbackErrors], "Wave shipments could not be rolled back safely.");
-    throw error;
-  }
-}
-
-function closeWave(root, values) {
-  const { project, shipments } = waveShipments(root, values);
-  const waveId = values["wave-id"];
-  if (!waveId || !slugPattern.test(waveId) || waveId.length > 100) {
-    throw new Error('wave-close requires a valid lowercase kebab-case --wave-id (e.g. wave-2026-12-07-w14).');
-  }
-  const evidenceRoot = values["evidence-root"];
-  if (!evidenceRoot || !path.isAbsolute(evidenceRoot)) {
-    throw new Error("wave-close requires an absolute --evidence-root.");
-  }
-  const date = requireDate(values.date ?? todayUtc());
-  const dryRun = Boolean(values["dry-run"]);
-  const allProjects = values["plan-all"] || values.project === "all";
-
-  const events = (values.events ?? "")
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
-
-  let retroInput;
-  if (values["retro-file"]) {
-    const retroPath = path.resolve(values["retro-file"]);
-    if (!existsSync(retroPath)) throw new Error(`Missing --retro-file: ${retroPath}`);
-    try {
-      retroInput = JSON.parse(readFileSync(retroPath, "utf8"));
-    } catch {
-      throw new Error(`Malformed JSON in --retro-file: ${retroPath}`);
-    }
-  }
-  const retroCheck = validateRetrospective(retroInput);
-
-  const frictionRel = `waves/${waveId}-friction.json`;
-  const verificationRel = `waves/${waveId}-verification.json`;
-  const frictionAbs = safeVaultPath(evidenceRoot, frictionRel);
-  const verificationAbs = safeVaultPath(evidenceRoot, verificationRel);
-
-  const frictionObj = {
-    schema_version: 1,
-    project,
-    wave_id: waveId,
-    complete: true,
-    events,
-  };
-  const frictionBytes = Buffer.from(`${JSON.stringify(frictionObj, null, 2)}\n`, "utf8");
-  const frictionSha = sha256Hex(frictionBytes);
-  const verificationObj = {
-    schema_version: 1,
-    project,
-    wave_id: waveId,
-    date,
-    state: "completed",
-    friction_log: {
-      source: frictionRel,
-      sha256: frictionSha,
-    },
-    ...(retroCheck.retrospective && { retrospective: retroCheck.retrospective }),
-  };
-  const verificationBytes = Buffer.from(`${JSON.stringify(verificationObj, null, 2)}\n`, "utf8");
-
-  const shippedMoves = [];
-  const prepared = [];
-  const commitPaths = new Set();
-  for (const shipment of shipments) {
-    const { project: owner, changeId, commit, prs } = shipment;
-    const source = locateActiveBrief(root, owner, changeId);
-    const { data } = parseFrontmatter(readText(source));
-    const fallbackTitle = String(data.title ?? changeId).replace(/^Change Brief\s+[—-]\s+/i, "").replace(/[\]|]/g, "-");
-    const summary = values.summary ?? fallbackTitle;
-    const plan = prepareBriefShipment(root, { project: owner, "change-id": changeId, summary, commit, prs, date });
-    const dest = plan.destination;
-    const relFrom = path.relative(root, source).replaceAll("\\", "/");
-    const relTo = path.relative(root, dest).replaceAll("\\", "/");
-    shippedMoves.push({ changeId, from: relFrom, to: relTo, summary,
-      ...((values["also-ship"]?.length || owner !== project || values.project === "all") && { project: owner, commit }),
-    });
-    prepared.push({ ...plan, from: relFrom, to: relTo });
-    commitPaths.add(relFrom);
-    commitPaths.add(relTo);
-  }
-
-  const recapRel = `logs/wave-recaps/${project}/${waveId}.json`;
-  commitPaths.add(recapRel);
-  const prune = values["prune-pitfalls"] ? planPitfallsPrune(root, shipments) : null;
-  const recap = auditWave(root, {
-    project, evidenceRoot, waveRecord: verificationRel, shipments,
-    pitfallsContent: prune?.content, shippedIds: prune?.shippedIds,
-    inlineEvidence: { verification: verificationBytes, friction: frictionBytes },
-    retrospective: retroCheck.retrospective ?? undefined,
-  });
-  const persistRecap = prepareWaveRecap(root, recap, { writeRecap: true, writeBriefs: true, pruning: Boolean(prune) });
-  for (const item of recap.candidates) commitPaths.add(`projects/${project}/briefs/later/${item.change_id}.md`);
-  for (const file of prune?.commit_paths ?? []) commitPaths.add(file);
-
-  if (dryRun) {
-    return {
-      ok: true,
-      dry_run: true,
-      project,
-      wave_id: waveId,
-      date,
-      evidence: {
-        friction: frictionRel,
-        friction_sha256: frictionSha,
-        verification: verificationRel,
-      },
-      shipped: shippedMoves,
-      recap_path: recapRel,
-      retrospective: retroCheck.retrospective,
-      missing_retrospective_questions: retroCheck.missing,
-      retrospective_keys: RETROSPECTIVE_KEYS,
-      ...(prune && { pruned_rules: prune.pruned_rules }),
-      commit_paths: [...commitPaths].sort(),
-      git_commit_command: `git commit --only -m "chore(wiki): close ${waveId}" -- ${[...commitPaths].sort().join(" ")}`,
-    };
-  }
-
-  atomicWrite(frictionAbs, frictionBytes);
-  atomicWrite(verificationAbs, verificationBytes);
-  applyWaveShipments(root, prepared);
-  persistRecap.apply();
-  prune?.apply?.();
-
-  const vaultFindings = checkVault(root);
-  const failures = vaultFindings.filter((f) => f.severity === "fail");
-  const warnings = vaultFindings.filter((f) => f.severity === "warn");
-
-  let nextPlan = null;
-  try {
-    nextPlan = planWave(root, { project: allProjects ? "all" : project, readinessLint: true });
-  } catch (error) {
-    nextPlan = { error: error.message };
-  }
-
-  const sortedPaths = [...commitPaths].sort();
-  return {
-    ok: failures.length === 0 && warnings.length === 0,
-    dry_run: false,
-    project,
-    wave_id: waveId,
-    date,
-    evidence: {
-      friction: frictionRel,
-      friction_sha256: frictionSha,
-      verification: verificationRel,
-    },
-    shipped: shippedMoves,
-    recap_path: recapRel,
-    recap,
-    ...(prune && { pruned_rules: prune.pruned_rules }),
-    missing_retrospective_questions: retroCheck.missing,
-    wiki_check: {
-      ok: failures.length === 0 && warnings.length === 0,
-      failures,
-      warnings,
-    },
-    wave_plan: nextPlan,
-    commit_paths: sortedPaths,
-    git_commit_command: `git commit --only -m "chore(wiki): close ${waveId}" -- ${sortedPaths.join(" ")}`,
-  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

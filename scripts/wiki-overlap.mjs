@@ -1,66 +1,22 @@
-import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { briefIdClaims, fileSnapshot, git, lanes, matchesBriefIdentity, nativePathKey, parseFrontmatter, projectRepository, projectPlaybook, readText, safeVaultPath, sha256Hex, validCalendarDate, validChangeId } from "./lib.mjs";
-import { boundRepositoryState, isGitHubHost, privateSafe, readBindings } from "./scaffold.mjs";
-import { discoverWorktrees, gitAbsolutePath, verifyRegisteredWorktree, worktreeMatchesBrief, extractChangeIdToken, readLaneBriefs, readShippedBriefs, locateActiveBrief, projectFile, requireProject } from "./wiki.mjs";
+import {
+  changeMetadata, inspectPlanning, extractBriefDependencies, readGoalContract, extractMarkdownSection, extractBacktickSpans, resolveScopeToken,
+  normalizeScopePath, validSpecKey, extractSpecNamesFromText, collapseRedundantPaths, pathsOverlap,
+} from "./wiki-briefs.mjs";
+import { briefIdClaims, fileSnapshot, git, lanes, matchesBriefIdentity, parseFrontmatter, projectRepository, projectPlaybook, readText, safeVaultPath, sha256Hex, validCalendarDate, validChangeId } from "./lib.mjs";
+import { resolveStore, storeSettings } from "./scaffold-paths.mjs";
+import { boundRepositoryState, readBindings } from "./scaffold.mjs";
+import { claimProjectConfigured, claimProjection, validShippedBrief } from "./wiki-claims.mjs";
+import { githubRepo, matchesHead, pullIdentity, readClaim, sameBranchClaim, sameRemote } from "./wiki-publication-evidence.mjs";
+import { discoverWorktrees, gitAbsolutePath, verifyRegisteredWorktree, worktreeMatchesBrief, readLaneBriefs, readShippedBriefs, locateActiveBrief, localWikiBindings, projectFile, requireProject } from "./wiki.mjs";
 
-export { isGitHubHost };
-
-const IGNORED_SCOPE_TOKENS = new Set([
-  "win32",
-  "darwin",
-  "linux",
-  "now",
-  "next",
-  "later",
-  "parked",
-  "shipped",
-  "brief",
-  "active",
-  "frozen",
-  "executing",
-  "implementing",
-  "observation",
-  "true",
-  "false",
-  "null",
-  "none",
-  "json",
-  "ok",
-  "fail",
-  "warn",
-  "working",
-  "ready",
-  "blocked",
-  "done",
-  "tasks.md",
-  "proposal.md",
-  "design.md",
-  "spec.md",
-  "SKILL.md",
-  "STATE.md",
-  "SHIPPED.md",
-  "corrections.md",
-  "driver-handover.json",
-  "supervisor-decision.json",
-  "host.json",
-  "receipt.json",
-  "status.json",
-  "result.json",
-  "report.md",
-  "request.md",
-]);
-
-const KNOWN_ROOT_FILES = new Set([
-  "AGENTS.md",
-  "README.md",
-  "GLOSSARY.md",
-  "package.json",
-  "hot.md",
-  "index.md",
-  "log.md",
-]);
+export { renderOverlapCheck } from "./wiki-help.mjs";
+export {
+  readGoalContract, extractMarkdownSection, extractBacktickSpans, resolveScopeToken, normalizeScopePath,
+  validSpecKey, extractSpecNamesFromText, collapseRedundantPaths, pathsOverlap,
+} from "./wiki-briefs.mjs";
 
 export function overlapCheck(root, options = {}) {
   const project = requireProject(root, options.project, "overlap-check");
@@ -72,27 +28,21 @@ export function overlapCheck(root, options = {}) {
   }
   const seen = new Set();
   for (const id of ids) {
-    if (seen.has(id)) {
-      throw new Error(`Duplicate change_id "${id}" passed to overlap-check.\nHint: pass 2 or more distinct brief IDs.`);
-    }
+    if (seen.has(id)) throw new Error(`Duplicate change_id "${id}" passed to overlap-check.\nHint: pass 2 or more distinct brief IDs.`);
     seen.add(id);
   }
   return createOverlapCheck(root, project, options)(ids);
 }
 
-export function createOverlapCheck(root, project, { wave = false, online = false, githubApi } = {}) {
-  const repoContext = loadProjectRepoContext(root, project);
+export function createOverlapCheck(root, project, { wave = false, online = false, githubApi, claimEvidence, ...options } = {}) {
+  const repoContext = loadProjectRepoContext(root, project, options.listStores ?? options.fixture?.listStores, wave);
   if (wave && !repoContext.repoRoot) throw new Error("Missing verified repository identity for wave planning");
-  const repositoryIdentity = wave && repoContext.common ? {
-    root: nativePathKey(realpathSync.native(repoContext.repoRoot)),
-    common: nativePathKey(realpathSync.native(repoContext.common)),
-  } : null;
   const profileFile = projectFile(root, project, "PROJECT.md");
   const profile = existsSync(profileFile) ? projectPlaybook(readText(profileFile)) : { companions: [], missing: [] };
   if (profile.missing.length) throw new Error(`[project-playbook] Missing playbook entries for: ${profile.missing.join(", ")}`);
   const companions = new Set(profile.companions.map((item) => { const norm = normalizeScopePath(item); if (!norm) throw new Error("Invalid companion scope path"); return norm; }));
   const shipped = readShippedBriefs(root, project);
-  const shippedIds = new Set(shipped.map((item) => item.data.change_id).filter(Boolean));
+  const shippedIds = new Set();
   const activeLaneById = new Map();
   const activeClaims = wave ? new Map() : null;
   for (const lane of lanes) {
@@ -103,24 +53,30 @@ export function createOverlapCheck(root, project, { wave = false, online = false
   }
 
   const shippedClaims = wave ? new Map() : null;
-  if (shippedClaims) {
-    for (const item of shipped) countBriefClaims(item, shippedClaims);
-    shippedIds.clear();
-    for (const item of shipped) {
-      const { change_id: id, status, shipped_date: shippedDate, shipped_commit: commit, receipt_sha256: receipt, summary } = item.data;
-      if (matchesBriefIdentity(item, project, "shipped") && status === "shipped" &&
-        validCalendarDate(shippedDate) && shippedDate.slice(0, 7) === path.basename(path.dirname(item.file)) &&
-        /^(?:[a-f0-9]{7,40}|[a-f0-9]{64})$/i.test(commit ?? "") &&
-        (receipt === "none" || /^[a-f0-9]{64}$/i.test(receipt ?? "")) && summary &&
-        shippedClaims.get(id) === 1 && !activeClaims.has(id)) {
-        shippedIds.add(id);
-      }
-    }
+  if (shippedClaims) for (const item of shipped) countBriefClaims(item, shippedClaims);
+  for (const item of shipped) {
+    const id = item.data.change_id;
+    if (matchesBriefIdentity(item, project, "shipped") && validShippedBrief(item) &&
+        (!shippedClaims || (shippedClaims.get(id) === 1 && !activeClaims.has(id)))) shippedIds.add(id);
   }
+  const configured = !wave && claimProjectConfigured(root, project);
   return (ids) => {
     const candidateNotes = online ? new Map() : null;
-    const result = compareBriefs(root, project, ids, { repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes });
-    if (wave) result.repositoryIdentity = repositoryIdentity;
+    const claims = configured ? claimProjection(root, project, ids, { ...options, online }) : claimEvidence;
+    const result = compareBriefs(root, project, ids, { repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes, claims });
+    if (claims) {
+      result.claims = claims;
+      for (const id of ids) {
+        const observation = claims[id];
+        if (!observation || ["foreign-claim", "pending-unverifiable", "claim-lost", "dependency-blocked", "cas-conflict"].includes(observation.result)) {
+          const type = observation?.result ?? "pending-unverifiable";
+          result.conflicts.push({ type, briefs: [id], detail: `${id} claim or prerequisite: ${type}` });
+        }
+      }
+      result.ok = result.conflicts.length === 0;
+    } else {
+      result.claimStatus = "pending-unverifiable";
+    }
     if (!online) return result;
     try {
       const { repository, host } = repoContext;
@@ -164,11 +120,6 @@ export function createOverlapCheck(root, project, { wave = false, online = false
   };
 }
 
-const githubRepo = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-const commitSha = /^[a-f0-9]{40}$/;
-const refNumber = (value) => Number.isSafeInteger(value) && value > 0;
-const sameRemote = (left, right) => typeof left === "string" && typeof right === "string" && left.toLowerCase() === right.toLowerCase();
-
 function requestGitHub(host, endpoint, paginate) {
   const command = spawnSync("gh", ["api", "--hostname", host, "--method", "GET",
     ...(paginate ? ["--paginate", "--slurp"] : []), endpoint], {
@@ -178,54 +129,8 @@ function requestGitHub(host, endpoint, paginate) {
   return JSON.parse(command.stdout);
 }
 
-function referenceNumbers(value, identity, kind) {
-  if (!value || ["none", "null", "[]"].includes(value.trim())) return [];
-  return [...new Set(value.replace(/^\[|\]$/g, "").split(/[,\s]+/).filter(Boolean).map((token) => {
-    if (/^#?[1-9]\d*$/.test(token) && refNumber(Number(token.replace("#", "")))) return Number(token.replace("#", ""));
-    const url = new URL(token);
-    const match = /^\/([^/]+\/[^/]+)\/(issues|pull)\/([1-9]\d*)$/.exec(url.pathname);
-    if (url.protocol !== "https:" || url.host !== identity.host || url.username || url.password || url.search || url.hash ||
-        !match || !sameRemote(match[1], identity.repository) || match[2] !== kind || !refNumber(Number(match[3]))) {
-      throw new Error(`Invalid declared GitHub ${kind} reference`);
-    }
-    return Number(match[3]);
-  }))];
-}
-
-function readClaim(data, identity) {
-  const headRepo = data.head_repository ?? identity.repository;
-  const branch = data.head_branch ?? data.worktree_branch ?? data.branch ??
-    `${/closure|finish|archive/.test(data.stage ?? "") ? "closure" : "change"}/${data.change_id}`;
-  if (!validChangeId(data.change_id) || !githubRepo.test(headRepo) || !branch || /[\s\x00-\x1f]/.test(branch)) {
-    throw new Error("Unverified change branch identity");
-  }
-  const head = data.pr_head ?? data.worktree_head;
-  if (head && head !== "null" && !commitSha.test(head)) throw new Error("Invalid declared PR head");
-  return { branch, headRepo, head: commitSha.test(head ?? "") ? head : null,
-    issues: referenceNumbers(data.github_issue, identity, "issues"), pulls: referenceNumbers(data.prs, identity, "pull") };
-}
-
-function matchesHead(pull, claim) {
-  return sameRemote(pull.headRepo, claim.headRepo) && pull.headRef === claim.branch && (!claim.head || pull.headSha === claim.head);
-}
-
-function sameBranchClaim(left,right) {
-  return sameRemote(left.headRepo,right.headRepo) && left.branch === right.branch;
-}
-
-function pullIdentity(row, identity) {
-  const { base, head, html_url: url, number, state } = row ?? {};
-  const validSide = (side) => typeof side?.ref === "string" && side.ref.length > 0 && commitSha.test(side.sha) &&
-    githubRepo.test(side.repo?.full_name ?? "") && sameRemote(side.repo?.html_url, `https://${identity.host}/${side.repo?.full_name}`);
-  if (!refNumber(number) || !sameRemote(url, `https://${identity.host}/${identity.repository}/pull/${number}`) ||
-      !["open", "closed"].includes(state) || !validSide(base) || !validSide(head) || !sameRemote(base.repo.full_name, identity.repository)) {
-    throw new Error("Pull request identity or refs unavailable");
-  }
-  return { number, state, baseRef: base.ref, baseSha: base.sha, headRepo: head.repo.full_name, headRef: head.ref, headSha: head.sha };
-}
-
 export function verifyRemoteClaims(host, repository, active, api = requestGitHub) {
-  if (!isGitHubHost(host)) throw new Error("unsupported remote provider");
+  if (host !== "github.com" && !/^[a-z0-9.-]+\.ghe\.com$/.test(host ?? "")) throw new Error("unsupported remote provider");
   if (!githubRepo.test(repository ?? "")) throw new Error("repository identity unverified");
   const identity = { host, repository };
   const get = (endpoint, paginate = false) => api(host, `repos/${repository}/${endpoint}`, paginate);
@@ -315,12 +220,13 @@ function countBriefClaims(item, claims) {
   }
 }
 
-function compareBriefs(root, project, ids, { repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes }) {
+function compareBriefs(root, project, ids, { repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes, claims }) {
   const wave = activeClaims !== null;
   const sharedCompanions = new Set();
   const candidateSet = new Set(ids);
   const summaries = [];
   const conflicts = [];
+  const addConflict = (type, briefs, detail) => conflicts.push({ type, briefs, detail });
 
   for (const changeId of ids) {
     const file = locateActiveBrief(root, project, changeId);
@@ -328,15 +234,15 @@ function compareBriefs(root, project, ids, { repoContext, companions, shippedIds
     const snapshot = candidateNotes ? fileSnapshot(file) : null;
     const bytes = snapshot?.bytes ?? readFileSync(file);
     const { data, body } = parseFrontmatter(bytes.toString("utf8"));
+    const lane = path.basename(path.dirname(file));
     if (candidateNotes) {
-      const lane = path.basename(path.dirname(file));
       if (!matchesBriefIdentity({file,data}, project, lane) || data.change_id !== changeId) {
         throw new Error(`Invalid online candidate brief identity: ${changeId}`);
       }
       candidateNotes.set(changeId, {file,data,digest:snapshot.digest});
     }
     if (activeClaims) {
-      if (!matchesBriefIdentity({ file, data }, project, "next") || path.basename(path.dirname(file)) !== "next" ||
+      if (!matchesBriefIdentity({ file, data }, project, "next") || lane !== "next" ||
         activeClaims.get(changeId) !== 1 || shippedClaims.has(changeId)) {
         throw new Error("Ambiguous brief identity. Check the filename, project, change_id and lane.");
       }
@@ -345,78 +251,60 @@ function compareBriefs(root, project, ids, { repoContext, companions, shippedIds
           !data.depends_on.split(/[\s,]+/).every(validChangeId))) {
         throw new Error("Invalid depends_on. Use full brief IDs or none.");
       }
-      if (data.scope_specs?.trim() && data.scope_specs.split(",").some((part) => !part.trim())) {
+      if (data.scope_specs?.split(",").some((part) => !part.trim())) {
         throw new Error("Invalid scope_specs. Use comma-separated capability keys.");
       }
     }
-    const extracted = extractBriefScope(changeId, data, body, repoContext, { wave, online: Boolean(candidateNotes) });
+    const { paths, specs, readonlyScope, dependencies, unresolvedScope } =
+      extractBriefScope(changeId, data, body, repoContext, wave, Boolean(candidateNotes));
+    const exclusivePaths = paths.filter((file) => !companions.has(file));
     summaries.push({
       changeId,
-      lane: data.lane ?? path.basename(path.dirname(file)),
-      paths: extracted.paths,
-      exclusivePaths: extracted.paths.filter((p) => !companions.has(p)),
-      companionPaths: extracted.paths.filter((p) => companions.has(p)),
-      readonlyScope: extracted.readonlyScope,
-      specs: extracted.specs,
-      dependencies: extracted.dependencies.filter(({ target }) => target !== null),
+      lane: data.lane ?? lane,
+      paths,
+      exclusivePaths,
+      companionPaths: paths.filter((p) => companions.has(p)),
+      readonlyScope,
+      specs,
+      dependencies: dependencies.filter(({ target }) => target !== null),
       ...(activeClaims && { declaresDependencies: Boolean(data.depends_on), sourceSha256: sha256Hex(bytes), sourceData: data }),
     });
 
-    if (extracted.paths.length === 0 && extracted.specs.length === 0 && !extracted.readonlyScope) {
-      conflicts.push({
-        type: "unknown_scope",
-        briefs: [changeId],
-        detail: `${changeId} declares no extractable scope paths or capability specs (fail-closed)`,
-      });
+    if (!paths.length && !specs.length && !readonlyScope) {
+      addConflict("unknown_scope", [changeId],
+        `${changeId} declares no extractable scope paths or capability specs (fail-closed)`);
     }
-    if (extracted.paths.length && extracted.paths.every((p) => companions.has(p))) {
-      conflicts.push({ type: "companion_only_scope", briefs: [changeId], detail: `${changeId} declares only parallel companions (fail-closed)` });
+    if (paths.length && !exclusivePaths.length) {
+      addConflict("companion_only_scope", [changeId],
+        `${changeId} declares only parallel companions (fail-closed)`);
     }
-    for (const token of extracted.unresolvedScope) {
-      conflicts.push({ type: "unresolved_scope", briefs: [changeId], detail: `${changeId} has unresolved scope token ${JSON.stringify(token)}; declare concrete paths.` });
+    for (const token of unresolvedScope) {
+      addConflict("unresolved_scope", [changeId],
+        `${changeId} has unresolved scope token ${JSON.stringify(token)}; declare concrete paths.`);
     }
 
-    for (const dep of extracted.dependencies) {
-      if (dep.target === null) {
-        conflicts.push({
-          type: "unresolved_prerequisite",
-          briefs: [changeId],
-          detail: `${changeId} has an unresolved prerequisite link ${JSON.stringify(dep.unresolvedLink)} (${dep.source}); use a full brief ID in this project.`,
-        });
+    for (const { target, source, explicit, unresolvedLink } of dependencies) {
+      if (target === null) {
+        addConflict("unresolved_prerequisite", [changeId],
+          `${changeId} has an unresolved prerequisite link ${JSON.stringify(unresolvedLink)} (${source}); use a full brief ID in this project.`);
         continue;
       }
-      if (dep.target === changeId) {
-        if (activeClaims) {
-          conflicts.push({
-            type: "self_dependency",
-            briefs: [changeId],
-            detail: `${changeId} depends on itself (${dep.source})`,
-          });
-        }
+      if (target === changeId) {
+        if (activeClaims) addConflict("self_dependency", [changeId], `${changeId} depends on itself (${source})`);
         continue;
       }
-      if (candidateSet.has(dep.target)) {
-        conflicts.push({
-          type: "mutual_dependency",
-          briefs: [changeId, dep.target],
-          detail: `${changeId} references parallel candidate ${dep.target} (${dep.source})`,
-        });
-      } else if ((dep.explicit || activeClaims) && !shippedIds.has(dep.target)) {
-        const lane = activeLaneById.get(dep.target);
-        conflicts.push({
-          type: "unmet_prerequisite",
-          briefs: [changeId, dep.target],
-          detail: activeClaims
-            ? `${changeId} depends on ${dep.target} (${dep.source}); ${lane ? `still in briefs/${lane}/` : "no verified shipped brief"}`
-            : `${changeId} depends_on unshipped brief ${dep.target}${lane ? ` (in briefs/${lane}/)` : ""}`,
-        });
-      } else if (!dep.explicit && activeLaneById.has(dep.target)) {
-        const lane = activeLaneById.get(dep.target);
-        conflicts.push({
-          type: "unmet_prerequisite",
-          briefs: [changeId, dep.target],
-          detail: `${changeId} references unshipped brief ${dep.target} in briefs/${lane}/ (${dep.source})`,
-        });
+      if (candidateSet.has(target)) {
+        addConflict("mutual_dependency", [changeId, target],
+          `${changeId} references parallel candidate ${target} (${source})`);
+      } else if (!claims && (explicit || activeClaims) && !shippedIds.has(target)) {
+        const lane = activeLaneById.get(target);
+        addConflict("unmet_prerequisite", [changeId, target], activeClaims
+            ? `${changeId} depends on ${target} (${source}); ${lane ? `still in briefs/${lane}/` : "no verified shipped brief"}`
+            : `${changeId} depends_on unshipped brief ${target}${lane ? ` (in briefs/${lane}/)` : ""}`);
+      } else if (!claims && !explicit && activeLaneById.has(target)) {
+        const lane = activeLaneById.get(target);
+        addConflict("unmet_prerequisite", [changeId, target],
+          `${changeId} references unshipped brief ${target} in briefs/${lane}/ (${source})`);
       }
     }
   }
@@ -455,15 +343,12 @@ function compareBriefs(root, project, ids, { repoContext, companions, shippedIds
           }
         }
       }
-      for (const specA of left.specs) {
-        if (right.specs.includes(specA)) {
-          conflicts.push({
-            type: "spec_overlap",
-            briefs: [left.changeId, right.changeId],
-            spec: specA,
-            detail: `${left.changeId} and ${right.changeId} both modify capability spec "${specA}"`,
-          });
-        }
+      for (const spec of left.specs) {
+        if (!right.specs.includes(spec)) continue;
+        conflicts.push({
+          type: "spec_overlap", briefs: [left.changeId, right.changeId], spec,
+          detail: `${left.changeId} and ${right.changeId} both modify capability spec "${spec}"`,
+        });
       }
     }
   }
@@ -477,74 +362,39 @@ function compareBriefs(root, project, ids, { repoContext, companions, shippedIds
   };
 }
 
-export function renderOverlapCheck(result) {
-  const lines = [];
-  if (result.ok) {
-    const names = result.briefs.map((b) => b.changeId).join(", ");
-    if (result.sharedCompanions.length) {
-      lines.push(`overlap-check ok (with parallel_companions: ${result.sharedCompanions.join(", ")} — apply projects/${result.project}/PROJECT.md ## Parallelism & Conflict Playbook on rebase)`);
-    } else {
-      lines.push(`overlap-check ok (${result.project}: ${result.briefs.length} briefs disjoint — ${names})`);
-    }
-  } else {
-    lines.push(`overlap-check conflict (${result.project}: ${result.conflicts.length} conflict(s) across ${result.briefs.length} briefs)`);
-  }
-  for (const brief of result.briefs) {
-    const pathText = brief.paths.length > 0 ? brief.paths.join(", ") : "(none)";
-    const specText = brief.specs.length > 0 ? ` | specs: ${brief.specs.join(", ")}` : "";
-    lines.push(`  - ${brief.changeId} [${brief.lane}]: paths: ${pathText}${specText}`);
-  }
-  for (const conflict of result.conflicts) {
-    lines.push(`  ! [${conflict.type}] ${conflict.detail}`);
-  }
-  return lines.join("\n");
-}
-
-function loadProjectRepoContext(root, project, { readiness = false } = {}) {
+function loadProjectRepoContext(root, project, listStores, wave = false, skipUnbound = false) {
   const projFile = projectFile(root, project, "PROJECT.md");
   if (!existsSync(projFile) || !lstatSync(projFile).isFile()) throw new Error("Missing or invalid PROJECT.md for overlap-check");
   const projData = parseFrontmatter(readText(projFile)).data;
   const repository = projectRepository(projData, project);
-  const localFile = safeVaultPath(root, "_meta/local.md");
-  let binding;
-  if (existsSync(localFile)) {
-    privateSafe(root);
-    binding = readBindings(readText(localFile)).find((entry) => entry.project_key.toLowerCase() === project.toLowerCase());
-  }
+  const binding = readBindings(localWikiBindings(root)).find((entry) => entry.project_key.toLowerCase() === project.toLowerCase());
+  if (skipUnbound && !binding) return null;
   if (binding && (binding.project_key !== project || binding.repository !== repository)) throw new Error("PROJECT.md disagrees with private binding");
   let repoRoot = project === "wiki" && !repository ? root : null;
   const host = binding?.repository_host ?? "github.com";
   if (repository) {
     const state = binding ? boundRepositoryState(binding.repository_root, repository, host) : "missing private binding";
-    if (state !== "verified") throw new Error(`Repository identity could not be verified for overlap-check (${state})`);
-    repoRoot = binding.repository_root;
-  }
-  const unavailable = {
-    project, hasExternalRepo: Boolean(repository), repoRoot: null, repoFiles: null,
-    filesByBasename: new Map(), skillDirs: new Map(), topDirs: new Set(), directories: new Set(), worktrees: [],
-  };
-  if (!repoRoot || !existsSync(repoRoot)) return unavailable;
-  const filesystemOnly = (step, error) => ({
-    ...unavailable,
-    repoRoot,
-    repository,
-    // Git stderr and spawn error messages can include private checkout paths.
-    inventoryFailure: error?.code ? `${step} spawn error (${error.code})` : `${step} failed`,
-  });
-  try {
-    if (git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
-      return readiness ? filesystemOnly("rev-parse") : unavailable;
+    if (state === "verified") repoRoot = binding.repository_root;
+    else if (wave || state !== "missing path" || !storeSettings(projData, binding).externalStore) {
+      throw new Error(`Repository identity could not be verified for overlap-check (${state})`);
     }
-  } catch (error) {
-    if (readiness) return filesystemOnly("rev-parse", error);
-    throw error;
+  }
+  if (!repoRoot || !existsSync(repoRoot) || git(repoRoot, ["rev-parse", "--git-dir"], { allowFailure: true }).status !== 0) {
+    return { project, hasExternalRepo: Boolean(repository), repoRoot: null, repoFiles: null, filesByBasename: new Map(), skillDirs: new Map(), topDirs: new Set(), worktrees: [] };
   }
 
+  const store = resolveStore(root, projData, binding, listStores);
+  function dedicatedCheckout(repository_root) {
+    const linked = resolveStore(root, projData, { ...binding, repository_root }, listStores);
+    if (linked.checkout !== "dedicated" || linked.openspecStoreId !== store.openspecStoreId) {
+      throw new Error("Verify dedicated worktree binding via worktree-lifecycle.mjs and --store " + store.openspecStoreId);
+    }
+    return linked.openspecStoreRoot;
+  }
   let inventory;
   try {
     inventory = git(repoRoot, ["ls-files", "-z"]).stdout;
   } catch (error) {
-    if (readiness) return filesystemOnly("ls-files", error);
     throw new Error("Repository file inventory unavailable", { cause: error });
   }
   const files = inventory.split("\0").filter(Boolean);
@@ -569,6 +419,9 @@ function loadProjectRepoContext(root, project, { readiness = false } = {}) {
     project,
     repository,
     host,
+    ...store,
+    projData, binding,
+    dedicatedCheckout,
     hasExternalRepo: Boolean(repository),
     repoRoot,
     repoFiles,
@@ -581,176 +434,61 @@ function loadProjectRepoContext(root, project, { readiness = false } = {}) {
   };
 }
 
-function walkFilesRelative(dir, base = dir, out = []) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const abs = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkFilesRelative(abs, base, out);
-    else if (entry.isFile()) out.push(path.relative(base, abs).replaceAll("\\", "/"));
-  }
-  return out;
-}
-
-export function probeRepoHeadroom(root, project) {
-  let repoRoot = null;
-  try {
-    const context = loadProjectRepoContext(root, project);
-    repoRoot = context.repoRoot;
-  } catch {
-    return [];
-  }
-  if (!repoRoot || !existsSync(repoRoot)) return [];
-
-  const alerts = [];
-  const skillsRoot = path.join(repoRoot, "skills");
-  if (existsSync(skillsRoot) && lstatSync(skillsRoot).isDirectory()) {
-    for (const catEntry of readdirSync(skillsRoot, { withFileTypes: true })) {
-      if (!catEntry.isDirectory()) continue;
-      const catDir = path.join(skillsRoot, catEntry.name);
-      for (const skillEntry of readdirSync(catDir, { withFileTypes: true })) {
-        if (!skillEntry.isDirectory()) continue;
-        const skillDir = path.join(catDir, skillEntry.name);
-        const skillRel = `skills/${catEntry.name}/${skillEntry.name}`;
-        const files = walkFilesRelative(skillDir);
-        if (files.length >= 46) {
-          alerts.push({
-            project,
-            kind: "skill_file_cap",
-            path: skillRel,
-            value: files.length,
-            limit: 50,
-            pct: Math.round((files.length / 50) * 100),
-            detail: `${skillRel} has ${files.length}/50 files (>= 46 threshold)`,
-          });
-        }
-        const skillMd = path.join(skillDir, "SKILL.md");
-        if (skillEntry.name === "autonomous-implementation-review" && existsSync(skillMd)) {
-          const chars = readFileSync(skillMd, "utf8").length;
-          if (chars >= 5800) {
-            alerts.push({
-              project,
-              kind: "skill_md_chars",
-              path: `${skillRel}/SKILL.md`,
-              value: chars,
-              limit: 6500,
-              pct: Math.round((chars / 6500) * 100),
-              detail: `${skillRel}/SKILL.md is ${chars}/6500 chars (>= 5800 threshold)`,
-            });
-          }
-        }
-        const scriptsDir = path.join(skillDir, "scripts");
-        if (existsSync(scriptsDir) && lstatSync(scriptsDir).isDirectory()) {
-          for (const scriptFile of walkFilesRelative(scriptsDir)) {
-            if (!scriptFile.endsWith(".mjs")) continue;
-            const size = statSync(path.join(scriptsDir, scriptFile)).size;
-            if (size >= 49500) {
-              alerts.push({
-                project,
-                kind: "script_bytes",
-                path: `${skillRel}/scripts/${scriptFile}`,
-                value: size,
-                limit: 55000,
-                pct: Math.round((size / 55000) * 100),
-                detail: `${skillRel}/scripts/${scriptFile} is ${size}/55000 bytes (>= 49500 threshold)`,
-              });
-            }
-          }
-        }
-      }
-    }
-  }
-
-  const specsRoot = path.join(repoRoot, "openspec", "specs");
-  if (existsSync(specsRoot) && lstatSync(specsRoot).isDirectory()) {
-    for (const specEntry of readdirSync(specsRoot, { withFileTypes: true })) {
-      if (!specEntry.isDirectory()) continue;
-      const specFile = path.join(specsRoot, specEntry.name, "spec.md");
-      if (!existsSync(specFile)) continue;
-      const size = statSync(specFile).size;
-      if (size >= 38250) {
-        alerts.push({
-          project,
-          kind: "spec_bytes",
-          path: `openspec/specs/${specEntry.name}/spec.md`,
-          value: size,
-          limit: 45000,
-          pct: Math.round((size / 45000) * 100),
-          detail: `openspec/specs/${specEntry.name}/spec.md is ${size}/45000 bytes (>= 38250 threshold)`,
-        });
-      }
-    }
-  }
-
-  return alerts.sort((a, b) => b.pct - a.pct || a.path.localeCompare(b.path));
-}
-
-export function lintNextBriefs(root, project) {
+export function lintNextBriefs(root, project, options = {}) {
   const next = readLaneBriefs(root, project, "next", { includeInvalid: true });
-  if (!next.length) return [];
-  const repo = loadProjectRepoContext(root, project, { readiness: true });
-  if (!repo.repoRoot) throw new Error("Missing verified repository for readiness lint");
-  const findings = [];
-  if (repo.repoFiles === null) {
-    findings.push(`Git inventory is unavailable. Repository ${repo.repository ?? repo.project}: ${repo.inventoryFailure}. ` +
-      "Readiness is checking the filesystem only and cannot identify tracked paths missing from the checkout.");
+  const repo = loadProjectRepoContext(root, project, options.listStores ?? options.fixture?.listStores, false, !next.length);
+  if (!repo?.repoRoot) {
+    if (!next.length) return [];
+    throw new Error("Missing verified repository for readiness lint");
   }
+  const { findings } = inspectPlanning(repo.openspecStoreRoot ?? repo.repoRoot, repo.projData, repo.binding);
   const scopes = [];
   for (const item of next) {
     if (!matchesBriefIdentity(item, project, "next")) {
       findings.push(`${path.basename(item.file)} has invalid next brief identity`);
       continue;
     }
-    const { data } = item;
+    const { data, data: { change_id: id }, file } = item;
     let scope;
     try {
-      scope = extractBriefScope(data.change_id, data, parseFrontmatter(readText(item.file)).body, repo, { wave: true, readiness: true });
+      scope = extractBriefScope(id, data, parseFrontmatter(readText(file)).body, repo, true);
     } catch (error) {
-      findings.push(`${data.change_id} has unusable scope (${error.message})`);
+      findings.push(`${id} has unusable scope (${error.message})`);
       continue;
     }
-    for (const token of scope.unresolvedScope) findings.push(`${data.change_id} has unusable scope ${token}`);
+    for (const token of scope.unresolvedScope) findings.push(`${id} has unusable scope ${token}`);
     const observedDirectories = new Set();
     const plannedDirectories = new Set();
-    const specDirectories = new Set(scope.specs.map((spec) => `openspec/specs/${spec}`));
-    for (const name of new Set([...scope.paths, ...scope.declaredPaths.keys()])) {
+    for (const name of new Set([...scope.paths,...scope.declaredPaths.keys()])) {
       if (name === ".") continue;
-      const kind = scope.declaredPaths.get(name);
-      const missingScope = `${data.change_id} has missing scope ${name}`;
       try {
-        const absolute = safeVaultPath(repo.repoRoot, name);
+        const external = repo.externalStore && (name === "openspec" || name.startsWith("openspec/"));
+        const base = external ? scope.planningRoot : repo.repoRoot;
+        const absolute = safeVaultPath(base, name);
         const existing = lstatSync(absolute, { throwIfNoEntry: false });
+        const declared = scope.declaredPaths.get(name);
         if (existing) {
           if (existing.isDirectory()) observedDirectories.add(name);
-          if (kind === "directory" && !existing.isDirectory()) {
-            findings.push(`${data.change_id} declares directory scope ${name} but the path is not a directory`);
+          else if (declared === "directory") {
+            findings.push(`${id} declares directory scope ${name} but the path is not a directory`);
           }
           continue;
         }
-        const tracked = repo.repoFiles?.has(name) || repo.directories.has(name);
-        if (kind === "directory" && !tracked) {
-          plannedDirectories.add(name);
-        }
-        const pathKind = kind ?? (specDirectories.has(name) ? "directory" : "path");
-        let warning = missingScope;
-        if (tracked) {
-          warning += " (tracked in Git but missing from the checkout)";
-        } else if (repo.repoFiles !== null) {
-          warning += pathKind === "directory"
-            ? " (verify the directory name or confirm planned creation)"
-            : ` (possible typo or planned new ${pathKind})`;
-        } else {
-          warning += pathKind === "directory" ? " (directory, Git status unknown)" : " (Git status unknown)";
-        }
+        if (external && name.startsWith("openspec/specs/") && scope.specs.includes(name.slice("openspec/specs/".length)) &&
+            lstatSync(safeVaultPath(base, "openspec/specs"), { throwIfNoEntry: false })?.isDirectory()) continue;
+        if (declared === "directory" && !repo.repoFiles.has(name)) plannedDirectories.add(name);
         const parent = path.posix.dirname(name);
-        const parentPath = parent === "." ? repo.repoRoot : safeVaultPath(repo.repoRoot, parent);
-        findings.push(lstatSync(parentPath, { throwIfNoEntry: false })?.isDirectory()
-          ? warning : `${warning}. Parent directory ${parent} is missing or is not a directory`);
+        if (declared === "file" &&
+            lstatSync(parent === "." ? base : safeVaultPath(base, parent), { throwIfNoEntry: false })?.isDirectory()) continue;
       } catch (error) {
-        findings.push(`${data.change_id} has unsafe or inaccessible scope ${name} (${error.code ?? error.message})`);
+        findings.push(`${id} has unsafe or inaccessible scope ${name} (${error.code ?? error.message})`);
+        continue;
       }
+      findings.push(`${id} has missing scope ${name}`);
     }
     const skillPackages = new Set(scope.paths.map((name) => extractSkillPackage(name, (candidate) =>
       observedDirectories.has(candidate) || repo.directories.has(candidate) || plannedDirectories.has(candidate))).filter(Boolean));
-    scopes.push({ id: data.change_id, ...scope, observedDirectories, skillPackages });
+    scopes.push({ id, ...scope, observedDirectories, skillPackages });
   }
   for (const [index, left] of scopes.entries()) {
     for (const right of scopes.slice(index + 1)) {
@@ -774,46 +512,33 @@ export function lintNextBriefs(root, project) {
   return findings;
 }
 
-function extractBriefScope(changeId, data, body, repoContext, { wave, online = false, readiness = false }) {
+function extractBriefScope(changeId, data, body, repoContext, wave, online = false) {
   const pathSet = new Set();
   const specSet = new Set();
   const unresolvedScope = new Set();
   const declaredPaths = new Map();
   const scopeSection = extractMarkdownSection(body, "Scope");
 
-  const explicitSpecs = data.scope_specs?.trim();
-  if (explicitSpecs && !/^none$/i.test(explicitSpecs)) {
-    for (const raw of explicitSpecs.split(",")) {
-      const clean = raw.trim();
-      if (clean) specSet.add(clean);
-    }
+  if (data.scope_specs) {
+    for (const spec of String(data.scope_specs).split(",").map((key) => key.trim()).filter(Boolean)) specSet.add(spec);
   }
 
-  const openspec = readOpenSpecChangeScope(changeId, repoContext);
-  for (const p of openspec.paths) pathSet.add(p);
-  for (const s of openspec.specs) specSet.add(s);
+  const { paths, specs, planningRoot } = readOpenSpecChangeScope(changeId, repoContext);
+  for (const file of paths) pathSet.add(file);
+  for (const spec of specs) specSet.add(spec);
 
   const explicitPaths = data.scope_paths?.trim();
   const declaresReadonly = /^none$/i.test(explicitPaths ?? "");
-  const readonlyScope = declaresReadonly && pathSet.size === 0 && specSet.size === 0;
   if (explicitPaths && !declaresReadonly) {
     for (const raw of explicitPaths.split(",")) {
-      const token = raw.trim();
-      // Globs have no concrete path to stat. Overlap checks still require concrete scope.
-      if (readiness && /[*?\[]/.test(token)) continue;
-      try {
-        const norm = normalizeScopePath(token);
-        if (!norm || /^none$/i.test(token)) throw new Error("Invalid explicit brief scope path");
-        pathSet.add(norm);
-        if (/[/\\]$/.test(token)) declaredPaths.set(norm, "directory");
-        else if (!declaredPaths.has(norm)) declaredPaths.set(norm, "file");
-      } catch (error) {
-        if (!readiness) throw error;
-        unresolvedScope.add(`${JSON.stringify(token)} (${error.message})`);
-      }
+      const norm = normalizeScopePath(raw);
+      if (!norm || /^none$/i.test(raw.trim())) throw new Error("Invalid explicit brief scope path");
+      pathSet.add(norm);
+      if (/[/\\]$/.test(raw.trim())) declaredPaths.set(norm,"directory");
+      else if (!declaredPaths.has(norm)) declaredPaths.set(norm,"file");
     }
   }
-  if (!explicitPaths && (wave || online || openspec.paths.length === 0)) {
+  if (!explicitPaths && (wave || online || !paths.length)) {
     const plannedPaths = [...pathSet];
     for (const span of extractBacktickSpans(scopeSection)) {
       const resolved = resolveScopeToken(span, repoContext).filter((file) => !online ||
@@ -821,24 +546,20 @@ function extractBriefScope(changeId, data, body, repoContext, { wave, online = f
       const capabilities = extractSpecNamesFromText(span);
       if ((wave || online) && !resolved.length && /[/\\*?\[\]{}]|(?:^|\s)[\w.-]+\.[a-z0-9]+(?:$|\s)/i.test(span)) {
         const normalized = normalizeScopePath(span);
-        const coveredPath = normalized && plannedPaths.some((file) => file === normalized || file === "." || normalized.startsWith(file + "/"));
+        const coveredPath = normalized && plannedPaths.some((file) => file === "." || file === normalized || normalized.startsWith(file + "/"));
         const reference = normalizeScopePath(span.split("#", 1)[0]);
         const coveredSpec = [...capabilities].some((capability) => {
           const specPath = `openspec/specs/${capability}`;
-          return reference === specPath || reference === `${specPath}/spec.md`;
+          return reference === specPath || reference === `${specPath}/spec.md` || reference === `specs/${capability}/spec.md`;
         });
         if (!coveredPath && !coveredSpec) unresolvedScope.add(span);
       }
       for (const file of resolved) pathSet.add(file);
-      for (const cap of capabilities) {
-        specSet.add(cap);
-      }
+      for (const cap of capabilities) specSet.add(cap);
     }
   }
 
-  for (const cap of extractSpecNamesFromText(scopeSection)) {
-    specSet.add(cap);
-  }
+  for (const cap of extractSpecNamesFromText(scopeSection)) specSet.add(cap);
 
   for (const spec of specSet) {
     if (!validSpecKey(spec)) throw new Error("Invalid capability spec scope");
@@ -846,12 +567,13 @@ function extractBriefScope(changeId, data, body, repoContext, { wave, online = f
   }
   const dependencies = extractBriefDependencies(data, body, repoContext.project, wave);
   return {
+    planningRoot,
     paths: collapseRedundantPaths([...pathSet]),
     specs: [...specSet].sort(),
     dependencies,
     declaredPaths,
     unresolvedScope,
-    readonlyScope: readonlyScope && pathSet.size === 0 && specSet.size === 0,
+    readonlyScope: declaresReadonly && !pathSet.size && !specSet.size,
   };
 }
 
@@ -864,18 +586,26 @@ function readOpenSpecChangeScope(changeId, repoContext) {
     rootsToCheck.push(wt.path);
   }
   let evidence;
-  for (const candidateRoot of new Set([...rootsToCheck, repoContext.repoRoot])) {
+  const roots = repoContext.checkout === "dedicated" && rootsToCheck.length ?
+    [...rootsToCheck.map(repoContext.dedicatedCheckout), repoContext.openspecStoreRoot] :
+    repoContext.externalStore ? [repoContext.openspecStoreRoot] : [...rootsToCheck, repoContext.repoRoot];
+  for (const candidateRoot of new Set(roots)) {
     const changeDir = safeVaultPath(candidateRoot, `openspec/changes/${changeId}`);
     if (!existsSync(changeDir)) {
-      if (rootsToCheck.includes(candidateRoot)) throw new Error("Missing change directory in matching worktree");
+      if (!repoContext.externalStore && rootsToCheck.includes(candidateRoot)) throw new Error("Missing change directory in matching worktree");
       continue;
     }
     if (!lstatSync(changeDir).isDirectory()) throw new Error("Invalid change directory");
     const paths = [];
     const specs = [];
     const proposalFile = safeVaultPath(candidateRoot, `openspec/changes/${changeId}/proposal.md`);
-    if (!existsSync(proposalFile) || !lstatSync(proposalFile).isFile()) throw new Error("Missing or invalid proposal file");
-    const proposalText = readText(proposalFile);
+    const proposal = lstatSync(proposalFile, { throwIfNoEntry: false });
+    if (proposal ? !proposal.isFile() : !changeMetadata(changeDir)) throw new Error("Missing or invalid proposal file");
+    const proposalText = proposal ? readText(proposalFile) : customArtifacts(changeDir);
+    if (!proposal) {
+      for (const span of extractBacktickSpans(proposalText)) paths.push(...resolveScopeToken(span, repoContext));
+      specs.push(...extractSpecNamesFromText(proposalText));
+    }
     const contract = readGoalContract(proposalText);
     if (contract !== null) {
       let parsed;
@@ -896,151 +626,24 @@ function readOpenSpecChangeScope(changeId, repoContext) {
     if (evidence && (evidence.proposalText !== proposalText || JSON.stringify(evidence.specs) !== JSON.stringify(specs))) {
       throw new Error("Conflicting proposal evidence for matching worktrees");
     }
-    evidence = { proposalText, paths, specs };
+    evidence ??= { proposalText, paths, specs, planningRoot: candidateRoot };
   }
-  return { paths: evidence?.paths ?? [], specs: evidence?.specs ?? [] };
+  return { paths: evidence?.paths ?? [], specs: evidence?.specs ?? [], planningRoot: evidence?.planningRoot ?? repoContext.openspecStoreRoot ?? repoContext.repoRoot };
 }
 
-function readGoalContract(text) {
-  let fence = null;
-  let contract = null;
-  for (const line of text.split(/\r?\n/)) {
-    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-    if (fence) {
-      if (!fence.lines && marker && marker[1][0] === "`" && marker[2].trim().startsWith("openspec-goal-contract")) {
-        throw new Error("Invalid nested goal contract fence");
-      }
-      if (marker && marker[1][0] === fence.marker[0] && marker[1].length >= fence.marker.length && !marker[2].trim()) {
-        if (fence.lines) contract = fence.lines.join("\n");
-        fence = null;
-      } else {
-        fence.lines?.push(line);
-      }
-    } else if (marker && (marker[1][0] === "~" || !marker[2].includes("`"))) {
-      const info = marker[2].trim();
-      const goal = info.startsWith("openspec-goal-contract");
-      if (goal && (info !== "openspec-goal-contract" || contract !== null)) throw new Error("Invalid or multiple goal contract fences");
-      fence = { marker: marker[1], lines: goal ? [] : null };
+function customArtifacts(dir) {
+  const texts = [];
+  for (const name of readdirSync(dir).sort()) {
+    const file = path.join(dir, name);
+    const info = lstatSync(file);
+    if (info.isSymbolicLink()) throw new Error("Symbolic link in change artifacts");
+    if (info.isDirectory()) texts.push(customArtifacts(file));
+    else if (name.endsWith(".md")) {
+      if (!info.isFile() || info.size > 1048576) throw new Error("Invalid change artifact");
+      texts.push(readText(file));
     }
   }
-  if (fence?.lines) throw new Error("Invalid goal contract fence");
-  return contract;
-}
-
-function extractMarkdownSection(body, headingName) {
-  const lines = body.replace(/\r\n/g, "\n").split("\n");
-  const startRe = new RegExp(`^##\\s+${headingName}\\b`, "i");
-  let active = false;
-  let fenced = false;
-  const collected = [];
-  for (const line of lines) {
-    if (/^(```|~~~)/.test(line.trim())) {
-      fenced = !fenced;
-      if (active) collected.push(line);
-      continue;
-    }
-    if (!fenced && /^##\s+/.test(line)) {
-      if (active) break;
-      if (startRe.test(line)) active = true;
-      continue;
-    }
-    if (active) collected.push(line);
-  }
-  return collected.join("\n");
-}
-
-function extractBacktickSpans(text) {
-  const spans = [];
-  let fenced = false;
-  for (const line of text.split("\n")) {
-    if (/^(```|~~~)/.test(line.trim())) {
-      fenced = !fenced;
-      continue;
-    }
-    if (fenced) continue;
-    for (const match of line.matchAll(/`([^`\n]+)`/g)) {
-      spans.push(match[1].trim());
-    }
-  }
-  return spans;
-}
-
-function resolveScopeToken(rawSpan, repoContext) {
-  if (!rawSpan) return [];
-  let candidate = rawSpan.trim();
-  if (/\s/.test(candidate)) {
-    const parts = candidate.split(/\s+/);
-    if (parts[0] === "node" && parts[1]) {
-      candidate = parts[1];
-    } else if (/\.(?:mjs|cjs|js|ts|py|sh)$/.test(parts[0]) && /^[a-z0-9-]+$/i.test(parts[1] ?? "")) {
-      candidate = parts[0];
-    } else {
-      return [];
-    }
-  }
-
-  const hadTrailingSlash = /[/\\]$/.test(candidate.trim());
-  const norm = normalizeScopePath(candidate);
-  if (!norm) return [];
-  if (IGNORED_SCOPE_TOKENS.has(norm) || IGNORED_SCOPE_TOKENS.has(path.posix.basename(norm))) return [];
-  if (/(?:^|\/)(?:YYYY-MM(?:-DD)?|X\.Y\.Z)(?:\/|$)/.test(norm)) return [];
-
-  if (norm.includes("/")) {
-    const top = norm.split("/")[0];
-    if (
-      repoContext.hasExternalRepo &&
-      repoContext.repoFiles &&
-      (top === "briefs" || top === "logs") &&
-      !repoContext.topDirs.has(top)
-    ) {
-      return [];
-    }
-    return [norm];
-  }
-
-  if (hadTrailingSlash) {
-    if (!repoContext.repoFiles || repoContext.topDirs.has(norm)) return [norm];
-    return [];
-  }
-
-  if (KNOWN_ROOT_FILES.has(norm)) {
-    if (!repoContext.repoFiles || repoContext.repoFiles.has(norm)) return [norm];
-    return [];
-  }
-
-  if (repoContext.skillDirs.has(norm)) {
-    return [repoContext.skillDirs.get(norm)];
-  }
-
-  if (repoContext.filesByBasename.has(norm)) {
-    return repoContext.filesByBasename.get(norm);
-  }
-
-  if (!repoContext.repoFiles && /\.(?:mjs|cjs|js|ts|tsx|jsx|py|sh|rs|go)$/.test(norm)) {
-    return [norm];
-  }
-
-  return [];
-}
-
-function normalizeScopePath(raw) {
-  if (typeof raw !== "string") return null;
-  const trimmed = raw.trim().replace(/\\/g, "/");
-  if (!trimmed) return null;
-  if (trimmed.split("/").includes("..")) throw new Error("Unsafe scope path");
-  if (/[\s<>"{}*?:=|]/.test(trimmed)) return null;
-  if (/^(?:[-$~%/]|[A-Za-z]:)/.test(trimmed)) return null;
-  const stripped = trimmed.split("/").filter((part) => part && part !== ".").join("/") || (trimmed === "." ? "." : "");
-  if (!stripped || stripped === ".") {
-    return stripped === "." ? "." : null;
-  }
-  if (!/^[A-Za-z0-9._][A-Za-z0-9._/-]*$/.test(stripped)) return null;
-  if (/^\d+(?:\.\d+)*$/.test(stripped)) return null;
-  return stripped;
-}
-
-function validSpecKey(key) {
-  return key.split("/").every((component) => /^[a-z0-9][a-z0-9-]*$/.test(component));
+  return texts.join("\n");
 }
 
 function discoverSpecKeys(root, prefix = "") {
@@ -1058,78 +661,6 @@ function discoverSpecKeys(root, prefix = "") {
     }
   }
   return keys;
-}
-
-function extractSpecNamesFromText(text) {
-  const specs = new Set();
-  if (!text) return specs;
-  for (const m of text.matchAll(/\bopenspec\/specs\/([a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*?)(?:\/spec\.md|\/)?(?:\.)?(?=$|[#`\s"'“”‘’()[\]{}<>,;:!?*_~])/g)) {
-    specs.add(m[1]);
-  }
-  return specs;
-}
-
-function extractBriefDependencies(data, body, project, wave) {
-  const deps = [];
-  const seen = new Set();
-  if (data.depends_on && data.depends_on !== "none") {
-    for (const raw of String(data.depends_on).split(/[\s,]+/)) {
-      const target = raw.trim();
-      if (!target || seen.has(`explicit:${target}`)) continue;
-      seen.add(`explicit:${target}`);
-      deps.push({ target, explicit: true, source: "frontmatter depends_on" });
-    }
-  }
-
-  const lines = body.replace(/\r\n/g, "\n").split("\n");
-  let currentHeading = "";
-  let fenced = false;
-  for (const line of lines) {
-    if (/^(```|~~~)/.test(line.trim())) {
-      fenced = !fenced;
-      continue;
-    }
-    if (fenced) continue;
-    const hMatch = line.match(/^##\s+(.+?)\s*#*$/);
-    if (hMatch) {
-      currentHeading = hMatch[1].trim().toLowerCase();
-      continue;
-    }
-    if (!/\bdependenc(?:y|ies)\b|\bprerequisite/i.test(currentHeading)) continue;
-    for (const match of line.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)) {
-      const link = match[1].trim();
-      const normalizedLink = path.posix.normalize(link.replace(/\\/g, "/"));
-      const linkedProject = /(?:^|\/)projects\/([^/]+)\//.exec(normalizedLink)?.[1];
-      const rawTarget = path.posix.basename(wave ? normalizedLink : link, ".md");
-      const source = `section "${currentHeading}"`;
-      const id = wave ? (validChangeId(rawTarget) ? rawTarget : null) : extractChangeIdToken(rawTarget);
-      if ((linkedProject && linkedProject !== project) || (wave && !id)) {
-        deps.push({ target: null, unresolvedLink: link, source });
-        continue;
-      }
-      if (!id || seen.has(`explicit:${id}`) || seen.has(`body:${id}`)) continue;
-      seen.add(`body:${id}`);
-      deps.push({ target: id, explicit: false, source });
-    }
-  }
-  return deps;
-}
-
-function collapseRedundantPaths(paths) {
-  const sorted = [...new Set(paths)].sort((a, b) => a.length - b.length || a.localeCompare(b));
-  const kept = [];
-  for (const candidate of sorted) {
-    if (kept.some((parent) => candidate === parent || parent === "." || candidate.startsWith(`${parent}/`))) {
-      continue;
-    }
-    kept.push(candidate);
-  }
-  return kept.sort();
-}
-
-export function pathsOverlap(left, right) {
-  if (left === "." || right === ".") return true;
-  return left === right || left.startsWith(`${right}/`) || right.startsWith(`${left}/`);
 }
 
 function extractSkillPackage(relPath, isDirectory = () => true) {

@@ -1,0 +1,806 @@
+import { existsSync, readdirSync, unlinkSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {
+  assertFileSnapshot, assertUnlinkedPath, atomicWrite, fileSnapshot, generateChangeId, git, lanes, monthUtc,
+  moveFile, parseFrontmatter, projectNames, readText, safeVaultPath, sha256Hex, todayUtc, ulidPattern,
+  upsertField, validCalendarDate, validChangeId,
+} from "./lib.mjs";
+import { configFields, nodeInfo, parseConfig, readBindings, readConfig, safeTarget } from "./scaffold-paths.mjs";
+import { claimProjectConfigured, checkLaneCustody, requireIntakeOwner } from "./wiki-claims.mjs";
+import { prepareTransition } from "./wiki-transition.mjs";
+import { checkIssueIntakeAdmission } from "./wiki-issue-intake.mjs";
+
+function verifyCustody(root, values, owner, options) {
+  if (owner !== undefined || claimProjectConfigured(root, values.project)) {
+    return checkLaneCustody(root, values, owner, options);
+  }
+  options.checkLocal();
+}
+
+export function briefNew(root, values, { fixture, mint = generateChangeId } = {}) {
+  const project = requireProject(root, values.project, "brief-new");
+  const lane = requireLane(values.lane, "brief-new");
+  if (!["later", "parked"].includes(lane)) throw new Error("New briefs must enter Later or Parked");
+  const shared = claimProjectConfigured(root, project);
+  if (!shared && values.owner !== undefined) throw new Error("--owner requires a configured shared claim roster");
+  const owner = shared ? requireIntakeOwner(root, project, values.owner, fixture) : undefined;
+  const title = requireSingleLine(values.title, "Title", "brief-new");
+  if (!values.slug) {
+    throw new Error('Missing --slug.\nHint: run "node scripts/wiki.mjs brief-new --help" for an example.');
+  }
+  const changeId = mint(values.slug);
+  const destination = activeBriefPath(root, project, lane, changeId);
+  if (existsSync(destination)) throw new Error(`Brief already exists: ${changeId}`);
+  const commit = prepareTransition(root, values, [destination], `wiki: create ${changeId}`, null, fixture);
+  const written = atomicWrite(destination, briefTemplate(project, changeId, values.slug, title, lane, owner),
+    { createOnly: true, captureIdentity: Boolean(commit) });
+  commit?.(written);
+  return changeId;
+}
+
+export function briefMove(root, values, { dryRun = false, fixture } = {}) {
+  const project = requireProject(root, values.project, "brief-move");
+  const lane = requireLane(values.lane, "brief-move");
+  const changeId = requireChangeId(values["change-id"], "brief-move");
+  const source = locateActiveBrief(root, project, changeId);
+  const checkRevision = () => verifyLaneRevision(root, values);
+  const original = fileSnapshot(source);
+  const checkLocal = () => { checkRevision(); verifyExpectedSha(root, source, original.digest, values["expected-sha"]); };
+  const destination = activeBriefPath(root, project, lane, changeId);
+  const relFrom = path.relative(root, source);
+  const relTo = path.relative(root, destination);
+  const { data } = parseFrontmatter(original.bytes.toString("utf8"));
+  if (lane === "next" || lane === "now") {
+    const blocker = checkIssueIntakeAdmission(root, project, data, { online: values.online, gh: fixture?.issueGh });
+    if (blocker) throw new Error("Cannot promote GitHub issue brief: " + blocker);
+  }
+  if (path.resolve(source) === path.resolve(destination)) {
+    verifyCustody(root, values, data.owner, { dryRun, checkLocal, fixture });
+    return `[dry-run] brief-move: no-op (${relFrom} is already in ${lane})`;
+  }
+  if (existsSync(destination)) {
+    throw new Error(`Destination already exists: ${relTo}`);
+  }
+  const commit = !dryRun && prepareTransition(root, values, [source, destination], `wiki: move ${changeId} to ${lane}`, original, fixture);
+  verifyCustody(root, values, data.owner, { dryRun, checkLocal, fixture });
+  if (dryRun) {
+    return `[dry-run] brief-move: ${relFrom} -> ${relTo}`;
+  }
+  let text = original.bytes.toString("utf8");
+  text = upsertField(text, "project", project);
+  text = upsertField(text, "lane", lane);
+  if ((lane === "next" || lane === "now") && Object.hasOwn(data, "source_issue_sha256")) {
+    text = upsertField(text, "status", "ready");
+  }
+  text = upsertField(text, "updated", todayUtc());
+  const written = updateAndMove(root, source, destination, original, text, checkRevision, Boolean(commit));
+  commit?.(written, checkRevision);
+  return `brief-move ok`;
+}
+
+export function briefShip(root, values, { dryRun = false, fixture } = {}) {
+  const project = requireProject(root, values.project, "brief-ship");
+  const changeId = requireChangeId(values["change-id"], "brief-ship");
+  const summary = requireSingleLine(values.summary, "Summary", "brief-ship");
+  if (!values.commit) {
+    throw new Error('brief-ship requires --commit <sha>.\nHint: run "node scripts/wiki.mjs brief-ship --help" for an example.');
+  }
+  const date = requireDate(values.date ?? todayUtc());
+  const source = locateActiveBrief(root, project, changeId);
+  const checkRevision = () => verifyLaneRevision(root, values);
+  const original = fileSnapshot(source);
+  const originalText = original.bytes.toString("utf8");
+  const checkLocal = () => { checkRevision(); verifyExpectedSha(root, source, original.digest, values["expected-sha"]); };
+  const identity = parseFrontmatter(originalText).data;
+  if (identity.change_id !== changeId || identity.project !== project) throw new Error("Brief identity does not match selected project and change");
+  const destination = shippedBriefPath(root, project, monthUtc(date), changeId);
+  const relFrom = path.relative(root, source);
+  const relTo = path.relative(root, destination);
+  if (existsSync(destination)) {
+    throw new Error(`Destination already exists: ${relTo}`);
+  }
+  if (!/^(?:[a-f0-9]{7,40}|[a-f0-9]{64})$/i.test(values.commit) ||
+      !/^(?:none|[a-f0-9]{64})$/i.test(values.receipt ?? "none")) throw new Error("Invalid shipment commit or receipt");
+  const commit = !dryRun && prepareTransition(root, values, [source, destination], `wiki: ship ${changeId}`, original, fixture);
+  const custody = verifyCustody(root, values, identity.owner, { dryRun, ship: true, checkLocal, fixture });
+  if (dryRun) {
+    return `[dry-run] brief-ship: ${relFrom} -> ${relTo} (commit ${values.commit}, date ${date})`;
+  }
+  let text = originalText;
+  text = upsertField(text, "project", project);
+  text = upsertField(text, "lane", "shipped");
+  text = upsertField(text, "status", "shipped");
+  text = upsertField(text, "shipped_date", date);
+  text = upsertField(text, "shipped_commit", values.commit);
+  text = upsertField(text, "receipt_sha256", values.receipt || "none");
+  if (values.issue) text = upsertField(text, "github_issue", values.issue);
+  if (values.prs) text = upsertField(text, "prs", values.prs.split(",").map((p) => p.trim()).filter(Boolean).join(", "));
+  text = upsertField(text, "summary", summary);
+  text = upsertField(text, "updated", date);
+  try {
+    const written = updateAndMove(root, source, destination, original, text, checkRevision, Boolean(commit));
+    commit?.(written, checkRevision);
+  } catch (error) {
+    if (!custody) throw error;
+    throw new Error(`Shipment interrupted after retaining publication-pending custody at ${custody.head}. Reconcile before resuming the shipment. ${error.message}`, { cause: error });
+  }
+  return `brief-ship ok`;
+}
+
+function verifyLaneRevision(root, values) {
+  const head = values["expected-head"];
+  const ref = values["upstream-ref"];
+  const upstream = values["expected-upstream"];
+  if ((ref === undefined) !== (upstream === undefined) ||
+      (ref !== undefined && (!ref.startsWith("refs/remotes/") ||
+        git(root, ["check-ref-format",ref], {allowFailure:true}).status !== 0))) {
+    throw new Error("Use a valid remote-tracking --upstream-ref with --expected-upstream");
+  }
+  for (const [label, revision, expected] of [["HEAD","HEAD",head], ["upstream",ref,upstream]]) {
+    if (expected === undefined) continue;
+    if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(expected)) throw new Error(`Expected a full wiki ${label} commit ID`);
+    const observed = git(root, ["rev-parse","--verify",`${revision}^{commit}`], {allowFailure:true});
+    if (observed.status !== 0 || observed.stdout.trim() !== expected) {
+      throw new Error(`Wiki ${label} changed or could not be verified. Refresh Git state and revalidate the lane decision.`);
+    }
+  }
+  if (upstream !== undefined && git(root, ["merge-base","--is-ancestor",upstream,"HEAD"], {allowFailure:true}).status !== 0) {
+    throw new Error("Wiki HEAD does not contain the verified upstream. Rebase and revalidate the lane decision.");
+  }
+}
+
+function verifyExpectedSha(root, file, actual, expectedSha) {
+  if (!expectedSha) return;
+  if (!/^[0-9a-f]{64}$/i.test(expectedSha)) {
+    throw new Error(`Invalid --expected-sha "${expectedSha}". Hint: pass a 64-character hex SHA-256 digest of the source brief.`);
+  }
+  if (actual.toLowerCase() !== expectedSha.toLowerCase()) {
+    const rel = path.relative(root, file);
+    throw new Error(
+      `CAS conflict: ${rel} sha256 is ${actual}, expected ${expectedSha.toLowerCase()}.\nHint: re-read the brief (it may have been edited in Obsidian) and retry with its current SHA-256.`,
+    );
+  }
+}
+
+function updateAndMove(root, source, destination, original, updatedText, checkRevision, commit) {
+  if (path.resolve(source) !== path.resolve(destination) && existsSync(destination)) {
+    throw new Error(`Destination already exists: ${path.relative(root, destination)}`);
+  }
+  const checkSource = (snapshot) => {
+    safeVaultPath(root, path.relative(root, source));
+    assertFileSnapshot(source, snapshot);
+  };
+  if (commit) {
+    checkRevision();
+    checkSource(original);
+    const written = atomicWrite(destination, updatedText, { createOnly: true, captureIdentity: true });
+    try {
+      checkRevision();
+      checkSource(original);
+      unlinkSync(source);
+    } catch (error) {
+      try {
+        safeVaultPath(root, path.relative(root, destination));
+        assertFileSnapshot(destination, written);
+        unlinkSync(destination);
+      } catch (rollback) {
+        throw new Error(`Wiki destination needs reconciliation: ${rollback.message}`, { cause: error });
+      }
+      throw error;
+    }
+    return written;
+  }
+  const staged = atomicWrite(source, updatedText, {captureIdentity:true,beforeAttempt() {
+    checkRevision();
+    checkSource(original);
+  }});
+  try {
+    moveFile(root, source, destination, {source:staged,beforeAttempt:checkRevision});
+  } catch (error) {
+    try {
+      atomicWrite(source, original.bytes, {beforeAttempt() { checkSource(staged); }});
+    } catch (rollbackError) {
+      throw new Error(`Brief move could not be rolled back safely. Reconcile source and destination (${rollbackError.message})`, {cause:error});
+    }
+    throw error;
+  }
+}
+
+export function readLaneBriefs(root, project, lane, { includeInvalid = false } = {}) {
+  const dir = safeVaultPath(root, `projects/${project}/briefs/${lane}`);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => (entry.isFile() || includeInvalid) && entry.name.endsWith(".md"))
+    .map((entry) => {
+      const file = path.join(dir, entry.name);
+      try {
+        if (!entry.isFile()) throw new Error("Non-regular brief entry");
+        if (path.sep === "/" && entry.name.includes("\\")) throw new Error("Unsupported filename in brief lane");
+        safeVaultPath(root, path.relative(root, file));
+        return { file, data: parseFrontmatter(readText(file)).data };
+      } catch (error) {
+        if (!includeInvalid) throw error;
+        return { file, data: {}, invalid: true };
+      }
+    })
+    .sort((a, b) => String(b.data.updated ?? "").localeCompare(String(a.data.updated ?? "")) || a.file.localeCompare(b.file));
+}
+
+export function readShippedBriefs(root, project) {
+  const base = safeVaultPath(root, `projects/${project}/briefs/shipped`);
+  if (!existsSync(base)) return [];
+  const items = [];
+  for (const month of readdirSync(base, { withFileTypes: true })) {
+    if (!month.isDirectory()) continue;
+    if (path.sep === "/" && month.name.includes("\\")) throw new Error("Unsupported filename in shipped lane");
+    const dir = safeVaultPath(root, path.relative(root, path.join(base, month.name)));
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+      if (path.sep === "/" && entry.name.includes("\\")) throw new Error("Unsupported filename in shipped lane");
+      const file = safeVaultPath(root, path.relative(root, path.join(dir, entry.name)));
+      items.push({ file, data: parseFrontmatter(readText(file)).data });
+    }
+  }
+  return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
+}
+
+function briefTemplate(project, changeId, slug, title, lane, owner) {
+  return [
+    "---",
+    `title: Change Brief — ${title}`,
+    "type: brief",
+    `project: ${project}`,
+    `slug: ${slug}`,
+    `change_id: ${changeId}`,
+    "github_issue: null",
+    `lane: ${lane}`,
+    ...(owner === undefined ? [] : [`owner: ${owner}`]),
+    "status: brief",
+    `updated: ${todayUtc()}`,
+    "---",
+    "",
+    `# Change Brief: ${title}`,
+    "",
+    "## Goal",
+    "",
+    "## Scope",
+    "",
+    "## Hard Invariants",
+    "",
+    "## Non-Goals",
+    "",
+    "## Done Looks Like",
+    "",
+  ].join("\n");
+}
+
+function activeBriefPath(root, project, lane, changeId) {
+  return safeVaultPath(root, `projects/${project}/briefs/${lane}/${changeId}.md`);
+}
+
+function shippedBriefPath(root, project, yearMonth, changeId) {
+  return safeVaultPath(root, `projects/${project}/briefs/shipped/${yearMonth}/${changeId}.md`);
+}
+
+export function locateActiveBrief(root, project, changeId) {
+  const matches = lanes
+    .map((lane) => activeBriefPath(root, project, lane, changeId))
+    .filter((file) => existsSync(file));
+  if (matches.length === 0) {
+    throw new Error(`Missing active brief ${changeId}.\nHint: run "node scripts/wiki.mjs view --project ${project}" to list active briefs.`);
+  }
+  if (matches.length > 1) throw new Error(`Duplicate active brief ${changeId}`);
+  return matches[0];
+}
+
+export function projectFile(root, project, name) {
+  return safeVaultPath(root, `projects/${project}/${name}`);
+}
+
+export function requireProject(root, project, command) {
+  const available = projectNames(root);
+  if (!project || !available.includes(project)) {
+    const list = available.length > 0 ? available.join(", ") : "(none)";
+    throw new Error(
+      `Unknown project ${project ?? "(missing)"}.\nHint: available projects: ${list}. Run "node scripts/wiki.mjs ${command} --help" for usage.`,
+    );
+  }
+  return project;
+}
+
+function requireLane(lane, command) {
+  if (!lanes.includes(lane)) {
+    throw new Error(`lane must be now, next, later, or parked.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
+  }
+  return lane;
+}
+
+export function requireChangeId(changeId, command) {
+  if (!changeId || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-[0-7][0-9a-hjkmnp-tv-z]{25}$/.test(changeId)) {
+    throw new Error(`Invalid --change-id.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
+  }
+  return changeId;
+}
+
+export function requireSingleLine(value, label, command) {
+  if (!value || /[\]|\n\r]/.test(value)) {
+    throw new Error(`${label} must be a single line without ] or |.\nHint: run "node scripts/wiki.mjs ${command} --help" for usage.`);
+  }
+  return value;
+}
+
+export function requireDate(value) {
+  if (!validCalendarDate(value)) throw new Error("date must be a valid YYYY-MM-DD");
+  return value;
+}
+
+export function worktreeMatchesBrief(wt, changeId) {
+  const identities = wt.changeIds ?? worktreeChangeIds(wt);
+  return identities.length === 1 && identities[0] === changeId;
+}
+
+export function worktreeChangeIds(wt, bindingId) {
+  const explicit = [bindingId, ...changeIdTokens(wt.branch)].filter(Boolean);
+  const observed = explicit.length ? explicit : changeIdTokens(path.basename(wt.path));
+  return [...new Set(observed)];
+}
+
+export function selectWorktreeForBrief(data, matches) {
+  if (matches.length === 0) return null;
+  if (matches.length === 1) return matches[0];
+  if (data.worktree_head) {
+    const exact = matches.find((wt) => wt.head === data.worktree_head);
+    if (exact) return exact;
+  }
+  const stage = String(data.stage ?? "").toLowerCase();
+  const preferClosure = stage.includes("closure") || stage.includes("finish") || stage.includes("archive");
+  const preferredPrefix = preferClosure ? "closure/" : "change/";
+  return matches.find((wt) => wt.branch?.startsWith(preferredPrefix)) ?? matches[0];
+}
+
+export function findLocalWorktreeBindings(local, project, allowUnscopedFallback, allRepoProjects = []) {
+  if (/^---\r?\nprojects:(?: |\r?\n)/.test(local)) return [];
+  const lines = local.replace(/\r\n/g, "\n").split("\n").filter((line) => line.includes("Active Worktree"));
+  const scoped = lines.filter((line) => line.includes(`\`${project}\``));
+  let selected = scoped;
+  if (selected.length === 0 && allowUnscopedFallback) {
+    const otherProjects = allRepoProjects.filter((name) => name !== project);
+    selected = lines.filter((line) => !otherProjects.some((other) => line.includes(`\`${other}\``)));
+  }
+  const bindings = [];
+  for (const line of selected) {
+    const wtPath = extractPath(line);
+    if (!wtPath) continue;
+    bindings.push({
+      path: wtPath,
+      changeId: extractChangeIdToken(line) ?? extractChangeIdToken(path.basename(wtPath)),
+    });
+  }
+  return bindings;
+}
+
+export function findLocalBinding(local, label, project, fallbackMarker, expectedRepository) {
+  if (local.replace(/\r\n/g, "\n").match(/^---\nprojects:(?: |\n)/)) {
+    if (label !== "Target Repository") return null;
+    const binding = readBindings(local).find((entry) => entry.project_key === project);
+    return binding && expectedRepository && binding.repository === expectedRepository ? binding.repository_root : null;
+  }
+  const lines = local.replace(/\r\n/g, "\n").split("\n").filter((line) => line.includes(label));
+  const projectLine = lines.find((line) => line.includes(`\`${project}\``));
+  if (projectLine) return extractPath(projectLine);
+  if (fallbackMarker === null) return null;
+  const fallbackLine = fallbackMarker ? lines.find((line) => line.includes(`\`${fallbackMarker}\``)) : lines[0];
+  return fallbackLine ? extractPath(fallbackLine) : null;
+}
+
+export function extractPath(line, homedir = os.homedir()) {
+  const match =
+    line.match(/:\*\*\s+`([^`]+)`/) ??
+    line.match(/`((?:\/|~[/\\]|[A-Za-z]:[/\\]|\\\\[^\\/`]+\\[^\\/`]+)[^`]*)`/);
+  if (!match) return null;
+  const raw = match[1];
+  if (raw.startsWith("~/") || raw.startsWith("~\\")) {
+    return path.join(homedir, raw.slice(2));
+  }
+  return raw;
+}
+
+export function extractChangeIdToken(text) {
+  return changeIdTokens(text)[0]??null;
+}
+
+export function changeIdTokens(text) {
+  return [...String(text??"").matchAll(/\b([a-z][a-z0-9]*(?:-[a-z0-9]+)*-([0-9a-hjkmnp-tv-z]{26}))\b/g)]
+    .filter((match)=>ulidPattern.test(match[2])).map((match)=>match[1]);
+}
+
+export function extractBriefDependencies(data, body, project, wave) {
+  const deps = [];
+  const seen = new Set();
+  if (data.depends_on && data.depends_on !== "none") {
+    for (const raw of String(data.depends_on).split(/[\s,]+/)) {
+      const target = raw.trim();
+      if (!target || seen.has(`explicit:${target}`)) continue;
+      seen.add(`explicit:${target}`);
+      deps.push({ target, explicit: true, source: "frontmatter depends_on" });
+    }
+  }
+
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  let currentHeading = "";
+  let fenced = false;
+  for (const line of lines) {
+    if (/^(```|~~~)/.test(line.trim())) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) continue;
+    const hMatch = line.match(/^##\s+(.+?)\s*#*$/);
+    if (hMatch) {
+      currentHeading = hMatch[1].trim().toLowerCase();
+      continue;
+    }
+    if (!/\bdependenc(?:y|ies)\b|\bprerequisite/i.test(currentHeading)) continue;
+    for (const match of line.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)) {
+      const link = match[1].trim();
+      const normalizedLink = path.posix.normalize(link.replace(/\\/g, "/"));
+      const linkedProject = /(?:^|\/)projects\/([^/]+)\//.exec(normalizedLink)?.[1];
+      const rawTarget = path.posix.basename(wave ? normalizedLink : link, ".md");
+      const source = `section "${currentHeading}"`;
+      const id = wave ? (validChangeId(rawTarget) ? rawTarget : null) : extractChangeIdToken(rawTarget);
+      if ((linkedProject && linkedProject !== project) || (wave && !id)) {
+        deps.push({ target: null, unresolvedLink: link, source });
+        continue;
+      }
+      if (!id || seen.has(`explicit:${id}`) || seen.has(`body:${id}`)) continue;
+      seen.add(`body:${id}`);
+      deps.push({ target: id, explicit: false, source });
+    }
+  }
+  return deps;
+}
+
+const IGNORED_SCOPE_TOKENS = new Set([
+  "win32", "darwin", "linux", "now", "next", "later", "parked", "shipped", "brief", "active",
+  "frozen", "executing", "implementing", "observation", "true", "false", "null", "none", "json",
+  "ok", "fail", "warn", "working", "ready", "blocked", "done", "tasks.md", "proposal.md",
+  "design.md", "spec.md", "SKILL.md", "STATE.md", "SHIPPED.md", "corrections.md",
+  "driver-handover.json", "supervisor-decision.json", "host.json", "receipt.json", "status.json",
+  "result.json", "report.md", "request.md",
+]);
+
+const KNOWN_ROOT_FILES = new Set([
+  "AGENTS.md", "README.md", "GLOSSARY.md", "package.json", "hot.md", "index.md", "log.md",
+]);
+
+export function readGoalContract(text) {
+  let fence = null;
+  let contract = null;
+  for (const line of text.split(/\r?\n/)) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (!fence.lines && marker && marker[1][0] === "`" && marker[2].trim().startsWith("openspec-goal-contract")) {
+        throw new Error("Invalid nested goal contract fence");
+      }
+      if (marker && marker[1][0] === fence.marker[0] && marker[1].length >= fence.marker.length && !marker[2].trim()) {
+        if (fence.lines) contract = fence.lines.join("\n");
+        fence = null;
+      } else {
+        fence.lines?.push(line);
+      }
+    } else if (marker && (marker[1][0] === "~" || !marker[2].includes("`"))) {
+      const info = marker[2].trim();
+      const goal = info.startsWith("openspec-goal-contract");
+      if (goal && (info !== "openspec-goal-contract" || contract !== null)) throw new Error("Invalid or multiple goal contract fences");
+      fence = { marker: marker[1], lines: goal ? [] : null };
+    }
+  }
+  if (fence?.lines) throw new Error("Invalid goal contract fence");
+  return contract;
+}
+
+export function extractMarkdownSection(body, headingName) {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const startRe = new RegExp(`^##\\s+${headingName}\\b`, "i");
+  let active = false;
+  let fenced = false;
+  const collected = [];
+  for (const line of lines) {
+    if (/^(```|~~~)/.test(line.trim())) {
+      fenced = !fenced;
+      if (active) collected.push(line);
+      continue;
+    }
+    if (!fenced && /^##\s+/.test(line)) {
+      if (active) break;
+      if (startRe.test(line)) active = true;
+      continue;
+    }
+    if (active) collected.push(line);
+  }
+  return collected.join("\n");
+}
+
+export function extractBacktickSpans(text) {
+  const spans = [];
+  let fenced = false;
+  for (const line of text.split("\n")) {
+    if (/^(```|~~~)/.test(line.trim())) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) continue;
+    for (const match of line.matchAll(/`([^`\n]+)`/g)) {
+      spans.push(match[1].trim());
+    }
+  }
+  return spans;
+}
+
+export function resolveScopeToken(rawSpan, repoContext) {
+  if (!rawSpan) return [];
+  let candidate = rawSpan.trim();
+  if (/\s/.test(candidate)) {
+    const parts = candidate.split(/\s+/);
+    if (parts[0] === "node" && parts[1]) {
+      candidate = parts[1];
+    } else if (/\.(?:mjs|cjs|js|ts|py|sh)$/.test(parts[0]) && /^[a-z0-9-]+$/i.test(parts[1] ?? "")) {
+      candidate = parts[0];
+    } else {
+      return [];
+    }
+  }
+
+  const hadTrailingSlash = /[/\\]$/.test(candidate.trim());
+  const norm = normalizeScopePath(candidate);
+  if (!norm) return [];
+  if (IGNORED_SCOPE_TOKENS.has(norm) || IGNORED_SCOPE_TOKENS.has(path.posix.basename(norm))) return [];
+  if (/(?:^|\/)(?:YYYY-MM(?:-DD)?|X\.Y\.Z)(?:\/|$)/.test(norm)) return [];
+
+  if (norm.includes("/")) {
+    const top = norm.split("/")[0];
+    if (
+      repoContext.hasExternalRepo &&
+      repoContext.repoFiles &&
+      (top === "briefs" || top === "logs") &&
+      !repoContext.topDirs.has(top)
+    ) {
+      return [];
+    }
+    return [norm];
+  }
+
+  if (hadTrailingSlash) {
+    if (!repoContext.repoFiles || repoContext.topDirs.has(norm)) return [norm];
+    return [];
+  }
+
+  if (KNOWN_ROOT_FILES.has(norm)) {
+    if (!repoContext.repoFiles || repoContext.repoFiles.has(norm)) return [norm];
+    return [];
+  }
+
+  if (repoContext.skillDirs.has(norm)) {
+    return [repoContext.skillDirs.get(norm)];
+  }
+
+  if (repoContext.filesByBasename.has(norm)) {
+    return repoContext.filesByBasename.get(norm);
+  }
+
+  if (!repoContext.repoFiles && /\.(?:mjs|cjs|js|ts|tsx|jsx|py|sh|rs|go)$/.test(norm)) {
+    return [norm];
+  }
+
+  return [];
+}
+
+export function normalizeScopePath(raw) {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim().replace(/\\/g, "/");
+  if (!trimmed) return null;
+  if (trimmed.split("/").includes("..")) throw new Error("Unsafe scope path");
+  if (/[\s<>"{}*?:=|]/.test(trimmed)) return null;
+  if (/^(?:[-$~%/]|[A-Za-z]:)/.test(trimmed)) return null;
+  const stripped = trimmed.split("/").filter((part) => part && part !== ".").join("/") || (trimmed === "." ? "." : "");
+  if (!stripped || stripped === ".") {
+    return stripped === "." ? "." : null;
+  }
+  if (!/^[A-Za-z0-9._][A-Za-z0-9._/-]*$/.test(stripped)) return null;
+  if (/^\d+(?:\.\d+)*$/.test(stripped)) return null;
+  return stripped;
+}
+
+export function validSpecKey(key) {
+  return typeof key === "string" && key.length <= 200 && key.split("/").every(component => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(component));
+}
+
+export function extractSpecNamesFromText(text) {
+  const specs = new Set();
+  if (!text) return specs;
+  for (const m of text.matchAll(/(?<![\w/.-])(?:openspec\/)?specs\/([a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*?)(?:\/spec\.md|\/)?(?:\.)?(?=$|[#`\s"'“”‘’()[\]{}<>,;:!?*_~])/g)) {
+    if (validSpecKey(m[1])) specs.add(m[1]);
+  }
+  return specs;
+}
+
+export function collapseRedundantPaths(paths) {
+  const sorted = [...new Set(paths)].sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const kept = [];
+  for (const candidate of sorted) {
+    if (kept.some((parent) => candidate === parent || parent === "." || candidate.startsWith(`${parent}/`))) {
+      continue;
+    }
+    kept.push(candidate);
+  }
+  return kept.sort();
+}
+
+export function pathsOverlap(left, right) {
+  if (left === "." || right === ".") return true;
+  return left === right || left.startsWith(`${right}/`) || right.startsWith(`${left}/`);
+}
+
+const mapping = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const nonempty = value => typeof value === "string" && Boolean(value.trim());
+const kebab = value => nonempty(value) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+const only = (value, names) => mapping(value) && Object.keys(value).every(key => names.includes(key));
+
+function collectLifecycle(block, actions, triggers) {
+  if (!only(block, ["actions", "triggers"])) throw new Error("Invalid lifecycle mapping");
+  const { actions: definitions = {}, triggers: entries = [] } = block;
+  if (!mapping(definitions) || !Array.isArray(entries)) throw new Error("Invalid lifecycle actions or triggers");
+  for (const [id, action] of Object.entries(definitions)) {
+    if (!kebab(id) || Object.hasOwn(actions, id) || !only(action, ["instructions", "description", "title"]) ||
+        !nonempty(action.instructions) || !Object.values(action).every(nonempty)) {
+      throw new Error("Invalid or conflicting lifecycle action");
+    }
+    actions[id] = Object.fromEntries(Object.keys(action).sort().map(key => [key, action[key]]));
+  }
+  const seen = new Set();
+  for (const entry of entries) {
+    if (!only(entry, ["on", "action", "mode"])) throw new Error("Invalid lifecycle trigger fields");
+    const { on, action, mode } = entry;
+    if (!nonempty(on) || !/^(?:change\.(?:create|apply|archive)\.(?:before|completed)|custom\.[a-z0-9]+(?:[.-][a-z0-9]+)*)$/.test(on) ||
+        !kebab(action) || !Object.hasOwn(definitions, action) || !["suggest", "auto"].includes(mode) ||
+        seen.has(on + ":" + action)) throw new Error("Invalid or duplicate lifecycle trigger");
+    seen.add(on + ":" + action);
+    triggers.push({ action, mode, on });
+  }
+}
+
+function presetBlocks(root, links, names, issues) {
+  if (!Array.isArray(links)) throw new Error("Invalid presets list");
+  const blocks = [];
+  const uninspected = [];
+  for (const link of links) {
+    const local = mapping(link) && Object.hasOwn(link, "path");
+    if (!only(link, local ? ["path", "use"] : ["repo", "sha", "use"]) ||
+        !Array.isArray(link.use) || !link.use.length || !link.use.every(kebab) ||
+        (local ? !nonempty(link.path) || /^(?:~|[a-z]:(?![\\/])|[\\/]{2})/i.test(link.path) :
+          !nonempty(link.repo) || typeof link.sha !== "string" || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(link.sha))) {
+      throw new Error("Invalid presets link");
+    }
+    for (const name of link.use) {
+      if (names.has(name)) throw new Error("Duplicate preset name");
+      names.add(name);
+      if (!local) {
+        uninspected.push(name);
+        continue;
+      }
+      if (link.path.trim() !== link.path || /[\0\r\n]/.test(link.path)) throw new Error("Invalid presets path");
+      const file = path.resolve(root, "openspec", link.path.replaceAll("\\", "/"), "presets", name + ".yaml");
+      const relative = path.relative(root, file);
+      if (path.isAbsolute(relative) || relative === ".." || relative.startsWith(".." + path.sep)) {
+        issues.push("uncontained local preset path: " + name);
+        uninspected.push(name);
+        continue;
+      }
+      let source;
+      try {
+        assertUnlinkedPath(file);
+        const info = nodeInfo(file);
+        if (!info?.isFile() || info.size > 1048576) throw new Error("Unsafe local preset file");
+        source = readText(file);
+      } catch (error) {
+        if (error.code === "WIKI_SYMLINK") issues.push("uncontained local preset path: " + name);
+        uninspected.push(name);
+        continue;
+      }
+      const preset = configFields(source, "planning");
+      if (Object.hasOwn(preset, "lifecycle")) blocks.push(preset.lifecycle);
+    }
+  }
+  return { blocks, uninspected };
+}
+
+export function inspectPlanning(root, profile = {}, binding = {}) {
+  const names = new Set();
+  const issues = [];
+  const summary = { status: "unconfigured", lifecycle_sha256: null, auto_triggers: [], issues };
+  try {
+    const { presets = [], lifecycle } = readConfig(root, "planning");
+    const { blocks, uninspected } = presetBlocks(root, presets, names, issues);
+    if (lifecycle !== undefined) blocks.push(lifecycle);
+    if (lifecycle !== undefined || presets.length) {
+      const actions = Object.create(null);
+      const triggers = [];
+      for (const block of blocks) collectLifecycle(block, actions, triggers);
+      const ordered = Object.fromEntries(Object.keys(actions).sort().map(id => [id, actions[id]]));
+      summary.status = "ok";
+      const links = presets.map(({ repo, sha, path: dir, use }) => repo
+        ? { repo: repo.trim(), sha: sha.toLowerCase(), use: [...use] }
+        : { path: dir.trim().replace(/\\/g, "/").replace(/^(?:\.\/)+/, "").replace(/\/+$/, "") || ".", use: [...use] });
+      summary.lifecycle_sha256 = sha256Hex(JSON.stringify({
+        ...(links.length && { presets: links }), actions: ordered, triggers,
+      }));
+      summary.auto_triggers = triggers.filter(entry => entry.mode === "auto");
+      const pins = [profile, binding].flatMap(data => Object.hasOwn(data, "trusted_lifecycle_sha256") ? [data.trusted_lifecycle_sha256] : []);
+      const policies = [profile, binding].map(data => data.lifecycle_policy).filter(value => value !== undefined);
+      const pinned = pins.length > 0 && pins.every(pin =>
+        typeof pin === "string" && pin.toLowerCase() === summary.lifecycle_sha256);
+      const trusted = policies.every(value => value === "trusted") && (uninspected.length ?
+        pinned && policies.length > 0 : pinned || (!pins.length && policies.length > 0));
+      if (uninspected.length && !trusted) {
+        issues.push("uninspected preset lifecycle (" + uninspected.join(", ") + "); pin trusted_lifecycle_sha256 after offline review");
+      }
+      if (summary.auto_triggers.length && !trusted) issues.push("untrusted mode: auto lifecycle triggers; pin trusted_lifecycle_sha256 after review");
+    }
+  } catch (error) {
+    summary.status = "invalid";
+    issues.push(/^Invalid |^Duplicate |^Unsafe local/.test(error.message) ? error.message : "Invalid lifecycle or presets YAML");
+  }
+  const findings = [...issues];
+  try { inspectChanges(root, names, findings); }
+  catch { findings.push("Unsafe or inaccessible OpenSpec changes directory"); }
+  return { lifecycle: summary, findings };
+}
+
+export function changeMetadata(dir) {
+  const file = safeTarget(dir, ".openspec.yaml");
+  const info = nodeInfo(file);
+  if (!info) return null;
+  if (!info.isFile() || info.size > 1048576) throw new Error("Invalid .openspec.yaml file");
+  const data = parseConfig(readText(file));
+  if ((!nonempty(data.schema) && !kebab(data.preset)) || ("preset" in data && !kebab(data.preset)) ||
+      ("schema" in data && !nonempty(data.schema))) throw new Error("Expected schema or preset in .openspec.yaml");
+  return data;
+}
+
+function hasFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).some(entry =>
+    !entry.isDirectory() || hasFiles(path.join(dir, entry.name)));
+}
+
+function inspectChanges(root, names, findings) {
+  const base = safeTarget(root, "openspec/changes");
+  if (!nodeInfo(base)) return;
+  const known = ["schema", "created", "goal", "affected_areas", "initiative", "skip_specs", "retire_capabilities", "preset"];
+  for (const entry of readdirSync(base, { withFileTypes: true })) {
+    const id = entry.name;
+    if (id === "archive" || id.startsWith(".")) continue;
+    if (entry.isSymbolicLink()) throw new Error("Unsafe change directory");
+    if (!entry.isDirectory()) continue;
+    const dir = path.join(base, id);
+    try {
+      for (const child of readdirSync(dir, { withFileTypes: true })) {
+        if (child.isSymbolicLink()) throw new Error("Unsafe change entry");
+        if (["specs", "archive"].includes(child.name) || !child.isDirectory()) continue;
+        if ([".openspec.yaml", "proposal.md"].some(file => nodeInfo(path.join(dir, child.name, file)))) {
+          findings.push(id + "/" + child.name + " unsupported nested change namespace");
+        }
+      }
+      const data = changeMetadata(dir);
+      if (!data) continue;
+      for (const key of Object.keys(data)) {
+        if (!known.includes(key) && !/^x-\S+$/.test(key)) findings.push(id + " unknown .openspec.yaml key " + key);
+      }
+      if (data.preset && !names.has(data.preset)) findings.push(id + " unlinked preset " + data.preset);
+      const specs = safeTarget(dir, "specs");
+      if (data.skip_specs === true && nodeInfo(specs) && hasFiles(specs)) findings.push(id + " skip_specs contradicts present specs");
+    } catch (error) {
+      findings.push(id + " invalid .openspec.yaml or change layout" + (error.message.startsWith("Expected schema") ? " (missing schema or preset)" : ""));
+    }
+  }
+}

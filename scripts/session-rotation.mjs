@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { atomicWrite, localGitEnv, readText, safeVaultPath, vaultRoot } from "./lib.mjs";
+import { publishBytes, readBytes, verifyPrivateDirectory } from "./record-io.mjs";
+import { assertUnlinkedPath, localGitEnv, readText, safeVaultPath, vaultRoot } from "./lib.mjs";
 import { privateSafe, readBindings } from "./scaffold.mjs";
 
 export const DEFAULT_THRESHOLD_PCT = 65;
@@ -35,7 +36,7 @@ function detectCompaction(text) {
   }
   return false;
 }
-const ACTIVE_TURN_RE = /Working|Running|Thinking|steps|Supervise|Act as Zero-Touch|agy|codex|claude|grok|hermes/i;
+const ACTIVE_TURN_RE = /\b(?:Working|Running|Thinking|steps)\b/i;
 const DEFAULT_VERIFY_TIMEOUT_MS = 15_000;
 const DEFAULT_VERIFY_INTERVAL_MS = 1_000;
 const MAX_READ_STDERR_LENGTH = 240;
@@ -49,7 +50,7 @@ export const VERIFIED_YOLO_SUPERVISOR_AGENTS = Object.freeze(["agy", "codex", "c
 
 const usage = `Usage:
   node scripts/session-rotation.mjs check [--transcript <path>] [--used-pct <n>] [--threshold-pct <n>] [--soft-bytes <n>] [--hard-bytes <n>] [--json]
-  node scripts/session-rotation.mjs rotate [--project <name|all>] --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> [--max-wall-hours <n>] [--auto-promote <true|false>] [--pause-file <path>] [--adapter orca|herdr] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--verify-timeout-ms <ms>] [--dry-run] [--json]
+  node scripts/session-rotation.mjs rotate [--project <name|all>] --wave <id> --records-root <dir> --deadline <iso> --waves-remaining <n> --max-wall-hours <n> --auto-promote <true|false> --adapter orca|herdr [--hold <text> ...] [--pause-file <path>] [--agent agy|codex|claude|grok|hermes] [--profile <hermes-profile>] [--zero-touch <true|false>] [--close-old-panes <true|false>] [--current-terminal <handle>] [--layout split|tab] [--repo-root <dir>] [--wiki-root <dir>] [--verify-timeout-ms <ms>] [--dry-run] [--json]
 `;
 
 function normalizeOutput(value) {
@@ -71,7 +72,7 @@ function sanitizeBlockedDetail(value) {
 
 function diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner) {
   // This second call is diagnostics-only and supplies details omitted by the rotation envelope.
-  const result = runner(process.execPath, [wikiScript, "wave-plan", "--project", project, "--readiness-lint", "--json"], {
+  const result = runner(process.execPath, [wikiScript, "wave-plan", ...(project === "all" ? [] : ["--project", project]), "--readiness-lint", "--json"], {
     cwd: wikiRoot,
     timeoutMs: READINESS_LINT_TIMEOUT_MS,
   });
@@ -120,13 +121,44 @@ function diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner) {
   return `${prefix}${boundedDetail}${suffix}`;
 }
 
+export function resolveExecutable(command, { platform = process.platform, env = process.env } = {}) {
+  if (platform !== "win32" || path.isAbsolute(command) || /[\\/]/.test(command)) return command;
+  const isFile = (file) => {
+    try { return Boolean(file && path.isAbsolute(file) && statSync(file).isFile()); }
+    catch { return false; }
+  };
+  if (command === "orca") {
+    const override = env.ORCA_CLI_COMMAND;
+    if (isFile(override)) return override;
+  }
+  for (const entry of (env.PATH ?? env.Path ?? "").split(";")) {
+    const directory = entry.trim().replace(/^"(.+)"$/, "$1");
+    if (!path.isAbsolute(directory)) continue;
+    const candidate = path.join(directory, command + ".exe");
+    if (isFile(candidate)) return candidate;
+  }
+  const fallback = command === "orca" ? "orca/resources/bin/orca.exe" : command === "herdr" ? "herdr-core/hc.exe" : null;
+  if (fallback && env.LOCALAPPDATA) {
+    const candidate = path.join(env.LOCALAPPDATA, "Programs", fallback);
+    if (isFile(candidate)) return candidate;
+  }
+  throw new Error("Cannot locate Windows executable for " + command);
+}
+
 function defaultRunner(command, args, options = {}) {
-  const res = spawnSync(command, args, {
+  const env = options.env ?? process.env;
+  let executable;
+  try {
+    executable = resolveExecutable(command, { env });
+  } catch (error) {
+    return { status: 1, stdout: "", stderr: error.message, error };
+  }
+  const res = spawnSync(executable, args, {
     encoding: "utf8",
     shell: false,
     timeout: options.timeoutMs ?? 30_000,
     cwd: options.cwd,
-    env: options.env ?? process.env,
+    env,
   });
   return {
     status: res.status ?? (res.error ? 1 : 0),
@@ -148,6 +180,8 @@ export function checkSessionSize(options = {}) {
     throw new Error("Expected --threshold-pct to be a number between 1 and 100.");
   }
 
+  if (![requiredPct, softBytes, hardBytes, softLines, hardLines].every((n) => Number.isFinite(n) && n > 0) ||
+      requiredPct > 100 || softBytes > hardBytes || softLines > hardLines) throw new Error("Invalid session thresholds");
   let usedPct = null;
   if (options.usedPct !== undefined && options.usedPct !== null && options.usedPct !== "") {
     const parsed = Number(options.usedPct);
@@ -166,9 +200,10 @@ export function checkSessionSize(options = {}) {
     const resolved = path.resolve(options.transcript);
     if (existsSync(resolved)) {
       transcriptPresent = true;
-      const stat = statSync(resolved);
-      measuredBytes = stat.size;
-      const text = readFileSync(resolved, "utf8");
+      assertUnlinkedPath(resolved);
+      const bytes = readBytes(resolved, 128 * 1024 * 1024);
+      measuredBytes = bytes.length;
+      const text = bytes.toString("utf8");
       measuredLines = text.length === 0 ? 0 : text.split(/\r?\n/).filter(Boolean).length;
       compacted = detectCompaction(text);
     }
@@ -230,7 +265,10 @@ export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, point
   if (/[\r\n]/.test(pointer)) {
     throw new Error("Rotation pointer must be a single line.");
   }
-  const safeQuote = (val) => `'${String(val).replaceAll("'", "''")}'`;
+  if ([pointer, profile, wikiRoot].some((value) => /[\x00-\x1f\x7f'‘’]/.test(value ?? ""))) {
+    throw new Error("Unsafe rotation command argument");
+  }
+  const safeQuote = (value) => `'${value}'`;
   let args;
   let deliverPointerViaPane = false;
   if (agent === "agy") {
@@ -250,7 +288,7 @@ export function buildAgentLaunchCommand({ agent = "agy", zeroTouch = true, point
       ? ["grok", "--always-approve", "--cwd", wikiRoot, pointer]
       : ["grok", "--cwd", wikiRoot, pointer];
   } else if (agent === "hermes") {
-    if (!profile || typeof profile !== "string" || !profile.trim()) {
+    if (typeof profile !== "string" || !/^[a-z0-9][a-z0-9_.-]*$/i.test(profile)) {
       throw new Error('Hermes rotation requires an explicit --profile <name> (fail-closed).');
     }
     args = zeroTouch
@@ -309,6 +347,7 @@ function normalizeFsPath(p) {
 }
 
 export function closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, currentTerminal = null, runner }) {
+  const isStale = (pane) => ["idle", "retired", "exited"].includes(pane.status ?? pane.state);
   const closedStaleHandles = [];
   const targetWiki = normalizeFsPath(wikiRoot);
   if (adapter === "orca") {
@@ -325,7 +364,7 @@ export function closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, curren
       const handle = term?.handle;
       if (!handle || handle === newHandle || (currentTerminal && handle === currentTerminal)) continue;
       if (!term.worktreePath || normalizeFsPath(term.worktreePath) !== targetWiki) continue;
-      const isSupervisorPane = Boolean(term.agentIdentity) || /supervisor/i.test(String(term.title ?? ""));
+      const isSupervisorPane = /\bsupervisor\b/i.test(String(term.title ?? "")) && isStale(term);
       if (!isSupervisorPane) continue;
       const closeRes = runner("orca", ["terminal", "close", "--terminal", handle, "--json"], { cwd: wikiRoot });
       if (closeRes.status === 0) closedStaleHandles.push(handle);
@@ -345,7 +384,7 @@ export function closeStaleSupervisorPanes({ adapter, wikiRoot, newHandle, curren
       if (!handle || handle === newHandle || (currentTerminal && handle === currentTerminal)) continue;
       const cwd = pane?.cwd ?? pane?.path ?? "";
       if (!cwd || normalizeFsPath(cwd) !== targetWiki) continue;
-      const isSupervisorPane = Boolean(pane?.agent_kind ?? pane?.agentIdentity) || /supervisor/i.test(String(pane?.title ?? pane?.label ?? ""));
+      const isSupervisorPane = /\bsupervisor\b/i.test(String(pane?.title ?? pane?.label ?? "")) && isStale(pane);
       if (!isSupervisorPane) continue;
       const closeRes = runner("herdr", ["pane", "close", handle], { cwd: wikiRoot });
       if (closeRes.status === 0) closedStaleHandles.push(handle);
@@ -370,9 +409,9 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   if (options.background) {
     throw new Error("Hidden background rotation (ConversationService) is forbidden when a visible pane adapter is active.");
   }
-  const adapter = options.adapter ?? "orca";
+  const adapter = options.adapter;
   if (!["orca", "herdr"].includes(adapter)) {
-    throw new Error(`Unsupported pane adapter "${adapter}". Expected orca or herdr.`);
+    throw new Error("Expected explicit --adapter orca or herdr.");
   }
   const agent = options.agent ?? "agy";
   const zeroTouch = options.zeroTouch !== false;
@@ -383,8 +422,19 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   const recordsRoot = options.recordsRoot;
   const deadline = options.deadline;
   const wavesRemaining = Number(options.wavesRemaining);
-  const maxWallHours = options.maxWallHours ?? "6";
-  const autoPromote = options.autoPromote ?? "true";
+  const { maxWallHours, autoPromote } = options;
+  if (!["number", "string"].includes(typeof maxWallHours) ||
+      !/^(?:0?\.\d+|[1-9]\d*(?:\.\d+)?)$/.test(String(maxWallHours)) ||
+      !Number.isFinite(Number(maxWallHours)) || Number(maxWallHours) <= 0) {
+    throw new Error("Expected an explicit positive finite --max-wall-hours.");
+  }
+  if (![true, false, "true", "false"].includes(autoPromote)) {
+    throw new Error("Expected explicit --auto-promote true or false.");
+  }
+  const holds = [options.holds, options.hold].flat().filter((value) => value !== undefined);
+  if (holds.some((value) => typeof value !== "string" || !value.trim() || /[\r\n]/.test(value))) {
+    throw new Error("Expected non-empty single-line --hold values.");
+  }
   const dryRun = Boolean(options.dryRun);
   const title = options.title ?? `Supervisor ${wave ?? "next"}`;
   const verifyTimeoutMs = options.verifyTimeoutMs ?? DEFAULT_VERIFY_TIMEOUT_MS;
@@ -408,7 +458,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     throw new Error("Expected --waves-remaining to be an integer >= 1 (halt wave train when 0).");
   }
 
-  const pauseFile = options.pauseFile ?? path.join(recordsRoot, "wave-train.pause");
+  const pauseFile = path.resolve(options.pauseFile ?? path.join(recordsRoot, "wave-train.pause"));
   if (existsSync(pauseFile)) {
     return {
       ok: false,
@@ -418,7 +468,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     };
   }
 
-  if (!options.skipCleanCheck) {
+  if (!options.skipCleanCheck || runner === defaultRunner) {
     const wikiFailure = checkCleanGitRepo(wikiRoot, "wiki", runner);
     if (wikiFailure) return rotationFailure(wikiFailure);
     if (options.repoRoot) {
@@ -439,17 +489,19 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     wikiScript,
     "wave-plan",
     "--project", project,
-    "--emit-rotation",
+    "--emit-rotation", "--dry-run",
     "--handover-file", handoverFile,
     "--rotation-file", rotationFile,
     "--deadline", deadline,
     "--waves-remaining", String(wavesRemaining),
     "--max-wall-hours", String(maxWallHours),
     "--auto-promote", String(autoPromote),
+    ...holds.map((hold) => `--hold=${hold}`),
     "--pause-file", pauseFile,
   ];
   const fullRes = runner(process.execPath, [...wavePlanBaseArgs, "--json"], { cwd: wikiRoot });
   if (fullRes.status !== 0) {
+    if (/empty next lane/.test(fullRes.stderr)) return rotationFailure(diagnoseEmptyRotationPlan(wikiScript, project, wikiRoot, runner));
     return rotationFailure(formatRunnerDiagnostic("wave-plan --emit-rotation failed", fullRes));
   }
   let fullPayload;
@@ -481,6 +533,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
   }
   const pointer = normalizeOutput(ptrRes.stdout);
   if (!pointer) return rotationFailure("wave-plan --emit-rotation --pointer returned an empty pointer.");
+  if (existsSync(pauseFile) || Date.parse(deadline) <= Date.now()) return rotationFailure("Rotation paused or expired");
   const launch = buildAgentLaunchCommand({ agent, zeroTouch, pointer, wikiRoot, profile: options.profile });
 
   if (dryRun) {
@@ -499,13 +552,17 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     };
   }
 
-  mkdirSync(waveDir, { recursive: true });
+  verifyPrivateDirectory(recordsRoot);
+  safeVaultPath(recordsRoot, "waves/" + wave);
+  mkdirSync(waveDir, { recursive: true, mode: 0o700 });
+  verifyPrivateDirectory(waveDir);
   const handoverDoc = {
     ...fullPayload.handover,
     ...(options.currentTerminal ? { prior_supervisor_handle: options.currentTerminal, prior_supervisor_adapter: adapter } : {}),
   };
-  atomicWrite(handoverFile, `${JSON.stringify(handoverDoc, null, 2)}\n`);
-  atomicWrite(rotationFile, `${fullPayload.rotation_prompt}\n`);
+  publishBytes(handoverFile, Buffer.from(JSON.stringify(handoverDoc, null, 2) + "\n"), { replace: true });
+  publishBytes(rotationFile, Buffer.from(fullPayload.rotation_prompt + "\n"), { replace: true });
+  if (existsSync(pauseFile) || Date.parse(deadline) <= Date.now()) return rotationFailure("Rotation paused or expired");
 
   let newHandle = null;
 
@@ -524,7 +581,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     } catch {
       newHandle = null;
     }
-    if (!newHandle) {
+    if (!newHandle || newHandle === options.currentTerminal) {
       return {
         ok: false,
         safeToRetirePredecessor: false,
@@ -542,6 +599,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
       return rotationFailure(formatRunnerDiagnostic("Failed to open new visible Herdr pane", splitRes));
     }
     newHandle = splitOutput.split(/\s+/)[0];
+    if (newHandle === options.currentTerminal) return rotationFailure("Successor must use a fresh pane");
     const sendRes = runner("herdr", ["pane", "send-text", newHandle, launch.commandString], { cwd: wikiRoot });
     if (sendRes.status !== 0) {
       return {
@@ -551,7 +609,9 @@ export function executeRotation(options = {}, runner = defaultRunner) {
         reason: formatRunnerDiagnostic(`Failed to send launch command to Herdr pane ${newHandle}`, sendRes),
       };
     }
-    runner("herdr", ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot });
+    if (runner("herdr", ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot }).status !== 0) {
+      return rotationFailure("Failed to submit Herdr launch");
+    }
   }
 
   const readArgs = adapter === "orca"
@@ -559,6 +619,7 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     : ["pane", "read", newHandle];
   const verifyDeadline = now() + verifyTimeoutMs;
   let remainingMs = verifyTimeoutMs;
+  let pointerPending = launch.deliverPointerViaPane;
   let verified = false;
   let lastReadStderr = "";
   while (remainingMs > 0) {
@@ -572,7 +633,15 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     if (readRes.status === 0 && remainingMs >= 0) {
       const stdout = String(readRes.stdout ?? "");
       const screenText = adapter === "orca" ? orcaScreenText(stdout) : stdout;
-      if (ACTIVE_TURN_RE.test(screenText)) {
+      if (pointerPending && /hermes/i.test(screenText)) {
+        const send = adapter === "orca" ? ["terminal", "send", "--terminal", newHandle, "--text", pointer, "--enter"] :
+          ["pane", "send-text", newHandle, pointer];
+        if (runner(adapter, send, { cwd: wikiRoot }).status !== 0 ||
+            (adapter === "herdr" && runner(adapter, ["pane", "send-keys", newHandle, "enter"], { cwd: wikiRoot }).status !== 0)) {
+          return rotationFailure("Failed to deliver Hermes pointer");
+        }
+        pointerPending = false;
+      } else if (!pointerPending && ACTIVE_TURN_RE.test(screenText)) {
         verified = true;
         break;
       }
@@ -596,6 +665,9 @@ export function executeRotation(options = {}, runner = defaultRunner) {
     };
   }
 
+  if (existsSync(pauseFile) || Date.parse(deadline) <= Date.now()) {
+    return { ...rotationFailure("Rotation paused or expired during startup"), newHandle };
+  }
   if (adapter === "orca") {
     runner("orca", ["terminal", "switch", "--terminal", newHandle, "--json"], { cwd: wikiRoot });
   }
@@ -640,6 +712,7 @@ function main() {
         "waves-remaining": { type: "string" },
         "max-wall-hours": { type: "string" },
         "auto-promote": { type: "string" },
+        hold: { type: "string", multiple: true },
         "pause-file": { type: "string" },
         adapter: { type: "string" },
         agent: { type: "string" },
@@ -686,6 +759,9 @@ function main() {
       return;
     }
     if (subcommand === "rotate") {
+      for (const key of ["zero-touch", "close-old-panes"]) {
+        if (values[key] !== undefined && !["true", "false"].includes(values[key])) throw new Error("Invalid --" + key);
+      }
       const zeroTouch = values["zero-touch"] === undefined ? true : values["zero-touch"] !== "false";
       const closeOldPanes = values["close-old-panes"] === undefined ? true : values["close-old-panes"] !== "false";
       const result = executeRotation({
@@ -696,6 +772,7 @@ function main() {
         wavesRemaining: values["waves-remaining"],
         maxWallHours: values["max-wall-hours"],
         autoPromote: values["auto-promote"],
+        holds: values.hold,
         pauseFile: values["pause-file"],
         adapter: values.adapter,
         agent: values.agent,

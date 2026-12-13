@@ -8,8 +8,12 @@ import { fileURLToPath } from "node:url";
 import {
   buildAgentLaunchCommand,
   checkSessionSize,
-  executeRotation,
+  executeRotation as rotateSession,
 } from "./session-rotation.mjs";
+
+function executeRotation(options, runner) {
+  return rotateSession({ adapter: "orca", maxWallHours: 6, autoPromote: true, ...options }, runner);
+}
 
 const rotationPlan = JSON.stringify({
   handover: {
@@ -22,6 +26,13 @@ const rotationPlan = JSON.stringify({
 function withTempDir(fn) {
   const dir = mkdtempSync(path.join(realpathSync.native(os.tmpdir()), "session-rotation-test-"));
   try {
+    if (process.platform === "win32") {
+      // Private rotation records require an owner-only fixture directory.
+      const acl = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
+        '$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value; icacls.exe $env:FIXTURE /inheritance:r /grant:r ("*" + $sid + ":(OI)(CI)F"); exit $LASTEXITCODE',
+      ], { env: { ...process.env, FIXTURE: dir }, encoding: "utf8" });
+      assert.equal(acl.status, 0, acl.stderr);
+    }
     return fn(dir);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -33,11 +44,13 @@ function initRotationVault(wikiRoot) {
   cpSync(fileURLToPath(new URL(".", import.meta.url)), path.join(wikiRoot, "scripts"), { recursive: true });
   writeFileSync(path.join(wikiRoot, "projects", "wiki", "PROJECT.md"), "---\ntitle: Wiki\ntype: project\n---\n");
   writeFileSync(path.join(wikiRoot, ".gitignore"), "/_meta/local.md\n");
+  mkdirSync(path.join(wikiRoot, "_meta"));
+  writeFileSync(path.join(wikiRoot, "_meta", "local.md"), "---\nprojects: []\n---\n");
   function git(...args) {
     const result = spawnSync("git", args, { cwd: wikiRoot, encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
   }
-  git("init");
+  git("init", "-b", "main");
   git("add", ".");
   git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "init");
   return git;
@@ -64,12 +77,12 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
       return spawnSync(process.execPath, [
         cli, "rotate", "--wiki-root", wikiRoot, "--records-root", recordsRoot,
         "--wave", "wave-test", "--deadline", deadline, "--waves-remaining", "2",
-        "--dry-run", "--json", ...flags,
+        "--adapter", "orca", "--max-wall-hours", "6", "--auto-promote", "true", "--dry-run", "--json", ...flags,
       ], { encoding: "utf8" });
     }
     function rotate(...flags) {
       const result = runRotation(...flags);
-      assert.equal(result.status, 0, result.stderr);
+      assert.equal(result.status, 0, result.stderr || result.stdout);
       return JSON.parse(result.stdout);
     }
     const all = rotate("--project", "all");
@@ -95,7 +108,6 @@ test("rotate --dry-run defaults to all projects and accepts an explicit project"
       return { project_key, project_path: `projects/${project_key}`, repository: `example/${project_key}`, repository_root };
     });
     const meta = path.join(wikiRoot, "_meta");
-    mkdirSync(meta);
     writeFileSync(path.join(meta, "local.md"), `---\nprojects: ${JSON.stringify(bindings)}\n---\n`);
     assert.deepEqual(rotate(), all);
 
@@ -350,8 +362,9 @@ test("executeRotation polls until startup verifies or times out, and closes stal
               terminals: [
                 { handle: "term_new", worktreePath: wikiDir, agentIdentity: "antigravity" },
                 { handle: "term_current", worktreePath: wikiDir, agentIdentity: "antigravity" },
-                { handle: "term_stale_1", worktreePath: wikiDir, agentIdentity: "antigravity" },
-                { handle: "term_stale_2", worktreePath: wikiDir, title: "Supervisor W15" },
+                { handle: "term_active", worktreePath: wikiDir, title: "Supervisor", status: "running" },
+                { handle: "term_stale_1", worktreePath: wikiDir, title: "Supervisor W14", status: "idle" },
+                { handle: "term_stale_2", worktreePath: wikiDir, title: "Supervisor W15", status: "retired" },
                 { handle: "term_plain_shell", worktreePath: wikiDir, title: "pwsh.exe" },
                 { handle: "term_other_repo", worktreePath: otherDir, agentIdentity: "codex" },
               ],
@@ -428,7 +441,7 @@ function runStartupPolls(adapter, readPane, splitResult = { status: 0, stdout: "
             stdout: JSON.stringify([
               { id: "new", cwd: dir, title: "Supervisor new" },
               { id: "current", cwd: dir, title: "Supervisor current" },
-              { id: "stale", cwd: dir, title: "Supervisor stale" },
+              { id: "stale", cwd: dir, title: "Supervisor stale", state: "exited" },
             ]),
             stderr: "",
           };
@@ -709,23 +722,21 @@ for (const { label, excluded, readiness, checkReason } of [
   });
 }
 
+test("invalid rotation policy stops before any pane command", () => {
+  assert.throws(() => executeRotation({ autoPromote: "invalid" }, () => assert.fail("unexpected launch")),
+    /Expected explicit --auto-promote/);
+});
+
 const blockedChangeId = "rotation-blocked-0123456789abcdefghjkmnpqrs";
 const unshippedDependency = "rotation-prerequisite-0123456789abcdefghjkmnpqrs";
 
-for (const { label, options, blocked, reason } of [
-  {
-    label: "invalid rotation options",
-    options: { autoPromote: "invalid" },
-    reason: 'wave-plan --emit-rotation failed: Expected --auto-promote to be "true" or "false".',
-  },
+for (const { label, blocked, reason } of [
   {
     label: "an empty next lane",
-    options: {},
     reason: "wave-plan found an empty next/ lane.",
   },
   {
     label: "an all-blocked next lane",
-    options: {},
     blocked: true,
     reason: `wave-plan found a blocked next/ lane (1 excluded): wiki/${blockedChangeId}: ${blockedChangeId} depends on ${unshippedDependency} (frontmatter depends_on); no verified shipped brief`,
   },
@@ -742,7 +753,7 @@ for (const { label, options, blocked, reason } of [
         writeFileSync(path.join(nextLane, `${blockedChangeId}.md`), [
           "---", "title: Rotation Blocked", "type: brief", "project: wiki", "slug: rotation-blocked",
           `change_id: ${blockedChangeId}`, "lane: next", "status: brief", `depends_on: ${unshippedDependency}`,
-          "scope_paths: scripts/wiki.mjs", "scope_specs: none", "---", "",
+          "scope_paths: scripts/wiki.mjs", "---", "",
         ].join("\n"));
         git("add", "projects/wiki/briefs/next");
         git("-c", "user.name=Test", "-c", "user.email=t@example.com", "commit", "-m", "add blocked brief");
@@ -755,7 +766,6 @@ for (const { label, options, blocked, reason } of [
         wikiRoot,
         deadline: new Date(Date.now() + 3600_000).toISOString(),
         wavesRemaining: 2,
-        ...options,
       }, (command, args, runnerOptions) => {
         commands.push(command);
         if (command === "git" || command === process.execPath) {
@@ -764,7 +774,7 @@ for (const { label, options, blocked, reason } of [
         return { status: 1 };
       });
       assert.deepEqual(result, { ok: false, safeToRetirePredecessor: false, reason });
-      assert.deepEqual(commands, ["git", process.execPath, ...(options.autoPromote ? [] : [process.execPath])]);
+      assert.deepEqual(commands, ["git", process.execPath, process.execPath]);
       assert.equal(existsSync(recordsRoot), false, "rotation must leave no artifact directory or partial files");
     });
   });
