@@ -5,11 +5,11 @@ project: ai-coding-agent-skills
 slug: openspec-lifecycle-hooks-trust-and-supervisor-safeguards
 change_id: openspec-lifecycle-hooks-trust-and-supervisor-safeguards-01m9prjcej0czg5hcwk5z4sgg6
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/898
-prs: []
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/900]
 lane: now
 status: active
-stage: reviewing
-next_action: Running Claude Opus 5.5 R3 exact-head pre-push review on rebased a60a183a
+stage: pr-checks
+next_action: Watching PR #900 required checks and Aikido Deep Review to COMPLETED
 worktree_head: a60a183a90910f0e392472cf00dfc1d001d63db1
 priority: 68
 depends_on: none
