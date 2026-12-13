@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: hindsight-scaffolding
 change_id: hindsight-scaffolding-01m9r0zvrgan0w6n21py9b0bw3
-github_issue: null
-lane: next
-status: brief
+github_issue: 933
+lane: now
+status: active
+stage: proposing
+next_action: Driver Step A proposing and freezing plan in linked worktree
+worktree_head: b3c23d17d3b058aaf31f5d66d63ac6f5f60159fa
 priority: 85
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-local.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-agents.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-agents.md, openspec/specs/delivery-wiki/spec.md, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations-supervisor.test.mjs

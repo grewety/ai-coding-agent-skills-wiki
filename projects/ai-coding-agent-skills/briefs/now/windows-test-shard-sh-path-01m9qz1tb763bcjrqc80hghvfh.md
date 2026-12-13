@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: windows-test-shard-sh-path
 change_id: windows-test-shard-sh-path-01m9qz1tb763bcjrqc80hghvfh
-github_issue: null
-lane: next
-status: brief
+github_issue: 931
+lane: now
+status: active
+stage: proposing
+next_action: Driver Step A proposing and freezing plan in linked worktree
+worktree_head: b3c23d17d3b058aaf31f5d66d63ac6f5f60159fa
 gate: full-delivery
 track: loop-improvement
 priority: 95
