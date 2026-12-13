@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-lifecycle-hooks-trust-and-supervisor-safeguards
 change_id: openspec-lifecycle-hooks-trust-and-supervisor-safeguards-01m9prjcej0czg5hcwk5z4sgg6
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/898
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/900, https://github.com/grewety/ai-coding-agent-skills/pull/901]
-lane: now
-status: active
+github_issue: 898
+prs: "900, 901"
+lane: shipped
+status: shipped
 stage: archiving
 next_action: PR #900 merged at 0211c2d0; preparing Wave 126 batched OpenSpec archive closure PR
 worktree_head: 0211c2d0243e60e0c4e7dd5bec1a1f22ccd5aa07
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/openspec-policy.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-supervision, openspec-planning-and-freeze
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 0211c2d0243e60e0c4e7dd5bec1a1f22ccd5aa07
+receipt_sha256: 30b92ae3b1ceccaa18499ad9ee51358561b6e3cf
+summary: "Enforced OpenSpec 2.4 lifecycle hook untrusted subordination, trusted_lifecycle_sha256 gating, and dual-root/retired-capability drift-audit guidance in release-train-supervisor 1.18.0 and openspec-delivery 1.26.0 (#898, PR #900, Archive #901)"
 ---
 
 # Change Brief: Supervisor & Delivery Safeguards for OpenSpec 2.4 Lifecycle Hooks & Drift Audit

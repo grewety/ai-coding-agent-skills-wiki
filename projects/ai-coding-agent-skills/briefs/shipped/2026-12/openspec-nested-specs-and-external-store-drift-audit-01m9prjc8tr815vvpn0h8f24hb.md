@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-nested-specs-and-external-store-drift-audit
 change_id: openspec-nested-specs-and-external-store-drift-audit-01m9prjc8tr815vvpn0h8f24hb
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/897
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/899, https://github.com/grewety/ai-coding-agent-skills/pull/901]
-lane: now
-status: active
+github_issue: 897
+prs: "899, 901"
+lane: shipped
+status: shipped
 stage: archiving
 next_action: PR #899 merged at 0b7d8e11; preparing Wave 126 batched OpenSpec archive closure PR at 0211c2d0
 worktree_head: 0211c2d0243e60e0c4e7dd5bec1a1f22ccd5aa07
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/AGENTS.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 0b7d8e1127834b66f3100e45c51d1b382d10b848
+receipt_sha256: 30b92ae3b1ceccaa18499ad9ee51358561b6e3cf
+summary: "Completed OpenSpec 2.4 nested-spec & dual-root retired-spec drift audits, scaffold/preset readiness checks, and offline lifecycle_sha256 trust pinning in wiki-delivery-sync 1.20.0 (#897, PR #899, Archive #901)"
 ---
 
 # Change Brief: Wiki OpenSpec 2.4 Nested-Spec Drift Audit, Custom Schemas, Presets & Lifecycle Inspection
