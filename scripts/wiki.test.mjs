@@ -173,7 +173,7 @@ test("passes a minimal 2-file-per-project vault and ignores machine-local notes"
   const root = vault();
   mkdirSync(path.join(root, "_meta"));
   writeFileSync(path.join(root, "_meta", "local.md"), `home ${["", "home", "hidden"].join("/")}\n`);
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -224,7 +224,7 @@ test("brief-new, brief-move, brief-ship, and log-new touch zero global files", (
   const changeId = created.stdout.trim();
   assert.match(changeId, /^sample-brief-[0-9a-hjkmnp-tv-z]{26}$/);
   assert.ok(existsSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`)));
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
 
   run("git", ["add", "-A"], root);
   run("git", ["commit", "-m", "add brief"], root);
@@ -233,7 +233,7 @@ test("brief-new, brief-move, brief-ship, and log-new touch zero global files", (
   assert.equal(moved.status, 0, moved.stderr);
   assert.ok(!existsSync(path.join(root, "projects", "demo", "briefs", "now", `${changeId}.md`)));
   assert.ok(existsSync(path.join(root, "projects", "demo", "briefs", "later", `${changeId}.md`)));
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
 
   const viewed = spawnSync(process.execPath, [wiki, "view", "--root", root, "--project", "demo"], { encoding: "utf8" });
   assert.equal(viewed.status, 0, viewed.stderr);
@@ -242,12 +242,12 @@ test("brief-new, brief-move, brief-ship, and log-new touch zero global files", (
   const shipped = spawnSync(process.execPath, [wiki, "brief-ship", "--root", root, "--project", "demo", "--change-id", changeId, "--summary", "Sample brief shipped", "--commit", "abc1234", "--receipt", "none", "--date", "2026-11-28"], { encoding: "utf8" });
   assert.equal(shipped.status, 0, shipped.stderr);
   assert.ok(existsSync(path.join(root, "projects", "demo", "briefs", "shipped", "2026-11", `${changeId}.md`)));
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
 
   const logged = spawnSync(process.execPath, [wiki, "log-new", "--root", root, "--project", "demo", "--slug", "audit-note", "--summary", "Audit completed", "--date", "2026-11-28"], { encoding: "utf8" });
   assert.equal(logged.status, 0, logged.stderr);
   assert.ok(existsSync(path.join(root, "logs", "2026-11", "2026-11-28-audit-note.md")));
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
 
   // Zero global files mutated across the entire lifecycle.
   assert.equal(readFileSync(path.join(root, "index.md"), "utf8"), beforeIndex);
@@ -330,7 +330,7 @@ test("handles CRLF frontmatter, idempotent brief-move, and rollback on move coll
     "# CRLF Brief",
     "",
   ].join("\r\n"));
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
 
   // Same-lane move is a clean no-op.
   const sameLane = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "now"], { encoding: "utf8" });
@@ -349,7 +349,7 @@ test("handles CRLF frontmatter, idempotent brief-move, and rollback on move coll
   const moved = spawnSync(process.execPath, [wiki, "brief-move", "--root", root, "--project", "demo", "--change-id", changeId, "--lane", "next"], { encoding: "utf8" });
   assert.equal(moved.status, 0, moved.stderr);
   assert.ok(existsSync(nextFile));
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -1109,7 +1109,7 @@ test("wiki-check validates GitHub-compatible relative Markdown links, anchors, o
     path.join(root, "README.md"),
     "# Readme\n\n- [Guide](concepts/guide.md#separation-rule-of-thumb)\n- [Adapters](runbooks/adapters/README.md)\n",
   );
-  assert.deepEqual(rules(checkVault(root)), []);
+  assert.deepEqual(rules(checkVault(root, { today: "2026-11-28" })), []);
 
   // Broken Markdown link and anchor fail closed
   writeFileSync(
