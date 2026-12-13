@@ -34,8 +34,9 @@ delivery-wiki upgrade --replace-runtime --root <vault> --confirm --preview-id <i
 
 For a skill installation, substitute `node <wiki-skill>/scripts/wiki.mjs` for `delivery-wiki` in both commands. From the vault root, run `node scripts/wiki.mjs doctor`, `node scripts/wiki-check.mjs --strict` and `node --test scripts/wiki.test.mjs` before committing. Keep policy and tests outside managed files. Send runtime fixes upstream.
 
-### Resolve the OpenSpec 2.4 planning root before launch
+### Resolve the OpenSpec 2.4 prerequisite & planning root before launch
 
+- **Supervisor OpenSpec prerequisite:** Whenever a managed repository adopts or pins an OpenSpec version (e.g. `2.4.1`), verify that `openspec` is installed at the matching pinned version on the **Supervisor host** (`openspec --version`, `node scripts/wiki.mjs env-probe --json`, `node scripts/wiki.mjs doctor`) **before** claiming briefs or launching Drivers. Missing or mismatched OpenSpec is a preflight blocker: request installation/upgrade approval (never run `openspec update --force` or `init --force` without Decision Card approval when `asks: true`) instead of discovering broken CLI/workflow assumptions mid-wave.
 - **In-repo.** Verify reciprocal gitignored `_meta/local.md` bindings between wiki and product. Read specs and active changes from `<product-repo>/openspec/`.
 - **Zero-footprint fork.** Set `openspec_mode: external-store` and `openspec_store: <id>` in the wiki project profile. Provision with `openspec store setup`, then pass `--store <id>` on every OpenSpec command, including validation and archive. Use `review-direct-worktree.mjs` for the code diff. Never run `openspec store bind` or add `openspec/`, `AGENTS.md` or `_meta/local.md` to the foreign checkout.
 - **Config-only pointer.** Resolve `openspec/config.yaml` (`store: <id>` or `store: { id, checkout: shared | dedicated }`) to the store checkout. For dedicated mode run `openspec store bind` in each worktree and verify that `openspec/.local/store-checkout.yaml` names its canonical directory and intended store. Never copy a primary checkout's binding.
