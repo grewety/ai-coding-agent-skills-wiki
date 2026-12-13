@@ -7,15 +7,15 @@ change_id: harden-windows-direct-reviewer-help-settlement-01m9qjqx6fg1crswba79bt
 github_issue: 918
 prs: []
 lane: now
-status: proposing
-stage: proposing
+status: reviewing
+stage: reviewing
 track: loop-improvement
 priority: 90
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, AGENTS.md, CHANGELOG.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/review-direct-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: contained-independent-review
-next_action: Driver ctx_224647a150e4 running propose->finish-ready in term_7d0783f7 (Issue #918)
-worktree_head: 70bb6d93f4d5cc89d52f1c5458ae62aedcbdc236
+next_action: Running independent Claude Opus 5.5 R1 review on 9c06444b
+worktree_head: 9c06444bd9d382204eb667b0af42a876b89ad48c
 updated: 2026-12-13
 ---
 
