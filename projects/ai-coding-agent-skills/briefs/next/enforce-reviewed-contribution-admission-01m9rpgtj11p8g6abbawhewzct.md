@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: enforce-reviewed-contribution-admission
 change_id: enforce-reviewed-contribution-admission-01m9rpgtj11p8g6abbawhewzct
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 track: security

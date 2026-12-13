@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: isolate-contribution-requirements-analysis
 change_id: isolate-contribution-requirements-analysis-01m9rpgt7hapg8b5j0fp2hzbhm
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 track: security

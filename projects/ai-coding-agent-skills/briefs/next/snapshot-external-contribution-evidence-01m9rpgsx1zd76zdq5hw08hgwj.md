@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: snapshot-external-contribution-evidence
 change_id: snapshot-external-contribution-evidence-01m9rpgsx1zd76zdq5hw08hgwj
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 track: security

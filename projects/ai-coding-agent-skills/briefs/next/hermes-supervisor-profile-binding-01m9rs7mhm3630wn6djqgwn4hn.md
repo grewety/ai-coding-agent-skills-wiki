@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: hermes-supervisor-profile-binding
 change_id: hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 track: security
