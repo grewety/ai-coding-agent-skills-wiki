@@ -6,8 +6,8 @@ slug: adopt-standard-delivery-wiki-baseline-and-upgrade
 change_id: adopt-standard-delivery-wiki-baseline-and-upgrade-01m9psx9kkngte51h4fmn11v0w
 github_issue: null
 prs: []
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 next_action: Run wiki-delivery-sync 1.21.0 adopt and verify strict checks in linked worktree
 worktree_head: null
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: _meta, scripts, runbooks/supervisor-dispatch.md
 scope_specs: none
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: ba779dd00fad8d00f5d080d734983995bcb4507e
+receipt_sha256: none
+summary: "Adopted @grewety/delivery-wiki 1.21.0 managed baseline (_meta/baseline/1.json, scripts/runtime-manifest.json, split runtime) and documented 1-command upgrade --replace-runtime"
 ---
 
 # Change Brief: Adopt Standard delivery-wiki Baseline & Upgrade Workflow
