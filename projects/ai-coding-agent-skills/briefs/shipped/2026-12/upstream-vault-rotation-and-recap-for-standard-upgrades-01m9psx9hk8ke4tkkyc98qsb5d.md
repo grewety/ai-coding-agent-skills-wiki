@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: upstream-vault-rotation-and-recap-for-standard-upgrades
 change_id: upstream-vault-rotation-and-recap-for-standard-upgrades-01m9psx9hk8ke4tkkyc98qsb5d
 github_issue: 902
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: [903]
+prs: "903, 904"
 next_action: Watching PR #903 required checks on R4 head 9346eb8a before squash-merge and archive closure
 worktree_head: 9346eb8a195146ba40bf16749ee172a06e64eb06
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/AGENTS.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: f83c2734
+receipt_sha256: none
+summary: "Upstreamed session-rotation.mjs, wave-plan --emit-rotation and --pointer, wave-recap pitfalls_audit and retrospective, online main_ci checks, single-operator lane transitions, and delivery-wiki adopt and upgrade --replace-runtime in wiki-delivery-sync 1.21.0 (#902, PR #903, Archive #904)"
 ---
 
 # Change Brief: Upstream Vault Session Rotation & Recap Extensions for Standard Upgrades
