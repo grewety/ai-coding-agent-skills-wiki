@@ -7,9 +7,9 @@ change_id: openspec-pointer-bindings-references-and-relationship-health-01m9prjc
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/889
 lane: now
 status: in-progress
-stage: reviewing
-prs: []
-next_action: Running exact-head Claude Opus 5.5 R3 review on 67fb4dcc before opening PR #3
+stage: pr-checks
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/894]
+next_action: Watching PR #894 required CI & Aikido checks on 67fb4dcc
 worktree_head: 67fb4dcc31368f2453d01596307183944ff239be
 priority: 85
 depends_on: none
