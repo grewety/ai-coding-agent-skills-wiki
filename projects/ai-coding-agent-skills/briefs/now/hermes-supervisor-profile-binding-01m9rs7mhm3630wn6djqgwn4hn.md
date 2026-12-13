@@ -7,15 +7,15 @@ change_id: hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn
 github_issue: 950
 lane: now
 status: active
-stage: planning
+stage: implementing
 track: security
 priority: 101
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/release-train-supervisor/references/hermes-orchestrator.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: hermes-supervisor-dispatch
 prs: []
-next_action: Step A OpenSpec planning
-worktree_head: a072c63ee431d0e979a92454dbc63d62af0fb2f6
+next_action: Step B local implementation (Charter R2 approved)
+worktree_head: f23294942cd543ae8a89be286dc88024a921254a
 updated: 2026-12-13
 ---
 
