@@ -7,9 +7,10 @@ change_id: docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp
 github_issue: 932
 lane: now
 status: active
-stage: reviewing
-next_action: Supervisor running independent claude-opus-5-5 candidate R1 review on 667693e9
-worktree_head: 667693e93a511bfb5d63bba7c9d881a66481b4dc
+stage: pr-open
+prs: [935]
+next_action: Watching PR #935 CI and Aikido checks before squash merge
+worktree_head: 23ceb803e98066f576e8da17a4b108afb2d652f8
 priority: 90
 depends_on: none
 scope_paths: docs/autonomous-workflow-guide.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/configurable-backends.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/getting-started.md, docs/harnesses.md, docs/openspec-installation.md, docs/openspec-metadata.md, docs/openspec-operator-runbook.md, docs/openspec-operator-tutorial.md, docs/openspec-review-configuration.md, docs/openspec-workflow.md, docs/package-installation.md, docs/standalone-orchestration.md, docs/worker-runtime.md, docs-lab/, tests/documentation.test.mjs, tests/docs-site.mjs, tests/release-notes.test.mjs, README.md, AGENTS.md

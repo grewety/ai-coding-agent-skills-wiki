@@ -7,10 +7,10 @@ change_id: windows-test-shard-sh-path-01m9qz1tb763bcjrqc80hghvfh
 github_issue: 931
 lane: now
 status: active
-stage: pr-open
+stage: merged
 prs: [934]
-next_action: Watching PR #934 CI and Aikido checks before squash merge
-worktree_head: f2e0514cc3aa441fe5e297ef21a4ba3ef4e60944
+next_action: Merged PR #934 at b53eec0b; awaiting batched archive PR after #932/#933 merge
+worktree_head: b53eec0b0da67d2b9071870a8bc79372bd9c6e7f
 gate: full-delivery
 track: loop-improvement
 priority: 95
