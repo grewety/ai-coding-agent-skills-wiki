@@ -7,8 +7,8 @@ change_id: openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation-01m9qp79z
 github_issue: 928
 lane: now
 status: active
-stage: local-gates
-next_action: "Paused at Wave-Train deadline 13:34:26Z — awaiting Decision Card A"
+stage: implementing
+next_action: "Step B retry (A1 renewed to 15:42:40Z): prepend Git usr\\bin to PATH, rerun gates, commit finish-ready (#928)"
 worktree_head: 50b67cb4f29286cdbd3fb4cac14bf9881e6a055f
 priority: 89
 depends_on: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
