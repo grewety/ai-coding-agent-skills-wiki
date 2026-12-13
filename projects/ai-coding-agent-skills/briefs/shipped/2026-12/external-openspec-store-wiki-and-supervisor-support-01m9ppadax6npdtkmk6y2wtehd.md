@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: external-openspec-store-wiki-and-supervisor-support
 change_id: external-openspec-store-wiki-and-supervisor-support-01m9ppadax6npdtkmk6y2wtehd
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/885
-lane: now
-status: in-progress
+github_issue: "https://github.com/grewety/ai-coding-agent-skills/issues/885"
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/886
+prs: "https://github.com/grewety/ai-coding-agent-skills/pull/886, https://github.com/grewety/ai-coding-agent-skills/pull/887"
 next_action: Waiting for PR #886 required checks and Aikido Security Deep Review
 worktree_head: c79b590969911b09eeac9f862f314eb3af9da326
 priority: 80
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 1012646a650d4f4d29250594bf998f83d618b253
+receipt_sha256: none
+summary: "Zero-footprint external OpenSpec store support across wiki-delivery-sync 1.18.0 and release-train-supervisor 1.16.0 (#885, PR #886, Archive #887)"
 ---
 
 # Change Brief: External OpenSpec Store Support for Wiki & Supervisor
