@@ -9,8 +9,8 @@ lane: now
 status: in-progress
 stage: reviewing
 prs: []
-next_action: Running Claude Opus 5.5 R1 independent review on e74ea4eb
-worktree_head: e74ea4eb67e1beadd987e322a7ef6525d1f16a9b
+next_action: Running Claude Opus 5.5 R2 independent review on e82b6ce4
+worktree_head: e82b6ce467283734a2a6d64a0e1eefe9044f53dc
 priority: 82
 depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs
