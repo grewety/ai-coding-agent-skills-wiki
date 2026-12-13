@@ -5,8 +5,11 @@ project: wiki
 slug: codex-exec-stdin-eof-and-bundled-companion-preflight
 change_id: codex-exec-stdin-eof-and-bundled-companion-preflight-01m9q5ws9d1scag95zfqg335d4
 github_issue: null
-lane: next
-status: ready
+lane: now
+status: active
+stage: implementing
+prs: []
+next_action: Driver W127 updating vault runbooks for non-TTY codex exec stdin-EOF piping, Claude OAuth flags, and bundled-reference companions
 track: loop-improvement
 priority: 90
 depends_on: none
