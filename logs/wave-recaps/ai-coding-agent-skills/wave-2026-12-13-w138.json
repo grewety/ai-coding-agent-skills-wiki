@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w138",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w138-verification.json",
+    "sha256": "a996a7192211bad72c929eb87fc52ef51ce0705236e78049f295ed87c7ab09e7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w138-friction.json",
+      "sha256": "86c268d11f60a4ae6fa766de4d9d052bcc8d61cca723954a6a52b945789c35ac"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 138 shipped hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn (#950, PR #952 2d1e669f, Archive PR #953 8baf70ec). Critical path was Step B implementation + multi-node offline tests + 3 candidate review rounds (5 Low fixes resolved on branch before push), PR #952 9-job Blacksmith CI + Aikido security scan (first-try green), Archive PR #953 closure, and host local skill + wiki runtime upgrade to 1.29.0.",
+    "preventable_roundtrips": "Zero CI failures and zero governance roundtrips. Reusing a single --keep-open Orca Codex Driver (gpt-6.3-astra medium) handled Step A planning (f2329494), Step B implementation, Candidate R1/R2 Low fixes (cdae7e31), and checkbox-only tasks.md commit (b34ee60f) cleanly. One avoidable prompt omission: always note in phase1-brief.md that Supervisor already verified openspec-freshness via wiki doctor and Driver must not touch legacy .windsurf/workflows/openspec-*.md or run openspec update --force, plus observe session-rotation.mjs omitting --model gemini-4-hydrogen-high --effort high for agy.",
+    "token_efficiency": "Cross-family claude-opus-5-5 reviews verified charter R2 (approve), candidate R1-R3 (approve, 0 findings on R3 at cdae7e31), and archive R1 (approve) cleanly with --check-candidate JSON passed in directly. Proactive rotation triggers immediately on context compaction to keep wave context bounded.",
+    "unexpected_footguns": "(1) scripts/session-rotation.mjs buildAgentLaunchCommand for agy currently emits agy --dangerously-skip-permissions -i <pointer> without --model gemini-4-hydrogen-high --effort high required by AGENTS.md; (2) scripts/wiki.mjs brief-ship left deleted source path missing from disk while staged as RM, requiring git commit --only after staging remaining modified files cleanly.",
+    "headroom_pressure": "New capability spec openspec/specs/hermes-supervisor-dispatch/spec.md is 5,275 B (avoided modifying full delivery-wiki / release-train-supervision / openspec-integration specs). wiki-env-probe.mjs is 45,502 B (~3,998 B below 49,500 B warn cap) and scaffold-paths.mjs is 39,167 B (10,333 B below warn cap). check-candidate reported 0 headroomAlerts; pitfalls.md remains 7/15 active external rules (needs_pruning: false).",
+    "unnecessary_interruptions": "0 Decision Cards emitted during Wave 138 zero-touch execution (approved 20-wave / 10-hour Wave-Train grant covering pre-spec gap closure through implementation).",
+    "plan_overhaul_actions": "With hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn shipped and wiki runtime upgraded to 1.29.0, Wave 139 unlocks cross-project parallel execution of B2.1 snapshot-external-contribution-evidence-01m9rpgsx1zd76zdq5hw08hgwj (ai-coding-agent-skills, priority 100) and hermes-profile-dispatch-binding-01m9rrffawtn8ta0wpb10km0n8 (wiki, priority 96). Note session-rotation.mjs --model/--effort gap for future wiki loop brief if recurring; keep B2 backlog order intact."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "cbd760783f03342425fbd455931e1de6aa400fb72c9f5a35ba2231702d52e815",
+        "capability": "hermes-supervisor-dispatch",
+        "head": "8baf70ec5a27811a074d0479e26e62fa9e6e011e",
+        "spec": "openspec/specs/hermes-supervisor-dispatch/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w138-drift-findings.json",
+      "sha256": "7f15f35daf5e44a3a0029635fabc23eb9c82a220129c80630926e35930eff2ae"
+    }
+  }
+}
