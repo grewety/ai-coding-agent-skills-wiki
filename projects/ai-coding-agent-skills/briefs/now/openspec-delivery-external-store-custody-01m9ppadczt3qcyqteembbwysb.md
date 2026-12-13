@@ -7,10 +7,10 @@ change_id: openspec-delivery-external-store-custody-01m9ppadczt3qcyqteembbwysb
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/891
 lane: now
 status: in-progress
-stage: implementing
+stage: reviewing
 prs: []
-next_action: Driver W125 running propose -> finish-ready
-worktree_head: 1012646a650d4f4d29250594bf998f83d618b253
+next_action: Running Claude Opus 5.5 R1 independent review on b5a2fc80
+worktree_head: b5a2fc80f0fc62ad89b4496934d7f513e9d9b18e
 priority: 78
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-delivery/references/integration.md, skills/software-development/openspec-delivery/references/workspace.md, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/delivery-policy.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/records-maintenance.mjs, docs/openspec-workflow.md, docs/claude-installation.md, docs/openspec-installation.md, docs/worker-runtime.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, skills/software-development/AGENTS.md, tests/change-guard.test.mjs, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
