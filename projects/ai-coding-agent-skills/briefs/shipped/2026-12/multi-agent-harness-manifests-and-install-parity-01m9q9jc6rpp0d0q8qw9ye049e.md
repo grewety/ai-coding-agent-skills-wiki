@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: multi-agent-harness-manifests-and-install-parity
 change_id: multi-agent-harness-manifests-and-install-parity-01m9q9jc6rpp0d0q8qw9ye049e
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/906
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/908]
-lane: now
-status: in-progress
+github_issue: 906
+prs: "908, 911"
+lane: shipped
+status: shipped
 stage: merged
 next_action: Include in Wave 128 batched archive & spec promotion PR after #905 and #907 merge
 worktree_head: 956dce333e984b6649f78935ebfa6aeea6df1706
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/rules/openspec-skills.mdc, .windsurf/rules/openspec-skills.md, .windsurf/workflows/openspec-delivery.md, .windsurf/workflows/openspec-next.md, .windsurf/workflows/release-train-supervisor.md, com.github.copilot/agents/openspec-delivery.agent.md, com.github.copilot/agents/release-train-supervisor.agent.md, .claude-plugin/marketplace.json, AGENTS.md, docs/harnesses.md, docs/claude-installation.md, CHANGELOG.md, README.md, tests/harness-manifests.mjs, tests/claude-packaging.test.mjs, tests/documentation.test.mjs
 scope_specs: local-skill-installation
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 956dce333e984b6649f78935ebfa6aeea6df1706
+receipt_sha256: none
+summary: "Added portable, Codex and Cursor plugin descriptors, Windsurf/Devin and Copilot workspace pointers, docs/harnesses.md capability & isolation matrix, and manifest parity tests (#906, PR #908, Archive #911)"
 ---
 
 # Change Brief: Multi-Agent Harness Plugin & Workspace Routing Parity (EGM Agent Matrix)
