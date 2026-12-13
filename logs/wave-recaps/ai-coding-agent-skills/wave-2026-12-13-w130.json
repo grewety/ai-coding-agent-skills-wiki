@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w130",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w130-verification.json",
+    "sha256": "3af6aa6e7ccca758893e21140f124ff97abf53fb1629ba138bd16110f50ae52d"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w130-friction.json",
+      "sha256": "ca6a5c27780532b9b441e3be9fe2ecd87b03c7abb7be43c5c14e34493c7d1e72"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 130 shipped #917 (OpenSpec 2.4.1 baseline, CI, docs, skills, live probe) and #918 (Windows Direct-Reviewer Job-snapshot settlement hardening & diagnostics) in parallel via 2 supervised Orca Codex Drivers (run_87b67208ec89, gpt-6.3-astra medium) plus 5 cross-family host-OAuth claude-opus-5-5 reviews (2m12s, 31s, 59s, 30s, 43s), 3 PRs (#919, #920, Archive #921), 4-profile install:local --update, and 1.23.0->1.24.0 managed wiki runtime upgrade. Critical path was the initial preflight/charter stop plus #917's Windows+WSL test runs (~15m) and #918's 5-suite runs (~13m).",
+    "preventable_roundtrips": "Three roundtrips surfaced: (1) Including max_rounds/max_reviews/auto_continue_on_clean_charter in supervisor-decision.json grants failed handover-write.mjs schema validation; (2) Initial phase1 instructions referenced delivery-cli/review-candidate.mjs before aligning with Wave 129's host-OAuth run-readonly-review.mjs split (claude 2.1.346 lacked tokenQualification); (3) #917 R1 caught docs/delivery-operations.md missing from proposal.md Goal Contract scope, and #918 R1 caught helper-exit microtask close ordering plus missing cross-file 'Incomplete Windows Job process ID list' pin.",
+    "token_efficiency": "All 5 cross-family claude-opus-5-5 reviews ran cleanly via scripts/run-readonly-review.mjs --host-auth with 0 permission_denials and 0 retries. Rebasing #917 onto merged #918 (127580f3) and running PROJECT.md post-rebase gates locally passed all 9 Blacksmith PR #920 jobs on the first attempt.",
+    "unexpected_footguns": "(1) After updating global skills to 2.4.1, openspec update --dry-run --json inside ai-coding-agent-skills still returns asks: true (notes: legacy-artifacts) due to tracked .windsurf/workflows/openspec-{delivery,next}.md; (2) Running openspec update --force inside the repo checkout would add .agents/skills/.devin/skills and delete tracked .windsurf workflows—running it inside an empty scratch directory updated ~/.agents/skills cleanly with zero repo dirt; (3) handover-write.mjs restricts grants to {max_packets, budget_usd}.",
+    "headroom_pressure": "No headroomAlerts across all 3 PRs (#919-#921). delivery-wiki/spec.md is 35,991/36,000 B (9 B margin), openspec-integration is 33,022/34,500 B, contained-independent-review is 32,339 B, openspec-delivery/SKILL.md is 30,154/30,154 B, wiki-delivery-sync is 39/42 files, and pitfalls.md has 7/15 active [external] rules.",
+    "unnecessary_interruptions": "1 Decision Card (A1) emitted as required by AGENTS.md for openspec update --force on asks: true (20 unknown global skill files). All R1->R2 remediations, #917 parallel_companions rebase onto #918, 3 PR merges, batched archive, 4-profile sync, and 1.24.0 wiki runtime upgrade executed autonomously.",
+    "plan_overhaul_actions": "Wave 130 cleared briefs/next/ and shipped wiki-delivery-sync 1.24.0 + OpenSpec 2.4.1 baseline. Next wave incorporates the operator's new documentation & docs-lab request: explicit npx @grewety/delivery-wiki usage, novice end-to-end sample-project quickstart (skills install + directory/script/file walkthrough), _meta/local.md examples + agent setup prompts (including orca.dev/herdr.dev), and build-time Mermaid rendering in scripts/build-docs-site.mjs."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "7c4fc120f9047c168b668d7c09af585cf63848aebb50a5e8c2cbd12dfea38890",
+        "capability": "ci-supply-chain",
+        "head": "4a4b8235328563861241963561deaf59ac6ef26c",
+        "spec": "openspec/specs/ci-supply-chain/spec.md",
+        "paths": [
+          ".github/AGENTS.md",
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "b54aaf82f0c143f0943beb575d86ac210441f97185c1df3540f5fdcc77bffb73",
+        "capability": "contained-independent-review",
+        "head": "4a4b8235328563861241963561deaf59ac6ef26c",
+        "spec": "openspec/specs/contained-independent-review/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "37fbc64195cfcf847a6f71a6f7cb20a67e965154b3bc75ed0131e252bdf14be2",
+        "capability": "delivery-wiki",
+        "head": "4a4b8235328563861241963561deaf59ac6ef26c",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "648f2cf01c214a6a53d4f10ab1eef2c295b31210c717505b08ed5809c5359892",
+        "capability": "openspec-integration",
+        "head": "4a4b8235328563861241963561deaf59ac6ef26c",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "openspec/config.yaml"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w130-drift-findings.json",
+      "sha256": "17fb438d258425f3bbcef3f1b9f25e1d9e1699a417de23d32566d498d83ebd3a"
+    }
+  }
+}
