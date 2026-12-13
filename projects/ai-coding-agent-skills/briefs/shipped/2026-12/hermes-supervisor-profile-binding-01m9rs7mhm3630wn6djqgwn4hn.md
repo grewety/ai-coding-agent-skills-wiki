@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: hermes-supervisor-profile-binding
 change_id: hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn
 github_issue: 950
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 track: security
 priority: 101
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/release-train-supervisor/references/hermes-orchestrator.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: hermes-supervisor-dispatch
-prs: "952"
+prs: "952, 953"
 next_action: Waiting for PR #952 CI and Aikido checks to settle
 worktree_head: b34ee60f7060f0711fbb41c55efa111850490239
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 8baf70ec5a27811a074d0479e26e62fa9e6e011e
+receipt_sha256: none
+summary: "Shipped Hermes Supervisor profile binding, (vault_root, project_key) resolution, verify-hermes CLI & env-probe check, and hermes-orchestrator.md alignment; wiki-delivery-sync 1.29.0 / release-train-supervisor 1.21.1 / delivery-operations 1.36.0 (Issue #950, PR #952 at 2d1e669f, Archive PR #953 at 8baf70ec)."
 ---
 
 # Change Brief — Hermes Supervisor profile binding, env-probe check, and CLI alignment

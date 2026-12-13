@@ -5,7 +5,7 @@ project: wiki
 slug: hermes-profile-dispatch-binding
 change_id: hermes-profile-dispatch-binding-01m9rrffawtn8ta0wpb10km0n8
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 track: loop-improvement
