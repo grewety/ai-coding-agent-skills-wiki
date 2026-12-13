@@ -5,17 +5,21 @@ project: ai-coding-agent-skills
 slug: contributed-lane-and-foreign-fork-supervision
 change_id: contributed-lane-and-foreign-fork-supervision-01m9qx5rqfeqzth1f3w4qsne07
 github_issue: 941
-prs: "#942"
-lane: now
-status: active
-stage: pr-checks
-next_action: Monitoring PR #942 checks on 6105e8fb (verify + Aikido Security) before squash merge
-worktree_head: 6105e8fb05693223a71c5015b0a007b505a32feb
+prs: "#942, #943"
+lane: shipped
+status: shipped
+stage: archiving
+next_action: Monitoring archive PR #943 checks before squash merge
+worktree_head: 651a62424515a88cdd574ba41f6cb5f6f4ac81b3
 priority: 82
 depends_on: external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-publication-evidence.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/templates/change-brief.md, skills/delivery-operations/wiki-delivery-sync/templates/release-train.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, docs-lab/multi-repo/zero-footprint-fork-contributions.md, docs-lab/multi-repo/delivery-wiki-and-skills.md, docs-lab/multi-repo/stores-and-pointers.md, docs-lab/guides/release-train-supervision.md, docs-lab/reference/cli.md, docs-lab/reference/glossary.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-workflows.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: foreign-fork-contributions, pr-watch-snapshot
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: de3f320b88c5ae007ccdbc575f08027a0ef7aa51
+receipt_sha256: none
+summary: "Added contributed lane, merge_authority: external, upstream reconciliation, cross-fork pr-watch-snapshot, and end-to-end fork tutorial (wiki-delivery-sync 1.28.0, release-train-supervisor 1.21.0, delivery-operations 1.35.0)"
 ---
 
 # Change Brief: Add Contributed Lane and Foreign-Upstream Fork Support to Wiki and Supervisor
