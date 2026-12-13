@@ -7,9 +7,9 @@ change_id: upstream-vault-rotation-and-recap-for-standard-upgrades-01m9psx9hk8ke
 github_issue: 902
 lane: now
 status: active
-stage: reviewing
+stage: pr-checks
 prs: [903]
-next_action: Independent Claude Opus 5.5 R4 delta review on PR #903 pointer-length fix 9346eb8a before push
+next_action: Watching PR #903 required checks on R4 head 9346eb8a before squash-merge and archive closure
 worktree_head: 9346eb8a195146ba40bf16749ee172a06e64eb06
 track: loop-improvement
 priority: 95
