@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w133",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w133-verification.json",
+    "sha256": "7a41d277e1a4e6807feb5acd7eafc1186d14a9ef6f424eaec4513af1ff678ef6"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w133-friction.json",
+      "sha256": "21c88f1fe806f7e14d50fd14ba60397c4483df26ff2a34773d52570d87cca00d"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 133 shipped 3 parallel Orca Codex Drivers (#931 b53eec0b, #932 25c312c1, #933 fa946c43) plus batched archive PR #937 (e217fd50) in ~65 minutes. #933 was the critical path (2 charter rounds, 3 candidate rounds on wiki-check.mjs regexes, and 2 Windows test passes; post-#931 rebase passed 244/244 on default Windows PATH).",
+    "preventable_roundtrips": "(1) #932 Charter R1 caught 10 test suites reading trimmed docs/*.md missing from Goal Contract gates; (2) #933 Charter R1 caught missing openspec-mechanical-companions scope path; (3) #932 proposal.md used a broad 'docs' prefix that tripped overlap-check against #933 docs/*.md companions until expanded; (4) #933 candidate R1+R2 refined wiki-check.mjs HINDSIGHT_API_KEY and /mcp regexes against existing wiki runbooks.",
+    "token_efficiency": "Keeping Orca --keep-open workers warm avoided cold-start discovery on Low fixes (#931 f2e0514c, #932 5b002910, #933 7f1a5025 and 33e8da8a), and parallel execution overlapped #932/#933 Step B with #931 CI and merge. Supervisor compacted once after PRs, archive, parity, local install, wiki runtime upgrade, and brief-ship finished.",
+    "unexpected_footguns": "(1) overlap-check evaluates frozen proposal.md Goal Contract scope prefixes ('docs' matched #933 docs/*.md companions); (2) run-readonly-review.mjs --check-candidate rejects --base origin/main when a PR branch has not yet rebased past a concurrent merge (#933 needed explicit pre-rebase --base); (3) wiki-check.mjs needed loopback exclusion for localhost:8888/mcp/ examples while still blocking non-loopback /mcp origins.",
+    "headroom_pressure": "openspec/specs/delivery-wiki/spec.md is 35,995 bytes (5 bytes below 36,000 B budget); release-train-supervision/spec.md is 33,887 B; openspec-integration/spec.md is 33,764 B; contained-independent-review/spec.md is 32,339 B; native-test-scheduling/spec.md is 30,612 B. Archive #937 check-candidate reported 0 headroomAlerts; pitfalls.md stands at 7/15 active external rules.",
+    "unnecessary_interruptions": "0 operator interruptions (0 Decision Cards). All 3 changes, batched archive PR #937, Pages parity (239/239), local 4-profile install, wiki 1.26.0 runtime upgrade, and brief-ship completed autonomously.",
+    "plan_overhaul_actions": "briefs/next/ is empty; briefs/later/ holds 2 pre-existing contributed/upstream custody briefs. Wave 133 was the final wave in the 1-wave grant (waves_remaining = 0), so no synthetic briefs are promoted per the Anti-Self-Perpetuation Stop Rule; halt cleanly after drift audit, recap commit, and wiki main CI verification."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "140e728f3f2472438d887fd0410011ad65201399b4c9a2709912d1e7e24dc11a",
+        "capability": "delivery-wiki",
+        "head": "e217fd50ff6851651730e23d525dfca9991cffcf",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          ".gitignore",
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "699e23447fdaa07dbff3b0505fc9f1cd342a2b733893501e42c2842782a4156f",
+        "capability": "local-skill-installation",
+        "head": "e217fd50ff6851651730e23d525dfca9991cffcf",
+        "spec": "openspec/specs/local-skill-installation/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "fe49a3e0faea43ff96bc0b584da245003e7d8674ccfb1864c20e4653837478dd",
+        "capability": "native-test-scheduling",
+        "head": "e217fd50ff6851651730e23d525dfca9991cffcf",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w133-drift-findings.json",
+      "sha256": "68f00d6d434743a26b592b7d0d319b248c15c49342fe92863a726184fe05657b"
+    }
+  }
+}
