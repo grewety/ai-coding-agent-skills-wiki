@@ -5,8 +5,8 @@ project: wiki
 slug: wiki-runbooks-openspec-2-4-and-silent-exec-alignment
 change_id: wiki-runbooks-openspec-2-4-and-silent-exec-alignment-01m9pt4fc83y49yj3z9g48gjz4
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: implementing
 prs: []
 next_action: Driver W125 running runbook & concept docs update
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: runbooks/supervisor-dispatch.md, runbooks/adapters/codex.md, concepts/release-train-framework.md, concepts/getting-started.md
 scope_specs: none
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 4616cc66
+receipt_sha256: none
+summary: "Aligned vault runbooks & concept guides for OpenSpec 2.4 external/pointer stores, lifecycle trust boundaries, silent codex exec remediations, 5-Driver cross-project waves, and standard delivery-wiki upgrades (Claude Opus 5.5 R1 approved + Low fix)"
 ---
 
 # Change Brief: Align Vault Runbooks & Framework Docs for OpenSpec 2.4, Silent Exec & Parallel Cross-Project Waves
