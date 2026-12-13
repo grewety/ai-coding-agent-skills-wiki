@@ -6,8 +6,8 @@ slug: external-store-env-probe-parity
 change_id: external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq
 github_issue: 938
 prs: "#939, #940"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: archiving
 next_action: Monitoring archive PR #940 checks before squash merge
 worktree_head: 559b448eae9e03b87f5452032803a9b1f1bfede3
@@ -18,6 +18,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-integration, release-train-supervision
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: a457738f6057c0e87d053011989a3c97c0b777b0
+receipt_sha256: none
+summary: External-store openspec-minimum/cwd parity and fail-closed repo-managed Windsurf pointer handling in supervisorReadiness (wiki-delivery-sync 1.27.0)
 ---
 
 # Change Brief: External-Store Parity and Legacy-Pointer Handling in supervisorReadiness
