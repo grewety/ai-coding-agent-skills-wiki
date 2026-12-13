@@ -8,9 +8,9 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/898
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/900]
 lane: now
 status: active
-stage: pr-checks
-next_action: Watching PR #900 required checks and Aikido Deep Review to COMPLETED
-worktree_head: a60a183a90910f0e392472cf00dfc1d001d63db1
+stage: archiving
+next_action: PR #900 merged at 0211c2d0; preparing Wave 126 batched OpenSpec archive closure PR
+worktree_head: 0211c2d0243e60e0c4e7dd5bec1a1f22ccd5aa07
 priority: 68
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/openspec-policy.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
