@@ -9,7 +9,7 @@ lane: next
 status: ready
 track: loop-improvement
 priority: 95
-depends_on: orca-driver-notification-suppression-and-supervisor-only-alerts-01m9ps9cznexbtjk75ydxbfg91, openspec-pointer-bindings-references-and-relationship-health-01m9prjc66b1h94nyd3f205e5q, openspec-nested-specs-and-external-store-drift-audit-01m9prjc8tr815vvpn0h8f24hb, openspec-lifecycle-hooks-trust-and-supervisor-safeguards-01m9prjcej0czg5hcwk5z4sgg6, openspec-delivery-external-store-custody-01m9ppadczt3qcyqteembbwysb
+depends_on: openspec-nested-specs-and-external-store-drift-audit-01m9prjc8tr815vvpn0h8f24hb, openspec-lifecycle-hooks-trust-and-supervisor-safeguards-01m9prjcej0czg5hcwk5z4sgg6
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-13
