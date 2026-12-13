@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w132",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w132-verification.json",
+    "sha256": "673eb09b81cfa1eef6e8bda0c69a666f79f28da6c2cbf7f71c4c8ad3105f7454"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w132-friction.json",
+      "sha256": "0a491654efb9af0f69ed66b2c8d8d26e1b93fc182390cbb6588e566660fff67e"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 2,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9pb6000h6edqyhyjrggvw14",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w132-friction.json",
+        "sha256": "0a491654efb9af0f69ed66b2c8d8d26e1b93fc182390cbb6588e566660fff67e"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9pb6000h6edqyhyjrggvw14",
+      "kind": "cli_error",
+      "count": 2,
+      "evidence": {
+        "source": "waves/wave-2026-12-13-w132-friction.json",
+        "sha256": "0a491654efb9af0f69ed66b2c8d8d26e1b93fc182390cbb6588e566660fff67e"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 132 shipped #928 (PR #929 at 81d1cd03, Archive PR #930 at a2a62504) via Orca codex Driver (gpt-6.3-astra medium) + 6 cross-family claude-opus-5-5 reviews (charter 1m18s, R1 2m15s, R2 2m0s, R3 46s, R4 33s, R5 40s, archive closure 40s). Critical path was Step B + R1–R4 low-finding remediations (~20m) + initial PR #929 CI/Aikido iteration (~6m30s).",
+    "preventable_roundtrips": "Four preventable roundtrips surfaced: (1) direct node --test hit 11 spawnSync sh ENOENT failures because testChildEnvironment() only wraps scripts/test-shard.mjs; (2) tests/delivery-operations.test.mjs and tests/delivery-operations-briefs.test.mjs initially lacked offline OpenSpec hooks (and importing delivery-operations-wave-train.mjs broke tests/test-shard.test.mjs:1014); (3) Aikido flagged fs.readFileSync on AGENTS.md until switched to contained readLocalFile; (4) brief scope_paths named non-existent wiki-health.mjs instead of wiki-check.mjs/wiki.mjs.",
+    "token_efficiency": "Reusing --keep-open Orca dispatches (ctx_71c6db787e42 -> ctx_c035fb4e9c59) preserved repo/test context across R1–R4 and PR #929 fixes, keeping delta reviews to 33s–46s.",
+    "unexpected_footguns": "(1) Real OpenSpec 2.4.1 update --dry-run --json returns asks: true with notes: [{code: legacy-artifacts}] on ai-coding-agent-skills due to tracked .windsurf workflows; (2) OPENSPEC_NO_UPDATE_CHECK must be forced to 1 offline and stripped on explicit --online --check; (3) wiki-env-probe AGENTS.md pin scan must ignore indented and fenced code blocks.",
+    "headroom_pressure": "Zero headroomAlerts across PRs #929-#930. Post-archive specs: openspec-integration/spec.md 33,764/34,500 B (736 B margin), release-train-supervision/spec.md 33,887/34,000 B (113 B margin), delivery-wiki/spec.md unchanged at 35,991/36,000 B (9 B margin); wiki-delivery-sync is 39/42 files; pitfalls.md has 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Three governance Decision Cards fired appropriately: A1 (renew expired 13:34:26Z Wave-Train deadline +2h), B1 (queue docs-lab promotion & docs/ dedup brief), and C1 (Aikido false-positive/intended-design disposition on unbound brief-claim in wiki.mjs:69). Zero rubber-stamp confirmation interrupts.",
+    "plan_overhaul_actions": "Shipped #928, promoted B1 (docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp) to briefs/next/, and captured Windows sh.exe test-shards.mjs friction for follow-on loop improvement."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "203fbd4624f57ae3090bd230e48c7f9446bacd3d2c1e95d5f1bb0047957e91f5",
+        "capability": "openspec-integration",
+        "head": "a2a625048ffe6e8f9fffd1c9d04f10a7cac1f50b",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "openspec/config.yaml"
+        ]
+      },
+      {
+        "request_id": "ba273b5b6c08e5b1ff42cb5b4e7d15f7f11664056c33ebcc6a705f9059e38c65",
+        "capability": "release-train-supervision",
+        "head": "a2a625048ffe6e8f9fffd1c9d04f10a7cac1f50b",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [
+      {
+        "capability": "openspec-integration",
+        "key": "store-minimum-pin-ignored",
+        "type": "spec-ahead",
+        "confirmed": false,
+        "summary": "The spec requires enforcing 2.4.1 and any higher project minimum, and says external-store delivery reads policy from openspecStore. The readiness probe reads an openspec-minimum pin only from AGENTS.md in the bound product checkout. When the product lacks AGENTS.md, it still detects adoption from the store's config.yaml. A higher minimum pinned in the external store's AGENTS.md is therefore silently ignored, and the probe falls back to 2.4.1.",
+        "citations": [
+          "openspec/specs/openspec-integration/spec.md:533",
+          "openspec/specs/openspec-integration/spec.md:511",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs:242",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs:246",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs:254"
+        ]
+      },
+      {
+        "capability": "release-train-supervision",
+        "key": "freshness-preview-ignores-external-store",
+        "type": "spec-ahead",
+        "confirmed": false,
+        "summary": "Startup, doctor and wave-plan --readiness-lint must check skill freshness for each adopting project. supervisorReadiness always runs 'openspec update --dry-run --json' in the product checkout, never in the resolved OpenSpec store. For zero-footprint projects with an external store, the preview inspects a checkout with no OpenSpec project. It can then fail closed or report no drift that it never checked against the store's project-scoped skills.",
+        "citations": [
+          "openspec/specs/release-train-supervision/spec.md:520",
+          "openspec/specs/release-train-supervision/spec.md:523",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs:268",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs:361",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs:277"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w132-drift-findings.json",
+      "sha256": "2911db82a583b953aff8fa5c7092de2bfc2ee658f58064f092a08ae0558aa1d7"
+    }
+  }
+}
