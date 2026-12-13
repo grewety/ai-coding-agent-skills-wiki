@@ -7,9 +7,9 @@ change_id: openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation-01m9qp79z
 github_issue: 928
 lane: now
 status: active
-stage: fixing-r2-low
-next_action: "Fix 5 Low R2 findings before publication (#928)"
-worktree_head: 0f51ce96a2318c3284cc8f85cb86370a7c037272
+stage: reviewing
+next_action: "Independent claude-opus-5-5 R3 delta review on 57f55898 (#928)"
+worktree_head: 57f55898744a53af68321af629fbc7115bd2771e
 priority: 89
 depends_on: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
 scope_paths: AGENTS.md, README.md, CHANGELOG.md, plugin.json, .claude-plugin/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/plugin.json, .agents/plugins/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, docs-lab/guides/release-train-supervision.md, docs-lab/start/environment-preparation.md, openspec/specs/release-train-supervision/spec.md, openspec/specs/openspec-integration/spec.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-runtime-setup.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
