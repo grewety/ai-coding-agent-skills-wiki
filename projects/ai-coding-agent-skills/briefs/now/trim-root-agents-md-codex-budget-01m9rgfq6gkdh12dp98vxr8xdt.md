@@ -4,14 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: trim-root-agents-md-codex-budget
 change_id: trim-root-agents-md-codex-budget-01m9rgfq6gkdh12dp98vxr8xdt
-github_issue: null
-lane: next
-status: brief
+github_issue: 947
+lane: now
+status: in-progress
+stage: planning
+worktree_head: ea7e5a21cd42f603cec8b11678f2a92697e20699
+next_action: "Step A planning via Orca Codex Driver"
 gate: full-delivery
 track: loop-improvement
 priority: 78
 depends_on: none
-scope_paths: AGENTS.md, scripts/check-candidate.mjs, tests/documentation.test.mjs, tests/delivery-preflight.test.mjs
+scope_paths: AGENTS.md, scripts/check-candidate-contracts.mjs, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/documentation.test.mjs, tests/delivery-preflight.test.mjs
 scope_specs: delivery-preflight-automation
 updated: 2026-12-13
 ---
