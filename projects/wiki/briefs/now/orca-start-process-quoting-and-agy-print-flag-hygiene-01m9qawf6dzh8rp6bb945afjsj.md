@@ -8,9 +8,9 @@ github_issue: null
 prs: []
 lane: now
 status: in-progress
-stage: implementing
-next_action: Document PowerShell Start-Process quoting and agy -p flag placement in adapter runbooks
-worktree_head: null
+stage: finish-ready
+next_action: Run independent Direct-CLI claude-opus-5-5 review on 02589040 before integrating onto wiki main
+worktree_head: 025890407940ba8c2bc070f47e10d2e532e9862a
 track: loop-improvement
 priority: 86
 depends_on: none
