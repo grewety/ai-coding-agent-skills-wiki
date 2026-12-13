@@ -4,12 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-lifecycle-hooks-trust-and-supervisor-safeguards
 change_id: openspec-lifecycle-hooks-trust-and-supervisor-safeguards-01m9prjcej0czg5hcwk5z4sgg6
-github_issue: null
-lane: next
-status: ready
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/898
+prs: []
+lane: now
+status: active
+stage: implementing
+next_action: Driver D2 executing OpenSpec 2.4 lifecycle hook trust boundaries and dual-root drift audit playbook in release-train-supervisor 1.18.0
+worktree_head: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
 priority: 68
 depends_on: none
-scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, docs/delivery-operations.md, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/openspec-policy.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
+scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/openspec-policy.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-supervision, openspec-planning-and-freeze
 updated: 2026-12-13
 ---
