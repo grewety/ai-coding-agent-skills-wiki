@@ -5,8 +5,8 @@ project: wiki
 slug: codex-exec-stdin-eof-and-bundled-companion-preflight
 change_id: codex-exec-stdin-eof-and-bundled-companion-preflight-01m9q5ws9d1scag95zfqg335d4
 github_issue: null
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 prs: []
 next_action: Driver W127 updating vault runbooks for non-TTY codex exec stdin-EOF piping, Claude OAuth flags, and bundled-reference companions
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: runbooks/adapters/codex.md, runbooks/supervisor-dispatch.md
 scope_specs: none
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 012f5426
+receipt_sha256: none
+summary: "Documented non-TTY codex exec stdin-EOF piping, host-OAuth claude -p review flags, and bundled-reference mechanical companion preflight (Claude Opus 5.5 R1 0-finding approved)"
 ---
 
 # Change Brief: Non-TTY codex exec Stdin-EOF Piping, Claude OAuth Review Invocation & Bundled-Reference Mechanical Companions
