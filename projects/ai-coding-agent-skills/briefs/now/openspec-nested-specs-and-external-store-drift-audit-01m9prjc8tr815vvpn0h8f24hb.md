@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: openspec-nested-specs-and-external-store-drift-audit
 change_id: openspec-nested-specs-and-external-store-drift-audit-01m9prjc8tr815vvpn0h8f24hb
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/897
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/899]
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/899, https://github.com/grewety/ai-coding-agent-skills/pull/901]
 lane: now
 status: active
 stage: archiving

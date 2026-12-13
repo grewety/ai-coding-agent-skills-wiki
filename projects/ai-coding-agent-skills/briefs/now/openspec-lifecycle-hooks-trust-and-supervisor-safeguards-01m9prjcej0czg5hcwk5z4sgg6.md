@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: openspec-lifecycle-hooks-trust-and-supervisor-safeguards
 change_id: openspec-lifecycle-hooks-trust-and-supervisor-safeguards-01m9prjcej0czg5hcwk5z4sgg6
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/898
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/900]
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/900, https://github.com/grewety/ai-coding-agent-skills/pull/901]
 lane: now
 status: active
 stage: archiving
