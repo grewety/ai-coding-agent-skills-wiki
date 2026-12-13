@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: streamlined-egm-style-readme-and-specialized-docs-split
 change_id: streamlined-egm-style-readme-and-specialized-docs-split-01m9q9jcat5yeznzdd7tmxt1np
 github_issue: 913
-prs: [914]
-lane: now
-status: in_progress
+prs: "914, 916"
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 priority: 88
 depends_on: multi-agent-harness-manifests-and-install-parity-01m9q9jc6rpp0d0q8qw9ye049e, docs-lab-structured-documentation-and-pages-site-01m9q9jc8rg05jenj5d1686p9r
@@ -16,6 +16,10 @@ scope_specs: local-skill-installation
 next_action: PR #914 merged at 2d2e1e1a; awaiting #912 merge for batched Wave 129 archive PR
 worktree_head: null
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 2d2e1e1ac26ffe6304b197ed7b33e5c299e80fb0
+receipt_sha256: none
+summary: "Redesigned root README.md into a 183-line EGM-style quickstart, split technical guides into docs/environment-preparation.md, docs/package-installation.md and docs/standalone-orchestration.md, added README line/byte budget and self-anchor tests (#913, PR #914, Archive #916)"
 ---
 
 # Change Brief: Streamlined EGM-Style `README.md` Quickstart & Specialized Technical Docs Split
