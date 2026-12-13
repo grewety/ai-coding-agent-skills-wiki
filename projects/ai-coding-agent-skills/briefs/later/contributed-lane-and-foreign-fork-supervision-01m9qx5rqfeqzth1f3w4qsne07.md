@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: contributed-lane-and-foreign-fork-supervision
 change_id: contributed-lane-and-foreign-fork-supervision-01m9qx5rqfeqzth1f3w4qsne07
 github_issue: null
-lane: next
+lane: later
 status: brief
 priority: 82
 depends_on: external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq
