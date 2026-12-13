@@ -13,8 +13,8 @@ priority: 95
 depends_on: none
 scope_paths: .github/workflows/ci.yml, AGENTS.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, docs-lab/start/environment-preparation.md, docs/claude-installation.md, docs/configurable-backends.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/getting-started.md, docs/openspec-installation.md, docs/openspec-metadata.md, docs/openspec-operator-runbook.md, docs/openspec-operator-tutorial.md, docs/openspec-workflow.md, docs/worker-runtime.md, skills/software-development/AGENTS.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-next/SKILL.md, skills/delivery-operations/AGENTS.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/agent-setup.test.mjs, tests/ci-supply-chain.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs, tests/delivery-runtime-setup.mjs, tests/openspec-cli-compatibility.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: ci-supply-chain, delivery-wiki, openspec-integration
-next_action: Running independent Claude Opus 5.5 R1 review on fa0d217c
-worktree_head: fa0d217c8cbed7cfed356ae09c5a2f7034f3d68e
+next_action: Running independent Claude Opus 5.5 R2 delta review on d266e6ba
+worktree_head: d266e6ba8c75194b742fae49fda0f91b1d9a89f3
 updated: 2026-12-13
 ---
 
