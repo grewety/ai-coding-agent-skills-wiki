@@ -7,9 +7,9 @@ change_id: docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp
 github_issue: 932
 lane: now
 status: active
-stage: proposing
-next_action: Driver Step A proposing and freezing plan in linked worktree
-worktree_head: b3c23d17d3b058aaf31f5d66d63ac6f5f60159fa
+stage: implementing
+next_action: Driver Step B implementing #932 after charter-v1 approve-and-run
+worktree_head: 293144f777871b30a49c11da70dbae02cd4ec9ba
 priority: 90
 depends_on: none
 scope_paths: docs/autonomous-workflow-guide.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/configurable-backends.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/getting-started.md, docs/harnesses.md, docs/openspec-installation.md, docs/openspec-metadata.md, docs/openspec-operator-runbook.md, docs/openspec-operator-tutorial.md, docs/openspec-review-configuration.md, docs/openspec-workflow.md, docs/package-installation.md, docs/standalone-orchestration.md, docs/worker-runtime.md, docs-lab/, tests/documentation.test.mjs, tests/docs-site.mjs, tests/release-notes.test.mjs, README.md, AGENTS.md

@@ -7,9 +7,9 @@ change_id: hindsight-scaffolding-01m9r0zvrgan0w6n21py9b0bw3
 github_issue: 933
 lane: now
 status: active
-stage: proposing
-next_action: Driver Step A proposing and freezing plan in linked worktree
-worktree_head: b3c23d17d3b058aaf31f5d66d63ac6f5f60159fa
+stage: implementing
+next_action: Driver Step B implementing #933 after charter-v1 approve-and-run
+worktree_head: e5355d7170ae0de410df01d8cde378d196e483e0
 priority: 85
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-local.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-agents.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-agents.md, openspec/specs/delivery-wiki/spec.md, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, CHANGELOG.md, skills/delivery-operations/AGENTS.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs

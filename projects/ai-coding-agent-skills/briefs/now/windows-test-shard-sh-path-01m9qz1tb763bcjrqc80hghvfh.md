@@ -7,9 +7,9 @@ change_id: windows-test-shard-sh-path-01m9qz1tb763bcjrqc80hghvfh
 github_issue: 931
 lane: now
 status: active
-stage: proposing
-next_action: Driver Step A proposing and freezing plan in linked worktree
-worktree_head: b3c23d17d3b058aaf31f5d66d63ac6f5f60159fa
+stage: implementing
+next_action: Driver Step B implementing #931 after charter-v1 approve-and-run
+worktree_head: a2d9839c86e45e29b8aff699978f11e7bf9a69b2
 gate: full-delivery
 track: loop-improvement
 priority: 95
