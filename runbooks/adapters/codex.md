@@ -27,9 +27,11 @@ Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such 
 10. **Zero-pause Phase 1 instructions & uncommitted drafts:** Always embed standing brief-seal ceilings (`maxMinutes: 120`, `budgetMode: "unlimited"` or `maxTotalUsd: 30 USD` / `maxReviews: 12`) in `phase1-instructions.md` so Phase 1 Drivers do not pause to ask for caps. Keep Phase 1 draft edits uncommitted on `main` until `delivery-cli.mjs proposal` freezes and creates the single freeze commit (pre-freeze commits break freeze assessment with `Draft HEAD differs from integrated parent`).
 11. **Supervisor-owned GitHub publication & closure:** Do not delegate `gh pr create`, `gh pr merge`, `openspec archive`, or `brief-ship` into sandboxed Codex tabs (`codex-linux-sandbox` causes `gh` auth false negatives). Once `finish` is authorized, run `git rebase origin/main` (union-merging `parallel_companions`), `gh pr create`, `pr-watch`, `gh pr merge --squash`, `openspec archive`, and `brief-ship` directly from the Supervisor.
 
-## Silent review remediation
+## Cross-project linked worktrees
 
 For an `all-projects` wave, use `node scripts/wiki.mjs wave-plan --max-drivers 5 --readiness-lint --json` to select up to five disjoint Drivers. Keep both primary `main` checkouts clean. Run wiki work in a linked worktree at `$XDG_CACHE_HOME/openspec-delivery/wiki/worktrees/<change_id>` or `%LOCALAPPDATA%\openspec-delivery\wiki\cache\worktrees\<change_id>` alongside separate product worktrees.
+
+## Silent review remediation
 
 For a bounded PR or review fix, wait for the previous writer to stop. Use the same change branch and pass a Supervisor-written prompt to the non-interactive process.
 
