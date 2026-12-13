@@ -5,11 +5,11 @@ project: ai-coding-agent-skills
 slug: openspec-nested-specs-and-external-store-drift-audit
 change_id: openspec-nested-specs-and-external-store-drift-audit-01m9prjc8tr815vvpn0h8f24hb
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/897
-prs: []
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/899]
 lane: now
 status: active
-stage: reviewing
-next_action: Running Claude Opus 5.5 R3 exact-head delta review on 15f9d58f
+stage: pr-checks
+next_action: Watching PR #899 required checks and Aikido Deep Review to COMPLETED
 worktree_head: 15f9d58fafef21b38b11b781797820f1bd153b38
 priority: 70
 depends_on: none
