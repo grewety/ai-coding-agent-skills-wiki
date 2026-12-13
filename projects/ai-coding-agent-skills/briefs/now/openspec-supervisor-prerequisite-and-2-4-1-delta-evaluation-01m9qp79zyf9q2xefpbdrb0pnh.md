@@ -7,8 +7,9 @@ change_id: openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation-01m9qp79z
 github_issue: 928
 lane: now
 status: active
-stage: proposing
-next_action: "Step A: propose and freeze plan (#928)"
+stage: implementing
+next_action: "Step B: implement and verify local gates (#928)"
+worktree_head: 50b67cb4f29286cdbd3fb4cac14bf9881e6a055f
 priority: 89
 depends_on: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
 scope_paths: AGENTS.md, README.md, CHANGELOG.md, plugin.json, .claude-plugin/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/plugin.json, .agents/plugins/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, docs-lab/guides/release-train-supervision.md, docs-lab/start/environment-preparation.md, openspec/specs/release-train-supervision/spec.md, openspec/specs/openspec-integration/spec.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-runtime-setup.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
