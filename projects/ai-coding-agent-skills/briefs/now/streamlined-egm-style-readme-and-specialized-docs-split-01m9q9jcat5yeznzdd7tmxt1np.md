@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: streamlined-egm-style-readme-and-specialized-docs-split
 change_id: streamlined-egm-style-readme-and-specialized-docs-split-01m9q9jcat5yeznzdd7tmxt1np
 github_issue: null
-lane: next
+lane: now
 status: ready
 priority: 88
 depends_on: multi-agent-harness-manifests-and-install-parity-01m9q9jc6rpp0d0q8qw9ye049e, docs-lab-structured-documentation-and-pages-site-01m9q9jc8rg05jenj5d1686p9r
