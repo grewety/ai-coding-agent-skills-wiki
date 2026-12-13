@@ -7,10 +7,10 @@ change_id: upstream-vault-rotation-and-recap-for-standard-upgrades-01m9psx9hk8ke
 github_issue: 902
 lane: now
 status: active
-stage: implementing
+stage: reviewing
 prs: []
-next_action: Driver W127 executing upstream session-rotation, recap parity, and standard runtime adopt/upgrade
-worktree_head: 30b92ae3b1ceccaa18499ad9ee51358561b6e3cf
+next_action: Independent Claude Opus 5.5 review and shift-left SAST scan on candidate 62de3bac
+worktree_head: 62de3bac4803635037d5dd6d8c2134d809e6b218
 track: loop-improvement
 priority: 95
 depends_on: none
