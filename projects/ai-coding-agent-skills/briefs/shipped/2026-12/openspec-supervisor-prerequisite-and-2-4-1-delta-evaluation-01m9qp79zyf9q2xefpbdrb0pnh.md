@@ -5,17 +5,21 @@ project: ai-coding-agent-skills
 slug: openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation
 change_id: openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation-01m9qp79zyf9q2xefpbdrb0pnh
 github_issue: 928
-lane: now
-status: active
-stage: pr-open
-prs: [929]
-next_action: "Watch PR #929 checks & Aikido settle on 451af0fe (#928)"
-worktree_head: 451af0fe98fa9afb272cd23a362bb1cbcea10cf5
+lane: shipped
+status: shipped
+stage: shipped
+prs: "929, 930"
+next_action: "none"
+worktree_head: a2a625048ffe6e8f9fffd1c9d04f10a7cac1f50b
 priority: 89
 depends_on: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
 scope_paths: AGENTS.md, README.md, CHANGELOG.md, plugin.json, .claude-plugin/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/plugin.json, .agents/plugins/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, docs-lab/guides/release-train-supervision.md, docs-lab/start/environment-preparation.md, openspec/specs/release-train-supervision/spec.md, openspec/specs/openspec-integration/spec.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-runtime-setup.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-supervision, openspec-integration
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: a2a62504
+receipt_sha256: none
+summary: "Enforced OpenSpec >=2.4.1 and project minimum pins in Supervisor preflight (env-probe, doctor, wave-plan --readiness-lint, bound brief-claim), added workset/worksetRoots custody checks, documented the v2.4.1 command/config matrix, and bumped release-train-supervisor 1.20.0, wiki-delivery-sync 1.25.0, delivery-operations 1.32.0, and @grewety/delivery-wiki 1.25.0 (#928, PR #929, Archive #930)."
 ---
 
 # Change Brief: Enforce Supervisor OpenSpec Prerequisite & Evaluate v2.4.1 Upstream Changes for Dedicated Support
