@@ -54,3 +54,4 @@ SORT project ASC, choice(lane = "now", 1, choice(lane = "next", 2, choice(lane =
 - [Wiki Architecture Evaluation](references/wiki-architecture-evaluation.md) — Point-in-time architecture evaluation, ecosystem comparison, and hardening roadmap (2026-11-27)
 - [Ecosystem Inspiration Analysis](references/ecosystem-inspiration-analysis.md) — Follow-up evaluation across 5 reference repos, including `intent-driven-template` & `.agents/` skill salvage (2026-11-29)
 - [Elephant-Goldfish Model Evaluation](references/elephant-goldfish-model-evaluation.md) — EGM comparison, 3 adopted review/drift/size-cap briefs, and watch on EGM OpenSpec Change mode #676/#677 (2026-12-12)
+- [External Contribution Intake (Design Direction B2)](references/external-contribution-intake.md) — Pre-spec security boundary and verification criteria for turning public GitHub contributions into reviewed briefs (2026-12-13)
