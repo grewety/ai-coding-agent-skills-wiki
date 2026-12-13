@@ -27,7 +27,7 @@ Antigravity (`agy`) stores Artifacts, `scratch/`, and `transcript.jsonl` under `
 
 ## AGY Driver
 
-Launch in the change worktree with the required writable directories, for example `agy --mode auto --add-dir <records-dir> --add-dir <repo-dir> -i`. Monitor `driver-handover.json` with the Supervisor's `180–360s` `schedule` timeout floor; `herdr agent wait` prompt idle alone is not completion because AGY background tasks can outlive a turn.
+Use **`agy --model gemini-4-neon-high --effort high`** as the primary alternative to `codex` / `astra` coding Drivers. Launch in the change worktree with the required writable directories, for example `agy --model gemini-4-neon-high --effort high --mode auto --add-dir <records-dir> --add-dir <repo-dir> -i`. Monitor `driver-handover.json` with the Supervisor's `180–360s` `schedule` timeout floor; `herdr agent wait` prompt idle alone is not completion because AGY background tasks can outlive a turn.
 
 For cross-provider independence, pair an `agy` Driver (`google`) with a `grok` reviewer (`xai`) configured with `proofLevel: "receipt-only"`, `packetConcurrency: 3`, and `maxBudgetUsd: 1.0`. With `costControl: "external-bound-required"`, the ledger retains `maxBudgetUsd × packets`; size the packet count within the project's `30 USD` automatic cap.
 

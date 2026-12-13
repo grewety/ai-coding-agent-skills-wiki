@@ -40,15 +40,15 @@ Because the Supervisor rotates Drivers into fresh tabs at clean phase boundaries
 | :--- | :--- | :--- | :--- |
 | **Supervision, Phase 1 Planning & Visual/Computer-Use** | `agy` (`gemini-4-hydrogen-high`, `--effort high` — permanent Supervisor default for this delivery wiki) or `codex -m gpt-6.1-terra` | `agy` (`gemini-pro-orchestrator-neon` / `gemini-4-carbon-medium` / `claude-sonnet-5-5-medium`) | `hermes` (Nous Portal) for web/research-heavy shaping |
 | **Fast Mechanical, Docs & Archive Closure Tasks** | `codex -m gpt-6-luna -c model_reasoning_effort=low` (or `Codex-Spark` where provisioned) | `agy` (`gemini-4-hydrogen-low` / `gemini-4-hydrogen-medium`) | `pi` + Kilo Gateway (`router/coding-low`) |
-| **Phase 2 Coding / Implementation / PR-Fix** | `codex -m gpt-6.2-sol` **or** `agy` (`claude-opus-5-5-medium`) | `agy` (`claude-sonnet-5-5-medium` / `gemini-4-carbon-high`) or `grok` (long-context exploration) | `pi` + Kilo Gateway (`router/coding-high` circuit-breaker failover) |
-| **Independent Code & Plan Reviews** | `codex -m gpt-6.2-astra` **or** `agy` (`claude-opus-5-5-medium` → `gemini-4-carbon-medium`) | `agy` (`gemini-4-neon-high` / `gemini-4-carbon-high`) — cross-family switch between OpenAI, Anthropic, and Gemini | `pi` + Kilo Gateway (exact token telemetry + cross-vendor independence) |
+| **Phase 2 Coding / Implementation / PR-Fix** | `codex -m gpt-6.3-astra` **or** `agy` (`gemini-4-neon-high`, `--effort high` — primary alternative to `codex` / `astra`) | `agy` (`claude-opus-5-5-medium` / `claude-sonnet-5-5-medium` / `gemini-4-carbon-high`) or `grok` (long-context exploration) | `pi` + Kilo Gateway (`router/coding-high` circuit-breaker failover) |
+| **Independent Code & Plan Reviews** | `claude` (`claude-opus-5-5`, medium) **or** `codex -m gpt-6.3-astra` / `agy` (`gemini-4-neon-high`, `--effort high` — alternative to `codex` / `astra`) | `agy` (`claude-opus-5-5-medium` / `gemini-4-carbon-high`) — cross-family switch between OpenAI, Anthropic, and Gemini | `pi` + Kilo Gateway (exact token telemetry + cross-vendor independence) |
 
 ### Cross-Family Pairing & Second-Opinion Reviews
 
-Combining `codex` and `agy` gives **three distinct model families** (OpenAI, Anthropic, Google) on flat-rate subscriptions:
+Combining `codex`, `claude`, and `agy` gives **three distinct model families** (OpenAI, Anthropic, Google) on flat-rate subscriptions:
 
-- **Cross-family Driver ↔ Reviewer pairing:** When `codex` (`gpt-6.2-sol`) implements, pair with `agy` (`claude-opus-5-5-medium` or `gemini-4-neon-high`) for independent review; when `agy` (`claude-opus-5-5-medium`) implements, pair with `codex` (`gpt-6.2-astra`).
-- **Second-opinion triage:** When a primary reviewer flags an ambiguous architectural defect or enters a non-converging remediation loop, run a focused second opinion from a different family (e.g., `codex` `gpt-6.2-astra` → `agy` `claude-opus-5-5-medium` or `gemini-4-neon-high`) to separate genuine bugs from model-specific style/threat-model bias.
+- **Cross-family Driver ↔ Reviewer pairing:** When `codex` (`gpt-6.3-astra`) implements, pair with `claude` (`claude-opus-5-5` medium) or `agy` (`gemini-4-neon-high`, `--effort high`) for independent review; when `agy` (`gemini-4-neon-high` or `claude-opus-5-5-medium`) implements as the `codex`/`astra` alternative, pair with `claude` (`claude-opus-5-5`) or `codex` (`gpt-6.3-astra`).
+- **Second-opinion triage:** When a primary reviewer flags an ambiguous architectural defect or enters a non-converging remediation loop, run a focused second opinion from a different family (e.g., `codex` `gpt-6.3-astra` → `agy` `gemini-4-neon-high` or `claude-opus-5-5-medium`) to separate genuine bugs from model-specific style/threat-model bias.
 - **Rolling-window failover:** If one subscription's 5-hour/weekly window throttles, fail over across `codex` ↔ `agy` (Claude 5.5) ↔ `agy` (Gemini 4) ↔ `grok` before touching token-priced gateways (`pi` + Kilo Gateway / `hermes` + Nous Portal).
 
 ## 4. Operational Prerequisites
