@@ -7,9 +7,9 @@ change_id: openspec-delivery-external-store-custody-01m9ppadczt3qcyqteembbwysb
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/891
 lane: now
 status: in-progress
-stage: reviewing
-prs: []
-next_action: Running exact-head Claude Opus 5.5 R4 post-rebase review on 663f844d before opening PR #4
+stage: pr-checks
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/895]
+next_action: Watching PR #895 required CI & Aikido checks on 663f844d
 worktree_head: 663f844d37a6f46b56e525be7385b76e68199c9b
 priority: 78
 depends_on: none
