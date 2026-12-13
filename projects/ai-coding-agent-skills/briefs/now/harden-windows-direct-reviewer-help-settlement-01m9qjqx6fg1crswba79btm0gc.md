@@ -6,7 +6,7 @@ slug: harden-windows-direct-reviewer-help-settlement
 change_id: harden-windows-direct-reviewer-help-settlement-01m9qjqx6fg1crswba79btm0gc
 github_issue: null
 prs: []
-lane: next
+lane: now
 status: ready
 stage: brief
 track: loop-improvement
