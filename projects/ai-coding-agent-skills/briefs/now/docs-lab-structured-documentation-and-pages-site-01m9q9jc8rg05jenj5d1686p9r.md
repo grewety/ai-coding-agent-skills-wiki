@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: docs-lab-structured-documentation-and-pages-site
 change_id: docs-lab-structured-documentation-and-pages-site-01m9q9jc8rg05jenj5d1686p9r
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/907
-prs: []
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/910]
 lane: now
 status: in-progress
-stage: implementing
-next_action: Implement docs-lab documentation tree and static GitHub Pages site builder (#907)
-worktree_head: e27d08fdad434420c695467906db991b3a74f5ea
+stage: merged
+next_action: Publish Wave 128 batched archive & spec promotion PR (#905, #906, #907)
+worktree_head: 14c61f48186f2c52132356f8fac261f431f86be6
 priority: 90
 depends_on: none
 scope_paths: docs-lab/README.md, docs-lab/message-map.md, docs-lab/start/overview.md, docs-lab/start/installation.md, docs-lab/start/environment-preparation.md, docs-lab/start/quickstart.md, docs-lab/guides/planning-and-delivery.md, docs-lab/guides/independent-review.md, docs-lab/guides/tdd-and-executable-specs.md, docs-lab/guides/release-train-supervision.md, docs-lab/customize/project-config.md, docs-lab/customize/reviewer-and-worker-backends.md, docs-lab/multi-repo/delivery-wiki-and-skills.md, docs-lab/multi-repo/zero-footprint-fork-contributions.md, docs-lab/multi-repo/stores-and-pointers.md, docs-lab/reference/skills.md, docs-lab/reference/cli.md, docs-lab/reference/supported-tools.md, docs-lab/reference/glossary.md, docs-lab/help/faq.md, docs-lab/help/troubleshooting.md, scripts/build-docs-site.mjs, scripts/build-distribution.mjs, scripts/verify-pages-parity.mjs, CHANGELOG.md, README.md, tests/docs-site.mjs, tests/documentation.test.mjs
