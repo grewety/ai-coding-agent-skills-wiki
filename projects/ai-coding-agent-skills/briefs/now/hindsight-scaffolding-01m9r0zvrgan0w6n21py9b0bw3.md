@@ -12,7 +12,7 @@ next_action: Driver Step A proposing and freezing plan in linked worktree
 worktree_head: b3c23d17d3b058aaf31f5d66d63ac6f5f60159fa
 priority: 85
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-local.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-agents.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-agents.md, openspec/specs/delivery-wiki/spec.md, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations-supervisor.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-local.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-agents.md, skills/delivery-operations/wiki-delivery-sync/templates/repository-agents.md, openspec/specs/delivery-wiki/spec.md, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, CHANGELOG.md, skills/delivery-operations/AGENTS.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-13
 ---
@@ -41,12 +41,12 @@ Follows operational pattern in `projects/wiki/briefs/shipped/2026-11/external-me
 - **Do NOT add Hindsight server/container lifecycle commands or third-party SDK dependencies to `scripts/wiki.mjs` or `scripts/scaffold.mjs`.**
 - **Fail-closed role isolation:** Autonomous Drivers and sealed Direct-CLI Independent Reviewers must keep zero external memory plugins and zero `/mcp` memory mounts.
 - **Headroom discipline:** Note `openspec/specs/delivery-wiki/spec.md` is at `35,991 / 36,000 B` (`9 B` margin) and `wiki-delivery-sync` is at `39 / 42` files; stay within `<= 42` package files and compact/split spec prose or companion modules before adding new requirements so `check-candidate` reports `0` alerts/warnings.
-- Remains file-disjoint with both `windows-test-shard-sh-path-01m9qz1tb763bcjrqc80hghvfh` and `docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp`.
+- Primary implementation paths remain file-disjoint with both `windows-test-shard-sh-path-01m9qz1tb763bcjrqc80hghvfh` and `docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp`; shared mechanical companions (`README.md`, `AGENTS.md`, `docs/*.md`, `tests/documentation.test.mjs`, `tests/release-notes.test.mjs`, etc.) are declared in `PROJECT.md` `parallel_companions` for version-pin sync (`1.25.0 -> 1.26.0`, `1.32.0 -> 1.33.0`) and reconciled by rebasing after `docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp`.
 
 ## Non-Goals
 
 - Do not bundle or manage Hindsight server containers, API daemons, or database migrations in `delivery-wiki`.
-- Do not modify `docs/` or `docs-lab/` (handled in `docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp`).
+- Do not modify `docs-lab/` or restructure/deduplicate `docs/` prose (handled in `docs-lab-promotion-and-docs-dedup-01m9qyqvmrjxctnqabm0t1z3vp`; limit `docs/`, `README.md`, and `AGENTS.md` edits strictly to `openspec-mechanical-companions` version-pin lines).
 
 ## Done Looks Like
 
