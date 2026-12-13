@@ -8,7 +8,7 @@ github_issue: null
 lane: next
 status: ready
 priority: 82
-depends_on: external-openspec-store-wiki-and-supervisor-support-01m9ppadax6npdtkmk6y2wtehd
+depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: delivery-preflight-and-parity, native-delivery-portability
 updated: 2026-12-13
