@@ -6,7 +6,7 @@ slug: upgrade-openspec-2-4-1-prerequisites
 change_id: upgrade-openspec-2-4-1-prerequisites-01m9qjqx02dc4fbx49z5dfmf83
 github_issue: null
 prs: []
-lane: next
+lane: now
 status: ready
 stage: brief
 priority: 95
