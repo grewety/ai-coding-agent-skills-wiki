@@ -9,8 +9,8 @@ prs: []
 lane: now
 status: active
 stage: reviewing
-next_action: Running Claude Opus 5.5 R2 independent candidate review on c0f58237
-worktree_head: c0f5823723737cfaf5f8fc081e4eb3be4f4ddce9
+next_action: Running Claude Opus 5.5 R3 exact-head pre-push review on rebased a60a183a
+worktree_head: a60a183a90910f0e392472cf00dfc1d001d63db1
 priority: 68
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/openspec-policy.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
