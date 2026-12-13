@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-13-w125",
+  "date": "2026-12-13",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-13-w125-verification.json",
+    "sha256": "83ee289ce02922e13b5a2951a1f6c0b9aac920affdd49b55096406f8372150d7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w125-friction.json",
+      "sha256": "dead3413c9f93143609136715b4d4d73dc841e0c481e782bd7f03eecee150795"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 125 executed 5 parallel cross-project changes simultaneously (4 in ai-coding-agent-skills via supervised Orca Run run_1b21731b0d8a + 1 in wiki via silent codex exec) and shipped all 5 in ~90m wall time (#888 PR #892 at e27e22e7, #890 PR #893 at d597ec38, #889 PR #894 at f6b52fa1, #891 PR #895 at 134d1c92, batched 4-change archive PR #896 at 3e37b2c7, and wiki runbooks 4616cc66). Critical path was D5 (#891, two-root external OpenSpec store custody across openspec-delivery 1.25.0), while sequential rebase + companion union-merge + exact-head delta review serialized publication cleanly with zero behind-base CI waste and a single 43s batched archive PR.",
+    "preventable_roundtrips": "One preventable hosted CI roundtrip occurred on PR #895 (#891): shard 1 failed tests/protected-finish.test.mjs:937 (assert.strictEqual(preflight.parseGuardArguments, parseGuardArguments)) because delivery-preflight.mjs wrapped parseGuardArguments instead of re-exporting change-workspace.mjs's exact function reference, and D5's targeted test shard list omitted tests/protected-finish.test.mjs despite modifying protected-finish.mjs and delivery-preflight.mjs. Fixed in 1 bounded codex exec turn (bbfd3750, parseExternalGuardArguments) with R5 Opus approval before re-pushing; include tests/protected-finish.test.mjs whenever delivery-preflight.mjs or protected-finish.mjs exports change.",
+    "token_efficiency": "All 14 independent Claude Opus 5.5 reviews across the 5 changes plus batched archive closure completed with 0 permission denials. Supervised Orca worker-start mailbox wakeups + non-interactive codex exec (-c tui.notifications=false) eliminated TUI polling and produced zero spurious operator notifications. Context compaction occurred once near Wave 125 closeout; per AGENTS.md §9 we finish Wave 125 closeout cleanly and immediately rotate to a fresh 0%-context Supervisor W126 visible Orca pane.",
+    "unexpected_footguns": "1) PowerShell Start-Process -ArgumentList split quoted --task-title arguments containing spaces; spawning orca.exe via Node child_process.spawn(..., { shell: false }) avoided Windows argument splitting cleanly. 2) openspec-delivery/SKILL.md enforces a two-sided exact byte ratchet (30,154 B) in check-candidate.mjs. 3) Adding tests/documentation.test.mjs to PROJECT.md parallel_companions required matching documentation in the Parallelism & Conflict Playbook table for wiki-check [project-playbook]. 4) Codex CLI rejected -m gpt-5.4 on ChatGPT OAuth; used pinned host model gpt-6.3-astra from _meta/local.md.",
+    "headroom_pressure": "None. check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts across all 4 product PRs and batched archive PR #896. openspec-delivery stayed at 45/49 preflight files (SKILL.md exact 30,154 B), wiki-delivery-sync stayed at 38/46 files, all 8 promoted specs are well within caps (delivery-wiki 33,810/36,000 B, openspec-integration 32,256/34,500 B, release-train-supervision 32,030/34,000 B, all others <= 21,262/45,000 B), and pitfalls.md remains at 7/15 rules.",
+    "unnecessary_interruptions": "Zero Decision Cards emitted. Reconciled the pre-dispatch Brief 3/Brief 4 scope split on worktree-lifecycle.mjs + native-delivery-portability, fixed all concrete Low review findings across all 5 changes before push, resolved PR #895's export-identity test regression, and completed batched archive closure + post-merge local skill sync autonomously within Goal-Locked Autopilot bounds.",
+    "plan_overhaul_actions": "Pruned shipped Wave 125 depends_on entries across briefs/next/, unlocking 2 file- and spec-disjoint OpenSpec 2.4 briefs in parallel for Wave 126 (openspec-nested-specs-and-external-store-drift-audit-01m9prjc8tr815vvpn0h8f24hb in wiki-delivery-sync + openspec-lifecycle-hooks-trust-and-supervisor-safeguards-01m9prjcej0czg5hcwk5z4sgg6 in release-train-supervisor/openspec-delivery), followed by upstream-vault-rotation-and-recap-for-standard-upgrades-01m9psx9hk8ke4tkkyc98qsb5d in Wave 127 and wiki/adopt-standard-delivery-wiki-baseline-and-upgrade-01m9psx9kkngte51h4fmn11v0w in Wave 128. No synthetic briefs minted (0 headroomAlerts, 0 unresolved friction)."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "9775b0bd5f7f099d0200fdf94a2c3e0b98f17812e7be2c325ebc469ad6c7264a",
+        "capability": "delivery-preflight-and-parity",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/delivery-preflight-and-parity/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "5cbe5664e26d477ff198f06fba770549a057cadc909b279f56ef62f427af50a8",
+        "capability": "delivery-wiki",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "12b4a7bbe77ad6b1eb7cb1c36b8bf63149cb9f73d8d901175b33af6b4c292a9d",
+        "capability": "lossless-closeout-evidence",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/lossless-closeout-evidence/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "08c0402ccbc34e45a324b1bfb6f5b44d816e35587a5fe540b5b3d0be9319cb2d",
+        "capability": "native-delivery-portability",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/native-delivery-portability/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "8f594e3e1d0eebd9fa2fc0ead6a7353fa6f8b901d6a770a70453939a17a1cdfd",
+        "capability": "openspec-integration",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "openspec/config.yaml"
+        ]
+      },
+      {
+        "request_id": "3895eb8f48cee8c06fd83f82347d332f6a8f6c5a2e3794da0580eb792a3efb43",
+        "capability": "openspec-planning-and-freeze",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "caca37c521bfb476ee298309ef4608439dec6da63fc6646ba54e39404f8a7c52",
+        "capability": "openspec-protected-finish",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/openspec-protected-finish/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "c6729da4181298429391ba6f8fb5ff8acbb644e974fd5a36096438b4b5dcf962",
+        "capability": "release-train-supervision",
+        "head": "3e37b2c7cd1a220178cda85ed288b7b31cd1244d",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-13-w125-drift-findings.json",
+      "sha256": "a25f5369e88232005c8b028c94ed0828914bc18529873374e6a63b60b2080f76"
+    }
+  }
+}
