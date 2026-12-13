@@ -7,9 +7,9 @@ change_id: openspec-supervisor-prerequisite-and-2-4-1-delta-evaluation-01m9qp79z
 github_issue: 928
 lane: now
 status: active
-stage: reviewing
+stage: pr-open
 prs: [929]
-next_action: "Independent claude-opus-5-5 R5 delta review on 451af0fe before pushing PR #929 fix (#928)"
+next_action: "Watch PR #929 checks & Aikido settle on 451af0fe (#928)"
 worktree_head: 451af0fe98fa9afb272cd23a362bb1cbcea10cf5
 priority: 89
 depends_on: novice-quickstart-wiki-cli-and-environment-prompts-01m9qp23jwgjmzgpjcxp72m75d
