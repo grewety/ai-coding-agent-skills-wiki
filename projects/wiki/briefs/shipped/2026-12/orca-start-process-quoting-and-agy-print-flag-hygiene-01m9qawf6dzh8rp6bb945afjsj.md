@@ -6,8 +6,8 @@ slug: orca-start-process-quoting-and-agy-print-flag-hygiene
 change_id: orca-start-process-quoting-and-agy-print-flag-hygiene-01m9qawf6dzh8rp6bb945afjsj
 github_issue: null
 prs: []
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: finish-ready
 next_action: Run independent Direct-CLI claude-opus-5-5 review on 02589040 before integrating onto wiki main
 worktree_head: 025890407940ba8c2bc070f47e10d2e532e9862a
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: runbooks/adapters/orca.md, runbooks/adapters/antigravity.md
 scope_specs: none
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 8c04ce8ba90c81c3446a6c07e6c5ee24881217f7
+receipt_sha256: none
+summary: Documented Windows PowerShell Start-Process space quoting in orca.md and prompt-last agy -p read-only review flags in antigravity.md
 ---
 
 # Change Brief: Windows `Start-Process` Space Quoting & `agy -p` Flag Attachment Runbook Hygiene
