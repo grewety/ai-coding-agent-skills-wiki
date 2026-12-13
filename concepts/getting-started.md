@@ -2,7 +2,7 @@
 title: Getting Started — Multi-Project Setup & Agent Onboarding
 type: concept
 tags: [getting-started, onboarding, setup, cross-platform, release-train]
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
 # Getting Started — Multi-Project Setup & Agent Onboarding
@@ -17,7 +17,7 @@ Ad-hoc AI coding breaks down in two places: **context evaporates between chat se
 
 This approach pairs two lightweight, Git-native layers that you can adopt one step at a time:
 
-- **In each product repository (`OpenSpec + Companion Skills`):** Specifications and `tasks.md` stay in Git next to the code. An isolated **Driver** worktree plans, implements, runs deterministic gates, and passes an **independent read-only AI review** before you inspect a PR—reducing routine delivery to **2 human decisions per change** (`Approve & Run` and `Finish`).
+- **In each product repository (`OpenSpec + Companion Skills`):** Specifications and `tasks.md` live in the selected planning root. An isolated **Driver** worktree plans, implements, runs deterministic gates, and passes an **independent read-only AI review** before you inspect a PR—reducing routine delivery to **2 human decisions per change** (`Approve & Run` and `Finish`).
 - **Across your repositories (`Markdown Delivery Wiki`):** A Git-tracked Obsidian vault replaces Jira/Linear. Self-contained 1-page **Briefs** move across directory lanes (`now / next / later / parked / shipped/YYYY-MM`), Obsidian Dataview renders live dashboards with **zero merge conflicts**, and a **Supervisor** session resumes any project from a single line.
 
 ```mermaid
@@ -58,7 +58,7 @@ flowchart TD
 
 | Layer | What Lives Here | What Never Lives Here |
 | :--- | :--- | :--- |
-| **1. Product Repository** (`<product-repo>`) | `openspec/specs/`, active `openspec/changes/<change_id>/`, `tasks.md` *(sole mutable task list)*, commit-coupled `docs/`, product `adr/`, and repo `AGENTS.md`. | A second wiki runtime, cross-repo roadmaps, or machine-local host paths. |
+| **1. Product Repository** (`<product-repo>`) | By default, `openspec/specs/`, active `openspec/changes/<change_id>/`, `tasks.md` *(sole mutable task list)*, commit-coupled `docs/`, product `adr/`, and repo `AGENTS.md`. | A second wiki runtime, cross-repo roadmaps, or machine-local host paths. |
 | **2. Delivery Wiki** (`<wiki-repo>`) | 1-page pre-spec `projects/<slug>/briefs/` (`now / next / later / parked / shipped`), cross-project `decisions/`, `runbooks/`, `concepts/`, and `references/`. | Duplicate `tasks.md` checklists, code-coupled API docs, or local filesystem paths. |
 | **3. Local Host Only** (`_meta/local.md` + OS XDG / `AppData`) | Gitignored `_meta/local.md` checkout pointers, standalone reviewer `host-configs/*.json` (permanent), per-change verification records (**7-day post-ship TTL**), and scratch worktrees. | Anything that needs to be shared in Git or committed to a public repo. |
 
@@ -74,7 +74,8 @@ You do **not** need external databases, servers, or full-rig automation on Day 1
 | Requirement | Linux | macOS | Windows |
 | :--- | :--- | :--- | :--- |
 | **Runtime** | Node `22.20.0+`, Git | Node `22.20.0+`, Git | Node `22.20.0+`, Git for Windows (`core.longpaths=true`) |
-| **Core CLI & Skills** | OpenSpec CLI `2.1.1+` + [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills) (`openspec-development` & `delivery-operations`) | Same | Same |
+| **Core CLI & Skills** | OpenSpec CLI `2.4.0+` (standalone `openspec install` or npm) + [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills) (`openspec-development` & `delivery-operations`) | Same | Same |
+| **Wiki CLI** | `@grewety/delivery-wiki` (`init` / `upgrade`) | Same | Same |
 | **Optional UI & GitHub** | Obsidian (`Dataview` plugin), `gh` CLI | Same | Same |
 | **Standalone Config** | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `%APPDATA%\openspec-delivery\<project>\` |
 | **Records & 7d TTL** | `~/.local/state/openspec-delivery/<project>/` (`$XDG_STATE_HOME`) | `~/.local/state/openspec-delivery/<project>/` (`$XDG_STATE_HOME`) | `%LOCALAPPDATA%\openspec-delivery\<project>\state\` |
@@ -83,6 +84,18 @@ You do **not** need external databases, servers, or full-rig automation on Day 1
 > **Windows one-time Git setting:** Run `git config --global core.longpaths true` once so `<slug>-<26-char-ulid>` worktrees under `%LOCALAPPDATA%` never hit the 260-character Win32 path limit. Full path lifecycle details live in [ADR 005](../decisions/005-xdg-records-standalone-config-and-ttl.md).
 
 ---
+
+## Choose an OpenSpec 2.4 planning root
+
+- **In-repo** projects keep specs and active changes in `<product-repo>/openspec/` with reciprocal gitignored `_meta/local.md` bindings in product and wiki.
+- **Zero-footprint external stores** keep foreign checkouts free of `openspec/`, `AGENTS.md` and `_meta/local.md`. Declare `openspec_mode: external-store` and `openspec_store: <id>` in the wiki's `PROJECT.md`. Run `openspec store setup`, use `--store <id>` on every subsequent OpenSpec command and review code with `review-direct-worktree.mjs`. Never run `openspec store bind` here.
+- **Config-only pointers** declare `store: <id>` or `store: { id, checkout: shared | dedicated }` in `openspec/config.yaml`. Planning artifacts live in the store checkout. For dedicated checkouts run `openspec store bind` per worktree to create `openspec/.local/store-checkout.yaml`. Declare cross-store `references:` in the store config.
+
+With a store-aware runtime, check `doctor` and `reconcile` for `bothShapesPointer` (local specs or changes alongside a pointer), `inertPointerDeclarations` (settings ignored on the pointer) and unavailable references before dispatch.
+
+## Install and upgrade the wiki
+
+Use `npx @grewety/delivery-wiki init` for a new vault. For a managed vault with `_meta/wiki-baseline.json`, run `npx @grewety/delivery-wiki upgrade` (equivalently, `scaffold.mjs upgrade` from the skill). Review the baseline and runtime diff, then run the health checks below. A legacy vault needs [baseline adoption](release-train-framework.md#managed-wiki-runtime) first. Never manually fork-port `scripts/`.
 
 ## Let Your AI Agent Set Everything Up (Copy-Paste Prompts)
 
@@ -99,7 +112,7 @@ flowchart TD
 Use this when trying the workflow on one repository before creating a cross-project wiki:
 
 ```text
-Use openspec-delivery to check my local prerequisites (Node 22.20+, Git, OpenSpec CLI, and Windows core.longpaths if on Windows) and prepare <PATH_TO_REPO> for Goal-First OpenSpec delivery. Inspect existing files first and show me a preview of any openspec/ initialization or AGENTS.md additions before writing anything.
+Use openspec-delivery to check my local prerequisites (Node 22.20+, Git, OpenSpec CLI, and Windows core.longpaths if on Windows) and prepare <PATH_TO_REPO> for Goal-First OpenSpec delivery. Identify the planning root first. Keep external forks free of setup files. For in-repo planning, inspect existing files and show me a preview of any openspec/ initialization or AGENTS.md additions before writing anything.
 ```
 
 ### Stage 2 — Create a Multi-Project Delivery Wiki Vault (+5 min)
@@ -134,7 +147,7 @@ When an operator pastes a prompt above, the executing agent **must** enforce the
 
 1. **Preview before mutating:** Inspect target paths first; refuse symlinks at owned control-plane paths and preserve any existing `AGENTS.md`, `.gitignore`, or vault notes via an explicit diff/preview before writing.
 2. **Verify `_meta/local.md` ignore status before storing local paths:** Confirm `git check-ignore --quiet -- _meta/local.md` succeeds and `git ls-files -- _meta/local.md` is empty on every root before writing host paths.
-3. **Apply the separation rule of thumb actively:** Keep commit-coupled `docs/`, `adr/`, and `openspec/` inside `<PATH_TO_REPO>`, and pre-spec `briefs/` plus cross-project `decisions/`/`runbooks/` in `<PATH_TO_NEW_WIKI>`. Push back with a numbered Decision Card (`1` recommended per [Operator Voice](../_meta/voice.md)) if a setup request blurs that split or conflicts with a docs-only / prototype repo's intent.
+3. **Apply the separation rule of thumb actively:** Keep commit-coupled `docs/`, `adr/`, and (for in-repo planning) `openspec/` inside `<PATH_TO_REPO>`, and pre-spec `briefs/` plus cross-project `decisions/`/`runbooks/` in `<PATH_TO_NEW_WIKI>`. Push back with a numbered Decision Card (`1` recommended per [Operator Voice](../_meta/voice.md)) if a setup request blurs that split or conflicts with a docs-only / prototype repo's intent.
 4. **Verify health before declaring setup complete:** Run these checks in the new vault and report actual readback:
    ```sh
    git config core.hooksPath .githooks

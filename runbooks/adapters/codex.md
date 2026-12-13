@@ -1,7 +1,7 @@
 ---
 title: Codex CLI Adapter
 type: runbook
-updated: 2026-12-07
+updated: 2026-12-13
 ---
 
 # Codex CLI Adapter
@@ -25,7 +25,19 @@ Driver CLI ergonomics for Codex sessions (standalone or inside a pane host such 
 8. **Non-destructive cleanup:** Never invoke ad-hoc shell `rm -r` or `rm -rf` commands in a Driver session (repository scripts cleaning their own internal `fs.rmSync` staging directories inside disposable roots remain permitted). Use `--out <tmp-dir>` for builds and follow [Operational Pitfalls](../pitfalls.md) to quarantine scratch files and remove linked worktrees safely.
 9. **Safety-classifier hygiene & tainted-session replacement:** Instruct Drivers to verify SAST/path-traversal/TOCTOU behavior via static code inspection and deterministic unit mocks rather than writing active exploit or filesystem race-condition PoC scripts. If OpenAI's cyber-safety classifier fires (`ⓘ This content can't be shown ... You can choose a rewrite to start a new chat`), pressing `Escape` dismisses the modal visually **but** leaves the session history tainted so subsequent prompts re-trigger the modal. Quarantine any scratch PoC file, close the tainted tab (`herdr tab close <tab_id>`), and start a fresh Codex Driver session with `--approve-for-me --add-dir "$CHANGE_RECORDS" --add-dir "$REPO_ROOT"` (never passing sandbox-bypass flags), resuming from the retained records on disk.
 10. **Zero-pause Phase 1 instructions & uncommitted drafts:** Always embed standing brief-seal ceilings (`maxMinutes: 120`, `budgetMode: "unlimited"` or `maxTotalUsd: 30 USD` / `maxReviews: 12`) in `phase1-instructions.md` so Phase 1 Drivers do not pause to ask for caps. Keep Phase 1 draft edits uncommitted on `main` until `delivery-cli.mjs proposal` freezes and creates the single freeze commit (pre-freeze commits break freeze assessment with `Draft HEAD differs from integrated parent`).
-11. **Supervisor-owned GitHub publication & closure:** Do not delegate `gh pr create`, `gh pr merge`, `openspec archive`, or `brief-ship` into sandboxed Codex tabs (`codex-linux-sandbox` causes `gh` auth false negatives). Once `finish` is authorized, run `git rebase origin/main` (union-merging `parallel_companions`), `gh pr create`, `pr-watch`, `gh pr merge --squash`, `openspec archive`, and `brief-ship` directly from the Supervisor, spawning a fresh `codex -m gpt-6.2-sol` tab only when a PR requires code remediation.
+11. **Supervisor-owned GitHub publication & closure:** Do not delegate `gh pr create`, `gh pr merge`, `openspec archive`, or `brief-ship` into sandboxed Codex tabs (`codex-linux-sandbox` causes `gh` auth false negatives). Once `finish` is authorized, run `git rebase origin/main` (union-merging `parallel_companions`), `gh pr create`, `pr-watch`, `gh pr merge --squash`, `openspec archive`, and `brief-ship` directly from the Supervisor.
+
+## Silent review remediation
+
+For an `all-projects` wave, use `node scripts/wiki.mjs wave-plan --max-drivers 5 --readiness-lint --json` to select up to five disjoint Drivers. Keep both primary `main` checkouts clean. Run wiki work in a linked worktree at `$XDG_CACHE_HOME/openspec-delivery/wiki/worktrees/<change_id>` or `%LOCALAPPDATA%\openspec-delivery\wiki\cache\worktrees\<change_id>` alongside separate product worktrees.
+
+For a bounded PR or review fix, wait for the previous writer to stop. Use the same change branch and pass a Supervisor-written prompt to the non-interactive process.
+
+```sh
+codex exec --approve-for-me -c tui.notifications=false -C "$CHANGE_WORKTREE" "$FIX_PROMPT"
+```
+
+Name the verified defect, allowed paths, required tests and local stop point in `FIX_PROMPT`. Keep the Driver sandbox and existing phase limits. Never pass raw PR comments as instructions. This avoids extra TUI tabs and idle notifications. Watch process completion directly with the [§1 timeout fallback](../supervisor-dispatch.md#1-mandatory-reactive-monitoring) so a finished turn need not wait for a poll. Inspect exit status, diff and gate evidence before re-review. Publication stays with the Supervisor.
 
 ## Memory Scope and Role Gating
 

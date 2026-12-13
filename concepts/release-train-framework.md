@@ -2,7 +2,7 @@
 title: Release Train Operational Framework
 type: concept
 tags: [framework, release-train, supervisor, obsidian-wiki]
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
 # Release Train Operational Framework
@@ -34,7 +34,13 @@ Modeled on [`Ar9av/obsidian-wiki`](https://github.com/Ar9av/obsidian-wiki) with 
 
 The three agent roles follow `Operator -> Supervisor -> Driver + Independent Reviewer`. Direct Drivers do not require `run-implementer.mjs` `codexHome` slot locks; those apply only to opt-in `exclusive` sub-workers.
 
-> **Single task authority:** OpenSpec `tasks.md` inside the target repository remains the sole mutable task list for an active change. Neither GitHub issues nor this wiki acts as a second task list.
+> **Single task authority:** OpenSpec `tasks.md` in the resolved planning root remains the sole mutable task list for an active change. Neither GitHub issues nor this wiki acts as a second task list.
+
+### Cross-project waves
+
+Run `node scripts/wiki.mjs wave-plan --max-drivers 5 --readiness-lint --json` for `all-projects`. Select up to five ready Drivers with disjoint writes, including store artifacts. Pair linked wiki worktrees at `$XDG_CACHE_HOME/openspec-delivery/wiki/worktrees/<change_id>` or `%LOCALAPPDATA%\openspec-delivery\wiki\cache\worktrees\<change_id>` with separate product worktrees. Keep both primary `main` checkouts clean.
+
+For a bounded review or PR fix use `codex exec --approve-for-me -c tui.notifications=false -C <worktree>` with a scoped prompt. The Supervisor watches process exit, checks the diff and repeats the required gates without opening another interactive tab. See the [Codex adapter](../runbooks/adapters/codex.md#silent-review-remediation).
 
 Harness commands live in `runbooks/adapters/`. This guide names the duty, not the command flag.
 
@@ -102,6 +108,18 @@ flowchart LR
 
 **Public-repo safety rule:** The wiki repository is public. Machine-local paths, local worker homes, and private host configs live only in gitignored `_meta/local.md`. Tracked files use portable placeholders (`$REPO_ROOT`, `$RECORDS_ROOT`). `node scripts/wiki-check.mjs` fails the commit when a tracked file breaks that rule.
 
+### OpenSpec 2.4 planning roots
+
+- **In-repo** projects keep specs and active changes in `<product-repo>/openspec/` with reciprocal gitignored `_meta/local.md` bindings in product and wiki.
+- **Zero-footprint external stores** keep foreign checkouts free of `openspec/`, `AGENTS.md` and `_meta/local.md`. Declare `openspec_mode: external-store` and `openspec_store: <id>` in the wiki's `PROJECT.md`. Run `openspec store setup`, use `--store <id>` on every subsequent OpenSpec command and review code with `review-direct-worktree.mjs`. Never run `openspec store bind` here.
+- **Config-only pointers** declare `store: <id>` or `store: { id, checkout: shared | dedicated }` in `openspec/config.yaml`. Planning artifacts live in the store checkout. For dedicated checkouts run `openspec store bind` per worktree to create `openspec/.local/store-checkout.yaml`. Declare cross-store `references:` in the store config.
+
+With a store-aware runtime, check `doctor` and `reconcile` for `bothShapesPointer` (local specs or changes alongside a pointer), `inertPointerDeclarations` (settings ignored on the pointer) and unavailable references before dispatch.
+
+### Managed wiki runtime
+
+Use `@grewety/delivery-wiki` to initialize a new vault. Once a vault has adopted the managed baseline, run `npx @grewety/delivery-wiki upgrade` (or the skill's `scaffold.mjs upgrade`) for each runtime update. Review the managed files against `_meta/wiki-baseline.json` and rerun wiki checks. Preserve adopter policy, runbooks and project notes. For a legacy vault, establish the baseline separately before upgrading. Never hand-port `scripts/` from upstream.
+
 ### Documentation Placement Rule of Thumb (Product Repo vs. Operational Wiki)
 
 Do not embed a second wiki runtime inside a product repository, and do not store code-coupled product documentation inside this operational vault. Route partially structured documentation by **versioning lifecycle** using one question:
@@ -109,7 +127,7 @@ Do not embed a second wiki runtime inside a product repository, and do not store
 > **"If a developer or Driver checks out `<product-repo>` at commit `X` in an isolated worktree without this wiki, or changes product behavior in a PR, does this document need to exist there and update in lockstep with commit `X`?"**
 
 - **Yes → Keep it inside `<product-repo>`** as plain Markdown/Mermaid synchronized in the same PR before `finish`:
-  - `openspec/specs/` & `openspec/changes/<change_id>/` — executable behavioral contracts, active deltas, design, and `tasks.md`.
+  - For in-repo planning, `openspec/specs/` & `openspec/changes/<change_id>/` — executable behavioral contracts, active deltas, design, and `tasks.md`.
   - `docs/` & `<domain>/reference/` — human domain walkthroughs, architecture primers, operational guides, coverage matrices, and technical contracts.
   - `adr/` & root `AGENTS.md` — immutable product architecture decisions and self-contained contributor/verification rules.
 - **No → Keep it in this external operational wiki:**
