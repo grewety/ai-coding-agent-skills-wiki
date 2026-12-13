@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: check-candidate-shard-inventory-and-probe-claims-guard
 change_id: check-candidate-shard-inventory-and-probe-claims-guard-01m9qeds11jdsxebre9kqr1dsp
 github_issue: 912
-prs: []
-lane: now
-status: in_progress
+prs: "915, 916"
+lane: shipped
+status: shipped
 stage: implementing
 track: loop-improvement
 priority: 95
@@ -17,6 +17,10 @@ scope_specs: delivery-wiki, delivery-preflight-automation
 next_action: Driver A implementing #912 in linked worktree
 worktree_head: 189874b63d37eff3c8fc31ed7b6e4af38d23a70e
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 4272049ca860aea50190b9766cf897a0a3975ba2
+receipt_sha256: none
+summary: "Added 1-2ms shard-weights inventory check in check-candidate.mjs, single-operator _probe-only claims scaffold filter in wiki-claims.mjs/doctor, backticked external pitfalls tag recognition and logs/wave-recaps/*.md check allowance in wiki-delivery-sync 1.23.0 / delivery-operations 1.30.0 (#912, PR #915, Archive #916)"
 ---
 
 # Change Brief: Candidate Shard-Weights Inventory Guard, Single-Operator Probe-Claims Filter & Backticked Pitfalls Tag Support
