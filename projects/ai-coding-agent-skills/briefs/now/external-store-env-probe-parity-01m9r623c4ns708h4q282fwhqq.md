@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: external-store-env-probe-parity
 change_id: external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq
 github_issue: 938
-prs: "#939"
+prs: "#939, #940"
 lane: now
 status: active
-stage: pr-checks
-next_action: Monitoring PR #939 checks (verify + Aikido) at 07f3b1ad before squash merge
-worktree_head: 07f3b1ad869f2d260ed1863828d15b401e6ab579
+stage: archiving
+next_action: Monitoring archive PR #940 checks before squash merge
+worktree_head: 559b448eae9e03b87f5452032803a9b1f1bfede3
 gate: full-delivery
 track: loop-improvement
 priority: 86
