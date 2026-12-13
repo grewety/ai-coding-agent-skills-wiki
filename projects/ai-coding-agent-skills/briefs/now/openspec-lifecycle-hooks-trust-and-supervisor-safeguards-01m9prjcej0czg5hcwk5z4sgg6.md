@@ -9,11 +9,11 @@ prs: []
 lane: now
 status: active
 stage: reviewing
-next_action: Running Claude Opus 5.5 R1 independent candidate review on 2879ce02
+next_action: Running bounded R1 remediation (openspec-delivery/openspec-development 1.26.0 mechanical bump + 4 Low fixes)
 worktree_head: 2879ce02f3d3cea74c0eb71d56311c81dce64e51
 priority: 68
 depends_on: none
-scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/openspec-policy.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/openspec-policy.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-supervision, openspec-planning-and-freeze
 updated: 2026-12-13
 ---
