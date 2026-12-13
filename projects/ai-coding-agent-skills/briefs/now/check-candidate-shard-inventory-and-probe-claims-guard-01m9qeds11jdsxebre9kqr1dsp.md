@@ -6,7 +6,7 @@ slug: check-candidate-shard-inventory-and-probe-claims-guard
 change_id: check-candidate-shard-inventory-and-probe-claims-guard-01m9qeds11jdsxebre9kqr1dsp
 github_issue: null
 prs: []
-lane: next
+lane: now
 status: ready
 stage: brief
 track: loop-improvement
