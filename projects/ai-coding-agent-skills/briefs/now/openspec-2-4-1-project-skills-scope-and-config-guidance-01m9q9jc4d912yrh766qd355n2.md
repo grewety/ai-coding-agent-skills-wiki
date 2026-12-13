@@ -5,12 +5,12 @@ project: ai-coding-agent-skills
 slug: openspec-2-4-1-project-skills-scope-and-config-guidance
 change_id: openspec-2-4-1-project-skills-scope-and-config-guidance-01m9q9jc4d912yrh766qd355n2
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/905
-prs: []
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/909]
 lane: now
 status: in-progress
-stage: implementing
-next_action: Implement OpenSpec 2.4.1 skillsScope, global-skill protection, and config guidance (#905)
-worktree_head: e27d08fdad434420c695467906db991b3a74f5ea
+stage: merged
+next_action: Include in Wave 128 batched archive & spec promotion PR after #907 merges
+worktree_head: 4bcff5120c1cdfc7e753c0639ccbe875b81f0842
 priority: 94
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, scripts/validate-openspec-metadata.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, AGENTS.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, CHANGELOG.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/openspec-cli-compatibility.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
