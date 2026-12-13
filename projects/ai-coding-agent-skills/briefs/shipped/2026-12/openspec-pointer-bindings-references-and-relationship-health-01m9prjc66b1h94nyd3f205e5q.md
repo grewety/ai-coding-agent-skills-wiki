@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-pointer-bindings-references-and-relationship-health
 change_id: openspec-pointer-bindings-references-and-relationship-health-01m9prjc66b1h94nyd3f205e5q
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/889
-lane: now
-status: in-progress
+github_issue: 889
+lane: shipped
+status: shipped
 stage: archiving
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/894]
+prs: "894, 896"
 next_action: PR #894 merged at f6b52fa1; queued for batched wave closure archive PR
 worktree_head: f6b52fa192799d12729e6761acc8476018f90211
 priority: 85
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: f6b52fa192799d12729e6761acc8476018f90211
+receipt_sha256: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
+summary: "Added OpenSpec 2.4 .openspec-store pointer roots, dedicated store bindings, reference roots, and reconcile/doctor relationship-health validation in wiki-delivery-sync 1.19.0"
 ---
 
 # Change Brief: OpenSpec Store Pointer Roots, Dedicated Bindings & Relationship Health

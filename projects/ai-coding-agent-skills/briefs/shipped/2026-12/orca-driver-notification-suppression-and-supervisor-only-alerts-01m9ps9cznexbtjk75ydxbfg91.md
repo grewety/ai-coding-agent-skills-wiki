@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: orca-driver-notification-suppression-and-supervisor-only-alerts
 change_id: orca-driver-notification-suppression-and-supervisor-only-alerts-01m9ps9cznexbtjk75ydxbfg91
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/888
-lane: now
-status: in-progress
+github_issue: 888
+lane: shipped
+status: shipped
 stage: archiving
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/892]
+prs: "892, 896"
 next_action: PR #892 merged at e27e22e7; queued for batched wave closure archive PR
 worktree_head: f6b52fa192799d12729e6761acc8476018f90211
 track: loop-improvement
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/orca.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-supervision
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: e27e22e75e28622f5b76afb1cd1f5803bde61704
+receipt_sha256: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
+summary: "Suppressed Orca & Herdr Driver background notifications via worker-start/--no-notify and restricted operator alerts to Supervisor Decision Cards (release-train-supervisor 1.17.0, delivery-operations 1.26.0)"
 ---
 
 # Change Brief: Suppress Orca & Herdr Driver Notifications & Restrict Alerts to Supervisor Decision Cards

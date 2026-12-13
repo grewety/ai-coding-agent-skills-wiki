@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-repo-validators-and-worktree-store-binding-readiness
 change_id: openspec-repo-validators-and-worktree-store-binding-readiness-01m9pt4ff17pcycb4vf605j9cy
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/890
-lane: now
-status: in-progress
+github_issue: 890
+lane: shipped
+status: shipped
 stage: archiving
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/893]
+prs: "893, 896"
 next_action: PR #893 merged at d597ec38; queued for batched wave closure archive PR
 worktree_head: f6b52fa192799d12729e6761acc8476018f90211
 priority: 82
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: scripts/validate-openspec-metadata.mjs, scripts/project-openspec-spec.mjs, scripts/worktree-lifecycle.mjs, tests/openspec-metadata.test.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: delivery-preflight-and-parity, native-delivery-portability
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: d597ec389e0b00f7672c4a90282b480ba91a8e3f
+receipt_sha256: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
+summary: "Extended repository OpenSpec validators and worktree-lifecycle.mjs for OpenSpec 2.4 metadata, nested capability specs, and dedicated store binding readiness"
 ---
 
 # Change Brief: OpenSpec 2.4 Repo Metadata Validators, Nested Specs & Worktree Dedicated-Store Readiness

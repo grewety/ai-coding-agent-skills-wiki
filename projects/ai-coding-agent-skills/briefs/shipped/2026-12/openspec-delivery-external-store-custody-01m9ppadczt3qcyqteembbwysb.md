@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-delivery-external-store-custody
 change_id: openspec-delivery-external-store-custody-01m9ppadczt3qcyqteembbwysb
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/891
-lane: now
-status: in-progress
+github_issue: 891
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/895]
+prs: "895, 896"
 next_action: Watching PR #895 required CI & Aikido checks on bbfd3750
 worktree_head: bbfd3750ffe3f86e8f1da61a64a3145aece8a24f
 priority: 78
@@ -16,6 +16,10 @@ depends_on: none
 scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-delivery/references/integration.md, skills/software-development/openspec-delivery/references/workspace.md, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/delivery-policy.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/records-maintenance.mjs, docs/openspec-workflow.md, docs/claude-installation.md, docs/openspec-installation.md, docs/worker-runtime.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, skills/software-development/AGENTS.md, tests/change-guard.test.mjs, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: openspec-integration, openspec-planning-and-freeze, openspec-protected-finish, lossless-closeout-evidence
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: 134d1c923e2696e4d15e6cee4925c286c6ee3eaa
+receipt_sha256: 3e37b2c7cd1a220178cda85ed288b7b31cd1244d
+summary: "Implemented two-root external OpenSpec store custody across change-guard, delivery-preflight, delivery-cli, records-maintenance, and protected-finish in openspec-delivery 1.25.0"
 ---
 
 # Change Brief: External OpenSpec Store Custody in openspec-delivery
