@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-external-store-custody
 change_id: openspec-delivery-external-store-custody-01m9ppadczt3qcyqteembbwysb
 github_issue: null
-lane: later
+lane: next
 status: brief
 priority: 50
 depends_on: external-openspec-store-wiki-and-supervisor-support-01m9ppadax6npdtkmk6y2wtehd
