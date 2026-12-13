@@ -7,9 +7,10 @@ change_id: trim-root-agents-md-codex-budget-01m9rgfq6gkdh12dp98vxr8xdt
 github_issue: 947
 lane: now
 status: in-progress
-stage: implementing
-worktree_head: 83557542570595e6a918c26af07771f46ddc8159
-next_action: "Step B implementation & gates via Orca Codex Driver"
+stage: pr-open
+prs: "948"
+worktree_head: 394cbc0511aeb74bf7589940948d6861e20da7bc
+next_action: "Watching PR #948 CI & Aikido checks at 394cbc05"
 gate: full-delivery
 track: loop-improvement
 priority: 78
