@@ -5,16 +5,16 @@ project: ai-coding-agent-skills
 slug: streamlined-egm-style-readme-and-specialized-docs-split
 change_id: streamlined-egm-style-readme-and-specialized-docs-split-01m9q9jcat5yeznzdd7tmxt1np
 github_issue: 913
-prs: []
+prs: [914]
 lane: now
 status: in_progress
-stage: implementing
+stage: merged-pending-archive
 priority: 88
 depends_on: multi-agent-harness-manifests-and-install-parity-01m9q9jc6rpp0d0q8qw9ye049e, docs-lab-structured-documentation-and-pages-site-01m9q9jc8rg05jenj5d1686p9r
 scope_paths: AGENTS.md, README.md, docs/environment-preparation.md, docs/harnesses.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/delivery-operations.md, docs/getting-started.md, scripts/check-candidate-contracts.mjs, CHANGELOG.md, tests/documentation.test.mjs, tests/check-candidate.test.mjs
 scope_specs: local-skill-installation
-next_action: Driver B implementing #913 in linked worktree
-worktree_head: 189874b63d37eff3c8fc31ed7b6e4af38d23a70e
+next_action: PR #914 merged at 2d2e1e1a; awaiting #912 merge for batched Wave 129 archive PR
+worktree_head: null
 updated: 2026-12-13
 ---
 
