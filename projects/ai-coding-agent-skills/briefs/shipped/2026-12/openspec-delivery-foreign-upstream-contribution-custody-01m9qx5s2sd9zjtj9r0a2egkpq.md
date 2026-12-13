@@ -5,10 +5,10 @@ project: ai-coding-agent-skills
 slug: openspec-delivery-foreign-upstream-contribution-custody
 change_id: openspec-delivery-foreign-upstream-contribution-custody-01m9qx5s2sd9zjtj9r0a2egkpq
 github_issue: 944
-lane: now
-status: in_progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "#945"
+prs: "945, 946"
 worktree_head: e61366fe66e972ef72ecc04353fe723bdabf5c55
 next_action: Watching PR #945 CI rerun at e61366fe after Linux minimal PATH test fix
 priority: 80
@@ -16,6 +16,10 @@ depends_on: contributed-lane-and-foreign-fork-supervision-01m9qx5rqfeqzth1f3w4qs
 scope_paths: skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-delivery/references/integration.md, skills/software-development/openspec-delivery/references/operator-workflow.md, skills/software-development/openspec-delivery/references/workspace.md, skills/software-development/openspec-delivery/references/guard.md, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-cli.mjs, skills/software-development/openspec-delivery/scripts/delivery-evaluation.mjs, skills/software-development/openspec-delivery/scripts/delivery-policy.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/external-verification.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/records-maintenance.mjs, skills/software-development/AGENTS.md, docs/openspec-workflow.md, docs/openspec-operator-tutorial.md, docs/openspec-operator-runbook.md, docs/openspec-metadata.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/worker-runtime.md, docs-lab/multi-repo/zero-footprint-fork-contributions.md, docs-lab/guides/planning-and-delivery.md, docs-lab/reference/glossary.md, docs-lab/help/faq.md, README.md, AGENTS.md, CHANGELOG.md, plugin.json, .agents/plugins/marketplace.json, .claude-plugin/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/plugin.json, scripts/check-candidate.mjs, tests/change-guard.test.mjs, tests/check-candidate.test.mjs, tests/protected-finish.test.mjs, tests/delivery-preflight.test.mjs, tests/delivery-runtime.test.mjs, tests/delivery-status.test.mjs, tests/openspec-metadata.test.mjs, tests/external-verification.test.mjs, tests/openspec-delivery.test.mjs, tests/openspec-integration.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-protected-finish, lossless-closeout-evidence, openspec-planning-and-freeze, foreign-fork-contributions
 updated: 2026-12-13
+shipped_date: 2026-12-13
+shipped_commit: ea7e5a21cd42f603cec8b11678f2a92697e20699
+receipt_sha256: none
+summary: "Extended two-root external OpenSpec store custody in openspec-delivery 1.29.0 (openspec-development 1.29.0) with opt-in --integration-mode external-upstream, pre-merge contributed handoff, upstream-rebase renewal, optional --issue null, squash/rebase-compatible offline receipt replay, ratcheted 30,008 B SKILL.md, synchronized docs/tutorials/manifests, and offline Git fixture suites (#944, PR #945 18f43bac, Archive #946 ea7e5a21)."
 ---
 
 # Change Brief: Foreign-Upstream Contribution Custody and Squash/Rebase Closeout in `openspec-delivery`
