@@ -7,10 +7,10 @@ change_id: openspec-pointer-bindings-references-and-relationship-health-01m9prjc
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/889
 lane: now
 status: in-progress
-stage: implementing
+stage: reviewing
 prs: []
-next_action: Driver W125 running propose -> finish-ready
-worktree_head: 1012646a650d4f4d29250594bf998f83d618b253
+next_action: Running Claude Opus 5.5 R1 independent review on 4fe385a8
+worktree_head: 4fe385a8294f9f39af4b065d1d878b07ed42dc5b
 priority: 85
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-workflow.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
