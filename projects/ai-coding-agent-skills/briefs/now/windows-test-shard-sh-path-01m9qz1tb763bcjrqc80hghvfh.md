@@ -7,9 +7,10 @@ change_id: windows-test-shard-sh-path-01m9qz1tb763bcjrqc80hghvfh
 github_issue: 931
 lane: now
 status: active
-stage: implementing
-next_action: Driver Step B implementing #931 after charter-v1 approve-and-run
-worktree_head: a2d9839c86e45e29b8aff699978f11e7bf9a69b2
+stage: pr-open
+prs: [934]
+next_action: Watching PR #934 CI and Aikido checks before squash merge
+worktree_head: f2e0514cc3aa441fe5e297ef21a4ba3ef4e60944
 gate: full-delivery
 track: loop-improvement
 priority: 95
