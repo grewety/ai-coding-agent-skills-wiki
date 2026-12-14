@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w141",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w141-verification.json",
+    "sha256": "152415e238f440f8d758a55eda54f89c2ea10089b0ac86127402451bbe939c45"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w141-friction.json",
+      "sha256": "50b2f9cefa76813aaa0090c082626ef2dc77d36bc0faec59bfe511f1c262e513"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-drift-c66edf00fbe660a492c3-01m9rxjq006hv58mxz3kg3w300",
+      "slug": "wave-drift-c66edf00fbe660a492c3",
+      "drift_key": "external-contribution-intake/wiki-check-reverify-decision-proof",
+      "kind": "spec-ahead",
+      "capability": "external-contribution-intake",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w141-drift-findings.json",
+        "sha256": "2f4cd3b78c3bff04002f1b9e1d5c37a01e0d8707e36014f11f5d9c6c25c6ac76"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify spec-ahead in external-contribution-intake (wiki-check-reverify-decision-proof). Evidence: openspec/specs/external-contribution-intake/spec.md:306, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs:542\n\n> wiki-check inspectLocalIntake only performs structural shape checks on retained decision records instead of calling admissionTuple/readAdmission/verifyDecision to reverify proofs (including offline ed25519 signatures) against current policy and latest revision."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 141 shipped B2.3 enforce-reviewed-contribution-admission-01m9rpgtj11p8g6abbawhewzct (#960, PR #961 c8d99157, Archive PR #962 9b47b206), covering Charter R1-R7, Step B Candidate R1-R5, PR #961 CI triage and fixture-only fix (8a8c8967, full npm test 1601 passed / 102 skipped on Windows), 9-job Blacksmith + Aikido CI (~4m), Archive R1 + PR #962 (~1m), install:local --update, and wiki runtime upgrade 1.32.0.",
+    "preventable_roundtrips": "(a) PR #961 CI failed across 4 matrix shards because tests/test-shards.mjs injects global XDG_STATE_HOME/XDG_CONFIG_HOME while portfolioFixture and githubAdmissionCases supplied explicit roots without isolating or aligning XDG vars; verifying with sharded XDG env before PR push prevents this roundtrip. (b) Supervisor initial CI fix brief targeted production resolvers before Driver cited frozen spec.md lines 27-29 and corrected to fixture-only isolation; always verify frozen spec lines before proposing runtime changes during CI triage.",
+    "token_efficiency": "Reused one --keep-open Orca Codex Driver (gpt-6.3-astra medium) across Step A, Step B, tasks closeout, and the CI fixture fix; cross-family claude-opus-5-5 reviews ran in 33s-2m; Supervisor compacted mid-wave and finishes closeout before rotating to a 0%-context pane for Wave 142.",
+    "unexpected_footguns": "Local direct node --test runs lacked XDG_STATE_HOME/XDG_CONFIG_HOME injected by tests/test-shards.mjs, masking test fixture root ambiguity until CI; full npm test on Windows also needs Git-for-Windows bin first and usr/bin last on PATH for shell-dependent tests.",
+    "headroom_pressure": "check-candidate reported 0 headroomAlerts on 9b47b206. Verified byte sizes: wiki-delivery-sync/SKILL.md 20,358 B (20,400 B warn / 24,000 B fail), wiki-contribution-intake.mjs 45,358 B (46,000 B cap), wiki-issue-intake.mjs 42,947 B, wiki-check.mjs 40,493 B, release-train-supervisor/SKILL.md 9,494 B, contribution-admission.mjs 8,301 B, driver-prompt.mjs 18,005 B, external-contribution-intake/spec.md 36,190 B (delivery-wiki 35,995 B and release-train-supervision 33,979 B untouched). pitfalls.md remains 7/15 active external rules (needs_pruning: false).",
+    "unnecessary_interruptions": "0 Decision Cards emitted during execution; operator granted +8h time budget early in Wave 141, while Charter R7, Candidate R4/R5, fixture-only CI fix authorization, PR #961/#962 merges, and wiki runtime 1.32.0 upgrade proceeded under Zero-Confirmation Default.",
+    "plan_overhaul_actions": "B2.4 contain-contributed-code-evaluation-01m9rpgtwmy3ca75q2p0td6ev5 is now unblocked in briefs/next/. Require CI-equivalent XDG_* / tests/test-shards.mjs checks before PR push and note slim headroom on wiki-contribution-intake.mjs (45,358 B) and wiki-delivery-sync/SKILL.md (20,358 B). No synthetic split briefs invented per stop rule."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "8383437c73bd42e881574802106fe0b93d8d76da45d3301dbb7a007d37148dd7",
+        "capability": "external-contribution-intake",
+        "head": "9b47b206546dd37b062b99fa144ac03c32a2124a",
+        "spec": "openspec/specs/external-contribution-intake/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "plugin.json",
+          "skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "external-contribution-intake",
+        "key": "wiki-check-reverify-decision-proof",
+        "type": "spec-ahead",
+        "confirmed": true,
+        "summary": "wiki-check inspectLocalIntake only performs structural shape checks on retained decision records instead of calling admissionTuple/readAdmission/verifyDecision to reverify proofs (including offline ed25519 signatures) against current policy and latest revision.",
+        "citations": [
+          "openspec/specs/external-contribution-intake/spec.md:306",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs:542"
+        ]
+      },
+      {
+        "capability": "external-contribution-intake",
+        "key": "wiki-briefs-status-rewrite-admission",
+        "type": "spec-ahead",
+        "confirmed": false,
+        "summary": "briefShip and contributed->parked leaveSubmission intentionally rewrite terminal/demotion status without requiring fresh admission approval, whereas Fresh admission at every transition states any intake status rewrite requires current matching admission.",
+        "citations": [
+          "openspec/specs/external-contribution-intake/spec.md:341",
+          "openspec/specs/external-contribution-intake/spec.md:345",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:111",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:142"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w141-drift-findings.json",
+      "sha256": "2f4cd3b78c3bff04002f1b9e1d5c37a01e0d8707e36014f11f5d9c6c25c6ac76"
+    }
+  }
+}
