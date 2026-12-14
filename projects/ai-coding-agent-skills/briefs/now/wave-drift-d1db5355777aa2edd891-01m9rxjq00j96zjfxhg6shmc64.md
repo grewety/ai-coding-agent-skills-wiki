@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-d1db5355777aa2edd891
 change_id: wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64
-github_issue: null
+github_issue: 969
 lane: now
-status: brief
+status: active
+stage: proposing
+worktree_head: 0d005ce419ec0089958ddfcb8db55137b459bb7b
+next_action: "Run Phase 1 proposal, Goal Contract freeze, and charter-v1 review (#969)"
 gate: full-delivery
 track: loop-improvement
 depends_on: none
