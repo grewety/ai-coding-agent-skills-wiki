@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: harden-review-file-read-bounds
 change_id: harden-review-file-read-bounds-01m9vb0dnrnhh281c9paet5y5h
 github_issue: 951
-lane: next
+lane: now
 status: brief
 gate: full-delivery
 track: security
