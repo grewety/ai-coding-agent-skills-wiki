@@ -11,8 +11,8 @@ stage: candidate-review
 gate: full-delivery
 track: loop-improvement
 depends_on: none
-worktree_head: 591284d2b9aa21fdccaab1e456b0e184e264ee2c
-next_action: "Run independent candidate review on 591284d2 (#966)"
+worktree_head: 2a95be6e899cf50750480b371e40adbdb7a8e4f2
+next_action: "Run independent Delta R1 review on 2a95be6e (#966)"
 updated: 2026-12-14
 drift_key: external-contribution-intake/wiki-check-reverify-decision-proof
 scope_specs: external-contribution-intake
