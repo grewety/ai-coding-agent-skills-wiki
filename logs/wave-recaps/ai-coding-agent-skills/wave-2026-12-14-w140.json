@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w140",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w140-verification.json",
+    "sha256": "9b9aa9d85782e37e921179cafd1163165176b3c716aaf3fb134a2c19609b87e2"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w140-friction.json",
+      "sha256": "61128720861df3fb9f4222298ac22703a339021963d87c3739a0e67f0cf3f786"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 140 shipped B2.2 isolate-contribution-requirements-analysis-01m9rpgt7hapg8b5j0fp2hzbhm (#957, PR #958 be395d9f, Archive PR #959 09c3d661) in ~65m total: Step A + Charter R1-R4 (14m), Step B implementation + Candidate R1-R3 + doc/tasks closeout (41m, with multi-suite Windows node --test runs at ~8m each), PR #958 9-job Blacksmith CI + Aikido (~4m), Archive PR #959 (~1m), install:local --update, and wiki runtime upgrade 1.31.0.",
+    "preventable_roundtrips": "(a) Charter R1-R2 caught missing Claude isolation flags (--setting-sources \"\", empty --mcp-config, --no-session-persistence) and C0/C1/malformed-comment specs; (b) stacking Step A fix commits broke change-guard single-parent plan ancestry (resolved by preserving refs/backups/b22-stepa-r3 and single-commit reset --soft origin/main -> 7e035f9f); (c) Candidate R1-R2 caught 3 fixable Low items (invisible tag/variation-selector code points, home/recordsRoot disjointness, contribution-analyst.md SystemRoot doc mismatch). Pre-checking single-parent Step A freeze and exact doc/code env parity will eliminate those roundtrips in B2.3.",
+    "token_efficiency": "Reused one --keep-open Orca Codex Driver (gpt-6.3-astra medium) across Step A + Charter R1-R4 + Step B + Candidate R1-R3 fixes + doc/tasks closeout; cross-family claude-opus-5-5 reviews ran in 30s-2m05s each. Supervisor monitored context and prepares to rotate cleanly to 0% before Wave 141.",
+    "unexpected_footguns": "change-guard.mjs enforces a single-parent frozen plan commit directly on origin/main and rejects post-freeze edits to proposal/design/specs; Supervisor phase1/stepA fix briefs should instruct single-commit reset --soft origin/main whenever Step A revises a draft commit. Also retained guard-* clean-clone checks are needed when build/dist outputs exist in the worktree.",
+    "headroom_pressure": "wiki-delivery-sync/SKILL.md is 20,364 B (36 B below the 20,400 B warn cap, 24,000 B fail cap); release-train-supervisor/SKILL.md is 9,205 B; wiki-contribution-intake.mjs is 24,411 B; contribution-analyst.mjs is 5,818 B; openspec/specs/external-contribution-intake/spec.md is 13,061 B (delivery-wiki 35,995 B and release-train-supervision 33,979 B untouched). check-candidate reported 0 headroomAlerts; pitfalls.md remains 7/15 active external rules (needs_pruning: false).",
+    "unnecessary_interruptions": "0 Decision Cards emitted during Wave 140 zero-touch execution (on-brief Charter R4 auto-relayed approve-and-run; PR #958, Archive PR #959, install:local --update, and wiki runtime 1.31.0 upgrade ran unattended).",
+    "plan_overhaul_actions": "With B2.2 shipped, B2.3 enforce-reviewed-contribution-admission-01m9rpgtj11p8g6abbawhewzct (priority 98) is now unblocked in briefs/next/. Note B2.3 Phase 1 brief should remind the Driver to keep wiki-delivery-sync/SKILL.md <= 20,400 B (currently 20,364 B, trimming verbose lines if needed) and keep Step A revisions as a single-parent commit directly on origin/main."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "9a44093bf094cf88a1ed85bb269ce32786be1009f6498823d2eb2aea3b6e731d",
+        "capability": "external-contribution-intake",
+        "head": "09c3d66192ee281f7e579df0fe84c2c9daea5683",
+        "spec": "openspec/specs/external-contribution-intake/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w140-drift-findings.json",
+      "sha256": "c7154eeca2990ef6e9b2f0f62c55a962e122f265aa95f27ae43c46594f3c9c39"
+    }
+  }
+}
