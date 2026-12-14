@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w144",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w144-verification.json",
+    "sha256": "f3092785854f65c60fa30441f54c18e50a7fc37cbc83f6ca02b7e832f16af5c9"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w144-friction.json",
+      "sha256": "0a8396dcbe67078f6c465db3276a9a61f157487ffd822081201a07a19f5c1da6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 1
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9rxjq00q0pe7e3s26e7psqg",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w144-friction.json",
+        "sha256": "0a8396dcbe67078f6c465db3276a9a61f157487ffd822081201a07a19f5c1da6"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-governance-observation-01m9rxjq00xe6kr8zdf2hwkn5n",
+      "slug": "wave-governance-observation",
+      "kind": "governance_observation",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w144-friction.json",
+        "sha256": "0a8396dcbe67078f6c465db3276a9a61f157487ffd822081201a07a19f5c1da6"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the prospective governance change."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9rxjq00q0pe7e3s26e7psqg",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w144-friction.json",
+        "sha256": "0a8396dcbe67078f6c465db3276a9a61f157487ffd822081201a07a19f5c1da6"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 144 shipped wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64 (#969, PR #970 1aff6080, Archive PR #971 a95955d0): ~16m resolving Step A legacy-artifacts Decision Card A1 + delivery-preflight/tokenQualification split, ~17m Step B implementation + 8-suite Windows node --test batch (234 passed, 7 skipped, 0 failed) + build + check-candidate, ~6m PR #970 9-job Blacksmith matrix + Aikido CI, and ~4m Archive R1 + PR #971 + install:local --update.",
+    "preventable_roundtrips": "(a) Codex Driver stopped on AGENTS.md line 89 openspec update --dry-run --json asks: true (legacy-artifacts for tracked .windsurf/workflows/openspec-{delivery,next}.md), requiring Decision Card A1 because AGENTS.md line 89 lacks the onlyRoutes exception in docs/delivery-operations.md:146-153. (b) Initial phase1-instructions invoked $openspec-propose / delivery-cli proposal assess, hitting delivery-preflight.mjs:144-146 rejecting skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs in AGENTS.md and missing Claude 2.1.346 tokenQualification under budget.mode: tokens; resolved via W130/W143 run-readonly-review.mjs --host-auth split. (c) Charter R1 caught archive_projection headroomAlert (38,712 > 38,250 B) and missing tests/delivery-operations-wave-train.mjs gate, fixed in Charter R2.",
+    "token_efficiency": "Reused one --keep-open Orca Codex Driver (gpt-6.3-astra medium) across Step A, Charter R2 fix, Step B, and task 1.1 closure; Supervisor ran 4 independent claude-opus-5-5 reviews via scripts/run-readonly-review.mjs --host-auth (Charter R1 52s, Charter R2 49s, Candidate R1 32s, Archive R1 41s) with 0 permission_denials and 0 retries, and Candidate R1 approved with 0 findings.",
+    "unexpected_footguns": "(1) Target repo AGENTS.md line 10 lists skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs in openspec-mechanical-companions while delivery-preflight.mjs:145 forbids skills/ companion paths (Invalid companion package declaration). (2) Host claude.exe updated to 2.1.346 without a matching tokenQualification entry for budget.mode: tokens. (3) Windows host lacks local opengrep-cli / aikido-mcp rules cache; shift-left SAST ran via PR Aikido checks (Aikido Security: check code passed on PR #970 and PR #971).",
+    "headroom_pressure": "check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on 642555ae, ffe92a9e, and f841a85c. Final sizes at a95955d0: wiki-contribution-intake.mjs 45,698 B (302 B below 46,000 B warning cap), openspec/specs/external-contribution-intake/spec.md 38,045 B (205 B below 38,250 B headroom cap), wiki-delivery-sync/SKILL.md unchanged at 20,358 B (42 B below 20,400 B), root AGENTS.md unchanged at 30,342 B (378 B below 30,720 B), wiki-delivery-sync 40/42 files. pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Decision Card A (A1) was required by target repo AGENTS.md line 89 literal stop on asks: true; Charter R1->R2, on-brief approve-and-run, Candidate R1, PR #970/#971 merges, issue #969 closure, and install:local --update proceeded autonomously under the active Wave-Train + A1 mandate.",
+    "plan_overhaul_actions": "Stage concrete briefs from W144 findings (fix AGENTS.md scaffold.mjs vs delivery-preflight.mjs companion contradiction, align AGENTS.md line 89 with onlyRoutes Windsurf-route exception or pre-clearance, and address Claude 2.1.346 tokenQualification / host-OAuth fallback), without inventing synthetic headroom splits. Halt this Wave-Train cleanly after closeout because carried deadline 2026-12-14T16:48:50.000Z has expired."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "fac93ad04a81f5ada25a98d532fc341fd2c3e24897dd0d641cb62f41bfec2188",
+        "capability": "external-contribution-intake",
+        "head": "a95955d01ea6bf4f71bc15b7dd4d95af79aa333f",
+        "spec": "openspec/specs/external-contribution-intake/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "plugin.json",
+          "skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w144-drift-findings.json",
+      "sha256": "a25a5b531f76de9b1b8c2cf6a5059ae062dd9367d8b0bb144adbb66b3f0bb1fd"
+    }
+  }
+}
