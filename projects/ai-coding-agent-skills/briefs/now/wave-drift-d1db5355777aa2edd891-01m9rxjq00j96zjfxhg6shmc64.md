@@ -7,9 +7,9 @@ change_id: wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64
 github_issue: 969
 lane: now
 status: active
-stage: blocked
+stage: proposing
 worktree_head: 0d005ce419ec0089958ddfcb8db55137b459bb7b
-next_action: "Await Operator Decision Card A on openspec update legacy-artifacts stop (#969)"
+next_action: "Run Step A proposal, Goal Contract freeze, and charter-v1 review under Operator A1 (#969)"
 gate: full-delivery
 track: loop-improvement
 depends_on: none
