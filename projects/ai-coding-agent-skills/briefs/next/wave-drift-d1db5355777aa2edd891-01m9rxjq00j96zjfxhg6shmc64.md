@@ -12,6 +12,7 @@ track: loop-improvement
 depends_on: none
 updated: 2026-12-14
 drift_key: external-contribution-intake/manual-title-citation-rejected
+scope_paths: skills/delivery-operations/wiki-delivery-sync/, skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs, tests/delivery-operations-briefs.test.mjs
 scope_specs: external-contribution-intake
 ---
 
