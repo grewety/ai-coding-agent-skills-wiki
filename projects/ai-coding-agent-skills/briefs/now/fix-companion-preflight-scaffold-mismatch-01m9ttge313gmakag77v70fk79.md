@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: fix-companion-preflight-scaffold-mismatch
 change_id: fix-companion-preflight-scaffold-mismatch-01m9ttge313gmakag77v70fk79
 github_issue: null
-lane: next
+lane: now
 status: brief
 gate: full-delivery
 track: loop-improvement
