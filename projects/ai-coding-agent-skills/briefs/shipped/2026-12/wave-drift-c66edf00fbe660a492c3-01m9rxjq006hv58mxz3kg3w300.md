@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: wave-drift-c66edf00fbe660a492c3
 change_id: wave-drift-c66edf00fbe660a492c3-01m9rxjq006hv58mxz3kg3w300
 github_issue: 966
-lane: now
-status: finish-ready
+lane: shipped
+status: shipped
 stage: pr-open
 gate: full-delivery
 track: loop-improvement
 depends_on: none
-prs: "967"
-worktree_head: 1c3d784f182450a7eed2a364e54151139134c161
-next_action: "Watch PR #967 CI and Aikido checks before squash merge (#966)"
+prs: "967, 968"
+worktree_head: 0d005ce419ec0089958ddfcb8db55137b459bb7b
+next_action: "Ship brief after PR #967 and PR #968 merged (#966)"
 updated: 2026-12-14
 drift_key: external-contribution-intake/wiki-check-reverify-decision-proof
 scope_specs: external-contribution-intake
+shipped_date: 2026-12-14
+shipped_commit: 0d005ce419ec0089958ddfcb8db55137b459bb7b
+receipt_sha256: none
+summary: "Offline wiki-check proof reverification for retained intake decisions (#966, PRs #967 and #968)."
 ---
 
 # Spec drift — external-contribution-intake/wiki-check-reverify-decision-proof
