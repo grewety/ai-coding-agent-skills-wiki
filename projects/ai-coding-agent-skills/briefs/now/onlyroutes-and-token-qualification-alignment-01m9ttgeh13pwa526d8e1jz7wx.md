@@ -5,13 +5,13 @@ project: ai-coding-agent-skills
 slug: onlyroutes-and-token-qualification-alignment
 change_id: onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7wx
 github_issue: null
-lane: next
+lane: now
 status: brief
 gate: full-delivery
 track: loop-improvement
 priority: 10
 depends_on: none
-updated: 2026-12-15
+updated: 2026-12-14
 scope_paths: AGENTS.md, docs/openspec-installation.md, docs/openspec-review-configuration.md, docs/claude-reviewer.md, skills/software-development/openspec-delivery/SKILL.md, tests/documentation.test.mjs, tests/openspec-delivery.test.mjs
 scope_specs: openspec-integration
 ---
