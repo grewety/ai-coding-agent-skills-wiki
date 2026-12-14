@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: enforce-reviewed-contribution-admission
 change_id: enforce-reviewed-contribution-admission-01m9rpgtj11p8g6abbawhewzct
 github_issue: null
-lane: next
+lane: now
 status: brief
 stage: brief
 track: security
@@ -16,7 +16,7 @@ scope_specs: external-contribution-intake
 prs: []
 next_action: Wait for predecessor shipment and confirm planning authority
 worktree_head: null
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # B2.3 — Bind admission to the reviewed outcome and source
