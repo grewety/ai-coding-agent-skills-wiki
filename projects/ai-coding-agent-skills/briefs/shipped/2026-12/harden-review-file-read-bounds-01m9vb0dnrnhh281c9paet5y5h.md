@@ -5,19 +5,23 @@ project: ai-coding-agent-skills
 slug: harden-review-file-read-bounds
 change_id: harden-review-file-read-bounds-01m9vb0dnrnhh281c9paet5y5h
 github_issue: 951
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: archive-pr
 gate: full-delivery
 track: security
 priority: 10
 depends_on: none
-prs: [975, 976]
+prs: "975, 976"
 worktree_head: e401229c905efc2708ac7c0baa1bbffcec76233f
 next_action: Waiting for Archive PR #976 checks to settle before merge and closeout
 updated: 2026-12-14
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, tests/review-git-safety.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: worktree-readonly-review
+shipped_date: 2026-12-14
+shipped_commit: 045fb4d627f2b60f3ff1092d2d3c2dc1a3c4b263
+receipt_sha256: none
+summary: "Bounded symlink-free Git metadata reads in review-inputs and review-direct-supervisor, regression tests, and 0.38.26 companions (#951)"
 ---
 
 # Change Brief: Harden review-inputs and supervisor bounded file reads
