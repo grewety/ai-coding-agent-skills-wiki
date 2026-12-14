@@ -4,12 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-c66edf00fbe660a492c3
 change_id: wave-drift-c66edf00fbe660a492c3-01m9rxjq006hv58mxz3kg3w300
-github_issue: null
-lane: next
-status: brief
+github_issue: 966
+lane: now
+status: proposing
+stage: step-a
 gate: full-delivery
 track: loop-improvement
 depends_on: none
+worktree_head: dc3ffc7e1a7fc82d25a33dea911fa50cbd8a2961
+next_action: "Run Step A OpenSpec proposal in linked worktree (#966)"
 updated: 2026-12-14
 drift_key: external-contribution-intake/wiki-check-reverify-decision-proof
 scope_specs: external-contribution-intake
