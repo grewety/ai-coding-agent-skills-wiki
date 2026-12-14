@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: isolate-contribution-requirements-analysis
 change_id: isolate-contribution-requirements-analysis-01m9rpgt7hapg8b5j0fp2hzbhm
 github_issue: null
-lane: next
+lane: now
 status: brief
 stage: brief
 track: security
@@ -16,7 +16,7 @@ scope_specs: external-contribution-intake
 prs: []
 next_action: Wait for predecessor shipment and confirm planning authority
 worktree_head: null
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # B2.2 — Separate requirements analysis from agent control
