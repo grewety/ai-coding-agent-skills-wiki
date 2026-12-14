@@ -6,11 +6,14 @@ slug: harden-review-file-read-bounds
 change_id: harden-review-file-read-bounds-01m9vb0dnrnhh281c9paet5y5h
 github_issue: 951
 lane: now
-status: brief
+status: active
+stage: implementing
 gate: full-delivery
 track: security
 priority: 10
 depends_on: none
+worktree_head: 689888a562cc6de0486725149e9d01dd40827ee5
+next_action: Driver implementing bounded file reads, regression tests, and 0.38.26 companions
 updated: 2026-12-14
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, tests/review-git-safety.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: worktree-readonly-review
