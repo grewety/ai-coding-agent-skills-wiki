@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: isolate-contribution-requirements-analysis
 change_id: isolate-contribution-requirements-analysis-01m9rpgt7hapg8b5j0fp2hzbhm
 github_issue: 957
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: finishing
 track: security
 priority: 99
@@ -17,6 +17,10 @@ prs: "958, 959"
 next_action: Watching archive PR #959 CI checks
 worktree_head: 2db7ca0c48ec649145a953c6975cb58c06aea28e
 updated: 2026-12-14
+shipped_date: 2026-12-14
+shipped_commit: 09c3d66192ee281f7e579df0fe84c2c9daea5683
+receipt_sha256: none
+summary: "Implemented B2.2 isolated requirements analysis, strict v1 schema and private analysis store, inert display, Supervisor capability probe (Hermes/Claude zero-tool denial and manual fallback), contribution-analyst.mjs, and 1.31.0/1.22.0/1.38.0 runtime/CLI/docs/tests (#957, PR #958 be395d9f, Archive PR #959 09c3d661)"
 ---
 
 # B2.2 — Separate requirements analysis from agent control
