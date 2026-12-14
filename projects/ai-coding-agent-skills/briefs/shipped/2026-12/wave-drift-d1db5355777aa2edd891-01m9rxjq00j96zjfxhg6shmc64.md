@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: wave-drift-d1db5355777aa2edd891
 change_id: wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64
 github_issue: 969
-prs: "970"
-lane: now
-status: active
+prs: "970, 971"
+lane: shipped
+status: shipped
 stage: pr-open
 worktree_head: ffe92a9e5583721e9f13e853e8ed32bbaeac68f1
 next_action: "Watch PR #970 CI and Aikido checks (#969)"
@@ -18,6 +18,10 @@ updated: 2026-12-14
 drift_key: external-contribution-intake/manual-title-citation-rejected
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs, tests/delivery-operations-briefs.test.mjs
 scope_specs: external-contribution-intake
+shipped_date: 2026-12-14
+shipped_commit: a95955d01ea6bf4f71bc15b7dd4d95af79aa333f
+receipt_sha256: none
+summary: "Manual contribution title evidence and citation support (#969, PRs #970 and #971)."
 ---
 
 # Spec drift — external-contribution-intake/manual-title-citation-rejected
