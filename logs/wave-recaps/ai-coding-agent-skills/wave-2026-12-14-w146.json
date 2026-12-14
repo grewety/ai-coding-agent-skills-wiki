@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w146",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w146-verification.json",
+    "sha256": "bc02506c0efaf9579c0ed9975d21ae1b510c010b9db395f82102aa7eddcff21f"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w146-friction.json",
+      "sha256": "667d66cb96a870a736539c9c0a6f0a93e0058377fa75eba3c28bfdadd0870801"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 146 shipped harden-review-file-read-bounds-01m9vb0dnrnhh281c9paet5y5h (#951, PR #975 32b9be7b, Archive PR #976 045fb4d6) in ~22m total: ~2m startup + worktree/brief prep, ~37s Driver preflight question + Supervisor reply, ~6m Codex implementation + gates (commit 7046e0f8, 153 passed/5 skipped/0 failed), ~1m13s claude-opus-5-5 Candidate R1 (approve, 3 non-defect Low notes), ~5m11s PR #975 9-job Blacksmith matrix + Aikido CI, ~42s archive + claude-opus-5-5 Archive R1 (approve, 0 findings), ~44s PR #976 CI + merge + issue #951 closure + install:local --update.",
+    "preventable_roundtrips": "One ~37s Orca ask/reply roundtrip occurred when the Codex Driver ran openspec update --dry-run --json and stopped on legacy-artifacts (already tracked in briefs/later/onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7wx.md); resolved in one Supervisor reply citing doctor onlyRoutes without operator interruption. Seeding the pre-verified doctor onlyRoutes note in phase-brief.md avoids this roundtrip.",
+    "token_efficiency": "Consolidated Step A + Step B into one --keep-open Orca Codex Driver session (gpt-6.3-astra medium) using targeted-first tests (153 passed) and 2 Supervisor-owned claude-opus-5-5 --host-auth reviews (Candidate R1 73s, Archive R1 42s) with 0 permission_denials and 0 review retries; Supervisor remained well below the 65% rotation threshold.",
+    "unexpected_footguns": "(1) Host still lacks local opengrep-cli / aikido-mcp rules cache, so SAST relied on PR Aikido Security: check code (passed on PR #975 and PR #976). (2) On Windows, constants.O_NOFOLLOW and constants.O_NONBLOCK are undefined (0 in bitwise OR), so symlink/reparse checks rely on lstatSync/fstatSync identity stability and file-symlink tests skip without Windows developer/admin privilege (mitigated via fs.lstatSync/readSync mocks in review-direct-runtime.test.mjs and review-git-safety.test.mjs).",
+    "headroom_pressure": "check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on 7046e0f8 and e401229c. Final sizes at 045fb4d6: review-inputs.mjs 31,445 B (-433 B; 14,555 B below 46,000 B warning cap), review-direct-supervisor.mjs 36,827 B (9,173 B below 46,000 B warning cap), autonomous-implementation-review/SKILL.md unchanged at 5,467 B (44/45 files), root AGENTS.md unchanged at 30,342 B (378 B below 30,720 B warning cap), worktree-readonly-review/spec.md 26,970 B. pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions in Wave 146: Driver legacy-artifacts pause, Candidate R1 3 non-defect Low dispositions, PR #975/#976 merges, issue #951 closure, and install:local --update all resolved autonomously under the Wave-Train mandate.",
+    "plan_overhaul_actions": "No new unrecorded friction events or headroomAlerts remain. briefs/next/ is empty in both projects/ai-coding-agent-skills and projects/wiki, while onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7wx.md remains in briefs/later/ as gate: human-required. Per the anti-self-perpetuation stop rule, do not invent synthetic headroom briefs; halt the Wave-Train cleanly after recap and wiki main CI verification."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "f55d3c043d5a1613eb2d7023e80198ff5e90adc0212f704bd1aacafb5b4d832e",
+        "capability": "worktree-readonly-review",
+        "head": "045fb4d627f2b60f3ff1092d2d3c2dc1a3c4b263",
+        "spec": "openspec/specs/worktree-readonly-review/spec.md",
+        "paths": [
+          "scripts/check-candidate.mjs"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w146-drift-findings.json",
+      "sha256": "3f3cae8e350414688466eaf52dc51d2fcebc9cbf776f700dc49fb02c0a8ac89f"
+    }
+  }
+}
