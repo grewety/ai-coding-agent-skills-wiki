@@ -7,15 +7,15 @@ change_id: isolate-contribution-requirements-analysis-01m9rpgt7hapg8b5j0fp2hzbhm
 github_issue: 957
 lane: now
 status: brief
-stage: proposing
+stage: implementing
 track: security
 priority: 99
 depends_on: snapshot-external-contribution-evidence-01m9rpgsx1zd76zdq5hw08hgwj
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: external-contribution-intake
 prs: []
-next_action: Step A planning in progress (Wave 140)
-worktree_head: 2f75c41d93f1fb2addaed47a0950a27c86d4d6b5
+next_action: Step B implementation in progress (charter R3 approved at 1e79d678)
+worktree_head: 1e79d6780e34f5cf81af49ec5a2d7eb9d26a18ff
 updated: 2026-12-14
 ---
 
