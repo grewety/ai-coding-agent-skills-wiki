@@ -4,9 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-companion-preflight-scaffold-mismatch
 change_id: fix-companion-preflight-scaffold-mismatch-01m9ttge313gmakag77v70fk79
-github_issue: null
+github_issue: 972
 lane: now
-status: brief
+status: active
+stage: proposing
+worktree_head: a95955d01ea6bf4f71bc15b7dd4d95af79aa333f
+next_action: "Run Phase 1 proposal, Goal Contract freeze, and charter-v1 review (#972)"
 gate: full-delivery
 track: loop-improvement
 priority: 10
