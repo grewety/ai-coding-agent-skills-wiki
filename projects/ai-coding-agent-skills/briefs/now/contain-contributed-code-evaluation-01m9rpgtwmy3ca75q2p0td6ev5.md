@@ -6,16 +6,16 @@ slug: contain-contributed-code-evaluation
 change_id: contain-contributed-code-evaluation-01m9rpgtwmy3ca75q2p0td6ev5
 github_issue: 963
 lane: now
-status: implementing
-stage: step-b
+status: pr-open
+stage: pr-open
 track: security
 priority: 97
 depends_on: enforce-reviewed-contribution-admission-01m9rpgtj11p8g6abbawhewzct
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/references/, skills/software-development/openspec-delivery/references/, skills/delivery-operations/AGENTS.md, docs/worker-runtime.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations-supervisor.test.mjs, tests/wiki-issue-intake.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: isolated-contribution-evaluation
-prs: []
-next_action: Step B implementation in progress (#963)
-worktree_head: 7c7fcaa2e2146fb9f98b0f2cc60d0eff637983d1
+prs: "964"
+next_action: Watch PR #964 CI checks and merge when green
+worktree_head: 83ad54f7771ed98266bbf150b9d450094f67a1bf
 updated: 2026-12-14
 ---
 
