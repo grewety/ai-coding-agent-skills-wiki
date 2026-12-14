@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: snapshot-external-contribution-evidence
 change_id: snapshot-external-contribution-evidence-01m9rpgsx1zd76zdq5hw08hgwj
 github_issue: null
-lane: next
+lane: now
 status: brief
 stage: brief
 track: security
@@ -16,7 +16,7 @@ scope_specs: external-contribution-intake
 prs: []
 next_action: Confirm planning authority and promote behind or alongside Wave 1
 worktree_head: null
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # B2.1 — Capture external evidence without executing it
