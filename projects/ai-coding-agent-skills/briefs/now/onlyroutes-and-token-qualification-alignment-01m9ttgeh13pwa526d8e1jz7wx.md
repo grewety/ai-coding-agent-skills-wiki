@@ -4,14 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: onlyroutes-and-token-qualification-alignment
 change_id: onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7wx
-github_issue: null
+github_issue: 978
 lane: now
-status: brief
+status: active
+stage: implementing
+worktree_head: 045fb4d627f2b60f3ff1092d2d3c2dc1a3c4b263
+next_action: Codex Driver implementing in linked worktree
 gate: full-delivery
 track: loop-improvement
 priority: 10
 depends_on: none
-updated: 2026-12-14
+updated: 2026-12-15
 scope_paths: AGENTS.md, docs/openspec-installation.md, docs/openspec-review-configuration.md, docs/claude-reviewer.md, skills/software-development/openspec-delivery/SKILL.md, tests/documentation.test.mjs, tests/openspec-delivery.test.mjs
 scope_specs: openspec-integration
 ---

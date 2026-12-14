@@ -6,12 +6,15 @@ slug: harden-ci-supply-chain-and-trusted-publishing
 change_id: harden-ci-supply-chain-and-trusted-publishing-01m9vek1g2jhga4gavg1hymget
 github_issue: 977
 lane: now
-status: brief
+status: active
+stage: implementing
+worktree_head: 045fb4d627f2b60f3ff1092d2d3c2dc1a3c4b263
+next_action: Codex Driver implementing in linked worktree
 gate: full-delivery
 track: security
 priority: 20
 depends_on: none
-updated: 2026-12-14
+updated: 2026-12-15
 scope_paths: .github/workflows/ci.yml, .github/workflows/ci-runner-benchmark.yml, .github/workflows/publish-skills.yml, .github/workflows/release.yml, .github/AGENTS.md, docs/delivery-operations.md, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: ci-supply-chain
 ---
