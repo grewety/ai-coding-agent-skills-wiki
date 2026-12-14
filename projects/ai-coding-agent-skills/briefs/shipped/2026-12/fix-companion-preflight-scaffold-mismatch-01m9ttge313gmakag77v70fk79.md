@@ -6,8 +6,8 @@ slug: fix-companion-preflight-scaffold-mismatch
 change_id: fix-companion-preflight-scaffold-mismatch-01m9ttge313gmakag77v70fk79
 github_issue: 972
 prs: "973, 974"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: archiving
 worktree_head: 35dc9d097e5c9b08a0b48fe6af4316a5a6af0335
 next_action: "Watch archive PR #974 CI and Aikido checks (#972)"
@@ -18,6 +18,10 @@ depends_on: none
 updated: 2026-12-14
 scope_paths: skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, AGENTS.md, tests/openspec-delivery.test.mjs
 scope_specs: openspec-planning-and-freeze
+shipped_date: 2026-12-14
+shipped_commit: 689888a562cc6de0486725149e9d01dd40827ee5
+receipt_sha256: none
+summary: "Permitted same-package non-SKILL.md companions in delivery-preflight.mjs discovery, added regression coverage, and synchronized openspec-delivery/openspec-development 1.29.1 (#972, PR #973, Archive PR #974)"
 ---
 
 # Change Brief: Reconcile scaffold.mjs companion declaration in delivery-preflight
