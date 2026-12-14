@@ -7,9 +7,9 @@ change_id: wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64
 github_issue: 969
 lane: now
 status: active
-stage: implementing
-worktree_head: f3b12253c32b96b629c01784cad8ce2833c9d3e2
-next_action: "Execute Step B implementation, 8-suite gates, build, and check-candidate (#969)"
+stage: finish-ready
+worktree_head: 642555aec156d6395015a55d8d79ddd078565237
+next_action: "Check task 1.1, push PR, settle CI, and archive (#969)"
 gate: full-delivery
 track: loop-improvement
 depends_on: none
