@@ -6,16 +6,16 @@ slug: snapshot-external-contribution-evidence
 change_id: snapshot-external-contribution-evidence-01m9rpgsx1zd76zdq5hw08hgwj
 github_issue: 954
 lane: now
-status: implementing
-stage: implementing
+status: finishing
+stage: finishing
 track: security
 priority: 100
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: external-contribution-intake
-prs: []
-next_action: Independent candidate review R4 on 38e95c08
-worktree_head: 38e95c08cba43f7a4a72b97e6eca22214ef6d82a
+prs: [955]
+next_action: Watching PR #955 CI and Aikido checks
+worktree_head: d91635733368750c2963b1ad8ed3758f8483b0c1
 updated: 2026-12-14
 ---
 
