@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w145",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w145-verification.json",
+    "sha256": "f463b44bb35c559b95e591a2f3b990bfc3008e4725e5be31ae1782d7d70c6b48"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w145-friction.json",
+      "sha256": "080de66e5693c6a90f166f9d8bd1b3a6ab903129c694c67bc0ad66d2c3f302ba"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 145 shipped fix-companion-preflight-scaffold-mismatch-01m9ttge313gmakag77v70fk79 (#972, PR #973 63b142b5, Archive PR #974 689888a5) in ~34m total: ~2m startup wiki-check macOS rerun, ~11m Step A + Charter R1->R3 (3m draft + 1m R1 + 1m40s fix + 57s R2 + 1m6s fix + 1m4s R3), ~5m Step B + Candidate R1 (4m19s impl/gates + 1m1s Candidate R1) + task 1.1 closure, ~6m PR #973 9-job Blacksmith matrix + Aikido CI, and ~4m Archive R1 + PR #974 + install:local --update.",
+    "preventable_roundtrips": "(a) Charter R1->R2->R3 took 2 extra short rounds (~4m total) to tighten discovery-vs-verification SKILL.md wording in specs/delivery-preflight-and-parity/spec.md; seeding exact discovery-stage spec guidance in phase1-instructions.md avoids planning clarification turns. (b) Startup required rerunning cancelled zero-step wiki-check (macos-latest) on commit 8899058 before dispatch. (c) Known W144 observations (AGENTS.md line 89 Windsurf legacy-artifacts and Claude 2.1.346 tokenQualification) remain tracked in briefs/later/onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7wx.md and were bypassed cleanly via doctor onlyRoutes and run-readonly-review.mjs --host-auth.",
+    "token_efficiency": "Reused one --keep-open Orca Codex Driver (gpt-6.3-astra medium) across Step A, Charter R1/R2 fixes, Step B, and task 1.1 closure; Supervisor ran 5 independent claude-opus-5-5 reviews via scripts/run-readonly-review.mjs --host-auth (Charter R1 61s, Charter R2 57s, Charter R3 64s, Candidate R1 61s, Archive R1 41s) with 0 permission_denials and 0 retries, and Candidate R1 approved on the first pass.",
+    "unexpected_footguns": "(1) Predecessor wiki CI run 49351722598 had a cancelled zero-step macOS job that blocked reconcile --online until rerun. (2) git commit --only requires -m before -- in PowerShell/git CLI. (3) Host still lacks local opengrep-cli / aikido-mcp rules cache, so shift-left SAST relied on PR Aikido checks (Aikido Security: check code passed on PR #973 and PR #974).",
+    "headroom_pressure": "check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on a2c0c30a, cde5fff7, and 35dc9d09. Final sizes at 689888a5: delivery-preflight.mjs 36,725 B (9,275 B below 46,000 B warning cap), openspec-delivery/SKILL.md unchanged at 30,008 B (0 B growth at ratcheted cap; 45/46 files), root AGENTS.md unchanged at 30,342 B (378 B below 30,720 B warning cap), delivery-preflight-and-parity/spec.md 13,466 B. pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions in Wave 145: Charter R1->R3, on-brief approve-and-run, Candidate R1, PR #973/#974 merges, issue #972 closure, and install:local --update all executed autonomously under the Wave-Train mandate without emitting any Decision Card.",
+    "plan_overhaul_actions": "Zero new friction events or headroom alerts measured in Wave 145; briefs/next/ is now empty while onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7wx.md remains in briefs/later/ as gate: human-required observation. Per the anti-self-perpetuation stop rule, do not invent synthetic headroom briefs; halt the Wave-Train cleanly after recap and wiki main CI verification."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "6c6be89a89edb7b41307cbec10a0bcb44aa5bce620e512da80e19277d34f5fdd",
+        "capability": "openspec-planning-and-freeze",
+        "head": "689888a562cc6de0486725149e9d01dd40827ee5",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w145-drift-findings.json",
+      "sha256": "f119e9b3506decf8a7097ef076e948db39a680b24692db40c17a45cd925886f0"
+    }
+  }
+}
