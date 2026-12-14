@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w143",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w143-verification.json",
+    "sha256": "56e9258b13f15dee1457f57593a44276c636aacfc66f0556abfbfdd9886fbe4a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w143-friction.json",
+      "sha256": "135a460c1f86fb99e9315f76c776650b89b49858771022fc97d0f95783d2c9d6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64",
+      "slug": "wave-drift-d1db5355777aa2edd891",
+      "drift_key": "external-contribution-intake/manual-title-citation-rejected",
+      "kind": "contradiction",
+      "capability": "external-contribution-intake",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w143-drift-findings.json",
+        "sha256": "79e29a011951f0f8cbfa7f49fb5db70bea66810d96cd364db9c90a4edbd340c0"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in external-contribution-intake (manual-title-citation-rejected). Evidence: openspec/specs/external-contribution-intake/spec.md:156, openspec/specs/external-contribution-intake/spec.md:157, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:162, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:353, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:354, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:356, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs:554\n\n> The spec says evidence_refs may cite the literal ID `title` for the snapshot's title field. The validator allows a manual snapshot to carry `title_sha256` (and verifyManualSource checks it), but citations() returns right after adding `body` for manual snapshots. As a result, a correct `title` citation against a manual snapshot that has a title is rejected, and analysisEnvelope never supplies the manual title."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 143 shipped wave-drift-c66edf00fbe660a492c3-01m9rxjq006hv58mxz3kg3w300 (#966, PR #967 ce17c825, Archive PR #968 0d005ce4) in ~91m total: Step A + Charter R1 (7m), Step B initial + scope-amendment Charter R2 (16m), Step B commit 591284d2 + Candidate R1 + Low-fix 2a95be6e + Delta R1 + Low-fix 50dc0bf7 + Delta R2 + checkbox 1c3d784f (55m across three full 7-suite Windows test runs), PR #967 CI (6m), and Archive R1 + PR #968 + install:local --update (4m).",
+    "preventable_roundtrips": "(a) phase1-brief.md initially omitted tests/wiki-issue-intake.mjs (lines 815/819 asserted checkVault returned [] offline for github-approver, contradicting external-contribution-intake spec lines 321-325), requiring a Step A scope amendment and Charter R2 re-freeze. (b) Candidate R1 and Delta R1 surfaced 3 fixable Low diagnostic/doc improvements in wiki-check.mjs (safe error forwarding + complete review.* driftFields + mixed-entry filtering) and docs/delivery-operations.md (pin.wikiScripts / linked-checkout behavior), adding two ~15m full 7-suite reruns.",
+    "token_efficiency": "Reused one --keep-open Orca Codex Driver (gpt-6.3-astra medium) across Step A, Charter R2 scope amendment, Step B, Candidate R1 fix, Delta R1 fix, and tasks.md checkbox closure; independent claude-opus-5-5 reviews (Charter R1/R2, Candidate R1, Delta R1/R2, Archive R1) ran in 24s-64s each with 0 permission_denials.",
+    "unexpected_footguns": "Running the full 7-suite node --test batch on Windows hit one transient EPERM temp-file rename failure in an external-submission fixture (passed 6/6 on isolated rerun and passed in the full rerun unchanged); additionally, wiki-contribution-intake.mjs started at 45,358 B (642 B below the 46,000 B cap), requiring minimal helper extraction (45,618 B) while placing tuple reconstruction and safe diagnostic filtering in wiki-check.mjs (43,877 B).",
+    "headroom_pressure": "check-candidate reported 0 headroomAlerts on 1c3d784f and cfa51d7d. Verified final sizes: wiki-contribution-intake.mjs 45,618 B (382 B below 46,000 B warning cap), wiki-check.mjs 43,877 B (< 46,000 B), wiki-delivery-sync/SKILL.md unchanged at 20,358 B (42 B below 20,400 B warning cap), wiki-delivery-sync files 40/42, root AGENTS.md unchanged at 30,342 B (378 B below 30,720 B warning cap). pitfalls.md remains 7/15 active external rules.",
+    "unnecessary_interruptions": "0 Decision Cards emitted; Charter R1/R2, scope-amendment reconciliation, Candidate R1 + Delta R1/R2 + Archive R1, PR #967/#968 merges, issue #966 closure, and install:local --update proceeded cleanly under the Zero-Touch Wave-Train grant.",
+    "plan_overhaul_actions": "Check remaining briefs/next/ and briefs/later/ (plus any W143 drift findings); if no real backlog, measured friction, or check-candidate headroomAlerts exist, halt the Wave-Train cleanly per the anti-self-perpetuation stop rule."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "80e60088d814003c507adf236a3c4ce1b7eec60c7ca3595c2f99295410e4e9bc",
+        "capability": "external-contribution-intake",
+        "head": "0d005ce419ec0089958ddfcb8db55137b459bb7b",
+        "spec": "openspec/specs/external-contribution-intake/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "plugin.json",
+          "skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "external-contribution-intake",
+        "key": "manual-title-citation-rejected",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The spec says evidence_refs may cite the literal ID `title` for the snapshot's title field. The validator allows a manual snapshot to carry `title_sha256` (and verifyManualSource checks it), but citations() returns right after adding `body` for manual snapshots. As a result, a correct `title` citation against a manual snapshot that has a title is rejected, and analysisEnvelope never supplies the manual title.",
+        "citations": [
+          "openspec/specs/external-contribution-intake/spec.md:156",
+          "openspec/specs/external-contribution-intake/spec.md:157",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:162",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:353",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:354",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:356",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs:554"
+        ]
+      },
+      {
+        "capability": "external-contribution-intake",
+        "key": "intake-status-rewrite-without-admission",
+        "type": "contradiction",
+        "confirmed": false,
+        "summary": "The spec requires current admission before any status or stage rewrite on an intake brief, even without a lane change. brief-move checks checkIssueIntakeAdmission only for next, now or contributed targets, yet moving contributed to parked rewrites status via leaveSubmission. brief-ship also rewrites status to shipped without an admission check. No test covers rewrite-without-lane-change. May be intended for terminal moves, so unconfirmed.",
+        "citations": [
+          "openspec/specs/external-contribution-intake/spec.md:360",
+          "openspec/specs/external-contribution-intake/spec.md:364",
+          "openspec/specs/external-contribution-intake/spec.md:365",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:47",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:111",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:115",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:182"
+        ]
+      },
+      {
+        "capability": "external-contribution-intake",
+        "key": "bridge-session-binding-optional",
+        "type": "contradiction",
+        "confirmed": false,
+        "summary": "The spec requires bridge proof whose channelBinding and responderBinding match the operator's authenticated session. verifyDecision skips the session comparison whenever options.sessionBindings is undefined, and contribution-admission.mjs never passes sessionBindings. Approve and revoke writes therefore compare only against the durable pairing hashes in the private key config and the signed gateway-ledger entry. Unconfirmed, because the signed ledger may be meant to stand in for the session.",
+        "citations": [
+          "openspec/specs/external-contribution-intake/spec.md:253",
+          "openspec/specs/external-contribution-intake/spec.md:277",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:658",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:733",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs:734",
+          "skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs:115",
+          "skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs:119"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w143-drift-findings.json",
+      "sha256": "79e29a011951f0f8cbfa7f49fb5db70bea66810d96cd364db9c90a4edbd340c0"
+    }
+  }
+}
