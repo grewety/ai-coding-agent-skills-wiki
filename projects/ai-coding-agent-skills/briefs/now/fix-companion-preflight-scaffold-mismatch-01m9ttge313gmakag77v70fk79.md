@@ -7,9 +7,9 @@ change_id: fix-companion-preflight-scaffold-mismatch-01m9ttge313gmakag77v70fk79
 github_issue: 972
 lane: now
 status: active
-stage: proposing
-worktree_head: a95955d01ea6bf4f71bc15b7dd4d95af79aa333f
-next_action: "Run Phase 1 proposal, Goal Contract freeze, and charter-v1 review (#972)"
+stage: charter-review
+worktree_head: 0b551b76abb0784beba717f54a94338295a9d677
+next_action: "Run independent Charter R1 review on 0b551b76 (#972)"
 gate: full-delivery
 track: loop-improvement
 priority: 10
