@@ -7,9 +7,9 @@ change_id: harden-ci-supply-chain-and-trusted-publishing-01m9vek1g2jhga4gavg1hym
 github_issue: 977
 lane: now
 status: active
-stage: implementing
-worktree_head: 045fb4d627f2b60f3ff1092d2d3c2dc1a3c4b263
-next_action: Codex Driver implementing in linked worktree
+stage: reviewing
+worktree_head: 403aba283153596544a7fbd7840610213e28448a
+next_action: Supervisor running opengrep-cli SAST and Opus 5.5 review
 gate: full-delivery
 track: security
 priority: 20

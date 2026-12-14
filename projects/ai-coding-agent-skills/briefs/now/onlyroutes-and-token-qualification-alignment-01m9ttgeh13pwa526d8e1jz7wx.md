@@ -7,9 +7,9 @@ change_id: onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7
 github_issue: 978
 lane: now
 status: active
-stage: implementing
-worktree_head: 045fb4d627f2b60f3ff1092d2d3c2dc1a3c4b263
-next_action: Codex Driver implementing in linked worktree
+stage: reviewing
+worktree_head: e1dd7186066ed4cce93a69900b8890e5cf0977a8
+next_action: Supervisor running check-candidate and Opus 5.5 review
 gate: full-delivery
 track: loop-improvement
 priority: 10
