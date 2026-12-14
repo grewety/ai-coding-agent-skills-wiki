@@ -7,9 +7,9 @@ change_id: wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64
 github_issue: 969
 lane: now
 status: active
-stage: proposing
-worktree_head: 0d005ce419ec0089958ddfcb8db55137b459bb7b
-next_action: "Run Step A proposal, Goal Contract freeze, and charter-v1 review under Operator A1 (#969)"
+stage: implementing
+worktree_head: f3b12253c32b96b629c01784cad8ce2833c9d3e2
+next_action: "Execute Step B implementation, 8-suite gates, build, and check-candidate (#969)"
 gate: full-delivery
 track: loop-improvement
 depends_on: none
