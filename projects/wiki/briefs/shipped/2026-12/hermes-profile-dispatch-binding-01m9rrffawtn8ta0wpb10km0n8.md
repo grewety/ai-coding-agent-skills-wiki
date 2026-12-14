@@ -5,8 +5,8 @@ project: wiki
 slug: hermes-profile-dispatch-binding
 change_id: hermes-profile-dispatch-binding-01m9rrffawtn8ta0wpb10km0n8
 github_issue: null
-lane: now
-status: implementing
+lane: shipped
+status: shipped
 stage: implementing
 track: loop-improvement
 priority: 96
@@ -16,6 +16,10 @@ prs: []
 next_action: Runbook updates in linked wiki worktree
 worktree_head: 81a1e7695deb4cc0fd25794cac89f6801d0a9057
 updated: 2026-12-14
+shipped_date: 2026-12-14
+shipped_commit: 9fc55da294ba1b04a06f25e842cec6f9c53e1a0f
+receipt_sha256: none
+summary: "Aligned hermes.md, adapters/README.md, and supervisor-dispatch.md with 1.29.0 (vault_root, project_key) profile resolution, Hermes 1.0.3 dispatch shape, director authority boundary, and Tier 2 honesty (Claude Opus 5.5 R1 0-finding approved)"
 ---
 
 # Change Brief: Bind Hermes director-to-supervisor dispatch to a tracked profile contract
