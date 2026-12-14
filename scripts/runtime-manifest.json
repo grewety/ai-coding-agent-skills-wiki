@@ -5,7 +5,7 @@
   "scripts/wiki-overlap.mjs": "d3fdf0f29dac6cc0b621fc873fa5884c81a9dc23357d07314bfbca6f004c3939",
   "scripts/wiki-wave.mjs": "d78c1ed0d75bc721253b46792e091246e5d78240e65edf2670edf9525c866629",
   "scripts/wiki-wave-recap.mjs": "46da73b8ac5adcee42571d5be709948d28f67a962d44db35e34ff937398877c9",
-  "scripts/scaffold.mjs": "f8273432ca68c12bd7aca91586e938f058887c291aab53e9c29c46b1bc2bc415",
+  "scripts/scaffold.mjs": "d11d9945886107f29dfec2ee6a29fa212f48126b3b93fe5d9e45f56396fa7ce6",
   "assets/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   ".githooks/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   "scripts/bootstrap.mjs": "15a421f328ee65f28b62a524fa40979af4625fda71f8ce789cec5c5414ddc798",
@@ -22,5 +22,5 @@
   "scripts/wiki-heartbeat.mjs": "5f0dba71da761806d232b9f3e0dc969c673199448dc2b9742995b9b07b0ef0d3",
   "scripts/wiki-issue-intake.mjs": "c09f3c441e9ac83bd8e78d7487b0f1ea5fe3a153ec1fa55cb352bfb9e2cb8c1a",
   "scripts/session-rotation.mjs": "f212c43824f5dcb8111c66a59e05fa5523262822c9ed3d2ad7a18d9549c160f8",
-  "scripts/wiki-contribution-intake.mjs": "6e75fec76ce7af8aaf6b9e881f9dcc69ba9f18fe1e1a099aeffee850070ad925"
+  "scripts/wiki-contribution-intake.mjs": "2fb7f5d201ba31fde303f404ecb5ffb3a3a58c3b5af48ba99659f67e86c2be2c"
 }
