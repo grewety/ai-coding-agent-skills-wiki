@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: contain-contributed-code-evaluation
 change_id: contain-contributed-code-evaluation-01m9rpgtwmy3ca75q2p0td6ev5
 github_issue: 963
-lane: now
-status: pr-open
+lane: shipped
+status: shipped
 stage: pr-open
 track: security
 priority: 97
@@ -17,6 +17,10 @@ prs: "964, 965"
 next_action: Ship B2.4 brief after PR #964 and PR #965 merged
 worktree_head: dc3ffc7e1a7fc82d25a33dea911fa50cbd8a2961
 updated: 2026-12-14
+shipped_date: 2026-12-14
+shipped_commit: dc3ffc7e1a7fc82d25a33dea911fa50cbd8a2961
+receipt_sha256: none
+summary: "Isolated exceptional contribution evaluation via single-use signed grants, Bubblewrap/Podman containment, and verified disposal (#963, PRs #964 and #965)."
 ---
 
 # B2.4 — Isolate exceptional evaluation of contributed code
