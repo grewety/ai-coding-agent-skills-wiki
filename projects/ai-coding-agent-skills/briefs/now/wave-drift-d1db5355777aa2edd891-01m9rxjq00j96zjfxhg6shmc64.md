@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: wave-drift-d1db5355777aa2edd891
 change_id: wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64
 github_issue: 969
+prs: "970"
 lane: now
 status: active
-stage: finish-ready
-worktree_head: 642555aec156d6395015a55d8d79ddd078565237
-next_action: "Check task 1.1, push PR, settle CI, and archive (#969)"
+stage: pr-open
+worktree_head: ffe92a9e5583721e9f13e853e8ed32bbaeac68f1
+next_action: "Watch PR #970 CI and Aikido checks (#969)"
 gate: full-delivery
 track: loop-improvement
 depends_on: none
