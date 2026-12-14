@@ -5,7 +5,7 @@ project: wiki
 slug: hermes-profile-dispatch-binding
 change_id: hermes-profile-dispatch-binding-01m9rrffawtn8ta0wpb10km0n8
 github_issue: null
-lane: next
+lane: now
 status: brief
 stage: brief
 track: loop-improvement
@@ -15,7 +15,7 @@ scope_paths: runbooks/adapters/hermes.md, runbooks/adapters/README.md, runbooks/
 prs: []
 next_action: Promote alongside B2.1 once hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn ships in ai-coding-agent-skills and runtime upgrades
 worktree_head: null
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Change Brief: Bind Hermes director-to-supervisor dispatch to a tracked profile contract
