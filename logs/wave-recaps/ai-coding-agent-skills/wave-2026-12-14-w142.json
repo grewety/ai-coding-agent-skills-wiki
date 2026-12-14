@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w142",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w142-verification.json",
+    "sha256": "cb8188c7c706911fc72286b0ab3709f60bda26f34a561e3228c4e975d25e11cb"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w142-friction.json",
+      "sha256": "8951527728d839de6f730fbcd2192f8f2b131974c09b41f5d0fde4e1f53e742f"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01m9rxjq00gfq0a1dah2d5dxkm",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w142-friction.json",
+        "sha256": "8951527728d839de6f730fbcd2192f8f2b131974c09b41f5d0fde4e1f53e742f"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-ci-failure-01m9rxjq00wrz9anqm983ana9n",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w142-friction.json",
+        "sha256": "8951527728d839de6f730fbcd2192f8f2b131974c09b41f5d0fde4e1f53e742f"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01m9rxjq00gfq0a1dah2d5dxkm",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-2026-12-14-w142-friction.json",
+        "sha256": "8951527728d839de6f730fbcd2192f8f2b131974c09b41f5d0fde4e1f53e742f"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 142 shipped B2.4 contain-contributed-code-evaluation-01m9rpgtwmy3ca75q2p0td6ev5 (#963, PR #964 26fc3301, Archive PR #965 dc3ffc7e) in ~52m total: Charter R1-R2 (~3m), Step B + Candidate R1-R3 (~66m including thorough mount/parser/WSL Ubuntu verification), PR #964 CI+Aikido fix a14f61d1 (~16m), Archive R1 + PR #965 (~2m), and install:local --update across 9 packages.",
+    "preventable_roundtrips": "(a) phase1-brief.md initially quoted wiki openspec update --dry-run asks=false instead of product worktree asks=true (legacy-artifacts), causing one avoidable Step A Driver stop. (b) First Step B candidate relied on mock controls and path-based fs calls instead of exercising production teardown/mount parsers and record-io helpers, triggering Candidate R1-R2 and 5 Aikido SAST PR comments. (c) Ubuntu CI stubbed bootstrap test did not close runner-inherited descriptors >2 before calling bootstrap.",
+    "token_efficiency": "Reused one --keep-open Orca Codex Driver (gpt-6.3-astra medium) across Step A, Step B, Candidate R1-R2 fixes, checkbox commit, and PR #964 CI/SAST fix; cross-family claude-opus-5-5 reviews ran in 25s-4m49s with 0 permission_denials.",
+    "unexpected_footguns": "Blacksmith Ubuntu runners inherit open file descriptors >2, causing Python /proc/self/fd checks to exit 125 unless stubbed tests explicitly close inherited runner descriptors before testing bootstrap; /proc/self/mountinfo trailing newlines caused native.mounts() TypeError until mountRows filtered empty lines and decoded octal escapes; Aikido PR checks flagged fs.readFileSync/writeFileSync(path.join(...)) sinks that record-io publishBytes/readBytes and pinned O_NOFOLLOW descriptors avoid.",
+    "headroom_pressure": "check-candidate reported 0 headroomAlerts on 83ad54f7 and dc3ffc7e. Verified sizes: evaluate-contribution.mjs ~35 KB (< 46 KB cap), release-train-supervisor/SKILL.md 9,801 B (< 20,400 B), release-train-supervisor files 27, openspec/specs/isolated-contribution-evaluation/spec.md 4,333 B, root AGENTS.md < 30,720 B, openspec-delivery/SKILL.md unchanged at 30,008 B, release-train-supervision/spec.md unchanged at 33,979 B. pitfalls.md remains 7/15 active external rules.",
+    "unnecessary_interruptions": "0 Decision Cards emitted; Charter R2 auto-approved on-brief, Candidate R1-R3 + Delta R1 + Archive R1, PR #964/#965 merges, issue #963 closure, and install:local --update proceeded cleanly under the Zero-Touch Wave-Train grant.",
+    "plan_overhaul_actions": "B2 sequence (B2.1-B2.4) is now 100% shipped. Check remaining briefs/next/ and briefs/later/ (including wave-drift briefs from W141 and any W142 drift findings); do not invent synthetic split briefs per anti-self-perpetuation stop rule."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "e6c5f87b32428289fac9c9f534548b04bd4617e840c02f6e9ee65bfee2f7aa77",
+        "capability": "isolated-contribution-evaluation",
+        "head": "dc3ffc7e1a7fc82d25a33dea911fa50cbd8a2961",
+        "spec": "openspec/specs/isolated-contribution-evaluation/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w142-drift-findings.json",
+      "sha256": "7b62fabe4bf66e22a9d72a1a67609c085a520de558f865f02a4b9109fd47a486"
+    }
+  }
+}
