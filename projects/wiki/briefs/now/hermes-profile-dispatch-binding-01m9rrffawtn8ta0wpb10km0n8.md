@@ -6,15 +6,15 @@ slug: hermes-profile-dispatch-binding
 change_id: hermes-profile-dispatch-binding-01m9rrffawtn8ta0wpb10km0n8
 github_issue: null
 lane: now
-status: brief
-stage: brief
+status: implementing
+stage: implementing
 track: loop-improvement
 priority: 96
 depends_on: none
 scope_paths: runbooks/adapters/hermes.md, runbooks/adapters/README.md, runbooks/supervisor-dispatch.md
 prs: []
-next_action: Promote alongside B2.1 once hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn ships in ai-coding-agent-skills and runtime upgrades
-worktree_head: null
+next_action: Runbook updates in linked wiki worktree
+worktree_head: 81a1e7695deb4cc0fd25794cac89f6801d0a9057
 updated: 2026-12-14
 ---
 
