@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: harden-ci-supply-chain-and-trusted-publishing
 change_id: harden-ci-supply-chain-and-trusted-publishing-01m9vek1g2jhga4gavg1hymget
 github_issue: 977
-lane: next
+lane: now
 status: brief
 gate: full-delivery
 track: security
