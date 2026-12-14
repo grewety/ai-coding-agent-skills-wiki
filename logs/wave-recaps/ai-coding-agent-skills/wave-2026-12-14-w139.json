@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-14-w139",
+  "date": "2026-12-14",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-14-w139-verification.json",
+    "sha256": "e83cd2f14a7dde183c42c495ff1436fef5187b0dc40702469b857b82c9131755"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w139-friction.json",
+      "sha256": "d4b3efaa27fe22ddb9f40160bc59608adf8f2c5e669c1a4f9a1b35a262fd42f2"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 139 ran cross-project parallel: hermes-profile-dispatch-binding-01m9rrffawtn8ta0wpb10km0n8 (wiki, b22a0ee) completed + passed claude-opus-5-5 R1 (0 findings) in ~3m; B2.1 snapshot-external-contribution-evidence-01m9rpgsx1zd76zdq5hw08hgwj (#954, PR #955 8f50e7ce, Archive PR #956 2f75c41d) ran Charter R1/R2 + Step B + Candidate R1-R4 + Doc/Task closeout (d9163573), PR #955 9-job Blacksmith CI + Aikido (~3m38s), Archive PR #956 (~50s), install:local --update, and wiki runtime upgrade 1.30.0. Critical path was Step B multi-round Candidate reviews (R1 1H/2M/4L, R2 3L, R3 1L, R4 1 doc L) + 7-suite node --test runs.",
+    "preventable_roundtrips": "(a) One preventable Step A question on openspec update --dry-run asks: true (legacy-artifacts) despite Supervisor A1 clearance—resolved via orca orchestration reply; (b) Candidate R1 caught parseWikiArgs default-option rejection on --prune-evidence --write because initial tests called pruneEvidence() directly instead of wiki.mjs CLI; (c) brief-ship rejected ../../../../ relative links when moving into briefs/shipped/YYYY-MM/ (fixed on B2.1 and proactively converted to wikilinks on B2.2-B2.4).",
+    "token_efficiency": "Reused --keep-open Orca Codex Drivers across Step A + Charter fixes and across Step B + Candidate R1-R4 fixes + doc/checkbox closeout; cross-family claude-opus-5-5 reviews ran in 30s-2m19s each. Supervisor will rotate cleanly to 0% context after wave closeout.",
+    "unexpected_footguns": "(a) brief-ship failed on ../../../../ relative Markdown links when moving from briefs/now/ (depth 4) to briefs/shipped/YYYY-MM/ (depth 5); (b) git worktree remove hit Windows Permission denied while a --keep-open Orca PTY held the directory open until terminal close; (c) wiki-delivery-sync SKILL.md initially reached 21,082 B above its warn threshold before condensation to 20,173 B.",
+    "headroom_pressure": "openspec/specs/external-contribution-intake/spec.md is 6,328 B (openspec/specs/delivery-wiki/spec.md untouched at 35,995 B). wiki-delivery-sync is 40/42 packaged files (wiki-contribution-intake.mjs 16,898 B, wiki-issue-intake.mjs 29,855 B, wiki.mjs 44,369 B, wiki-env-probe.mjs 45,502 B). check-candidate reported 0 headroomAlerts; pitfalls.md remains 7/15 active external rules (needs_pruning: false).",
+    "unnecessary_interruptions": "1 startup Decision Card (Decision Card A) required by AGENTS.md to clear the stale pre-existing ai-coding-agent-skills-wiki-b2-briefs worktree (briefs/b2-intake); 0 intra-wave Decision Cards emitted (Charter R2 auto-relayed approve-and-run; finish, install:local --update, and 1.30.0 runtime upgrade ran unattended).",
+    "plan_overhaul_actions": "With hermes-profile-dispatch-binding and B2.1 shipped, B2.2 isolate-contribution-requirements-analysis-01m9rpgt7hapg8b5j0fp2hzbhm (priority 99) is now unblocked in briefs/next/. Converted relative links in B2.2-B2.4 to Obsidian wikilinks to prevent brief-ship depth failures; keep sequential B2.2 -> B2.3 -> B2.4 order intact."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "14d3da3ac68f6bc95a28e337b0ccbe36387c2c7090adafdbbf9cba529f6d0097",
+        "capability": "external-contribution-intake",
+        "head": "2f75c41d93f1fb2addaed47a0950a27c86d4d6b5",
+        "spec": "openspec/specs/external-contribution-intake/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-14-w139-drift-findings.json",
+      "sha256": "bd48e7a7c0c45185393f9008f361ece57f4e1f4233a48ac973f60fa15ecca8e3"
+    }
+  }
+}
