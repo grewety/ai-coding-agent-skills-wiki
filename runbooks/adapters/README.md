@@ -1,7 +1,7 @@
 ---
 title: Harness Adapters
 type: runbook
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # Harness Adapters
@@ -48,7 +48,7 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 | **Grok Build** | Tier 2 | Supervisor | `monitor` wrapper (`herdr agent wait --timeout` + `sleep` / `Start-Sleep` fallback) | Via [Herdr](herdr.md) or [Orca](orca.md) | Zero-touch Supervisor: `--always-approve` (add `--sandbox disabled` if needed) | None (use `TRAIN.md` resume line) | New visible Orca/Herdr pane (`grok --always-approve` when zero-touch) | [grok.md](grok.md) |
 | **Codex CLI** | Tier 2 | Driver / Supervisor CLI | None (driven by Supervisor) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | Driver: `--approve-for-me`; Zero-touch Supervisor: `--dangerously-bypass-approvals-and-sandbox` | `SessionStart` (`hooks.json`) | Fresh non-resumed CLI in new visible pane + `<= 500`-char handover pointer | [codex.md](codex.md) |
 | **Herdr** | Tier 2 *(POSIX `herdr 0.9.5+` & native Windows `pwsh` Core `hc.exe 0.1.23`)* | Pane & agent host | `herdr agent wait --timeout` / `hc wait` fast path (paired with Supervisor floor) | Native `herdr` (POSIX) and `hc` (Windows Core) CLI | N/A (terminal host) | Agent restore integrations (`herdr integration`) | Fresh pane host (`herdr pane`) fallback | [herdr.md](herdr.md) |
-| **Hermes** | Tier 2 | Interactive / executor / standalone `irigate` review | Unverified (manual `TRAIN.md` resume) | Hosted in [Herdr](herdr.md), [Orca](orca.md), or standalone | Zero-touch Supervisor (once reactive timer qualified): `--yolo --accept-hooks` (profile-scoped) | Shell hooks (`hermes hooks`; unverified with recap) | Unadapted until reactive wakeup is qualified (`hermes -p <profile> chat --yolo --accept-hooks`) | [hermes.md](hermes.md) |
+| **Hermes** | Tier 2 | Director → `verify-hermes` → project Supervisor (`chat --query-file <path> --oneshot`, unverified live) / executor / `irigate` | None. `hermes cron` heartbeat and in-flight push unverified | Orca `orca orchestration` or Herdr `hc wait` / `herdr agent wait` (handoff unverified) | Disabled pending private qualification of dispatch and Decision Gate replies | `hermes hooks` unverified with recap | Rotation unverified, manual `TRAIN.md` resume | [Hermes qualification](hermes.md#live-qualification) |
 | **Claude Code** | Tier 3 | Unadapted Driver / verified Direct-CLI Reviewer (`claude-opus-5-5`) | No native one-shot tool documented | External pane host ([Herdr](herdr.md) / [Orca](orca.md)) | Zero-touch Supervisor: `--dangerously-skip-permissions` | Native `SessionStart` hook (`node scripts/wiki.mjs recap`) | Fresh non-resumed CLI in new visible pane (`claude --dangerously-skip-permissions` when zero-touch) + handover pointer | Add before Driver use |
 | **`pi`, `opencode`, `gemini`, `kilo`** | Tier 3 | Supported clients (unadapted as Supervisor) | Unverified | External pane host | Unverified — fail closed until installed & live-verified | Unverified | Fail closed in `scripts/session-rotation.mjs` until adapter & verified YOLO flag are added | Add before Supervisor use |
 

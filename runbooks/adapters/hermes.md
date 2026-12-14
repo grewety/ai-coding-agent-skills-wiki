@@ -1,37 +1,77 @@
 ---
 title: Hermes Adapter
 type: runbook
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # Hermes Adapter
 
-Profile-scoped ergonomics and governance boundaries for Hermes CLI sessions (`hermes -p <profile>`). Keep `SOUL.md` personas inside host-local `~/.hermes/profiles/<profile>/` directories (bound in gitignored `_meta/local.md`), never in tracked `wiki/_meta/` files.
+## Director authority
 
-1. **Select the profile and working directory explicitly:**
-   ```sh
-   hermes -p <profile> chat --in "$TARGET_DIR"
-   ```
-   - For single-turn file-fed prompts without shell-escaping hazards, pass `--query-file <path> --oneshot` instead of inline shell strings or heredocs.
-2. **Host-local profile separation (`~/.hermes/profiles/<profile>/SOUL.md`):**
-   - `hermes-dev` (**Interactive pairing & manual vault sessions**): Pragmatic engineering posture for planning, debugging, and codebase work. When operating in this vault via the `TRAIN.md` resume line, [AGENTS.md](../../AGENTS.md) and [Operator Voice](../../_meta/voice.md) override `SOUL.md`'s *"if no response, pick reasonable defaults and proceed"* rule—governance gates (`Freeze`, budget caps, security/CI dispositions, `Closeout`) stay strictly fail-closed Decision Cards.
-   - `hermes-dev-exec` (**Pane-hosted implementation inside [Herdr](herdr.md)**): Scoped to `--in "$CHANGE_WORKTREE"`. Under a frozen OpenSpec plan, `tasks.md` and target-repo `AGENTS.md` outrank `SOUL.md` default-picking; stop on material scope or authority drift rather than improvising defaults.
-   - `hermes-dev-review` (**Standalone read-only `irigate` review only**): Uses file-read/search tools and deferred `mcp__irigate__git__*` read-only Git tools (`tool_describe` / `hermes_tool_search`) returning `Verdict: pass | findings`.
-3. **Boundaries with Direct-CLI review and Supervisor monitoring:**
-   - **Not a Direct-CLI packet reviewer:** Under [ADR 001](../../decisions/001-direct-cli-reviewer-simplification.md), Direct-CLI review dispatch for `hermes` is blocked because `hermes chat` delegates to a gateway outside the supervised process tree, and `hermes-dev-review`'s bare `Verdict:` output conflicts with Direct-CLI's required 5-line `BEGIN_REVIEW_RECEIPT` / `END_REVIEW_RECEIPT` frame. Keep `hermes-dev-review` strictly for ad-hoc interactive/`irigate` audits.
-   - **Unverified reactive Supervisor timer & zero-touch YOLO flags:** Do not run Hermes as an unattended reactive Supervisor until a one-shot wakeup route is live-qualified and documented here; use a Tier 1/2 Supervisor from [Harness Adapters](README.md) or the manual 1-line `TRAIN.md` resume fallback. Once qualified for zero-touch Wave-Train supervision, launch the profile-scoped Hermes Supervisor in YOLO mode (`hermes -p <profile> chat --in "$WIKI_ROOT" --yolo --accept-hooks`) inside a new visible pane; keep standalone `hermes-dev-review` strictly read-only (never `--yolo`).
-   - **Release security scanner is separate:** Target-repo `HERMES_SOURCE=<trusted-checkout> npm run test:security` invokes the Hermes package scanner from a source checkout and does not load `~/.hermes/profiles/`.
+The `default` director may run read-only intake (`issue-intake`, `reconcile`, `wave-plan`, `heartbeat`), make orchestration calls and display Decision Cards. It never writes the product checkout, runs `gh pr merge` or holds a Driver phase grant. Only the verified project Supervisor launches and monitors Drivers under separate authority.
+
+Pass only reviewed brief fields and validator output from intake. Keep raw issue and PR bodies, comments and attachments out of dispatch-capable sessions. Models cannot select lane, owner, scope, priority or profile from contributions, descriptions or handovers. B2.2 requirements analysis needs a separate, proven isolated profile. Never reuse `default` or any Supervisor profile. Use manual review if isolation is missing or unproven.
+
+## Resolve the Supervisor
+
+Runtime `1.29.0` selects by `(vault_root, project_key)`. Use the canonical primary vault as cwd and the exact project key from the grant. Several projects share that cwd. The binding of record is gitignored `_meta/local.md` in the primary vault.
+
+| Project | Optional override | Default | Exact description |
+| :--- | :--- | :--- | :--- |
+| Product | `hermes_profile` on its `projects:` entry | `<repo-slug>-supervisor` using the part after `/` in `repository` | `vault=<canonical-root> project=<key> repo=<owner/repository>` |
+| `wiki` | One unfenced, unindented `- wiki: <profile>` line under `## Async Decision Gate & Orchestrator` | `wiki-supervisor` | `vault=<canonical-root> project=wiki` |
+
+Do not add a repository binding for `wiki`. Profile IDs must match `^[a-z0-9][a-z0-9_-]{0,63}$` and cannot be `default`. The plain-text `hermes profile describe <profile>` output mirrors the binding for humans and Kanban. Require the exact line above, bare or in a single `Description:` field. Any `Profile:` field must match the selected profile.
+
+Run `node scripts/wiki.mjs env-probe --json` privately in the primary vault. Inspect the project's `hermesSupervisor.status`. A `fail` blocks dispatch. A `skip` leaves the binding unverified, as expected for implicit defaults. Immediately before each authorized launch, including retries and after any binding change, run the explicit check even for defaults.
+
+```sh
+node scripts/scaffold-paths.mjs verify-hermes --root "<vault>" --project "<key>" --json
+```
+
+Require exit zero, JSON `status: "pass"` and a returned `profile`. Stop on missing, unreadable or mismatched bindings. Use only that profile for the same vault and project. Verification grants no authority.
+
+## Wakeup and dispatch
+
+Hermes owns no reactive timer. Once qualified, schedule a `hermes cron` script to run `node scripts/wiki.mjs heartbeat --all-projects --json` with the pinned `--root <vault>` and `--records-root <dir>` before starting an agent. Require successful JSON with `action: "dispatch"`. Idle, held, malformed or failed results start no session. Reconcile prior invocations before retrying. Check adoption, launch grant, exclusive claim, run limits and spend caps independently.
+
+For Hermes 1.0.3 pass an argument vector and an owner-private query file.
+
+```sh
+hermes -p <profile> chat --in <vault> --query-file <owner-private-query-file> --oneshot
+```
+
+While a Driver runs, arm [Orca](orca.md) `orca orchestration` push wakeups or [Herdr](herdr.md) `hc wait` / `herdr agent wait` with the [Supervisor monitoring floor](../supervisor-dispatch.md). Preserve the phase brief, grant, verified head and atomic private handover across rotations.
+
+## Live qualification
+
+Keep unattended dispatch disabled and use manual `TRAIN.md` resume until all checks pass. Retain private evidence for the exact host, client version, runtime and profile. Missing, unreadable or failed evidence keeps the route disabled.
+
+1. Read back `env-probe` and `verify-hermes` as above. In a fresh session verify the isolated profile, effective permissions, secret and memory boundaries, and a `SOUL.md` override that pauses at governance gates regardless of default-picking rules.
+2. Prove a no-dispatch cron heartbeat starts no agent. With a synthetic test grant, verify `chat --query-file <path> --oneshot` exits with the original session settled.
+3. Exercise each intended host's push wakeup. Read back the exact Driver pane, session identity, linked worktree, head and private `driver-handover.json` after handoff and rotation.
+4. Verify gateway authentication and exact channel and responder bindings for replies and cancellation. Pin the bridge's `--records-root <dir>`. Require the literal `cardId` and one exact two-character code. Read back `selectedOption`, scope and outcome.
+5. Exercise a real stop. Recommendations, wrong cards, wrong senders, timeouts and notification failures must leave it pending with no protected action. Halt or missing outcome keeps the train paused. Recheck the live candidate and grant before acting on proceed.
+
+## Session roles
+
+Keep personas in host-local `~/.hermes/profiles/<profile>/SOUL.md` and profile names in gitignored `_meta/local.md`.
+
+- For interactive pairing, use `hermes -p <profile> chat --in "$TARGET_DIR"`. [AGENTS.md](../../AGENTS.md) and [Operator Voice](../../_meta/voice.md) override persona defaults at governance stops.
+- Scope pane executors to `--in "$CHANGE_WORKTREE"`. Follow the frozen plan, product `tasks.md` and target `AGENTS.md`. Stop on material scope or authority drift.
+- Keep standalone `irigate` audits read-only with file search and deferred `mcp__irigate__git__*` read tools. Hermes delegates outside the supervised process tree and a bare verdict lacks the sealed receipt frame. Keep [ADR 001](../../decisions/001-direct-cli-reviewer-simplification.md) Direct-CLI review on the separately qualified reviewer pinned for the change.
+- The release scanner uses `HERMES_SOURCE=<trusted-checkout> npm run test:security` independently of CLI profiles.
 
 ## Hindsight Profile Bank Isolation
 
-The native Hindsight plugin (`$HERMES_HOME/hindsight/config.json`) binds one static `bank_id` per Hermes profile, not per `--in "$TARGET_DIR"` working directory. Enabling `auto_retain: true` on a shared `hermes-dev` profile would mix repositories in one bank. Keep `hermes-dev` tools-only (`memory_mode: "tools"`, `auto_recall: false`, `auto_retain: false`) pinned to `bank_id: "wiki-shared"`, or disable it with `hermes memory off` in favor of explicit repo-scoped `<hindsight-origin>/mcp/<repo-slug>/` routing.
+Hindsight binds one static `bank_id` per profile across working directories. For shared wiki sessions allow only sanitized observations in `wiki-shared` with `memory_mode: "tools"`, `auto_recall: false` and `auto_retain: false`. Alternatively disable native memory with `hermes memory off` and use explicit repo-scoped `<hindsight-origin>/mcp/<repo-slug>/` routing.
 
-`hermes-dev-exec` Autonomous Drivers disable external memory; `hermes-dev-review` Independent Reviewers forbid all memory plugins and `/mcp` memory mounts. Concrete URLs, `HINDSIGHT_API_KEY`, and `.agents/plugins/local-memory/` belong only in gitignored host-local config or `_meta/local.md`; never ingest `_meta/local.md` into any memory bank. See [[runbooks/adapters/README]].
+Disable external memory for autonomous Drivers. Reviewers forbid memory plugins and memory mounts. Exclude `_meta/local.md`, credentials, private records and transport metadata from memory access and ingestion.
 
 ## Capabilities
 
 | Capability | Support |
 | :--- | :--- |
-| Role | Interactive pairing, pane-hosted executor candidate, or standalone `irigate` reviewer (not Direct-CLI packet review) |
-| Reactive timer | Unverified (manual `TRAIN.md` resume only until a one-shot wakeup is qualified) |
-| Pane control | Hosted inside [Herdr](herdr.md) or standalone |
+| Role | Intake director, project Supervisor candidate, interactive pairing, pane executor or standalone `irigate` reviewer |
+| Reactive timer | None. Cron heartbeat and in-flight host wakeups remain unverified for Hermes |
+| Pane control | [Orca](orca.md) or [Herdr](herdr.md) for Drivers, standalone for interactive use |

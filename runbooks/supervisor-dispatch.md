@@ -1,7 +1,7 @@
 ---
 title: Supervisor Dispatch Runbook
 type: runbook
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Supervisor Dispatch Runbook
@@ -22,6 +22,8 @@ Standing procedure for a Supervisor session driving a background Driver pane thr
 3. **On terminal completion,** confirm the clean baseline, then run `node scripts/wiki.mjs brief-ship` to stamp and `git mv` the brief into `briefs/shipped/YYYY-MM/<change_id>.md`. Global Dataview boards (`TRAIN.md`, `index.md`, `hot.md`, `log.md`) update automatically with zero edits.
 
 ## 2. Driver Launch Hygiene
+
+For Hermes intake, apply the [director authority boundary](adapters/hermes.md#director-authority) and [verify the project Supervisor](adapters/hermes.md#resolve-the-supervisor) before launch.
 
 ### Upgrade the managed wiki runtime
 
