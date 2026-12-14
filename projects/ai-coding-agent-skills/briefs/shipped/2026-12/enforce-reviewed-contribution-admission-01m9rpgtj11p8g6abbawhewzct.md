@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: enforce-reviewed-contribution-admission
 change_id: enforce-reviewed-contribution-admission-01m9rpgtj11p8g6abbawhewzct
 github_issue: 960
-lane: now
-status: approved
+lane: shipped
+status: shipped
 stage: pr-open
 track: security
 priority: 98
 depends_on: isolate-contribution-requirements-analysis-01m9rpgt7hapg8b5j0fp2hzbhm, hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/references/, skills/software-development/openspec-delivery/references/, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: external-contribution-intake
-prs: 961
+prs: "961, 962"
 next_action: Watch PR #961 CI checks at 8a8c8967 and merge when green
 worktree_head: 8a8c8967194d14edb3f364ffc3d089c9292898c3
 updated: 2026-12-14
+shipped_date: 2026-12-14
+shipped_commit: 9b47b206546dd37b062b99fa144ac03c32a2124a
+receipt_sha256: none
+summary: "Bound contribution admission to reviewed outcome tuple, trust anchors, security ack, and verified Hermes transport (#960, PRs #961 and #962)."
 ---
 
 # B2.3 — Bind admission to the reviewed outcome and source
