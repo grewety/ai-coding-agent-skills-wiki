@@ -50,4 +50,4 @@ Exercise valid reports, misleading suggestions inside prose (displayed safely fo
 
 ## Planning and evidence
 
-B2 sequence 2 of 4. Design input: [B2 research](../../../../references/external-contribution-intake.md) and [ADR 006](../../../../decisions/006-trusted-github-issue-intake.md). Proposal and issue binding are pending. Reuse this identity; native OpenSpec `tasks.md` remains the task authority. No dispatch or external writes granted.
+B2 sequence 2 of 4. Design input: [[references/external-contribution-intake]] and [[decisions/006-trusted-github-issue-intake]]. Proposal and issue binding are pending. Reuse this identity; native OpenSpec `tasks.md` remains the task authority. No dispatch or external writes granted.

@@ -50,4 +50,4 @@ Bind evidence, reviewed requirements and policy digests. Test drift in each, PR 
 
 ## Planning and evidence
 
-B2 sequence 3 of 4. Design input: [B2 research](../../../../references/external-contribution-intake.md) and [ADR 006](../../../../decisions/006-trusted-github-issue-intake.md). Hermes profile-binding foundation split to `hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn`. Proposal and issue binding are pending. Reuse this identity; native OpenSpec `tasks.md` remains the task authority. No dispatch or external writes granted.
+B2 sequence 3 of 4. Design input: [[references/external-contribution-intake]] and [[decisions/006-trusted-github-issue-intake]]. Hermes profile-binding foundation split to `hermes-supervisor-profile-binding-01m9rs7mhm3630wn6djqgwn4hn`. Proposal and issue binding are pending. Reuse this identity; native OpenSpec `tasks.md` remains the task authority. No dispatch or external writes granted.
