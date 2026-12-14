@@ -5,18 +5,22 @@ project: ai-coding-agent-skills
 slug: snapshot-external-contribution-evidence
 change_id: snapshot-external-contribution-evidence-01m9rpgsx1zd76zdq5hw08hgwj
 github_issue: 954
-lane: now
-status: finishing
+lane: shipped
+status: shipped
 stage: finishing
 track: security
 priority: 100
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: external-contribution-intake
-prs: [955, 956]
+prs: "955, 956"
 next_action: Watching archive PR #956 CI checks
 worktree_head: 237eb107a342d39399f7df35971a1084c9f15489
 updated: 2026-12-14
+shipped_date: 2026-12-14
+shipped_commit: 2f75c41d93f1fb2addaed47a0950a27c86d4d6b5
+receipt_sha256: none
+summary: "Implemented B2.1 content-addressed external evidence snapshot store, external-manual origin declaration and wiki-check gate, opt-in inbound PR/comment capture with 300-file and 256 KiB holds, wiki-contribution-intake.mjs shared module, and 1.30.0 runtime/CLI/docs/tests (#954, PR #955 8f50e7ce, Archive PR #956 2f75c41d)"
 ---
 
 # B2.1 — Capture external evidence without executing it
