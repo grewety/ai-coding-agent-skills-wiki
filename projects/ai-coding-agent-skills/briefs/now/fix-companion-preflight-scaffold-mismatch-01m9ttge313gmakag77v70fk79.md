@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: fix-companion-preflight-scaffold-mismatch
 change_id: fix-companion-preflight-scaffold-mismatch-01m9ttge313gmakag77v70fk79
 github_issue: 972
+prs: "973"
 lane: now
 status: active
-stage: candidate-review
-worktree_head: cde5fff71f4332414930f97661077e6e1fdb9ed7
-next_action: "Run independent Candidate R1 review on cde5fff7 (#972)"
+stage: pr-open
+worktree_head: 6a79ad5b6aa0a3175b368381ae166d563966bf70
+next_action: "Watch PR #973 CI and Aikido checks (#972)"
 gate: full-delivery
 track: loop-improvement
 priority: 10
