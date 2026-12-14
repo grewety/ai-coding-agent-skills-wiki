@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: wave-drift-d1db5355777aa2edd891
 change_id: wave-drift-d1db5355777aa2edd891-01m9rxjq00j96zjfxhg6shmc64
 github_issue: null
-lane: next
+lane: now
 status: brief
 gate: full-delivery
 track: loop-improvement
