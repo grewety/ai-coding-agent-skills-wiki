@@ -7,9 +7,10 @@ change_id: harden-ci-supply-chain-and-trusted-publishing-01m9vek1g2jhga4gavg1hym
 github_issue: 977
 lane: now
 status: active
-stage: reviewing
+stage: pr-open
+prs: "#979"
 worktree_head: 577cf897a2facd323c694decd2d8630f41f0ef21
-next_action: Supervisor running R2 delta review and opengrep-cli
+next_action: Waiting for PR #979 checks to settle
 gate: full-delivery
 track: security
 priority: 20
