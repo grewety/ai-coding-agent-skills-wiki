@@ -6,13 +6,14 @@ slug: wave-drift-c66edf00fbe660a492c3
 change_id: wave-drift-c66edf00fbe660a492c3-01m9rxjq006hv58mxz3kg3w300
 github_issue: 966
 lane: now
-status: reviewing
-stage: candidate-review
+status: finish-ready
+stage: pr-open
 gate: full-delivery
 track: loop-improvement
 depends_on: none
-worktree_head: 50dc0bf7d2852d6a62386215f738c9aa630f47f6
-next_action: "Run Delta R2 review on 50dc0bf7 (#966)"
+prs: "967"
+worktree_head: 1c3d784f182450a7eed2a364e54151139134c161
+next_action: "Watch PR #967 CI and Aikido checks before squash merge (#966)"
 updated: 2026-12-14
 drift_key: external-contribution-intake/wiki-check-reverify-decision-proof
 scope_specs: external-contribution-intake
