@@ -7,13 +7,14 @@ change_id: harden-review-file-read-bounds-01m9vb0dnrnhh281c9paet5y5h
 github_issue: 951
 lane: now
 status: active
-stage: review
+stage: pr-checks
 gate: full-delivery
 track: security
 priority: 10
 depends_on: none
+prs: 975
 worktree_head: 7046e0f8d1f17dd7eb84b1d3733bd75b0ace4476
-next_action: Running independent claude-opus-5-5 review and local SAST scan
+next_action: Waiting for PR #975 CI and Aikido checks to settle
 updated: 2026-12-14
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, tests/review-git-safety.test.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: worktree-readonly-review
