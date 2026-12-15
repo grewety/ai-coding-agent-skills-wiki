@@ -7,10 +7,10 @@ change_id: onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7
 github_issue: 978
 lane: now
 status: active
-stage: pr-open
+stage: archiving
 prs: "#980"
-worktree_head: 6691b463b1fb3c8373f402f0ae9d16ef549c3b68
-next_action: Waiting for PR #980 checks to settle
+worktree_head: abd1d36dbb56e24a2cd4541823940a29a7e67ce7
+next_action: PR #980 merged at abd1d36d; running batched archive closure PR
 gate: full-delivery
 track: loop-improvement
 priority: 10
