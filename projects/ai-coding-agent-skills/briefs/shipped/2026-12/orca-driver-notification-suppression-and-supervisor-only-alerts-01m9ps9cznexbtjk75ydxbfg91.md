@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: archiving
 prs: "892, 896"
-next_action: PR #892 merged at 898b9c49; queued for batched wave closure archive PR
+next_action: "PR #892 merged at 898b9c49; queued for batched wave closure archive PR"
 worktree_head: 02f8035071077f4e25f8a45d6e02e611a5093ea5
 track: loop-improvement
 priority: 90

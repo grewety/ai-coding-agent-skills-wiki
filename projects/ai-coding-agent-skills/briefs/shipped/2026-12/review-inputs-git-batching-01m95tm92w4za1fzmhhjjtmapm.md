@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "246, 247"
 worktree_head: 876b1b9
-next_action: Monitoring PR #246 (876b1b9, macOS core.precomposeunicode fix + claude-opus-5-5 PASS 0 findings) -> merge & fast-path archive (~24s!)
+next_action: "Monitoring PR #246 (876b1b9, macOS core.precomposeunicode fix + claude-opus-5-5 PASS 0 findings) -> merge & fast-path archive (~24s!)"
 priority: 10
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/review-direct.test.mjs, tests/review-git-safety.test.mjs, tests/review-incremental.test.mjs

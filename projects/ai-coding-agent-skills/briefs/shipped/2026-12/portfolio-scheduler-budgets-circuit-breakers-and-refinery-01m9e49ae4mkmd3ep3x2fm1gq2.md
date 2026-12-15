@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "476, 477"
 worktree_head: d35868a1caa9f90339fe7ef56425d4ca329c8af7
-next_action: Waiting for PR #476 CI + Aikido checks to settle on d35868a1
+next_action: "Waiting for PR #476 CI + Aikido checks to settle on d35868a1"
 priority: 70
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-portfolio.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/package.json, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs

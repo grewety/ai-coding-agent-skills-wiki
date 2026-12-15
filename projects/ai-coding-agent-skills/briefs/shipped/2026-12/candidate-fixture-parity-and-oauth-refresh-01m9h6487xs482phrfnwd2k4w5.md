@@ -15,7 +15,7 @@ scope_paths: scripts/check-candidate.mjs, scripts/run-readonly-review.mjs, tests
 scope_specs: none
 prs: "540, 541"
 worktree_head: 9d296d4b8ebcb2889b529089c7cfe4f5363602c6
-next_action: Waiting for PR #540 hosted CI and Aikido checks to settle (Claude Opus 5.5 R1 approved, rebased on 5bf22ca3)
+next_action: "Waiting for PR #540 hosted CI and Aikido checks to settle (Claude Opus 5.5 R1 approved, rebased on 5bf22ca3)"
 updated: 2026-12-11
 shipped_date: 2026-12-11
 shipped_commit: 49cc9fd2

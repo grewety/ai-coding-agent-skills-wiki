@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged
 worktree_head: f4335cf41ab58898219db4f331d9eea202b75187
-next_action: Merged PR #824 at f4335cf4 (#822 CLOSED); awaiting PR #825 to batch archive PR
+next_action: "Merged PR #824 at f4335cf4 (#822 CLOSED); awaiting PR #825 to batch archive PR"
 track: loop-improvement
 priority: 95
 depends_on: none

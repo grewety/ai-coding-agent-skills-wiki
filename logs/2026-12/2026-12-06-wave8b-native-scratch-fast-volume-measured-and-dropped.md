@@ -3,7 +3,7 @@ title: Wave 8B Measured Drop — Faster Scratch Volume for Native Fixture Runs
 type: log-entry
 date: 2026-12-06
 project: ai-coding-agent-skills
-summary: Hosted windows-latest (run 47699083107, job 146238808419) rejected RUNNER_TEMP (D:\a\_temp) at drive root depth 0 with untrusted owner, and macos-latest shares a single APFS physical store; closed PR #252 and Issue #249 honestly without merging.
+summary: 'Hosted windows-latest (run 47699083107, job 146238808419) rejected RUNNER_TEMP (D:\a\_temp) at drive root depth 0 with untrusted owner, and macos-latest shares a single APFS physical store; closed PR #252 and Issue #249 honestly without merging.'
 ---
 
 # Wave 8B Measured Drop — Faster Scratch Volume for Native Fixture Runs

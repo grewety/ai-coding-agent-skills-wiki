@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: merged
 prs: "934, 937"
-next_action: Merged PR #934 at b53eec0b; awaiting batched archive PR after #932/#933 merge
+next_action: "Merged PR #934 at b53eec0b; awaiting batched archive PR after #932/#933 merge"
 worktree_head: b53eec0b0da67d2b9071870a8bc79372bd9c6e7f
 gate: full-delivery
 track: loop-improvement

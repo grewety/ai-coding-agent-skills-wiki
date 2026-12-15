@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged
 worktree_head: 0d15a546fc9b2166cc7759afbec184b2ea9f10f3
-next_action: Merged PR #402 (0d15a546); awaiting W36-A PR #403 merge for combined OpenSpec archive PR
+next_action: "Merged PR #402 (0d15a546); awaiting W36-A PR #403 merge for combined OpenSpec archive PR"
 track: loop-improvement
 priority: 88
 depends_on: none

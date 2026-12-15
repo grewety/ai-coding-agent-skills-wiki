@@ -13,7 +13,7 @@ track: loop-improvement
 priority: 70
 depends_on: none
 worktree_head: 43921a6a08470671c7b296c658899402988e5f3c
-next_action: Merged via PR #534; awaiting batched Wave 66 archive after #533 merges
+next_action: "Merged via PR #534; awaiting batched Wave 66 archive after #533 merges"
 scope_paths: scripts/script-static-scope.mjs, tests/check-candidate.test.mjs
 scope_specs: none
 updated: 2026-12-10

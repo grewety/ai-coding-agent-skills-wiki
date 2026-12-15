@@ -7,6 +7,9 @@ _meta/local.md
 # Wiki mutation lock
 .wiki.lock
 
+# Node dependencies (standard frontmatter linting)
+node_modules/
+
 # OS & editor noise
 .DS_Store
 Thumbs.db

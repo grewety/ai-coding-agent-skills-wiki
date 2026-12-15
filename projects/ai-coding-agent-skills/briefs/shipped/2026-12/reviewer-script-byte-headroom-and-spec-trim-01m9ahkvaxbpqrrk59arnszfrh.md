@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "337, 338, 339"
 worktree_head: 99f6872b3e69b6f2bb2396a554dd078985ec2fce
-next_action: Watching PR #338 CI and Aikido checks after 1-line documentation.test.mjs heading fix
+next_action: "Watching PR #338 CI and Aikido checks after 1-line documentation.test.mjs heading fix"
 track: loop-improvement
 priority: 90
 depends_on: none

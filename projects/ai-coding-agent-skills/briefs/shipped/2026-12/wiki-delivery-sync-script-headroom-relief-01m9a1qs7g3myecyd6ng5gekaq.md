@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "317, 318, 319"
 worktree_head: 4c8afd4
-next_action: Monitoring PR #318 3-OS CI and Aikido checks
+next_action: "Monitoring PR #318 3-OS CI and Aikido checks"
 track: loop-improvement
 priority: 85
 depends_on: none

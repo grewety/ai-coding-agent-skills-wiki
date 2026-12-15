@@ -29,7 +29,12 @@ jobs:
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
+          package-manager-cache: false
+      - name: Install lint dependencies
+        run: npm ci --ignore-scripts
+      - name: Lint markdown frontmatter
+        run: npm run lint:frontmatter
       - name: Check wiki
         run: node scripts/wiki-check.mjs
       - name: Run wiki tests
-        run: node --test scripts/wiki.test.mjs
+        run: node --test scripts/wiki.test.mjs scripts/session-rotation.test.mjs scripts/frontmatter-lint.test.mjs

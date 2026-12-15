@@ -10,7 +10,7 @@ status: shipped
 stage: merged-pending-archive
 prs: "496, 498"
 worktree_head: 219c0d3ea3e24820bb76b8dbfa72aed656edeeb4
-next_action: PR #496 merged at 219c0d3e; waiting for #494 merge before batched Archive PR
+next_action: "PR #496 merged at 219c0d3e; waiting for #494 merge before batched Archive PR"
 track: loop-improvement
 priority: 85
 depends_on: none

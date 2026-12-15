@@ -9,7 +9,7 @@ prs: "377, 378, 379"
 lane: shipped
 status: shipped
 stage: pr-checks
-next_action: Waiting for PR #378 native CI + Aikido checks to settle before squash-merge
+next_action: "Waiting for PR #378 native CI + Aikido checks to settle before squash-merge"
 worktree_head: fea6b55ae77a78a686cdc9cbd99521df48dd2a90
 track: loop-improvement
 priority: 95

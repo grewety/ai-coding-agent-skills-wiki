@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: finishing
 worktree_head: 0084c5afceed9c24acf065e948dc77535e9a75b7
-next_action: Watching closure PR #109 checks (1-pkt closure review passed at $0.31) toward merge, #107 closure, and live GitHub Pages parity
+next_action: "Watching closure PR #109 checks (1-pkt closure review passed at $0.31) toward merge, #107 closure, and live GitHub Pages parity"
 updated: 2026-11-30
 shipped_date: 2026-11-30
 shipped_commit: eda0a643184713d4897631d752f535620e9e40b1

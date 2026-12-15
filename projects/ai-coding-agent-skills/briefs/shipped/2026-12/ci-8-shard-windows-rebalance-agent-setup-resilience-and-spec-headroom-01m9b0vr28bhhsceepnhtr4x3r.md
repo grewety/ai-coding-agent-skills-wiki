@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged-pending-archive
 worktree_head: cb3d310b61f683e864d1b3777d03f004a8b035bc
-next_action: PR #363 squash-merged (cb3d310); awaiting PR #362 merge for combined Wave 28 OpenSpec archive
+next_action: "PR #363 squash-merged (cb3d310); awaiting PR #362 merge for combined Wave 28 OpenSpec archive"
 track: loop-improvement
 priority: 95
 depends_on: none

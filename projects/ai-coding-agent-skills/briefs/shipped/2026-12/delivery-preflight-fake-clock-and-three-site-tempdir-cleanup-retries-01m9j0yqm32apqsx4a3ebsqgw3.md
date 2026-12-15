@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-ci
 worktree_head: e837c0a7e21ed25def931d10db5ef60ff35386d4
-next_action: Watching PR #600 CI (--settle-all) for squash merge
+next_action: "Watching PR #600 CI (--settle-all) for squash merge"
 track: loop-improvement
 priority: 85
 depends_on: none

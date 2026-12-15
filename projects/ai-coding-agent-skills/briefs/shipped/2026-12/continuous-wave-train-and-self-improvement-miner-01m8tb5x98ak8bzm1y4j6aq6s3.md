@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "168, 169"
 worktree_head: d1e17b9
-next_action: Wait for PR #168 checks (verify + Aikido check code + Deep Review) to settle
+next_action: "Wait for PR #168 checks (verify + Aikido check code + Deep Review) to settle"
 track: loop-improvement
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/release-train-supervisor, docs/delivery-operations.md, docs/getting-started.md, openspec/specs/delivery-wiki, openspec/specs/release-train-supervision, tests/delivery-operations.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/delivery-operations/AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki, release-train-supervision

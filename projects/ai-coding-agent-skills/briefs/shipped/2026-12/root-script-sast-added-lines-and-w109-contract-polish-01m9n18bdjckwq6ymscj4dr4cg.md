@@ -10,7 +10,7 @@ status: shipped
 stage: pr
 prs: "820, 821"
 worktree_head: d932036dc82fc7a034dd7277f8dcd039153b64df
-next_action: Rebased PR #820 onto b15d7cb2 (d932036d); running post-rebase gates, Opus 5.5 review, and CI watch
+next_action: "Rebased PR #820 onto b15d7cb2 (d932036d); running post-rebase gates, Opus 5.5 review, and CI watch"
 track: loop-improvement
 priority: 95
 depends_on: none

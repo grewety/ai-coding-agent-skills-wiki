@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: merged
 prs: "785, 787"
-next_action: Merged PR #785 at 75ed2aaa; waiting for W103-A (#782) before batched OpenSpec archive
+next_action: "Merged PR #785 at 75ed2aaa; waiting for W103-A (#782) before batched OpenSpec archive"
 worktree_head: 75ed2aaa146722235a0acb9b5be4ee64b1406179
 track: loop-improvement
 priority: 85

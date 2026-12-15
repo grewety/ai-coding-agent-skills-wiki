@@ -1,5 +1,5 @@
 ---
-title: Change Brief — Wave 10 Friction Fixes: Mechanical Companion List and Direct-CLI 64 KiB Export Limit
+title: "Change Brief — Wave 10 Friction Fixes: Mechanical Companion List and Direct-CLI 64 KiB Export Limit"
 type: brief
 project: ai-coding-agent-skills
 slug: wave10-companion-and-export-limit-fixes
@@ -10,7 +10,7 @@ status: shipped
 stage: archiving
 prs: "187, 188"
 worktree_head: edd4271d2a8d5e8c77cc18272193e7cdc88acd5c
-next_action: Watching archive PR #188 checks before squash merge and closeout
+next_action: "Watching archive PR #188 checks before squash merge and closeout"
 scope_paths: AGENTS.md, README.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-operator-runbook.md, docs/openspec-workflow.md, docs/worker-runtime.md, skills/autonomous-ai-agents/autonomous-implementation-review, openspec/specs/contained-independent-review, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/review-direct.test.mjs
 scope_specs: contained-independent-review
 depends_on: none

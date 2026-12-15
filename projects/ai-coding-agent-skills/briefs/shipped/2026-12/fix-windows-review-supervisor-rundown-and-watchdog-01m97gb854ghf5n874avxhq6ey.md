@@ -9,7 +9,7 @@ prs: "272, 273"
 lane: shipped
 status: shipped
 stage: pr-open
-next_action: Monitoring PR #272 CI/Aikido checks at f82a07f3
+next_action: "Monitoring PR #272 CI/Aikido checks at f82a07f3"
 worktree_head: f82a07f3f2f3dc962203387db6609007578fc53e
 priority: 10
 depends_on: none

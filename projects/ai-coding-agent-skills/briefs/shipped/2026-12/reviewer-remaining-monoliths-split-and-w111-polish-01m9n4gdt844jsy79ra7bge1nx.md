@@ -9,7 +9,7 @@ prs: "830, 831"
 lane: shipped
 status: shipped
 stage: merged
-next_action: PR #830 merged at 193d9461; creating batched Wave 112 archive PR
+next_action: "PR #830 merged at 193d9461; creating batched Wave 112 archive PR"
 worktree_head: 193d946140376d095501dfe5d9c49990b2922d90
 track: loop-improvement
 priority: 94

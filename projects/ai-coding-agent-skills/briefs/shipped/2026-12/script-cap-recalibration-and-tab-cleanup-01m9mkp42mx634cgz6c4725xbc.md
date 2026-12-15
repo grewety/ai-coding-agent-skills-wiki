@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "796, 797"
 worktree_head: 58ae0db515dd14a8d498acab0e2dce1d81a4924e
-next_action: Watching PR #796 checks on 58ae0db5 after Claude Opus 5.5 R3 approve (0 findings)
+next_action: "Watching PR #796 checks on 58ae0db5 after Claude Opus 5.5 R3 approve (0 findings)"
 track: loop-improvement
 priority: 94
 depends_on: none

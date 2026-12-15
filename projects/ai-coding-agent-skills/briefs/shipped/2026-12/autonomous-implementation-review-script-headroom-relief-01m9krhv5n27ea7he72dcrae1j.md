@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: merged
 prs: "746, 747"
-next_action: PR #746 merged at 98408ee5; preparing batched Wave 97 archive PR
+next_action: "PR #746 merged at 98408ee5; preparing batched Wave 97 archive PR"
 worktree_head: 98408ee58bafd07403ce50b2d0ee9de2485e5d74
 track: loop-improvement
 priority: 95

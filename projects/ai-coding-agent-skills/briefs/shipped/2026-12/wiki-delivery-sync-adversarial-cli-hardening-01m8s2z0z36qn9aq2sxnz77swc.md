@@ -10,7 +10,7 @@ status: shipped
 stage: finishing
 prs: "145, 146"
 worktree_head: e4de1dd
-next_action: Waiting for archive closure PR #146 checks to settle and merge
+next_action: "Waiting for archive closure PR #146 checks to settle and merge"
 updated: 2026-12-01
 shipped_date: 2026-12-01
 shipped_commit: 48722e0

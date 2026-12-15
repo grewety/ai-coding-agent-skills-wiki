@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-review
 worktree_head: 1b2da665fb20338c6fb2711c855ed7a7a5f9d913
-next_action: PR #301 open after Claude Opus 5.5 R2 approve (1b2da665); monitoring 3-OS CI and Aikido checks
+next_action: "PR #301 open after Claude Opus 5.5 R2 approve (1b2da665); monitoring 3-OS CI and Aikido checks"
 track: loop-improvement
 priority: 60
 depends_on: none

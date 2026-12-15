@@ -11,7 +11,7 @@ stage: archive-queued
 prs: "668, 671"
 summary: Tighten PR-Watch Transient Classifier and Reclaim evidence-cli.mjs Headroom
 worktree_head: 933aa3e5ab92943b0ee00a92702772a3284ffd11
-next_action: Merged PR #668 at 933aa3e5 and retired worktree; queued for batched Wave 86 archive PR
+next_action: "Merged PR #668 at 933aa3e5 and retired worktree; queued for batched Wave 86 archive PR"
 track: loop-improvement
 priority: 100
 depends_on: none

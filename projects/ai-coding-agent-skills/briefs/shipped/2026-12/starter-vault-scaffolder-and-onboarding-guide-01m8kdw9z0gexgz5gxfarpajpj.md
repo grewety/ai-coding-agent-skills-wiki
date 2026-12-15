@@ -10,7 +10,7 @@ status: shipped
 stage: finishing
 prs: "134, 135"
 worktree_head: a6cdc8116ff6037fe861a1a52b4bd056bf627d39
-next_action: PR #134 remediation a6cdc81 gates, delta review, push, thread resolution & merge in w1:p29
+next_action: "PR #134 remediation a6cdc81 gates, delta review, push, thread resolution & merge in w1:p29"
 depends_on: delivery-ops-dataview-and-handover-templates-01m8hyfrzda2za2xyegrezsfb3
 scope_paths: skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, scripts/build-distribution.mjs, scripts/AGENTS.md, docs/getting-started.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/delivery-wiki, tests/delivery-operations.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: delivery-wiki

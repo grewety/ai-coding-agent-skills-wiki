@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 prs: "160, 161"
-next_action: Waiting for PR #160 checks (verify + Aikido check code + Aikido Deep Review) to settle
+next_action: "Waiting for PR #160 checks (verify + Aikido check code + Aikido Deep Review) to settle"
 worktree_head: c6b528cc51650bb36863dea99b56a6fa6d3bcd23
 depends_on: autopilot-direct-custody-and-pr-shift-left-01m8nema6ank17t6e64azwtd3c
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review, docs/configurable-backends.md, docs/worker-runtime.md, openspec/specs/exclusive-worker-runtime, tests/agent-setup.test.mjs, tests/agy-implementer.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

@@ -10,7 +10,7 @@ status: shipped
 stage: finishing
 scope_paths: docs/configurable-backends.md, docs/claude-reviewer.md, openspec/specs/macos-qualification
 worktree_head: 0c1f4e42cef925cbb3077932cf10d3140a95a9ad
-next_action: PRs #120 & #121 merged onto main (7e822cce) and Issue #116 CLOSED; completing final Pages parity readback before worktree retirement and brief-ship
+next_action: "PRs #120 & #121 merged onto main (7e822cce) and Issue #116 CLOSED; completing final Pages parity readback before worktree retirement and brief-ship"
 updated: 2026-11-30
 shipped_date: 2026-11-30
 shipped_commit: 7e822cce8d9f49c948323d9e0bfab13870d5125e

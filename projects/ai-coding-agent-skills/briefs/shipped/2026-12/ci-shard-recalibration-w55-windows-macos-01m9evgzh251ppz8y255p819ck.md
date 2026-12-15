@@ -10,7 +10,7 @@ status: shipped
 stage: merged-pending-archive
 prs: "486, 488"
 worktree_head: 192ab4b7db70878d52ecb84418adaf11a8f5b31b
-next_action: PR #486 squash-merged; waiting for #485 merge to run batched Wave 56 archive PR
+next_action: "PR #486 squash-merged; waiting for #485 merge to run batched Wave 56 archive PR"
 track: loop-improvement
 priority: 85
 depends_on: none

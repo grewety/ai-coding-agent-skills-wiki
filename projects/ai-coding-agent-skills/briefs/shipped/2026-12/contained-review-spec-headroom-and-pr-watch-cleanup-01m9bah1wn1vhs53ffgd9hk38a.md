@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: awaiting-archive
 worktree_head: 9a69d48d6cfee847cebfa3e0b7534dfd7e0520c9
-next_action: PR #372 merged (9a69d48d); awaiting PR #373 merge for combined Wave 30 archive
+next_action: "PR #372 merged (9a69d48d); awaiting PR #373 merge for combined Wave 30 archive"
 track: loop-improvement
 priority: 90
 depends_on: none

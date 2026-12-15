@@ -11,7 +11,7 @@ stage: archived
 prs: "670, 671"
 summary: Add Host-Auth AgY Fallback and Malformed Base Parity Guard in run-readonly-review
 worktree_head: 726c5e3e60f4bb34a9b376c304635de4cc3e49a5
-next_action: Monitoring PR #670 CI checks (--settle-all) before squash merge
+next_action: "Monitoring PR #670 CI checks (--settle-all) before squash merge"
 track: loop-improvement
 priority: 95
 depends_on: none

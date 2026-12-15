@@ -10,7 +10,7 @@ status: shipped
 stage: merged
 prs: "512, 514"
 worktree_head: e17c37d27e13ddc4c70bba01eaedf8922cfd4e88
-next_action: PR #512 merged at e17c37d2; waiting for Wave 61 batched OpenSpec archive PR
+next_action: "PR #512 merged at e17c37d2; waiting for Wave 61 batched OpenSpec archive PR"
 track: feature
 priority: 98
 depends_on: none

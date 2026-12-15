@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "244, 245"
 worktree_head: 20e237b
-next_action: Monitoring PR #244 (3-OS CI + Aikido) after local claude-opus-5-5 PASS (0 findings) -> merge first before Wave 7B archive
+next_action: "Monitoring PR #244 (3-OS CI + Aikido) after local claude-opus-5-5 PASS (0 findings) -> merge first before Wave 7B archive"
 priority: 10
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, tests/ci-supply-chain.test.mjs

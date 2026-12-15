@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged
 worktree_head: d683757
-next_action: Merged at d683757; ready for combined Wave 22 archive PR after PR #327 merges
+next_action: "Merged at d683757; ready for combined Wave 22 archive PR after PR #327 merges"
 track: loop-improvement
 priority: 95
 depends_on: none

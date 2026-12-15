@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: finishing
 prs: "102, 103"
-next_action: Closure PR #103 (0ba73cc7, Closes #98) open and awaiting CI + Aikido Deep Review, then merge, Pages parity, and install:local --update
+next_action: "Closure PR #103 (0ba73cc7, Closes #98) open and awaiting CI + Aikido Deep Review, then merge, Pages parity, and install:local --update"
 worktree_head: c44d601b02d585900c913f8fac95af80d85a2eae
 updated: 2026-11-29
 shipped_date: 2026-11-29

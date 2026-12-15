@@ -10,7 +10,7 @@ status: shipped
 stage: merged-awaiting-archive
 prs: "501, 503"
 worktree_head: f1791b5bf3689744291e8f9ce5eb67de43524da0
-next_action: Batched OpenSpec archive after PR #502 merges
+next_action: "Batched OpenSpec archive after PR #502 merges"
 track: loop-improvement
 priority: 85
 depends_on: none

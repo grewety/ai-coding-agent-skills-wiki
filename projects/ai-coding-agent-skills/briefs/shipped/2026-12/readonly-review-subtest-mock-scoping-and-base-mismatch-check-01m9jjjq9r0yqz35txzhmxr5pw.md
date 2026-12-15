@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: awaiting-archive
 worktree_head: 6f31c24b0975f55db4bcc33cc5a71f4ec72487bd
-next_action: Batched Wave 84 archive PR after #655 and #656 merge
+next_action: "Batched Wave 84 archive PR after #655 and #656 merge"
 track: loop-improvement
 priority: 85
 depends_on: none

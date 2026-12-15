@@ -13,7 +13,7 @@ track: loop-improvement
 priority: 95
 depends_on: none
 worktree_head: 610e3168d86c78e5c1b0342a331ffc2f5e368659
-next_action: PR #529 merged at 610e3168 (13m53s macOS, 0 starvation); awaiting #528 merge for batched Wave 65 archive
+next_action: "PR #529 merged at 610e3168 (13m53s macOS, 0 starvation); awaiting #528 merge for batched Wave 65 archive"
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
 updated: 2026-12-10

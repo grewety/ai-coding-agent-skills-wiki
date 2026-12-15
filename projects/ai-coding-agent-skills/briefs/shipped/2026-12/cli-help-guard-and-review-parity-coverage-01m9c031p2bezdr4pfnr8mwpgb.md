@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged
 worktree_head: null
-next_action: Merged as c48c87f (PR #392); waiting for W34-A merge for combined OpenSpec archive
+next_action: "Merged as c48c87f (PR #392); waiting for W34-A merge for combined OpenSpec archive"
 track: loop-improvement
 priority: 88
 depends_on: none

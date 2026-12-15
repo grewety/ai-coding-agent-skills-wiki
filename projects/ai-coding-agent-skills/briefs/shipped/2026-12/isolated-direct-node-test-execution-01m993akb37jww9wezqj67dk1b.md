@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-open
 worktree_head: 925f38a8
-next_action: Monitoring PR #296 CI + Aikido settlement (Claude Opus R1 approved)
+next_action: "Monitoring PR #296 CI + Aikido settlement (Claude Opus R1 approved)"
 track: loop-improvement
 priority: 65
 depends_on: none

@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged
 worktree_head: ce2a1bd85d98ee531fe78d60d7dba7c0ee51f96a
-next_action: Merged PR #765 at ce2a1bd8; waiting for W100-A/W100-B for batched archive PR
+next_action: "Merged PR #765 at ce2a1bd8; waiting for W100-A/W100-B for batched archive PR"
 track: loop-improvement
 priority: 75
 depends_on: none

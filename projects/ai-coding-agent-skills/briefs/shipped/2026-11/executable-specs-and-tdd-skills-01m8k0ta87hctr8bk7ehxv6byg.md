@@ -11,7 +11,7 @@ stage: finishing
 scope_paths: skills/software-development/openspec-spec-as-source, skills/software-development/test-driven-development, scripts, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/delivery-operations.md, openspec/specs/executable-specs-and-tdd, tests/executable-specs-and-tdd.test.mjs, tests/skills.test.mjs, tests/native-installation.test.mjs, tests/local-profile-installation.test.mjs, tests/well-known-skills.test.mjs, tests/fixture-durations.json, tests/publishing.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md
 scope_specs: executable-specs-and-tdd
 worktree_head: 0d7d7c9c26f310fa445e0c3bcfea761a7894c300
-next_action: Implementation PR #124 merged onto main; sealing Fixes #119 Archive Closure PR and verifying 9-package Pages parity
+next_action: "Implementation PR #124 merged onto main; sealing Fixes #119 Archive Closure PR and verifying 9-package Pages parity"
 updated: 2026-11-30
 shipped_date: 2026-11-30
 shipped_commit: 27035a688cd92f81a5965ae2c42b9f712f4a5d97

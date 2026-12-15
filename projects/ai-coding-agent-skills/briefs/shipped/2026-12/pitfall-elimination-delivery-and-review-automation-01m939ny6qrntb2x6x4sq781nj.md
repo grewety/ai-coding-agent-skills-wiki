@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: archiving
 worktree_head: cf1c9ab
-next_action: Implementation PR #224 squash-merged at cf1c9ab (3-OS CI + Aikido 100% green); Archive PR #226 (Closes #222) open for 3-OS CI before squash-merge and brief-ship
+next_action: "Implementation PR #224 squash-merged at cf1c9ab (3-OS CI + Aikido 100% green); Archive PR #226 (Closes #222) open for 3-OS CI before squash-merge and brief-ship"
 priority: 10
 depends_on: legacy-test-suite-windows-macos-portability-01m90qxq5yq8qrjmskk1g3w1m9
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, scripts/check-skill-security.py, docs/claude-reviewer.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, tests/review-direct.test.mjs, tests/gate-capture.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

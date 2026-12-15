@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "#150, #151"
 worktree_head: 0eecf38
-next_action: Wait for PR #150 checks + Aikido Deep Review to settle, then squash-merge and archive
+next_action: "Wait for PR #150 checks + Aikido Deep Review to settle, then squash-merge and archive"
 scope_paths: .github/workflows/publish-skills.yml, tests/ci-supply-chain.test.mjs
 updated: 2026-12-01
 shipped_date: 2026-12-01

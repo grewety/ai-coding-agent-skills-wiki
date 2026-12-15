@@ -14,7 +14,7 @@ priority: 90
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, AGENTS.md, CHANGELOG.md, README.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/review-direct-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: contained-independent-review
-next_action: PR #919 merged at b782797f; queued for batched Wave 130 Archive PR
+next_action: "PR #919 merged at b782797f; queued for batched Wave 130 Archive PR"
 worktree_head: b782797f5c357cb52ef23b93549dc2f7dcdab26e
 updated: 2026-12-13
 shipped_date: 2026-12-13

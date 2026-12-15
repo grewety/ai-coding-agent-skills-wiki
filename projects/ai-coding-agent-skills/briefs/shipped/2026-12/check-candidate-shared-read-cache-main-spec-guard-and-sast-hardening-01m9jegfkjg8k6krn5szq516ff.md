@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: 778130fec9828c50ebc8a9ffdd4fa376ed51cc6c
-next_action: Waiting for PR #642 CI and Aikido checks to settle before squash merge
+next_action: "Waiting for PR #642 CI and Aikido checks to settle before squash merge"
 track: loop-improvement
 priority: 95
 depends_on: none

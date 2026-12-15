@@ -1,9 +1,9 @@
 ---
-title: PR #231/#236 Closeout and Session Recap
+title: "PR #231/#236 Closeout and Session Recap"
 type: log-entry
 date: 2026-12-06
 project: ai-coding-agent-skills
-summary: Landed PR #231 and closure PR #236 (closes #227), cleaned primary checkouts, audited pitfalls (7/15 pure external), and captured 3 speed/reliability improvement briefs ahead of Wave 6 CI test acceleration.
+summary: "Landed PR #231 and closure PR #236 (closes #227), cleaned primary checkouts, audited pitfalls (7/15 pure external), and captured 3 speed/reliability improvement briefs ahead of Wave 6 CI test acceleration."
 ---
 
 # PR #231/#236 Closeout and Session Recap

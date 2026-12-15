@@ -14,7 +14,7 @@ depends_on: enforce-reviewed-contribution-admission-01m9rpgtj11p8g6abbawhewzct
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/references/, skills/software-development/openspec-delivery/references/, skills/delivery-operations/AGENTS.md, docs/worker-runtime.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations-supervisor.test.mjs, tests/wiki-issue-intake.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: isolated-contribution-evaluation
 prs: "964, 965"
-next_action: Ship B2.4 brief after PR #964 and PR #965 merged
+next_action: "Ship B2.4 brief after PR #964 and PR #965 merged"
 worktree_head: dc3ffc7e1a7fc82d25a33dea911fa50cbd8a2961
 updated: 2026-12-14
 shipped_date: 2026-12-14

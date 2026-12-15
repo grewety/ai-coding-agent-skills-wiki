@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: archived
 worktree_head: aafa9015
-next_action: Shipped via PR #710 (34b56073) and Archive PR #713 (aafa9015)
+next_action: "Shipped via PR #710 (34b56073) and Archive PR #713 (aafa9015)"
 track: loop-improvement
 priority: 85
 depends_on: none

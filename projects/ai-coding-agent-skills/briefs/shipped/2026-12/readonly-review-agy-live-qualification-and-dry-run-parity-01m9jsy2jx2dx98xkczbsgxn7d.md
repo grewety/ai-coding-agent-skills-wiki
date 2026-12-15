@@ -10,7 +10,7 @@ status: shipped
 stage: merged
 prs: "677, 678"
 worktree_head: c18347bf01a2e193e6a53ffd668765ffcc74e334
-next_action: PR #677 merged at c18347bf; creating Wave 87 batched archive PR
+next_action: "PR #677 merged at c18347bf; creating Wave 87 batched archive PR"
 track: loop-improvement
 priority: 100
 depends_on: none

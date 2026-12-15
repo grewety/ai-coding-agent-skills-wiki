@@ -9,7 +9,7 @@ prs: "#942, #943"
 lane: shipped
 status: shipped
 stage: archiving
-next_action: Monitoring archive PR #943 checks before squash merge
+next_action: "Monitoring archive PR #943 checks before squash merge"
 worktree_head: 651a62424515a88cdd574ba41f6cb5f6f4ac81b3
 priority: 82
 depends_on: external-store-env-probe-parity-01m9r623c4ns708h4q282fwhqq

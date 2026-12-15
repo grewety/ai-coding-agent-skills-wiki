@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr
 prs: "786, 787"
-next_action: Watching PR #786 CI checks and Aikido settlement before squash merge
+next_action: "Watching PR #786 CI checks and Aikido settlement before squash merge"
 worktree_head: 992f83f50d7b1ba0cac733efcdbd22780b3c47dc
 track: loop-improvement
 priority: 95

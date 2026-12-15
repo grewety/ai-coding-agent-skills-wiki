@@ -15,7 +15,7 @@ depends_on: none
 scope_paths: scripts/run-readonly-review.mjs, tests/run-readonly-review.test.mjs
 scope_specs: worktree-readonly-review
 worktree_head: 6653bebb4f53a93a6044c9cb150091f85fcd663d
-next_action: PR #417 merged at 6653beb; waiting on PR #418 merge for combined Wave 39 OpenSpec archive PR
+next_action: "PR #417 merged at 6653beb; waiting on PR #418 merge for combined Wave 39 OpenSpec archive PR"
 updated: 2026-12-09
 shipped_date: 2026-12-09
 shipped_commit: a2eeea9b9d4e7f3f75b351aac47a1f01c54b0dab

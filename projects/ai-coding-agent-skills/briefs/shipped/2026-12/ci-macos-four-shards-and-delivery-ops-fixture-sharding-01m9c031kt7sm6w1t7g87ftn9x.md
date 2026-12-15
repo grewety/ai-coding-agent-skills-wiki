@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: b07cf46eb09adbb674460ed9086ab1765524c1d5
-next_action: Waiting for PR #393 13-job native CI checks and Aikido settlement
+next_action: "Waiting for PR #393 13-job native CI checks and Aikido settlement"
 track: loop-improvement
 priority: 98
 depends_on: none

@@ -1,5 +1,5 @@
 ---
-title: Change Brief — Aikido High Triage: Insecure CI/CD Pipeline (#354)
+title: "Change Brief — Aikido High Triage: Insecure CI/CD Pipeline (#354)"
 type: brief
 project: ai-coding-agent-skills
 slug: aikido-insecure-cicd-pipeline-triage

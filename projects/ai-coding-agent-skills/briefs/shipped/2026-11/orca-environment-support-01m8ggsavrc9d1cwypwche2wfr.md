@@ -12,7 +12,7 @@ stage: finishing
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, skills/autonomous-ai-agents/autonomous-implementation-review, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, openspec/specs/contained-independent-review, tests/orca-environment-support.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision, contained-independent-review
 worktree_head: f610cf5beb9d0cae77523ca29bd3ea8d653d6c71
-next_action: Archive Closure PR #123 (Fixes #118) open and awaiting check settlement + merge onto main
+next_action: "Archive Closure PR #123 (Fixes #118) open and awaiting check settlement + merge onto main"
 updated: 2026-11-30
 shipped_date: 2026-11-30
 shipped_commit: 76e6e2f080b1c3e0e414a9dd66d9d927267d1a3c

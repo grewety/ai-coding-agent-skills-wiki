@@ -9,7 +9,7 @@ prs: "262, 263"
 lane: shipped
 status: shipped
 stage: pr-open
-next_action: Monitoring PR #262 CI/Aikido checks at 0d10ea29
+next_action: "Monitoring PR #262 CI/Aikido checks at 0d10ea29"
 worktree_head: 0d10ea29b3cffcc70ca2e875ad1f92d1db6a5a77
 priority: 8
 depends_on: windows-herdr-test-agent-execution-01m8yc5n3frvvdy7ydxs1szwx0

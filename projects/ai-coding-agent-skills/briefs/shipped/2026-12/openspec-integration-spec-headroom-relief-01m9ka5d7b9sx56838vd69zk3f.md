@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-open
 prs: "726, 727"
-next_action: Waiting for rebased PR #726 docs-only CI to settle on 9a7da365
+next_action: "Waiting for rebased PR #726 docs-only CI to settle on 9a7da365"
 worktree_head: 9a7da3659274fe959064ada4a0016d1c0db012fa
 track: loop-improvement
 priority: 75

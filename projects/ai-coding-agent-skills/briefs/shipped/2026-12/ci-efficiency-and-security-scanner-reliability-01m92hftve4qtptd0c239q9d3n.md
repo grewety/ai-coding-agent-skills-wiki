@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: archiving
 worktree_head: 87d514d
-next_action: Merge archive PR #205 after 3-OS CI passes, retire worktree/worker, and brief-ship
+next_action: "Merge archive PR #205 after 3-OS CI passes, retire worktree/worker, and brief-ship"
 priority: 10
 depends_on: none
 scope_paths: .github/workflows/ci.yml, .github/AGENTS.md, scripts/check-skill-security.py, openspec/specs/ci-supply-chain, tests/ci-supply-chain.test.mjs, tests/security_scan_test.py

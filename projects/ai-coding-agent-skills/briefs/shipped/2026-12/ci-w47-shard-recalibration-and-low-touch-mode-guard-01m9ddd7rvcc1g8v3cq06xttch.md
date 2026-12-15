@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "461, 462"
 worktree_head: fbe3990d5298c226a7156f31120f9f489d9dac80
-next_action: Watching PR #461 checks (Verify skills 13-runner matrix + Aikido) before squash merge and archive
+next_action: "Watching PR #461 checks (Verify skills 13-runner matrix + Aikido) before squash merge and archive"
 track: loop-improvement
 priority: 98
 depends_on: none

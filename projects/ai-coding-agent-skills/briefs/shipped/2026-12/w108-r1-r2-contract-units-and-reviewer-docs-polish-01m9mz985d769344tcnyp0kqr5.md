@@ -10,7 +10,7 @@ status: shipped
 stage: pr
 prs: "814, 816"
 worktree_head: c6222e08891b8819054ef36d408dbda9ebec1d6a
-next_action: Waiting for PR #814 CI and Aikido rescan on c6222e08
+next_action: "Waiting for PR #814 CI and Aikido rescan on c6222e08"
 track: loop-improvement
 priority: 94
 depends_on: none

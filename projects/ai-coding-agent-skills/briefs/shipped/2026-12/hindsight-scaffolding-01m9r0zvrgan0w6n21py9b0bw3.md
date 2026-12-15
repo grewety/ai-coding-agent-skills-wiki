@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: merged
 prs: "936, 937"
-next_action: Merged PR #936 at fa946c43; archiving Wave 133 changes
+next_action: "Merged PR #936 at fa946c43; archiving Wave 133 changes"
 worktree_head: fa946c431a433e5d6c57447c5b25bc6a390c9b59
 priority: 85
 depends_on: none

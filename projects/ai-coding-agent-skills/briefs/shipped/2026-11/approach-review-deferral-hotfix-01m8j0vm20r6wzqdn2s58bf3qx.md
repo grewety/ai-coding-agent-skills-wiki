@@ -10,7 +10,7 @@ status: shipped
 stage: finishing-closure
 prs: "100, 101"
 worktree_head: 48ac90650b7dd702dbfd38f3902be8bab576aa70
-next_action: Resolving Aikido #4730251507, merging PR #101 closing #99, verifying Pages, running install:local --update
+next_action: "Resolving Aikido #4730251507, merging PR #101 closing #99, verifying Pages, running install:local --update"
 updated: 2026-11-29
 shipped_date: 2026-11-29
 shipped_commit: e876cf2a133b972595f1dccaea38713ce9ec5f57

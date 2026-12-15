@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged-pending-archive
 worktree_head: 88fc56c590faafcddeb5c5f0a6908d03104ee527
-next_action: PR #627 merged at 88fc56c5; queued for batched Wave 80 archive PR
+next_action: "PR #627 merged at 88fc56c5; queued for batched Wave 80 archive PR"
 track: loop-improvement
 priority: 80
 depends_on: none

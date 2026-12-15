@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged
 worktree_head: 58f0dbd4dd3821e2f5e5f2fc5afbfe79d2c2b067
-next_action: PR #641 squash-merged at 58f0dbd4; awaiting Wave 82 batched archive PR
+next_action: "PR #641 squash-merged at 58f0dbd4; awaiting Wave 82 batched archive PR"
 track: loop-improvement
 priority: 100
 depends_on: none

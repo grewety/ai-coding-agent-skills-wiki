@@ -10,7 +10,7 @@ status: shipped
 stage: merged
 prs: "387, 388, 389"
 worktree_head: d21a8c4f1b884dd0b620d68c8f10fb0cd5cee658
-next_action: Merged to main (d21a8c4); awaiting PR #388 merge for combined OpenSpec archive
+next_action: "Merged to main (d21a8c4); awaiting PR #388 merge for combined OpenSpec archive"
 track: loop-improvement
 priority: 88
 depends_on: none

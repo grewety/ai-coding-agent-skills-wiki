@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: fc6d7dc411d204c26cdca9ac5703c1392ec9a3c1
-next_action: Watch PR #656 checks to settle and merge
+next_action: "Watch PR #656 checks to settle and merge"
 track: loop-improvement
 priority: 95
 depends_on: none

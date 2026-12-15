@@ -15,7 +15,7 @@ depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: native-test-scheduling
 worktree_head: 70d93a08c5e3a4d1f6775fb8e191412eaa76f676
-next_action: Watching PR #418 CI checks (--settle-all) before squash merge and combined archive PR
+next_action: "Watching PR #418 CI checks (--settle-all) before squash merge and combined archive PR"
 updated: 2026-12-09
 shipped_date: 2026-12-09
 shipped_commit: a2eeea9b9d4e7f3f75b351aac47a1f01c54b0dab

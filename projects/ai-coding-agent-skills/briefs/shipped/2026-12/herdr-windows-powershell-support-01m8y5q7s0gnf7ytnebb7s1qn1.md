@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: archiving
 worktree_head: b896f93
-next_action: Merge archive PR #215 after 3-OS CI passes, clean up archive-210 worktree, brief-ship #210, and run Wave 2 wave-recap
+next_action: "Merge archive PR #215 after 3-OS CI passes, clean up archive-210 worktree, brief-ship #210, and run Wave 2 wave-recap"
 priority: 8
 depends_on: windows-orca-adapter-and-live-verification-01m8y72ya7g5ej3t28ar4dshby, delivery-speed-ci-and-review-reliability-01m92f85zz6rpfzeq1rfh8yb6g
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/terminal-adapters.md, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr-pane-state.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr_lifecycle_watch.mjs, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/terminal-adapters.test.mjs, tests/herdr-pane-state.test.mjs, tests/herdr-lifecycle-watch.test.mjs, tests/herdr-selection.test.mjs, tests/delivery-operations.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

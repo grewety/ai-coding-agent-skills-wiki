@@ -10,7 +10,7 @@ status: shipped
 stage: pr-ci
 prs: "482, 483"
 worktree_head: 7c874228c618f403371c1e3ca182921bce66bf01
-next_action: Monitoring PR #482 (7c874228) CI matrix + Claude Opus 5.5 delta review
+next_action: "Monitoring PR #482 (7c874228) CI matrix + Claude Opus 5.5 delta review"
 priority: 60
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/hermes-orchestrator.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/templates/decision-card.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs

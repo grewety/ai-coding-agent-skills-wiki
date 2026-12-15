@@ -9,7 +9,7 @@ prs: "865, 866"
 lane: shipped
 status: shipped
 stage: finishing
-next_action: PR #865 open; waiting for Verify skills & Aikido checks to settle
+next_action: "PR #865 open; waiting for Verify skills & Aikido checks to settle"
 worktree_head: 7aa2784e57b58fc8d82b6e2fcfbc9a44988666ad
 track: loop-improvement
 priority: 96

@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "791, 792"
 worktree_head: 36cdaef436b23060a088e9478ccc279e016f7515
-next_action: Waiting for PR #791 CI and Aikido checks to settle
+next_action: "Waiting for PR #791 CI and Aikido checks to settle"
 track: product
 priority: 96
 depends_on: none

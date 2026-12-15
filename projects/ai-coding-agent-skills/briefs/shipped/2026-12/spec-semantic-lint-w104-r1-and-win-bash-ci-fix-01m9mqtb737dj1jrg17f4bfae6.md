@@ -10,7 +10,7 @@ status: shipped
 stage: awaiting-archive
 prs: "795, 797"
 worktree_head: cd0344fc5a1147f1ac108bddff0983b8b6a26619
-next_action: Merged via PR #795 at cd0344fc; awaiting Wave 105 batched archive after PR #796 merges
+next_action: "Merged via PR #795 at cd0344fc; awaiting Wave 105 batched archive after PR #796 merges"
 track: loop-improvement
 priority: 93
 depends_on: none

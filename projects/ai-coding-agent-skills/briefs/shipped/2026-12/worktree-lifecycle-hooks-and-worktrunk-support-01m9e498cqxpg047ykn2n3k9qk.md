@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "473, 474"
 worktree_head: 963c7ec06e21cd47c8ed526b5abf2a05c1cdee54
-next_action: Monitoring PR #473 CI/Aikido and R3 incremental review on 963c7ec0
+next_action: "Monitoring PR #473 CI/Aikido and R3 incremental review on 963c7ec0"
 priority: 75
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/workspace-multiplexer-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, scripts/worktree-lifecycle.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/worktree-lifecycle.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs

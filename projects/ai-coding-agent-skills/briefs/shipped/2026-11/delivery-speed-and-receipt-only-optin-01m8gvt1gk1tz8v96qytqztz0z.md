@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: closure-pr
 worktree_head: 7a8fa917b35df0d32f4a4c62e306046b29f48ce9
-next_action: PR #96 merged (38ac384a); Opus closure review passed with 0 findings on ee8cc338; closure PR #97 open and awaiting CI checks + merge + Pages parity + install:local --update in w1:pY
+next_action: "PR #96 merged (38ac384a); Opus closure review passed with 0 findings on ee8cc338; closure PR #97 open and awaiting CI checks + merge + Pages parity + install:local --update in w1:pY"
 updated: 2026-11-28
 shipped_date: 2026-11-28
 shipped_commit: 4267850126346d60d87bdd7aa5cd54352d891332

@@ -9,7 +9,7 @@ prs: "275, 276"
 lane: shipped
 status: shipped
 stage: pr-open
-next_action: Monitor PR #275 3-OS CI and Aikido; squash-merge and run fast-path archive PR once green
+next_action: "Monitor PR #275 3-OS CI and Aikido; squash-merge and run fast-path archive PR once green"
 worktree_head: 0e6afaedaca5c93b5a612f72142e7632e935e8e9
 priority: 9
 depends_on: none

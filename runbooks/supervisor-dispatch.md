@@ -34,7 +34,7 @@ delivery-wiki upgrade --replace-runtime --root <vault> --dry-run
 delivery-wiki upgrade --replace-runtime --root <vault> --confirm --preview-id <id>
 ```
 
-For a skill installation, substitute `node <wiki-skill>/scripts/wiki.mjs` for `delivery-wiki` in both commands. From the vault root, run `node scripts/wiki.mjs doctor`, `node scripts/wiki-check.mjs --strict` and `node --test scripts/wiki.test.mjs` before committing. Keep policy and tests outside managed files. Send runtime fixes upstream.
+For a skill installation, substitute `node <wiki-skill>/scripts/wiki.mjs` for `delivery-wiki` in both commands. From the vault root, run `node scripts/wiki.mjs doctor`, `node scripts/wiki-check.mjs --strict`, `npm run lint:frontmatter`, and `node --test scripts/wiki.test.mjs scripts/session-rotation.test.mjs scripts/frontmatter-lint.test.mjs` before committing. Keep policy and tests outside managed files. Send runtime fixes upstream.
 
 ### Resolve the OpenSpec 2.4 prerequisite & planning root before launch
 

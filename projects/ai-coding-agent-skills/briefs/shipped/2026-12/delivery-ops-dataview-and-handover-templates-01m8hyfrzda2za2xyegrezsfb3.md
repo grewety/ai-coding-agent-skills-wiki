@@ -10,7 +10,7 @@ status: shipped
 stage: finishing
 prs: "128, 129"
 worktree_head: 4c9bbc0fc218e5bc9fc03a2d1c4c08019875a605
-next_action: Execute Phase 3 finish (Implementation PR + Closure PR Fixes #127 + Pages parity)
+next_action: "Execute Phase 3 finish (Implementation PR + Closure PR Fixes #127 + Pages parity)"
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/wiki-delivery-sync, skills/delivery-operations/AGENTS.md, skills/software-development/openspec-delivery/references/operator-workflow.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, openspec/specs/delivery-wiki, tests/delivery-operations.test.mjs, tests/orca-environment-support.test.mjs, tests/operator-workflow.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs, tests/local-profile-installation.test.mjs, tests/native-installation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision, delivery-wiki
 updated: 2026-12-01

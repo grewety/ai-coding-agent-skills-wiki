@@ -3,7 +3,7 @@ title: Wave 6B Measured Drop — Windows Defender Process Exclusions on Hosted w
 type: log-entry
 date: 2026-12-06
 project: ai-coding-agent-skills
-summary: Hosted windows-latest Run 1 (run 47658025807) proved RealTimeProtectionEnabled=False and pre-existing C:\ and D:\ exclusions; closed PR #239 and Issue #238 without merging per early-stop rule.
+summary: 'Hosted windows-latest Run 1 (run 47658025807) proved RealTimeProtectionEnabled=False and pre-existing C:\ and D:\ exclusions; closed PR #239 and Issue #238 without merging per early-stop rule.'
 ---
 
 # Wave 6B Measured Drop — Windows Defender Process Exclusions on Hosted `windows-latest`

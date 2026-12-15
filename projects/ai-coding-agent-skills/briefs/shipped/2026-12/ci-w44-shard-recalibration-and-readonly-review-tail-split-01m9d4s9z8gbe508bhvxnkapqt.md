@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "448, 449"
 worktree_head: 1c8bfc39ad291eebd1abc6fe779be987455123c6
-next_action: Watch PR #448 CI checks, extract live timings, and merge once green
+next_action: "Watch PR #448 CI checks, extract live timings, and merge once green"
 track: loop-improvement
 priority: 98
 depends_on: none

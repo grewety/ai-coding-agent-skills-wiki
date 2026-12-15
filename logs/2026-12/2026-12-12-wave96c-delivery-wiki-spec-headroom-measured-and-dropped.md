@@ -3,7 +3,7 @@ title: Wave 96C Measured Drop — Relieve delivery-wiki Spec Byte Headroom
 type: log-entry
 date: 2026-12-12
 project: ai-coding-agent-skills
-summary: Measured openspec/specs/delivery-wiki/spec.md (33,013 / 36,000 B, +2,987 B headroom, 0 headroomAlerts) as already compressed to telegraphic shorthand across all 43 requirements; legal prose tightening saved only 220 B (32,793 B) while < 31,500 B proved infeasible without violating openspec_metadata Scenario list bullets or dropping normative obligations. Closed Issue #737 not planned and retired worktree cleanly.
+summary: "Measured openspec/specs/delivery-wiki/spec.md (33,013 / 36,000 B, +2,987 B headroom, 0 headroomAlerts) as already compressed to telegraphic shorthand across all 43 requirements; legal prose tightening saved only 220 B (32,793 B) while < 31,500 B proved infeasible without violating openspec_metadata Scenario list bullets or dropping normative obligations. Closed Issue #737 not planned and retired worktree cleanly."
 ---
 
 # Wave 96C Measured Drop — Relieve `delivery-wiki` Spec Byte Headroom

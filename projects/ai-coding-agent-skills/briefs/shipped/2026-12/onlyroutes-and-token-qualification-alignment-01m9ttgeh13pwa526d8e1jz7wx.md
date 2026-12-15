@@ -11,7 +11,7 @@ stage: archiving
 prs: "980, 981"
 summary: Aligned Windsurf legacy-artifacts readiness and Claude host OAuth review guidance
 worktree_head: abd1d36dbb56e24a2cd4541823940a29a7e67ce7
-next_action: PR #980 merged at abd1d36d; running batched archive closure PR
+next_action: "PR #980 merged at abd1d36d; running batched archive closure PR"
 gate: full-delivery
 track: loop-improvement
 priority: 10

@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "775, 776"
 worktree_head: 3f826e440d0da915f529429f08dabadbd7dbc5e5
-next_action: Waiting for PR #775 full cross-OS CI and Aikido checks to settle
+next_action: "Waiting for PR #775 full cross-OS CI and Aikido checks to settle"
 track: loop-improvement
 priority: 95
 depends_on: none

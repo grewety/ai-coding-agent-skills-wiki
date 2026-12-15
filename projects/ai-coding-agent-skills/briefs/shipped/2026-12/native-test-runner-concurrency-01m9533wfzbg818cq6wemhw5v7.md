@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: finishing
 worktree_head: 68aa932
-next_action: Shipped via PR #231 (4d9d4cb) and archive/closure PR #236 (fad6d97, closes #227); worktree retired
+next_action: "Shipped via PR #231 (4d9d4cb) and archive/closure PR #236 (fad6d97, closes #227); worktree retired"
 scope_paths: tests/test-shards.mjs, tests/native-test-scheduling.test.mjs, .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md
 scope_specs: native-test-scheduling
 updated: 2026-12-06

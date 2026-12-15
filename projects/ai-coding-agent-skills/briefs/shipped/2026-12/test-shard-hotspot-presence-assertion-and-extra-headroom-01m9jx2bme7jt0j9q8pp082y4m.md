@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "684, 685"
 worktree_head: df1dabf1589102512f5670520c9e6ad9f8242df8
-next_action: Watching PR #684 CI and Aikido checks settle
+next_action: "Watching PR #684 CI and Aikido checks settle"
 track: loop-improvement
 priority: 85
 depends_on: none

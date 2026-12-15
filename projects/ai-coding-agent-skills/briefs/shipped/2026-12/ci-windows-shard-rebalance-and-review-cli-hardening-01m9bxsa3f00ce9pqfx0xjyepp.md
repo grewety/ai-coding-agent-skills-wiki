@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "387, 388, 389"
 worktree_head: 028c7449a3d8164dbfcff32a00396d538fa078ad
-next_action: Watching PR #388 checks (verify + Aikido) on rebased head 028c744
+next_action: "Watching PR #388 checks (verify + Aikido) on rebased head 028c744"
 track: loop-improvement
 priority: 95
 depends_on: none

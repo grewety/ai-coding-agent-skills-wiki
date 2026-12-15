@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 prs: "162, 163"
-next_action: Waiting for PR #162 checks (verify + Aikido check code + Aikido Deep Review) to settle
+next_action: "Waiting for PR #162 checks (verify + Aikido check code + Aikido Deep Review) to settle"
 worktree_head: eb8053583aaf1595d213ee026931d86944344084
 depends_on: direct-driver-autopilot-zero-cost-closure-and-headroom-01m8pnzyp4eag523gd89mnyt4n
 scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/adr-guard.mjs, skills/software-development/openspec-delivery/scripts/planning-inventory.mjs, skills/software-development/openspec-delivery/references, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, docs/openspec-workflow.md, docs/openspec-metadata.md, docs/openspec-installation.md, docs/claude-installation.md, docs/delivery-operations.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/openspec-integration, openspec/specs/intent-driven-adr, tests/openspec-metadata.test.mjs, tests/intent-driven-adr.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

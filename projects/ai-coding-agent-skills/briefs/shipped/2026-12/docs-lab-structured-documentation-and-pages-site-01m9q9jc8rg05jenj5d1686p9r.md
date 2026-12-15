@@ -9,7 +9,7 @@ prs: "910, 911"
 lane: shipped
 status: shipped
 stage: merged
-next_action: Publish Wave 128 batched archive & spec promotion PR (#905, #906, #907)
+next_action: "Publish Wave 128 batched archive & spec promotion PR (#905, #906, #907)"
 worktree_head: a6e2c9368f51e677c5712eb2d1bec95bc809ac61
 priority: 90
 depends_on: none

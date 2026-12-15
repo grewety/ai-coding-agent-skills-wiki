@@ -10,7 +10,7 @@ status: shipped
 stage: publishing
 prs: "115, 117"
 worktree_head: 28ea8aa6ca744937d5183dfbcc2ecc4ca9b73ee6
-next_action: Implementation PR #115 merged (e27bdbb); watching 100% record-only Archive Closure PR #117 (Aikido check code passed, 0 threads) + Pages parity
+next_action: "Implementation PR #115 merged (e27bdbb); watching 100% record-only Archive Closure PR #117 (Aikido check code passed, 0 threads) + Pages parity"
 depends_on: test-suite-in-process-speedup-and-hygiene-01m8ky0ahcn8q6yameqegxt4q2
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, .claude-plugin/marketplace.json, README.md, AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs, openspec/specs, tests
 scope_specs: openspec-integration, contained-independent-review, lossless-closeout-evidence, delivery-preflight-and-parity

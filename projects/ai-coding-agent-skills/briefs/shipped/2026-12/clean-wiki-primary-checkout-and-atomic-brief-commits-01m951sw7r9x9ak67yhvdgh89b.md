@@ -9,7 +9,7 @@ prs: "267, 268"
 lane: shipped
 status: shipped
 stage: pr-open
-next_action: Monitoring PR #267 CI/Aikido checks at 4dc4e537
+next_action: "Monitoring PR #267 CI/Aikido checks at 4dc4e537"
 worktree_head: 4dc4e53796812438d23bc3027d2091901d820126
 priority: 9
 depends_on: pitfall-elimination-driver-adapters-and-worktree-hygiene-01m939ny8sb8zvnd4twt1a8fbw

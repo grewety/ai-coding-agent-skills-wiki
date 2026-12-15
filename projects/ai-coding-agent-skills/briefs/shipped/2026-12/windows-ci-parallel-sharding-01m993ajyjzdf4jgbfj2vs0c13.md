@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: archive-pending
 worktree_head: d79e84073d9bc3a45bb283ef2b054541d024d490
-next_action: PR #281 merged at d79e8407; pending Wave 14 combined archive PR
+next_action: "PR #281 merged at d79e8407; pending Wave 14 combined archive PR"
 track: loop-improvement
 priority: 95
 depends_on: none

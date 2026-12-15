@@ -10,7 +10,7 @@ status: shipped
 stage: finishing
 prs: "94, 95"
 worktree_head: 3cac10220e55cee699ab5585207c01328d72b9cb
-next_action: Monitor protected finish (PR, CI, archive, closure PR, Pages, install:local) for #93
+next_action: "Monitor protected finish (PR, CI, archive, closure PR, Pages, install:local) for #93"
 updated: 2026-11-28
 shipped_date: 2026-11-28
 shipped_commit: feb2137d650b3d39f94e763e3b1c6201b5aca71b

@@ -10,7 +10,7 @@ status: shipped
 stage: pr-open
 prs: "250, 251"
 worktree_head: c355e40
-next_action: Monitor PR #250 3-OS CI + Aikido (Wave 8A pushed first under sequenced PR push rule; claude-opus-5-5 PASS 0 findings on c355e40)
+next_action: "Monitor PR #250 3-OS CI + Aikido (Wave 8A pushed first under sequenced PR push rule; claude-opus-5-5 PASS 0 findings on c355e40)"
 priority: 10
 depends_on: native-fixture-subprocess-reduction-01m95cdb6t8ttsp441r0rb5cpm
 scope_paths: skills/software-development/openspec-delivery/scripts/git-environment.mjs, skills/software-development/openspec-delivery/scripts/change-guard.mjs, skills/software-development/openspec-delivery/scripts/delivery-preflight.mjs, skills/software-development/openspec-delivery/scripts/change-workspace.mjs, skills/software-development/openspec-delivery/SKILL.md, .claude-plugin/marketplace.json, README.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/change-guard.test.mjs, tests/delivery-preflight.test.mjs, tests/git-environment.test.mjs

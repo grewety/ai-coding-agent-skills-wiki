@@ -9,7 +9,7 @@ prs: "#939, #940"
 lane: shipped
 status: shipped
 stage: archiving
-next_action: Monitoring archive PR #940 checks before squash merge
+next_action: "Monitoring archive PR #940 checks before squash merge"
 worktree_head: 559b448eae9e03b87f5452032803a9b1f1bfede3
 gate: full-delivery
 track: loop-improvement

@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 prs: "903, 904"
-next_action: Watching PR #903 required checks on R4 head 9346eb8a before squash-merge and archive closure
+next_action: "Watching PR #903 required checks on R4 head 9346eb8a before squash-merge and archive closure"
 worktree_head: 9346eb8a195146ba40bf16749ee172a06e64eb06
 track: loop-improvement
 priority: 95

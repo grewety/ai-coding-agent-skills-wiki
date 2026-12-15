@@ -9,7 +9,7 @@ prs: "#407"
 lane: shipped
 status: shipped
 stage: pending-archive
-next_action: Archive in combined Wave 37 OpenSpec archive PR once PR #408 merges
+next_action: "Archive in combined Wave 37 OpenSpec archive PR once PR #408 merges"
 worktree_head: c28fc46a7c02654b59f55f7c4d31c63e5830a402
 track: loop-improvement
 priority: 88

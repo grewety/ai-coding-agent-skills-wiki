@@ -1,0 +1,18 @@
+{
+  "name": "ai-coding-agent-skills-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint:frontmatter": "node scripts/frontmatter-lint.mjs --require-parser",
+    "lint:frontmatter:fix": "node scripts/frontmatter-lint.mjs --require-parser --fix",
+    "check": "node scripts/wiki-check.mjs --strict && node scripts/frontmatter-lint.mjs --require-parser",
+    "test": "node --test scripts/wiki.test.mjs scripts/session-rotation.test.mjs scripts/frontmatter-lint.test.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

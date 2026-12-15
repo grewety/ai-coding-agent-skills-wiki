@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: https://github.com/grewety/ai-coding-agent-skills/pull/870
 worktree_head: 1471246b73338bfe84bdab3248ab7e9865bf6834
-next_action: Waiting for rebased PR #870 CI and Aikido checks on 1471246b
+next_action: "Waiting for rebased PR #870 CI and Aikido checks on 1471246b"
 track: loop-improvement
 priority: 95
 depends_on: none

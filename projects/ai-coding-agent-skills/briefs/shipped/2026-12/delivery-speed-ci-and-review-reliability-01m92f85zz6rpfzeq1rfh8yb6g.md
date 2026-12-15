@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: archiving
 worktree_head: d0239b6
-next_action: Merge archive PR #209 after 3-OS CI passes, retire worktree/worker, and brief-ship
+next_action: "Merge archive PR #209 after 3-OS CI passes, retire worktree/worker, and brief-ship"
 priority: 10
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, docs/delivery-operations.md, docs/openspec-workflow.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/openspec-installation.md, docs/claude-installation.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, tests/low-touch-review.test.mjs, tests/low-touch-delivery.test.mjs, tests/review-direct.test.mjs, tests/agent-setup.test.mjs, tests/pr-watch.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs

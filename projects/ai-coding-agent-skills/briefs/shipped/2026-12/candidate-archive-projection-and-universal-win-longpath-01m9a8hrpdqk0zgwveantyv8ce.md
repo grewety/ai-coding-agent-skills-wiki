@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-open
 worktree_head: 420dcec
-next_action: Pushed Windows cwd MAX_PATH fix (420dcec, Claude R2 approve); watching PR #327 3-OS CI and Aikido checks
+next_action: "Pushed Windows cwd MAX_PATH fix (420dcec, Claude R2 approve); watching PR #327 3-OS CI and Aikido checks"
 track: loop-improvement
 priority: 88
 depends_on: none

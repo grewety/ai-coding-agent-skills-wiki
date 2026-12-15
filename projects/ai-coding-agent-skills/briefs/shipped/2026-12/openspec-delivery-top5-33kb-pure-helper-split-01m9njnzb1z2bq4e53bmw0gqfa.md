@@ -9,7 +9,7 @@ prs: "864, 866"
 lane: shipped
 status: shipped
 stage: merged
-next_action: PR #864 merged at b35b02a4; awaiting PR #865 merge for batched archive PR
+next_action: "PR #864 merged at b35b02a4; awaiting PR #865 merge for batched archive PR"
 worktree_head: b35b02a46e8ea953b3e8bba7f3063ce451aac06f
 track: loop-improvement
 priority: 95

@@ -9,7 +9,7 @@ prs: "271, 273"
 lane: shipped
 status: shipped
 stage: merged-pending-archive
-next_action: PR #271 merged (f56186a); awaiting PR #272 merge for batched Wave 12 archive PR
+next_action: "PR #271 merged (f56186a); awaiting PR #272 merge for batched Wave 12 archive PR"
 worktree_head: f56186a4918e6ee89d0a8f57e8d3d82bc3059688
 priority: 9
 depends_on: none

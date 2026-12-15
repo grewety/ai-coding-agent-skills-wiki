@@ -10,7 +10,7 @@ status: shipped
 stage: merged-pending-archive
 prs: "689, 692"
 worktree_head: null
-next_action: PR #689 merged at 26008249; awaiting batched Wave 89 archive PR
+next_action: "PR #689 merged at 26008249; awaiting batched Wave 89 archive PR"
 track: loop-improvement
 priority: 75
 depends_on: none

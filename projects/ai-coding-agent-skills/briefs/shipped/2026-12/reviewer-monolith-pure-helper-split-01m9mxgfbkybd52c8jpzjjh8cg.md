@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 prs: "810, 811"
-next_action: Waiting for PR #810 CI and Aikido checks to settle on a7a27635
+next_action: "Waiting for PR #810 CI and Aikido checks to settle on a7a27635"
 worktree_head: a7a27635b5de015f73271bddafccd7c24ec6f1df
 track: loop-improvement
 priority: 95

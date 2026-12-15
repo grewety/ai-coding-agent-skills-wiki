@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: 0e960ebe3160385376708dac99e284c9a632cc8d
-next_action: Awaiting PR #398 CI + Aikido checks to settle for merge and combined archive PR
+next_action: "Awaiting PR #398 CI + Aikido checks to settle for merge and combined archive PR"
 track: loop-improvement
 priority: 98
 depends_on: none

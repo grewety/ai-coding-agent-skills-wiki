@@ -9,7 +9,7 @@ prs: "377, 378, 379"
 lane: shipped
 status: shipped
 stage: merged-pending-archive
-next_action: PR #377 merged at 0cd9e40; awaiting W31-A merge for combined OpenSpec archive PR
+next_action: "PR #377 merged at 0cd9e40; awaiting W31-A merge for combined OpenSpec archive PR"
 worktree_head: 0cd9e406024bcb267e775b5d69812271d59ccac9
 track: loop-improvement
 priority: 90

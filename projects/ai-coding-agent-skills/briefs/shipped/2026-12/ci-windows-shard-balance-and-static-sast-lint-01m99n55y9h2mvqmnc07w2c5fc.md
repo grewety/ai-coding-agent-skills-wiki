@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: awaiting-batch-archive
 worktree_head: adb2aed
-next_action: PR #300 merged at adb2aed (0 Aikido threads, worktree retired); awaiting W17-B PR merge for combined Wave 17 archive PR
+next_action: "PR #300 merged at adb2aed (0 Aikido threads, worktree retired); awaiting W17-B PR merge for combined Wave 17 archive PR"
 track: loop-improvement
 priority: 85
 depends_on: none

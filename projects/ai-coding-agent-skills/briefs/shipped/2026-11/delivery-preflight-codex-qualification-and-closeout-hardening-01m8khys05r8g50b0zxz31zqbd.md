@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: finishing
 worktree_head: 60a1a33e3344c1b4aca4bded1d4f7285dfe7a2cd
-next_action: Closure PR #106 open (Aikido Deep Review & push verify green, 0 threads); merging and verifying GitHub Pages parity
+next_action: "Closure PR #106 open (Aikido Deep Review & push verify green, 0 threads); merging and verifying GitHub Pages parity"
 updated: 2026-11-29
 shipped_date: 2026-11-29
 shipped_commit: c16be0daffe07e7aa08d1aefa1f7121718ff61e2

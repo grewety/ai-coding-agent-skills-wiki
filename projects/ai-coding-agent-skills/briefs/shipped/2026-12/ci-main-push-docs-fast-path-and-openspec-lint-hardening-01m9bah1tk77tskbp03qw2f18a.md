@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: 830454004c02775bc8093bb3c859db5b828f2e35
-next_action: Rebased onto 9a69d48d; waiting for PR #373 CI and Aikido checks
+next_action: "Rebased onto 9a69d48d; waiting for PR #373 CI and Aikido checks"
 track: loop-improvement
 priority: 95
 depends_on: none

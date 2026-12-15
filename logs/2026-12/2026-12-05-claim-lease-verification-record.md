@@ -3,7 +3,7 @@ title: Claim-lease verification record (probes and independent reviews)
 type: log-entry
 date: 2026-12-05
 project: ai-coding-agent-skills
-summary: Probe and review evidence for the claim-lease brief: non-branch refs unprotectable, live protected ledger verified, three independent reviews incorporated
+summary: "Probe and review evidence for the claim-lease brief: non-branch refs unprotectable, live protected ledger verified, three independent reviews incorporated"
 ---
 
 # Claim-lease verification record (probes and independent reviews)

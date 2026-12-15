@@ -10,7 +10,7 @@ status: shipped
 stage: merged
 prs: "634, 636"
 worktree_head: 14aafb9d80bb4b3f2aa7a4211028bd9f71abdfb1
-next_action: PR #634 squash-merged at 14aafb9d; awaiting batched Wave 81 Archive PR
+next_action: "PR #634 squash-merged at 14aafb9d; awaiting batched Wave 81 Archive PR"
 track: loop-improvement
 priority: 95
 depends_on: none

@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: merged
 prs: "935, 937"
-next_action: Merged PR #935 at 25c312c1; awaiting #933 merge and batched archive PR
+next_action: "Merged PR #935 at 25c312c1; awaiting #933 merge and batched archive PR"
 worktree_head: 25c312c16e9659bb35cc21dbc602bbe6e1e2bfa6
 priority: 90
 depends_on: none

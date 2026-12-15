@@ -9,7 +9,7 @@ prs: "382, 383, 384"
 lane: shipped
 status: shipped
 stage: pr-checks
-next_action: PR #383 open (Claude R1 approve on b45a4bc); waiting for full native CI matrix and Aikido checks to settle
+next_action: "PR #383 open (Claude R1 approve on b45a4bc); waiting for full native CI matrix and Aikido checks to settle"
 worktree_head: b45a4bc43fd646ed41f336d74a1186e4b10d8e25
 track: loop-improvement
 priority: 95

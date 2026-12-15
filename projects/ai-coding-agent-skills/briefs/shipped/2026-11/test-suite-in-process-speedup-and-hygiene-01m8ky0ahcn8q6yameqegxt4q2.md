@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: finishing
 worktree_head: ae0cbd2dd2140149872e8ea5cdc987bb13e217b8
-next_action: PR #112 merged at 8f6e2ff2 and 1-pkt record-only closure review passed; publishing/merging closure PR (#113) and verifying live GitHub Pages parity
+next_action: "PR #112 merged at 8f6e2ff2 and 1-pkt record-only closure review passed; publishing/merging closure PR (#113) and verifying live GitHub Pages parity"
 depends_on: low-touch-ledger-and-rebase-hardening-01m8hrnp177pxdch1rj6zchnj9
 scope_paths: tests/, skills/software-development/openspec-delivery, skills/autonomous-ai-agents/autonomous-implementation-review, .claude-plugin/marketplace.json, README.md, docs/, AGENTS.md, openspec/specs/openspec-integration/spec.md
 scope_specs: openspec-integration

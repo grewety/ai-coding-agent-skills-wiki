@@ -13,7 +13,7 @@ track: loop-improvement
 priority: 65
 depends_on: none
 worktree_head: 11bdeea8c3473e3029a733b6a0291bc7e4034357
-next_action: Merged via PR #535; batched Wave 66 archive in progress
+next_action: "Merged via PR #535; batched Wave 66 archive in progress"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, tests/wiki-issue-intake.mjs
 scope_specs: none
 updated: 2026-12-10

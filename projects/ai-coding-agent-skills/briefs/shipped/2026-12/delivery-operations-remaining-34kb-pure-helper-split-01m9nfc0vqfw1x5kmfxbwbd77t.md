@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "855, 856"
 worktree_head: c7d9b4e50f2dbffdef490a03c96e9fd47d74028b
-next_action: Monitoring PR #855 CI and Aikido checks on c7d9b4e5
+next_action: "Monitoring PR #855 CI and Aikido checks on c7d9b4e5"
 track: loop-improvement
 priority: 95
 depends_on: none

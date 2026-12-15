@@ -10,7 +10,7 @@ status: shipped
 stage: merged
 prs: "577, 580"
 worktree_head: 71893d45609fdd50cf34da610b4698f582227f31
-next_action: PR #577 merged at 71893d45; queued for Wave 73 batched Archive PR
+next_action: "PR #577 merged at 71893d45; queued for Wave 73 batched Archive PR"
 track: loop-improvement
 priority: 75
 depends_on: none

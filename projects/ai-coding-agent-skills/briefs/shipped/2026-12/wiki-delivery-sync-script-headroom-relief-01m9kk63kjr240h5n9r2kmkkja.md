@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: shipped
 prs: "733, 734"
-next_action: Shipped via PR #733 (4b947ac2) and batched Archive PR #734 (ae0b5977)
+next_action: "Shipped via PR #733 (4b947ac2) and batched Archive PR #734 (ae0b5977)"
 worktree_head: ae0b59770733574dbc2df640bebecde4711ca089
 track: loop-improvement
 priority: 95

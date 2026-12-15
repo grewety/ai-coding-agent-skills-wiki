@@ -10,7 +10,7 @@ status: shipped
 stage: merged
 prs: "854, 856"
 worktree_head: 5c68d5deeaf9e4d566481688670c4a346d325869
-next_action: PR #854 merged at 5c68d5de; awaiting W117-B merge for batched archive PR
+next_action: "PR #854 merged at 5c68d5de; awaiting W117-B merge for batched archive PR"
 track: loop-improvement
 priority: 96
 depends_on: none

@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "845, 846"
 worktree_head: 607a9f04cee10bec0e932664fadc8c638ad1439c
-next_action: Waiting for PR #845 Verify skills and Aikido checks
+next_action: "Waiting for PR #845 Verify skills and Aikido checks"
 track: loop-improvement
 priority: 95
 depends_on: none

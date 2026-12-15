@@ -13,7 +13,7 @@ track: loop-improvement
 priority: 80
 depends_on: none
 worktree_head: 7da3afc12172c8a9281916ee4559dc6bc3d54ef1
-next_action: Monitoring PR #530 hosted CI (10-job native matrix)
+next_action: "Monitoring PR #530 hosted CI (10-job native matrix)"
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, tests/pr-watch-snapshot.test.mjs
 scope_specs: pr-watch-snapshot
 updated: 2026-12-10

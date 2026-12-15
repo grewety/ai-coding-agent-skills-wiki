@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: merged
 prs: "332, 333, 334"
-next_action: PR #332 merged at 482962d; awaiting PR #333 for combined archive
+next_action: "PR #332 merged at 482962d; awaiting PR #333 for combined archive"
 worktree_head: 482962d
 track: loop-improvement
 priority: 96

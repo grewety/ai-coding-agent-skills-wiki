@@ -9,7 +9,7 @@ prs: "899, 901"
 lane: shipped
 status: shipped
 stage: archiving
-next_action: PR #899 merged at f59f5a20; preparing Wave 126 batched OpenSpec archive closure PR at 7665bbfc
+next_action: "PR #899 merged at f59f5a20; preparing Wave 126 batched OpenSpec archive closure PR at 7665bbfc"
 worktree_head: 7665bbfc86b8de22a7b7520c21281bc5a00bd56c
 priority: 70
 depends_on: none

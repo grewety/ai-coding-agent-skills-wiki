@@ -10,7 +10,7 @@ status: shipped
 stage: archiving
 prs: "347, 348, 349"
 worktree_head: 1a681f690f514d1fb2bc3e2aefe9f3c4ab1b3e5e
-next_action: PR #347 merged (1a681f69); pending combined Wave 26 OpenSpec archive after PR #348
+next_action: "PR #347 merged (1a681f69); pending combined Wave 26 OpenSpec archive after PR #348"
 track: loop-improvement
 priority: 95
 depends_on: none

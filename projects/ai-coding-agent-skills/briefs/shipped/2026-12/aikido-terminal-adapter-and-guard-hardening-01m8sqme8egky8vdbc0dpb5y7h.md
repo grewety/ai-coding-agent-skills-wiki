@@ -1,5 +1,5 @@
 ---
-title: Change Brief — Aikido Terminal Adapter Hardening (#142, #143, #144)
+title: "Change Brief — Aikido Terminal Adapter Hardening (#142, #143, #144)"
 type: brief
 project: ai-coding-agent-skills
 slug: aikido-terminal-adapter-and-guard-hardening
@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "#152, #156"
 worktree_head: 6a796a3
-next_action: Wait for PR #152 checks + Aikido Deep Review to settle, then squash-merge and archive
+next_action: "Wait for PR #152 checks + Aikido Deep Review to settle, then squash-merge and archive"
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/terminal-adapters.mjs, tests/terminal-adapters.test.mjs
 updated: 2026-12-01
 shipped_date: 2026-12-01

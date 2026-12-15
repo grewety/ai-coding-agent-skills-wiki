@@ -10,7 +10,7 @@ status: shipped
 stage: finishing
 prs: "691, 692"
 worktree_head: 5daa749091f17a7397539311768110e7ebfc0333
-next_action: Watching PR #691 CI checks (pr-watch --settle-all)
+next_action: "Watching PR #691 CI checks (pr-watch --settle-all)"
 track: loop-improvement
 priority: 85
 depends_on: none

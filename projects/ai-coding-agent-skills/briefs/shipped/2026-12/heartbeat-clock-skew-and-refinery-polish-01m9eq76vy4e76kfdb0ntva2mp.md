@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "487, 488"
 worktree_head: 7895de78b5d452a33e6a41f082fbef8d2db2a8f0
-next_action: Waiting for PR #487 CI checks (verify + Aikido) to settle on 7895de78
+next_action: "Waiting for PR #487 CI checks (verify + Aikido) to settle on 7895de78"
 track: loop-improvement
 priority: 60
 depends_on: none

@@ -15,7 +15,7 @@ scope_paths: .github/workflows/ci.yml, tests/pr-watch-snapshot.test.mjs, tests/w
 scope_specs: ci-supply-chain, native-test-scheduling
 prs: "539, 541"
 worktree_head: 5bf22ca3e964128dba4117d3adafe8c4a2e97453
-next_action: Merged to main at 5bf22ca3; awaiting PR #540 merge for batched Wave 67 archive PR
+next_action: "Merged to main at 5bf22ca3; awaiting PR #540 merge for batched Wave 67 archive PR"
 updated: 2026-12-11
 shipped_date: 2026-12-11
 shipped_commit: 49cc9fd2

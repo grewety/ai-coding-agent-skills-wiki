@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: ac02c8405a9fc482a15969df527d4f7627bddb45
-next_action: Watch PR #413 CI and Aikido checks to settle and merge
+next_action: "Watch PR #413 CI and Aikido checks to settle and merge"
 track: loop-improvement
 priority: 98
 depends_on: none

@@ -11,7 +11,7 @@ stage: archive-queued
 prs: "669, 671"
 summary: Validate blacksmithWindowsWeights Override and Audit win32/6 Shard 6 Tail
 worktree_head: 63b5414b56650e993951b1c5513e36f6e4374703
-next_action: Merged PR #669 at 63b5414b and retired worktree; queued for batched Wave 86 archive PR
+next_action: "Merged PR #669 at 63b5414b and retired worktree; queued for batched Wave 86 archive PR"
 track: loop-improvement
 priority: 90
 depends_on: none

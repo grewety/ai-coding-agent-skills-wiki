@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: finishing
 worktree_head: 28d94b1d2f65dea6d16c513dddcfd42da87435f8
-next_action: Waiting for PR #201 3-OS CI and Aikido checks to settle before merge and archive
+next_action: "Waiting for PR #201 3-OS CI and Aikido checks to settle before merge and archive"
 priority: 10
 scope_paths: skills/delivery-operations/release-train-supervisor, skills/delivery-operations/AGENTS.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/claude-installation.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, openspec/specs/release-train-supervision, tests/orca-environment-support.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision

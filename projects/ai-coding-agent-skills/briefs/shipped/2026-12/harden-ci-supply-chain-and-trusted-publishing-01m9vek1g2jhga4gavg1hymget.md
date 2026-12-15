@@ -11,7 +11,7 @@ stage: archiving
 prs: "979, 981"
 summary: Hardened CI/CD workflows with npm ci --ignore-scripts and OIDC Trusted Publishing
 worktree_head: d9ab9a3b5eb7e9c7ccaaced13e204b3a0adbce02
-next_action: PR #979 merged at d9ab9a3b; awaiting archive closure PR
+next_action: "PR #979 merged at d9ab9a3b; awaiting archive closure PR"
 gate: full-delivery
 track: security
 priority: 20

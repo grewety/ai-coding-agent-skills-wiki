@@ -9,7 +9,7 @@ prs: "829, 831"
 lane: shipped
 status: shipped
 stage: merged
-next_action: PR #829 merged at c4c45345; awaiting W112-B merge for batched archive PR
+next_action: "PR #829 merged at c4c45345; awaiting W112-B merge for batched archive PR"
 worktree_head: c4c4534588fba1379fbde59089ad2a640242ea1f
 track: loop-improvement
 priority: 95

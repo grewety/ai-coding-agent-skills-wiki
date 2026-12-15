@@ -10,7 +10,7 @@ status: shipped
 stage: finishing
 prs: "190, 191"
 worktree_head: "5d51e7b"
-next_action: Watching archive closure PR #191 checks before tagging v1.7.0
+next_action: "Watching archive closure PR #191 checks before tagging v1.7.0"
 scope_paths: scripts/build-distribution.mjs, scripts/build-release-notes.mjs, scripts/installers, packages/delivery-wiki-cli, .github/workflows, skills/delivery-operations/wiki-delivery-sync, docs/getting-started.md, docs/delivery-operations.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/documentation.test.mjs, tests/publishing.test.mjs
 depends_on: none
 updated: 2026-12-03

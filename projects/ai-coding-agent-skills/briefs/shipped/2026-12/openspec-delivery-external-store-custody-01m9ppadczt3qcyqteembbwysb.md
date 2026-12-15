@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 prs: "895, 896"
-next_action: Watching PR #895 required CI & Aikido checks on bbfd3750
+next_action: "Watching PR #895 required CI & Aikido checks on bbfd3750"
 worktree_head: bbfd3750ffe3f86e8f1da61a64a3145aece8a24f
 priority: 78
 depends_on: none

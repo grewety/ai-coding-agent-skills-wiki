@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: shipped
 worktree_head: 749c6b92219801e64f99909f2c497d3d1d54f85d
-next_action: Shipped via PR #367 (749c6b9) and archived via PR #369 (e364188)
+next_action: "Shipped via PR #367 (749c6b9) and archived via PR #369 (e364188)"
 track: loop-improvement
 priority: 95
 depends_on: none

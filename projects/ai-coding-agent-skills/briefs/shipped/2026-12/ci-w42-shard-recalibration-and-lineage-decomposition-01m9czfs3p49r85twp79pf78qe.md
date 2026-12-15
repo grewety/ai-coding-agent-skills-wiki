@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-open
 prs: "#438, #439"
-next_action: Watch PR #438 CI checks & Aikido settle, then squash-merge and run combined Wave 43 archive PR
+next_action: "Watch PR #438 CI checks & Aikido settle, then squash-merge and run combined Wave 43 archive PR"
 worktree_head: 82b2eb79536f8129bde8348afc2b9b75b596a16d
 track: loop-improvement
 priority: 98

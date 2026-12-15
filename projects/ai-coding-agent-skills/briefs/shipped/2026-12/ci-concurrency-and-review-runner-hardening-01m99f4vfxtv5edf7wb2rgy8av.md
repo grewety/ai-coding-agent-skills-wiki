@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: merged
 worktree_head: 5693eb6a
-next_action: PR #294 squash-merged at 5693eb6a; awaiting combined Wave 16 archive PR (Closes #291)
+next_action: "PR #294 squash-merged at 5693eb6a; awaiting combined Wave 16 archive PR (Closes #291)"
 track: loop-improvement
 priority: 80
 depends_on: none

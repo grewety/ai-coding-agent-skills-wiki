@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "502, 503"
 worktree_head: 940e25f736f69862069b188c449d5134eccc009a
-next_action: Wait for PR #502 hosted CI and Aikido checks to settle, then merge and archive both changes
+next_action: "Wait for PR #502 hosted CI and Aikido checks to settle, then merge and archive both changes"
 track: loop-improvement
 priority: 95
 depends_on: none

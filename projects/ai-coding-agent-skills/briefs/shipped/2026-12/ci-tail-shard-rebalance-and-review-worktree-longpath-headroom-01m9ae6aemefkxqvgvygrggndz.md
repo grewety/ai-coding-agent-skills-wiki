@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-open
 prs: "332, 333, 334"
-next_action: Watching rebased PR #333 CI (de516fc) and R2 review
+next_action: "Watching rebased PR #333 CI (de516fc) and R2 review"
 worktree_head: de516fce4bd55e5f74eb60533749fecd894ccfce
 track: loop-improvement
 priority: 90

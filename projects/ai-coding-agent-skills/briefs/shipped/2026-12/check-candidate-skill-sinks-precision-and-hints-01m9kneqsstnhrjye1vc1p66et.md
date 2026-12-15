@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: merged
 prs: "738, 740"
-next_action: PR #738 merged at 89657a41; awaiting W96-A and W96-C for batched archive
+next_action: "PR #738 merged at 89657a41; awaiting W96-A and W96-C for batched archive"
 worktree_head: 89657a41850fac5b1f614e451aec0d985416a261
 track: loop-improvement
 priority: 85

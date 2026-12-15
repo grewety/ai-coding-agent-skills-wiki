@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: 75f713f03e90317b163f6054ba90cbe407b32819
-next_action: Watching rebased PR #280 sharded CI + Aikido checks on 6d802fb
+next_action: "Watching rebased PR #280 sharded CI + Aikido checks on 6d802fb"
 track: loop-improvement
 priority: 85
 depends_on: none

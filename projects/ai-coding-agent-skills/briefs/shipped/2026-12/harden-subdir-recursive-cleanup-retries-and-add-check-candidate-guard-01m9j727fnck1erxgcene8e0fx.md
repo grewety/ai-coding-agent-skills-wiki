@@ -15,7 +15,7 @@ scope_paths: scripts/installers/stage.mjs, tests/helpers/private-temp.mjs, scrip
 scope_specs: none
 prs: "621, 622"
 worktree_head: ebd1339ac96ffe924eae9a84e45a2d7358d0e2f1
-next_action: Waiting for PR #621 CI and Aikido checks to settle
+next_action: "Waiting for PR #621 CI and Aikido checks to settle"
 updated: 2026-12-11
 shipped_date: 2026-12-11
 shipped_commit: 2294e91d3abde13bf71f459e8ae57670aed707b6

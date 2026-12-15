@@ -9,7 +9,7 @@ prs: "342, 343, 344"
 lane: shipped
 status: shipped
 stage: merged-pending-archive
-next_action: Merged as b20eb55; waiting for PR #343 for combined archive
+next_action: "Merged as b20eb55; waiting for PR #343 for combined archive"
 worktree_head: b20eb55
 track: loop-improvement
 priority: 96

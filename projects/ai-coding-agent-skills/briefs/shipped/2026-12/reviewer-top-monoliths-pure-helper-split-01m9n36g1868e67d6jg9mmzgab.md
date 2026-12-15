@@ -10,7 +10,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 worktree_head: e438523c42de8b328214eb0f93a2eee755f14b8c
-next_action: Waiting for PR #825 checks & post-rebase exact-head Opus 5.5 R2 on e438523c
+next_action: "Waiting for PR #825 checks & post-rebase exact-head Opus 5.5 R2 on e438523c"
 track: loop-improvement
 priority: 94
 depends_on: none

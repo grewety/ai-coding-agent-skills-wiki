@@ -10,7 +10,7 @@ status: shipped
 stage: merged
 prs: "779, 781"
 worktree_head: 8c3f55f6
-next_action: Merged PR #779 at 8c3f55f6; waiting for batched OpenSpec archive with W102-A (#777)
+next_action: "Merged PR #779 at 8c3f55f6; waiting for batched OpenSpec archive with W102-A (#777)"
 track: loop-improvement
 priority: 80
 depends_on: none

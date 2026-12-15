@@ -9,7 +9,7 @@ prs: "491, 493"
 lane: shipped
 status: shipped
 stage: awaiting-archive
-next_action: Merged in PR #491 at f5704542; awaiting batched Wave 57 archive after #490 merges
+next_action: "Merged in PR #491 at f5704542; awaiting batched Wave 57 archive after #490 merges"
 worktree_head: f57045426825673330228e6b5a93cf2d3c341a52
 track: loop-improvement
 priority: 95

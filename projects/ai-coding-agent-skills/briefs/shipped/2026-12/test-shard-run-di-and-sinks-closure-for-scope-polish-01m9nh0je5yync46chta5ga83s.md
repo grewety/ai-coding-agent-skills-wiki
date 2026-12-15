@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 prs: "860, 861"
-next_action: Watching PR #860 CI and Aikido checks
+next_action: "Watching PR #860 CI and Aikido checks"
 worktree_head: 927da494be161f165089507d896953092c52e024
 track: loop-improvement
 priority: 96

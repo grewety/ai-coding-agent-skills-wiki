@@ -10,7 +10,7 @@ status: shipped
 stage: merged-pending-archive
 prs: "447, 449"
 worktree_head: null
-next_action: Archive together with W45-A after PR #448 merges
+next_action: "Archive together with W45-A after PR #448 merges"
 track: loop-improvement
 priority: 90
 depends_on: none

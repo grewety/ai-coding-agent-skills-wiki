@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: pr-checks
 prs: "https://github.com/grewety/ai-coding-agent-skills/pull/886, https://github.com/grewety/ai-coding-agent-skills/pull/887"
-next_action: Waiting for PR #886 required checks and Aikido Security Deep Review
+next_action: "Waiting for PR #886 required checks and Aikido Security Deep Review"
 worktree_head: c79b590969911b09eeac9f862f314eb3af9da326
 priority: 80
 depends_on: none

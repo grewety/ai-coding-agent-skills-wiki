@@ -10,7 +10,7 @@ status: shipped
 stage: pr-checks
 prs: "#154, #155"
 worktree_head: be614ab
-next_action: Wait for PR #154 checks + Aikido Deep Review to settle, then squash-merge and archive
+next_action: "Wait for PR #154 checks + Aikido Deep Review to settle, then squash-merge and archive"
 scope_paths: skills/software-development/openspec-delivery/scripts/change-guard.mjs, tests/bounded-worker.test.mjs, tests/change-guard.test.mjs
 updated: 2026-12-01
 shipped_date: 2026-12-01

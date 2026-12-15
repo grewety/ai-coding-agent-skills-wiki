@@ -13,7 +13,7 @@ track: loop-improvement
 priority: 96
 depends_on: none
 worktree_head: 0c0302cc
-next_action: Waiting for PR #516 CI and Aikido checks to settle
+next_action: "Waiting for PR #516 CI and Aikido checks to settle"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/wiki-issue-intake.mjs, tests/delivery-operations-briefs.test.mjs, tests/well-known-skills.test.mjs, tests/claude-packaging.test.mjs
 scope_specs: none
 updated: 2026-12-10
