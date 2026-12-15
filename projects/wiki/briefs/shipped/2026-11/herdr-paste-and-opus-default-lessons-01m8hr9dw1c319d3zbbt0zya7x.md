@@ -1,5 +1,5 @@
 ---
-title: Observation — Herdr Paste-Mode Enter & Reviewer Config Defaults from #92
+title: "Observation — Herdr Paste-Mode Enter & Reviewer Config Defaults from #92"
 type: brief
 project: wiki
 slug: herdr-paste-and-opus-default-lessons

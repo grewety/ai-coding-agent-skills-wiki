@@ -10,7 +10,7 @@ status: shipped
 stage: finish-ready
 scope_paths: runbooks/adapters/hermes.md, runbooks/adapters/antigravity.md, runbooks/adapters/codex.md, runbooks/adapters/README.md, runbooks/pitfalls.md, decisions/out-of-scope/README.md, concepts/release-train-framework.md
 worktree_head: 0e8e9ce77b91f14f3c1dd8d996f57f8bf782da76
-next_action: Finish-ready at 0e8e9ce in /tmp/wiki-driver-memory; awaiting operator finish/ship authorization alongside Issue #114
+next_action: "Finish-ready at 0e8e9ce in /tmp/wiki-driver-memory; awaiting operator finish/ship authorization alongside Issue #114"
 updated: 2026-11-30
 shipped_date: 2026-11-30
 shipped_commit: 0e8e9ce

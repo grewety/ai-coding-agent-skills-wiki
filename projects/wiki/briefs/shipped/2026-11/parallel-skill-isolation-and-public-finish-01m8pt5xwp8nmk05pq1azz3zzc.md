@@ -9,7 +9,7 @@ lane: shipped
 status: shipped
 stage: finish-ready
 worktree_head: 1ee153e625b6da34e9a2070f572950b76718d0b0
-next_action: Finish-ready at 1ee153e (8 files, 18/18 tests pass, wiki-check --strict ok); awaiting operator ship authorization alongside #116/#118
+next_action: "Finish-ready at 1ee153e (8 files, 18/18 tests pass, wiki-check --strict ok); awaiting operator ship authorization alongside #116/#118"
 scope_paths: scripts/wiki.mjs, scripts/lib.mjs, scripts/wiki-check.mjs, scripts/wiki.test.mjs, concepts/release-train-framework.md, runbooks/supervisor-dispatch.md, projects/ai-coding-agent-skills/PROJECT.md, projects/wiki/PROJECT.md
 updated: 2026-11-30
 shipped_date: 2026-11-30
