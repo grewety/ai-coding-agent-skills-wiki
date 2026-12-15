@@ -5,11 +5,11 @@ project: ai-coding-agent-skills
 slug: onlyroutes-and-token-qualification-alignment
 change_id: onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7wx
 github_issue: 978
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: archiving
-prs: "#980, #981"
-summary: "Aligned Windsurf legacy-artifacts readiness exception across AGENTS.md/SKILL.md/docs, formalized run-readonly-review.mjs --host-auth vs tokenQualification, bumped openspec-delivery 1.29.2, and closed #978"
+prs: "980, 981"
+summary: Aligned Windsurf legacy-artifacts readiness and Claude host OAuth review guidance
 worktree_head: abd1d36dbb56e24a2cd4541823940a29a7e67ce7
 next_action: PR #980 merged at abd1d36d; running batched archive closure PR
 gate: full-delivery
@@ -19,6 +19,9 @@ depends_on: none
 updated: 2026-12-15
 scope_paths: AGENTS.md, docs/openspec-installation.md, docs/openspec-review-configuration.md, docs/claude-reviewer.md, skills/software-development/openspec-delivery/SKILL.md, tests/documentation.test.mjs, tests/openspec-delivery.test.mjs
 scope_specs: openspec-integration
+shipped_date: 2026-12-15
+shipped_commit: c9f02ad4237f040fb2e6c8ec2e203ecd9165fc4a
+receipt_sha256: none
 ---
 
 # Change Brief: Align AGENTS.md Windsurf legacy-artifacts and Claude tokenQualification
