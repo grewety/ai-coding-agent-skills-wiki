@@ -7,10 +7,10 @@ change_id: harden-ci-supply-chain-and-trusted-publishing-01m9vek1g2jhga4gavg1hym
 github_issue: 977
 lane: now
 status: active
-stage: pr-open
+stage: archiving
 prs: "#979"
-worktree_head: 577cf897a2facd323c694decd2d8630f41f0ef21
-next_action: Waiting for PR #979 checks to settle
+worktree_head: d9ab9a3b5eb7e9c7ccaaced13e204b3a0adbce02
+next_action: PR #979 merged at d9ab9a3b; awaiting archive closure PR
 gate: full-delivery
 track: security
 priority: 20
