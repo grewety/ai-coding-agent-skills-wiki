@@ -8,8 +8,8 @@ github_issue: 978
 lane: now
 status: active
 stage: reviewing
-worktree_head: e1dd7186066ed4cce93a69900b8890e5cf0977a8
-next_action: Supervisor running check-candidate and Opus 5.5 review
+worktree_head: 7cc169285ecbac07c687a3c641f507c32ac247b0
+next_action: Supervisor running R2 Opus 5.5 review
 gate: full-delivery
 track: loop-improvement
 priority: 10
