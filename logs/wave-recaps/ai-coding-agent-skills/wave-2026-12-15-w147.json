@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-15-w147",
+  "date": "2026-12-15",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-15-w147-verification.json",
+    "sha256": "0e264365fc52939360f15bb395e51a0213ca64277dabec01dea00e20c0c03c17"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-15-w147-friction.json",
+      "sha256": "a300f0a0641712ee82b863e2b68ec347b7fd5edb04a5dd691fa016e36c98e3be"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 147 ran both disjoint briefs in parallel Orca Codex Drivers (gpt-6.3-astra medium) and shipped both in ~41m total: ~4m startup/issue #978 creation/worktree --copy-node-modules/parallel launch; CI hardening (#977) completed Driver in 4m27s + Opus 5.5 R1 (55s) + 3-Low fix turn (2m12s) + R2 (45s) + PR #979 9-job Blacksmith matrix (~6m45s) -> merged at d9ab9a3b; onlyRoutes (#978) completed Driver in 6m39s + Opus 5.5 R1 changes-requested (85s) + 15-suite fix turn (7m40s) + R2 approve (53s) + rebase onto d9ab9a3b + post-rebase gate (3m26s) + PR #980 (~9m19s) -> merged at abd1d36d; batched archive PR #981 (28s archive + 44s Opus 5.5 closure review + 44s verify-fast CI) merged at c9f02ad4, followed by issue #977/#978 closures, install:local --update, and brief-ship.",
+    "preventable_roundtrips": "onlyRoutes R1 dropped two SKILL.md sentences asserted by tests/openspec-routing.test.mjs and tests/openspec-integration.test.mjs because the initial 8-file shard excluded those suites (~7m40s fix turn + R2 + post-rebase review). Any future edit to a ratcheted SKILL.md should run all SKILL.md-reading test suites in the initial Driver gate.",
+    "token_efficiency": "Parallel --keep-open Orca Codex Drivers handled both disjoint changes cleanly; pre-seeding the verified legacy-artifacts readiness note in phase-brief.md eliminated the W144/W146 preflight pause; 6 Supervisor-owned claude-opus-5-5 --host-auth reviews (43-85s each) completed with 0 permission_denials and 0 retries. Batched closure archived both changes in one openspec/**-only PR (#981) on fast-path CI (44s).",
+    "unexpected_footguns": "(1) Orca follow-up delivery on a reopened worker (ctx_05e58125ac5d) allocated a fresh terminal handle (term_41a1a89ecab241d3671141390537b889), requiring tui-idle wait re-arming on the returned terminal handle. (2) run-readonly-review.mjs --prior-head requires an ancestor of --head, so post-rebase exact-head verification uses a fresh review without --prior-review.",
+    "headroom_pressure": "check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on final commits. Final sizes at c9f02ad4: root AGENTS.md 30,647 B (73 B below 30,720 B warning cap), openspec-delivery/SKILL.md 30,008 B (at ratcheted 30,008 B cap, 45/46 files), openspec-integration/spec.md 34,471 B (29 B below 34,500 B cap), ci-supply-chain/spec.md 23,048 B. pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions in Wave 147: issue #978 creation, Low-finding fix turns, #979/#980/#981 merges, #977/#978 closures, and install:local --update all executed cleanly under the Wave-Train mandate.",
+    "plan_overhaul_actions": "Both Wave 147 briefs shipped and archived cleanly; projects/ai-coding-agent-skills/briefs/next/ and projects/wiki/briefs/next/ are empty, headroomAlerts is empty, and all 7 rules in runbooks/pitfalls.md are [external]. Per the anti-self-perpetuation stop rule, do not invent synthetic headroom briefs; halt the Wave-Train cleanly after recap, drift audit, and wiki main CI verification."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "14e6382105166806f27ac6bde8510d64d6a391bfecf60d13ee91b84a38bd0099",
+        "capability": "ci-supply-chain",
+        "head": "c9f02ad4237f040fb2e6c8ec2e203ecd9165fc4a",
+        "spec": "openspec/specs/ci-supply-chain/spec.md",
+        "paths": [
+          ".github/AGENTS.md",
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "4d247ad3e1d66a012dfb2949131b99a1fdd855760d8b0a9ce33f1b9dc94c9f87",
+        "capability": "openspec-integration",
+        "head": "c9f02ad4237f040fb2e6c8ec2e203ecd9165fc4a",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "openspec/config.yaml"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-15-w147-drift-findings.json",
+      "sha256": "f7dd962534ce00426f8bc245e11fca4771c4f3d34c92ed4a8bbf2b2b3e554fc2"
+    }
+  }
+}
