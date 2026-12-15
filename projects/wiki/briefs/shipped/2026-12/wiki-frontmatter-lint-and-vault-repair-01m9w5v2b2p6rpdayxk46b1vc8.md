@@ -5,13 +5,17 @@ project: wiki
 slug: wiki-frontmatter-lint-and-vault-repair
 change_id: wiki-frontmatter-lint-and-vault-repair-01m9w5v2b2p6rpdayxk46b1vc8
 github_issue: null
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: executing
 scope_paths: .gitignore, .github/workflows/wiki-check.yml, package.json, package-lock.json, projects/ai-coding-agent-skills/PROJECT.md, projects/ai-coding-agent-skills/briefs/shipped/, logs/, runbooks/supervisor-dispatch.md, scripts/frontmatter-lint.mjs, scripts/frontmatter-lint.test.mjs
 scope_specs: none
 depends_on: none
 updated: 2026-12-15
+shipped_date: 2026-12-15
+shipped_commit: b5f6756
+receipt_sha256: none
+summary: "Verified PROJECT.md quote fix, repaired 257 frontmatter values across 254 markdown files, and adopted standard yaml frontmatter linting in CI and tests"
 ---
 
 # Change Brief: Fix YAML Frontmatter Formatting and Adopt Frontmatter Linting
