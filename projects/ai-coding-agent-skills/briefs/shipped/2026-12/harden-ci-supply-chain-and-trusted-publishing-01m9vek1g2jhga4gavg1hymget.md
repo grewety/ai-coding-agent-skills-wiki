@@ -5,11 +5,11 @@ project: ai-coding-agent-skills
 slug: harden-ci-supply-chain-and-trusted-publishing
 change_id: harden-ci-supply-chain-and-trusted-publishing-01m9vek1g2jhga4gavg1hymget
 github_issue: 977
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: archiving
-prs: "#979, #981"
-summary: "Hardened all 4 CI/CD workflows with npm ci --ignore-scripts, retired NPM_TOKEN in favor of OIDC Trusted Publishing + fail-fast npm-token-retired job, updated docs/tests/specs, and closed #977"
+prs: "979, 981"
+summary: Hardened CI/CD workflows with npm ci --ignore-scripts and OIDC Trusted Publishing
 worktree_head: d9ab9a3b5eb7e9c7ccaaced13e204b3a0adbce02
 next_action: PR #979 merged at d9ab9a3b; awaiting archive closure PR
 gate: full-delivery
@@ -19,6 +19,9 @@ depends_on: none
 updated: 2026-12-15
 scope_paths: .github/workflows/ci.yml, .github/workflows/ci-runner-benchmark.yml, .github/workflows/publish-skills.yml, .github/workflows/release.yml, .github/AGENTS.md, docs/delivery-operations.md, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs, tests/workflow-hardening.test.mjs
 scope_specs: ci-supply-chain
+shipped_date: 2026-12-15
+shipped_commit: c9f02ad4237f040fb2e6c8ec2e203ecd9165fc4a
+receipt_sha256: none
 ---
 
 # Change Brief: Harden CI/CD supply chain and trusted publishing
