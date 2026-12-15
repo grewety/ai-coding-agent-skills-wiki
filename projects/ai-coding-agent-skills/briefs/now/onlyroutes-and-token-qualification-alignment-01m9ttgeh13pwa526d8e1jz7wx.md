@@ -7,9 +7,10 @@ change_id: onlyroutes-and-token-qualification-alignment-01m9ttgeh13pwa526d8e1jz7
 github_issue: 978
 lane: now
 status: active
-stage: reviewing
-worktree_head: 7cc169285ecbac07c687a3c641f507c32ac247b0
-next_action: Supervisor running R2 Opus 5.5 review
+stage: pr-open
+prs: "#980"
+worktree_head: 6691b463b1fb3c8373f402f0ae9d16ef549c3b68
+next_action: Waiting for PR #980 checks to settle
 gate: full-delivery
 track: loop-improvement
 priority: 10
