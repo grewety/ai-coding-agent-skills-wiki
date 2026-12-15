@@ -8,7 +8,8 @@ github_issue: 978
 lane: now
 status: active
 stage: archiving
-prs: "#980"
+prs: "#980, #981"
+summary: "Aligned Windsurf legacy-artifacts readiness exception across AGENTS.md/SKILL.md/docs, formalized run-readonly-review.mjs --host-auth vs tokenQualification, bumped openspec-delivery 1.29.2, and closed #978"
 worktree_head: abd1d36dbb56e24a2cd4541823940a29a7e67ce7
 next_action: PR #980 merged at abd1d36d; running batched archive closure PR
 gate: full-delivery

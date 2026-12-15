@@ -8,7 +8,8 @@ github_issue: 977
 lane: now
 status: active
 stage: archiving
-prs: "#979"
+prs: "#979, #981"
+summary: "Hardened all 4 CI/CD workflows with npm ci --ignore-scripts, retired NPM_TOKEN in favor of OIDC Trusted Publishing + fail-fast npm-token-retired job, updated docs/tests/specs, and closed #977"
 worktree_head: d9ab9a3b5eb7e9c7ccaaced13e204b3a0adbce02
 next_action: PR #979 merged at d9ab9a3b; awaiting archive closure PR
 gate: full-delivery
