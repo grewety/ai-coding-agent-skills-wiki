@@ -90,7 +90,7 @@ mcode.cmd exec \
   --input - < <review-prompt.txt>
 ```
 
-Always check the clean worktree before and after execution (`git status --porcelain` / `HEAD`) and inspect `stream-json` `tool_call` events to confirm only read-only calls occurred.
+Always check the clean worktree before and after execution (`git status --porcelain` empty and `git rev-parse HEAD` unchanged) for **both** Option A and Option B. Under Option B, `sandbox.filesystem.policy.mode: read_only` blocks writes rather than preventing out-of-scope reads by `read`, `grep`, or `glob`; post-run `stream-json` `tool_call` inspection detects disclosure rather than preventing it, so prefer Option A whenever the diff/packet fits inline.
 
 ## Output Formats
 
