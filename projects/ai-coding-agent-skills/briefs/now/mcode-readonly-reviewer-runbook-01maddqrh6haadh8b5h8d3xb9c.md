@@ -7,9 +7,9 @@ change_id: mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/985
 lane: now
 status: in-progress
-stage: candidate-review
-worktree_head: e20e9a5beb9786320b287c450a36c5ff6e8244ea
-next_action: "Supervisor running claude-opus-5-6 host-OAuth Candidate R1 review on e20e9a5beb9786320b287c450a36c5ff6e8244ea"
+stage: candidate-r2-review
+worktree_head: 692b89698b2a0c793f687e38e75c0d09326947eb
+next_action: "Supervisor running Candidate R2 review (claude-opus-5-6 + agy claude-opus-5-5-medium) on 692b89698b2a0c793f687e38e75c0d09326947eb"
 track: reliability
 priority: 80
 depends_on: none
