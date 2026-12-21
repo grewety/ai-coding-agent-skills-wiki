@@ -7,9 +7,9 @@ change_id: mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/985
 lane: now
 status: in-progress
-stage: implementing
+stage: awaiting-review-route-decision
 worktree_head: c9f02ad4237f040fb2e6c8ec2e203ecd9165fc4a
-next_action: "Driver (ctx_9b136e4c522c) freezing Goal Contract and implementing cli-efficiency.md + companions (approve-and-run)"
+next_action: "Decision Card B: authorize Wave 144/147 host-OAuth review split (claude 2.1.353 lacks tokenQualification)"
 track: reliability
 priority: 80
 depends_on: none
