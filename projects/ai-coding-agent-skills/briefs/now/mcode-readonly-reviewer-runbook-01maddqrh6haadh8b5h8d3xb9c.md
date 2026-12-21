@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: mcode-readonly-reviewer-runbook
 change_id: mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c
 github_issue: null
-lane: next
+lane: now
 status: brief
 track: reliability
 priority: 80
