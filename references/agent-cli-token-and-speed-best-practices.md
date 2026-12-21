@@ -3,12 +3,12 @@ title: AI Coding Agent CLI Best Practices — Token Efficiency & Execution Speed
 type: reference
 tags: [architecture, best-practices, tokens, performance, antigravity, codex, claude-code, grok, release-train]
 date: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # AI Coding Agent CLI Best Practices — Token Efficiency & Execution Speed
 
-> **Purpose:** Actionable, agent-specific practices for minimizing token consumption, preventing context drift, and speeding up autonomous and interactive execution across the coding agents used in our Release-Train stack (**Antigravity CLI `agy`**, **OpenAI Codex CLI `codex`**, **Claude Code CLI `claude`**, and **Grok CLI `grok`**). Synthesizes official guidance ([Antigravity CLI Best Practices](https://antigravity.google/docs/cli/best-practices/), [ChatGPT / OpenAI Codex Best Practices](https://learn.chatgpt.com/guides/best-practices), and [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices)) with empirical Wave 1–2 Release-Train telemetry. Machine-specific model pins and local paths stay in gitignored `_meta/local.md`.
+> **Purpose:** Actionable, agent-specific practices for minimizing token consumption, preventing context drift, and speeding up autonomous and interactive execution across the coding agents used in our Release-Train stack (**Antigravity CLI `agy`**, **OpenAI Codex CLI `codex`**, **Claude Code CLI `claude`**, **Grok CLI `grok`**, and operator-requested **MiniMax Code `mcode`**). Synthesizes official guidance ([Antigravity CLI Best Practices](https://antigravity.google/docs/cli/best-practices/), [ChatGPT / OpenAI Codex Best Practices](https://learn.chatgpt.com/guides/best-practices), and [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices)) with empirical Wave 1–2 Release-Train telemetry. Machine-specific model pins and local paths stay in gitignored `_meta/local.md`.
 
 ## 1. Cross-Agent Principles (High-Leverage Multipliers)
 
@@ -67,7 +67,15 @@ Grounded in [[runbooks/adapters/grok]] and [[references/agent-model-routing]]:
 - **Bound reasoning vs. packet size:** Avoid large inline review packets at `medium`/`high` reasoning (timeout risk) and avoid `low` on strict structured receipts (truncation risk); prefer `receipt-only` + smaller packet caps when opted in.
 - **Monitor via handover + timeout floor:** Skip `herdr agent wait` when `grok` runs detached background tasks; rely on `driver-handover.json` and the Supervisor timeout floor.
 
-## 6. Release-Train Wave Execution Checklist (Applied Wave 3+)
+## 6. MiniMax Code CLI (`mcode`, Operator-Requested Reviews)
+
+Grounded in [[runbooks/adapters/mcode]] and [[references/agent-model-routing]]:
+
+- **Prefer `--mode lightweight --no-ptc` for inline diff/packet reviews:** Strips all tools (`0` tool-schema overhead and zero MCP leakage) and pairs cleanly with `--output-format json --output-schema <file>` (`native_strict` on `minimax/MiniMax-M4`).
+- **Isolate `--mode standard` with a dedicated `--profile`:** `--config` alone does not disable the default profile's `mcp.json`, and redirecting `HOME`/`MINIMAX_DATA_DIR` breaks Token Plan OAuth. Use a dedicated `--profile` with empty `mcp.json` and `agents.default.tools: [read, grep, glob]`.
+- **Avoid `--permission off` and `mcode.ps1` stdin pipes:** `--permission off` disables permission checks (`bypassPermissions`); use `--permission smart`. On Windows, pass `--input -` via `mcode.cmd` or `node.exe cli.js` so stdin receives EOF cleanly.
+
+## 7. Release-Train Wave Execution Checklist (Applied Wave 3+)
 
 Apply these concrete rules on every wave dispatch to cut token burn and wall-clock time without weakening any governance invariant:
 

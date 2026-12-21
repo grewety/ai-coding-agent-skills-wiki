@@ -30,6 +30,7 @@ Hindsight `retain`, `recall`, and `reflect` support explicit episodic recall. Di
 - [Grok Build](grok.md) — Supervisor `monitor` (`herdr agent wait --timeout` fast path + `sleep` fallback)
 - [Codex CLI](codex.md) — Driver CLI ergonomics for Codex (`--approve-for-me`, `$` skills, Auto-review rules, sandbox gotchas)
 - [Hermes](hermes.md) — Profile separation (`-p <profile>`), governance overrides, and Direct-CLI vs. `irigate` review boundaries
+- [MiniMax Code](mcode.md) — Operator-requested read-only / second-opinion reviewer (`mcode exec`)
 - [[references/agent-model-routing]] — Role-based agent & model routing across subscription CLIs and token-priced gateways
 - [[references/agent-cli-token-and-speed-best-practices]] — Agent-specific token-efficiency & execution-speed guidelines (`agy`, `codex`, `claude`, `grok`)
 
@@ -50,6 +51,7 @@ Capabilities are recorded honestly so Supervisors never invent unsupported flags
 | **Herdr** | Tier 2 *(POSIX `herdr 0.9.5+` & native Windows `pwsh` Core `hc.exe 0.1.23`)* | Pane & agent host | `herdr agent wait --timeout` / `hc wait` fast path (paired with Supervisor floor) | Native `herdr` (POSIX) and `hc` (Windows Core) CLI | N/A (terminal host) | Agent restore integrations (`herdr integration`) | Fresh pane host (`herdr pane`) fallback | [herdr.md](herdr.md) |
 | **Hermes** | Tier 2 | Director → `verify-hermes` → project Supervisor (`chat --query-file <path> --oneshot`, unverified live) / executor / `irigate` | None. `hermes cron` heartbeat and in-flight push unverified | Orca `orca orchestration` or Herdr `hc wait` / `herdr agent wait` (handoff unverified) | Disabled pending private qualification of dispatch and Decision Gate replies | `hermes hooks` unverified with recap | Rotation unverified, manual `TRAIN.md` resume | [Hermes qualification](hermes.md#live-qualification) |
 | **Claude Code** | Tier 3 | Unadapted Driver / verified Direct-CLI Reviewer (`claude-opus-5-5`) | No native one-shot tool documented | External pane host ([Herdr](herdr.md) / [Orca](orca.md)) | Zero-touch Supervisor: `--dangerously-skip-permissions` | Native `SessionStart` hook (`node scripts/wiki.mjs recap`) | Fresh non-resumed CLI in new visible pane (`claude --dangerously-skip-permissions` when zero-touch) + handover pointer | Add before Driver use |
+| **MiniMax Code (`mcode`)** | Tier 3 | Operator-requested read-only / second-opinion reviewer (`mcode exec`, `MiniMax-M4`) | None (synchronous `mcode exec --timeout`) | External / headless (`mcode.cmd` or `node cli.js`) | Never use `--permission off` for review (disables checks); not adapted as Supervisor | None | Unadapted — fail closed in `scripts/session-rotation.mjs` | [mcode.md](mcode.md) |
 | **`pi`, `opencode`, `gemini`, `kilo`** | Tier 3 | Supported clients (unadapted as Supervisor) | Unverified | External pane host | Unverified — fail closed until installed & live-verified | Unverified | Fail closed in `scripts/session-rotation.mjs` until adapter & verified YOLO flag are added | Add before Supervisor use |
 
 ### Zero-Touch Supervisor YOLO Policy (Universal, Fail-Closed)
@@ -58,7 +60,7 @@ Whenever an operator explicitly requests **zero-touch / Wave-Train** supervision
 
 - **Verified zero-touch Supervisor flags:** `agy --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`, `claude --dangerously-skip-permissions`, `grok --always-approve`, and (once a reactive wakeup route is qualified) `hermes -p <profile> chat --yolo --accept-hooks`.
 - **Fail closed on unverified clients:** Never guess or invent YOLO flags for unadapted/uninstalled clients (`pi`, `opencode`, `gemini`, `kilo`, etc.). `scripts/session-rotation.mjs` must reject any agent without a live-verified YOLO specification until its binary `--help` is verified and an adapter sheet is added here.
-- **Role boundary:** Applies strictly to **zero-touch Supervisors**. Workspace-scoped Drivers keep their normal sandboxed approval modes (`codex --approve-for-me`, `agy --mode auto`), and Independent Reviewers NEVER use YOLO (they stay strictly read-only, e.g. `--permission-mode plan`).
+- **Role boundary:** Applies strictly to **zero-touch Supervisors**. Workspace-scoped Drivers keep their normal sandboxed approval modes (`codex --approve-for-me`, `agy --mode auto`), and Independent Reviewers NEVER use YOLO (they stay strictly read-only, e.g. `--permission-mode plan`, or for `mcode` `--mode lightweight` / isolated read-only profile with `--permission smart`—never `mcode --permission off`).
 
 ## Optional `SessionStart` Recap Hook (Zero-Daemon, Cross-Platform)
 
