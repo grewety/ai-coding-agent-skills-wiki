@@ -4,12 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: mcode-readonly-reviewer-runbook
 change_id: mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/985
 lane: now
 status: in-progress
-stage: proposing
+stage: charter-remediation
 worktree_head: c9f02ad4237f040fb2e6c8ec2e203ecd9165fc4a
-next_action: "Codex Driver (ctx_255f70a8ae2b) running OpenSpec propose -> freeze -> execute -> review -> finish-ready"
+next_action: "Driver (ctx_255f70a8ae2b) addressing Charter R1 findings before Charter R2"
 track: reliability
 priority: 80
 depends_on: none
