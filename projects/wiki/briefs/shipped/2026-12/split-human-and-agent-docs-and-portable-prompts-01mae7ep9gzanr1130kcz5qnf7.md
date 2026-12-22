@@ -5,14 +5,18 @@ project: wiki
 slug: split-human-and-agent-docs-and-portable-prompts
 change_id: split-human-and-agent-docs-and-portable-prompts-01mae7ep9gzanr1130kcz5qnf7
 github_issue: null
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: finish-ready
 worktree_head: c66fe172fd4bdd6ec335d9fe349ebc05b3222efc
 depends_on: none
 scope_paths: runbooks/agent-dispatch-contract.md, runbooks/supervisor-dispatch.md, concepts/operator-prompting-guide.md, concepts/getting-started.md, index.md, AGENTS.md
 next_action: "R2 approved (0 findings); holding at finish-ready while Track A (#988) finishes"
 updated: 2026-12-22
+shipped_date: 2026-12-22
+shipped_commit: 6173864196ea839db4bc6c5590e44b5f604a1e62
+receipt_sha256: none
+summary: "Deduplicated supervisor-dispatch.md, tagged human/agent audiences across AGENTS.md, concepts/getting-started.md, and agent-dispatch-contract.md, and aligned portable prompts"
 ---
 
 # Change Brief: Split human and AI-agent docs and make wave prompts portable
