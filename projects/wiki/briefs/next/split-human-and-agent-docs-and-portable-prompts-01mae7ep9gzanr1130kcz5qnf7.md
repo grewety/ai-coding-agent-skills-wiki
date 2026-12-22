@@ -5,7 +5,7 @@ project: wiki
 slug: split-human-and-agent-docs-and-portable-prompts
 change_id: split-human-and-agent-docs-and-portable-prompts-01mae7ep9gzanr1130kcz5qnf7
 github_issue: null
-lane: later
+lane: next
 status: brief
 depends_on: none
 scope_paths: runbooks/agent-dispatch-contract.md, runbooks/supervisor-dispatch.md, concepts/operator-prompting-guide.md, concepts/getting-started.md, index.md
