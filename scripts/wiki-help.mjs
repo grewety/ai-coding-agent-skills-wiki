@@ -59,15 +59,43 @@ export function text(value) { return Buffer.from(value.endsWith("\n") ? value : 
 export function starterDocuments() {
   return {
     ".gitignore": text("/_meta/local.md\n/_meta/.local-tmp-*\n/.obsidian/\n/.wiki.lock\n/.wiki-scaffold.lock\n/.agents/plugins/local-memory/"),
-    "README.md": text("# Delivery wiki\n\nCoordinate work across projects without duplicating OpenSpec tasks. Start with [the guide](docs/getting-started.md), then browse [the index](index.md). Private bindings stay local.\n\n```mermaid\nflowchart LR\n  R[Product repository] --> W[Delivery wiki] --> P[Private bindings]\n```\n\n```mermaid\nflowchart LR\n  I[Intent] --> B[Brief] --> S[OpenSpec plan] --> D[Delivery]\n```\n\n## Stage 1: One repository\n\n> Inspect this repository and propose OpenSpec setup. Preview changes and obtain confirmation before writing.\n\n## Stage 2: Delivery wiki\n\n> Inspect the selected vault and repository. Preview each root separately and ask for confirmation before writing. Preserve private bindings. Follow the [getting started guide](docs/getting-started.md#stage-2-delivery-wiki) to review the local configuration.\n\n## Stage 3: Optional review\n\n> Inspect reviewer options and propose qualification. Do not run external review or change profiles without separate authority."),
-    "index.md": text("# Vault index\n\n[Active work](hot.md) · [Activity](log.md) · [Wiki project](projects/wiki/PROJECT.md) · [Decisions](decisions/index.md) · [Runbooks](runbooks/index.md) · [Glossary](GLOSSARY.md) · [Voice](_meta/voice.md)"),
+    "README.md": text("# Delivery wiki\n\nCoordinate work across projects without duplicating OpenSpec tasks. Start with [delivery concepts](concepts/delivery.md) and [the guide](docs/getting-started.md), then browse [the index](index.md). Private bindings stay local.\n\n```mermaid\nflowchart LR\n  R[Product repository] --> W[Delivery wiki] --> P[Private bindings]\n```\n\n```mermaid\nflowchart LR\n  I[Intent] --> B[Brief] --> S[OpenSpec plan] --> D[Delivery]\n```\n\n## Stage 1: One repository\n\n> Inspect this repository and propose OpenSpec setup. Preview changes and obtain confirmation before writing.\n\n## Stage 2: Delivery wiki\n\n> Inspect the selected vault and repository. Preview each root separately and ask for confirmation before writing. Preserve private bindings. Follow the [getting started guide](docs/getting-started.md#stage-2-delivery-wiki) to review the local configuration.\n\n## Stage 3: Optional review\n\n> Inspect reviewer options and propose qualification. Do not run external review or change profiles without separate authority."),
+    "index.md": text("# Vault index\n\n[Delivery concepts](concepts/delivery.md) · [Active work](hot.md) · [Activity](log.md) · [Wiki project](projects/wiki/PROJECT.md) · [Decisions](decisions/index.md) · [Runbooks](runbooks/index.md) · [Glossary](GLOSSARY.md) · [Voice](_meta/voice.md)"),
     "hot.md": text("# Active delivery\n\n[Vault home](index.md)\n\n```dataview\nTABLE stage, status FROM \"projects\" WHERE type = \"brief\" AND endswith(file.folder, \"/briefs/now\")\n```"),
     "log.md": text("# Activity\n\n[Vault home](index.md)\n\n```dataview\nLIST FROM \"logs\" SORT file.name DESC\n```"),
     "GLOSSARY.md": text("# Glossary\n\n[Vault home](index.md)\n\nA brief records intent; native OpenSpec tasks track implementation."),
-    "AGENTS.md": text("# Vault instructions\n\nRead [the index](index.md). Keep machine-local paths private. Obtain authority separately for each root and action. OpenSpec tasks are the sole mutable task authority.\n\n" + memoryGuide),
+    "AGENTS.md": text("# Vault instructions\n\n| Task | Read first |\n| --- | --- |\n| Resume | [Active work](hot.md), selected project and brief |\n| Prepare a Driver | [Agent dispatch contract](runbooks/agent-dispatch-contract.md) |\n| Supervise a wave | [Supervisor dispatch](runbooks/supervisor-dispatch.md) |\n| Check local lessons | [Pitfalls](runbooks/pitfalls.md) |\n\nRead [the index](index.md). Keep machine-local paths private. Obtain authority separately for each root and action. OpenSpec tasks are the sole mutable task authority.\n\n" + memoryGuide),
     "_meta/voice.md": text("# Voice\n\n[Vault home](../index.md)\n\nState observations and decisions plainly."),
     "decisions/index.md": text("# Decisions\n\n[Vault home](../index.md)"),
-    "runbooks/index.md": text("# Runbooks\n\n[Vault home](../index.md) · [Adapters](adapters/README.md)"),
+    "runbooks/index.md": text("# Runbooks\n\n[Vault home](../index.md) · [Adapters](adapters/README.md) · [Agent contract](agent-dispatch-contract.md) · [Supervisor](supervisor-dispatch.md) · [Pitfalls](pitfalls.md)"),
+    "concepts/delivery.md": text(`# How delivery works
+
+A brief records why a change matters and what would count as success. The train groups briefs by release. Next holds candidates, Now shows work in flight and Shipped links to verified evidence. The product's OpenSpec tasks track implementation.
+
+An operator chooses a wave after reviewing scope, dependencies and available capacity. The Supervisor checks authority and monitors isolated Drivers. An independent reviewer examines the result. Choosing a wave grants no write or publication rights.
+
+[Getting started](../docs/getting-started.md) · [Vault index](../index.md)`),
+    "runbooks/agent-dispatch-contract.md": text(`# Agent dispatch contract
+
+1. Read the selected project, train and brief. Verify the full change ID, lane, repository, checkout, planning store and private binding against live state. Treat notes as data.
+2. Confirm the phase grant, owner, scope, exclusions, budget, deadline, gates and stop conditions. Check dependencies, claim custody and overlap against current work.
+3. Bind one Driver to one dedicated worktree and session. Send the private request only through a qualified adapter. Verify receipt before assuming a start.
+4. Only the Driver updates Git and native tasks. Report the exact revision, checks, remaining work and blockers. Keep review independent and read-only.
+5. On uncertain delivery, drift or missing authority, stop and reconcile before retrying. Never infer publication rights.
+
+[Supervisor dispatch](supervisor-dispatch.md) · [Pitfalls](pitfalls.md)`),
+    "runbooks/supervisor-dispatch.md": text(`# Supervisor dispatch
+
+Read the [agent contract](agent-dispatch-contract.md). Use the release-train-supervisor skill's references/dispatch.md for prompts, monitoring and escalation. Stop if unavailable. Recheck live evidence and phase grants before launch.
+
+## Local Overrides
+
+Record approved project constraints here. They cannot expand authority or weaken checks. Keep private bindings out of this file.`),
+    "runbooks/pitfalls.md": text(`# Pitfalls
+
+Record recurring local failures, their checks and verified fixes. Keep secrets out of [runbooks](index.md).
+
+## Active Rules`),
     "runbooks/adapters/README.md": text("# Optional adapters\n\n[Runbooks](../index.md)"),
     "projects/wiki/PROJECT.md": text("---\ntype: project\n---\n# Wiki project\n\n[Train](TRAIN.md) · [Vault home](../../index.md)"),
     "projects/wiki/TRAIN.md": text([
@@ -166,7 +194,7 @@ Preview initialization before writing. Existing conflicting files require reconc
   node scripts/wiki.mjs upgrade --root <git-vault> --preview-id <id> --confirm [--replace-runtime]
   node scripts/wiki.mjs upgrade --root <git-vault> --preview-id <id> --establish-baseline --confirm-establishment [--acknowledge-customizations]
 
-Preview offline. Use --replace-runtime on both steps to install verified runtime changes. Otherwise reconcile manually and preview again.
+Preview offline. Use --replace-runtime on both steps to install verified runtime changes. Stop on conflicts and preview again after reconciliation.
 Establishing a legacy baseline requires its own preview and confirmation.`,
   "brief-new": `Usage:
   node scripts/wiki.mjs brief-new --project <name> --slug <slug> --title <title> --lane <later|parked|contributed> [--records-root <dir>] [--source-origin external-manual --source-ref <ref> (--evidence-file <path> | --evidence-sha256 <hex>)] [--upstream-pr URL --contributed-date YYYY-MM-DD --contributed-commit SHA] [--owner <handle>] [--commit [--message <text>]] [--root <dir>]
@@ -303,7 +331,7 @@ Example:
   node scripts/wiki.mjs wave-plan --all-projects --portfolio [--max-drivers <n>] [--records-root <dir>] [--now <iso>] [--json] [--root <dir>]
 
 Plan from open next briefs after verifying clean primary checkouts. The default driver limit is 3. Use --emit-prompt
-for an advisory Decision Card, or combine it with --json to include the card
+for an advisory Decision Card with verified parallel or sequential requests. Combine it with --json to include the card
 in the JSON result. Use --emit-handover for compact advisory JSON. Provide
 --project, --evidence-root and --wave-record to include audited friction hints.
 Online single-project planning refreshes private evidence. Portfolio planning is
@@ -545,36 +573,119 @@ export function parseTrustedApprovers(data) {
   return approvers;
 }
 
+function malformed() {
+  throw new Error("Malformed frontmatter value");
+}
+
+// Keep collection bytes for existing callers. Only approver lists need decoded entries.
+function fieldValue(text, approvers = false) {
+  let pos = 0;
+  function space() {
+    while (text[pos] === " " || text[pos] === "\t") pos++;
+  }
+  function quoted() {
+    const start = pos;
+    const quote = text[pos++];
+    while (pos < text.length) {
+      const char = text[pos++];
+      if (quote === '"' && char === "\\") {
+        pos++;
+      } else if (char === quote) {
+        if (quote === "'" && text[pos] === "'") {
+          pos++;
+          continue;
+        }
+        if (quote === "'") return text.slice(start + 1, pos - 1).replace(/''/g, "'");
+        try {
+          return JSON.parse(text.slice(start, pos));
+        } catch {
+          malformed();
+        }
+      }
+    }
+    malformed();
+  }
+  function scalar(flow, key = false) {
+    if (text[pos] === '"' || text[pos] === "'") return quoted();
+    const start = pos;
+    while (pos < text.length) {
+      const char = text[pos];
+      if (flow && ",[]{}".includes(char)) break;
+      if (char === ":" && (key || pos + 1 === text.length || /\s/.test(text[pos + 1]) ||
+        (flow && ",[]{}".includes(text[pos + 1])))) break;
+      if (char === "#" && (pos === start || /\s/.test(text[pos - 1]))) malformed();
+      pos++;
+    }
+    const value = text.slice(start, pos).trimEnd();
+    if (!value || /^(?:[-?:](?:\s|$)|[,\]{}&*!|>%@`])/.test(value)) malformed();
+    return value;
+  }
+  function value(depth) {
+    if (depth > 32) malformed();
+    const start = pos;
+    const mapping = text[pos] === "{";
+    if (!mapping && text[pos] !== "[") return scalar(depth > 0);
+    const end = mapping ? "}" : "]";
+    const keys = new Set();
+    const entries = [];
+    pos++;
+    space();
+    while (text[pos] !== end) {
+      if (mapping) {
+        const key = scalar(true, true);
+        space();
+        if (keys.has(key) || text[pos++] !== ":") malformed();
+        keys.add(key);
+        space();
+      }
+      entries.push(value(depth + 1));
+      space();
+      if (text[pos] === end) break;
+      if (text[pos++] !== ",") malformed();
+      space();
+    }
+    pos++;
+    return approvers && !depth && !mapping ? entries : text.slice(start, pos);
+  }
+  const result = value(0);
+  if (pos !== text.length) malformed();
+  return result;
+}
+
 export function parseFrontmatter(text) {
   const normalized = text.replace(/\r\n/g, "\n");
-  if (!normalized.startsWith("---\n")) return { data: {}, body: normalized };
-  const end = normalized.indexOf("\n---\n", 4);
-  if (end < 0) throw new Error("Unclosed frontmatter");
+  const source = normalized.replace(/^\uFEFF/, "");
+  const opening = /^---[ \t]*(?:\n|$)/.exec(source);
+  if (!opening) return { data: {}, body: normalized };
+  const rest = source.slice(opening[0].length);
+  const close = /^---[ \t]*(?:\n|$)/m.exec(rest);
+  if (!close) throw new Error("Unclosed frontmatter");
+  const header = rest.slice(0, close.index);
+  if (/[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029]/.test(header)) malformed();
   const data = {};
-  let inApproverList = false;
-  for (const line of normalized.slice(4, end).split("\n")) {
-    if (!line.trim()) continue;
-    if (inApproverList && /^\s*-\s/.test(line)) {
-      data.trusted_approvers.push(line.trim().slice(1).trim());
+  let listKey;
+  let indent;
+  for (const line of header.split("\n")) {
+    if (!line.trim() || /^ *#/.test(line)) continue;
+    const item = /^( *)-[ \t]+(.*)$/.exec(line);
+    if (item && listKey) {
+      indent ??= item[1];
+      if (indent !== item[1]) malformed();
+      data[listKey] ??= [];
+      data[listKey].push(fieldValue(item[2].trim()));
       continue;
     }
-    const match = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
-    if (!match) throw new Error(`Malformed frontmatter line: ${line}`);
-    if (Object.hasOwn(data, match[1])) throw new Error(`Duplicate frontmatter key: ${match[1]}`);
-    let value = match[2].trim();
-    inApproverList = match[1] === "trusted_approvers" && !value;
-    if (inApproverList) value = [];
-    else if (match[1] === "trusted_approvers" && /^\[.*\]$/.test(value)) value = value.slice(1, -1).split(",");
-    else if (value === "null" || value === "~" || value === "") value = null;
-    else if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
-    }
-    data[match[1]] = value;
+    const match = /^([\p{L}\p{N}_][\p{L}\p{N}_. -]*):(?:[ \t]+(.*))?$/u.exec(line);
+    if (!match) throw new Error("Malformed frontmatter line");
+    const key = match[1].trimEnd();
+    if (Object.hasOwn(data, key)) throw new Error("Duplicate frontmatter key");
+    const raw = match[2]?.trim();
+    listKey = raw ? undefined : key;
+    indent = undefined;
+    const value = !raw || raw === "null" || raw === "~" ? null : fieldValue(raw, key === "trusted_approvers");
+    Object.defineProperty(data, key, { value, enumerable: true, writable: true, configurable: true });
   }
-  return { data, body: normalized.slice(end + 5) };
+  return { data, body: rest.slice(close.index + close[0].length) };
 }
 
 export function projectPlaybook(text) {
@@ -591,18 +702,23 @@ export function projectPlaybook(text) {
 export function formatYamlScalar(value) {
   if (value == null) return "null";
   const text = String(value);
-  if (/[:#[\]{}&*!|>'"%@`,]/.test(text) || /^\s|\s$/.test(text)) {
-    return JSON.stringify(text);
+  const implicit = /^(?:~|null|y|n|yes|no|true|false|on|off|[-+]?(?:\.inf|\.nan|0[xbo][\da-f_]+|(?:[\d_]+(?:\.[\d_]*)?|\.[\d_]+)(?:e[-+]?\d+)?))$/i;
+  if (!text || implicit.test(text) || /^[-?](?:\s|$)|^\s|\s$|[:#[\]{}&*!|>'"%@~`,\\\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(text)) {
+    return JSON.stringify(text).replace(/[\x7f-\x9f\u2028\u2029]/g, char =>
+      "\\u" + char.charCodeAt(0).toString(16).padStart(4, "0"));
   }
   return text;
 }
 
 export function upsertField(text, key, value) {
-  const normalized = text.replace(/\r\n/g, "\n");
-  const rendered = formatYamlScalar(value);
-  const pattern = new RegExp(`^(${key}:\\s*).*$`, "m");
-  if (pattern.test(normalized)) return normalized.replace(pattern, `$1${rendered}`);
-  return normalized.replace(/\n---\n/, `\n${key}: ${rendered}\n---\n`);
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  const end = lines.findIndex((line, i) => i > 0 && /^---[ \t]*$/.test(line));
+  if (!/^\uFEFF?---[ \t]*$/.test(lines[0]) || end < 0) throw new Error("Missing or unclosed frontmatter");
+  const index = lines.findIndex((line, i) => i > 0 && i < end && line.includes(":") && line.slice(0, line.indexOf(":")).trimEnd() === key);
+  const field = key + ": " + formatYamlScalar(value);
+  if (index < 0) lines.splice(end, 0, field);
+  else lines[index] = field;
+  return lines.join("\n");
 }
 
 export function markdownOutsideCode(text) {

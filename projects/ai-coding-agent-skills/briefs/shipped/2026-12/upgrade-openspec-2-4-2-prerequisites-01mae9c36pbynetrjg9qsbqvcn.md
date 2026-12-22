@@ -8,9 +8,9 @@ github_issue: 994
 prs: "995, 996"
 lane: shipped
 status: shipped
-stage: pr-open
-worktree_head: e5105964db658a3064e02439f893f481c4f149f8
-next_action: Watch PR #995 checks and settle before squash-merge
+stage: shipped
+worktree_head: a97e19313dd06b647838ac4460ed7ea5337fb09e
+next_action: "Shipped via PRs #995 and #996 (Issue #994 closed)"
 track: compatibility
 priority: 95
 depends_on: none

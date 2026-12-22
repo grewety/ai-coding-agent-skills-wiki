@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-22-w151",
+  "date": "2026-12-22",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-22-w151-verification.json",
+    "sha256": "96900e0f660032723369807dc87718ce9bb854fdf45b38baf159d450445930da"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w151-friction.json",
+      "sha256": "4a9b4ad5f10bff4741ac50e94888227d030fad93c101bf0e3083b222b2ca5560"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 151 shipped #994 across Step A R1->R3 (11m total: B1 global openspec-explore sync + Charter R1 1.76 USD -> R2 1.48 USD -> R3 0.84 USD 0 findings, auto-relayed approve-and-run) -> Step B (~24m: freeze 4161f140, 61 files updated, live WSL2 probe, 448 Node tests, build, check:candidate, commit e5105964) -> Candidate R1 (57s, 1.42 USD, 0 findings) + opengrep (0 findings) + Supervisor live WSL2 probe & 15-suite run (13m0s total, 434 passed, 14 skipped, 0 failed) -> Decision Card C1 -> PR #995 CI (7m39s, d6dcf763) -> Archive PR #996 (29s review 0.66 USD + 1m06s CI, a97e1931) -> Issue #994 closed & install:local --update.",
+    "preventable_roundtrips": "(1) Charter R1 needed the mandatory fenced openspec-goal-contract block and explicit multi-file openspec-explore Hermes exclusion; (2) Charter R2 caught that bare npm run test:openspec fails Linux assertion under Windows captureGates, requiring the explicit WSL2 NVM gate argv (wsl -d Ubuntu -- bash -c '. ~/.nvm/nvm.sh && node tests/openspec-cli-compatibility.mjs'); (3) Syncing global ~/.agents/skills/openspec-explore alongside global openspec CLI 2.4.2 upgrade avoids an extra mid-Step-A readiness roundtrip; (4) Candidate R1 and Archive R1 both approved cleanly on Round 1.",
+    "token_efficiency": "claude -p --model claude-opus-5-6 --effort medium --permission-mode plan (host OAuth, no --bare) completed all 5 reviews with 0 permission_denials (6.16 USD total: Charter 1.76/1.48/0.84 USD, Candidate 1.42 USD, Archive 0.66 USD) across one persistent Step A->B Orca Codex Driver session. Concurrent 9-suite execution ran 15 suites + WSL2 live probe + build in 13m0s.",
+    "unexpected_footguns": "(1) Upgrading global openspec CLI 2.4.1 -> 2.4.2 left ~/.agents/skills/openspec-explore stale (asks: true, globalSkills.write: definite), while in-repo openspec update --force would have deleted .windsurf/workflows/ routes and added .devin/skills/; isolated temp-HOME init + copying the 3 explore files resolved readiness cleanly; (2) In WSL2 Ubuntu, /usr/local/bin/node lacked a sibling npm whereas sourcing ~/.nvm/nvm.sh resolved node v26.15.1 + sibling npm cleanly without hardcoded host usernames.",
+    "headroom_pressure": "check:candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on e5105964 and 687977d8. Committed specs on a97e1931: delivery-wiki/spec.md = 35,969 / 36,000 B (31 B left), openspec-integration/spec.md = 34,471 / 34,500 B (29 B left), release-train-supervision/spec.md = 33,880 / 34,000 B (120 B left); openspec-delivery/SKILL.md = 30,008 / 30,008 B. pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Operator answered only A1 (host openspec upgrade + start), B1 (live ~/.agents/skills/openspec-explore profile refresh due to asks: true), and C1 (finish publication); Charter R1->R3 and auto-relayed Step B approve-and-run executed autonomously.",
+    "plan_overhaul_actions": "briefs/now/, briefs/next/, and briefs/later/ are empty across both projects. No open backlog, friction, or headroomAlert remains; halt cleanly after wiki main CI passes."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "98fdb3896a54d797a1b95311250483e6fd4dfb0836441bf2f5951dc9c15ba89a",
+        "capability": "ci-supply-chain",
+        "head": "a97e19313dd06b647838ac4460ed7ea5337fb09e",
+        "spec": "openspec/specs/ci-supply-chain/spec.md",
+        "paths": [
+          ".github/AGENTS.md",
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "a5083e8206757b8617a4d5567b78eb16cc6a35914ec5016495c8ad8a4bc8618b",
+        "capability": "delivery-wiki",
+        "head": "a97e19313dd06b647838ac4460ed7ea5337fb09e",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          ".gitignore",
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "776ad8dd2510e284c986ac285a1e0c03cf2eb2e19bce3a80cb5e1ad970736da3",
+        "capability": "local-skill-installation",
+        "head": "a97e19313dd06b647838ac4460ed7ea5337fb09e",
+        "spec": "openspec/specs/local-skill-installation/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "a817bdabaeb1a5ebbf79fc73b05b779dd020621728ac05f630316e82561ca977",
+        "capability": "openspec-integration",
+        "head": "a97e19313dd06b647838ac4460ed7ea5337fb09e",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "openspec/config.yaml"
+        ]
+      },
+      {
+        "request_id": "4761f1d57c49ba192ac3effb271c887d741297d3b53495d7722d15321cb03b7d",
+        "capability": "release-train-supervision",
+        "head": "a97e19313dd06b647838ac4460ed7ea5337fb09e",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w151-drift.json",
+      "sha256": "331e3c47201e42a2f2d37fe2575b034c922a6ac74829a1e036270f9d135fe622"
+    }
+  }
+}
