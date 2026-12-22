@@ -7,9 +7,10 @@ change_id: mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/985
 lane: now
 status: in-progress
-stage: finish-ready
+stage: pr-open
+prs: [986]
 worktree_head: 1dd4b3208a0269b15569afb181d969e30d3a20e4
-next_action: "Decision Card C awaiting operator finish publication authority for HEAD 1dd4b3208a0269b15569afb181d969e30d3a20e4"
+next_action: "Waiting on PR #986 required checks (verify + Aikido Security) before squash-merge and archive"
 track: reliability
 priority: 80
 depends_on: none
