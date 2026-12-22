@@ -7,9 +7,9 @@ change_id: upgrade-openspec-2-4-2-prerequisites-01mae9c36pbynetrjg9qsbqvcn
 github_issue: 994
 lane: now
 status: in_progress
-stage: implementing
-worktree_head: e7f6da5be1b61b89f9b59d8d6ab04804e304bda4
-next_action: Auto-relayed Step B (freeze commit, implement 2.4.2 changes, run all gates + WSL2 probe)
+stage: finish-ready
+worktree_head: e5105964db658a3064e02439f893f481c4f149f8
+next_action: Await Decision Card C (finish publication authority for #994)
 track: compatibility
 priority: 95
 depends_on: none
