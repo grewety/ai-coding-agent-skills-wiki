@@ -5,11 +5,12 @@ project: ai-coding-agent-skills
 slug: upgrade-openspec-2-4-2-prerequisites
 change_id: upgrade-openspec-2-4-2-prerequisites-01mae9c36pbynetrjg9qsbqvcn
 github_issue: 994
+prs: [995]
 lane: now
 status: in_progress
-stage: finish-ready
+stage: pr-open
 worktree_head: e5105964db658a3064e02439f893f481c4f149f8
-next_action: Await Decision Card C (finish publication authority for #994)
+next_action: Watch PR #995 checks and settle before squash-merge
 track: compatibility
 priority: 95
 depends_on: none
