@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-22-w150",
+  "date": "2026-12-22",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-22-w150-verification.json",
+    "sha256": "da941b0765d374c7c3387702a53b17d3487b7d5632c9be7ec0accc2bca61071a"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w150-friction.json",
+      "sha256": "f4edf1d78844f8750392010cf0bb1ae4310f50112eb79337bba8ed706f2584cb"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 150 shipped #991 across Step A (6m) + Charter R1->R2 (3m40s) -> auto-relayed Step B ca8d1e96 (18m26s) -> Candidate R1 (1m16s) -> R2 fix 89d11770 (14m9s, 613s concurrent 9-suite run) -> R3 fix f1e925ab (14m, 625s concurrent 9-suite run) -> R3 approve (30s) -> PR #992 CI (5m17s, eba3cfb6) -> Archive PR #993 (27s review + 1m27s CI, e7f6da5b) -> Issue #991 closeout and install:local --update.",
+    "preventable_roundtrips": "(1) Charter R1 needed bootstrap-and-migration.md and templates/vault-agents.md in scope plus explicit byte ceilings (2048/2048/1024 B); (2) Candidate R1/R2 needed 2 follow-up rounds in wiki-wave.mjs and wiki-overlap.mjs because active-Now custody/dependency separation, claim-mode blocker IDs, and nested path redaction were not tested on day 1; (3) Concurrent 9-suite execution (--test-concurrency=9) saved ~5-10m per verification pass vs sequential execution.",
+    "token_efficiency": "claude-opus-5-6 (--permission-mode plan, host OAuth without --bare) completed all 6 reviews cleanly (Charter R1 1.74 USD, R2 0.81 USD, Candidate R1 1.35 USD, R2 0.69 USD, R3 0.51 USD, Archive R1 0.34 USD) with 0 permission_denials across one persistent --keep-open Orca Codex Driver session.",
+    "unexpected_footguns": "(1) projectClaim projected foreign-claim across [...ids, ...now.keys()], letting another collaborator's active Now lease block unrelated selections; (2) conflictSummary unanchored /users|home|credentials/ regex over-redacted legitimate repo paths like src/users/list.mjs; (3) check-candidate rejects literal synthetic home path literals in tests (construct synthetically at runtime).",
+    "headroom_pressure": "check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on f1e925ab and 0d24b482. Archived specs shrank further: delivery-wiki/spec.md = 35,899 or 35,969 / 36,000 B (within cap), release-train-supervision/spec.md = 33,880 / 34,000 B (within cap). pitfalls.md stays at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions inside execution: Charter R1->R2 (0 drift), auto-relayed Step B approve-and-run, and Candidate R1/R2 fixes ran autonomously under AGENTS.md; operator answered only A1 (start) and C1 (finish publication).",
+    "plan_overhaul_actions": "briefs/now/ and briefs/next/ are empty across both projects. Only upgrade-openspec-2-4-2-prerequisites-01mae9c36pbynetrjg9qsbqvcn remains in projects/ai-coding-agent-skills/briefs/later/ (needs global host openspec upgrade 2.4.1 -> 2.4.2 before dispatch). Present A1/A2 Decision Card after wiki main CI verification."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "ac3cd8b13f8894bd660ae23c83cce828a22cefcef54353c2bf79cda7d7e4e1a9",
+        "capability": "delivery-wiki",
+        "head": "e7f6da5be1b61b89f9b59d8d6ab04804e304bda4",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          ".gitignore",
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "ae35a02eddf5ece2931789c6aed3d410fbd10abed19f28f5dfda6345fcc7a31e",
+        "capability": "release-train-supervision",
+        "head": "e7f6da5be1b61b89f9b59d8d6ab04804e304bda4",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w150-drift.json",
+      "sha256": "a8e3d4910ec1326ebd69b5d105514d744779b969a196d5109c2b7600041c066f"
+    }
+  }
+}
