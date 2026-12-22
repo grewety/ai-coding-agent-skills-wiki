@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: scaffold-portable-supervisor-contract-and-agent-docs
 change_id: scaffold-portable-supervisor-contract-and-agent-docs-01mae7eqr8jaw75fdt4hagjnvr
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/991
-lane: now
-status: in-progress
+github_issue: 991
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [992]
+prs: "992, 993"
 worktree_head: f1e925abc8e4178a4b9128977a4b5001f304fcbb
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, skills/delivery-operations/release-train-supervisor/, packages/delivery-wiki-cli/, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 next_action: "Waiting on PR #992 CI & Aikido checks before squash-merge and archive (#991)"
 updated: 2026-12-22
+shipped_date: 2026-12-22
+shipped_commit: e7f6da5be1b61b89f9b59d8d6ab04804e304bda4
+receipt_sha256: none
+summary: "Added canonical Option A dispatch pack in release-train-supervisor (1.25.0), separated human vs agent starter scaffolding & upgrade --replace-runtime docs in wiki-delivery-sync/@grewety/delivery-wiki (1.33.0), populated wave-plan --emit-prompt verified requests with active-custody/blocker diagnostics; merged PR #992, archived PR #993, closed #991"
 ---
 
 # Change Brief: Scaffold portable Option A supervisor contract and human/agent doc split
