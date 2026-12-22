@@ -7,10 +7,11 @@ change_id: split-human-and-agent-docs-and-portable-prompts-01mae7ep9gzanr1130kcz
 github_issue: null
 lane: now
 status: in-progress
-stage: implement
+stage: finish-ready
+worktree_head: c66fe172fd4bdd6ec335d9fe349ebc05b3222efc
 depends_on: none
 scope_paths: runbooks/agent-dispatch-contract.md, runbooks/supervisor-dispatch.md, concepts/operator-prompting-guide.md, concepts/getting-started.md, index.md, AGENTS.md
-next_action: "Parallel Driver finishing human/agent doc split in isolated wiki worktree"
+next_action: "R2 approved (0 findings); holding at finish-ready while Track A (#988) finishes"
 updated: 2026-12-22
 ---
 
