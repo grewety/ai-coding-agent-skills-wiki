@@ -6,7 +6,7 @@ updated: 2026-12-14
 
 # Supervisor Dispatch Runbook
 
-Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. Command flags live in [Harness Adapters](adapters/README.md). Gotchas live in [Operational Pitfalls](pitfalls.md). Per-agent token-efficiency and speed rules live in [[references/agent-cli-token-and-speed-best-practices]]. Canonical terms live in [Glossary](../GLOSSARY.md).
+Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. For fast, low-token boot read the compact [Agent Dispatch Contract](agent-dispatch-contract.md) first; use this file when hitting policy edge cases. Command flags live in [Harness Adapters](adapters/README.md). Gotchas live in [Operational Pitfalls](pitfalls.md). Per-agent token-efficiency and speed rules live in [[references/agent-cli-token-and-speed-best-practices]]. Canonical terms live in [Glossary](../GLOSSARY.md).
 
 ## 1. Mandatory Reactive Monitoring
 

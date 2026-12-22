@@ -1,11 +1,14 @@
 ---
 title: Operator Prompting & Brief-Writing Guide
 type: concept
+audience: human
 tags: [prompting, briefs, operator, release-train]
-updated: 2026-12-01
+updated: 2026-12-22
 ---
 
 # Operator Prompting & Brief-Writing Guide
+
+> **Audience:** Human operators (explanations, workflows, and brief-writing craft). AI agents should read `AGENTS.md` and the compact [Agent Dispatch Contract](../runbooks/agent-dispatch-contract.md) instead of loading this guide during routine execution.
 
 Practical craft for steering the [Release Train Operational Framework](release-train-framework.md) with minimal friction: supply **intent and real decisions** (3–4 short prompts per change), write 1-page briefs that converge in planning review, and keep routine execution out of your inbox.
 
@@ -49,15 +52,31 @@ Use these reference prompts when starting a fresh Supervisor session (standing r
 Act as Supervisor for projects/<name> per AGENTS.md. Reconcile live state, resume monitoring if work is in flight, or present the next Decision Card.
 ```
 
-**Parallel Wave (2+ disjoint briefs under 1-Touch Goal-Locked Autopilot and [Multiplexed Parallel Supervision](../runbooks/supervisor-dispatch.md#7-parallel-driver-slots--multiplexed-supervision)):**
+**Parallel Wave (preferred — generate real IDs, zero placeholders):**
+
+```sh
+node scripts/wiki.mjs wave-plan --project <name> --emit-prompt
+```
+
+Use the generated prompt directly so every `<change_id>` is verified and `overlap-check` is already satisfied.
+
+**Parallel Wave (skill-portable — works in starter vaults without `runbooks/supervisor-dispatch.md`):**
 
 ```text
-Act as Release-Train Supervisor for projects/<name> (and projects/wiki) per AGENTS.md under 1-Touch Goal-Locked Autopilot and Multiplexed Parallel Supervision (runbooks/supervisor-dispatch.md §7).
-Reconcile live state, verify overlap-check, and launch these disjoint briefs in parallel: <change_id_1>, <change_id_2> (plus any promoted wiki observations).
+Act as Release-Train Supervisor for projects/<name> using the release-train-supervisor skill.
+Reconcile live state, run wave-plan and overlap-check, and launch the recommended disjoint briefs in parallel.
 Monitor reactively, auto-relay on-brief freeze-ready continuations internally, and interrupt me only at verified finish-ready or a real governance gate.
 ```
 
-Append wave-only exceptions (such as reopening an existing issue or overriding a reviewer config for one wave) on a short extra bullet only when needed. *(Planned ergonomics: [[wave-planner-and-zero-prompt-dispatch-01m8rcp6dqjpyb0byb8hshr1xb]] will let the Supervisor analyze `briefs/next/` and propose parallel waves via a 1-digit Decision Card so you do not need to compose the parallel prompt manually.)*
+**Parallel Wave (full vault-runbook variant — requires `runbooks/supervisor-dispatch.md` and real IDs from `wave-plan`):**
+
+```text
+Act as Release-Train Supervisor for projects/<name> (and projects/wiki) per AGENTS.md and runbooks/agent-dispatch-contract.md (full rules: runbooks/supervisor-dispatch.md §7).
+Reconcile live state, verify overlap-check, and launch these verified disjoint briefs in parallel: <REAL_ID_A>, <REAL_ID_B>.
+Monitor reactively, auto-relay on-brief freeze-ready continuations internally, and interrupt me only at verified finish-ready or a real governance gate.
+```
+
+Append wave-only exceptions (such as reopening an existing issue or overriding a reviewer config for one wave) on a short extra bullet only when needed. *(See also [[scaffold-portable-supervisor-contract-and-agent-docs-01mae7eqr8jaw75fdt4hagjnvr]] for the Option A scaffold rollout.)*
 
 ### Exceptions-Only Modifiers
 

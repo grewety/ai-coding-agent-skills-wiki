@@ -9,6 +9,13 @@ updated: 2026-11-29
 Global navigation for this vault. Active and shipped briefs are collected dynamically via [Obsidian Dataview](https://github.com/blacksmithgu/obsidian-dataview) (or `node scripts/wiki.mjs view` in a terminal) so parallel worktrees never collide on this file.
 
 ## Control Plane
+### For AI Agents (compact runtime contracts)
+- [Agent Dispatch Contract](runbooks/agent-dispatch-contract.md) — Token-efficient Supervisor/Driver boot table, preflight, escalation matrix, and prompt portability contract
+- [Supervisor Dispatch](runbooks/supervisor-dispatch.md) — Full reactive monitoring, OpenSpec 2.4 store, SAST, rotation, and retro rules
+- [Operational Pitfalls](runbooks/pitfalls.md) — Promoted one-line operational rules
+- [Harness Adapters](runbooks/adapters/README.md) — Harness command sheets
+
+### For Humans (onboarding, concepts & dashboards)
 - [Getting Started](concepts/getting-started.md) — Starter setup guide, separation rule of thumb, basic architecture visuals, and copy-paste AI onboarding prompts (Linux, macOS, Windows)
 - [Glossary](GLOSSARY.md) — Canonical control-plane vocabulary and `_Avoid_` synonym list
 - [Release Train Framework](concepts/release-train-framework.md) — Harness-neutral release-train guide
@@ -16,9 +23,6 @@ Global navigation for this vault. Active and shipped briefs are collected dynami
 - [Hot Cache](hot.md) — Cross-project Dataview index for a fresh session
 - [Activity Log](log.md) — Dataview activity & release log (`shipped/YYYY-MM/` + `logs/YYYY-MM/`)
 - [Operator Voice](_meta/voice.md) — Operator communication style and Decision Card format
-- [Supervisor Dispatch](runbooks/supervisor-dispatch.md) — Reactive monitoring, launch hygiene, and escalation rules
-- [Operational Pitfalls](runbooks/pitfalls.md) — Promoted one-line operational rules
-- [Harness Adapters](runbooks/adapters/README.md) — Harness command sheets
 
 ## Projects
 - **ai-coding-agent-skills**
