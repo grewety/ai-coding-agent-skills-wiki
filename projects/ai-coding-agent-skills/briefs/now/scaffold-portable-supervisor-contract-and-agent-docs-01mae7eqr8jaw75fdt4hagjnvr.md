@@ -7,12 +7,12 @@ change_id: scaffold-portable-supervisor-contract-and-agent-docs-01mae7eqr8jaw75f
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/991
 lane: now
 status: in-progress
-stage: candidate-r1-review
-worktree_head: ca8d1e960031b1679fb2078c14b15e76bdd57bcd
+stage: candidate-r2-review
+worktree_head: 89d11770e733eaaa69b83a4717c1417b50b88c4b
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, skills/delivery-operations/release-train-supervisor/, packages/delivery-wiki-cli/, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
-next_action: "Supervisor running claude-opus-5-6 Candidate R1 review on ca8d1e96 for #991"
+next_action: "Supervisor running claude-opus-5-6 Candidate R2 delta review on 89d11770 for #991"
 updated: 2026-12-22
 ---
 
