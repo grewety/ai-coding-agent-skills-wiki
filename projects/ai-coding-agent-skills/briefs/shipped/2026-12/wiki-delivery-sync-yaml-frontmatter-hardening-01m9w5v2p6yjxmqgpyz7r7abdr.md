@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-yaml-frontmatter-hardening
 change_id: wiki-delivery-sync-yaml-frontmatter-hardening-01m9w5v2p6yjxmqgpyz7r7abdr
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/988
-lane: now
-status: in-progress
+github_issue: 988
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [989]
+prs: "989, 990"
 worktree_head: 973c68a6f0841e9514a258fe245f5208a751dd36
 track: reliability
 priority: 85
@@ -17,6 +17,10 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, ski
 scope_specs: delivery-wiki
 next_action: "R3 approved (0 findings); awaiting consolidated Decision Card C for #988 + wiki split"
 updated: 2026-12-22
+shipped_date: 2026-12-22
+shipped_commit: 1cbf6fea7858b9826680489e89c0310b7f8dc4cc
+receipt_sha256: none
+summary: "Hardened formatYamlScalar/parseFrontmatter, updated all 4 wiki writers, added vault-wide YAML header & brief scalar checks in wiki-check and structural list check in wiki-issue-intake (wiki-delivery-sync 1.32.3, delivery-operations 1.40.4); merged PR #989, archived PR #990, closed #988"
 ---
 
 # Change Brief: Harden YAML Frontmatter Serialization and Validation in wiki-delivery-sync
