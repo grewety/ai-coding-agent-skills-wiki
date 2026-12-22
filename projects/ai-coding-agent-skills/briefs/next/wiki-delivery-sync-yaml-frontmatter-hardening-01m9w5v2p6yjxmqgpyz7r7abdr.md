@@ -5,14 +5,14 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-yaml-frontmatter-hardening
 change_id: wiki-delivery-sync-yaml-frontmatter-hardening-01m9w5v2p6yjxmqgpyz7r7abdr
 github_issue: null
-lane: later
+lane: next
 status: brief
 track: reliability
 priority: 85
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-publication-evidence.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, tests/delivery-wiki-cli.test.mjs
 scope_specs: delivery-wiki
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 # Change Brief: Harden YAML Frontmatter Serialization and Validation in wiki-delivery-sync
