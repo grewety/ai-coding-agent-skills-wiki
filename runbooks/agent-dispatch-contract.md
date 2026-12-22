@@ -20,7 +20,7 @@ updated: 2026-12-22
 | 4 | Target `projects/<name>/PROJECT.md`, `TRAIN.md`, `briefs/now/*.md` | Single-change relay already anchored |
 | 5 | `node scripts/wiki.mjs reconcile` | — |
 | 6 | Matching file in `runbooks/adapters/` | Before first Driver command only |
-| 7 | `runbooks/supervisor-dispatch.md` §-specific rule | Only when hitting an edge case (OpenSpec 2.4 store, SAST, rotation, retro) |
+| 7 | Read `runbooks/supervisor-dispatch.md` §§1–6 before launching or monitoring a Driver | Skip only sections unrelated to the current operation (§7 for parallel slots, §8 at wave close, §9 for rotation) |
 
 ## 2. Preflight Gate (Before Any Launch)
 
