@@ -4,11 +4,14 @@ type: brief
 project: ai-coding-agent-skills
 slug: scaffold-portable-supervisor-contract-and-agent-docs
 change_id: scaffold-portable-supervisor-contract-and-agent-docs-01mae7eqr8jaw75fdt4hagjnvr
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/991
 lane: now
-status: brief
+status: in-progress
+stage: propose
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, skills/delivery-operations/release-train-supervisor/, packages/delivery-wiki-cli/, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
+scope_specs: delivery-wiki, release-train-supervision
+next_action: "Codex Driver running Step A (openspec propose + strict validation) for #991"
 updated: 2026-12-22
 ---
 
