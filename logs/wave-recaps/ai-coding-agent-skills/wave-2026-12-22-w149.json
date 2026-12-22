@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-22-w149",
+  "date": "2026-12-22",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-22-w149-verification.json",
+    "sha256": "43c93f67046e97c415156e7116728a1728b190dfc6d57b5d2f4bab5d718f8f88"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w149-friction.json",
+      "sha256": "13eca52b9aa324e8dfb08fbab327f6db37b35fea63a173ea150f4f655b0e9cba"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Cross-repo parallel Wave 149 ran Track B (wiki doc split: e508f742 -> R1 1 Low doc-mismatch -> c66fe17 R2 approve -> merged on wiki main 6173864 & brief-shipped during PR #989 CI wait) in parallel with Track A (#988 wiki-delivery-sync YAML frontmatter hardening: Charter R1->R2 0-drift auto-relayed -> Step B 80176eb0 -> Candidate R1 2 Low/R2 1 Low -> R3 973c68a6 approve -> PR #989 CI 8m21s merged 930c90aa -> Archive R1 22s -> PR #990 CI 1m27s merged 1cbf6fea, closed #988, install:local --update).",
+    "preventable_roundtrips": "(1) Allowing YAML block lists in parseFrontmatter introduced a 2-round defect loop (validateBrief scalarBriefFields missing 7 scalar fields including prs/classification/superseded_by, and wiki-issue-intake reference equality on parsed arrays); auditing consumers of parseFrontmatter up front eliminates R1/R2 fix loops. (2) Running all 9 suites sequentially in one node --test invocation took ~20m on Windows vs running delivery-operations-supervisor.test.mjs concurrently with the other 8 suites (~10m).",
+    "token_efficiency": "Using claude-opus-5-6 directly (--permission-mode plan without --bare) achieved 0 permission_denials across all 7 independent reviews in Wave 149 (wiki R1/R2 + #988 Charter R1/R2 + #988 Candidate R1/R2/R3 + Archive R1), while overlapping Track B closeout inside PR #989's 8m CI window saved ~5m wall time.",
+    "unexpected_footguns": "(1) laterText in wiki-heartbeat.mjs emits roi_metric as an unquoted JSON flow mapping ({...}), which must stay valid alongside ordinary-note YAML block lists; (2) tests/delivery-wiki-cli.test.mjs referenced in the backlog brief does not exist upstream (tests live in tests/delivery-operations*.test.mjs); (3) removing a Windows linked worktree containing a node_modules junction fails Permission denied on cleanup unless its Orca terminal is closed first and the NTFS junction removed with rmdir.",
+    "headroom_pressure": "check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on 973c68a6 and b9806c48. Archived openspec/specs/delivery-wiki/spec.md sits at 35,994 / 36,000 UTF-8 bytes (-1 B vs prior 35,995 B, 6 bytes below cap). runbooks/pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions inside execution: Charter R1->R2 (0 drift), auto-relayed Step B approve-and-run, and Candidate R1/R2 defect fixes all executed cleanly under AGENTS.md, interrupting only at A1 (promote/start) and C1 (finish publication).",
+    "plan_overhaul_actions": "Wave 149 shipped both #988 (ai-coding-agent-skills) and split-human-and-agent-docs (wiki), leaving briefs/now/ and briefs/next/ empty across both projects. Two concrete briefs remain in projects/ai-coding-agent-skills/briefs/later/: scaffold-portable-supervisor-contract-and-agent-docs-01mae7eqr8jaw75fdt4hagjnvr and newly minted upgrade-openspec-2-4-2-prerequisites-01mae9c36pbynetrjg9qsbqvcn (needs global openspec 2.4.2 upgrade on Supervisor host before dispatch). Present next-wave Decision Card after main CI verification."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "35fb82eb8f5a34736385cda94dcdfdb342d6ad4758a7450a53dfb26e44dfc31b",
+        "capability": "delivery-wiki",
+        "head": "1cbf6fea7858b9826680489e89c0310b7f8dc4cc",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          ".gitignore",
+          "AGENTS.md",
+          "README.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w149-drift.json",
+      "sha256": "8ea7bdea0590748a6a4e78dfb5f2fb6347433cd7a53b1397be7db55c111342d5"
+    }
+  }
+}
