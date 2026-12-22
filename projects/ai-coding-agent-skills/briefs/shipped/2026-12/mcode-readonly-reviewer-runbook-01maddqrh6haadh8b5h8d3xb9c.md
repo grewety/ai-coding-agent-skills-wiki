@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: mcode-readonly-reviewer-runbook
 change_id: mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/985
-lane: now
-status: in-progress
+github_issue: 985
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [986]
+prs: "986, 987"
 worktree_head: 1dd4b3208a0269b15569afb181d969e30d3a20e4
 next_action: "Waiting on PR #986 required checks (verify + Aikido Security) before squash-merge and archive"
 track: reliability
@@ -17,6 +17,10 @@ depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: release-train-supervision
 updated: 2026-12-22
+shipped_date: 2026-12-22
+shipped_commit: bf332fbc15d43110653d5806783a169abbccdf1d
+receipt_sha256: none
+summary: "Added operator-requested MiniMax mcode read-only reviewer runbook to cli-efficiency.md (release-train-supervisor 1.24.1, delivery-operations 1.40.3); merged PR #986, archived PR #987, closed #985"
 ---
 
 # Change Brief: Add MiniMax mcode operator-requested read-only reviewer runbook to skills
