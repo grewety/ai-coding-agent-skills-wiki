@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: scaffold-portable-supervisor-contract-and-agent-docs
 change_id: scaffold-portable-supervisor-contract-and-agent-docs-01mae7eqr8jaw75fdt4hagjnvr
 github_issue: null
-lane: later
+lane: next
 status: brief
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, skills/delivery-operations/release-train-supervisor/, packages/delivery-wiki-cli/, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
