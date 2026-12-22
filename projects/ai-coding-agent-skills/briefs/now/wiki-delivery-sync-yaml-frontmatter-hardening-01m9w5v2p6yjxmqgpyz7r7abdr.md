@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-yaml-frontmatter-hardening
 change_id: wiki-delivery-sync-yaml-frontmatter-hardening-01m9w5v2p6yjxmqgpyz7r7abdr
 github_issue: null
-lane: next
+lane: now
 status: brief
 track: reliability
 priority: 85
