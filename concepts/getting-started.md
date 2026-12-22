@@ -1,13 +1,16 @@
 ---
 title: Getting Started — Multi-Project Setup & Agent Onboarding
 type: concept
+audience: human
 tags: [getting-started, onboarding, setup, cross-platform, release-train]
-updated: 2026-12-13
+updated: 2026-12-22
 ---
 
 # Getting Started — Multi-Project Setup & Agent Onboarding
 
-A practical starter guide for **humans and AI coding agents** adopting spec-driven OpenSpec delivery and an Obsidian release-train wiki across a new set of projects on **Linux, macOS, or Windows**.
+> **Audience: Human Operators** · AI agents should start with `AGENTS.md` and the [Agent Dispatch Contract](../runbooks/agent-dispatch-contract.md).
+
+Set up OpenSpec delivery and an Obsidian release-train wiki on Linux, macOS or Windows.
 
 ---
 
@@ -17,7 +20,7 @@ Ad-hoc AI coding breaks down in two places: **context evaporates between chat se
 
 This approach pairs two lightweight, Git-native layers that you can adopt one step at a time:
 
-- **In each product repository (`OpenSpec + Companion Skills`):** Specifications and `tasks.md` live in the selected planning root. An isolated **Driver** worktree plans, implements, runs deterministic gates, and passes an **independent read-only AI review** before you inspect a PR—reducing routine delivery to **2 human decisions per change** (`Approve & Run` and `Finish`).
+- **In each product repository (`OpenSpec + Companion Skills`):** Specifications and `tasks.md` live in the selected planning root. An isolated **Driver** worktree plans, implements, runs deterministic gates, and passes an **independent read-only AI review** before you inspect a PR. The diagrams show manual approval. Under this vault’s autopilot, a frozen plan can continue automatically after strict validation and a zero-finding `charter-v1` review if goal, scope and invariants match the brief. Publication still requires `finish` or an explicit Wave-Train grant.
 - **Across your repositories (`Markdown Delivery Wiki`):** A Git-tracked Obsidian vault replaces Jira/Linear. Self-contained 1-page **Briefs** move across directory lanes (`now / next / later / parked / shipped/YYYY-MM`), Obsidian Dataview renders live dashboards with **zero merge conflicts**, and a **Supervisor** session resumes any project from a single line.
 
 ```mermaid
@@ -99,7 +102,7 @@ Use `npx @grewety/delivery-wiki init` for a new vault. For a managed vault with 
 
 ## Let Your AI Agent Set Everything Up (Copy-Paste Prompts)
 
-Install the companion skills in your preferred coding host (Claude Code / Claude Desktop, Codex CLI, Antigravity, or Hermes), then paste the prompt for the stage you want. Start with **Stage 1** or jump straight to **Stage 2** for multiple repositories.
+Install the companion skills in your preferred coding host (Claude Code / Claude Desktop, Codex CLI, Antigravity, or Hermes), then paste the prompt for the stage you want. Start with **Stage 1** or jump straight to **Stage 2** for multiple repositories. Replace the bracketed paths, project names and reviewer choice before pasting. Setup alone grants no launch or publication authority.
 
 ```mermaid
 flowchart TD
@@ -112,7 +115,7 @@ flowchart TD
 Use this when trying the workflow on one repository before creating a cross-project wiki:
 
 ```text
-Use openspec-delivery to check my local prerequisites (Node 22.20+, Git, OpenSpec CLI, and Windows core.longpaths if on Windows) and prepare <PATH_TO_REPO> for Goal-First OpenSpec delivery. Identify the planning root first. Keep external forks free of setup files. For in-repo planning, inspect existing files and show me a preview of any openspec/ initialization or AGENTS.md additions before writing anything.
+Use openspec-delivery to check my local prerequisites (Node 22.20+, Git, OpenSpec CLI, and Windows core.longpaths if on Windows) and prepare <PATH_TO_REPO> for Goal-First OpenSpec delivery. Identify the planning root and verify the project’s OpenSpec pin first. This stage requires no wiki. Keep external forks free of setup files. For in-repo planning, inspect existing files and show me a preview of any openspec/ initialization or AGENTS.md additions before writing anything.
 ```
 
 ### Stage 2 — Create a Multi-Project Delivery Wiki Vault (+5 min)
@@ -129,6 +132,7 @@ Follow these rules strictly:
 2. Scaffold directory-based Dataview lanes (projects/<slug>/briefs/{now,next,later,parked,shipped/}), TRAIN.md, PROJECT.md, hot.md, index.md, log.md, GLOSSARY.md, _meta/voice.md, projects/wiki/, scripts/, and .githooks/pre-commit, using standard GitHub-compatible relative Markdown links for static pages.
 3. Verify _meta/local.md and .obsidian/ are gitignored and untracked BEFORE writing any local filesystem paths into _meta/local.md. Never place machine-local paths in tracked files.
 4. Enable git config core.hooksPath .githooks (and verify core.longpaths=true on Windows), then run wiki-check, doctor, and reconcile and show me the results.
+5. Check whether wave-plan supports --emit-prompt and whether runbooks/supervisor-dispatch.md exists. If absent, check for the release-train-supervisor skill. Do not launch a wave.
 ```
 
 ### Stage 3 — Add an Independent AI Reviewer & Low-Touch Supervision (Optional)
@@ -136,7 +140,7 @@ Follow these rules strictly:
 Once Stages 1–2 work, add an automatic read-only reviewer (`claude`, `codex`, or `grok`) so routine implementation cycles self-verify before interrupting you:
 
 ```text
-Use openspec-delivery setup to discover my installed CLI coding agents, preview a standalone Direct-CLI reviewer configuration for <PROJECT_SLUG> using <claude|codex|grok> in my OS config directory (outside the Git worktree and outside ephemeral verification records), and run a read-only --probe check after I confirm.
+Use openspec-delivery setup to discover my installed CLI coding agents, preview a standalone Direct-CLI reviewer configuration for <PROJECT_SLUG> using <claude|codex|grok> in my OS config directory (outside the Git worktree and outside ephemeral verification records), and run a read-only --probe check after I confirm. Report reviewer readiness separately from Supervisor readiness. Keep the probe read-only and do not dispatch Drivers.
 ```
 
 ---
@@ -164,6 +168,21 @@ When an operator pastes a prompt above, the executing agent **must** enforce the
 1. **Open `<PATH_TO_NEW_WIKI>` in Obsidian** and enable the community **Dataview** plugin (start at `index.md` or `projects/<slug>/TRAIN.md`), or browse the vault directly on GitHub.
 2. **Mint your first 1-page Change Brief** (mint `<slug>-<ulid>` once; never rename across lanes):
    ```sh
-   node scripts/wiki.mjs brief-new --project <slug> --slug first-feature --title "First feature" --lane next
+   node scripts/wiki.mjs brief-new --project <slug> --slug first-feature --title "First feature" --lane later
    ```
-3. **Start any fresh Supervisor session** by pasting the single resume line at the top of `projects/<slug>/TRAIN.md`—see [Operator Prompting Guide](operator-prompting-guide.md) for the 2-touch reply vocabulary (`approve and run`, `finish`).
+   Fill in the goal, scope and hard invariants. Commit the brief, then use `brief-move` with its exact minted ID to promote it to `next` when ready. Commit the move and verify both primary checkouts are clean.
+3. **Generate a wave prompt** from the vault root with your project slug.
+   ```sh
+   node scripts/wiki.mjs wave-plan --project <slug> --emit-prompt
+   ```
+   Check the selected briefs before pasting the prompt. Use only verified IDs. If the plan is empty, inspect or adjust the backlog and stop. For a single-change resume, use the line in `projects/<slug>/TRAIN.md`.
+
+**Starter vaults** without `runbooks/supervisor-dispatch.md` can use this prompt with the installed `release-train-supervisor` skill. Replace `<slug>` with your project slug.
+
+```text
+Act as Release-Train Supervisor for projects/<slug> using the release-train-supervisor skill.
+Reconcile live state and run wave-plan. Stop on an empty plan or failed preflight. Launch only recommended disjoint briefs after overlap-check passes.
+Monitor reactively. Auto-relay only validated, zero-finding charter-v1 freezes with no goal, scope or invariant drift. Stop at finish-ready or a real governance gate.
+```
+
+Use the [Operator Prompting Guide](operator-prompting-guide.md) full-vault prompt only when both dispatch runbooks exist and you have real IDs from the plan.

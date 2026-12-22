@@ -1,5 +1,7 @@
 # Supervisor Bootstrap Contract
 
+Use the [Agent Dispatch Contract](runbooks/agent-dispatch-contract.md) for boot, preflight, escalation and prompt portability. Fresh Supervisors complete all steps below.
+
 This repository is an operational Obsidian wiki. It is **not** a second task list. For a software repository, OpenSpec `tasks.md` inside that repository remains the sole mutable task authority. Control-plane adaptations live in `projects/wiki/` and never become a second product task list.
 
 ## Fresh-Session Startup (Read Order)
@@ -8,9 +10,9 @@ This repository is an operational Obsidian wiki. It is **not** a second task lis
 2. Read `_meta/voice.md` (operator style and Decision Card format).
 3. Read `_meta/local.md` if present (gitignored local paths, host pins, and worker homes).
 4. Read every project `PROJECT.md` and `TRAIN.md` linked from `hot.md`, plus any active briefs in `projects/<name>/briefs/now/`.
-5. Read `runbooks/supervisor-dispatch.md` before launching or monitoring any Driver pane.
-6. Run `node scripts/wiki.mjs reconcile` and verify OpenSpec prerequisite readiness on the Supervisor host (`openspec --version` and `node scripts/wiki.mjs env-probe --json` / `doctor`) against the target project's pinned OpenSpec version before dispatch. Stop and emit a Decision Card (e.g., if `openspec update --force` or global tool install/upgrade is needed) rather than launching Drivers against a missing or outdated OpenSpec CLI. If `reconcile` reports drift against live git/GitHub, update the affected brief in `briefs/now/` before any Driver command.
-7. Read the matching file in `runbooks/adapters/` before the first Driver command.
+5. Run `node scripts/wiki.mjs reconcile` and verify OpenSpec prerequisite readiness on the Supervisor host (`openspec --version` and `node scripts/wiki.mjs env-probe --json` / `doctor`) against the target project's pinned OpenSpec version before dispatch. Stop and emit a Decision Card (e.g., if `openspec update --force` or global tool install/upgrade is needed) rather than launching Drivers against a missing or outdated OpenSpec CLI. If `reconcile` reports drift against live git/GitHub, update the affected brief in `briefs/now/` before any Driver command.
+6. Read the matching `runbooks/adapters/` file before the first Driver command.
+7. Before launch or monitoring, read the applicable rules in `runbooks/supervisor-dispatch.md` (§§1–6 for dispatch, §7 for parallel slots, §8 at wave close, §9 for rotation).
 
 ## Standing Rules
 

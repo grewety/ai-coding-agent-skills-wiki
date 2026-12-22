@@ -1,25 +1,28 @@
 ---
 title: Supervisor Dispatch Runbook
 type: runbook
-updated: 2026-12-14
+audience: ai-agent
+updated: 2026-12-22
 ---
 
 # Supervisor Dispatch Runbook
 
-Standing procedure for a Supervisor session driving a background Driver pane through an OpenSpec change. For fast, low-token boot read the compact [Agent Dispatch Contract](agent-dispatch-contract.md) first; use this file when hitting policy edge cases. Command flags live in [Harness Adapters](adapters/README.md). Gotchas live in [Operational Pitfalls](pitfalls.md). Per-agent token-efficiency and speed rules live in [[references/agent-cli-token-and-speed-best-practices]]. Canonical terms live in [Glossary](../GLOSSARY.md).
+Start with the [Agent Dispatch Contract](agent-dispatch-contract.md) §§1–2 for boot and preflight, §5 for portable wave prompts. Apply the detailed rules below at each gate.
+
+[Harness Adapters](adapters/README.md) · [Operational Pitfalls](pitfalls.md) · [[references/agent-cli-token-and-speed-best-practices]] · [Glossary](../GLOSSARY.md)
 
 ## 1. Mandatory Reactive Monitoring
 
-1. **Arm a fast-wakeup status wait + timeout floor on launch or unblock.** In the same turn that you start a Driver or relay an operator decision (`approve`, `authorize`, `finish`, `retry`), arm the reactive check from [Harness Adapters](adapters/README.md):
-   - **Native status fast path (when supported):** Use [Orca](adapters/orca.md) `orca orchestration` push wakeups (inside Orca), or pair a background `herdr agent wait <pane_id> --timeout <ms>` ([Herdr](adapters/herdr.md), when `herdr agent get` confirms a supported foreground agent) / `ORCA terminal wait --for tui-idle --timeout-ms <ms>` ([Orca](adapters/orca.md), for supported TUIs) with the timeout floor so early completions or blockers wake the Supervisor in `< 1s`.
-   - **Mandatory timeout fallback floor (always active for plain/unsupported terminals and missed screen transitions):**
+1. **Arm the adapter wait and timeout together** in the launch or unblock turn, including after relaying `approve`, `authorize`, `finish` or `retry`.
+   - Target `< 1s` wakeups via Orca orchestration push, `herdr agent wait <pane_id> --timeout <ms>` in the background when `herdr agent get` confirms a supported foreground agent, or `ORCA terminal wait --for tui-idle --timeout-ms <ms>` for supported TUIs.
+   - Always keep the fallback for unsupported terminals and missed transitions.
      - Proposal, freeze, 1-packet review, or PR checks: **3–4 minutes (`180–240s`)**
      - Multi-packet review, full implementation, or a PR fix: **5–6 minutes (`300–360s`)**
 2. **Chain checks until a real stop or completion.**
    - On wakeup, read `$RECORDS_ROOT/<change_id>/driver-handover.json` first when present and fresh (see §6), falling back to the pane/terminal adapter only when the file is missing, malformed, or stale (or to guard against [Herdr](adapters/herdr.md) `default_known_agent_idle_fallback` on unrecognized approval dialogs before sending input). Always cross-check Git/GitHub with `node scripts/wiki.mjs reconcile`, and follow [Operational Pitfalls](pitfalls.md) for worktree status during a Direct-CLI review.
-   - If the Driver is still working (for example, when the timeout floor fired mid-phase), emit a **1-line progress update** and **immediately arm the next check** in the same turn. Never resend a prompt solely because a wait timed out.
+   - Still working? Give a 1-line update and re-arm in the same turn. A timeout alone never warrants resending a prompt.
    - Stop only for a **real governance gate** (numbered Decision Card, recommendation `1`) or **terminal completion**.
-3. **On terminal completion,** confirm the clean baseline, then run `node scripts/wiki.mjs brief-ship` to stamp and `git mv` the brief into `briefs/shipped/YYYY-MM/<change_id>.md`. Global Dataview boards (`TRAIN.md`, `index.md`, `hot.md`, `log.md`) update automatically with zero edits.
+3. **On terminal completion**, verify a clean baseline and matching integration, archive and receipt evidence before `node scripts/wiki.mjs brief-ship` stamps and moves the brief to `briefs/shipped/YYYY-MM/<change_id>.md`. Leave Dataview boards untouched.
 
 ## 2. Driver Launch Hygiene
 
@@ -72,17 +75,15 @@ On a store-aware runtime run `node scripts/wiki.mjs doctor` and `node scripts/wi
 
 ## 3. Escalation Filter (1-Touch Goal-Locked Autopilot & Zero-Confirmation Default)
 
-- **Escalate immediately (numbered Decision Card, option `1` recommended):**
-  - Goal/scope trade-offs, dropping a capability, weakening a hard invariant, or material drift between a frozen `Goal Contract` and the operator-dispatched brief
-  - Paid external runs exceeding configured automatic caps
-  - Destructive/irreversible choices or genuinely ambiguous user-visible product direction where no clear zero-drift default exists
-  - Real security or CI findings that cannot be fixed in-scope or need an explicit false-positive PR-thread disposition. **Local-CLI Trust-Boundary Filter:** on local serverless CLI verifiers (`change-guard.mjs`, `protected-finish.mjs`), separate genuine logic/custody bugs (fix with regression tests) from inherent caller-supplied-argument objections (no external KMS/signing server) and recommend dispositioning and resolving the latter on first occurrence instead of chasing diminishing re-scans.
-  - **`finish` publication authority** (the single routine operator gate per change once a brief is dispatched, when not pre-authorized by a Wave-Train mandate)
-- **Handle internally without interrupting the operator (NEVER emit a rubber-stamp confirmation card):**
-  - **Zero-drift approach & remediation choices:** Whenever goal, scope, and hard invariants remain unchanged, spend stays inside configured caps, and option `1` is the safe, reversible engineering default (e.g., choosing a clean implementation structure, adding regression tests, fixing a deterministic CI/review defect, re-running a verified `steps: []` runner outage), **execute the default directly and log a 1-line audit note** instead of asking the operator to confirm the approach.
-  - Pane checks, Git/PR status, multi-turn implementation continuations, and local security scans of `main` (including unchanged baseline Hermes v16 cautions)
-  - Intra-phase review framing/transport retries and Cycle-1 baseline `approach` resets within the project's automatic spend cap (`PROJECT.md`)
-  - **On-brief Frozen-Plan `approve and run` continuation:** when a frozen plan passes strict validation + `0`-finding `charter-v1` review with zero goal, scope, or invariant drift from the dispatched brief
+Apply the [Agent Dispatch Contract](agent-dispatch-contract.md) §3 matrix. Never request routine confirmation.
+
+- **Stop immediately** with a numbered Decision Card (recommend option `1`) for goal/scope trade-offs, dropped capabilities, weakened invariants, frozen `Goal Contract` drift, paid runs above automatic caps, destructive or irreversible choices, or ambiguous product direction without a safe default. Require explicit `finish` publication authority unless the Wave-Train mandate already grants it.
+- **Security and CI:** Escalate findings outside scope or requiring explicit false-positive PR-thread disposition. Apply the **Local-CLI Trust-Boundary Filter** to serverless verifiers (`change-guard.mjs`, `protected-finish.mjs`). Fix genuine logic/custody bugs with regression tests. For inherent caller-supplied argument objections absent external KMS/signing, recommend disposition and resolution on first occurrence.
+- **Handle internally** and log a 1-line audit note:
+  - Execute safe reversible option `1` within cap and without goal/scope/invariant drift, including regression tests, deterministic CI/review fixes and verified `steps: []` runner outage retries.
+  - Check panes and Git/PR status, continue implementation and scan `main` locally (including unchanged baseline Hermes v16 cautions).
+  - Retry review framing/transport and reset Cycle-1 baseline `approach` within the `PROJECT.md` automatic cap.
+  - Relay `approve and run` only for on-brief frozen plans with strict validation, `0`-finding `charter-v1` review and zero goal/scope/invariant drift.
   - **Automatic 2-round cross-family escalation:** when the primary reviewer (`codex` `gpt-6.2-astra`) reaches 2 candidate rounds without converging and there is zero goal/scope/invariant drift, apply the `Local-CLI Trust-Boundary Filter` (fix genuine functional bugs, record dispositions for theoretical local-CLI TOCTOU/ACL nitpicks) and run a `$0`-marginal-cost cross-family second opinion via `agy --model claude-opus-5-5-medium --mode plan --disable-slash-commands` without emitting a Decision Card
   - Verifying `receipt.json` SHA-256 and live GitHub Pages byte parity
   - Updating the active brief's frontmatter (`stage`, `next_action`, `prs`, `worktree_head`) and running `brief-ship` on closeout
