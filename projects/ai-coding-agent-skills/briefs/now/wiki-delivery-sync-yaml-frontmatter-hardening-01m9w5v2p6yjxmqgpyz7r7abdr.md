@@ -7,7 +7,8 @@ change_id: wiki-delivery-sync-yaml-frontmatter-hardening-01m9w5v2p6yjxmqgpyz7r7a
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/988
 lane: now
 status: in-progress
-stage: finish-ready
+stage: pr-open
+prs: [989]
 worktree_head: 973c68a6f0841e9514a258fe245f5208a751dd36
 track: reliability
 priority: 85
