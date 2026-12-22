@@ -7,14 +7,14 @@ change_id: wiki-delivery-sync-yaml-frontmatter-hardening-01m9w5v2p6yjxmqgpyz7r7a
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/988
 lane: now
 status: in-progress
-stage: implement
-worktree_head: b93e1edfdb48168c6d825eef532acd718bb41e88
+stage: candidate-r1-review
+worktree_head: 80176eb047e3e8be1eb3592d2c69ca5302df2b88
 track: reliability
 priority: 85
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-publication-evidence.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, tests/delivery-wiki-cli.test.mjs
 scope_specs: delivery-wiki
-next_action: "Charter R2 approved (0 findings, 0 drift); Driver executing Step B implement & gates for #988"
+next_action: "Supervisor running claude-opus-5-6 Candidate R1 review on 80176eb0 for #988"
 updated: 2026-12-22
 ---
 
