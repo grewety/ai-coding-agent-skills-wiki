@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-2026-12-22-w148",
+  "date": "2026-12-22",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-2026-12-22-w148-verification.json",
+    "sha256": "d14bd11e5d817ab9596acf8821130bb7b54007977831190fb2594ae2233030f4"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w148-friction.json",
+      "sha256": "c54ba5b0aedba2a30523dcf667b660bf9cecca4c40fc9e5ca70cc37eee73a903"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 148 shipped mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c (#985) across Feature PR #986 (758fd664, ~5m32s Blacksmith matrix + Aikido CI) and Archive PR #987 (bf332fbc, ~1m27s verify-fast + Aikido CI), after R1-R3 Charter refinements -> R4 claude-opus-5-5 approve, R1/R2 dual-model Candidate approvals (claude-opus-5-6 + agy claude-opus-5-5-medium), bounded Low test fix 1dd4b320 + claude-opus-5-6 R3 delta approve (10s), Archive review approve (47s), worktree retirement, Issue #985 closure, and local install update across 4 targets.",
+    "preventable_roundtrips": "(1) Charter R1-R3 took multiple wording passes before R4 approval; (2) Driver gpt-6.3-astra hit 'Selected model is at capacity' during full tests/delivery-operations-supervisor.test.mjs (~9m wall time on Windows) on the 1-line test alternation fix, requiring Supervisor worker-stop + local commit/gate completion; (3) running full npm test (tests/test-shards.mjs) under native Windows pwsh without Git usr/bin on PATH hit 4 POSIX spawn sh ENOENT failures in native-installation.test.mjs and publishing.test.mjs whereas targeted Windows suites passed (91+194 pass, 0 fail).",
+    "token_efficiency": "Reused one persistent worktree and Orca Codex Driver session across implementation and Low-fix rounds; switched Supervisor host-OAuth reviews from broken run-readonly-review.mjs --client claude (Grep permission_denials under --restricted) directly to claude -p --model claude-opus-5-6 --permission-mode plan without --bare, achieving 0 permission_denials across Candidate R1 + R2 (0.88 USD) + R3 (0.22 USD, 10s) + Archive PR (0.37 USD, 47s). Supervisor session compacted once before R2 completion and stayed focused on verified state afterward.",
+    "unexpected_footguns": "(1) mcode 0.8.9 requires dedicated --profile <name> with empty mcp.json because --config alone still loads default profile MCP servers, rejects --permission ask, treats --permission off as allow-all, hangs on mcode.ps1 stdin pipe (requires mcode.cmd/node cli.js), and hardcodes local_changes in exec review; (2) gpt-6.3-astra capacity reconnect at tail of 9m Windows test suite; (3) 4 POSIX-shell tests in npm test require sh on PATH on Windows.",
+    "headroom_pressure": "check-candidate reported 0 failures, 0 warnings, and 0 headroomAlerts on 1dd4b320 and 16f38ae6. Projected and archived openspec/specs/release-train-supervision/spec.md sits at 33,911 / 34,000 UTF-8 bytes (89 bytes below cap). runbooks/pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Decision Card A (start), Decision Card B (host-OAuth split vs tokenQualification pin), and Decision Card C (finish publication gate) were genuine governance gates under AGENTS.md; no extra interruptions occurred inside R1-R3 implementation or Archive PR #987.",
+    "plan_overhaul_actions": "projects/ai-coding-agent-skills/briefs/now/, briefs/next/, and projects/wiki/briefs/now/, next/ are all empty; two existing briefs remain in projects/ai-coding-agent-skills/briefs/later/. No headroomAlerts or fixable unrecorded pitfalls remain (all 7 pitfalls.md rules are [external]). Halt cleanly after wave-recap, drift audit, wiki main CI check, and Publish skills verification."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "939efe595de351e5ee7ff3e63ee131cfb3366f62af3d0300a0293a905775c401",
+        "capability": "release-train-supervision",
+        "head": "bf332fbc15d43110653d5806783a169abbccdf1d",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-2026-12-22-w148-drift.json",
+      "sha256": "f0ec914ac850931f8636a24f7e8d90882cc7eed6f4304de58c1ff00d546f4bf9"
+    }
+  }
+}
