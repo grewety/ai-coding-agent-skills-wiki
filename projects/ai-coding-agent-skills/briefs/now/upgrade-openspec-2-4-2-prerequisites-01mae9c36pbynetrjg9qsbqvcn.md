@@ -4,13 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: upgrade-openspec-2-4-2-prerequisites
 change_id: upgrade-openspec-2-4-2-prerequisites-01mae9c36pbynetrjg9qsbqvcn
-github_issue: null
-lane: later
-status: brief
+github_issue: 994
+lane: now
+status: in_progress
+stage: proposing
+worktree_head: e7f6da5be1b61b89f9b59d8d6ab04804e304bda4
+next_action: Propose and freeze OpenSpec v2.4.2 upgrade charter (Step A)
 track: compatibility
 priority: 95
 depends_on: none
-scope_paths: .github/workflows/ci.yml, AGENTS.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, docs-lab/, docs/, skills/software-development/AGENTS.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-next/SKILL.md, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, tests/
+scope_paths: .github/workflows/ci.yml, AGENTS.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, scripts/build-release-notes.mjs, docs-lab/, docs/, openspec/specs/, skills/software-development/AGENTS.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/openspec-next/SKILL.md, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/
 scope_specs: ci-supply-chain, delivery-wiki, openspec-integration, release-train-supervision, local-skill-installation
 updated: 2026-12-22
 ---
