@@ -7,14 +7,14 @@ change_id: wiki-delivery-sync-yaml-frontmatter-hardening-01m9w5v2p6yjxmqgpyz7r7a
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/988
 lane: now
 status: in-progress
-stage: candidate-r1-review
-worktree_head: 80176eb047e3e8be1eb3592d2c69ca5302df2b88
+stage: candidate-r2-review
+worktree_head: 2ce9a9eb0a3d055f8ec3a826fe99be97a3ad587b
 track: reliability
 priority: 85
 depends_on: none
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-publication-evidence.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, tests/delivery-wiki-cli.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-publication-evidence.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, tests/delivery-operations.test.mjs
 scope_specs: delivery-wiki
-next_action: "Supervisor running claude-opus-5-6 Candidate R1 review on 80176eb0 for #988"
+next_action: "Supervisor running claude-opus-5-6 Candidate R2 delta review on 2ce9a9eb for #988"
 updated: 2026-12-22
 ---
 
