@@ -7,15 +7,15 @@ change_id: mcode-readonly-reviewer-runbook-01maddqrh6haadh8b5h8d3xb9c
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/985
 lane: now
 status: in-progress
-stage: candidate-r2-review
-worktree_head: 692b89698b2a0c793f687e38e75c0d09326947eb
-next_action: "Supervisor running Candidate R2 review (claude-opus-5-6 + agy claude-opus-5-5-medium) on 692b89698b2a0c793f687e38e75c0d09326947eb"
+stage: finish-ready
+worktree_head: 1dd4b3208a0269b15569afb181d969e30d3a20e4
+next_action: "Decision Card C awaiting operator finish publication authority for HEAD 1dd4b3208a0269b15569afb181d969e30d3a20e4"
 track: reliability
 priority: 80
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: release-train-supervision
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Change Brief: Add MiniMax mcode operator-requested read-only reviewer runbook to skills
