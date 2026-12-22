@@ -7,12 +7,13 @@ change_id: scaffold-portable-supervisor-contract-and-agent-docs-01mae7eqr8jaw75f
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/991
 lane: now
 status: in-progress
-stage: finish-ready
+stage: pr-open
+prs: [992]
 worktree_head: f1e925abc8e4178a4b9128977a4b5001f304fcbb
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, skills/delivery-operations/release-train-supervisor/, packages/delivery-wiki-cli/, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
-next_action: "R3 approved (0 findings); Decision Card C awaiting finish publication authority for #991"
+next_action: "Waiting on PR #992 CI & Aikido checks before squash-merge and archive (#991)"
 updated: 2026-12-22
 ---
 
