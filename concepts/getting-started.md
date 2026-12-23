@@ -77,7 +77,7 @@ You do **not** need external databases, servers, or full-rig automation on Day 1
 | Requirement | Linux | macOS | Windows |
 | :--- | :--- | :--- | :--- |
 | **Runtime** | Node `22.20.0+`, Git | Node `22.20.0+`, Git | Node `22.20.0+`, Git for Windows (`core.longpaths=true`) |
-| **Core CLI & Skills** | OpenSpec CLI `2.4.0+` (standalone `openspec install` or npm) + [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills) (`openspec-development` & `delivery-operations`) | Same | Same |
+| **Core CLI & Skills** | OpenSpec CLI `2.4.2+` (standalone `openspec install` or npm) + [`grewety/ai-coding-agent-skills`](https://github.com/grewety/ai-coding-agent-skills) (`openspec-development` & `delivery-operations`) | Same | Same |
 | **Wiki CLI** | `@grewety/delivery-wiki` (`init` / `upgrade`) | Same | Same |
 | **Optional UI & GitHub** | Obsidian (`Dataview` plugin), `gh` CLI | Same | Same |
 | **Standalone Config** | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `~/.config/openspec-delivery/<project>/` (`$XDG_CONFIG_HOME`) | `%APPDATA%\openspec-delivery\<project>\` |
