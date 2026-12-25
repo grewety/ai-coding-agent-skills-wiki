@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: headroom-domain-splits
 change_id: headroom-domain-splits-01mapn3ckpmca6619f1qs95ags
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 1019
+lane: now
+status: executing
+stage: propose
 prs: []
 track: architecture
 priority: 80
 depends_on: headroom-single-source-limits-01mapn381r3q3khyk8mvn0ct4g
 scope_paths: openspec/specs/release-train-supervision/spec.md, openspec/specs/openspec-integration/spec.md, openspec/specs/delivery-wiki/spec.md, openspec/specs/external-contribution-intake/spec.md, skills/delivery-operations/wiki-delivery-sync/scripts/, scripts/check-candidate-contracts.mjs, tests/
 scope_specs: release-train-supervision, openspec-integration, delivery-wiki, external-contribution-intake
-next_action: "Queued behind Phase 2 (headroom-single-source-limits)"
+next_action: "Wave 7 Codex Driver executing Phase 3 in isolated worktree"
 updated: 2026-12-25
 ---
 
