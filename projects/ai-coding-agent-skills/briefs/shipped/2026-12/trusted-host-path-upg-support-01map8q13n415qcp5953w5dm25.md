@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: trusted-host-path-upg-support
 change_id: trusted-host-path-upg-support-01map8q13n415qcp5953w5dm25
-github_issue: null
-lane: now
-status: finish-ready
+github_issue: "1006"
+lane: shipped
+status: shipped
 stage: finish-ready
-prs: []
+prs: "1007, 1008"
 track: reliability
 priority: 85
 depends_on: none
@@ -17,6 +17,10 @@ scope_specs: openspec-integration
 next_action: "Awaiting Decision Card D finish authority (issue, PR, CI, merge, archive, ship)"
 worktree_head: 363ff54652fda10a39b8bdf69339f7cce55b4f90
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 35f8db48d96c842a5d86e5515ea49e28e3dd404e
+receipt_sha256: none
+summary: "Allow POSIX 0775 paths under verified 0700 dirs or sole-member UPG with SELinux dot support (AIR 0.38.28, delivery 1.29.4)"
 ---
 
 # Change Brief: Allow sole-member User Private Group directories in POSIX `trustedHostPath`
