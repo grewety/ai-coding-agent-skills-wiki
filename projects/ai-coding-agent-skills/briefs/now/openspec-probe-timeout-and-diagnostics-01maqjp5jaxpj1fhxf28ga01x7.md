@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-probe-timeout-and-diagnostics
 change_id: openspec-probe-timeout-and-diagnostics-01maqjp5jaxpj1fhxf28ga01x7
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1036
 lane: now
 status: in-progress
-stage: proposing
+stage: implementing
 track: loop-improvement
 priority: 20
 depends_on: none
