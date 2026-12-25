@@ -41,6 +41,7 @@ Bring our repository instruction architecture in line with 2026 frontier-model a
 3. **Slim root `AGENTS.md` to `< 12 KB` / `< 150` lines (eliminating Codex's cumulative 32 KiB truncation risk):**
    - Put exact commands first, concise `Always / Ask First / Never` boundaries, and links to deeper `docs/` / `CONTRIBUTING.md`.
    - Move detailed operational prose and already-CI-enforced recitals out to `docs/` and deterministic checks — **never drop an invariant**; verify every moved rule remains enforced in code, tests, or linked canonical docs.
+   - **Restore clarity compressed in `697d72b3` (`#948`) and `08f97822` (`#1013`):** verify owning `docs/*.md` guides retain the full explicit wording and pointers lost during the Dec 13 Codex-budget squeeze (`docs-lab/` ownership, `docs/configurable-backends.md`, `docs/openspec-operator-runbook.md#records-and-scratch-retention`, `docs/openspec-metadata.md`, `docs/openspec-review-configuration.md`, `README.md` 300-line/16 KB rule, full `propose-to-finish-ready` / `low-touch` / native-copy / cumulative-packet-cap prose, and `"explicit reason"` for skipped OS fixtures).
 4. **Refactor `openspec-delivery/SKILL.md` (`30,008` B exception) via progressive disclosure:**
    - Move verbose workflow detail into Tier 3 `references/` files so `SKILL.md` acts as a crisp Tier 2 router under `< 500` lines (aligned with `autonomous-implementation-review/SKILL.md` and the repo's default `SKILL.md` budget).
    - Retire the `30,008` B grandfather exception once below the default ceiling.
