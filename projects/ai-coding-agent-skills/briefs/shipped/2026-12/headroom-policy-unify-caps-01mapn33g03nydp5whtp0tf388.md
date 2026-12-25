@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: headroom-policy-unify-caps
 change_id: headroom-policy-unify-caps-01mapn33g03nydp5whtp0tf388
-github_issue: 1011
-lane: now
-status: finish-ready
+github_issue: "1011"
+lane: shipped
+status: shipped
 stage: finish-ready
-prs: []
+prs: "1013, 1015"
 track: architecture
 priority: 95
 depends_on: none
@@ -17,6 +17,10 @@ scope_specs: openspec-integration, delivery-wiki, release-train-supervision
 next_action: "Awaiting Decision Card J finish authority (PR, CI, merge, archive, ship)"
 worktree_head: 5755d931d51aecc94ba6d059d9e1600fc2a7a6fd
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 08f97822430188873fa364e3c1421e9d97cc5417
+receipt_sha256: none
+summary: "Phase 1 headroom redesign: unified spec caps (38250/45000), shared 60-file packageFileMaximum, standing rules 8-10 in AGENTS.md and CONTRIBUTING.md (#1011, PR #1013/#1015)"
 ---
 
 # Change Brief: Headroom Phase 1 — Unify spec caps, decouple file counts, and codify no-quality-degradation rule
