@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: harden-readfile-containment-982
 change_id: harden-readfile-containment-982-01maphvagq2snntprzqqb07s0w
 github_issue: 982
-lane: later
+lane: now
 status: ready
 stage: brief
 prs: []
