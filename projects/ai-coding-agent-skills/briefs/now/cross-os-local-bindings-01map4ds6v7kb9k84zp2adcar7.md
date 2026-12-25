@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: cross-os-local-bindings
 change_id: cross-os-local-bindings-01map4ds6v7kb9k84zp2adcar7
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 prs: []
