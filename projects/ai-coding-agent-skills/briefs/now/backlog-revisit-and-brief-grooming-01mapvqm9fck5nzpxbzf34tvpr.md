@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: backlog-revisit-and-brief-grooming
 change_id: backlog-revisit-and-brief-grooming-01mapvqm9fck5nzpxbzf34tvpr
-github_issue: null
-lane: next
-status: brief
-stage: brief
+github_issue: "#1025"
+lane: now
+status: active
+stage: propose
 priority: 35
 depends_on: workflow-next-step-skill-hints-01mapvdkme2eeskcv45f728n60
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, docs/delivery-operations.md, docs/getting-started.md, tests/
@@ -37,7 +37,7 @@ Inspected at `grewety/ai-coding-agent-skills` commit `144a3720` and `ai-coding-a
 ## Scope
 
 ### 1. Read-only backlog audit helper (`wiki.mjs brief-audit`)
-Add `node scripts/wiki.mjs brief-audit --project <name> [--json] [--root <dir>]` (read-only) to inspect all open briefs in `next/`, `later/`, and `parked/` and report:
+Add the planned `brief-audit --project <name> [--json] [--root <dir>]` subcommand (read-only) to inspect all open briefs in `next/`, `later/`, and `parked/` and report:
 - **Stale `scope_paths`:** declared paths that no longer exist on the bound product checkout's `main` (when locally bound and clean).
 - **Dependency status:** briefs in `later/` whose `depends_on` prerequisites are already shipped (promotion candidates) vs. briefs in `next/` with unmet/broken `depends_on`.
 - **Overlap & supersede signals:** pairs with overlapping `scope_paths` across `next/`/`later/`, open briefs sharing a `superseded_by` target, or recently shipped briefs in `shipped/` touching identical `scope_paths` (flagged as *possible supersede — human verify*).
