@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: workflow-next-step-skill-hints
 change_id: workflow-next-step-skill-hints-01mapvdkme2eeskcv45f728n60
-github_issue: null
-lane: later
-status: brief
-stage: brief
+github_issue: "#1022"
+lane: now
+status: active
+stage: propose
 priority: 40
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/software-development/capability-wireframes/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-next/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, docs/getting-started.md, docs-lab/start/overview.md, docs-lab/start/quickstart.md, tests/

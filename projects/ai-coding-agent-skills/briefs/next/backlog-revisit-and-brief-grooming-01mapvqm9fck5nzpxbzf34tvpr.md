@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: backlog-revisit-and-brief-grooming
 change_id: backlog-revisit-and-brief-grooming-01mapvqm9fck5nzpxbzf34tvpr
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 35
