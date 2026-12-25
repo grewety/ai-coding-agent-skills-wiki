@@ -6,15 +6,16 @@ slug: posix-herdr-core-session-support
 change_id: posix-herdr-core-session-support-01map3nrprjes7vycr18jc0jvq
 github_issue: null
 lane: now
-status: ready
-stage: brief
+status: finish-ready
+stage: finish-ready
 prs: []
 track: capability
 priority: 80
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr-pane-state.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/herdr_lifecycle_watch.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-supervisor.py, skills/autonomous-ai-agents/autonomous-implementation-review/references/terminal-adapters.md, tests/herdr-pane-state.test.mjs, tests/herdr-lifecycle-watch.test.mjs, tests/implementer-runtime.test.mjs
 scope_specs: openspec-integration
-next_action: Propose in next wave; extends existing scripts to stay within 50-file Hermes package cap
+next_action: Awaiting Decision Card B finish authority (create issue, PR, rebase onto updated main, CI, merge, archive, ship)
+worktree_head: 16dc3cd27d908c0e6481ad5dace614d96f89f5c7
 updated: 2026-12-25
 ---
 
