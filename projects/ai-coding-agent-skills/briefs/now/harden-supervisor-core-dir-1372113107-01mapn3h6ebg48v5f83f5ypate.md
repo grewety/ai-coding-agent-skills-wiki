@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: harden-supervisor-core-dir-1372113107
 change_id: harden-supervisor-core-dir-1372113107-01mapn3h6ebg48v5f83f5ypate
-github_issue: null
-lane: later
-status: brief
-stage: brief
+github_issue: 1012
+lane: now
+status: executing
+stage: propose
 prs: []
 track: security
 priority: 50
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-supervisor.py, tests/implementer-runtime.test.mjs, tests/implementer-observations.test.mjs
 scope_specs: exclusive-worker-runtime
-next_action: "Optional H2 parity hardening — promote to next/ when ready"
+next_action: "Wave 5 Codex Driver executing propose + implement in isolated worktree"
 updated: 2026-12-25
 ---
 

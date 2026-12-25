@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: headroom-policy-unify-caps
 change_id: headroom-policy-unify-caps-01mapn33g03nydp5whtp0tf388
-github_issue: null
-lane: next
-status: ready
-stage: brief
+github_issue: 1011
+lane: now
+status: executing
+stage: propose
 prs: []
 track: architecture
 priority: 95
 depends_on: none
 scope_paths: AGENTS.md, CONTRIBUTING.md, scripts/check-candidate-contracts.mjs, scripts/archive-change.mjs, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, tests/check-candidate.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-integration, delivery-wiki, release-train-supervision
-next_action: "Ready for Wave 5 propose/execute"
+next_action: "Wave 5 Codex Driver executing propose + implement in isolated worktree"
 updated: 2026-12-25
 ---
 
