@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: backlog-revisit-and-brief-grooming
 change_id: backlog-revisit-and-brief-grooming-01mapvqm9fck5nzpxbzf34tvpr
-github_issue: "#1025"
-lane: now
-status: active
+github_issue: "1025"
+lane: shipped
+status: shipped
 stage: propose
 priority: 35
 depends_on: workflow-next-step-skill-hints-01mapvdkme2eeskcv45f728n60
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, docs/delivery-operations.md, docs/getting-started.md, tests/
-prs: []
+prs: "1026, 1027"
 next_action: "Add /release-train-supervisor revisit [<project>] backlog grooming mode plus safe wiki.mjs brief-audit, brief-drop, and brief-reprioritize helpers with operator-confirmed Backlog Revisit Cards"
 worktree_head: null
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 9b5988fee2869e153a39c9c353ffa655749a0782
+receipt_sha256: none
+summary: "Added modular wiki-brief-grooming.mjs (brief-audit, brief-drop, brief-reprioritize), Supervisor revisit entrypoint with Backlog Revisit Card, wiki-check wikilink self-dependency hardening, docs invocation table, and 1.35.0/1.27.0/1.43.0 versions (#1025, PR #1026/#1027)"
 ---
 
 # Change Brief: Add on-demand backlog revisit workflow and safe brief drop/reprioritize helpers
