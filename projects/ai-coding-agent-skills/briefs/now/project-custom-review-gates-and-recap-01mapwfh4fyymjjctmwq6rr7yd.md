@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: project-custom-review-gates-and-recap
 change_id: project-custom-review-gates-and-recap-01mapwfh4fyymjjctmwq6rr7yd
-github_issue: null
-lane: next
-status: brief
-stage: brief
+github_issue: "#1031"
+lane: now
+status: active
+stage: propose
 priority: 25
 depends_on: optional-project-brief-review-gate-01mapwa6y6rpcdxf460g2984ej
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, docs/delivery-operations.md, tests/
