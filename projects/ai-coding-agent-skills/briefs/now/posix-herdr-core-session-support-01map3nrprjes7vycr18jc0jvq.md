@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: posix-herdr-core-session-support
 change_id: posix-herdr-core-session-support-01map3nrprjes7vycr18jc0jvq
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 prs: []
