@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-upgrade-and-check-fixes
 change_id: wiki-delivery-sync-upgrade-and-check-fixes-01map37xzprrvr9w7vx39pv3ym
-github_issue: 998
-lane: now
-status: publishing
+github_issue: "998"
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: [1001]
+prs: "1001, 1002"
 track: reliability
 priority: 90
 depends_on: none
@@ -17,6 +17,10 @@ scope_specs: delivery-wiki
 next_action: "Watching PR #1001 CI checks, then squash-merge and archive"
 worktree_head: f88f0c44
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 1e0430b746f9081c983f93d02d04229dcab495f2
+receipt_sha256: none
+summary: "Fix wiki-delivery-sync 1.33.2 /mcp regex, parked PR history, brief-ship guard, and upgrade --dry-run checkPreview (1.33.3)"
 ---
 
 # Change Brief: Fix `wiki-delivery-sync` 1.33.2 `wiki-check` false positives and upgrade preflight
