@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: optional-project-brief-review-gate
 change_id: optional-project-brief-review-gate-01mapwa6y6rpcdxf460g2984ej
-github_issue: "#1028"
-lane: now
-status: active
+github_issue: "1028"
+lane: shipped
+status: shipped
 stage: propose
 priority: 30
 depends_on: backlog-revisit-and-brief-grooming-01mapvqm9fck5nzpxbzf34tvpr
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, docs/delivery-operations.md, tests/
-prs: []
+prs: "1029, 1030"
 next_action: "Add optional PROJECT.md brief_review_gate: required configuration enforced fail-closed by wiki-check, wave-plan, and brief-move --lane next using canonical SHA-256 review attestation"
 worktree_head: null
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 25f91642be00b1dc128fe698647f37feac9f1ff8
+receipt_sha256: none
+summary: "Added opt-in brief_review_gate/brief_review_rubric enforcement via wiki-review-gates.mjs, canonical SHA-256 attestations covering scope_specs, read-only brief-review-hash, orphan-page exemption, intake admission exclusion, and 1.36.0/1.27.1/1.44.0 versions (#1028, PR #1029/#1030)"
 ---
 
 # Change Brief: Add opt-in per-project brief review gate enforced by wiki-check and wave-plan
