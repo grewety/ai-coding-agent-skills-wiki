@@ -4,10 +4,10 @@ type: brief
 project: ai-coding-agent-skills
 slug: optional-project-brief-review-gate
 change_id: optional-project-brief-review-gate-01mapwa6y6rpcdxf460g2984ej
-github_issue: null
-lane: next
-status: brief
-stage: brief
+github_issue: "#1028"
+lane: now
+status: active
+stage: propose
 priority: 30
 depends_on: backlog-revisit-and-brief-grooming-01mapvqm9fck5nzpxbzf34tvpr
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, docs/delivery-operations.md, tests/
@@ -43,7 +43,7 @@ When `brief_review_gate: required`, eligible briefs in `briefs/next/` and `brief
 - **`wiki.mjs wave-plan`:** Exclude unreviewed or digest-mismatched briefs in `briefs/next/` with an explicit exclusion reason (`brief_review_missing` / `brief_review_stale`) instead of silently scheduling them.
 - **`wiki-check.mjs`:** Report invalid `brief_review_gate` / `brief_review_rubric` values and unreviewed/stale briefs in `briefs/next/` or `briefs/now/` cleanly.
 - **`wiki.mjs brief-audit` (from Wave 9):** Surface unreviewed or stale-attestation briefs in `later/` and `next/` during backlog revisit.
-- Add a deterministic read-only digest helper (e.g., `wiki.mjs brief-review-hash --project <name> --change-id <id>`) so reviewers and scripts compute the exact canonical SHA-256 without hand-rolling YAML stripping.
+- Add a deterministic read-only digest helper (e.g., planned `brief-review-hash --project <name> --change-id <id>`) so reviewers and scripts compute the exact canonical SHA-256 without hand-rolling YAML stripping.
 
 ### 4. Docs, compatibility, and tests
 - Document opt-in `brief_review_gate` / `brief_review_rubric` and attestation workflow in `skills/delivery-operations/wiki-delivery-sync/SKILL.md`, `skills/delivery-operations/release-train-supervisor/SKILL.md`, and `docs/delivery-operations.md`.
