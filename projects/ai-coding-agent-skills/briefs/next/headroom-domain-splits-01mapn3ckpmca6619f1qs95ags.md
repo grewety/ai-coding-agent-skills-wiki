@@ -40,6 +40,8 @@ Decompose overloaded specs and near-46 KB scripts along natural domain boundarie
    - Keep `check-candidate-sinks.mjs` bounded (or aligned safely).
 4. **Audit & refactor superseded framework prose/checks:**
    - Remove obsolete legacy notes, duplicate advisory prose already enforced by deterministic hooks/CI, and stale cross-agent drift across `skills/*/AGENTS.md` (keeping every root + child `AGENTS.md` chain well below Codex's cumulative `32,768` B default).
+5. **Surface readable guardrails in wave planning/recap tooling:**
+   - Wire `check-candidate` / `scripts/limits.json` guardrail outputs (cumulative `AGENTS.md` chain bytes, `SKILL.md` line counts, structural cohesion warnings, spec split triggers) into daily `wave-plan` / `wave-recap` `headroomAlerts` so every threshold crossing becomes an actionable, readable marker to iterate on the framework.
 
 ## Hard Invariants
 

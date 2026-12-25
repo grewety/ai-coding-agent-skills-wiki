@@ -46,6 +46,9 @@ Bring our repository instruction architecture in line with 2026 frontier-model a
    - Retire the `30,008` B grandfather exception once below the default ceiling.
 5. **Cross-agent canonical parity:**
    - Ensure Claude, Codex, and AGY all consume the same canonical `AGENTS.md` (e.g., thin pointer/symlink `CLAUDE.md` only if needed and portable across Windows/macOS/Linux; check Windows symlink portability carefully — prefer a 3-line canonical pointer or verified symlink rule!).
+6. **Daily-tool readable guardrails (turn best practices into signals):**
+   - `check-candidate` computes and reports **cumulative `AGENTS.md` chain bytes** (`root + child AGENTS.md`) against Codex's `32,768` B default (warning well before truncation) and **Tier 2 `SKILL.md` line counts** (`<= 500` lines progressive-disclosure check).
+   - `run-readonly-review.mjs` consumes `scripts/limits.json` and emits those exact readable guardrail metrics in every review packet so reviewers and `wave-recap` see real iteration markers automatically.
 
 ## Hard Invariants
 
