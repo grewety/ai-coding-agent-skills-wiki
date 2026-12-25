@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: harden-supervisor-core-dir-1372113107
 change_id: harden-supervisor-core-dir-1372113107-01mapn3h6ebg48v5f83f5ypate
-github_issue: 1012
-lane: now
-status: finish-ready
+github_issue: "1012"
+lane: shipped
+status: shipped
 stage: finish-ready
-prs: []
+prs: "1014, 1015"
 track: security
 priority: 50
 depends_on: none
@@ -17,6 +17,10 @@ scope_specs: exclusive-worker-runtime
 next_action: "Awaiting Decision Card J finish authority (PR, CI, merge, archive, ignore Aikido 1372113107, ship)"
 worktree_head: e16224e6804dde2d22a816043bc22177f74f4d14
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 5d55efdcb6ddea7e07874fb6f3426f649b0e6176
+receipt_sha256: none
+summary: "Hardened implementer-supervisor.py Core directory validation parity with Python 3.9 support and DirectoryChanged cancel (#1012, PR #1014/#1015, Aikido 1372113107)"
 ---
 
 # Change Brief: Harden `implementer-supervisor.py` Windows Core directory validation (Aikido `1372113107`)
