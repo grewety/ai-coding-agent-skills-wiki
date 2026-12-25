@@ -7,14 +7,14 @@ change_id: openspec-probe-timeout-and-diagnostics-01maqjp5jaxpj1fhxf28ga01x7
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1036
 lane: now
 status: in-progress
-stage: implementing
+stage: finish-ready
 track: loop-improvement
 priority: 20
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, tests/delivery-operations-supervisor.test.mjs
 prs: []
-next_action: Raise the OpenSpec readiness probe timeout in wiki-env-probe-host.mjs so slower filesystems (WSL2 /mnt/c, antivirus-scanned Windows checkouts) do not false-fail at 3000ms, and surface explicit ETIMEDOUT diagnostics in supervisorReadiness
-worktree_head: null
+next_action: Awaiting Decision Card C finish publication authority for issue 1036 (f6cb0755 verified with 0 in-scope findings from Opus 5.6 R1 and Neon R1 and 0 SAST findings)
+worktree_head: f6cb075572c1497963900649ad52b329dc8841fc
 updated: 2026-12-25
 ---
 
