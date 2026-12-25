@@ -6,15 +6,16 @@ slug: trusted-host-path-upg-support
 change_id: trusted-host-path-upg-support-01map8q13n415qcp5953w5dm25
 github_issue: null
 lane: now
-status: ready
-stage: brief
+status: finish-ready
+stage: finish-ready
 prs: []
 track: reliability
 priority: 85
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-configuration.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-discovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/terminal-adapters.md, tests/implementer-sandbox.test.mjs, tests/agent-discovery.test.mjs
 scope_specs: openspec-integration
-next_action: "Propose and implement after Wave 2 PR #1004 closes"
+next_action: "Awaiting Decision Card D finish authority (issue, PR, CI, merge, archive, ship)"
+worktree_head: 363ff54652fda10a39b8bdf69339f7cce55b4f90
 updated: 2026-12-25
 ---
 
