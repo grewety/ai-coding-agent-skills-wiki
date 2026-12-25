@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: posix-herdr-core-session-support
 change_id: posix-herdr-core-session-support-01map3nrprjes7vycr18jc0jvq
-github_issue: 999
-lane: now
-status: publishing
+github_issue: "999"
+lane: shipped
+status: shipped
 stage: pr-checks
-prs: [1000]
+prs: "1000, 1002"
 track: capability
 priority: 80
 depends_on: none
@@ -17,6 +17,10 @@ scope_specs: openspec-integration
 next_action: "Waiting for PR #1001 merge, then rebase PR #1000 onto origin/main, verify CI, and squash-merge"
 worktree_head: 77b7717b
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: d1530d212fdb15ec9b2a2d02cb5bc2f55df93e63
+receipt_sha256: none
+summary: "Add POSIX Linux/macOS Herdr Core (hc >=0.1.23) inspection and qualified Linux Codex transport (0.38.27)"
 ---
 
 # Change Brief: Add POSIX Linux/macOS Herdr Core (`hc`) session inspection and implementer transport
