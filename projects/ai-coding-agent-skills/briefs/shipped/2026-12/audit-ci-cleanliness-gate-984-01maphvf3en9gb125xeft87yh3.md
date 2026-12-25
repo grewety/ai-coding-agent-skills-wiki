@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: audit-ci-cleanliness-gate-984
 change_id: audit-ci-cleanliness-gate-984-01maphvf3en9gb125xeft87yh3
-github_issue: 984
-lane: later
-status: needs-disposition
+github_issue: "984"
+lane: shipped
+status: shipped
 stage: audit
 prs: []
 track: security
@@ -16,6 +16,10 @@ scope_paths: none
 scope_specs: none
 next_action: "Awaiting operator security disposition (Decision Card E) to close #984 / ignore stale Aikido findings 1151615154 and 1151615165"
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 07ab7f414435881d306d6cb2074f9a8298d18392
+receipt_sha256: none
+summary: "Audit confirmed both Aikido findings (1151615154, 1151615165) already mitigated on main; closed #984 and ignored findings under E1"
 ---
 
 # Change Brief: Audit and close already-mitigated CI/CD cleanliness issue (#984)
