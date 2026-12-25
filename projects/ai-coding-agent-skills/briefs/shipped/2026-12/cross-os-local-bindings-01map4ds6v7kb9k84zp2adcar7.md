@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: cross-os-local-bindings
 change_id: cross-os-local-bindings-01map4ds6v7kb9k84zp2adcar7
-github_issue: null
-lane: now
-status: finish-ready
+github_issue: "1003"
+lane: shipped
+status: shipped
 stage: finish-ready
-prs: []
+prs: "1004, 1005"
 track: capability
 priority: 95
 depends_on: wiki-delivery-sync-upgrade-and-check-fixes-01map37xzprrvr9w7vx39pv3ym
@@ -17,6 +17,10 @@ scope_specs: delivery-wiki
 next_action: "Awaiting Decision Card C finish authority (issue, PR, rebase onto 81608b9d, CI, merge, archive, ship)"
 worktree_head: d4c2fd7deb5afebe976f06202293bac28cefe71f
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: fd36a1ca6b83ac085ce0676392f1c48d8ee75aa5
+receipt_sha256: none
+summary: Add cross-OS per-platform bindings (win32/linux/darwin) support in _meta/local.md (wiki-delivery-sync 1.33.4)
 ---
 
 # Change Brief: Add cross-OS per-platform bindings support in `_meta/local.md`
