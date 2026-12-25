@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: trusted-host-path-upg-support
 change_id: trusted-host-path-upg-support-01map8q13n415qcp5953w5dm25
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 prs: []
