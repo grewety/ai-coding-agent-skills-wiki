@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: headroom-single-source-limits
 change_id: headroom-single-source-limits-01mapn381r3q3khyk8mvn0ct4g
-github_issue: 1016
-lane: now
-status: executing
+github_issue: "1016"
+lane: shipped
+status: shipped
 stage: propose
-prs: []
+prs: "1017, 1018"
 track: architecture
 priority: 90
 depends_on: headroom-policy-unify-caps-01mapn33g03nydp5whtp0tf388
@@ -16,6 +16,10 @@ scope_paths: AGENTS.md, CLAUDE.md, scripts/limits.json, scripts/check-candidate-
 scope_specs: openspec-integration
 next_action: "Wave 6 Codex Driver executing Phase 2 in isolated worktree"
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 6140afe5e04648a44a0548414ee058a5de8e8011
+receipt_sha256: none
+summary: "Phase 2 headroom redesign: scripts/limits.json, retired ratchets, lean AGENTS.md (10.1 KB, all chains <22.8 KB), slimmed openspec-delivery SKILL.md (14 KB / 223 lines), daily guardrails (#1016, PR #1017/#1018)"
 ---
 
 # Change Brief: Headroom Phase 2 — Lean `AGENTS.md` (`< 12 KB`), single-source limits, retire byte ratchets, slim `SKILL.md`
