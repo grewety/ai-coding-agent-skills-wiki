@@ -6,15 +6,16 @@ slug: cross-os-local-bindings
 change_id: cross-os-local-bindings-01map4ds6v7kb9k84zp2adcar7
 github_issue: null
 lane: now
-status: ready
-stage: brief
+status: finish-ready
+stage: finish-ready
 prs: []
 track: capability
 priority: 95
 depends_on: wiki-delivery-sync-upgrade-and-check-fixes-01map37xzprrvr9w7vx39pv3ym
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs
 scope_specs: delivery-wiki
-next_action: Dispatch in Wave 2 after wiki-delivery-sync-upgrade-and-check-fixes-01map37xzprrvr9w7vx39pv3ym settles
+next_action: "Awaiting Decision Card C finish authority (issue, PR, rebase onto 81608b9d, CI, merge, archive, ship)"
+worktree_head: d4c2fd7deb5afebe976f06202293bac28cefe71f
 updated: 2026-12-25
 ---
 
