@@ -4,17 +4,21 @@ type: brief
 project: ai-coding-agent-skills
 slug: workflow-next-step-skill-hints
 change_id: workflow-next-step-skill-hints-01mapvdkme2eeskcv45f728n60
-github_issue: "#1022"
-lane: now
-status: active
+github_issue: "1022"
+lane: shipped
+status: shipped
 stage: propose
 priority: 40
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/software-development/capability-wireframes/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-next/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, docs/getting-started.md, docs-lab/start/overview.md, docs-lab/start/quickstart.md, tests/
-prs: []
+prs: "1023, 1024"
 next_action: "Add read-only /release-train-supervisor next [<project>] entrypoint, concise end-of-stage advisory skill handoff hints across workflow SKILL.md files, state-aware wiki.mjs nextHint output, and a Stage -> Skill onboarding table"
 worktree_head: null
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: d32a218aa7c1a37c0dbfa34aa4819bb2274ba304
+receipt_sha256: none
+summary: "Added read-only /release-train-supervisor next entrypoint, standardized <=5-line Next-step hints across 6 workflow skills, backward-compatible wiki.mjs nextHint JSON, Stage-to-Skill onboarding tables, and synchronized 1.34.0/1.26.0/1.42.0 versions (#1022, PR #1023/#1024)"
 ---
 
 # Change Brief: Add advisory next-step skill hints at workflow milestones and onboarding docs
