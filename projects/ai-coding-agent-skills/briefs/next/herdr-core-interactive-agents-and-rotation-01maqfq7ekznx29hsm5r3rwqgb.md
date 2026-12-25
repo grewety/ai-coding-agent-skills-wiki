@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: herdr-core-interactive-agents-and-rotation
 change_id: herdr-core-interactive-agents-and-rotation-01maqfq7ekznx29hsm5r3rwqgb
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 15
