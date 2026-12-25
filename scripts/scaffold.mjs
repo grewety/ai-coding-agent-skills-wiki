@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { mergeTarget, projectNames, lanes, parseFrontmatter, projectRepository, resumeLine, sameNativePath } from "./lib.mjs";
 import { starterDocuments, text } from "./wiki-help.mjs";
 import { checkVault } from "./wiki-check.mjs";
-import { boundRepository, git, mergeStoreOptions, resolveStore, nodeInfo, privateSafe, readBindings, safeTarget, sameNode, verifiedProjectBinding, verifyRoot } from "./scaffold-paths.mjs";
+import { boundRepository, git, mergeStoreOptions, resolveStore, nodeInfo, privateSafe, readBindingDocument, readBindings, safeTarget, sameNode, verifiedProjectBinding, verifyRoot } from "./scaffold-paths.mjs";
 
 import {
   canonicalBaseline, ownershipPath, parseBaselineGeneration, parseRuntimeOwnership, runtimeNames, scriptNames,
@@ -19,7 +19,7 @@ const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 const packageRoot = path.dirname(moduleDir);
 const baselineDir = "_meta/baseline";
 // The runtime also runs from starter ZIPs and vaults that do not contain SKILL.md.
-const skillVersion = "1.33.2";
+const skillVersion = "1.37.1";
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 // Return a private setup example only. Never read credentials or install a client plugin.
@@ -628,6 +628,32 @@ export function adoptVault(root, options = {}, hooks = {}) {
   return applyLifecycle(root, options, hooks, "adopt");
 }
 
+function previewChecks(root, preview) {
+  try {
+    const findings = checkVault(root).map(({ file, line, severity, rule }) => ({ file, line, severity, rule }));
+    // A vault manifest proves ownership, not permission to execute its scripts.
+    // Compare literal rule IDs for these checks only. Changed semantics of
+    // existing rules cannot be inferred from the previous source.
+    const checkers = ["scripts/wiki-check.mjs", "scripts/wiki-check-hygiene.mjs",
+      "scripts/wiki-review-gates.mjs", "scripts/wiki-markdown.mjs"];
+    let previous = null;
+    if (preview.runtimeVerified && preview.changes.some(change => checkers.includes(change.path))) {
+      previous = checkers.map(name => {
+        const file = safeTarget(root, name);
+        return nodeInfo(file) ? readFileSync(file, "utf8") : "";
+      }).join("\n");
+    }
+    const newRules = ["hindsight", "contribution", "brief-self-dependency", "brief-review", "custom-review-gates"].filter(rule =>
+      previous !== null && !previous.includes(JSON.stringify(rule)) && !previous.includes("'" + rule + "'") && findings.some(item => item.rule === rule));
+    return {
+      findings, newRules,
+      ...(findings.length && { warning: "Candidate strict checks may block pre-commit. Review findings, including any existing ones, before upgrading." }),
+    };
+  } catch {
+    return { warning: "Candidate strict checks unavailable. Run the package wiki-check.mjs --strict before upgrading." };
+  }
+}
+
 export function upgradeVault(root, options = {}, hooks = {}) {
   return applyLifecycle(root, options, hooks, options.replaceRuntime === true ? "replace" : undefined);
 }
@@ -655,7 +681,10 @@ function applyLifecycle(root, options, hooks, operation) {
       result.hindsightNotice = `Before opting into Hindsight, review and add ${rule} to .gitignore or local Git excludes. Verify ignored and untracked status.`;
     }
   }
-  if (dryRun && (reportConflicts || preview.runtimeVerified)) return result;
+  if (dryRun && (reportConflicts || preview.runtimeVerified)) {
+    if (operation !== "adopt" && !establish) result.checkPreview = previewChecks(root, preview);
+    return result;
+  }
   if (conflicts.length) throw new Error(`${conflicts.join("; ")}. Reconcile manually and preview again.`);
   const confirmation = establish ? options.confirmEstablishment : options.confirm;
   if (!operation && !options.previewId && !reportConflicts && confirmation && changes.some(({ action }) => action === "replace")) {
@@ -732,7 +761,7 @@ export function addProject(root, { project, repository, repositoryRoot, reposito
   const local = safeTarget(root, "_meta/local.md");
   if (!nodeInfo(local)?.isFile()) throw new Error("Missing private bindings");
   const localContents = readFileSync(local, "utf8");
-  const bindings = readBindings(localContents, root);
+  const { bindings, declarations } = readBindingDocument(localContents, root);
   const existing = bindings.find((entry) => entry.project_key.toLowerCase() === project.toLowerCase());
   if (existing && ["repository", "project_key", "project_path"].some((key) => existing[key] !== binding[key])) {
     throw new Error("Conflicting project binding");
@@ -751,7 +780,17 @@ export function addProject(root, { project, repository, repositoryRoot, reposito
   let profile = {};
   const migrateHost = Boolean(existing && repositoryHost && !existing.repository_host);
   if (migrateHost) existing.repository_host = selectedHost;
-  if (!existing) bindings.push(binding);
+  if (!existing) declarations.push(binding);
+  else {
+    const declared = declarations[bindings.indexOf(existing)];
+    if (migrateHost) declared.repository_host = selectedHost;
+    if (options.openspecStore !== undefined) declared.openspec_store = options.openspecStore;
+    if (options.openspecStoreRoot !== undefined && !Object.hasOwn(declared, "openspec_store_root_" + process.platform)) {
+      const scoped = !Object.hasOwn(declared, "openspec_store_root") &&
+        Object.keys(declared).some(key => /_root_(win32|linux|darwin)$/.test(key));
+      declared[scoped ? "openspec_store_root_" + process.platform : "openspec_store_root"] = options.openspecStoreRoot;
+    }
+  }
   const base = `projects/${project}`;
   const expectedSources = { "_meta/local.md": hash(Buffer.from(localContents)) };
   const topology = { merge_authority: options.mergeAuthority, upstream_repository: options.upstreamRepository,
@@ -759,7 +798,7 @@ export function addProject(root, { project, repository, repositoryRoot, reposito
   mergeTarget({ repository, ...topology });
   const files = registrationFiles(project, repository, options.openspecStore, topology);
   files["_meta/local.md"] = existing && previous === JSON.stringify(selected) ? Buffer.from(localContents) :
-    Buffer.from(localContents.replace(/^---\r?\n[\s\S]*?\r?\n---/, () => `---\nprojects: ${JSON.stringify(bindings)}\n---`));
+    Buffer.from(localContents.replace(/^---\r?\n[\s\S]*?\r?\n---/, () => `---\nprojects: ${JSON.stringify(declarations)}\n---`));
   if (existing) {
     for (const name of ["PROJECT.md", "TRAIN.md"]) {
       const relative = `${base}/${name}`;

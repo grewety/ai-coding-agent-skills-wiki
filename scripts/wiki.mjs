@@ -1,34 +1,30 @@
 #!/usr/bin/env node
 import { inspectPlanning } from "./wiki-briefs.mjs";
+import { briefReviewHash } from "./wiki-review-gates.mjs";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import {
-  atomicWrite,
   discoverWorktrees,
   gitAbsolutePath,
   observeRegisteredWorktree,
   verifyRegisteredWorktree,
   git,
   mergeTarget, validateContribution,
-  monthUtc,
   nativePathKey,
-  formatYamlScalar, parseFrontmatter,
+  parseFrontmatter,
   projectRepository,
   projectNames,
   readText,
   safeVaultPath,
-  sha256Hex,
-  slugPattern,
-  todayUtc,
-  upsertField,
   vaultRoot,
   wikiSubcommands,
   withLock,
 } from "./lib.mjs";
 import { doctor as localDoctor } from "./wiki-check.mjs";
-import { prepareTransition } from "./wiki-transition.mjs";
+import { renderGrooming, runGrooming } from "./wiki-brief-grooming.mjs";
+import { logNew } from "./wiki-transition.mjs";
 import { mainHealthChecks as localHealthChecks, canonicalCheckoutRoot, checkoutInventory, primaryCheckoutProblems, readRuntime, storeRuntime } from "./wiki-runtime.mjs";
 import { claimProjectConfigured, claimProjection, runClaim } from "./wiki-claims.mjs";
 function inspectContribution(repo, number) {
@@ -158,7 +154,7 @@ export function mainHealthChecks(root, bindings, options) {
 
 export function doctor(root, options = {}) {
   const report = localDoctor(root, options);
-  if (options.online) {
+  if (options.online && !report.invalidProject) {
     const local = localWikiBindings(root);
     report.checks.push(...mainHealthChecks(root, local ? readBindings(local) : [], options));
     report.ok &&= report.checks.every((check) => check.status !== "fail");
@@ -168,17 +164,17 @@ export function doctor(root, options = {}) {
 import { overlapCheck, renderOverlapCheck, verifyProjectClaims, requestGitHub } from "./wiki-overlap.mjs";
 import { planWave, renderRecap, renderView, renderWavePlan, runWaveCommand, watchClaim } from "./wiki-wave.mjs";
 export { DEFAULT_RECAP_MAX_CHARS, renderRecap } from "./wiki-wave.mjs";
-import { preparePitfallsPrune, auditWave, portfolioDigest, renderPortfolioDigest, writeWaveRecap } from "./wiki-wave-recap.mjs";
+import { auditWave, renderWaveRecap, portfolioDigest, renderPortfolioDigest, runWaveRecap } from "./wiki-wave-recap.mjs";
 import { heartbeat, observationArgs, validateObservationArgs } from "./wiki-heartbeat.mjs";
 import { runIssueIntake } from "./wiki-issue-intake.mjs";
 export { discoverWorktrees, gitAbsolutePath, verifyRegisteredWorktree } from "./lib.mjs";
 export { overlapCheck, pathsOverlap } from "./wiki-overlap.mjs";
-import { inspectRelationshipHealth, resolveStore } from "./scaffold-paths.mjs";
+import { diagnoseBindings, inspectRelationshipHealth, resolveStore } from "./scaffold-paths.mjs";
 import { adoptVault, addProject, boundRepositoryState, initVault, privateSafe, readBindings, upgradeVault } from "./scaffold.mjs";
 
 import {
   briefMove, briefNew, briefShip, findLocalBinding, findLocalWorktreeBindings, locateActiveBrief, projectFile, readLaneBriefs,
-  requireChangeId, requireDate, requireProject, requireSingleLine,
+  requireChangeId, requireProject,
   selectWorktreeForBrief, worktreeChangeIds, worktreeMatchesBrief,
 } from "./wiki-briefs.mjs";
 export { extractPath, findLocalBinding, findLocalWorktreeBindings, worktreeMatchesBrief } from "./wiki-briefs.mjs";
@@ -235,6 +231,18 @@ export function runWikiCli(argv, { claimProvider, probe = {} } = {}) {
 
   try {
     const selectedRoot = path.resolve(values.root ?? vaultRoot());
+    if (command === "brief-review-hash") {
+      if (positionals.length !== 1 || new Set(optionNames).size !== optionNames.length ||
+          optionNames.some(name => !["root", "project", "change-id", "json"].includes(name))) {
+        throw new Error(subcommandHelp[command]);
+      }
+      const project = requireProject(selectedRoot, values.project, command);
+      const id = requireChangeId(values["change-id"], command);
+      const result = briefReviewHash(locateActiveBrief(selectedRoot, project, id), project, id);
+      return print(result, record => record.brief_review_sha256);
+    }
+    const grooming = runGrooming(selectedRoot, parsed, optionNames);
+    if (grooming) return print(grooming, renderGrooming);
     if (command === "issue-intake") return runIssueIntake(selectedRoot, parsed, optionNames);
     if (supplied(["manual", "pr", "include-prs", "comment", "prune-evidence"])) throw new Error("Expected issue-intake");
     requireCommand(supplied(["source-origin", "source-ref", "evidence-file", "evidence-sha256"]), ["brief-new"], "Expected brief-new");
@@ -277,7 +285,8 @@ export function runWikiCli(argv, { claimProvider, probe = {} } = {}) {
     }
     if (values.report) throw new Error("--report requires env-probe");
     const root = ["doctor", "reconcile", "wave-plan"].includes(command) ? canonicalCheckoutRoot(selectedRoot) : selectedRoot;
-    requireCommand(supplied(["records-root"]), ["runtime-state", "view", "reconcile", "brief-new"], "--records-root requires runtime-state, view or reconcile, brief-new or issue-intake");
+    requireCommand(supplied(["records-root"]), ["runtime-state", "view", "reconcile", "brief-new", "brief-ship", "wave-recap"],
+      "--records-root requires a command that reads records");
     requireCommand(values.commit || supplied(["message"]), ["brief-new", "brief-move", "brief-ship", "log-new"],
       "--commit and --message require a durable brief or log transition");
     if (values.message !== undefined && !values.commit) throw new Error("--message requires --commit");
@@ -330,7 +339,7 @@ export function runWikiCli(argv, { claimProvider, probe = {} } = {}) {
       return;
     }
     if (command === "brief-new") {
-      return console.log(withLock(root, () => briefNew(root, values)));
+      return print(withLock(root, () => briefNew(root, values)), id => id);
     }
     if (command === "brief-claim") {
       if (positionals.length !== 2) throw new Error("Select one brief-claim action");
@@ -350,9 +359,11 @@ export function runWikiCli(argv, { claimProvider, probe = {} } = {}) {
     }
     if (command === "brief-move" || command === "brief-ship") {
       const transition = command === "brief-move" ? briefMove : briefShip;
-      if (values["dry-run"]) return console.log(transition(root, values, { dryRun: true }));
-      withLock(root, () => transition(root, values));
-      return console.log(`${command} ok`);
+      const preview = values["dry-run"];
+      const result = preview ? transition(root, values, { dryRun: true }) : withLock(root, () => transition(root, values));
+      if (!values.json) return console.log(preview ? result : `${command} ok`);
+      // Previews and same-lane moves have no completed transition.
+      return print(typeof result === "string" ? { message: result, nextHint: null } : result);
     }
     if (command === "log-new") {
       return console.log(withLock(root, () => logNew(root, values)));
@@ -379,19 +390,8 @@ export function runWikiCli(argv, { claimProvider, probe = {} } = {}) {
       return runWaveCommand(root, command, values, positionals, optionNames, { wavePlan, auditWave });
     }
     if (command === "wave-recap") {
-      const supported = new Set(["project", "root", "json", "wave-record", "evidence-root",
-        "prune-pitfalls", "retrospective", "write-recap", "write-briefs", "all-specs", "findings"]);
-      if (positionals.length !== 1 || optionNames.some((name) => !supported.has(name))) {
-        throw new Error("Unsupported wave-recap argument. Use --help for usage.");
-      }
-      const prune = values["prune-pitfalls"] && preparePitfallsPrune(root);
-      const recap = auditWave(root, {
-        retrospective: values.retrospective, pitfallsContent: prune?.content,
-        allSpecs: values["all-specs"], findings: values.findings,
-        project: values.project, evidenceRoot: values["evidence-root"], waveRecord: values["wave-record"],
-      });
-      writeWaveRecap(root, recap, { prune, writeRecap: values["write-recap"], writeBriefs: values["write-briefs"] });
-      return print(recap);
+      const recap = runWaveRecap(root, values, positionals, optionNames, recordsRoot());
+      return print(recap, values.markdown ? renderWaveRecap : undefined);
     }
     if (command === "overlap-check") {
       const extraIds = values.changes ? values.changes.split(/[\s,]+/).filter(Boolean) : [];
@@ -420,37 +420,6 @@ export function runWikiCli(argv, { claimProvider, probe = {} } = {}) {
     console.error(error.message);
     process.exitCode = error.exitCode ?? 1;
   }
-}
-
-function logNew(root, values) {
-  const project = requireProject(root, values.project, "log-new");
-  const slug = values.slug;
-  if (!slug || !slugPattern.test(slug)) {
-    throw new Error('Expected a lowercase kebab-case --slug.\nHint: run "node scripts/wiki.mjs log-new --help" for an example.');
-  }
-  const summary = requireSingleLine(values.summary, "Summary", "log-new");
-  const title = requireSingleLine(values.title ?? summary, "Title", "log-new");
-  const date = requireDate(values.date ?? todayUtc());
-  const rel = path.posix.join("logs", monthUtc(date), `${date}-${slug}.md`);
-  const destination = safeVaultPath(root, rel);
-  if (existsSync(destination)) throw new Error(`Log entry already exists: ${rel}`);
-  const commit = prepareTransition(root, values, [destination], `wiki: log ${slug}`);
-  const written = atomicWrite(destination, [
-    "---",
-    `title: ${formatYamlScalar(title)}`,
-    "type: log-entry",
-    `date: ${formatYamlScalar(date)}`,
-    `project: ${formatYamlScalar(project)}`,
-    `summary: ${formatYamlScalar(summary)}`,
-    "---",
-    "",
-    `# ${title}`,
-    "",
-    `- **${date}** — ${summary}`,
-    "",
-  ].join("\n"), { createOnly: true, captureIdentity: Boolean(commit) });
-  commit?.(written);
-  return rel;
 }
 
 export function localWikiBindings(root, inventory = checkoutInventory(root)) {
@@ -509,7 +478,7 @@ export function reconcile(root, options = {}) {
   root = wikiInventory.root;
   const local = localWikiBindings(root, wikiInventory);
   const hasLocal = Boolean(local);
-  const bindings = hasLocal ? readBindings(local) : [];
+  const { bindings, invalidProjects } = hasLocal ? diagnoseBindings(local) : { bindings: [], invalidProjects: [] };
   const projects = projectNames(root).filter((name) => {
     const file = projectFile(root, name, "PROJECT.md");
     const profile = existsSync(file) && parseFrontmatter(readText(file)).data;
@@ -545,7 +514,12 @@ export function reconcile(root, options = {}) {
   let pending = unresolvedSelection;
   let online = options.online && projects.length ? "verified" : "incomplete";
 
-  const health = mainHealthChecks(root, bindings, { ...options, owner });
+  if (invalidProjects.length) {
+    drift = pending = true;
+    online = "incomplete";
+    for (const project of invalidProjects) messages.push(`${project} checkout unavailable (invalid binding)`);
+  }
+  const health = invalidProjects.length ? [] : mainHealthChecks(root, bindings, { ...options, owner });
   for (const check of health) {
     messages.push(check.name + ": " + check.message);
     if (check.status === "fail") drift = true;
@@ -554,6 +528,7 @@ export function reconcile(root, options = {}) {
   if (!projects.length && health.some((check) => check.status === "ok")) online = "verified";
   const runtime = Object.create(null);
   for (const project of projects) {
+    if (invalidProjects.includes(project)) continue;
     const shared = inventory.get(project);
     const active = shared.filter(selected);
     for (const { data } of active) {
@@ -595,7 +570,6 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   const totalProjects = allRepoProjects.length;
   const profile = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data;
   const repo = projectRepository(profile, project);
-  const repoRoot = findLocalBinding(local, "Target Repository", project, totalProjects === 1 ? "$REPO_ROOT" : null, repo);
   const explicitWorktrees = findLocalWorktreeBindings(local, project, totalProjects === 1, allRepoProjects);
   const { active, shared, scoped } = options;
   const messages = [];
@@ -605,6 +579,7 @@ function reconcileProject(root, local, project, allRepoProjects, options = {}) {
   let primaryBranch = "main";
   let verifiedCheckout = false;
   const binding = options.bindings.find((entry) => entry.project_key === project);
+  const repoRoot = binding?.repository_root;
   const host = binding?.repository_host ?? "github.com";
 
   const checkout = repoRoot ? boundRepositoryState(repoRoot, repo, host) : "unconfigured in _meta/local.md";

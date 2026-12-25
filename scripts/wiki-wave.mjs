@@ -1,3 +1,4 @@
+import { customReviewPolicy, resolveReviewGates } from "./wiki-review-gates.mjs";
 import { rotationOptions } from "./wiki-help.mjs";
 import { existsSync, lstatSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
@@ -14,7 +15,7 @@ const openStatuses = new Set(["brief", "ready"]);
 const incompleteScope = new Set(["unknown_scope", "companion_only_scope", "unresolved_scope"]);
 const byText = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 
-function briefSummary(project, item) {
+export function briefSummary(project, item) {
   const filenameId = path.basename(item.file, ".md");
   const rawPriority = item.data.priority ?? "";
   const priority = /^\d+$/.test(rawPriority) && Number.isSafeInteger(Number(rawPriority)) ? Number(rawPriority) : 0;
@@ -29,7 +30,7 @@ function briefSummary(project, item) {
   };
 }
 
-function rank(a, b) {
+export function rank(a, b) {
   return Number(b.track === "loop-improvement") - Number(a.track === "loop-improvement") ||
     b.priority - a.priority || byText(b.updated ?? "", a.updated ?? "") ||
     byText(a.project, b.project) || byText(a.changeId ?? a.filename ?? "", b.changeId ?? b.filename ?? "");
@@ -43,9 +44,10 @@ function diagnostic(error) {
 
 function assessProject(root, project, next, eligible, excluded, options, claims) {
   let compare;
-  let projectError;
+  let projectError, gates;
   let configured = true;
   try {
+    gates = customReviewPolicy(root, project);
     const ids = next.map(({ data }) => data.change_id).filter(validChangeId);
     configured = claimProjectConfigured(root, project);
     const projection = configured ? claimProjection(root, project, ids, options) : null;
@@ -68,6 +70,13 @@ function assessProject(root, project, next, eligible, excluded, options, claims)
     try {
       const { briefs: [scope], conflicts } = compare([brief.changeId]);
       brief = briefSummary(project, { file: item.file, data: scope.sourceData });
+      const matched = resolveReviewGates(gates, scope.sourceData);
+      if (gates.length) brief.customReviewGates = matched;
+      const review = conflicts.find(({ type }) => type === "brief_review_missing" || type === "brief_review_stale");
+      if (review) {
+        exclude(review.type, review.detail);
+        continue;
+      }
       if (!openStatuses.has(scope.sourceData.status)) {
         exclude("brief_status", "Next briefs must have status brief or ready. Inspect the existing status.");
         continue;
@@ -168,6 +177,28 @@ function recommend(eligible, excluded, maxDrivers, nextCount) {
     maxDrivers === 1 ? "The driver limit is 1." :
       eligible.length === 1 ? "Only one next brief is eligible." : "No pair passed overlap-check.";
   return { mode, briefs: selected.map(({ brief }) => brief).sort(rank), sharedCompanions: [...sharedCompanions].sort(), reason };
+}
+
+export function waveNextHint({ mode, briefs, blockers, availableSlots, excluded = [] }, blocked = false) {
+  const blockedQueue = mode === "empty" && excluded.some(item =>
+    item.blockers.some(blocker => blocker.type !== "driver_limit"));
+  if (blocked || blockers?.length || blockedQueue) {
+    return "wiki-delivery-sync to inspect readiness blockers before selecting work.";
+  }
+  if (availableSlots === 0) return "release-train-supervisor to monitor active Drivers until a slot is free.";
+  if (mode === "empty") return "wiki-delivery-sync to review Later candidates or draft a brief with brief-new.";
+  if (mode === "parallel") {
+    const project = briefs[0].project;
+    if (briefs.some(brief => brief.project !== project)) {
+      return "release-train-supervisor to review one cross-project wave.";
+    }
+    if (project === "wiki") return "release-train-supervisor for one manual wave.";
+    return `release-train-supervisor for one wave or wave-train ${project} for a bounded train.`;
+  }
+  if ((mode === "single" || mode === "sequential") && briefs.length === 1) {
+    return `openspec-delivery ${briefs[0].changeId} for the named change or openspec-next to resolve its stage.`;
+  }
+  return "wiki-delivery-sync to verify the wave recommendation before selecting work.";
 }
 
 function readObservations(root) {
@@ -291,6 +322,7 @@ export function planWave(root, { project, maxDrivers = "3", readinessLint = fals
   return {
     project: project ?? null,
     maxDrivers: limit,
+    nextHint: waveNextHint({ ...result.recommendation, availableSlots, excluded }, readiness.length > 0),
     ...result,
     ...(portfolio && { activeDrivers, availableSlots, portfolio: { projects: Object.fromEntries(state) } }),
     excluded: excluded.sort((a, b) => rank(a.brief, b.brief)),

@@ -3,14 +3,17 @@ import os from "node:os";
 import path from "node:path";
 import {
   assertFileSnapshot, assertUnlinkedPath, atomicWrite, fileSnapshot, generateChangeId, git, lanes, monthUtc, mergeTarget, validateContribution, briefIdClaims,
-  moveFile, formatYamlScalar, parseFrontmatter, projectNames, readText, safeVaultPath, sha256Hex, todayUtc, ulidPattern,
+  moveFile, parseFrontmatter, projectNames, readText, safeVaultPath, sha256Hex, todayUtc, ulidPattern,
   upsertField, validCalendarDate, validChangeId,
 } from "./lib.mjs";
 import { configFields, nodeInfo, parseConfig, projectSettings, readBindings, readConfig, readConfigSource, safeTarget } from "./scaffold-paths.mjs";
 import { claimProjectConfigured, checkLaneCustody, requireIntakeOwner } from "./wiki-claims.mjs";
-import { prepareTransition } from "./wiki-transition.mjs";
+import { briefResult, briefTemplate, prepareTransition } from "./wiki-transition.mjs";
 import { manualKeys, manualEvidence, storeEvidence } from "./wiki-contribution-intake.mjs";
 import { checkIssueIntakeAdmission } from "./wiki-issue-intake.mjs";
+import {
+  briefReviewPolicy, briefReviewProblem, reviewHint, checkShipmentGates, customReviewPolicy, resolveReviewGates,
+} from "./wiki-review-gates.mjs";
 
 function verifyCustody(root, values, owner, options) {
   if (owner !== undefined || claimProjectConfigured(root, values.project)) {
@@ -85,7 +88,7 @@ export function briefNew(root, values, { fixture, mint = generateChangeId } = {}
   const written = atomicWrite(destination, text,
     { createOnly: true, captureIdentity: Boolean(commit) });
   commit?.(written);
-  return changeId;
+  return values.json ? briefResult(project, changeId, lane) : changeId;
 }
 
 export function briefMove(root, values, { dryRun = false, fixture } = {}) {
@@ -100,15 +103,24 @@ export function briefMove(root, values, { dryRun = false, fixture } = {}) {
   const destination = activeBriefPath(root, project, lane, changeId);
   const relFrom = path.relative(root, source);
   const relTo = path.relative(root, destination);
-  const { data } = parseFrontmatter(original.bytes.toString("utf8"));
+  const brief = parseFrontmatter(original.bytes.toString("utf8"));
+  const { data } = brief;
   const from = path.basename(path.dirname(source));
-  const target = contributionTarget(root, project);
+  const profile = parseFrontmatter(readText(projectFile(root, project, "PROJECT.md"))).data;
+  const target = mergeTarget(profile);
+  if (lane === "next" || lane === "now") {
+    resolveReviewGates(customReviewPolicy(root, project, profile), { ...data, lane });
+    const policy = briefReviewPolicy(root, project, profile);
+    const problem = briefReviewProblem(policy, brief);
+    if (problem) throw new Error(problem + ". " + reviewHint(policy));
+  }
   validateContribution(data, from, target);
   let text = original.bytes.toString("utf8");
-  if (from === "contributed" || lane === "contributed") {
+  const resumeHistory = target && from === "parked" && lane === "now" && data.status === "parked" && data.upstream_pr;
+  if (from === "contributed" || lane === "contributed" || resumeHistory) {
     if (data.project !== project || data.change_id !== changeId || data.lane !== from) throw new Error("Contribution identity mismatch");
     if (lane === "contributed" && from === "now") text = stampSubmission(text, values, target);
-    else if (from === "contributed" && ["now", "parked"].includes(lane)) text = leaveSubmission(text, lane);
+    else if (resumeHistory || (from === "contributed" && ["now", "parked"].includes(lane))) text = leaveSubmission(text, lane);
     else throw new Error("Expected now to contributed or contributed to now or parked");
   }
   validateContribution(parseFrontmatter(text).data, lane, target);
@@ -136,7 +148,7 @@ export function briefMove(root, values, { dryRun = false, fixture } = {}) {
   text = upsertField(text, "updated", todayUtc());
   const written = updateAndMove(root, source, destination, original, text, checkRevision, Boolean(commit));
   commit?.(written, checkRevision);
-  return `brief-move ok`;
+  return values.json ? briefResult(project, changeId, lane) : "brief-move ok";
 }
 
 export function briefShip(root, values, { dryRun = false, fixture } = {}) {
@@ -149,15 +161,22 @@ export function briefShip(root, values, { dryRun = false, fixture } = {}) {
   const date = requireDate(values.date ?? todayUtc());
   const source = locateActiveBrief(root, project, changeId);
   assertUnique(root, project, changeId, source);
-  const checkRevision = () => verifyLaneRevision(root, values);
   const original = fileSnapshot(source);
   const originalText = original.bytes.toString("utf8");
-  const checkLocal = () => { checkRevision(); verifyExpectedSha(root, source, original.digest, values["expected-sha"]); };
   const identity = parseFrontmatter(originalText).data;
   if (identity.change_id !== changeId || identity.project !== project) throw new Error("Brief identity does not match selected project and change");
+  const requiredGates = checkShipmentGates(root, project, identity, values);
+  const checkRevision = () => {
+    verifyLaneRevision(root, values);
+    if (checkShipmentGates(root, project, identity, values) !== requiredGates) {
+      throw new Error("Required review gates changed during shipment");
+    }
+  };
+  const checkLocal = () => { checkRevision(); verifyExpectedSha(root, source, original.digest, values["expected-sha"]); };
   const target = contributionTarget(root, project);
   const lane = path.basename(path.dirname(source));
   validateContribution(identity, lane, target);
+  if (!target) validateContribution({ ...identity, status: "shipped" }, "shipped", target);
   if (target && (lane !== "contributed" || identity.lane !== lane || !/^[a-f0-9]{64}$/i.test(values.receipt) ||
       !/^[a-f0-9]{40}$/i.test(values.commit))) throw new Error("External shipment requires a contributed brief, full integrated commit and verified receipt");
   const destination = shippedBriefPath(root, project, monthUtc(date), changeId);
@@ -182,6 +201,7 @@ export function briefShip(root, values, { dryRun = false, fixture } = {}) {
   text = upsertField(text, "status", "shipped");
   text = upsertField(text, "shipped_date", date);
   text = upsertField(text, "shipped_commit", values.commit);
+  text = upsertField(text, "review_gates_required", requiredGates);
   text = upsertField(text, "receipt_sha256", values.receipt || "none");
   if (values.issue) text = upsertField(text, "github_issue", values.issue);
   if (values.prs) text = upsertField(text, "prs", values.prs.split(",").map((p) => p.trim()).filter(Boolean).join(", "));
@@ -194,7 +214,7 @@ export function briefShip(root, values, { dryRun = false, fixture } = {}) {
     if (!custody) throw error;
     throw new Error(`Shipment interrupted after retaining publication-pending custody at ${custody.head}. Reconcile before resuming the shipment. ${error.message}`, { cause: error });
   }
-  return `brief-ship ok`;
+  return values.json ? briefResult(project, changeId, "shipped") : "brief-ship ok";
 }
 
 function verifyLaneRevision(root, values) {
@@ -219,8 +239,8 @@ function verifyLaneRevision(root, values) {
   }
 }
 
-function verifyExpectedSha(root, file, actual, expectedSha) {
-  if (!expectedSha) return;
+export function verifyExpectedSha(root, file, actual, expectedSha) {
+  if (expectedSha === undefined) return;
   if (!/^[0-9a-f]{64}$/i.test(expectedSha)) {
     throw new Error(`Invalid --expected-sha "${expectedSha}". Hint: pass a 64-character hex SHA-256 digest of the source brief.`);
   }
@@ -276,7 +296,7 @@ function updateAndMove(root, source, destination, original, updatedText, checkRe
   }
 }
 
-export function readLaneBriefs(root, project, lane, { includeInvalid = false } = {}) {
+export function readLaneBriefs(root, project, lane, { includeInvalid = false, snapshot = false } = {}) {
   const dir = safeVaultPath(root, `projects/${project}/briefs/${lane}`);
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
@@ -287,6 +307,10 @@ export function readLaneBriefs(root, project, lane, { includeInvalid = false } =
         if (!entry.isFile()) throw new Error("Non-regular brief entry");
         if (path.sep === "/" && entry.name.includes("\\")) throw new Error("Unsupported filename in brief lane");
         safeVaultPath(root, path.relative(root, file));
+        if (snapshot) {
+          const source = fileSnapshot(file);
+          return { file, ...parseFrontmatter(source.bytes.toString("utf8")), source };
+        }
         return { file, data: parseFrontmatter(readText(file)).data };
       } catch (error) {
         if (!includeInvalid) throw error;
@@ -312,36 +336,6 @@ export function readShippedBriefs(root, project) {
     }
   }
   return items.sort((a, b) => String(b.data.shipped_date ?? "").localeCompare(String(a.data.shipped_date ?? "")) || b.file.localeCompare(a.file));
-}
-
-function briefTemplate(project, changeId, slug, title, lane, owner) {
-  return [
-    "---",
-    `title: ${formatYamlScalar("Change Brief — " + title)}`,
-    "type: brief",
-    `project: ${formatYamlScalar(project)}`,
-    `slug: ${formatYamlScalar(slug)}`,
-    `change_id: ${formatYamlScalar(changeId)}`,
-    "github_issue: null",
-    `lane: ${formatYamlScalar(lane)}`,
-    ...(owner === undefined ? [] : [`owner: ${formatYamlScalar(owner)}`]),
-    "status: brief",
-    `updated: ${formatYamlScalar(todayUtc())}`,
-    "---",
-    "",
-    `# Change Brief: ${title}`,
-    "",
-    "## Goal",
-    "",
-    "## Scope",
-    "",
-    "## Hard Invariants",
-    "",
-    "## Non-Goals",
-    "",
-    "## Done Looks Like",
-    "",
-  ].join("\n");
 }
 
 function activeBriefPath(root, project, lane, changeId) {
@@ -543,69 +537,7 @@ const KNOWN_ROOT_FILES = new Set([
   "AGENTS.md", "README.md", "GLOSSARY.md", "package.json", "hot.md", "index.md", "log.md",
 ]);
 
-export function readGoalContract(text) {
-  let fence = null;
-  let contract = null;
-  for (const line of text.split(/\r?\n/)) {
-    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-    if (fence) {
-      if (!fence.lines && marker && marker[1][0] === "`" && marker[2].trim().startsWith("openspec-goal-contract")) {
-        throw new Error("Invalid nested goal contract fence");
-      }
-      if (marker && marker[1][0] === fence.marker[0] && marker[1].length >= fence.marker.length && !marker[2].trim()) {
-        if (fence.lines) contract = fence.lines.join("\n");
-        fence = null;
-      } else {
-        fence.lines?.push(line);
-      }
-    } else if (marker && (marker[1][0] === "~" || !marker[2].includes("`"))) {
-      const info = marker[2].trim();
-      const goal = info.startsWith("openspec-goal-contract");
-      if (goal && (info !== "openspec-goal-contract" || contract !== null)) throw new Error("Invalid or multiple goal contract fences");
-      fence = { marker: marker[1], lines: goal ? [] : null };
-    }
-  }
-  if (fence?.lines) throw new Error("Invalid goal contract fence");
-  return contract;
-}
-
-export function extractMarkdownSection(body, headingName) {
-  const lines = body.replace(/\r\n/g, "\n").split("\n");
-  const startRe = new RegExp(`^##\\s+${headingName}\\b`, "i");
-  let active = false;
-  let fenced = false;
-  const collected = [];
-  for (const line of lines) {
-    if (/^(```|~~~)/.test(line.trim())) {
-      fenced = !fenced;
-      if (active) collected.push(line);
-      continue;
-    }
-    if (!fenced && /^##\s+/.test(line)) {
-      if (active) break;
-      if (startRe.test(line)) active = true;
-      continue;
-    }
-    if (active) collected.push(line);
-  }
-  return collected.join("\n");
-}
-
-export function extractBacktickSpans(text) {
-  const spans = [];
-  let fenced = false;
-  for (const line of text.split("\n")) {
-    if (/^(```|~~~)/.test(line.trim())) {
-      fenced = !fenced;
-      continue;
-    }
-    if (fenced) continue;
-    for (const match of line.matchAll(/`([^`\n]+)`/g)) {
-      spans.push(match[1].trim());
-    }
-  }
-  return spans;
-}
+export { readGoalContract, extractMarkdownSection, extractBacktickSpans } from "./wiki-markdown.mjs";
 
 export function resolveScopeToken(rawSpan, repoContext) {
   if (!rawSpan) return [];

@@ -1,10 +1,26 @@
-import { lstatSync, unlinkSync } from "node:fs";
+import { existsSync, lstatSync, unlinkSync } from "node:fs";
 import path from "node:path";
-import { assertFileSnapshot, atomicWrite, git, gitAbsolutePath, safeVaultPath, sameNativePath } from "./lib.mjs";
+import { requireDate, requireProject, requireSingleLine } from "./wiki-briefs.mjs";
+import {
+  assertFileSnapshot, atomicWrite, formatYamlScalar, git, gitAbsolutePath, monthUtc, safeVaultPath,
+  sameNativePath, slugPattern, todayUtc,
+} from "./lib.mjs";
 import { checkVault } from "./wiki-check.mjs";
 
 const gitScoped = (root, args, options) => git(root, ["--literal-pathspecs", ...args], options);
 const revision = (root) => git(root, ["rev-parse", "--verify", "HEAD"]).stdout.trim();
+
+export function briefResult(project, changeId, lane) {
+  const hints = {
+    later: "capability-wireframes for a human-facing UI, or wiki-delivery-sync brief-move --lane next when ready.",
+    next: "wiki-delivery-sync with wiki.mjs wave-plan --readiness-lint to inspect the queue.",
+    now: `openspec-delivery ${changeId} to check the active change and its grants.`,
+    parked: "wiki-delivery-sync to review why this brief is parked before resuming.",
+    contributed: "release-train-supervisor to monitor upstream feedback before closeout.",
+    shipped: "wiki-delivery-sync with wiki.mjs wave-plan to inspect the next wave.",
+  };
+  return { project, change_id: changeId, lane, nextHint: hints[lane] };
+}
 
 export function prepareTransition(root, values, files, defaultMessage, source, claimFixture) {
   if (!values.commitTransition) return null;
@@ -25,7 +41,12 @@ export function prepareTransition(root, values, files, defaultMessage, source, c
     const destinationPath = paths.at(-1);
     let intent = false;
     try {
-      const failures = checkVault(root, { claimFixture, owner: values.owner }).filter(({ file }) => paths.includes(file));
+      const options = { claimFixture, owner: values.owner };
+      if (values.commit) {
+        options.recordsRoot = values["records-root"] ?? process.env.RECORDS_ROOT;
+        options.includePostMerge = false;
+      }
+      const failures = checkVault(root, options).filter(({ file }) => paths.includes(file));
       if (failures.length) {
         throw new Error("Strict wiki-check rejected the transition: " + failures.map(({ file, message }) => `${file}: ${message}`).join("; "));
       }
@@ -58,4 +79,65 @@ export function prepareTransition(root, values, files, defaultMessage, source, c
       throw error;
     }
   };
+}
+
+export function briefTemplate(project, changeId, slug, title, lane, owner) {
+  return [
+    "---",
+    `title: ${formatYamlScalar("Change Brief — " + title)}`,
+    "type: brief",
+    `project: ${formatYamlScalar(project)}`,
+    `slug: ${formatYamlScalar(slug)}`,
+    `change_id: ${formatYamlScalar(changeId)}`,
+    "github_issue: null",
+    `lane: ${formatYamlScalar(lane)}`,
+    ...(owner === undefined ? [] : [`owner: ${formatYamlScalar(owner)}`]),
+    "status: brief",
+    `updated: ${formatYamlScalar(todayUtc())}`,
+    "---",
+    "",
+    `# Change Brief: ${title}`,
+    "",
+    "## Goal",
+    "",
+    "## Scope",
+    "",
+    "## Hard Invariants",
+    "",
+    "## Non-Goals",
+    "",
+    "## Done Looks Like",
+    "",
+  ].join("\n");
+}
+
+export function logNew(root, values) {
+  const project = requireProject(root, values.project, "log-new");
+  const slug = values.slug;
+  if (!slug || !slugPattern.test(slug)) {
+    throw new Error('Expected a lowercase kebab-case --slug.\nHint: run "node scripts/wiki.mjs log-new --help" for an example.');
+  }
+  const summary = requireSingleLine(values.summary, "Summary", "log-new");
+  const title = requireSingleLine(values.title ?? summary, "Title", "log-new");
+  const date = requireDate(values.date ?? todayUtc());
+  const rel = path.posix.join("logs", monthUtc(date), `${date}-${slug}.md`);
+  const destination = safeVaultPath(root, rel);
+  if (existsSync(destination)) throw new Error(`Log entry already exists: ${rel}`);
+  const commit = prepareTransition(root, values, [destination], `wiki: log ${slug}`);
+  const written = atomicWrite(destination, [
+    "---",
+    `title: ${formatYamlScalar(title)}`,
+    "type: log-entry",
+    `date: ${formatYamlScalar(date)}`,
+    `project: ${formatYamlScalar(project)}`,
+    `summary: ${formatYamlScalar(summary)}`,
+    "---",
+    "",
+    `# ${title}`,
+    "",
+    `- **${date}** — ${summary}`,
+    "",
+  ].join("\n"), { createOnly: true, captureIdentity: Boolean(commit) });
+  commit?.(written);
+  return rel;
 }

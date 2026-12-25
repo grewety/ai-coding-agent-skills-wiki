@@ -1,3 +1,4 @@
+import { briefReviewPolicy, briefReviewProblem, reviewHint } from "./wiki-review-gates.mjs";
 import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -9,7 +10,7 @@ import { mergeTarget, validateContribution, briefIdClaims, fileSnapshot, git, la
 import { resolveStore, storeSettings } from "./scaffold-paths.mjs";
 import { boundRepositoryState, readBindings } from "./scaffold.mjs";
 import { claimProjectConfigured, claimProjection, validShippedBrief } from "./wiki-claims.mjs";
-import { githubRepo, matchesHead, pullIdentity, readClaim, sameBranchClaim, sameRemote } from "./wiki-publication-evidence.mjs";
+import { declaredPulls, githubRepo, matchesHead, pullIdentity, readClaim, sameBranchClaim, sameRemote } from "./wiki-publication-evidence.mjs";
 import { discoverWorktrees, gitAbsolutePath, verifyRegisteredWorktree, worktreeMatchesBrief, readLaneBriefs, readShippedBriefs, locateActiveBrief, localWikiBindings, projectFile, requireProject } from "./wiki.mjs";
 
 export { renderOverlapCheck } from "./wiki-help.mjs";
@@ -34,6 +35,17 @@ export function overlapCheck(root, options = {}) {
   return createOverlapCheck(root, project, options)(ids);
 }
 
+export function verifiedShipment(item, project, target) {
+  try {
+    validateContribution(item.data, "shipped", target);
+  } catch {
+    return false;
+  }
+  if (target && Object.hasOwn(item.data, "upstream_pr") &&
+      (!/^[a-f0-9]{64}$/i.test(item.data.receipt_sha256) || !/^[a-f0-9]{40}$/i.test(item.data.shipped_commit))) return false;
+  return matchesBriefIdentity(item, project, "shipped") && validShippedBrief(item);
+}
+
 export function createOverlapCheck(root, project, { wave = false, online = false, githubApi, claimEvidence, nowIds, ...options } = {}) {
   const repoContext = loadProjectRepoContext(root, project, options.listStores ?? options.fixture?.listStores, wave);
   if (wave && !repoContext.repoRoot) throw new Error("Missing verified repository identity for wave planning");
@@ -41,6 +53,7 @@ export function createOverlapCheck(root, project, { wave = false, online = false
   const profile = existsSync(profileFile) ? projectPlaybook(readText(profileFile)) : { companions: [], missing: [] };
   if (profile.missing.length) throw new Error(`[project-playbook] Missing playbook entries for: ${profile.missing.join(", ")}`);
   const target = mergeTarget(profile.data ?? {});
+  const review = wave ? briefReviewPolicy(root, project, profile.data) : null;
   const companions = new Set(profile.companions.map((item) => { const norm = normalizeScopePath(item); if (!norm) throw new Error("Invalid companion scope path"); return norm; }));
   const shipped = readShippedBriefs(root, project);
   const shippedIds = new Set();
@@ -57,21 +70,16 @@ export function createOverlapCheck(root, project, { wave = false, online = false
   if (shippedClaims) for (const item of shipped) countBriefClaims(item, shippedClaims);
   for (const item of shipped) {
     const id = item.data.change_id;
-    try {
-      validateContribution(item.data, "shipped", target);
-    } catch {
-      continue;
-    }
-    if (target && Object.hasOwn(item.data, "upstream_pr") &&
-        (!/^[a-f0-9]{64}$/i.test(item.data.receipt_sha256) || !/^[a-f0-9]{40}$/i.test(item.data.shipped_commit))) continue;
-    if (matchesBriefIdentity(item, project, "shipped") && validShippedBrief(item) &&
+    if (verifiedShipment(item, project, target) &&
         !activeLaneById.has(id) && (!shippedClaims || (shippedClaims.get(id) === 1 && !activeClaims.has(id)))) shippedIds.add(id);
   }
   const configured = !wave && claimProjectConfigured(root, project);
   return (ids) => {
     const candidateNotes = online ? new Map() : null;
     const claims = configured ? claimProjection(root, project, ids, { ...options, online }) : claimEvidence;
-    const result = compareBriefs(root, project, ids, { repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes, claims, nowIds });
+    const result = compareBriefs(root, project, ids, {
+      repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes, claims, nowIds, review,
+    });
     if (claims) {
       result.claims = claims;
       for (const id of ids) {
@@ -152,7 +160,7 @@ export function verifyProjectClaims(host, repository, profile, active, api) {
   const target = mergeTarget(profile ?? {});
   if (!target) return verifyRemoteClaims(host, repository, active, api);
   return verifyRemoteClaims(host, target.repo, active.map(item => ({
-    ...item, data: { ...item.data, head_repository: repository, prs: item.data.upstream_pr ?? item.data.prs },
+    ...item, data: { ...item.data, head_repository: repository, prs: declaredPulls(item) },
   })), api, repository);
 }
 
@@ -247,7 +255,9 @@ function countBriefClaims(item, claims) {
   }
 }
 
-function compareBriefs(root, project, ids, { repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes, claims, nowIds }) {
+function compareBriefs(root, project, ids, {
+  repoContext, companions, shippedIds, activeLaneById, activeClaims, shippedClaims, candidateNotes, claims, nowIds, review,
+}) {
   const wave = activeClaims !== null;
   const sharedCompanions = new Set();
   const candidateSet = new Set(ids);
@@ -273,6 +283,10 @@ function compareBriefs(root, project, ids, { repoContext, companions, shippedIds
       if (!matchesBriefIdentity({ file, data }, project, expectedLane) || lane !== expectedLane ||
         activeClaims.get(changeId) !== 1 || shippedClaims.has(changeId)) {
         throw new Error("Ambiguous brief identity. Check the filename, project, change_id and lane.");
+      }
+      if (lane === "next") {
+        const problem = briefReviewProblem(review, { data, body });
+        if (problem) addConflict(problem, [changeId], reviewHint(review));
       }
       if (data.depends_on && data.depends_on !== "none" &&
         (!/^[^,\s]+(?:(?:\s*,\s*|\s+)[^,\s]+)*$/.test(data.depends_on) ||
@@ -560,10 +574,14 @@ function extractBriefScope(changeId, data, body, repoContext, wave, online = fal
   const explicitPaths = data.scope_paths?.trim();
   const declaresReadonly = /^none$/i.test(explicitPaths ?? "");
   if (explicitPaths && !declaresReadonly) {
+    const pathGates = wave && repoContext.projData.custom_review_gates?.some(gate => gate.trigger.startsWith("paths:"));
     for (const raw of explicitPaths.split(",")) {
       const norm = normalizeScopePath(raw);
       if (!norm || /^none$/i.test(raw.trim())) throw new Error("Invalid explicit brief scope path");
       pathSet.add(norm);
+      if (pathGates && !/[/\\]$/.test(raw.trim()) && repoContext.directories.has(norm)) {
+        throw new Error("Append '/' to directory scope '" + raw.trim() + "' when path review gates are configured");
+      }
       if (/[/\\]$/.test(raw.trim())) declaredPaths.set(norm,"directory");
       else if (!declaredPaths.has(norm)) declaredPaths.set(norm,"file");
     }
