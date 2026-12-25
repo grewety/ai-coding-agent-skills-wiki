@@ -42,6 +42,15 @@ Decompose overloaded specs and near-46 KB scripts along natural domain boundarie
    - Remove obsolete legacy notes, duplicate advisory prose already enforced by deterministic hooks/CI, and stale cross-agent drift across `skills/*/AGENTS.md` (keeping every root + child `AGENTS.md` chain well below Codex's cumulative `32,768` B default).
 5. **Surface readable guardrails in wave planning/recap tooling:**
    - Wire `check-candidate` / `scripts/limits.json` guardrail outputs (cumulative `AGENTS.md` chain bytes, `SKILL.md` line counts, structural cohesion warnings, spec split triggers) into daily `wave-plan` / `wave-recap` `headroomAlerts` so every threshold crossing becomes an actionable, readable marker to iterate on the framework.
+6. **Restore clarity & nuance lost in Dec 8–13 compression commits (selective restoration, not blind `git revert`):**
+   - Compare and restore full readable prose, explicit qualifiers, and clear `**WHEN**`/`**THEN**`/`**AND**` formatting lost under old byte walls:
+     - `release-train-supervision`: compare against `4a7f28e1^` (`#307`, Dec 8)
+     - `delivery-wiki`: compare against `4a7f28e1^` (`#307`) & `8f162d02^` (`#806`, Dec 12)
+     - `openspec-integration`: compare against `4a7f28e1^` (`#307`) & `f013c8a8^` (`#726`, Dec 11)
+     - `contained-independent-review`: compare against `4a7f28e1^` (`#307`) & `e0d7bcb6^` (`#768`, Dec 12)
+     - `native-test-scheduling`: compare against `8f162d02^` (`#806`, Dec 12)
+   - Audit `+0 file` cramming refactors (`e7f43931` `#835`, `14a2ee5d` `#845`, `a95061f0` `#850`, `b35b02a4` `#864`) and extract cohesive domain helpers where unrelated code was merged solely to stay under old `42/45/46` file caps.
+   - Add a Python 3.9+ compatibility check/guardrail (from Wave 5 PR `#1014` macOS catch: disallow Python 3.10+ only kwargs like `realpath(..., strict=True)` in scripts targeting macOS system `/usr/bin/python3`).
 
 ## Hard Invariants
 
