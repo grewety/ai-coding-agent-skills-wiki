@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: harden-readfile-containment-982
 change_id: harden-readfile-containment-982-01maphvagq2snntprzqqb07s0w
-github_issue: 982
-lane: now
-status: finish-ready
+github_issue: "982"
+lane: shipped
+status: shipped
 stage: finish-ready
-prs: []
+prs: "1009, 1010"
 track: security
 priority: 85
 depends_on: none
@@ -17,6 +17,10 @@ scope_specs: release-train-supervision, openspec-integration
 next_action: "Awaiting Decision Card G finish authority (PR, CI, merge, archive, close #982, ignore 1292937782/1411334954, ship briefs)"
 worktree_head: a41298c4dc9be286c90060848f09e880242ea2bc
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 85bdc253f220db8db63659ab66b6ca00f99ba421
+receipt_sha256: none
+summary: "Hardened wave-train.mjs syncDirectory and review-inputs.mjs gitConfigHash against symlink/non-regular reads (#982), merged PR #1009 and archive PR #1010"
 ---
 
 # Change Brief: Harden `wave-train.mjs` and `review-inputs.mjs` against symlink reads (#982)
