@@ -6,15 +6,16 @@ slug: headroom-policy-unify-caps
 change_id: headroom-policy-unify-caps-01mapn33g03nydp5whtp0tf388
 github_issue: 1011
 lane: now
-status: executing
-stage: propose
+status: finish-ready
+stage: finish-ready
 prs: []
 track: architecture
 priority: 95
 depends_on: none
 scope_paths: AGENTS.md, CONTRIBUTING.md, scripts/check-candidate-contracts.mjs, scripts/archive-change.mjs, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, skills/delivery-operations/AGENTS.md, tests/check-candidate.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-integration, delivery-wiki, release-train-supervision
-next_action: "Wave 5 Codex Driver executing propose + implement in isolated worktree"
+next_action: "Awaiting Decision Card J finish authority (PR, CI, merge, archive, ship)"
+worktree_head: 5755d931d51aecc94ba6d059d9e1600fc2a7a6fd
 updated: 2026-12-25
 ---
 

@@ -6,15 +6,16 @@ slug: harden-supervisor-core-dir-1372113107
 change_id: harden-supervisor-core-dir-1372113107-01mapn3h6ebg48v5f83f5ypate
 github_issue: 1012
 lane: now
-status: executing
-stage: propose
+status: finish-ready
+stage: finish-ready
 prs: []
 track: security
 priority: 50
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/implementer-supervisor.py, tests/implementer-runtime.test.mjs, tests/implementer-observations.test.mjs
 scope_specs: exclusive-worker-runtime
-next_action: "Wave 5 Codex Driver executing propose + implement in isolated worktree"
+next_action: "Awaiting Decision Card J finish authority (PR, CI, merge, archive, ignore Aikido 1372113107, ship)"
+worktree_head: e16224e6804dde2d22a816043bc22177f74f4d14
 updated: 2026-12-25
 ---
 
