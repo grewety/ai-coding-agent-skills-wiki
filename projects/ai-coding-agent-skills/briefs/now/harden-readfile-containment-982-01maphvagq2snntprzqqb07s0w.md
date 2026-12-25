@@ -6,15 +6,16 @@ slug: harden-readfile-containment-982
 change_id: harden-readfile-containment-982-01maphvagq2snntprzqqb07s0w
 github_issue: 982
 lane: now
-status: ready
-stage: brief
+status: finish-ready
+stage: finish-ready
 prs: []
 track: security
 priority: 85
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, tests/delivery-operations-wave-train.mjs, tests/review-direct-runtime.test.mjs
 scope_specs: release-train-supervision, openspec-integration
-next_action: "Execute in Wave 4: harden wave-train.mjs:84 and review-inputs.mjs:226; note operator-records.mjs:73 and record-io.mjs:171 already mitigated"
+next_action: "Awaiting Decision Card G finish authority (PR, CI, merge, archive, close #982, ignore 1292937782/1411334954, ship briefs)"
+worktree_head: a41298c4dc9be286c90060848f09e880242ea2bc
 updated: 2026-12-25
 ---
 
