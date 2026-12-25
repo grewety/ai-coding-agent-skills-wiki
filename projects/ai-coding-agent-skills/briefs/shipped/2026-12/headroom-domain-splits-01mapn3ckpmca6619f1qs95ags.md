@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: headroom-domain-splits
 change_id: headroom-domain-splits-01mapn3ckpmca6619f1qs95ags
-github_issue: 1019
-lane: now
-status: executing
+github_issue: "1019"
+lane: shipped
+status: shipped
 stage: propose
-prs: []
+prs: "1020, 1021"
 track: architecture
 priority: 80
 depends_on: headroom-single-source-limits-01mapn381r3q3khyk8mvn0ct4g
@@ -16,6 +16,10 @@ scope_paths: openspec/specs/release-train-supervision/spec.md, openspec/specs/op
 scope_specs: release-train-supervision, openspec-integration, delivery-wiki, external-contribution-intake
 next_action: "Wave 7 Codex Driver executing Phase 3 in isolated worktree"
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: c0f996352978d8d6ddce6e558ff52a4cefa0af97
+receipt_sha256: none
+summary: "Phase 3 headroom redesign: split 3 near-46 KB wiki runtime scripts into 6 cohesive <35 KB modules, closed scripts_sha256 admission pin gap, added Python 3.9 static check and 900-line cohesion advisory, recorded Dec 8-13 restoration audit (#1019, PR #1020/#1021)"
 ---
 
 # Change Brief: Headroom Phase 3 — Domain-driven splits, structural metrics, and cross-agent instruction hygiene
