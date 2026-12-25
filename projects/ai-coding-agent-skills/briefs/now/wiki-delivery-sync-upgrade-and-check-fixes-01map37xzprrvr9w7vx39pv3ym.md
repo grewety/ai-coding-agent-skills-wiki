@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: wiki-delivery-sync-upgrade-and-check-fixes
 change_id: wiki-delivery-sync-upgrade-and-check-fixes-01map37xzprrvr9w7vx39pv3ym
 github_issue: null
-lane: next
+lane: now
 status: ready
 stage: brief
 prs: []
