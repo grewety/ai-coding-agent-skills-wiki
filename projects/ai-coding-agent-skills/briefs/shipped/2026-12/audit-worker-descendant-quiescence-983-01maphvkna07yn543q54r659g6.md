@@ -4,9 +4,9 @@ type: brief
 project: ai-coding-agent-skills
 slug: audit-worker-descendant-quiescence-983
 change_id: audit-worker-descendant-quiescence-983-01maphvkna07yn543q54r659g6
-github_issue: 983
-lane: later
-status: needs-disposition
+github_issue: "983"
+lane: shipped
+status: shipped
 stage: audit
 prs: []
 track: security
@@ -16,6 +16,10 @@ scope_paths: none
 scope_specs: none
 next_action: "Awaiting operator security disposition (Decision Card E) to close #983 / ignore stale Aikido finding 1151615162"
 updated: 2026-12-25
+shipped_date: 2026-12-25
+shipped_commit: 07ab7f414435881d306d6cb2074f9a8298d18392
+receipt_sha256: none
+summary: "Audit confirmed Aikido finding 1151615162 already mitigated on main; closed #983 and ignored finding under E1"
 ---
 
 # Change Brief: Audit and close already-mitigated detached descendant issue (#983)
