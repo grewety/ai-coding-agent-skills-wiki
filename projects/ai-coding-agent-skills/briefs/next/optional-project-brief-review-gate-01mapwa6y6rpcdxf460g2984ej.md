@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: optional-project-brief-review-gate
 change_id: optional-project-brief-review-gate-01mapwa6y6rpcdxf460g2984ej
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 30

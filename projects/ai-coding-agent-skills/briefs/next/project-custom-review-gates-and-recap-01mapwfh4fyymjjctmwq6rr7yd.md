@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: project-custom-review-gates-and-recap
 change_id: project-custom-review-gates-and-recap-01mapwfh4fyymjjctmwq6rr7yd
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 25
