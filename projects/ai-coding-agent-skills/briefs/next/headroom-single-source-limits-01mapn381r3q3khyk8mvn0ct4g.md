@@ -44,10 +44,11 @@ Bring our repository instruction architecture in line with 2026 frontier-model a
 4. **Refactor `openspec-delivery/SKILL.md` (`30,008` B exception) via progressive disclosure:**
    - Move verbose workflow detail into Tier 3 `references/` files so `SKILL.md` acts as a crisp Tier 2 router under `< 500` lines (aligned with `autonomous-implementation-review/SKILL.md` and the repo's default `SKILL.md` budget).
    - Retire the `30,008` B grandfather exception once below the default ceiling.
-5. **Cross-agent canonical parity:**
-   - Ensure Claude, Codex, and AGY all consume the same canonical `AGENTS.md` (e.g., thin pointer/symlink `CLAUDE.md` only if needed and portable across Windows/macOS/Linux; check Windows symlink portability carefully — prefer a 3-line canonical pointer or verified symlink rule!).
+5. **Cross-agent canonical parity (Codex, Claude, Gemini, Grok, DeepSeek, MiniMax, Kimi):**
+   - Keep **one single canonical `AGENTS.md`** with exact literal CLI commands, flags, and `Always / Ask First / Never` boundaries at the top (so both heavy reasoning models and fast/smaller executors like Flash/MiniMax/DeepSeek comply deterministically).
+   - If adding `CLAUDE.md` or `GEMINI.md` compatibility files, make them **1–2 line pointers only** (`See AGENTS.md.`) — never copied duplicates, because multi-filename harnesses like Grok CLI load multiple compatibility files and would double-load rules into context. Verify Windows/macOS/Linux portability.
 6. **Daily-tool readable guardrails (turn best practices into signals):**
-   - `check-candidate` computes and reports **cumulative `AGENTS.md` chain bytes** (`root + child AGENTS.md`) against Codex's `32,768` B default (warning well before truncation) and **Tier 2 `SKILL.md` line counts** (`<= 500` lines progressive-disclosure check).
+   - `check-candidate` computes and reports **cumulative `AGENTS.md` chain bytes** (`root + child AGENTS.md`) against Codex's `32,768` B default (warning well before truncation), **Tier 2 `SKILL.md` line counts** (`<= 500` lines progressive-disclosure check), and flags any duplicated/oversized sibling instruction files (`CLAUDE.md` / `GEMINI.md`).
    - `run-readonly-review.mjs` consumes `scripts/limits.json` and emits those exact readable guardrail metrics in every review packet so reviewers and `wave-recap` see real iteration markers automatically.
 
 ## Hard Invariants
