@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-delivery-sync-upgrade-and-check-fixes
 change_id: wiki-delivery-sync-upgrade-and-check-fixes-01map37xzprrvr9w7vx39pv3ym
-github_issue: null
+github_issue: 998
 lane: now
-status: finish-ready
-stage: finish-ready
-prs: []
+status: publishing
+stage: pr-checks
+prs: [1001]
 track: reliability
 priority: 90
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-publication-evidence.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, tests/delivery-operations.test.mjs
 scope_specs: delivery-wiki
-next_action: Awaiting Decision Card B finish authority (create issue, PR, CI, merge, archive, ship)
-worktree_head: 896adb5ac095b4d4ef196dd4b7c2031521149153
+next_action: "Watching PR #1001 CI checks, then squash-merge and archive"
+worktree_head: f88f0c44
 updated: 2026-12-25
 ---
 
