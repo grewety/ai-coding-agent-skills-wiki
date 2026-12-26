@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: codex-sandbox-git-and-agy-stream-json-guidance
 change_id: codex-sandbox-git-and-agy-stream-json-guidance-01marta3eyfextb2cy1harqe0f
 github_issue: "1057"
-lane: now
-status: proposing
+lane: shipped
+status: shipped
 stage: proposing
 priority: 8
 depends_on: wave-recap-diagnostics-and-train-bootstrap-ergonomics-01marnz1jkwszekep5sm64pfeh
 scope_paths: skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/dispatch.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/wiki-delivery-sync/references/closeout.md
 scope_specs: none
-prs: []
+prs: "1058, 1059"
 next_action: "Issue #1057 opened; dispatching Codex Phase 1 OpenSpec proposal"
 worktree_head: null
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 9db13fab912e2286626fccf51007c1d6e91f1220
+review_gates_required: none
+receipt_sha256: none
+summary: "Documented Codex worktree .git handoff, AgY stream-json schema, closeout CLI flags, and Driver session retirement (#1057, PRs #1058/#1059)"
 ---
 
 # Change Brief: Document Codex read-only worktree .git and agy stream-json schema in Supervisor/Driver references
