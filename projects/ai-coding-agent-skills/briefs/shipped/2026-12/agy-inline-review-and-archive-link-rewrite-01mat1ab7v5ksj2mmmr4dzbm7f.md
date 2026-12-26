@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: agy-inline-review-and-archive-link-rewrite
 change_id: agy-inline-review-and-archive-link-rewrite-01mat1ab7v5ksj2mmmr4dzbm7f
 github_issue: "1069"
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: proposing
 next_action: "Phase 1 OpenSpec proposal and charter-v1 review"
 worktree_head: d5033494
@@ -14,6 +14,12 @@ updated: 2026-12-26
 scope_paths: skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-markdown.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-workflows.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 depends_on: none
+shipped_date: 2026-12-26
+shipped_commit: c3a7f377c8c82eee4fb3bdf4773d8af32473a283
+review_gates_required: none
+receipt_sha256: none
+prs: "1070, 1071"
+summary: Inlined Stage 2 agy review prompts and auto-rewrote shadow OpenSpec archive links in brief-ship
 ---
 
 # Change Brief: Inline Stage 2 `agy` review prompts and auto-rewrite shadow archive links in `brief-ship`
