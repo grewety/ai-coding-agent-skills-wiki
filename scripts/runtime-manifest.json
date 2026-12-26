@@ -5,7 +5,7 @@
   "scripts/wiki-overlap.mjs": "f2d26f0673c6d146e01bb06dac034eee22f790f5ae67713ac099bc6107abd274",
   "scripts/wiki-wave.mjs": "765e32e7efd3ac7a8248a0eb9bdbd9eb6260970058337ebaef82886dacda6454",
   "scripts/wiki-wave-recap.mjs": "147f6064d851ddd662f73db2e8f3f04c9b84c9d90f32f3042ca1b5c571954f67",
-  "scripts/scaffold.mjs": "1c2949362908dd85f4289f472039fd986c1dbc8c59fb0050a7d13bb321fb474c",
+  "scripts/scaffold.mjs": "c2c0de7191799a2796530ae78af2cc588170932b729d17c0fbd5fb0766247d55",
   "assets/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   ".githooks/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   "scripts/bootstrap.mjs": "15a421f328ee65f28b62a524fa40979af4625fda71f8ce789cec5c5414ddc798",
