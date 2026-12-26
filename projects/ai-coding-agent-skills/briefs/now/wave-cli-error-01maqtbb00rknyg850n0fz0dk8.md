@@ -7,7 +7,7 @@ change_id: wave-cli-error-01maqtbb00rknyg850n0fz0dk8
 github_issue: "1072"
 lane: now
 status: active
-stage: proposing
+stage: implementing
 gate: full-delivery
 track: loop-improvement
 priority: 7
@@ -15,7 +15,7 @@ depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, scripts/check-candidate.mjs, scripts/validate-openspec-metadata.mjs, scripts/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/check-candidate.test.mjs, tests/openspec-metadata.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 worktree_head: a3b73e5d
-next_action: "Codex Driver running Phase 1 proposal and freeze (#1072)"
+next_action: "Codex Driver running Phase 2 implementation and local gates (#1072)"
 updated: 2026-12-27
 ---
 
