@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-probe-timeout-and-diagnostics
 change_id: openspec-probe-timeout-and-diagnostics-01maqjp5jaxpj1fhxf28ga01x7
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1036
-lane: now
-status: in-progress
+github_issue: "1036"
+lane: shipped
+status: shipped
 stage: finish-ready
 track: loop-improvement
 priority: 20
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, tests/delivery-operations-supervisor.test.mjs
-prs: []
+prs: "1037, 1038"
 next_action: Awaiting Decision Card C finish publication authority for issue 1036 (f6cb0755 verified with 0 in-scope findings from Opus 5.6 R1 and Neon R1 and 0 SAST findings)
 worktree_head: f6cb075572c1497963900649ad52b329dc8841fc
-updated: 2026-12-25
+updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 6f36e12b028c597550438d627df2993b75054598
+review_gates_required: none
+receipt_sha256: none
+summary: "Raise offline OpenSpec JSON readiness probe timeout to 15000 ms, retain 3000 ms for discovery/online checks, and report safe ETIMEDOUT diagnostics (wiki-delivery-sync 1.37.2)"
 ---
 
 # Change Brief: Raise OpenSpec readiness probe timeout and surface timeout diagnostics
