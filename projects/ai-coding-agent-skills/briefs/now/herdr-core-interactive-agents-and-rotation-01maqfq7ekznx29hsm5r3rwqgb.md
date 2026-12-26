@@ -5,16 +5,16 @@ project: ai-coding-agent-skills
 slug: herdr-core-interactive-agents-and-rotation
 change_id: herdr-core-interactive-agents-and-rotation-01maqfq7ekznx29hsm5r3rwqgb
 github_issue: null
-lane: next
-status: brief
-stage: brief
+lane: now
+status: proposing
+stage: proposing
 priority: 15
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs
 prs: []
-next_action: Add first-class Herdr Core (hc) support to session-rotation.mjs, require direct interactive agent launches (no bash-wrapped redirected non-interactive exec), and join newly spawned hc agents to the caller's current Herdr/Ovis space via herdr.space labels
-worktree_head: null
-updated: 2026-12-25
+next_action: "Phase 1 Driver proposing and preparing charter-v1 review"
+worktree_head: 55c73d27db29605467dbbf78c85e90c1d96fc1e3
+updated: 2026-12-26
 ---
 
 # Change Brief: Support interactive Herdr Core (hc) agent launches and session rotation
