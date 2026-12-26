@@ -6,14 +6,14 @@ slug: two-stage-second-opinion-review-and-agy-stream-json
 change_id: two-stage-second-opinion-review-and-agy-stream-json-01marnyqjb5cv9f9s2w9zd7tx4
 github_issue: 1049
 lane: now
-status: active
-stage: implementing
+status: review
+stage: pr-open
 priority: 16
 depends_on: host-side-e2e-worktree-gate-split-and-ci-baseline-01marnywjcd812e7hqxek6pe6w
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, tests/review-direct-runtime.test.mjs, tests/review-candidate.test.mjs
-prs: []
-next_action: Phase 2 implementation and local gates in progress (t23)
-worktree_head: e8e9bb115d91f739d4bbac2bb090b5802886d79b
+prs: [1052]
+next_action: "Watch PR #1052 CI, merge, verify Pages, archive, ship"
+worktree_head: 7a7dd7687d1231b4d7978b5028763bc895eb1036
 updated: 2026-12-26
 ---
 
