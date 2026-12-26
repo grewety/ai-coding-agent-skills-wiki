@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-headroom-near-miss
 change_id: wave-headroom-near-miss-01maqtbb00nbjvgsmtsjbtqa97
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1060
-lane: now
-status: active
+github_issue: "1060"
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1062]
+prs: "1062, 1064"
 priority: 12
 depends_on: none
 gate: full-delivery
@@ -18,6 +18,11 @@ scope_specs: delivery-wiki, release-train-supervision
 worktree_head: 3df50815
 next_action: "Watching PR #1062 CI checks"
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 0080473c771e869dbcb61ab95a75811eb36b0bac
+review_gates_required: none
+receipt_sha256: none
+summary: "Split delivery-wiki and release-train-supervision specs into delivery-wiki-onboarding and herdr-supervision (<=33.6 KB each), trimmed wiki-delivery-sync/SKILL.md to 17,375 B (1.39.4), and synced delivery-operations 1.49.3"
 ---
 
 # Wave feedback — headroom near miss
