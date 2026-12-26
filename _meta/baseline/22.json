@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "skill_version": "1.39.5",
+  "manifest": [
+    {
+      "path": ".githooks/pre-commit",
+      "sha256": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "8706e63f57fa6ce6cbb38702e686f16ec74a613cee93158cde6c83fd8e7a7988"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "826643c4b0823f2c9a34f537b8d771df72dd0cd75318844381b95d5dbae2cc4c"
+    },
+    {
+      "path": "GLOSSARY.md",
+      "sha256": "a9af7f66854ccc24bb8b3b49de0493d5548c98291f7d65b2335b72661e94cbcd"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0ce1ccf68aab66f8402e6cf00a16aab297a4525bda52362013d28c2c657dcd7a"
+    },
+    {
+      "path": "_meta/voice.md",
+      "sha256": "41d96192a07c3182d45d3c9c68435fb213d26f5fa5255126bb94553526231b2c"
+    },
+    {
+      "path": "assets/pre-commit",
+      "sha256": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a"
+    },
+    {
+      "path": "concepts/delivery.md",
+      "sha256": "a0e9cbd26244455e4fd750611d68f42558d99083273a443912529d0c0205602b"
+    },
+    {
+      "path": "decisions/index.md",
+      "sha256": "3b21406e519f24f732e1a928d3171e76efdbcfedef84c55a3a515618e64a6d30"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "sha256": "85b5b4b22c914b989c6c6a0cdf6015b14211c7250aa207c0cc23f57c6b70d712"
+    },
+    {
+      "path": "hot.md",
+      "sha256": "3e9befe4fb75aaf08b541da2792dcb39aa4f36ae620e5092eaa84ec5ad04dd9f"
+    },
+    {
+      "path": "index.md",
+      "sha256": "d6522f2307df7c4a8f71c9ef71b441eb4e41210db6e659816c40afa755f9ca05"
+    },
+    {
+      "path": "log.md",
+      "sha256": "727468a4e0166092812615d502200b8502d68bd94fef0a2cfca245a52d5211e7"
+    },
+    {
+      "path": "logs/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "projects/wiki/PROJECT.md",
+      "sha256": "d8a92e89447cd203d72b8f40033cf9d9cad53c8b2baec9fa23fd2fc34add9f2c"
+    },
+    {
+      "path": "projects/wiki/TRAIN.md",
+      "sha256": "343f886ff1a52b465b8ba3bddae45472626818078211dff5d063102e7e7ac847"
+    },
+    {
+      "path": "projects/wiki/briefs/contributed/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "projects/wiki/briefs/later/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "projects/wiki/briefs/next/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "projects/wiki/briefs/now/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "projects/wiki/briefs/parked/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "projects/wiki/briefs/shipped/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runbooks/adapters/README.md",
+      "sha256": "e3f109673e87051e5b4705482c5c90e30a356bfee14e6c11f80e3570dad8d723"
+    },
+    {
+      "path": "runbooks/agent-dispatch-contract.md",
+      "sha256": "1238e4c52ab46334c7e0d1f04577b7a647fcc0f84fdf46a6cce324bc402b5e88"
+    },
+    {
+      "path": "runbooks/index.md",
+      "sha256": "46f71b72d02f0dba791bb80bb903e5f67dfd781eb0aba8d0911a65636868cc34"
+    },
+    {
+      "path": "runbooks/pitfalls.md",
+      "sha256": "0fabb655a2cd18a7c1b2cf756f33201ebd403d1f212231feb277651e01b6d0c2"
+    },
+    {
+      "path": "runbooks/supervisor-dispatch.md",
+      "sha256": "1003dc0318b67086063d88269900f5ec60b8b925912603641aa9acf8f98615e5"
+    },
+    {
+      "path": "scripts/bootstrap.mjs",
+      "sha256": "15a421f328ee65f28b62a524fa40979af4625fda71f8ce789cec5c5414ddc798"
+    },
+    {
+      "path": "scripts/lib.mjs",
+      "sha256": "393648b8335d0ca5033dbff109d1f5828cac3d4f077bf56d5fc5edb29212205d"
+    },
+    {
+      "path": "scripts/record-io.mjs",
+      "sha256": "fdf6355008c203d314d783dc46374ac26d4098d552df2fa38755dce18e91966d"
+    },
+    {
+      "path": "scripts/scaffold-paths.mjs",
+      "sha256": "f8acfc73222b6ada9af4194b9b0b1aecd8e62d8848b505aea33d9e56b27ff0a1"
+    },
+    {
+      "path": "scripts/scaffold.mjs",
+      "sha256": "d302d050ed96058784a3618a52d442d668e5794af78d5d24d3083cacbe405692"
+    },
+    {
+      "path": "scripts/session-rotation-adapters.mjs",
+      "sha256": "fcb5ff568c54a13cbe8f4983a4c09c05af08e88df994409ef3e5023c371b87e4"
+    },
+    {
+      "path": "scripts/session-rotation.mjs",
+      "sha256": "3006555d65d67d2d511c877ff54b13dbe606160b9763fc38d7f10d2f334fb859"
+    },
+    {
+      "path": "scripts/wiki-brief-grooming.mjs",
+      "sha256": "73ade69ee6cc052c26475494938c448493717b5d45bbc185cfd888a323061a2f"
+    },
+    {
+      "path": "scripts/wiki-briefs.mjs",
+      "sha256": "23c4ad4b5032141984a160ef03dfe33ee6805ed19a15b39c9ee6445d42b9e250"
+    },
+    {
+      "path": "scripts/wiki-check-hygiene.mjs",
+      "sha256": "77b1488789ed1da741339d514979ad4bc45d4b572569704b21d3e12014080f76"
+    },
+    {
+      "path": "scripts/wiki-check.mjs",
+      "sha256": "84c224bacad49bd2b3fcd69cb77410c2c860e1a997e71a94567006199be5de59"
+    },
+    {
+      "path": "scripts/wiki-claims.mjs",
+      "sha256": "a23dba0a111c7d323d5225975b12b05c38dcc4955825b374e89fd1323af2ae34"
+    },
+    {
+      "path": "scripts/wiki-contribution-intake.mjs",
+      "sha256": "9d1ee17cf0af41467654a91a3a95bfdb53690298e39b85a9d2a8f0ed50207fcb"
+    },
+    {
+      "path": "scripts/wiki-contribution-verify.mjs",
+      "sha256": "58369adc4d6418635a4b40ec7d8fba8bc447ab1005bbed6f1f462ddd8b4a962a"
+    },
+    {
+      "path": "scripts/wiki-env-probe-host.mjs",
+      "sha256": "b97092e3953bb174ef4a7ff673b84814e2347755eb2cbb3b1180ec1b4817d112"
+    },
+    {
+      "path": "scripts/wiki-env-probe.mjs",
+      "sha256": "6d41eea4a4e0fb2093425acc4e4c514cffae85b8b84b73f3713bb6550e9772ce"
+    },
+    {
+      "path": "scripts/wiki-heartbeat.mjs",
+      "sha256": "80dd4e0b0fa4623b65c1b58b0cb555935424be062f5f788f74b2bc609a73d206"
+    },
+    {
+      "path": "scripts/wiki-help.mjs",
+      "sha256": "5f0661f686c8ebea1670f6f14d043a24027423735de8c646a3e5f37122573d91"
+    },
+    {
+      "path": "scripts/wiki-issue-intake.mjs",
+      "sha256": "cc491864d57d9d29742480859e5d22109034dd41c614bea253f64f7c7713154f"
+    },
+    {
+      "path": "scripts/wiki-markdown.mjs",
+      "sha256": "8a7ea57148eb1dfd4ce6c80603f5e469d7da423af1e9af934c6e06322473e8b4"
+    },
+    {
+      "path": "scripts/wiki-overlap.mjs",
+      "sha256": "f2d26f0673c6d146e01bb06dac034eee22f790f5ae67713ac099bc6107abd274"
+    },
+    {
+      "path": "scripts/wiki-portfolio.mjs",
+      "sha256": "916d8ec9a995a4347a7e9f1ce2eb7b3dc1aea720a9b57497d8917d1d66775ef5"
+    },
+    {
+      "path": "scripts/wiki-publication-evidence.mjs",
+      "sha256": "70f82398f6bf092a6df45fc097e1782c8d334c6602f4ef990db7901928029d0c"
+    },
+    {
+      "path": "scripts/wiki-review-gates.mjs",
+      "sha256": "57a2fdfa97fe1b02c2735a5bc15629dd0a5b192a0d13fbddbee22e02b92c3adb"
+    },
+    {
+      "path": "scripts/wiki-runtime.mjs",
+      "sha256": "6ec53674c03becc28e0d622e665e0460295711f38368ab106851dbd35b0facc2"
+    },
+    {
+      "path": "scripts/wiki-transition.mjs",
+      "sha256": "5026d36a8aceb337d853b5ce0e0f5831ad41616b5525bebe5f52aa5acc12a6b1"
+    },
+    {
+      "path": "scripts/wiki-wave-recap.mjs",
+      "sha256": "4a77f3d0369c70c551d8036e72120408c23633c12a7f146aab8cf372f8e27a45"
+    },
+    {
+      "path": "scripts/wiki-wave.mjs",
+      "sha256": "765e32e7efd3ac7a8248a0eb9bdbd9eb6260970058337ebaef82886dacda6454"
+    },
+    {
+      "path": "scripts/wiki.mjs",
+      "sha256": "0d46315f7d6cbc0cfb99bc23f1faa3f1f308a52132968810fed6e2f5b15a83c0"
+    }
+  ],
+  "baseline_revision": "3de7f08133357c03904be6ca1c5389d03c4cb4eec96ac1b459e62140695872b0",
+  "event": "upgrade",
+  "recorded_at": "2026-12-26T22:36:44.209Z",
+  "previous_sha256": "1005fe9dccb030b45302b60edb4e9f9ea57c291d09fd871b0f8f9964d44e3602",
+  "customizations": [
+    {
+      "path": ".gitignore",
+      "status": "differs",
+      "sha256": "1fb723b1f0718e34b5360b74c3cc49ebb5f68af99ebb170639f947f5f287f154"
+    },
+    {
+      "path": "AGENTS.md",
+      "status": "differs",
+      "sha256": "1b6693198586d7bb6598663ca66f8670d99b20213c262130a510b6b1f3d255c3"
+    },
+    {
+      "path": "GLOSSARY.md",
+      "status": "differs",
+      "sha256": "adf7b7b82a2f05c7733f9b211b581ceba025c94ac84618c073058656e0998ab0"
+    },
+    {
+      "path": "README.md",
+      "status": "differs",
+      "sha256": "5165b01881adda594d7e2facf3d269ab1263cc7dc84e745331b36ffbeddf1cc0"
+    },
+    {
+      "path": "_meta/voice.md",
+      "status": "differs",
+      "sha256": "cf22d38751ec6a27d6f3d6ceae544e0505d9efc091104a645f419532f6dc665e"
+    },
+    {
+      "path": "concepts/delivery.md",
+      "status": "missing"
+    },
+    {
+      "path": "decisions/index.md",
+      "status": "missing"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "status": "missing"
+    },
+    {
+      "path": "hot.md",
+      "status": "differs",
+      "sha256": "559d09462277072d194d3c86783d4eaf92143d18e3fbeb8040ce524fae4d7081"
+    },
+    {
+      "path": "index.md",
+      "status": "differs",
+      "sha256": "4c3ee81a4e77d852350c9840b689665e31914ea1ba3370c03e20ef7a3e1ed9cd"
+    },
+    {
+      "path": "log.md",
+      "status": "differs",
+      "sha256": "e00172fbb8a9d0bb2c88d7218b78d12232677a5e95fd2021024210cb8046f95c"
+    },
+    {
+      "path": "logs/.gitkeep",
+      "status": "missing"
+    },
+    {
+      "path": "projects/wiki/PROJECT.md",
+      "status": "differs",
+      "sha256": "1fece01f5f52dbfe3b11d2c790656d694075a08dc88f3d84b4534397baf94bc3"
+    },
+    {
+      "path": "projects/wiki/TRAIN.md",
+      "status": "differs",
+      "sha256": "8f1b738fe7145f88b6354937b855cf310cf021e407866f8f2c34c042332b4097"
+    },
+    {
+      "path": "projects/wiki/briefs/contributed/.gitkeep",
+      "status": "missing"
+    },
+    {
+      "path": "projects/wiki/briefs/later/.gitkeep",
+      "status": "missing"
+    },
+    {
+      "path": "projects/wiki/briefs/next/.gitkeep",
+      "status": "missing"
+    },
+    {
+      "path": "projects/wiki/briefs/now/.gitkeep",
+      "status": "missing"
+    },
+    {
+      "path": "projects/wiki/briefs/parked/.gitkeep",
+      "status": "missing"
+    },
+    {
+      "path": "projects/wiki/briefs/shipped/.gitkeep",
+      "status": "missing"
+    },
+    {
+      "path": "runbooks/adapters/README.md",
+      "status": "differs",
+      "sha256": "996a2cd5ce1e7d887d9e6bb0489aec59636570dfd791aba66fda29dfe277ef1d"
+    },
+    {
+      "path": "runbooks/agent-dispatch-contract.md",
+      "status": "differs",
+      "sha256": "cb5ebf8e0cd8f652a5a635d302564941b1817f881291e28f28463a47ecd4abf3"
+    },
+    {
+      "path": "runbooks/index.md",
+      "status": "missing"
+    },
+    {
+      "path": "runbooks/pitfalls.md",
+      "status": "differs",
+      "sha256": "a284bc56c2631a6abb5764687f3757dcf71777490c668097ca519d5db0e9119b"
+    },
+    {
+      "path": "runbooks/supervisor-dispatch.md",
+      "status": "differs",
+      "sha256": "1164fd7fa4951d4076dd95b2367bbdd26b9db22ca511b84795ac22647396ee71"
+    }
+  ]
+}
