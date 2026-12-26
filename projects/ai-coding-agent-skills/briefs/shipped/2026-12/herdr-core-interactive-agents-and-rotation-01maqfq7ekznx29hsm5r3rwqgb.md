@@ -5,16 +5,21 @@ project: ai-coding-agent-skills
 slug: herdr-core-interactive-agents-and-rotation
 change_id: herdr-core-interactive-agents-and-rotation-01maqfq7ekznx29hsm5r3rwqgb
 github_issue: "1039"
-lane: now
-status: implementing
+lane: shipped
+status: shipped
 stage: finish-ready
 priority: 15
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs
-prs: []
+prs: "1040, 1041"
 next_action: "Awaiting Decision Card A finish publication authority for issue 1039 (93f5cac0 verified with 0 Opus 5.6 R2 findings and 0 SAST findings)"
 worktree_head: 93f5cac0fae05db1f77ac5fbf7760f6cda388af8
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 2ae81f77b61ddc20307a81f7fdec822061119aeb
+review_gates_required: none
+receipt_sha256: none
+summary: "Support interactive Herdr Core (hc) agent launches, space routing, successor proof, and 60s/project rotation readiness budgets (wiki-delivery-sync 1.38.0, release-train-supervisor 1.29.0)"
 ---
 
 # Change Brief: Support interactive Herdr Core (hc) agent launches and session rotation
