@@ -29,6 +29,9 @@ Capture three reusable, non-project-specific operational discoveries from downst
 3. **`brief-ship` flag accuracy & `pnpm` built-in vs. script collision note:**
    - Ensure Supervisor examples use the actual `wiki.mjs brief-ship` flags (`--summary`, `--shipped-commit`, `--date YYYY-MM-DD`, not `--shipped-date` / `--commit-sha`).
    - Add a brief generic pitfall note reminding Supervisors to invoke `pnpm run deploy` when a workspace defines a `"deploy"` script (since bare `pnpm deploy` is a built-in pnpm command).
+4. **Driver session lifecycle / retirement rule (`references/herdr.md`, `references/cli-efficiency.md`):**
+   - Document clearly that finished Driver sessions (`hc`/`herdr`/`orca`) stay alive **only while their change is still active** (in review, E2E, or awaiting fix turns so warm conversation history can be reused).
+   - Once a change is integrated onto `main`, pushed/verified, and its worktree is deleted, Supervisors **MUST** retire the finished Driver session immediately (`hc kill <t> && hc rm <t>` or adapter equivalent) so no stale sessions linger.
 
 ## Hard Invariants
 
