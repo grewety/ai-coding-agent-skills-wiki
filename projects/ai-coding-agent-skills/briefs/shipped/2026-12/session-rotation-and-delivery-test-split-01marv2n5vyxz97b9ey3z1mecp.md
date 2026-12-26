@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: session-rotation-and-delivery-test-split
 change_id: session-rotation-and-delivery-test-split-01marv2n5vyxz97b9ey3z1mecp
-github_issue: 1048
-lane: now
-status: active
+github_issue: "1048"
+lane: shipped
+status: shipped
 stage: implementing
 track: loop-improvement
 priority: 16
 depends_on: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs
-prs: []
+prs: "1050, 1051"
 worktree_head: 4746c238e78d4772456da5613432523609f677f2
 next_action: Phase 2 implementation and full Linux npm test in progress (t22)
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 374efe149a4458472c9de9380395f7616f05ba2e
+review_gates_required: none
+receipt_sha256: none
+summary: "Split rotation adapters into session-rotation-adapters.mjs and split delivery-operations.test.mjs into three <109 KB domain suites with 1.39.1/1.48.1 sync (#1048, PRs #1050/#1051)"
 ---
 
 # Change Brief: Split session-rotation.mjs and delivery-operations.test.mjs for headroom and export caps
