@@ -4,15 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-headroom-near-miss
 change_id: wave-headroom-near-miss-01maqtbb00nbjvgsmtsjbtqa97
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1060
 lane: now
-status: brief
+status: active
+stage: proposing
 priority: 12
 depends_on: none
 gate: full-delivery
 track: loop-improvement
 scope_paths: openspec/specs/delivery-wiki/spec.md, openspec/specs/release-train-supervision/spec.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/
 scope_specs: delivery-wiki, release-train-supervision
+worktree_head: 503f376267ea58bb38a3c183a53619c38375162e
+next_action: "Phase 1 proposal in progress"
 updated: 2026-12-26
 ---
 
