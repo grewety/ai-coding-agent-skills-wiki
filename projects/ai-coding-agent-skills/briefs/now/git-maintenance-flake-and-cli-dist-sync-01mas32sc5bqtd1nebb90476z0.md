@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: git-maintenance-flake-and-cli-dist-sync
 change_id: git-maintenance-flake-and-cli-dist-sync-01mas32sc5bqtd1nebb90476z0
 github_issue: null
-lane: next
+lane: now
 status: brief
 priority: 10
 depends_on: none
