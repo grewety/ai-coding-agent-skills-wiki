@@ -4,15 +4,19 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-a2a3c1cb42d68dfac9c8
 change_id: wave-drift-a2a3c1cb42d68dfac9c8-01maqtbb00x0tkmx42vwa5ptss
-github_issue: null
+github_issue: "1066"
 lane: now
-status: brief
+status: claimed
+stage: proposing
+next_action: "Phase 1 OpenSpec proposal and charter-v1 review"
+worktree_head: 9d8b2acc
 priority: 9
 depends_on: wave-headroom-near-miss-01maqtbb00nbjvgsmtsjbtqa97
 gate: full-delivery
 track: loop-improvement
 updated: 2026-12-26
 drift_key: delivery-wiki/new-brief-scope-default-incomplete
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/templates/change-brief.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs
 scope_specs: delivery-wiki
 ---
 
