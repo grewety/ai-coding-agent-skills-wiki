@@ -5,27 +5,30 @@ project: ai-coding-agent-skills
 slug: git-maintenance-flake-and-cli-dist-sync
 change_id: git-maintenance-flake-and-cli-dist-sync-01mas32sc5bqtd1nebb90476z0
 github_issue: null
-lane: later
+lane: next
 status: brief
 priority: 10
 depends_on: none
-scope_paths: tests/delivery-operations-fixture.mjs, tests/delivery-operations-briefs.test.mjs, packages/delivery-wiki-cli/, scripts/build-distribution.mjs, scripts/ci-supply-chain.test.mjs
+scope_paths: .gitignore, tests/delivery-operations-fixture.mjs, tests/delivery-operations-briefs.test.mjs, packages/delivery-wiki-cli/, scripts/build-distribution.mjs, scripts/ci-supply-chain.test.mjs
+scope_specs: none
 prs: none
 updated: 2026-12-26
 ---
 
-# Change Brief: Prevent git maintenance lock test flakes and keep delivery-wiki-cli dist in sync
+# Change Brief: Prevent git maintenance lock test flakes, archive symlinked node_modules errors, and keep delivery-wiki-cli dist in sync
 
 ## Goal
 
-Eliminate two concrete build/test reliability footguns observed during Wave 14:
+Eliminate three concrete build/test/archive reliability footguns observed during Waves 14 and 17:
 1. `Publish skills` (`51940729433`) failed 1/1892 tests with `ENOENT: no such file or directory, open '.../vault/.git/objects/maintenance.lock'` in `tests/test-shards.mjs:168` (`backlog audit checks the default branch, dependencies, age and supersession with no writes`) due to background `git` maintenance racing against temp vault creation/teardown.
 2. `packages/delivery-wiki-cli/bin/delivery-wiki.mjs` runs `../dist/wiki-delivery-sync/scripts/bootstrap.mjs`, which was out of sync with `skills/delivery-operations/wiki-delivery-sync/scripts/` after `#1042` (`1.39.0`) and reported `Ambiguous runtime ownership` during `delivery-wiki upgrade`, whereas invoking `skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs upgrade` succeeded with 0 conflicts.
+3. `.gitignore` uses `node_modules/` (with a trailing slash), which ignores directories named `node_modules` but does **not** ignore a symlink named `node_modules` created by `scripts/worktree-lifecycle.mjs create --link-node-modules`, causing `scripts/archive-change.mjs` in Wave 17 to fail with `Change outside openspec/: node_modules`.
 
 ## Scope
 
 1. Disable background `git` maintenance (`git config maintenance.auto false` and/or `gc.auto 0`) in test fixture git repo helpers (`tests/delivery-operations-fixture.mjs` and sibling vault fixtures) so temp `.git/objects/maintenance.lock` never races recursive vault reads/cleanup.
 2. Ensure `npm run build` (or a dedicated package parity test/build step) syncs/verifies `packages/delivery-wiki-cli/dist/` against `skills/delivery-operations/wiki-delivery-sync/` whenever `wiki-delivery-sync` scripts change.
+3. Update `.gitignore` (`node_modules` instead of `node_modules/`) and add a regression check confirming a symlinked `node_modules` inside a linked archive worktree stays gitignored and passes `archive-change.mjs` scoped-change validation.
 
 ## Hard Invariants
 
