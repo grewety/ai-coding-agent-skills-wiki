@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: lane-safe-brief-links-and-ship-rewriting
 change_id: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1042
 lane: now
-status: brief
-stage: brief
+status: in_progress
+stage: proposing
 priority: 18
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, tests/delivery-operations-briefs.test.mjs
 prs: []
-next_action: Add lane-depth portability checks in wiki-check.mjs and deterministic intra-vault relative link rebasing in brief-ship
-worktree_head: null
+next_action: Phase 1 OpenSpec planning in linked worktree (issue 1042)
+worktree_head: 6ed6c894f825b1c43851debc34c2c3a8a4fb3a59
 updated: 2026-12-26
 ---
 

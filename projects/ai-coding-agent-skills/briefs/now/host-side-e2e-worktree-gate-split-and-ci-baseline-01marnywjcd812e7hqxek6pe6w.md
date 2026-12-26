@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: host-side-e2e-worktree-gate-split-and-ci-baseline
 change_id: host-side-e2e-worktree-gate-split-and-ci-baseline-01marnywjcd812e7hqxek6pe6w
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1043
 lane: now
-status: brief
-stage: brief
+status: in_progress
+stage: proposing
 priority: 14
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/dispatch.md, tests/delivery-operations-supervisor.test.mjs
 prs: []
-next_action: Formalize Driver-sandbox vs Supervisor host-side worktree E2E verification split and base-CI failure baseline attribution
-worktree_head: null
+next_action: Phase 1 OpenSpec planning in linked worktree (issue 1043)
+worktree_head: 6ed6c894f825b1c43851debc34c2c3a8a4fb3a59
 updated: 2026-12-26
 ---
 
