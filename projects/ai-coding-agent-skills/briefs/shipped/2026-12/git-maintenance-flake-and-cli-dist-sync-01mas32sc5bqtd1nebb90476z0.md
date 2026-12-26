@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: git-maintenance-flake-and-cli-dist-sync
 change_id: git-maintenance-flake-and-cli-dist-sync-01mas32sc5bqtd1nebb90476z0
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1061
-lane: now
-status: active
+github_issue: "1061"
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 10
 depends_on: none
 scope_paths: .gitignore, tests/delivery-operations-fixture.mjs, tests/delivery-operations-briefs.test.mjs, packages/delivery-wiki-cli/, scripts/build-distribution.mjs, scripts/ci-supply-chain.test.mjs
 scope_specs: none
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1063]
+prs: "1063, 1065"
 worktree_head: a8a24c1f
 next_action: "Watching PR #1063 CI checks (rebased onto 0080473c)"
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 9d8b2accc478a166692f73a829a60b63ad3d84b4
+review_gates_required: none
+receipt_sha256: none
+summary: "Disabled disposable git maintenance/gc in non-simpleConfig test fixtures, synced and pre-validated delivery-wiki CLI dist on npm run build/pack, and ignored node_modules symlinks across linked worktrees"
 ---
 
 # Change Brief: Prevent git maintenance lock test flakes, archive symlinked node_modules errors, and keep delivery-wiki-cli dist in sync
