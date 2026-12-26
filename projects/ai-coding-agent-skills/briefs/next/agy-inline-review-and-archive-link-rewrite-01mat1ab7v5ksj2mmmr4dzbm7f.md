@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: agy-inline-review-and-archive-link-rewrite
 change_id: agy-inline-review-and-archive-link-rewrite-01mat1ab7v5ksj2mmmr4dzbm7f
 github_issue: null
-lane: later
+lane: next
 status: brief
 updated: 2026-12-26
 scope_paths: skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs
