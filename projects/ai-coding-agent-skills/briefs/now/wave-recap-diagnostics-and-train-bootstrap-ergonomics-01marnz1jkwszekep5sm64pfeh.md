@@ -7,13 +7,13 @@ change_id: wave-recap-diagnostics-and-train-bootstrap-ergonomics-01marnz1jkwszek
 github_issue: 1054
 lane: now
 status: active
-stage: implementing
+stage: pr-watch
 priority: 12
 depends_on: session-rotation-and-delivery-test-split-01marv2n5vyxz97b9ey3z1mecp, two-stage-second-opinion-review-and-agy-stream-json-01marnyqjb5cv9f9s2w9zd7tx4
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, tests/delivery-runtime.test.mjs, tests/xdg-records.test.mjs
-prs: []
-next_action: "Phase 2 implementation and gates in progress (#1054)"
-worktree_head: 8ad279c182048e4a78339f3480dfd5d933169691
+prs: [1055]
+next_action: "PR #1055 checks in flight (#1054)"
+worktree_head: c5579e74d817e5192fec942014496b12f1193e4a
 updated: 2026-12-26
 ---
 
