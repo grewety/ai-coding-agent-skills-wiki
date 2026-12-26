@@ -7,13 +7,13 @@ change_id: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1042
 lane: now
 status: in_progress
-stage: implementing
+stage: finish-ready
 priority: 18
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-markdown.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, tests/delivery-operations-briefs.test.mjs
 prs: []
-next_action: Phase 2 execution in linked worktree (issue 1042, charter-v1 approved)
-worktree_head: 6ed6c894f825b1c43851debc34c2c3a8a4fb3a59
+next_action: Finish-ready at 763fc947 (Opus R6 approved, SAST 0 findings); awaiting Decision Card A
+worktree_head: 763fc947c5ed3850bbcbbaed8ae5f3af17f31066
 updated: 2026-12-26
 ---
 
