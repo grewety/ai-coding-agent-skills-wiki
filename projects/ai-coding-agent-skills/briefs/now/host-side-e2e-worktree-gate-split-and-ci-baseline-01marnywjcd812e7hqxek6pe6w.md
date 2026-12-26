@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: host-side-e2e-worktree-gate-split-and-ci-baseline
 change_id: host-side-e2e-worktree-gate-split-and-ci-baseline-01marnywjcd812e7hqxek6pe6w
 github_issue: null
-lane: next
+lane: now
 status: brief
 stage: brief
 priority: 14
