@@ -4,17 +4,22 @@ type: brief
 project: ai-coding-agent-skills
 slug: lane-safe-brief-links-and-ship-rewriting
 change_id: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1042
-lane: now
-status: in_progress
+github_issue: "1042"
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 18
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-markdown.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, tests/delivery-operations-briefs.test.mjs
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/1044
+prs: "#1044, #1045"
 next_action: Waiting on PR 1044 checks before squash-merge (#1042)
 worktree_head: 763fc947c5ed3850bbcbbaed8ae5f3af17f31066
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: c0d810b0dafa578efe6e1eb8b39c25a6c00c7df9
+review_gates_required: none
+receipt_sha256: none
+summary: "Enforce lane-safe brief link validation and deterministic ../ rebasing on brief-ship (wiki-delivery-sync/@grewety/delivery-wiki 1.39.0, delivery-operations 1.47.0)"
 ---
 
 # Change Brief: Enforce lane-safe brief links and deterministic brief-ship rebasing
