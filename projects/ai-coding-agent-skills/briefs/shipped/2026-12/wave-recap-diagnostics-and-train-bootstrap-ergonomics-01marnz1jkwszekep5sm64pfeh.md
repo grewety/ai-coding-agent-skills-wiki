@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-recap-diagnostics-and-train-bootstrap-ergonomics
 change_id: wave-recap-diagnostics-and-train-bootstrap-ergonomics-01marnz1jkwszekep5sm64pfeh
-github_issue: 1054
-lane: now
-status: active
+github_issue: "1054"
+lane: shipped
+status: shipped
 stage: pr-watch
 priority: 12
 depends_on: session-rotation-and-delivery-test-split-01marv2n5vyxz97b9ey3z1mecp, two-stage-second-opinion-review-and-agy-stream-json-01marnyqjb5cv9f9s2w9zd7tx4
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, tests/delivery-runtime.test.mjs, tests/xdg-records.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
-prs: [1055, 1056]
+prs: "1055, 1056"
 next_action: "PR #1055 merged (3751b122), archive PR #1056 merged (743111c9); shipping brief (#1054)"
 worktree_head: c5579e74d817e5192fec942014496b12f1193e4a
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 3751b122f9c6da45c9cf3028df047b773ac6a275
+review_gates_required: none
+receipt_sha256: none
+summary: "Diagnose wave-recap fields, default scope_specs to none, and add Wave-Train --preflight (#1054, PRs #1055/#1056)"
 ---
 
 # Change Brief: Improve wave-recap diagnostics, default scope_specs, and Wave-Train bootstrap
