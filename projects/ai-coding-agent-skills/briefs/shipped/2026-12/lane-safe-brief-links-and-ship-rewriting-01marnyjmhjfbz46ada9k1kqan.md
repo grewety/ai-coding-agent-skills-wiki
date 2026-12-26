@@ -7,13 +7,13 @@ change_id: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
 github_issue: "1042"
 lane: shipped
 status: shipped
-stage: pr-open
+stage: shipped
 priority: 18
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-markdown.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, tests/delivery-operations-briefs.test.mjs
 prs: "#1044, #1045"
-next_action: Waiting on PR 1044 checks before squash-merge (#1042)
-worktree_head: 763fc947c5ed3850bbcbbaed8ae5f3af17f31066
+next_action: none
+worktree_head: 1f7a1f7ba76fca0075079ddbb39fb6045169ba26
 updated: 2026-12-26
 shipped_date: 2026-12-26
 shipped_commit: c0d810b0dafa578efe6e1eb8b39c25a6c00c7df9

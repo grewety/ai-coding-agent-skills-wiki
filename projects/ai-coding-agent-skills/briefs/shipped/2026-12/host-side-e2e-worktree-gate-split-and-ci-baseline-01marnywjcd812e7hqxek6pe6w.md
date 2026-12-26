@@ -7,12 +7,12 @@ change_id: host-side-e2e-worktree-gate-split-and-ci-baseline-01marnywjcd812e7hqx
 github_issue: "1043"
 lane: shipped
 status: shipped
-stage: pr-open
+stage: shipped
 priority: 14
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/dispatch.md, tests/delivery-operations-supervisor.test.mjs
 prs: "#1046, #1047"
-next_action: Waiting on PR 1046 checks before squash-merge (#1043)
+next_action: none
 worktree_head: 112d80527732a9c6a26d58c2f9a1436a71324b88
 updated: 2026-12-26
 shipped_date: 2026-12-26
