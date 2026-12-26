@@ -46,6 +46,7 @@ Observed live on Linux/WSL with Herdr Core (`hc 0.1.23`, `$HC_TERMINAL_SOCKET` a
 
 ### 1. First-class Herdr Core (`hc`) rotation in `session-rotation.mjs`
 - Add explicit `--adapter herdr-core` (and document/handle unambiguous runtime selection when `hc` is active vs standalone `herdr`, failing closed on ambiguity).
+- **Align `wave-plan` subprocess timeout & safe `ETIMEDOUT` diagnostics (Wave 1 Opus R1 / Neon R1 finding `F1`):** Raise the `wave-plan` / `READINESS_LINT_TIMEOUT_MS` outer timeout across all three `wave-plan` calls in `executeRotation` from `30_000 ms` so it covers the `4 × 15s = 60s` sequential OpenSpec readiness budget per selected project plus overhead; and fix line 166 (`res.stderr ?? res.error?.message`) so an empty `stderr` string on timeout formats a safe `ETIMEDOUT` diagnostic naming the subcommand and effective `timeoutMs` without leaking raw `spawnSync` executable paths.
 - Resolve the caller's current space before launch (via explicit `--space <id>` or by reading `labels["herdr.space"]` — and optional `labels["ovis.workspace"]` — from `hc get "$HC_TERMINAL_ID" --json` when `$HC_TERMINAL_ID` is set). Pass `--label "herdr.space=<space_id>"` (and `--label "ovis.workspace=<name>"` if present) on `hc run`, opening a fresh tab in that space without ever copying the caller's `herdr.tab` or `herdr.seen`. Omit space labels cleanly when no current space is resolved and no `--space` override is given.
 - Launch the successor directly as an interactive agent process without any `bash` wrapper or output redirection, passing `--outlive-parent` so retiring the predecessor never terminates the successor:
   - Example (`agy`): `hc run --bg --outlive-parent --name <unique-title> --cwd <wikiRoot> [--label herdr.space=<space_id>] --json -- agy [--dangerously-skip-permissions] -i <pointer>`
@@ -67,6 +68,7 @@ Observed live on Linux/WSL with Herdr Core (`hc 0.1.23`, `$HC_TERMINAL_SOCKET` a
 ### 3. Tests
 - Add unit tests in `tests/delivery-operations-wave-train.mjs` and `tests/delivery-operations.test.mjs` covering:
   - `session-rotation.mjs` with `--adapter herdr-core` (argv construction with `--outlive-parent`, current-space inheritance via `--label herdr.space=<id>` and optional `ovis.workspace` without copying `herdr.tab`/`herdr.seen`, explicit `--space` override, clean omission when no space exists, direct interactive agent launch, `hc get --json` startup verification failing closed when `agent: "bash"`, `first_message.sent: false`, or `herdr.space` mismatches, and space-scoped stale predecessor cleanup via `hc ls --json` / `hc kill` / `hc rm`).
+  - `session-rotation.mjs` `wave-plan` runner `timeoutMs` budget (covering `>= 60s` per project) and safe `ETIMEDOUT` fallback when `stderr` is empty (`""`) without leaking executable paths.
   - `herdr-windows-run.mjs` inheriting `herdr.space` (without copying `herdr.tab`/`herdr.seen`) on `hc run` launches and handling callers outside a space cleanly.
   - Existing `--adapter orca` and standalone `--adapter herdr` behavior preserved without regression.
 
