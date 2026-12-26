@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-recap-diagnostics-and-train-bootstrap-ergonomics
 change_id: wave-recap-diagnostics-and-train-bootstrap-ergonomics-01marnz1jkwszekep5sm64pfeh
-github_issue: null
-lane: next
-status: brief
-stage: brief
+github_issue: 1054
+lane: now
+status: active
+stage: proposing
 priority: 12
 depends_on: session-rotation-and-delivery-test-split-01marv2n5vyxz97b9ey3z1mecp, two-stage-second-opinion-review-and-agy-stream-json-01marnyqjb5cv9f9s2w9zd7tx4
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, tests/delivery-runtime.test.mjs, tests/xdg-records.test.mjs
 prs: []
-next_action: Add field-specific wave-recap validation diagnostics, scaffold helper, default scope_specs in briefTemplate, and unified wave-train bootstrap preflight checks
-worktree_head: null
+next_action: "Phase 1 OpenSpec planning in progress (#1054)"
+worktree_head: 78ad399c6836aa55af5d4fb4599ad86976276d0e
 updated: 2026-12-26
 ---
 
