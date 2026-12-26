@@ -708,7 +708,7 @@ for (const { label, excluded, readiness, checkReason } of [
         assert.deepEqual(args.slice(1, 4), ["wave-plan", "--project", "wiki"]);
         calls.push(args[4]);
         if (args.includes("--readiness-lint")) {
-          assert.equal(runnerOptions.timeoutMs, 30_000);
+          assert.equal(runnerOptions.timeoutMs, 75_000);
           return { status: 0, stdout: JSON.stringify({ excluded, readiness, recommendation: emptyRecommendation }) };
         }
         return { status: 0, stdout: emptyRotation };
