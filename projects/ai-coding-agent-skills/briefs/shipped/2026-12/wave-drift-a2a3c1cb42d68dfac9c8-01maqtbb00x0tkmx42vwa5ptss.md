@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: wave-drift-a2a3c1cb42d68dfac9c8
 change_id: wave-drift-a2a3c1cb42d68dfac9c8-01maqtbb00x0tkmx42vwa5ptss
 github_issue: "1066"
-lane: now
-status: claimed
+lane: shipped
+status: shipped
 stage: proposing
 next_action: "Phase 1 OpenSpec proposal and charter-v1 review"
 worktree_head: 9d8b2acc
@@ -18,6 +18,12 @@ updated: 2026-12-26
 drift_key: delivery-wiki/new-brief-scope-default-incomplete
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/templates/change-brief.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-workflows.mjs, tests/wiki-issue-intake.mjs
 scope_specs: none
+shipped_date: 2026-12-26
+shipped_commit: 021d2279379c67217354a56ba58903e9ba140662
+review_gates_required: none
+receipt_sha256: none
+prs: "1067, 1068"
+summary: "Defaulted recap, heartbeat, intake, and starter briefs to scope_specs: none and synced wiki-delivery-sync 1.39.5"
 ---
 
 # Spec drift — delivery-wiki/new-brief-scope-default-incomplete
