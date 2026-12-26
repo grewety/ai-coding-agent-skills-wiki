@@ -7,14 +7,14 @@ change_id: git-maintenance-flake-and-cli-dist-sync-01mas32sc5bqtd1nebb90476z0
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1061
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 10
 depends_on: none
 scope_paths: .gitignore, tests/delivery-operations-fixture.mjs, tests/delivery-operations-briefs.test.mjs, packages/delivery-wiki-cli/, scripts/build-distribution.mjs, scripts/ci-supply-chain.test.mjs
 scope_specs: none
 prs: none
 worktree_head: 503f376267ea58bb38a3c183a53619c38375162e
-next_action: "Phase 1 proposal in progress"
+next_action: "Phase 2 local implementation in progress (auto-approved Frozen Plan)"
 updated: 2026-12-26
 ---
 
