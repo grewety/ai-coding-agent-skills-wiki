@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-13",
+  "date": "2026-12-26",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "wave-record.json",
+    "sha256": "6ed086902e0fccc4495210ffa9455099b2a6f6aac526101e7e0bbc4cdda6c55b"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "friction.json",
+      "sha256": "9fe646ac55bc962c8d6d58c0fe41f2a1010857682650ea872059ec98877e82f6"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01maqtbb00kfqqv0tbm2vjw9fz",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "friction.json",
+        "sha256": "9fe646ac55bc962c8d6d58c0fe41f2a1010857682650ea872059ec98877e82f6"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01maqtbb00kfqqv0tbm2vjw9fz",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "friction.json",
+        "sha256": "9fe646ac55bc962c8d6d58c0fe41f2a1010857682650ea872059ec98877e82f6"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Phase 1 (20m, 3 charter-v1 cycles) + Phase 2 implementation (25m) + Opus R1 (4m27s) + Neon R1 (7m22s) + Codex fix turn (12m11s) + Opus R2 (3m26s) + PR #1040 CI (5m27s) + Publish skills & archive PR #1041 (3m22s). Linux ext4 worktree kept local test/build gates fast; Opus R1 + Neon R1 cross-family review caught 9 real defects before PR creation.",
+    "preventable_roundtrips": "Three preventable roundtrips occurred: (1) Phase 1 Driver stopped on OpenSpec 2.4.2 legacy-artifacts asks: true prompt until Supervisor confirmed the tracked .windsurf/workflows exception; (2) tests/delivery-operations.test.mjs (~183 KB) exceeded review-candidate.mjs's 131,072-byte whole-file export cap, forcing manual Opus R1/R2 + Neon R1 fallback; (3) /tmp/.git marker forced a TMPDIR=/var/tmp test rerun.",
+    "token_efficiency": "Direct read-only Claude Opus 5.6 R1 ($2.49) + Gemini Neon High R1 against snapshot diff + Opus 5.6 R2 ($1.23) converged in one bounded Codex fix turn (176k tokens) with zero permission denials and zero CI fix roundtrips. Wave 12 predecessor t14 was closed on startup; current session stayed focused.",
+    "unexpected_footguns": "Three host/schema footguns surfaced: (1) hc get <t> --json omits top-level agent (using foreground.name, status.app, argv) and reports agy as status.app: antigravity, while hc run --json reports first_message.sent; (2) non-login hc run agy launches omit nvm bin from PATH on WSL2 so bare openspec resolves to the Windows shim; (3) wave-recap requires friction_log + valid state: completed|halted and scope_specs on shipped briefs.",
+    "headroom_pressure": "skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs reached 49,422/50,000 bytes (578 bytes remaining) and 1,061/900 lines; tests/delivery-operations.test.mjs (~183 KB) exceeds the 131,072-byte whole-file export cap; runbooks/pitfalls.md remains at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero mid-phase operator interrupts; single 1-Touch Decision Card A used strictly for Wave 2 finish publication authority per carry-over hold.",
+    "plan_overhaul_actions": "Shipped #1039 (#1040/#1041), upgraded managed wiki runtime to 1.38.0 (79/79 wiki tests passing), committed wave-recap/workflow later briefs (871c6e5, 4863efa), and minted session-rotation-and-delivery-test-split in briefs/later/ to resolve the 49,422/50,000-byte session-rotation.mjs headroom alert and 183 KB test export cap."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [],
+    "findings": [],
+    "complete": true
+  }
+}
