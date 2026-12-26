@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: herdr-core-interactive-agents-and-rotation
 change_id: herdr-core-interactive-agents-and-rotation-01maqfq7ekznx29hsm5r3rwqgb
-github_issue: null
+github_issue: "1039"
 lane: now
-status: proposing
-stage: proposing
+status: implementing
+stage: implementing
 priority: 15
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs
 prs: []
-next_action: "Phase 1 Driver proposing and preparing charter-v1 review"
+next_action: "Auto-approved frozen plan (#1039); Phase 2 implementing and preparing candidate review"
 worktree_head: 55c73d27db29605467dbbf78c85e90c1d96fc1e3
 updated: 2026-12-26
 ---
