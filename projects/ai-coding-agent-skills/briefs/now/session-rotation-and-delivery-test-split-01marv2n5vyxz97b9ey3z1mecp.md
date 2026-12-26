@@ -7,14 +7,14 @@ change_id: session-rotation-and-delivery-test-split-01marv2n5vyxz97b9ey3z1mecp
 github_issue: 1048
 lane: now
 status: active
-stage: proposing
+stage: implementing
 track: loop-improvement
 priority: 16
 depends_on: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs
 prs: []
-worktree_head: e452d0fd9b9c51279d7bc298ffdca25f320d6272
-next_action: Phase 1 proposal, design, delta spec, and tasks in progress
+worktree_head: 4746c238e78d4772456da5613432523609f677f2
+next_action: Phase 2 implementation and full Linux npm test in progress (t22)
 updated: 2026-12-26
 ---
 
