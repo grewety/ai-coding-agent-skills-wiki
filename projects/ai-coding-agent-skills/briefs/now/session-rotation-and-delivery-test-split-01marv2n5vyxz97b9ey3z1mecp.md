@@ -4,16 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: session-rotation-and-delivery-test-split
 change_id: session-rotation-and-delivery-test-split-01marv2n5vyxz97b9ey3z1mecp
-github_issue: null
-lane: next
-status: brief
-stage: brief
+github_issue: 1048
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 16
 depends_on: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs
 prs: []
-next_action: Split session-rotation.mjs by domain below 46 KB / 900 lines and split delivery-operations.test.mjs under the 131,072-byte whole-file review export limit
+worktree_head: e452d0fd9b9c51279d7bc298ffdca25f320d6272
+next_action: Phase 1 proposal, design, delta spec, and tasks in progress
 updated: 2026-12-26
 ---
 
