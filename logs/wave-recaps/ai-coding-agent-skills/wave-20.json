@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-20",
+  "date": "2026-12-26",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-20/wave-record.json",
+    "sha256": "2557bd745a26fa40e665d82532b4bbc68ddadbbcd9c3e5ea1d4da70395b15da8"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-20/friction.json",
+      "sha256": "221126a449c3480a7b8b6c1976341e304fc88b008b46a0a8161bb565a3102f8c"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-drift-514ccca1ad47228c4b3b-01maqtbb00wzsqsckqk5a17nep",
+      "slug": "wave-drift-514ccca1ad47228c4b3b",
+      "drift_key": "delivery-wiki/brief-ship-accepts-missing-receipt",
+      "kind": "contradiction",
+      "capability": "delivery-wiki",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-20/drift-findings.json",
+        "sha256": "abc244ab86c020a22fdc85626f1b0a1ba28005efc14d034e94c907b58d1d76bb"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki (brief-ship-accepts-missing-receipt). Evidence: openspec/specs/delivery-wiki/spec.md:43, openspec/specs/delivery-wiki/spec.md:44, openspec/specs/delivery-wiki/spec.md:45, skills/delivery-operations/wiki-delivery-sync/references/closeout.md:25, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:233, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:242, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:275, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:289\n\n> The spec requires missing receipt evidence to be flagged before success is claimed, with the active brief kept, and closeout.md says missing evidence stops the write. For projects without external merge authority, brief-ship treats an omitted receipt as valid, stamps receipt_sha256 as none, moves the brief to shipped and reports success without a warning. Only external shipments require a receipt hash."
+    },
+    {
+      "change_id": "wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y",
+      "slug": "wave-drift-265cb3573c9dd67cf893",
+      "drift_key": "delivery-wiki/brief-new-omits-required-frontmatter",
+      "kind": "spec-ahead",
+      "capability": "delivery-wiki",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-20/drift-findings.json",
+        "sha256": "abc244ab86c020a22fdc85626f1b0a1ba28005efc14d034e94c907b58d1d76bb"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify spec-ahead in delivery-wiki (brief-new-omits-required-frontmatter). Evidence: openspec/specs/delivery-wiki/spec.md:26, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:78, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:90, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs:84, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs:92, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs:97\n\n> The spec requires created briefs to carry stage, prs, next_action and worktree_head along with status, null github_issue and updated. The brief-new command writes the briefTemplate output, which omits those four fields and does not report the gap. The manual skill procedure and the bundled Change Brief template do cover them, so the gap is limited to the CLI creation path."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 20 shipped agy-inline-review-and-archive-link-rewrite-01mat1ab7v5ksj2mmmr4dzbm7f (#1069, PRs #1070/#1071) end-to-end in ~40m (Phase 1 3m10s, charter-v1 55s, Phase 2 7m55s, Opus R1 1m09s + AgY Neon R1 3m17s, R1 fix turn 3m21s, Opus R2 33s + exact-head tests 1m46s, PR #1070 CI 5m38s, Publish skills 1m20s + Pages parity 14s, archive PR #1071 ~2m30s, local skill sync + wiki 1.39.6 runtime upgrade + brief-ship ~2m). Paired Opus 5.6 R1 + Neon R1 caught 2 Medium + 2 Low issues in one pass before PR creation, eliminating any PR re-push cycle.",
+    "preventable_roundtrips": "Zero CI or PR re-push roundtrips. One bounded R1->R2 fix cycle (3m21s) resolved active-directory precedence in archiveBriefLinks and added committed/rollback/race/symlink-dir regression coverage before pushing PR #1070.",
+    "token_efficiency": "Ran agy-inline-review-and-archive-link-rewrite-01mat1ab7v5ksj2mmmr4dzbm7f sequentially with full scope_paths and mechanical companions enumerated upfront. Closed retired predecessor Supervisor pane t2w on startup and retired Driver pane t2z immediately after PR #1070 merged.",
+    "unexpected_footguns": "Three operational observations: (1) gh.exe on WSL2 PATH hung when called directly while Linux /usr/bin/gh succeeded cleanly; (2) initial agy-readonly-settings.json missing toolPermission: strict initialized agy in always-proceed mode (though toolSteps remained 0 via prompt constraint) — updated to strict settings; (3) install-local-skills.mjs --update continues to require excluding Hermes (--client claude-code --client codex --client agy --client grok) due to the standing external Hermes Hub conflict on autonomous-implementation-review.",
+    "headroom_pressure": "Standing check-candidate headroom warnings remain the 4 baseline items (openspec-delivery 47/60 files, wiki-delivery-sync 48/60 files, contained-independent-review 41,851 B, openspec-integration 38,778 B). wiki-markdown.mjs (20,771 B) and wiki-briefs.mjs (43,474 B) remain comfortably below 46,000 B warn; delivery-operations/AGENTS.md chain stayed untouched at 24,568 / 24,576 B; runbooks/pitfalls.md remains at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions across the entire Wave 20 lifecycle (issue #1069, charter-v1 auto-continuation, Opus+Neon R1, R1 fix + Opus R2, OpenGrep SAST, PR #1070, 255/255 live Pages parity, archive PR #1071, local skill sync, wiki 1.39.6 upgrade, and brief-ship). Post-publication notice recorded for keyboard-delivery-wiki Supervisor to upgrade to wiki-delivery-sync 1.39.6 and release-train-supervisor 1.31.3.",
+    "plan_overhaul_actions": "Next lane is currently empty. Two eligible pre-existing briefs sit in later/: wave-cli-error-01maqtbb00rknyg850n0fz0dk8 (track: loop-improvement, priority 7; add depends_on: none and verify/reconcile closeout.md against shipped Wave 19/20 edits before promotion) and upstream-framework-recap-auto-relay-01mas0jcf5yn5e5pgqg8q9yvst (priority 10). Under auto_promote: true with 4 waves and ~49m remaining before deadline, promote wave-cli-error-01maqtbb00rknyg850n0fz0dk8 to next/ after verifying its scope."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "dbb1cf5dd788e2af7edeff1cf08ae9267611dd130f0f416fbbf06190ee9c0e72",
+        "capability": "delivery-wiki",
+        "head": "a3b73e5d881d5b8909f1c7d2d2233eaa9c383d7c",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "delivery-wiki",
+        "key": "brief-ship-accepts-missing-receipt",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The spec requires missing receipt evidence to be flagged before success is claimed, with the active brief kept, and closeout.md says missing evidence stops the write. For projects without external merge authority, brief-ship treats an omitted receipt as valid, stamps receipt_sha256 as none, moves the brief to shipped and reports success without a warning. Only external shipments require a receipt hash.",
+        "citations": [
+          "openspec/specs/delivery-wiki/spec.md:43",
+          "openspec/specs/delivery-wiki/spec.md:44",
+          "openspec/specs/delivery-wiki/spec.md:45",
+          "skills/delivery-operations/wiki-delivery-sync/references/closeout.md:25",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:233",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:242",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:275",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:289"
+        ]
+      },
+      {
+        "capability": "delivery-wiki",
+        "key": "brief-new-omits-required-frontmatter",
+        "type": "spec-ahead",
+        "confirmed": true,
+        "summary": "The spec requires created briefs to carry stage, prs, next_action and worktree_head along with status, null github_issue and updated. The brief-new command writes the briefTemplate output, which omits those four fields and does not report the gap. The manual skill procedure and the bundled Change Brief template do cover them, so the gap is limited to the CLI creation path.",
+        "citations": [
+          "openspec/specs/delivery-wiki/spec.md:26",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:78",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:90",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs:84",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs:92",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs:97"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-20/drift-findings.json",
+      "sha256": "abc244ab86c020a22fdc85626f1b0a1ba28005efc14d034e94c907b58d1d76bb"
+    }
+  }
+}

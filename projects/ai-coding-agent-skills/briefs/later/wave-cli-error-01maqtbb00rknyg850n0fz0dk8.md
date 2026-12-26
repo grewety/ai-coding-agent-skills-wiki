@@ -10,6 +10,7 @@ status: brief
 gate: full-delivery
 track: loop-improvement
 priority: 7
+depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, scripts/check-candidate.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, release-train-supervision
 updated: 2026-12-26
