@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: wave-headroom-near-miss
 change_id: wave-headroom-near-miss-01maqtbb00nbjvgsmtsjbtqa97
 github_issue: null
-lane: next
+lane: now
 status: brief
 priority: 12
 depends_on: none
