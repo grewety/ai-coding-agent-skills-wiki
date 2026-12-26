@@ -4,17 +4,22 @@ type: brief
 project: ai-coding-agent-skills
 slug: host-side-e2e-worktree-gate-split-and-ci-baseline
 change_id: host-side-e2e-worktree-gate-split-and-ci-baseline-01marnywjcd812e7hqxek6pe6w
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1043
-lane: now
-status: in_progress
+github_issue: "1043"
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 14
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/dispatch.md, tests/delivery-operations-supervisor.test.mjs
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/1046
+prs: "#1046, #1047"
 next_action: Waiting on PR 1046 checks before squash-merge (#1043)
 worktree_head: 112d80527732a9c6a26d58c2f9a1436a71324b88
 updated: 2026-12-26
+shipped_date: 2026-12-26
+shipped_commit: 32e2cce0131509c40fa8b054fe8d99c0c7a5c46b
+review_gates_required: none
+receipt_sha256: none
+summary: "Split Driver vs Supervisor host-side E2E verification tiers and enforce exact-base CI failure attribution (release-train-supervisor 1.30.0, delivery-operations 1.48.0)"
 ---
 
 # Change Brief: Split host-side E2E worktree gates and base-CI failure attribution
