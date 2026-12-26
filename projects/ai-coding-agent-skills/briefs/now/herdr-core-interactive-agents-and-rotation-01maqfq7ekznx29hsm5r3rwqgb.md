@@ -7,13 +7,13 @@ change_id: herdr-core-interactive-agents-and-rotation-01maqfq7ekznx29hsm5r3rwqgb
 github_issue: "1039"
 lane: now
 status: implementing
-stage: implementing
+stage: finish-ready
 priority: 15
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations.test.mjs
 prs: []
-next_action: "Auto-approved frozen plan (#1039); Phase 2 implementing and preparing candidate review"
-worktree_head: 55c73d27db29605467dbbf78c85e90c1d96fc1e3
+next_action: "Awaiting Decision Card A finish publication authority for issue 1039 (93f5cac0 verified with 0 Opus 5.6 R2 findings and 0 SAST findings)"
+worktree_head: 93f5cac0fae05db1f77ac5fbf7760f6cda388af8
 updated: 2026-12-26
 ---
 
