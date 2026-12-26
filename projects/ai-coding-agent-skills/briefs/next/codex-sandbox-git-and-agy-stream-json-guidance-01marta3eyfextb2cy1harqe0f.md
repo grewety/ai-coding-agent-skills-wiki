@@ -32,10 +32,10 @@ Capture three reusable, non-project-specific operational discoveries from downst
    - Document the verified NDJSON input schema required by `agy`'s Go decoder (`printmode.StreamInputUserMessage`):
      `{"event":"user","message":{"content":"<prompt>"}}`
    - Note common traps that fail decoding: using `"type":"user"` (missing `"event"` field) or passing `"message":"<string>"` instead of an object with `"content"`.
-   - Document reading the final text from the line where `event === "result"` and `result.response` is present (and surfacing `result.error` on failure).
-3. **`brief-ship` flag accuracy & `pnpm` built-in vs. script collision note:**
-   - Ensure Supervisor examples use the actual `wiki.mjs brief-ship` flags (`--summary`, `--shipped-commit`, `--date YYYY-MM-DD`, not `--shipped-date` / `--commit-sha`).
-   - Add a brief generic pitfall note reminding Supervisors to invoke `pnpm run deploy` when a workspace defines a `"deploy"` script (since bare `pnpm deploy` is a built-in pnpm command).
+   - Document reading the final text from the line where `event === "result"` and `result.response` is present (and surfacing `result.error` on failure), plus scoping fallback manual diffs to code/tests/config (with full diffstat) when very large PR diffs approach `print_timeout`.
+3. **Closeout & CLI flag accuracy (`references/closeout.md`, `references/cli-efficiency.md`):**
+   - Ensure Supervisor examples use the actual `wiki.mjs brief-ship` flags (`--summary`, `--shipped-commit`, `--date YYYY-MM-DD`, not `--shipped-date` / `--commit-sha`) and quote YAML frontmatter scalars (like `next_action`) whenever `#` follows whitespace.
+   - Document exact closeout flags: `worktree-lifecycle.mjs create --no-link-node-modules` before `archive-change.mjs` (preventing untracked `node_modules` symlink scoped-change failures), `worktree-lifecycle.mjs retire --remove-copied-node-modules --force-branch` for copied `node_modules` / squash-merged branches, `node scripts/check-candidate.mjs --json` without npm banner, `verify-pages-parity.mjs <dir> <url> [retries] [delayMs]`, `delivery-wiki upgrade --replace-runtime` on both preview and confirm, and `pnpm run deploy` when a workspace defines `"deploy"`.
 4. **Driver session lifecycle / retirement rule (`references/herdr.md`, `references/cli-efficiency.md`):**
    - Document clearly that finished Driver sessions (`hc`/`herdr`/`orca`) stay alive **only while their change is still active** (in review, E2E, or awaiting fix turns so warm conversation history can be reused).
    - Once a change is integrated onto `main`, pushed/verified, and its worktree is deleted, Supervisors **MUST** retire the finished Driver session immediately (`hc kill <t> && hc rm <t>` or adapter equivalent) so no stale sessions linger.

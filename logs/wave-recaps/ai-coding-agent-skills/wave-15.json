@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-15",
+  "date": "2026-12-26",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-15/wave-record.json",
+    "sha256": "2ac3e9494acede08cfd0d2d67d5b1afea7096ca7165aa0c4dbb33dcfd67572fd"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-15/friction.json",
+      "sha256": "e25381fc85502548f8d27d6a3266862b2646c7070e4b5e6344824ebd02d8a167"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01maqtbb00v2zaa5aj76e62yr1",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-15/friction.json",
+        "sha256": "e25381fc85502548f8d27d6a3266862b2646c7070e4b5e6344824ebd02d8a167"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01maqtbb00v2zaa5aj76e62yr1",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-15/friction.json",
+        "sha256": "e25381fc85502548f8d27d6a3266862b2646c7070e4b5e6344824ebd02d8a167"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 15 ran two parallel worktrees (#1048 session-rotation & test split + #1049 two-stage second-opinion review & AgY stream-json). Critical path was #1049 Phase 1/charter-v1 R1-R5 -> Phase 2 (1,876 passed) -> Opus 5.6 R1 + Neon R1 (196s via excluded-docs diff) -> fix-1 rebase onto #1048 main 2fa56478 (10m) -> Opus 5.6 R2 -> fix-2 Stage 2 abort guard (4m) -> Opus 5.6 R3 (54s, 0 findings) -> PR #1052 CI (5m45s) -> Publish/Verify main CI (5m29s) + 254/254 Pages parity + archive PR #1053, overlapping cleanly with #1048 shipping first (PR #1050, archive PR #1051).",
+    "preventable_roundtrips": "Four preventable roundtrips occurred: (1) Neon R1 agy stream-json stalled at user_input on the full 225 KB #1049 diff before succeeding in 196s when excluding large docs/lockfile (~159 KB); (2) #1049 R2 uncovered a concrete Low Stage 2 abort-signal guard omission cleanly caught in 1 bounded fix-2 turn before PR; (3) archive worktree creation without --no-link-node-modules leaves an untracked node_modules symlink that triggers archive-change.mjs scopedChanges fail; (4) minor CLI flag discovery friction on run-readonly-review.mjs (--change-id), verify-pages-parity.mjs (positional args), worktree-lifecycle retire (--remove-copied-node-modules --force-branch), delivery-wiki upgrade (--replace-runtime), and unquoted #1052 in wiki frontmatter.",
+    "token_efficiency": "Executed #1048 and #1049 in disjoint parallel Codex Drivers (t22, t23) via Herdr Core; generated dry-run prompts outside worktrees; bounded Neon R1 input to code/tests/review-config plus full diffstat (59,671 input tokens, 0 tool calls); used incremental prior-review R3 for fix-2 (54s, $0.83); retired WT1/t22 and WT2/t23 immediately on merge; upgraded wiki managed runtime to 1.39.1 (session-rotation-adapters.mjs) before end-of-wave rotation; and kept Supervisor rotation scheduled cleanly at wave boundary after context compaction.",
+    "unexpected_footguns": "Observed five tooling quirks: (1) live codex invocation in run-readonly-review.mjs overlaps ambient ~/.codex host auth on this WSL2 host requiring --dry-run + direct claude/agy invocations; (2) check-candidate.mjs via npm run prefixes a banner that rejects --check-candidate JSON parsing unless invoked directly via node scripts/check-candidate.mjs; (3) worktree node_modules is copied rather than symlinked on WT2 (requiring --remove-copied-node-modules) while default create symlinks node_modules and trips archive-change.mjs; (4) delivery-wiki upgrade requires --replace-runtime on both dry-run and confirm when replacing reconciled baseline files; (5) wiki-markdown.mjs treats whitespace+# in unquoted next_action scalars as a comment and throws Malformed frontmatter value.",
+    "headroom_pressure": "Wave 15 (#1048) resolved both prior Wave 14 critical alerts (session-rotation.mjs split via session-rotation-adapters.mjs at 279 lines, tests/delivery-operations.test.mjs split into 3 suites under export caps). Remaining check-candidate advisories are all non-blocking headroom warnings: wiki-delivery-sync/SKILL.md (23,636 / 24,000 B, 47/60 files), delivery-wiki/spec.md (44,542 B), release-train-supervision/spec.md (44,369 B), openspec-integration/spec.md (38,778 B), and contained-independent-review/spec.md (41,851 B post-archive). runbooks/pitfalls.md stays at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions throughout Wave 15: all charter loops, R1-R3 review remediations, parallel_companions rebase onto #1048, PR CI watches, Pages parity checks, archives, local skill updates, and 1.39.1 wiki runtime upgrade stayed cleanly within carried zero-touch bounds.",
+    "plan_overhaul_actions": "Shipped #1048 (PRs #1050/#1051, 374efe14) and #1049 (PRs #1052/#1053, 16dcafc9), verified 254/254 Pages parity twice, upgraded wiki runtime to 1.39.1 (e2d0e94), updated local codex/agy/claude-code skills, consolidated Wave 15 CLI/frontmatter/archive flag guidance into codex-sandbox-git-and-agy-stream-json-guidance-01marta3eyfextb2cy1harqe0f (serialized after 01marnz1 via overlap-check because both touch release-train-supervisor and wiki-delivery-sync), and dropped the redundant synthetic wave-cli-error stub per Delete-on-Supersede."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [],
+    "findings": [],
+    "complete": true
+  }
+}
