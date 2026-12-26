@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01maqtbb00rknyg850n0fz0dk8
 github_issue: null
-lane: later
+lane: next
 status: brief
 gate: full-delivery
 track: loop-improvement
