@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-18",
+  "date": "2026-12-26",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-18/wave-record.json",
+    "sha256": "ae3804ad7a2fc640bb7cbd046069852f797fc525d5d0de086e604bf33aad5da7"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-18/friction.json",
+      "sha256": "ec1fdf9f87832760128c723b576b796ae789dc431c429b3711fd59f05eaaf343"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01maqtbb00rknyg850n0fz0dk8",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-18/friction.json",
+        "sha256": "ec1fdf9f87832760128c723b576b796ae789dc431c429b3711fd59f05eaaf343"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01maqtbb00rknyg850n0fz0dk8",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-18/friction.json",
+        "sha256": "ec1fdf9f87832760128c723b576b796ae789dc431c429b3711fd59f05eaaf343"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 18 executed two parallel next briefs: wave-headroom-near-miss-01maqtbb00nbjvgsmtsjbtqa97 (#1060, PRs #1062/#1064) and git-maintenance-flake-and-cli-dist-sync-01mas32sc5bqtd1nebb90476z0 (#1061, PRs #1063/#1065). Both cleared charter-v1, paired Opus 5.6 + Neon reviews, 0-result OpenGrep scans, 255/255 live Pages parity, archive reviews, and brief-ship. #1061 rebased cleanly onto #1060 + #1064 before final gate and merge.",
+    "preventable_roundtrips": "Two preventable roundtrips occurred: (1) #1061 initial test fixtures tripped custom git config allowlists on simpleConfig() helpers and required a follow-up exclusion commit; (2) host XDG state/cache directories created with 0775 permissions under WSL2 umask failed protected-finish.test.mjs until corrected to 0700 on the host before re-running the 43-suite Goal Contract gate (1440 passed, 0 failed, 18 skipped).",
+    "token_efficiency": "Ran both Drivers in isolated parallel worktrees with paired Opus 5.6 + AgY Neon R1 and incremental Opus R2 only on exact fix commits, retired panes and worktrees immediately after each merge/archive, and tracked external peer intake cleanly into later/ without disrupting active lanes.",
+    "unexpected_footguns": "Four concrete issues observed: (1) host XDG state/cache 0775 permissions blocked protected-finish.test.mjs until chmod 700; (2) external Hermes Hub installation of upstream OpenSpec skills mid-wave caused openspec update --dry-run --json to emit pending globalSkills changes, blocking post-wave doctor readiness checks; (3) closeout.md, cli-efficiency.md, and tests/documentation.test.mjs still prescribe the legacy --no-link-node-modules workaround even though #1061 enabled --link-node-modules for archive worktrees; (4) check-candidate.mjs openspec_metadata check hit its 20000 ms timeout under concurrent WSL2 load.",
+    "headroom_pressure": "#1060 eliminated the delivery-wiki (44,977 -> 32,866 B) and release-train-supervision (44,950 -> 33,579 B) spec byte-cap headroom alerts, cutting standing check-candidate warnings from 7 to 4 (openspec-delivery 47/60 files, wiki-delivery-sync 48/60 files, contained-independent-review 41,851 B, openspec-integration 38,778 B). delivery-operations/AGENTS.md chain stands at 24,568 / 24,576 B warn threshold. runbooks/pitfalls.md stays at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero human interruptions during Wave 18 execution through #1060/#1061 shipping, live Pages parity, archive, local skill update, and wiki 1.39.4 upgrade. Only external host globalSkills drift at Wave 18/19 boundary triggers a required readiness stop.",
+    "plan_overhaul_actions": "Queued wave-drift-a2a3c1cb42d68dfac9c8-01maqtbb00x0tkmx42vwa5ptss (unblocked by #1060), evaluated peer-reported agy-inline-review-and-archive-link-rewrite-01mat1ab7v5ksj2mmmr4dzbm7f for promotion alongside wave-cli-error friction cleanup (stale --no-link-node-modules doc/test removal and doctor XDG 0700 / check-candidate timeout hardening), and documented external Hermes Hub openspec skill conflict for operator resolution before Wave 19."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "fa33f036038d649760bc12aa3f607e33b400e7b1f9cb3a33ec9b63b19683f597",
+        "capability": "delivery-wiki",
+        "head": "9d8b2accc478a166692f73a829a60b63ad3d84b4",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      },
+      {
+        "request_id": "e5538d3ba63414b7f8e47d7a9b14dac330ec5c209a3b632963435ca9d0747362",
+        "capability": "release-train-supervision",
+        "head": "9d8b2accc478a166692f73a829a60b63ad3d84b4",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-18/drift-findings.json",
+      "sha256": "0991db131e04e4ced4531054132a3dc0f06091d639cfc7e3f3ba840a4f2a3f50"
+    }
+  }
+}
