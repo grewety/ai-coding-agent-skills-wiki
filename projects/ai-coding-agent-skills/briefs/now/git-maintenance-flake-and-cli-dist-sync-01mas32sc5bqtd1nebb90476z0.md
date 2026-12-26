@@ -13,8 +13,8 @@ depends_on: none
 scope_paths: .gitignore, tests/delivery-operations-fixture.mjs, tests/delivery-operations-briefs.test.mjs, packages/delivery-wiki-cli/, scripts/build-distribution.mjs, scripts/ci-supply-chain.test.mjs
 scope_specs: none
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1063]
-worktree_head: 05f3e46a
-next_action: "Watching PR #1063 CI checks"
+worktree_head: a8a24c1f
+next_action: "Watching PR #1063 CI checks (rebased onto 0080473c)"
 updated: 2026-12-26
 ---
 
