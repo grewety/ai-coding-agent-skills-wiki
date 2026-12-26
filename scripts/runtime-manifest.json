@@ -5,7 +5,7 @@
   "scripts/wiki-overlap.mjs": "f2d26f0673c6d146e01bb06dac034eee22f790f5ae67713ac099bc6107abd274",
   "scripts/wiki-wave.mjs": "765e32e7efd3ac7a8248a0eb9bdbd9eb6260970058337ebaef82886dacda6454",
   "scripts/wiki-wave-recap.mjs": "4a77f3d0369c70c551d8036e72120408c23633c12a7f146aab8cf372f8e27a45",
-  "scripts/scaffold.mjs": "d302d050ed96058784a3618a52d442d668e5794af78d5d24d3083cacbe405692",
+  "scripts/scaffold.mjs": "799d42a4af11e3fab94bc1c70a95a05d6bcd6d9cc42f69e8636b397cd9f0ef83",
   "assets/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   ".githooks/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   "scripts/bootstrap.mjs": "15a421f328ee65f28b62a524fa40979af4625fda71f8ce789cec5c5414ddc798",
@@ -15,7 +15,7 @@
   "scripts/wiki-runtime.mjs": "6ec53674c03becc28e0d622e665e0460295711f38368ab106851dbd35b0facc2",
   "scripts/wiki-transition.mjs": "5026d36a8aceb337d853b5ce0e0f5831ad41616b5525bebe5f52aa5acc12a6b1",
   "scripts/scaffold-paths.mjs": "f8acfc73222b6ada9af4194b9b0b1aecd8e62d8848b505aea33d9e56b27ff0a1",
-  "scripts/wiki-briefs.mjs": "23c4ad4b5032141984a160ef03dfe33ee6805ed19a15b39c9ee6445d42b9e250",
+  "scripts/wiki-briefs.mjs": "1ac488e1ecb4c06333f9f214a66a1396ed10cf9b7576bca4afd278373f04b51a",
   "scripts/wiki-publication-evidence.mjs": "70f82398f6bf092a6df45fc097e1782c8d334c6602f4ef990db7901928029d0c",
   "scripts/wiki-env-probe.mjs": "6d41eea4a4e0fb2093425acc4e4c514cffae85b8b84b73f3713bb6550e9772ce",
   "scripts/wiki-portfolio.mjs": "916d8ec9a995a4347a7e9f1ce2eb7b3dc1aea720a9b57497d8917d1d66775ef5",
@@ -28,6 +28,6 @@
   "scripts/wiki-contribution-verify.mjs": "58369adc4d6418635a4b40ec7d8fba8bc447ab1005bbed6f1f462ddd8b4a962a",
   "scripts/wiki-brief-grooming.mjs": "73ade69ee6cc052c26475494938c448493717b5d45bbc185cfd888a323061a2f",
   "scripts/wiki-review-gates.mjs": "57a2fdfa97fe1b02c2735a5bc15629dd0a5b192a0d13fbddbee22e02b92c3adb",
-  "scripts/wiki-markdown.mjs": "8a7ea57148eb1dfd4ce6c80603f5e469d7da423af1e9af934c6e06322473e8b4",
+  "scripts/wiki-markdown.mjs": "f34e05b2f226abd4d11dc2a6dd4ad472325d20b42524bcdbbb3d0605289b5b3c",
   "scripts/session-rotation-adapters.mjs": "fcb5ff568c54a13cbe8f4983a4c09c05af08e88df994409ef3e5023c371b87e4"
 }
