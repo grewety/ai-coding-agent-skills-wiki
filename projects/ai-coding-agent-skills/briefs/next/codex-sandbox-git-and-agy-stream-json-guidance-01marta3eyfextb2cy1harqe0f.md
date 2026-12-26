@@ -5,8 +5,15 @@ project: ai-coding-agent-skills
 slug: codex-sandbox-git-and-agy-stream-json-guidance
 change_id: codex-sandbox-git-and-agy-stream-json-guidance-01marta3eyfextb2cy1harqe0f
 github_issue: null
-lane: later
+lane: next
 status: brief
+stage: brief
+priority: 8
+depends_on: wave-recap-diagnostics-and-train-bootstrap-ergonomics-01marnz1jkwszekep5sm64pfeh
+scope_paths: skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/dispatch.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/wiki-delivery-sync/references/closeout.md
+prs: []
+next_action: "Document Codex worktree .git bundle pattern, agy stream-json schema, brief-ship flags, pnpm run deploy, and Driver lifecycle retirement"
+worktree_head: null
 updated: 2026-12-26
 ---
 

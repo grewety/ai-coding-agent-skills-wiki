@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: lane-safe-brief-links-and-ship-rewriting
 change_id: lane-safe-brief-links-and-ship-rewriting-01marnyjmhjfbz46ada9k1kqan
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 18
