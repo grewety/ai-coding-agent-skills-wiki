@@ -7,16 +7,21 @@ change_id: rebalance-windows-ci-shard-weights-01maw6kew9ekrcvdwq9dmqr87w
 github_issue: "1105"
 scope_paths: scripts/test-shard.mjs, scripts/shard-weights.json, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/fixture-shards.json
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "1107"
+prs: "1107, 1110"
 next_action: "Watch PR #1107 checks (#1105)"
 worktree_head: 4e1f41274fff51837c18628a7924442ae6b5eeef
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
 depends_on: none
+shipped_date: 2026-12-27
+shipped_commit: 104feea2e0891a3fc19a99c1a3a8f7c0da4c40ca
+review_gates_required: none
+receipt_sha256: none
+summary: "Calibrated Blacksmith Windows 6-shard weights from live CI timings (worst shard reduced from 592s to 285s) via PR #1107 and archive PR #1110"
 ---
 
 # Change Brief: Rebalance Windows CI test shard 4/6 critical path
