@@ -7,8 +7,8 @@ change_id: split-oversized-delivery-and-supervision-specs-01maw6k9j86075ch003gdf
 github_issue: "1104"
 scope_paths: openspec/specs/
 scope_specs: delivery-wiki, release-train-supervision
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: archiving
 prs: "1106, 1108"
 next_action: "Watch Archive PR #1108 checks (#1104)"
@@ -17,6 +17,11 @@ updated: 2026-12-27
 track: loop-improvement
 priority: 8
 depends_on: none
+shipped_date: 2026-12-27
+shipped_commit: 8efc8385
+review_gates_required: none
+receipt_sha256: none
+summary: "Split delivery-wiki (29,187 B) & release-train-supervision (31,646 B) into delivery-wiki-readiness (15,136 B) & release-train-driver-runtime (13,155 B) with 109/289 parity"
 ---
 
 # Change Brief: Split oversized delivery-wiki and release-train-supervision specs
