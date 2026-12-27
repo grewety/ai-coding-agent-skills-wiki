@@ -8,13 +8,13 @@ github_issue: "1081"
 prs: "1083"
 lane: now
 status: active
-stage: pr-open
+stage: integrated
 gate: full-delivery
 track: loop-improvement
 priority: 6
 depends_on: wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y
-worktree_head: 8b929d3ee5833e52e0003f6553c57a4cedb59538
-next_action: "PR #1083 open; waiting for verify + Aikido checks (#1081)"
+worktree_head: 20f043eac654a594af836a208f427a4bc12b381a
+next_action: "Merged PR #1083; awaiting main CI, Pages parity, and Wave 23 archive"
 updated: 2026-12-27
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
