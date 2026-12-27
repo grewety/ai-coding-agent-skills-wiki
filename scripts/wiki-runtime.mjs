@@ -127,7 +127,50 @@ export function checkoutInventory(root, { verifySelected = true } = {}) {
   return { root, common, worktrees, ...(!verifySelected && { checkoutPaths: observed }) };
 }
 
-export function primaryCheckoutProblems({ root, common, worktrees, checkoutPaths }, label, { product = false } = {}) {
+// Porcelain v1 -z leaves names unquoted and puts the destination before the source.
+function dirtyPaths(root) {
+  const result = git(root, ["--no-optional-locks", "-c", "core.fsmonitor=false", "status",
+    "--porcelain=v1", "-z", "--untracked-files=all", "--ignore-submodules=none"]);
+  if (result.status !== 0 || result.stderr || result.stdout.includes("\uFFFD")) throw new Error("Uncertain status");
+  const entries = result.stdout.split("\0");
+  if (entries.pop() !== "") throw new Error("Truncated status");
+  const paths = new Set();
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    if (!/^(?!  )(?:[ MADRCTU]{2}|\?\?) ./s.test(entry)) throw new Error("Invalid status");
+    paths.add(entry.slice(3));
+    if (/[RC]/.test(entry.slice(0, 2))) paths.add(entries[++i]);
+  }
+  if (paths.has(undefined) || paths.has("")) throw new Error("Missing status path");
+  return [...paths].sort();
+}
+
+function quoteDirtyPath(file) {
+  // JSON escapes C0 but leaves other controls and Unicode line breaks intact.
+  return JSON.stringify(file).replace(/[\p{Cc}\p{Bidi_Control}\p{Zl}\p{Zp}]/gu,
+    character => "\\u" + character.codePointAt(0).toString(16).padStart(4, "0"));
+}
+
+function siblingOnly(root, project, paths) {
+  const projects = new Set(projectNames(root));
+  if (!projects.has(project)) return false;
+  const siblings = new Set();
+  for (const file of paths) {
+    const [base, name, ...parts] = file.split("/");
+    if (base !== "projects" || !projects.has(name) || name.toLowerCase() === project.toLowerCase() ||
+        !parts.length || parts.some(part => !part || part === "." || part === ".." || part.includes("\\"))) return false;
+    siblings.add(name);
+  }
+  // An untracked directory under projects/ does not establish a sibling identity.
+  const profiles = [...siblings].map(name => `projects/${name}/PROJECT.md`);
+  const result = git(root, ["ls-tree", "-z", "HEAD", "--", ...profiles], { allowFailure: true });
+  if (result.status !== 0 || result.stderr) return false;
+  const tracked = result.stdout.split("\0");
+  return tracked.pop() === "" && tracked.length === profiles.length &&
+    tracked.every(row => /^100(644|755) blob /.test(row));
+}
+
+export function primaryCheckoutProblems({ root, common, worktrees, checkoutPaths }, label, { product = false, wave } = {}) {
   const problems = [];
   const primary = worktrees.find(({ isPrimary }) => isPrimary);
   let branch = "main";
@@ -157,12 +200,22 @@ export function primaryCheckoutProblems({ root, common, worktrees, checkoutPaths
     }
     if (worktree === primary) primaryDirty = observed?.dirty;
   }
-  if (primaryDirty) problems.push(`${label} primary checkout dirty: ${primary.path}; settle tracked and untracked changes`);
-  if (primary && !problems.length && primaryDirty === undefined) {
-    const result = git(primary.path, ["--no-optional-locks", "-c", "core.fsmonitor=false", "status",
-      "--porcelain", "--untracked-files=all", "--ignore-submodules=none"], { allowFailure: true });
-    if (result.status !== 0) problems.push(`${label} primary checkout status unavailable: ${primary.path}`);
-    else if (result.stdout) problems.push(`${label} primary checkout dirty: ${primary.path}; settle tracked and untracked changes`);
+  if (primary && !problems.length && primaryDirty !== false) {
+    try {
+      const paths = dirtyPaths(primary.path);
+      if (primaryDirty && !paths.length) throw new Error("Inconsistent status");
+      if (paths.length) {
+        const names = paths.map(quoteDirtyPath).join(", ");
+        if (!product && wave?.project && siblingOnly(primary.path, wave.project, paths)) {
+          wave.warnings.push({ project: wave.project, type: "dirty_sibling", paths,
+            message: `Unrelated sibling edits in wiki primary checkout: ${names}` });
+        } else {
+          problems.push(`${label} primary checkout dirty: ${names}; settle tracked and untracked changes`);
+        }
+      }
+    } catch {
+      problems.push(`${label} primary checkout status unavailable`);
+    }
   }
   return problems;
 }
@@ -365,10 +418,11 @@ const groomingScript = "wiki-brief-grooming.mjs";
 const reviewScript = "wiki-review-gates.mjs";
 const markdownScript = "wiki-markdown.mjs";
 const rotationAdapters = "session-rotation-adapters.mjs";
+const busScripts = ["wiki-vault-lock.mjs", "wiki-bus.mjs"];
 export const scriptNames = [
   ...scriptsV16, "bootstrap.mjs", "wiki-claims.mjs", ...hygieneScripts, ...extractedScripts,
   envProbeScript, portfolioScript, heartbeatScript, issueIntakeScript, "session-rotation.mjs",
-  contributionScript, ...domainHelpers, groomingScript, reviewScript, markdownScript, rotationAdapters,
+  contributionScript, ...domainHelpers, groomingScript, reviewScript, markdownScript, rotationAdapters, ...busScripts,
 ];
 export const bootstrapPath = "scripts/bootstrap.mjs";
 export const runtimeV16 = [...scriptsV16.map((name) => `scripts/${name}`), "assets/pre-commit", ".githooks/pre-commit"];
@@ -386,7 +440,8 @@ const runtimePreGrooming = [...runtimePreDomainSplit, ...domainHelpers.map(name 
 const runtimePreReview = [...runtimePreGrooming, `scripts/${groomingScript}`];
 const runtimePreCustomReview = [...runtimePreReview, "scripts/" + reviewScript];
 const runtimePreRotationAdapters = [...runtimePreCustomReview, "scripts/" + markdownScript];
-export const runtimeNames = [...runtimePreRotationAdapters, "scripts/" + rotationAdapters];
+const runtimePreBus = [...runtimePreRotationAdapters, "scripts/" + rotationAdapters];
+export const runtimeNames = [...runtimePreBus, ...busScripts.map(name => "scripts/" + name)];
 export const runtimePreRecap = runtimeV16.filter((name) => name !== "scripts/wiki-wave-recap.mjs");
 export const runtimePreWave = runtimePreRecap.filter((name) => name !== "scripts/wiki-wave.mjs");
 export const ownershipPath = "scripts/runtime-manifest.json";
@@ -468,7 +523,7 @@ export function parseRuntimeOwnership(manifestBytes, recorded) {
   const inventories = [runtimePreWave, runtimePreRecap, runtimeV16, runtimePreClaims, runtimePreHygiene, runtimePreExtraction,
     runtimePreEnvProbe, runtimePrePortfolio, runtimePreHeartbeat, runtimePreIssueIntake, runtimePreSessionRotation,
     runtimePreContribution, runtimePreDomainSplit, runtimePreGrooming, runtimePreReview, runtimePreCustomReview,
-    runtimePreRotationAdapters, runtimeNames];
+    runtimePreRotationAdapters, runtimePreBus, runtimeNames];
   // A reconciled vault can retain its baseline-verified bootstrap while restoring
   // a pre-wave or pre-recap runtime. Historical manifests never claim it.
   if (recorded?.manifest.some(({ path, sha256 }) => path === bootstrapPath && sha256 === previous[bootstrapPath])) {
