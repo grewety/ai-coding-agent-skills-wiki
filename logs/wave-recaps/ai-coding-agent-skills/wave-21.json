@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-21",
+  "date": "2026-12-27",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-21/wave-record.json",
+    "sha256": "2a6a6c8cb1b8ab94b81d14d2b8d8a45f0f5ba23f5daca8182445f4fe6134abfb"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-21/friction.json",
+      "sha256": "66550e0dd2d51ea2903da7eac459351ff5a1f0071af5d51329443357cee064e7"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 21 shipped wave-cli-error-01maqtbb00rknyg850n0fz0dk8 (#1072, PRs #1073/#1074) end-to-end in ~46m (Phase 1 3m39s, charter-v1 46s, Phase 2 freeze + Goal-First planDigest alignment ~3m, implementation + 12-suite local gates ~7m, Opus 5.6 R1 43s + Neon R1 2m01s, bounded R1 fix 2m04s, Opus 5.6 R2 21s, PR #1073 initial CI 5m56s + macOS 1/2 rerun 3m58s, Publish skills 2m25s + Pages parity <15s, archive PR #1074 40s, local skill sync + wiki 1.39.7 upgrade + brief-ship ~3m).",
+    "preventable_roundtrips": "Four preventable roundtrips occurred: (1) two supervisor-decision.json rejections (unsupported grants.max_rounds/max_minutes and context.planDigest instead of goalSnapshot.digest) plus a +5s issued_at future-timestamp stale check; (2) Supervisor shell npm run build initially invoked Windows npm.cmd on a UNC path until Linux node/nvm bin paths were prepended to PATH; (3) one R1->R2 bounded fix (2m04s) removed (mode 0NNN) from storageIssues non-directory/symlink failures in wiki-env-probe-host.mjs; (4) one macOS 1/2 CI rerun (3m58s) after tests/check-candidate.test.mjs:2543 hit the 20s default timeout (20,961.81 ms) under concurrent shard load.",
+    "token_efficiency": "Ran wave-cli-error-01maqtbb00rknyg850n0fz0dk8 sequentially with full openspec-mechanical-companions enumerated in scope_paths, closed stale predecessor Supervisor pane t2y on startup, retired Driver pane t31 immediately after PR #1073 merged, and kept r1.diff compact (53,973 B).",
+    "unexpected_footguns": "Four observations: (1) handover-write.mjs --read-decision enforces an exact grants allowlist, rejects future issued_at (elapsed < 0 -> stale), and Goal-First requires goalSnapshot().digest; (2) opengrep-cli 1.32.0 lives under ~/.cache/aikido-mcp/opengrep-1.32.0/ rather than PATH; (3) tests/check-candidate.test.mjs:2543 omits --timeout-ms and timed out at 20.96s on macos-latest (1/2) on its first run before passing on rerun; (4) install-local-skills.mjs --update still excludes Hermes due to the standing external Hermes Hub conflict.",
+    "headroom_pressure": "Standing check-candidate headroom warnings remain the 4 baseline items (openspec-delivery 47/60 files, wiki-delivery-sync 48/60 files, contained-independent-review 41,851 B, openspec-integration 38,778 B). Promoted specs (delivery-wiki 36,489 B, release-train-supervision 34,842 B) remain comfortably below 45,000 B; delivery-operations/AGENTS.md chain stayed untouched at 24,568 / 24,576 B; runbooks/pitfalls.md remains at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions across the entire Wave 21 lifecycle (#1072, charter-v1 auto-continuation, Opus+Neon R1, R1 fix + Opus R2, OpenGrep SAST, PR #1073, macOS rerun, 255/255 live Pages parity, archive PR #1074, local skill sync, wiki 1.39.7 upgrade, and brief-ship).",
+    "plan_overhaul_actions": "next/ is now empty and the carried UTC deadline (2026-12-27T00:26:00.000Z) has elapsed. Leave next/ empty (preserving upstream-framework-recap-auto-relay-01mas0jcf5yn5e5pgqg8q9yvst in later/) and halt the Wave-Train cleanly at the Wave 21 boundary without rotating to a successor."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "8efec3a0314f02107df1808ecf199edc2596655e22b04fe36516e44ac87f2f71",
+        "capability": "delivery-wiki",
+        "head": "699ad864192d3a23c192af96373d9d9d74634003",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      },
+      {
+        "request_id": "342ecee80e9c275f3603eb371a1329db6e20d16f012bf07aeb1e23728a91becf",
+        "capability": "release-train-supervision",
+        "head": "699ad864192d3a23c192af96373d9d9d74634003",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-21/drift-findings.json",
+      "sha256": "fa2ceef6d1d013bdbb1a37a70475dcb0cf6ebebd134260430f595d6a0fb37e93"
+    }
+  }
+}
