@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: shadow-store-readiness-lint-and-dirty-isolation
 change_id: shadow-store-readiness-lint-and-dirty-isolation-01maw1dyz4803h7hy5pbq9bj06
-github_issue: null
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/delivery-operations-wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json
+github_issue: 1097
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json
 scope_specs: delivery-wiki
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 prs: []
-next_action: Ready for wave-28 planning
-worktree_head: null
+next_action: "Phase 1 planning & charter-v1 (#1097)"
+worktree_head: 7a245a39312325dec00fa1e3135953d9e115bf9a
 updated: 2026-12-27
 track: loop-improvement
 priority: 9

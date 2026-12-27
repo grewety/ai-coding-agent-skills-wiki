@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: herdr-core-kill-doc-and-superseded-e2e-cancel
 change_id: herdr-core-kill-doc-and-superseded-e2e-cancel-01maw1e46be1ywq7pz6j6btkmf
-github_issue: null
+github_issue: 1098
 scope_paths: skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/dispatch.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/SKILL.md, CHANGELOG.md, .claude-plugin/marketplace.json
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 prs: []
-next_action: Ready for wave-28 planning
-worktree_head: null
+next_action: "Phase 1 planning & charter-v1 (#1098)"
+worktree_head: 7a245a39312325dec00fa1e3135953d9e115bf9a
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
