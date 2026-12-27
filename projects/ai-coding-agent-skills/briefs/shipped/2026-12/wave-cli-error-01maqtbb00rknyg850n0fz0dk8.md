@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01maqtbb00rknyg850n0fz0dk8
 github_issue: "1072"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 gate: full-delivery
 track: loop-improvement
@@ -17,6 +17,12 @@ scope_specs: delivery-wiki, release-train-supervision
 worktree_head: a3b73e5d
 next_action: "Codex Driver running Phase 2 implementation and local gates (#1072)"
 updated: 2026-12-27
+shipped_date: 2026-12-27
+shipped_commit: cc105953143a4d8dda8402d3ec635d4255e3a812
+review_gates_required: none
+receipt_sha256: none
+prs: "1073, 1074"
+summary: "Removed stale archive --no-link-node-modules workaround, added POSIX XDG 0700 readiness check, and set 60s candidate metadata default"
 ---
 
 # Wave 18 friction — stale closeout guidance, XDG 0775 preflight, and openspec_metadata timeout
