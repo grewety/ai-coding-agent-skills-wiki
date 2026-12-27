@@ -4,9 +4,13 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-ad8cef057eb8fed6495f
 change_id: wave-drift-ad8cef057eb8fed6495f-01matcr200gyya4jascwwf4e50
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1085
 lane: now
-status: brief
+status: active
+stage: proposing
+prs: []
+worktree_head: 1eb0f75ec56609bf320085dfd3872bb6d12ffab3
+next_action: Phase 1 OpenSpec proposal and charter-v1 review
 gate: full-delivery
 track: loop-improvement
 priority: 7
