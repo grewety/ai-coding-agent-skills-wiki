@@ -6,7 +6,7 @@ slug: herdr-core-kill-doc-and-superseded-e2e-cancel
 change_id: herdr-core-kill-doc-and-superseded-e2e-cancel-01maw1e46be1ywq7pz6j6btkmf
 github_issue: null
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
