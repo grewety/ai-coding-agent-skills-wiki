@@ -7,7 +7,7 @@ change_id: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf
 github_issue: null
 scope_paths: skills/delivery-operations/release-train-supervisor/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 track: loop-improvement
