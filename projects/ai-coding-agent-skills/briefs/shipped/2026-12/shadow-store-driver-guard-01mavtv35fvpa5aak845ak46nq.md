@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: shadow-store-driver-guard
 change_id: shadow-store-driver-guard-01mavtv35fvpa5aak845ak46nq
-github_issue: 1094
+github_issue: "1094"
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/references/dispatch.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json
 scope_specs: release-train-supervision, delivery-wiki
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: proposing
-prs: []
+prs: "1095, 1096"
 next_action: "Driver proposing, freezing, implementing, and verifying issue 1094 in linked worktree"
 worktree_head: null
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
 depends_on: none
+shipped_date: 2026-12-27
+shipped_commit: b1f33d1b
+review_gates_required: none
+receipt_sha256: none
+summary: "Guard shadow/external-store projects against product openspec/ writes across readiness lint, Driver prompt bytes, and pre-integration tree checks (#1094)"
 ---
 
 # Change Brief: Forbid product-repo openspec writes for shadow-store projects
