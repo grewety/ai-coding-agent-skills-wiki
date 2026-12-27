@@ -6,7 +6,7 @@ slug: wave-train-default-continuous-recap-and-relay
 change_id: wave-train-default-continuous-recap-and-relay-01maw1e9eqe32xt04bk41tvmwa
 github_issue: null
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
