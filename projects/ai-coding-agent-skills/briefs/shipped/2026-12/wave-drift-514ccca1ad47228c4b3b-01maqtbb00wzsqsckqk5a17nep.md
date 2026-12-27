@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: wave-drift-514ccca1ad47228c4b3b
 change_id: wave-drift-514ccca1ad47228c4b3b-01maqtbb00wzsqsckqk5a17nep
 github_issue: "1081"
-prs: "1083"
-lane: now
-status: active
+prs: "1083, 1084"
+lane: shipped
+status: shipped
 stage: integrated
 gate: full-delivery
 track: loop-improvement
@@ -19,6 +19,11 @@ updated: 2026-12-27
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 drift_key: delivery-wiki/brief-ship-accepts-missing-receipt
+shipped_date: 2026-12-27
+shipped_commit: 20f043eac654a594af836a208f427a4bc12b381a
+review_gates_required: none
+receipt_sha256: none
+summary: "Clarified authority-specific brief-ship receipt evidence in spec, closeout guide, and tests"
 ---
 
 # Spec drift — delivery-wiki/brief-ship-accepts-missing-receipt
