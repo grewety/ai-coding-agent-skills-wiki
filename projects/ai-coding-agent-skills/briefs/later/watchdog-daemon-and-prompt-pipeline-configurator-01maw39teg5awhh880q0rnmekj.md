@@ -1,0 +1,65 @@
+---
+title: Change Brief — External Watchdog daemon and prompt-driven pipeline configurator
+type: brief
+project: ai-coding-agent-skills
+slug: watchdog-daemon-and-prompt-pipeline-configurator
+change_id: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
+github_issue: null
+scope_specs: none
+lane: later
+status: brief
+stage: brief
+depends_on: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr
+prs: []
+next_action: Confirm planning authority
+worktree_head: null
+updated: 2026-12-27
+---
+
+# Change Brief: External Watchdog daemon and prompt-driven pipeline configurator
+
+## Goal
+
+Complete the zero-babysitting Wave-Train experience (Wave D of the 4-wave roadmap) by adding:
+1. A lightweight, cross-platform **External Watchdog** (Option C / "Deacon" patrol pattern) that keeps registered Wave-Train runners alive across crashes, restarts, and incoming Target-Hosted Bus inbox envelopes without operator intervention.
+2. A **Prompt-Driven Per-Project Pipeline Configurator** so the operator can wire in new multi-agent steps (e.g., an extra independent security reviewer, a custom build/E2E gate, or a post-ship deploy step) via natural language with schema-validated dry-run preview.
+
+## Problem Context (Sanitized)
+
+- Even a deterministic Wave-Train runner can be killed by a reboot, transient OOM, network drop, or OS sleep; and a hub runner needs to wake up automatically when downstream vaults drop new framework quirks into `inbox/incoming/`.
+- Operators shouldn't have to hand-edit raw JSON schemas just to add a 3rd independent reviewer or a new verification gate to a project's pipeline.
+
+## Scope
+
+1. **External Watchdog (`node scripts/wave-train-watchdog.mjs --registry <path> --once`):**
+   - Reads an owner-private registry (`$STATE_ROOT/registry.json`, outside Git) listing enrolled projects, their vault roots, `$RECORDS_ROOT`, and optional Target-Hosted Bus paths.
+   - Single-pass idempotent patrol (`--once`, designed to be invoked every 1–2 minutes by `systemd --user` timer, POSIX cron, Windows Task Scheduler, or Herdr/Orca schedule — plus optional `--install-service` helper templates):
+     - Skips projects with `wave-train.pause`, expired/exhausted grants, or an open pending Decision Card.
+     - Detects crashed/exited runners with active checkpoints (`$WAVE_DIR/state.json`) and restarts `wave-train-runner.mjs` cleanly (with bounded crash-loop backoff, e.g., max 3 restarts in 15 min before escalating to a Decision Card).
+     - Detects newly eligible work (`briefs/next/` non-empty, OR Target-Hosted Bus `inbox/incoming/*.json` non-empty for a hub project) while a valid grant is active and no runner is running, and spawns the runner automatically.
+     - Detects stalled runners past their stage heartbeat timeout and logs a diagnostic + bounded recovery or single operator alert.
+2. **Prompt-Driven Per-Project Pipeline Configurator (`wave-train-pipeline` skill / CLI):**
+   - Accepts an operator's natural-language request scoped to one project (Step 1 = per-project `$RECORDS_ROOT/pipeline.json`, e.g., *"Add a 3rd independent reviewer using Codex focused on security after Opus"* or *"Add a post-ship deploy + live smoke check"*).
+   - Translates the request into a proposed diff against `$RECORDS_ROOT/pipeline.json`, validates it deterministically against Wave B's JSON Schema (checking adapter validity, DAG acyclicity, read-only flags, timeouts, and authority boundaries — rejecting any step that weakens required gates or escalates grants silently).
+   - Renders a clear human-readable **dry-run preview** (before/after stage graph + exact diff + any extra grant/authority required) and applies atomically only after confirmation (or explicit autonomous config authority).
+   - Supports rollback to the previous `pipeline.json` snapshot if a newly added step misbehaves.
+3. **Documentation & Tests:**
+   - Cross-platform setup templates for `systemd --user` (WSL2/Linux), cron, and Windows Task Scheduler (supporting mixed Windows+WSL2 deployments).
+   - Unit and integration tests covering Watchdog crash recovery, crash-loop backoff, inbox-triggered hub wakeup, pause/Decision-Card respect, and Pipeline Configurator schema validation, cycle rejection, and dry-run/apply/rollback.
+
+## Hard Invariants
+
+- Watchdog must **never** override `wave-train.pause`, expired grants, or pending Decision Cards, and must enforce crash-loop backoff to prevent infinite respawn loops.
+- Prompt-driven pipeline edits must **never** weaken hard invariants, drop required review/CI gates silently, or widen remote write/deploy/spend grants without explicit operator approval.
+- Keep all registry paths, tokens, and `pipeline.json` host bindings private outside Git.
+
+## Non-Goals
+
+- Global multi-project pipeline inheritance/templates (deferred to a later enhancement after per-project configuration is proven).
+- Replacing Herdr Core / Orca terminal UX (Watchdog uses the same qualified adapters and logs cleanly).
+
+## Done Looks Like
+
+- A single Watchdog patrol cleanly recovers crashed runners, wakes the hub runner when `inbox/incoming/` receives new framework quirks, and respects pause files, Decision Cards, and crash-loop backoff.
+- An operator can add, reorder, or remove a reviewer or verification step in a project's `pipeline.json` via a short prompt, inspect the schema-validated stage graph preview, and have the next wave execute it deterministically.
+- Cross-platform Watchdog templates and full test suites pass cleanly.
