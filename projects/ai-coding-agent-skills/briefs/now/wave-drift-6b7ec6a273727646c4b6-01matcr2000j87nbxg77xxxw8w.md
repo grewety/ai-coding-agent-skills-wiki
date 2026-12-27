@@ -4,13 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-6b7ec6a273727646c4b6
 change_id: wave-drift-6b7ec6a273727646c4b6-01matcr2000j87nbxg77xxxw8w
-github_issue: null
-lane: next
-status: brief
+github_issue: "1080"
+lane: now
+status: active
+stage: proposing
 gate: full-delivery
 track: loop-improvement
 priority: 7
 depends_on: none
+worktree_head: 7b5b89990fc32728463cab22130caaf9f19be835
+next_action: "Codex Driver running Phase 1 proposal (#1080)"
 updated: 2026-12-27
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, tests/delivery-operations-supervisor.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
