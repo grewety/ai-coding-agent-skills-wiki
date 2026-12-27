@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: deterministic-wave-train-runner-and-pipeline-schema
 change_id: deterministic-wave-train-runner-and-pipeline-schema-01maw39fv09gq6szyxb4tv5mg7
-github_issue: 1114
+github_issue: "1114"
 scope_paths: skills/delivery-operations/release-train-supervisor/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: proposing
 track: loop-improvement
 priority: 10
 depends_on: vault-git-lock-and-target-hosted-bus-01maw39axn5ky5dvnqe7g5ce89
-prs: ""
+prs: "1115, 1116"
 next_action: "Phase 1 proposal and charter-v1 review (#1114)"
 worktree_head: f673da4cd118fd0740dd109d7733b094c295ba57
 updated: 2026-12-27
+shipped_date: 2026-12-27
+shipped_commit: 0a91edccf93bdf53c9306137080765ab3875b8ee
+review_gates_required: none
+receipt_sha256: none
+summary: Shipped deterministic Wave-Train runner and pipeline schema (Wave B)
 ---
 
 # Change Brief: Deterministic Wave-Train runner and per-project pipeline schema
