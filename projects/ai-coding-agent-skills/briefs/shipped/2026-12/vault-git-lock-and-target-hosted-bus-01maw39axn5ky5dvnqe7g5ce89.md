@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: vault-git-lock-and-target-hosted-bus
 change_id: vault-git-lock-and-target-hosted-bus-01maw39axn5ky5dvnqe7g5ce89
-github_issue: 1111
+github_issue: "1111"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-briefs.test.mjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: reviewing
 track: loop-improvement
 priority: 10
 depends_on: wave-train-default-continuous-recap-and-relay-01maw1e9eqe32xt04bk41tvmwa
-prs: []
+prs: "1112, 1113"
 next_action: "Independent review & SAST (#1111)"
 worktree_head: f154b624f225c261297bc395ae4408d72fda0e68
 updated: 2026-12-27
+shipped_date: 2026-12-27
+shipped_commit: f673da4cd118fd0740dd109d7733b094c295ba57
+review_gates_required: none
+receipt_sha256: none
+summary: "Added per-vault Git mutation lock, close-wave/claim-wave Option D invariants, and Target-Hosted Bus via PR #1112 and archive PR #1113"
 ---
 
 # Change Brief: Vault Git mutation lock, close-wave gate, and Target-Hosted Bus
