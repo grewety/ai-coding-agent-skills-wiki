@@ -33,7 +33,7 @@ Add autonomous fault recovery and non-disruptive framework self-updating to the 
 ## Scope
 
 1. **Bounded `TRIAGE_RECOVER` Sub-Loop (`max_triage_attempts`, default `5`):**
-   - Configurable in `pipeline.json` / `grant.json` (`max_triage_attempts`, bounded positive integer, default `5`).
+   - Configurable in `pipeline.json` / `grant.json` (`max_triage_attempts`, bounded positive integer, default `5`), with explicit separation between `stall_timeout_ms` backoff retries and hard `Failed` 5x Triage escalations.
    - On unexpected stage failure, the runner captures a compact diagnostic bundle (stage name, command, exit code, bounded stderr/stdout tail, git status, and summary of prior triage attempts so attempts never repeat the same failed action).
    - Invokes a fresh, scoped Triage LLM requiring strict JSON output:
      - `diagnosis`, `recovery_action`, `retry_stage` (boolean),

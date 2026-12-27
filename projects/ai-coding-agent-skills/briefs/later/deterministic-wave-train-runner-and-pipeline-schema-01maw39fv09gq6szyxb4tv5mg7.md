@@ -34,10 +34,11 @@ Invert control of bounded Wave-Trains (Wave B of the 4-wave roadmap): move the o
      - Ordered stages: `preflight`, `implement`, `verify_and_review`, `fix`, `integrate`, `recap`, `relay`.
      - `parallel` groups with `depends_on` between steps (e.g., host E2E running in parallel with primary reviewer, followed by second-opinion reviewer receiving primary findings + diff).
      - `cancel_gates_on_reject: true` using `AbortController` so any in-flight host E2E/shell gate is immediately cancelled when a required reviewer returns `REQUEST_CHANGES`.
-     - Explicit bounds: `max_review_rounds`, per-step timeouts, read-only enforcement flags, and structured JSON output schemas.
+     - Explicit bounds: `max_review_rounds`, `max_concurrent_by_stage`, per-step timeouts, read-only enforcement flags, strict prompt templates, workspace hooks, cwd containment, secret scrubbing, and structured JSON output schemas.
+     - Hot-reload of `pipeline.json` and `grant.json` with last-known-good fallback on validation error; per-tick reconciliation cancelling paused/held/parked runs (`CanceledByReconciliation`); and a read-only `status --json` command.
 2. **Multi-Agent Runtime Adapter Interface:**
    - Implement a uniform adapter contract (`invoke({ cwd, promptFile, readOnly, model, effort, schema, timeout, signal }) -> { ok, output, rawLog, exitCode }`) with built-in adapters for:
-     - `codex` (interactive via Herdr Core `hc run` + `hc ls --json` completion tracking & `hc kill` cleanup, plus direct CLI mode),
+     - `codex` (interactive via Herdr Core `hc run` + `hc ls --json` completion tracking & `hc kill` cleanup, optional `codex-app-server` adapter with Herdr for token/rate-limit telemetry, plus direct CLI mode),
      - `claude` (`claude --print` read-only with tool restrictions and zero MCPs),
      - `agy` (read-only plan mode with settings pin and stdin/tool-denial checks),
      - `shell` (deterministic local commands such as `pnpm build/lint/test`, Playwright E2E, Cloudflare deploy).
