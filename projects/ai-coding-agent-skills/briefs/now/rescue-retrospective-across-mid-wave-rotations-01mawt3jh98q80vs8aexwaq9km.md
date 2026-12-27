@@ -8,14 +8,14 @@ github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1117
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations.test.mjs
 scope_specs: none
 lane: now
-status: planning
-stage: planning
+status: implementing
+stage: implementing
 track: loop-improvement
 priority: 12
 depends_on: none
 prs: ""
-next_action: Phase 1 propose & freeze
-worktree_head: 0a91edcc
+next_action: Phase 2 implementation & local verification
+worktree_head: 6c5d441c
 updated: 2026-12-27
 ---
 
