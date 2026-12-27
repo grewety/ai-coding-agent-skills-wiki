@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-default-continuous-recap-and-relay
 change_id: wave-train-default-continuous-recap-and-relay-01maw1e9eqe32xt04bk41tvmwa
-github_issue: null
+github_issue: "1103"
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 prs: []
-next_action: Ready for wave-29 planning after herdr-core-kill-doc
-worktree_head: null
+next_action: "Phase 1 planning & charter-v1 (#1103)"
+worktree_head: 4e1f41274fff51837c18628a7924442ae6b5eeef
 updated: 2026-12-27
 track: loop-improvement
 priority: 7

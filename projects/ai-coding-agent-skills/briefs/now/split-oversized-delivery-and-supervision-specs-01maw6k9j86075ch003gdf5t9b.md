@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: split-oversized-delivery-and-supervision-specs
 change_id: split-oversized-delivery-and-supervision-specs-01maw6k9j86075ch003gdf5t9b
-github_issue: null
+github_issue: "1104"
 scope_paths: openspec/specs/
 scope_specs: delivery-wiki, release-train-supervision
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 prs: []
-next_action: Ready for wave-29 planning
-worktree_head: null
+next_action: "Phase 1 planning & charter-v1 (#1104)"
+worktree_head: 4e1f41274fff51837c18628a7924442ae6b5eeef
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
