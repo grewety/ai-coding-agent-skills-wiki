@@ -9,9 +9,9 @@ scope_paths: scripts/test-shard.mjs, scripts/shard-weights.json, tests/test-shar
 scope_specs: none
 lane: now
 status: active
-stage: implementing
-prs: []
-next_action: "Phase 2 Task-Guided execution (#1105)"
+stage: pr-open
+prs: "1107"
+next_action: "Watch PR #1107 checks (#1105)"
 worktree_head: 4e1f41274fff51837c18628a7924442ae6b5eeef
 updated: 2026-12-27
 track: loop-improvement

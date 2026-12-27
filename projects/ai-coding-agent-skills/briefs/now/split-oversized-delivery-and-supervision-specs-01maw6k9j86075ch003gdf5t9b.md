@@ -9,10 +9,10 @@ scope_paths: openspec/specs/
 scope_specs: delivery-wiki, release-train-supervision
 lane: now
 status: active
-stage: pr-open
-prs: "1106"
-next_action: "Watch PR #1106 checks (#1104)"
-worktree_head: d4845b863a0ade040348695a72b047b6304a5328
+stage: archiving
+prs: "1106, 1108"
+next_action: "Watch Archive PR #1108 checks (#1104)"
+worktree_head: 590dc54e9be9d71589b1d4d518032b086a23d06e
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
