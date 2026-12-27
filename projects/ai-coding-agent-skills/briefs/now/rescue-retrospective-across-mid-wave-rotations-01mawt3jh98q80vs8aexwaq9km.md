@@ -7,7 +7,7 @@ change_id: rescue-retrospective-across-mid-wave-rotations-01mawt3jh98q80vs8aexwa
 github_issue: null
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations.test.mjs
 scope_specs: none
-lane: next
+lane: now
 status: brief
 stage: brief
 track: loop-improvement
