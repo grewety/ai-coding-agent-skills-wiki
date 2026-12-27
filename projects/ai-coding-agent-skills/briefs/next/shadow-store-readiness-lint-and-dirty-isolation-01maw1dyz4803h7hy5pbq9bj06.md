@@ -6,7 +6,7 @@ slug: shadow-store-readiness-lint-and-dirty-isolation
 change_id: shadow-store-readiness-lint-and-dirty-isolation-01maw1dyz4803h7hy5pbq9bj06
 github_issue: null
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
