@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: shadow-store-readiness-lint-and-dirty-isolation
 change_id: shadow-store-readiness-lint-and-dirty-isolation-01maw1dyz4803h7hy5pbq9bj06
-github_issue: 1097
+github_issue: "1097"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json
 scope_specs: delivery-wiki
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: planning
-prs: []
+prs: "1101, 1102"
 next_action: "Phase 1 planning & charter-v1 (#1097)"
 worktree_head: 7a245a39312325dec00fa1e3135953d9e115bf9a
 updated: 2026-12-27
 track: loop-improvement
 priority: 9
 depends_on: none
+shipped_date: 2026-12-27
+shipped_commit: 4e1f41274fff51837c18628a7924442ae6b5eeef
+review_gates_required: none
+receipt_sha256: none
+summary: "Resolved shadow/external store scope_specs and spec-path readiness-lint plus scoped sibling-dirt isolation for read-only wave-plan --project (wiki-delivery-sync 1.39.13, bundle 1.49.15)"
 ---
 
 # Change Brief: Shadow-store readiness-lint and multi-project dirty isolation
