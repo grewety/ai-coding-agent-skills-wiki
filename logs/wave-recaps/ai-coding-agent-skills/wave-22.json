@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-22",
+  "date": "2026-12-27",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-22/wave-record.json",
+    "sha256": "fbbce91abada88babd781347bb13ef39ccc38e83c606cbf14ff459b3f5dd4fb2"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-22/friction.json",
+      "sha256": "247cc7141aeb1519c9e142e0446b02c8697215d4d25b32aa462d20598970afb3"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-drift-ad8cef057eb8fed6495f-01matcr200gyya4jascwwf4e50",
+      "slug": "wave-drift-ad8cef057eb8fed6495f",
+      "drift_key": "delivery-wiki/brief-new-intake-lanes-narrower-than-spec",
+      "kind": "contradiction",
+      "capability": "delivery-wiki",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-22/drift-findings.json",
+        "sha256": "ae20f7acc93e89155094848074f4f59eb54e822c9ecfcd5ac83deb7df26d42f3"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki (brief-new-intake-lanes-narrower-than-spec). Evidence: openspec/specs/delivery-wiki/spec.md:26, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:65, tests/delivery-operations.test.mjs:655\n\n> The 'Create and move a brief' scenario says a brief given a slug is exclusively created under briefs/{now,next,later,parked,contributed}/. brief-new rejects now and next and only admits later, parked or contributed, and a test asserts the now rejection. The spec does not separate creation lanes from move destinations."
+    },
+    {
+      "change_id": "wave-drift-005a506884c9c260c871-01matcr2002f5vqybpwn4gza0h",
+      "slug": "wave-drift-005a506884c9c260c871",
+      "drift_key": "delivery-wiki/brief-new-contributed-intake-docs-stale",
+      "kind": "contradiction",
+      "capability": "delivery-wiki",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-22/drift-findings.json",
+        "sha256": "ae20f7acc93e89155094848074f4f59eb54e822c9ecfcd5ac83deb7df26d42f3"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki (brief-new-contributed-intake-docs-stale). Evidence: openspec/specs/delivery-wiki/spec.md:26, docs/delivery-operations.md:854, docs/delivery-operations.md:313, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:65, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs:583\n\n> The claim custody guide says brief-new admits only Later or Parked. The spec includes contributed as a creation lane. The runtime accepts it, including in the shared-claim intake check, and the same guide documents a Contributed next_action default for brief-new."
+    },
+    {
+      "change_id": "wave-drift-6b7ec6a273727646c4b6-01matcr2000j87nbxg77xxxw8w",
+      "slug": "wave-drift-6b7ec6a273727646c4b6",
+      "drift_key": "release-train-supervision/herdr-handoff-extra-content-unspecified",
+      "kind": "code-ahead",
+      "capability": "release-train-supervision",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-22/drift-findings.json",
+        "sha256": "ae20f7acc93e89155094848074f4f59eb54e822c9ecfcd5ac83deb7df26d42f3"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify code-ahead in release-train-supervision (herdr-handoff-extra-content-unspecified). Evidence: openspec/specs/release-train-supervision/spec.md:593, skills/delivery-operations/release-train-supervisor/references/herdr.md:68, skills/delivery-operations/release-train-supervisor/references/herdr.md:76, tests/delivery-operations-supervisor.test.mjs:1188, tests/delivery-operations-supervisor.test.mjs:1190\n\n> The notification requirement limits the hc send to newly created relative brief paths and the wiki-check --strict result. The Herdr guide also requires an 'uncommitted, awaiting upstream custody' status and permits a non-private linked-worktree label or branch name in the handoff and the unnotified record. Tests pin both additions, but no requirement covers them."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 22 shipped 2 parallel changes (#1075 wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y and #1076 upstream-framework-recap-auto-relay-01mas0jcf5yn5e5pgqg8q9yvst; PRs #1077, #1078, and archive #1079) end-to-end in ~52m (Phase 1 parallel 2m24s/3m13s, charter-v1 parallel 1m01s/52s, Phase 2 parallel 3m36s/7m30s, Opus+Neon R1+R2 4m, PR #1077 CI + Publish skills + Pages parity 8m, rebase + PR #1078 tests/release-notes.test.mjs CI fix + rerun + Publish skills + Pages parity 15m, combined archive PR #1079 2m, local skill sync + wiki 1.39.8 upgrade + brief-ship 3m).",
+    "preventable_roundtrips": "Four preventable roundtrips occurred: (1) tests/release-notes.test.mjs was omitted from release-train-supervisor openspec-mechanical-companions in root AGENTS.md, so bumping release-train-supervisor 1.31.4->1.31.5 and delivery-operations 1.49.7->1.49.8 on rebase failed 3 CI shards before adding a 1-commit pin sync (a53c0b88, ~6m CI rerun); (2) Supervisor shell invoked Windows npm.cmd during post-rebase build until the Linux nvm Node bin directory was prepended to PATH; (3) hc send --if idle failed once because Herdr Core marks finished turns as status 'done' rather than 'idle'; (4) goalSnapshot() failed on skip_specs: true change #1075, requiring proposal SHA-256 fallback for supervisor-decision.json.",
+    "token_efficiency": "Ran #1075 and #1076 in parallel disjoint worktrees with pre-enumerated mechanical companions, used Stage 2 Neon diff-only packets (<39 KB) with zero tool calls, batched both shipped changes into one combined archive PR (#1079), closed stale predecessor Supervisor pane t30 on startup, and retired Driver panes t33/t34 immediately after their merges.",
+    "unexpected_footguns": "Four observations: (1) release-train-supervisor openspec-mechanical-companions in root AGENTS.md omits tests/release-notes.test.mjs even though tests/release-notes.test.mjs:45-46 pins release-train-supervisor and delivery-operations versions; (2) Herdr Core marks idle post-turn agents as status 'done' so hc send --if idle rejects; (3) worktree-lifecycle.mjs retire requires --force-branch after squash merges; (4) node scripts/wiki.mjs reconcile --online reported GitHub query unavailable when gh api succeeded offline/authenticated.",
+    "headroom_pressure": "openspec/specs/release-train-supervision/spec.md grew to 38,317 B after Wave 22 promotion (newly crossing the 38,250 B specWarnBytes threshold, though below the 45,000 B cap). Standing check-candidate headroom alerts remain openspec-delivery (47/60 files), wiki-delivery-sync (48/60 files), contained-independent-review (41,851 B), and openspec-integration (38,778 B). skills/delivery-operations/AGENTS.md chain stayed untouched at 24,568 / 24,576 B; runbooks/pitfalls.md remains at 7/15 [external] rules.",
+    "unnecessary_interruptions": "Zero operator interruptions across the entire Wave 22 lifecycle (#1075, #1076, parallel Phase 1/2, charter-v1 auto-continuations, Opus+Neon R1/R2/R3, OpenGrep SAST, PRs #1077/#1078/#1079, 255/255 live Pages parity on both releases, local skill sync, wiki 1.39.8 upgrade, and brief-ship).",
+    "plan_overhaul_actions": "Next lane holds wave-drift-514ccca1ad47228c4b3b-01maqtbb00wzsqsckqk5a17nep (whose prerequisite wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y shipped in Wave 22). Also consider adding tests/release-notes.test.mjs to release-train-supervisor openspec-mechanical-companions (and evaluating release-train-supervision spec headroom >38,250 B) if eligible, then rotate cleanly to Wave 23 Supervisor (waves_remaining: 4, deadline 2026-12-27T10:29:00.000Z)."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "e6f46134c87eb3e0d7d18bc2c2399749135f2534dba5b4571240cb5ea702a409",
+        "capability": "delivery-wiki",
+        "head": "7b5b89990fc32728463cab22130caaf9f19be835",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      },
+      {
+        "request_id": "c590d24dfa94e8bd7a28404c2c5ce91148147147389f2106d8aa94029f6cb88c",
+        "capability": "release-train-supervision",
+        "head": "7b5b89990fc32728463cab22130caaf9f19be835",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "delivery-wiki",
+        "key": "brief-new-intake-lanes-narrower-than-spec",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The 'Create and move a brief' scenario says a brief given a slug is exclusively created under briefs/{now,next,later,parked,contributed}/. brief-new rejects now and next and only admits later, parked or contributed, and a test asserts the now rejection. The spec does not separate creation lanes from move destinations.",
+        "citations": [
+          "openspec/specs/delivery-wiki/spec.md:26",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:65",
+          "tests/delivery-operations.test.mjs:655"
+        ]
+      },
+      {
+        "capability": "delivery-wiki",
+        "key": "brief-new-contributed-intake-docs-stale",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The claim custody guide says brief-new admits only Later or Parked. The spec includes contributed as a creation lane. The runtime accepts it, including in the shared-claim intake check, and the same guide documents a Contributed next_action default for brief-new.",
+        "citations": [
+          "openspec/specs/delivery-wiki/spec.md:26",
+          "docs/delivery-operations.md:854",
+          "docs/delivery-operations.md:313",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:65",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs:583"
+        ]
+      },
+      {
+        "capability": "release-train-supervision",
+        "key": "herdr-handoff-extra-content-unspecified",
+        "type": "code-ahead",
+        "confirmed": true,
+        "summary": "The notification requirement limits the hc send to newly created relative brief paths and the wiki-check --strict result. The Herdr guide also requires an 'uncommitted, awaiting upstream custody' status and permits a non-private linked-worktree label or branch name in the handoff and the unnotified record. Tests pin both additions, but no requirement covers them.",
+        "citations": [
+          "openspec/specs/release-train-supervision/spec.md:593",
+          "skills/delivery-operations/release-train-supervisor/references/herdr.md:68",
+          "skills/delivery-operations/release-train-supervisor/references/herdr.md:76",
+          "tests/delivery-operations-supervisor.test.mjs:1188",
+          "tests/delivery-operations-supervisor.test.mjs:1190"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-22/drift-findings.json",
+      "sha256": "ae20f7acc93e89155094848074f4f59eb54e822c9ecfcd5ac83deb7df26d42f3"
+    }
+  }
+}
