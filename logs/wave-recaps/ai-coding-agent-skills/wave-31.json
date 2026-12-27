@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-31",
+  "date": "2026-12-27",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "verification.json",
+    "sha256": "2dda8903e201e92abce3136c42ee3a825de7d3aac225ce5ee6e2e70606108e32"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "friction.json",
+      "sha256": "39d67ae255b6621868d89505625c01ad8b3444659a26a2fde3cab1634919a9dc"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave-31 shipped Wave B (deterministic-wave-train-runner-and-pipeline-schema-01maw39fv09gq6szyxb4tv5mg7, #1114) across PR #1115 and archive PR #1116 (main 0a91edcc). Implementation + 6 Opus 5.6 rounds + Stage-2 Neon review took ~1h40m; hosted CI on PR #1115 d20050e8 had a severe outlier on Verify skills (blacksmith-4vcpu-windows-2025 (3/6)) at 19m52s (19m25s step test:shard) versus 2m18s-5m16s on the other 5 Windows shards and 2m17s on Ubuntu.",
+    "preventable_roundtrips": "PR #1115 run 52176270427 failed on Ubuntu because agent-adapters.mjs execute() hit child stdin EPIPE on a fast-exiting process and also used pipe stdin when input was empty; fixing !hasInput -> stdin ignore + ignoring EPIPE + Linux 1 MiB regression test in d20050e8 cleared all 11 CI checks on PR #1115 and PR #1116 (36s docs/OpenSpec CI).",
+    "token_efficiency": "Supervisor session context compacted mid-wave due to long interactive troubleshooting and user Q&A turns, triggering mandatory wave-closeout rotation to a fresh 0%-context session. Incremental $WAVE_DIR/retrospective-notes.jsonl capture + --mid-wave rotation flush is planned in ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1.",
+    "unexpected_footguns": "(1) agent-adapters execute() treated broken stdin pipe EPIPE as a process failure when a child exited cleanly before draining input. (2) Windows shard 3/6 took 19m52s on Blacksmith CI (7x slower than shard 1/6 at 2m40s). (3) Shared VAULT_STATE writes require --commit on a clean wiki worktree via native pwsh.exe.",
+    "headroom_pressure": "Existing check-candidate headroomAlerts at 86a1c02c/0a91edcc remain openspec-delivery (47/60 files), wiki-delivery-sync (50/60 files), contained-independent-review/spec.md (41851/38250 warning), and openspec-integration/spec.md (38778/38250 warning); release-train-supervisor has zero headroomAlerts (39 files). pitfalls.md stays at 7/15 active external rules.",
+    "unnecessary_interruptions": "Operator asked whether PR review comment replies/thread resolution fall under zero-touch approval and whether mid-wave rotations lose retrospective notes. Clarified explicit zero-touch PR thread resolution in runbooks/supervisor-dispatch.md and projects/ai-coding-agent-skills/PROJECT.md, added CI job/shard timing audit to §8 Q1, and captured follow-up work in ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1.",
+    "plan_overhaul_actions": "Wave B (deterministic-wave-train-runner-and-pipeline-schema-01maw39fv09gq6szyxb4tv5mg7) shipped (#1115, #1116). Minted ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1 (priority 10) for self-improvement-loop.md CI speedup check, explicit wave-train.md zero-touch PR thread resolution, Windows shard 3/6 rebalancing, and mid-wave retrospective-notes.jsonl capture; promoted alongside Wave C bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr (priority 15) into briefs/next/."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "findings.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  }
+}
