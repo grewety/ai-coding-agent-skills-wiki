@@ -4,14 +4,14 @@ type: brief
 project: ai-coding-agent-skills
 slug: shadow-store-driver-guard
 change_id: shadow-store-driver-guard-01mavtv35fvpa5aak845ak46nq
-github_issue: null
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/references/dispatch.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/scripts/wave-plan.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json
+github_issue: 1094
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/references/dispatch.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json
 scope_specs: release-train-supervision, delivery-wiki
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 prs: []
-next_action: Ready to promote to next for wave-27 planning
+next_action: "Driver proposing, freezing, implementing, and verifying issue 1094 in linked worktree"
 worktree_head: null
 updated: 2026-12-27
 track: loop-improvement
