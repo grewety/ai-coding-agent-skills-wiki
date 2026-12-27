@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: herdr-driver-space-placement
 change_id: herdr-driver-space-placement-01mavn0ec710s97s0rqhrjygp6
-github_issue: null
+github_issue: 1088
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, docs/delivery-operations.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: herdr-supervision, release-train-supervision
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: implementing
 prs: []
-next_action: Confirm planning authority
-worktree_head: null
+next_action: Driver implementing herdr-core-launch helper, docs, tests, and OpenSpec change (#1088)
+worktree_head: b8686b42
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
