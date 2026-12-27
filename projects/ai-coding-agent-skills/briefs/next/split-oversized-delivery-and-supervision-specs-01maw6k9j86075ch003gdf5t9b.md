@@ -5,13 +5,13 @@ project: ai-coding-agent-skills
 slug: split-oversized-delivery-and-supervision-specs
 change_id: split-oversized-delivery-and-supervision-specs-01maw6k9j86075ch003gdf5t9b
 github_issue: null
-scope_paths: openspec/specs/delivery-wiki/spec.md, openspec/specs/release-train-supervision/spec.md
+scope_paths: openspec/specs/
 scope_specs: delivery-wiki, release-train-supervision
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
-next_action: Confirm planning authority before Wave A/B spec additions
+next_action: Ready for wave-29 planning
 worktree_head: null
 updated: 2026-12-27
 track: loop-improvement

@@ -5,13 +5,13 @@ project: ai-coding-agent-skills
 slug: rebalance-windows-ci-shard-weights
 change_id: rebalance-windows-ci-shard-weights-01maw6kew9ekrcvdwq9dmqr87w
 github_issue: null
-scope_paths: scripts/test-shard.mjs, tests/test-shards.mjs, tests/shard-calibration.test.mjs
+scope_paths: scripts/test-shard.mjs, scripts/shard-weights.json, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/fixture-shards.json
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
-next_action: Confirm planning authority for CI speed win
+next_action: Ready for wave-29 planning
 worktree_head: null
 updated: 2026-12-27
 track: loop-improvement
