@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: wave-drift-ad8cef057eb8fed6495f
 change_id: wave-drift-ad8cef057eb8fed6495f-01matcr200gyya4jascwwf4e50
 github_issue: "1085"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: integrated
 prs: "1086, 1087"
 worktree_head: b8686b42a1ac290e0b7a378b4b3df7d04acbe289
@@ -19,6 +19,11 @@ updated: 2026-12-27
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-claims.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 drift_key: delivery-wiki/brief-new-intake-lanes-narrower-than-spec
+shipped_date: 2026-12-27
+shipped_commit: a6d3a747862eca3bc9f9e22c51a3dc25870bc3f2
+review_gates_required: none
+receipt_sha256: none
+summary: "Reconcile delivery-wiki brief-new intake lanes across spec, docs, skill, and tests (1.39.10 / 1.49.10)"
 ---
 
 # Spec drift — delivery-wiki/brief-new-intake-lanes-narrower-than-spec
