@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: wave-drift-265cb3573c9dd67cf893
 change_id: wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y
 github_issue: "1075"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 gate: full-delivery
 track: loop-improvement
@@ -18,6 +18,12 @@ updated: 2026-12-27
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 drift_key: delivery-wiki/brief-new-omits-required-frontmatter
+shipped_date: 2026-12-27
+shipped_commit: b5ad69d2d6e12756128bf5b21459da76919f62a5
+review_gates_required: none
+receipt_sha256: none
+prs: "1077, 1079"
+summary: "Emit required stage, prs, next_action, and worktree_head defaults in brief-new / briefTemplate and sync wiki-delivery-sync 1.39.8 (#1075)"
 ---
 
 # Spec drift — delivery-wiki/brief-new-omits-required-frontmatter
