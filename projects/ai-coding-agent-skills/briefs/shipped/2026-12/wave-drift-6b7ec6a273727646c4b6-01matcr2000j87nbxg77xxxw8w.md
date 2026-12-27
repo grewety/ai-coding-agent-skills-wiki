@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: wave-drift-6b7ec6a273727646c4b6
 change_id: wave-drift-6b7ec6a273727646c4b6-01matcr2000j87nbxg77xxxw8w
 github_issue: "1080"
-prs: "1082"
-lane: now
-status: active
+prs: "1082, 1084"
+lane: shipped
+status: shipped
 stage: integrated
 gate: full-delivery
 track: loop-improvement
@@ -19,6 +19,11 @@ updated: 2026-12-27
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, tests/delivery-operations-supervisor.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
 drift_key: release-train-supervision/herdr-handoff-extra-content-unspecified
+shipped_date: 2026-12-27
+shipped_commit: 009e62f07310c19b74e42710af78a9e0966906b8
+review_gates_required: none
+receipt_sha256: none
+summary: Reconciled release-train-supervision Herdr handoff spec with guide and test
 ---
 
 # Spec drift — release-train-supervision/herdr-handoff-extra-content-unspecified
