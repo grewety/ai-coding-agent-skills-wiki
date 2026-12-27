@@ -5,12 +5,15 @@ project: ai-coding-agent-skills
 slug: bounded-triage-recovery-and-between-wave-update
 change_id: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr
 github_issue: null
+scope_paths: skills/delivery-operations/release-train-supervisor/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
 lane: later
 status: brief
 stage: brief
+track: loop-improvement
+priority: 15
 depends_on: deterministic-wave-train-runner-and-pipeline-schema-01maw39fv09gq6szyxb4tv5mg7
-prs: []
+prs: ""
 next_action: Confirm planning authority
 worktree_head: null
 updated: 2026-12-27
