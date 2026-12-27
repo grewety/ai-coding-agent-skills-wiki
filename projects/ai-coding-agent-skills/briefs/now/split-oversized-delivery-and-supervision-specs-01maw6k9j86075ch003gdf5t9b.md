@@ -9,10 +9,10 @@ scope_paths: openspec/specs/
 scope_specs: delivery-wiki, release-train-supervision
 lane: now
 status: active
-stage: implementing
-prs: []
-next_action: "Phase 2 local verification & commit (#1104)"
-worktree_head: 4e1f41274fff51837c18628a7924442ae6b5eeef
+stage: pr-open
+prs: "1106"
+next_action: "Watch PR #1106 checks (#1104)"
+worktree_head: d4845b863a0ade040348695a72b047b6304a5328
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
