@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: closed-loop-feedback-intake
 change_id: closed-loop-feedback-intake-01mavqhpmvz13ytww8ftxt6vnt
-github_issue: null
+github_issue: "1091"
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/feedback-loop.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, docs/delivery-operations.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, tests/delivery-operations-supervisor.test.mjs, tests/delivery-wiki-sync.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-supervision, wiki-delivery-sync
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: brief
-prs: []
+prs: "1092, 1093"
 next_action: Ready for Wave-Train planning and dispatch
 worktree_head: null
 updated: 2026-12-27
 track: loop-improvement
 priority: 9
 depends_on: none
+shipped_date: 2026-12-27
+shipped_commit: 225920da
+review_gates_required: none
+receipt_sha256: none
+summary: "Automated closed-loop feedback intake, audited bounded Wave-Train extensions, and safe post-release propagation across delivery wikis (PR #1092, archive #1093)."
 ---
 
 # Change Brief: Automate closed-loop cross-wiki feedback intake and bounded extensions
