@@ -7,7 +7,7 @@ change_id: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
 github_issue: null
 scope_paths: skills/delivery-operations/release-train-supervisor/, skills/delivery-operations/wiki-delivery-sync/, tests/test-shards.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/wiki-wave-recap.test.mjs
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 track: loop-improvement
