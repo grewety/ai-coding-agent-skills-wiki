@@ -5,13 +5,14 @@ project: ai-coding-agent-skills
 slug: upstream-framework-recap-auto-relay
 change_id: upstream-framework-recap-auto-relay-01mas0jcf5yn5e5pgqg8q9yvst
 github_issue: null
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 10
 depends_on: none
-scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/herdr.md
-updated: 2026-12-26
+scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/documentation.test.mjs
+scope_specs: release-train-supervision
+updated: 2026-12-27
 ---
 
 # Change Brief: Add opt-in upstream framework recap auto-relay and dynamic Herdr handoff

@@ -5,11 +5,14 @@ project: ai-coding-agent-skills
 slug: wave-drift-514ccca1ad47228c4b3b
 change_id: wave-drift-514ccca1ad47228c4b3b-01maqtbb00wzsqsckqk5a17nep
 github_issue: null
-lane: later
+lane: next
 status: brief
 gate: full-delivery
 track: loop-improvement
-updated: 2026-12-26
+priority: 6
+depends_on: wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y
+updated: 2026-12-27
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
 drift_key: delivery-wiki/brief-ship-accepts-missing-receipt
 ---
