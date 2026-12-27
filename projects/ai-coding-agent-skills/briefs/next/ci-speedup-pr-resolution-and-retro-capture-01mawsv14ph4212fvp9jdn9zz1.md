@@ -12,6 +12,7 @@ status: brief
 stage: brief
 track: loop-improvement
 priority: 10
+depends_on: none
 prs: ""
 next_action: Confirm planning authority
 worktree_head: null

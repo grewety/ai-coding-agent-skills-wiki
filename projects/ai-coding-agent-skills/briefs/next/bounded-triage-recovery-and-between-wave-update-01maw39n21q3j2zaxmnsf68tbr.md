@@ -12,7 +12,7 @@ status: brief
 stage: brief
 track: loop-improvement
 priority: 15
-depends_on: deterministic-wave-train-runner-and-pipeline-schema-01maw39fv09gq6szyxb4tv5mg7
+depends_on: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
 prs: ""
 next_action: Confirm planning authority
 worktree_head: null
