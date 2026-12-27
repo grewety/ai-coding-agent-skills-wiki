@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-speedup-pr-resolution-and-retro-capture
 change_id: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
-github_issue: null
-scope_paths: skills/delivery-operations/release-train-supervisor/, tests/test-shards.mjs, tests/delivery-operations-supervisor.test.mjs
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1118
+scope_paths: skills/delivery-operations/release-train-supervisor/, tests/test-shards.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/fixture-durations.json, tests/fixture-shards.json, scripts/shard-weights.json
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: planning
+stage: planning
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: Confirm planning authority
-worktree_head: null
+next_action: Phase 1 propose & freeze
+worktree_head: 0a91edcc
 updated: 2026-12-27
 ---
 

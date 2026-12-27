@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: rescue-retrospective-across-mid-wave-rotations
 change_id: rescue-retrospective-across-mid-wave-rotations-01mawt3jh98q80vs8aexwaq9km
-github_issue: null
-scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations.test.mjs
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1117
+scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations.test.mjs
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: planning
+stage: planning
 track: loop-improvement
 priority: 12
 depends_on: none
 prs: ""
-next_action: Confirm planning authority
-worktree_head: null
+next_action: Phase 1 propose & freeze
+worktree_head: 0a91edcc
 updated: 2026-12-27
 ---
 
