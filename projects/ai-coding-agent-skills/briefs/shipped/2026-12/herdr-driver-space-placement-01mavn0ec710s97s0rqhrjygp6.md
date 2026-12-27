@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: herdr-driver-space-placement
 change_id: herdr-driver-space-placement-01mavn0ec710s97s0rqhrjygp6
-github_issue: 1088
+github_issue: "1088"
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, docs/delivery-operations.md, README.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: herdr-supervision, release-train-supervision
-lane: now
-status: active
-stage: implementing
-prs: []
-next_action: Driver implementing herdr-core-launch helper, docs, tests, and OpenSpec change (#1088)
-worktree_head: b8686b42
+lane: shipped
+status: shipped
+stage: shipped
+prs: "1089, 1090"
+next_action: Shipped in PR 1089 and archived in PR 1090
+worktree_head: 0199d1d09499d02b97d02b0b9766dda7934070a2
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
 depends_on: none
+shipped_date: 2026-12-27
+shipped_commit: 0199d1d09499d02b97d02b0b9766dda7934070a2
+review_gates_required: none
+receipt_sha256: none
+summary: "Added herdr-core-launch.mjs with verified caller herdr.space placement, optional matching ovis.workspace carry-through, Core attachment checks, safe Windows hc.exe lookup, uncertain-launch handling, and readback verification"
 ---
 
 # Change Brief: Preserve caller herdr.space label on Herdr Core Driver launches
