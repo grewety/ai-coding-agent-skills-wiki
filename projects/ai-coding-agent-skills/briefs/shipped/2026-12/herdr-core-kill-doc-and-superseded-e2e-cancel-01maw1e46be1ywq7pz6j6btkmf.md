@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: herdr-core-kill-doc-and-superseded-e2e-cancel
 change_id: herdr-core-kill-doc-and-superseded-e2e-cancel-01maw1e46be1ywq7pz6j6btkmf
-github_issue: 1098
+github_issue: "1098"
 scope_paths: skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/dispatch.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/SKILL.md, CHANGELOG.md, .claude-plugin/marketplace.json
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: planning
-prs: []
+prs: "1099, 1100"
 next_action: "Phase 1 planning & charter-v1 (#1098)"
 worktree_head: 7a245a39312325dec00fa1e3135953d9e115bf9a
 updated: 2026-12-27
 track: loop-improvement
 priority: 8
 depends_on: none
+shipped_date: 2026-12-27
+shipped_commit: 3c7d07b885a86d4ebadf66c67def89c331c7c1a9
+review_gates_required: none
+receipt_sha256: none
+summary: "Documented hc kill/rm Core retirement and superseded host E2E cancellation on REQUEST_CHANGES (release-train-supervisor 1.31.9, bundle 1.49.14)"
 ---
 
 # Change Brief: Document hc kill and cancelling superseded E2E during fix turns
