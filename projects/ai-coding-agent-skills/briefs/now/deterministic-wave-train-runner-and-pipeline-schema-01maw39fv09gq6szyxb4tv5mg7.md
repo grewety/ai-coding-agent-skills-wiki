@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: deterministic-wave-train-runner-and-pipeline-schema
 change_id: deterministic-wave-train-runner-and-pipeline-schema-01maw39fv09gq6szyxb4tv5mg7
-github_issue: null
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
+github_issue: 1114
+scope_paths: skills/delivery-operations/release-train-supervisor/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 track: loop-improvement
 priority: 10
 depends_on: vault-git-lock-and-target-hosted-bus-01maw39axn5ky5dvnqe7g5ce89
-prs: []
-next_action: Confirm planning authority
-worktree_head: null
+prs: ""
+next_action: "Phase 1 proposal and charter-v1 review (#1114)"
+worktree_head: f673da4cd118fd0740dd109d7733b094c295ba57
 updated: 2026-12-27
 ---
 
