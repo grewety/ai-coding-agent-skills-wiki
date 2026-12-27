@@ -4,13 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-265cb3573c9dd67cf893
 change_id: wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y
-github_issue: null
-lane: next
-status: brief
+github_issue: "1075"
+lane: now
+status: active
+stage: proposing
 gate: full-delivery
 track: loop-improvement
 priority: 5
 depends_on: none
+worktree_head: 699ad864192d3a23c192af96373d9d9d74634003
+next_action: "Codex Driver running Phase 1 proposal (#1075)"
 updated: 2026-12-27
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-transition.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki
