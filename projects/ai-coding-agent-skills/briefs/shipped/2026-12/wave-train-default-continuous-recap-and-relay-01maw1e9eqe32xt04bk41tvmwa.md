@@ -7,16 +7,21 @@ change_id: wave-train-default-continuous-recap-and-relay-01maw1e9eqe32xt04bk41tv
 github_issue: "1103"
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "1109"
+prs: "1109, 1110"
 next_action: "Watch PR #1109 checks (#1103)"
 worktree_head: 4e1f41274fff51837c18628a7924442ae6b5eeef
 updated: 2026-12-27
 track: loop-improvement
 priority: 7
 depends_on: herdr-core-kill-doc-and-superseded-e2e-cancel-01maw1e46be1ywq7pz6j6btkmf
+shipped_date: 2026-12-27
+shipped_commit: 104feea2e0891a3fc19a99c1a3a8f7c0da4c40ca
+review_gates_required: none
+receipt_sha256: none
+summary: "Enabled default continuous Wave-Train recap, prioritized Friction Miner briefs, and relay-once delivery safeguards via PR #1109 and archive PR #1110"
 ---
 
 # Change Brief: Make continuous waves, recap, and feedback relay default in wave-train
