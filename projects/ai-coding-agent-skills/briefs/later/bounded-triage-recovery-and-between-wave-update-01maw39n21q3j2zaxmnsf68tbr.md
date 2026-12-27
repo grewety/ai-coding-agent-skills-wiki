@@ -52,12 +52,18 @@ Add autonomous fault recovery and non-disruptive framework self-updating to the 
      - Snapshots current baseline/state, runs skill/runtime update, and verifies with `wiki.mjs doctor` + `wiki-check.mjs --strict`.
      - On **success**: logs an ack receipt to `$HUB_BUS/inbox/acks/` and starts the planned wave on the updated framework.
      - On **failure**: **rolls back / holds the update**, logs a sanitized `framework` quirk envelope to the hub inbox, and **proceeds with the planned wave uninterrupted** on the known-good prior baseline (never letting a bad upstream update derail planned product delivery).
-3. **Tests:**
-   - Fixture tests covering: recovery on attempt 2 with recovered `framework` quirk still relayed to hub inbox; exhaustion after 5 attempts producing a Decision Card + full `friction-log.json`; guardrail rejection if triage attempts a forbidden action; between-wave update applied cleanly; failed between-wave update rolled back while the planned wave still executes cleanly; unreachable hub bus failing open.
+3. **Per-`(client, model)` Effort Capability Table & Bounded Retry Escalation (`capable-model-first`, cap `high`):**
+   - Extend `agent-role-adapters.mjs` / Wave-Train configuration with a deterministic per-`(client, model)` profile table (`supportedEfforts`, `defaultEffort`, `maxAutoEffort`, `timeoutMsByEffort`) across `codex`, `claude`, `agy`, `grok`, and `mcode` (respecting model-specific effort lattices, `grok` packet timeout cliffs, and `mcode` `<think>` token headroom).
+   - **Capable model first:** start Phase 1/2/Triage on the capable default model (`gpt-6.3-astra`, `claude-opus-5-6`, `gemini-4-neon`, etc.) at `medium` (reserving `low` for pure mechanical/docs/closure turns), rather than starting on a weaker model.
+   - **Bounded effort escalation on retry:** when a stage or `TRIAGE_RECOVER` retry re-runs after failure (`REQUEST_CHANGES`, failed gate, or missed check), automatically step up effort +1 rung (`low -> medium -> high`) while scaling `timeoutMs` via `timeoutMsByEffort`. **Stop automatic escalation at `high`** (`xhigh`/`max` remain human-only to protect rolling quotas and latency). If `high` still fails, switch model family / second opinion or escalate via Decision Card upon budget exhaustion.
+   - Record `{ client, model, effort, escalated_from, reason }` in wave/friction records so `wave-recap` measures rework ROI across effort tiers.
+4. **Tests:**
+   - Fixture tests covering: recovery on attempt 2 with recovered `framework` quirk still relayed to hub inbox; exhaustion after 5 attempts producing a Decision Card + full `friction-log.json`; guardrail rejection if triage attempts a forbidden action; per-`(client, model)` effort validation, `capable-model-first` retry escalation `medium -> high` clamping strictly at `high` (never auto-selecting `xhigh`/`max`), and `timeoutMsByEffort` scaling; between-wave update applied cleanly; failed between-wave update rolled back while the planned wave still executes cleanly; unreachable hub bus failing open.
 
 ## Hard Invariants
 
 - Triage recovery must **never** weaken tests, bypass review/CI/security gates, widen `scope_paths`, force-push, delete user work, or touch sibling projects' files.
+- Automatic effort escalation must **never** exceed `high` (`xhigh`/`max` require explicit operator grant) or downgrade away from the capable model on first attempt.
 - Between-wave updates must **never** run mid-wave or abort/disturb planned product waves on failure.
 - Strip all machine-local paths, usernames, and secrets before writing any hub inbox envelope.
 
@@ -69,5 +75,6 @@ Add autonomous fault recovery and non-disruptive framework self-updating to the 
 ## Done Looks Like
 
 - Unexpected failures trigger up to `max_triage_attempts` (default 5) scoped triage recoveries, retaining and automatically relaying `framework` quirks to the hub inbox even after successful self-healing.
+- Retry/triage escalation uses the capable model first, steps effort `medium -> high` on failure while scaling `timeoutMs`, and clamps strictly at `high`.
 - Downstream runners safely check `broadcast/release.json` between waves, update when useful/safe, and roll back cleanly without disturbing planned waves on any verification failure.
-- All recovery, guardrail, friction-capture, and non-disruptive update tests pass.
+- All recovery, guardrail, effort-escalation, friction-capture, and non-disruptive update tests pass.
