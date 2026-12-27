@@ -38,7 +38,8 @@ Complete the zero-babysitting Wave-Train experience (Wave D of the 4-wave roadma
      - Detects crashed/exited runners with active checkpoints (`$WAVE_DIR/state.json`) and restarts `wave-train-runner.mjs` cleanly (with bounded crash-loop backoff, e.g., max 3 restarts in 15 min before escalating to a Decision Card).
      - Detects newly eligible work (`briefs/next/` non-empty, OR Target-Hosted Bus `inbox/incoming/*.json` non-empty for a hub project) while a valid grant is active and no runner is running, and spawns the runner automatically.
      - Runs a read-only GitHub issue + `/wave-admit` | `/hold` poller and a read-only open/contributed PR poller (using `pr-watch-snapshot.mjs`: changes requested / `BEHIND` / failed checks -> resume; merged -> ship; closed -> park), keeping all external PR comments strictly behind the untrusted-data / trusted-approver admission boundary.
-     - Detects stalled runners past their stage heartbeat timeout and logs a diagnostic + bounded recovery or single operator alert.
+     - Detects stalled runners past their stage heartbeat timeout (`heartbeat_at` + runner PID/process-start identity + stage `stall_timeout_ms` persisted by `wave-train-runner.mjs` in `$WAVE_DIR/state.json` / runner heartbeat file, distinguishing live slow Driver/CI waits with advancing/active child custody from a hung or dead runner) and logs a diagnostic + bounded recovery (terminating any confirmed wedged runner PID and reconciling or cleanly terminating orphaned `hc` Driver terminals via persisted `attempt=<uuid>` / `terminal` handle before respawn so two Drivers never mutate the same worktree) or single operator alert.
+     - Automatically enrolls (or updates) active Wave-Train projects in `$STATE_ROOT/registry.json` when the Wave-Train entrypoint launches `wave-train-runner.mjs`, so zero-touch runs are always monitored by Watchdog without manual registry hand-editing.
      - Optional loopback-only (`localhost`) read-only `/api/v1/state` endpoint exposing sanitized runner/watchdog status without secrets or write authority.
 2. **Prompt-Driven Per-Project Pipeline Configurator (`wave-train-pipeline` skill / CLI):**
    - Accepts an operator's natural-language request scoped to one project (Step 1 = per-project `$RECORDS_ROOT/pipeline.json`, e.g., *"Add a 3rd independent reviewer using Codex focused on security after Opus"* or *"Add a post-ship deploy + live smoke check"*).
@@ -47,11 +48,12 @@ Complete the zero-babysitting Wave-Train experience (Wave D of the 4-wave roadma
    - Supports rollback to the previous `pipeline.json` snapshot if a newly added step misbehaves.
 3. **Documentation & Tests:**
    - Cross-platform setup templates for `systemd --user` (WSL2/Linux), cron, and Windows Task Scheduler (supporting mixed Windows+WSL2 deployments).
-   - Unit and integration tests covering Watchdog crash recovery, crash-loop backoff, inbox-triggered hub wakeup, pause/Decision-Card respect, and Pipeline Configurator schema validation, cycle rejection, and dry-run/apply/rollback.
+   - Unit and integration tests covering Watchdog crash recovery, runner heartbeat/stall detection vs active Driver/CI waits, orphaned `hc` terminal & wedged-PID reconciliation before respawn, auto-enrollment into `registry.json`, crash-loop backoff, inbox-triggered hub wakeup, pause/Decision-Card respect, and Pipeline Configurator schema validation, cycle rejection, and dry-run/apply/rollback.
 
 ## Hard Invariants
 
 - Watchdog must **never** override `wave-train.pause`, expired grants, or pending Decision Cards, and must enforce crash-loop backoff to prevent infinite respawn loops.
+- Watchdog must **never** respawn a replacement runner/Driver while an orphaned Driver terminal (`attempt=<uuid>`) or wedged runner PID from the prior attempt remains unverified/live.
 - Prompt-driven pipeline edits must **never** weaken hard invariants, drop required review/CI gates silently, or widen remote write/deploy/spend grants without explicit operator approval.
 - Keep all registry paths, tokens, and `pipeline.json` host bindings private outside Git.
 
