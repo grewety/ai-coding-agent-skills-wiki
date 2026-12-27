@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: upstream-framework-recap-auto-relay
 change_id: upstream-framework-recap-auto-relay-01mas0jcf5yn5e5pgqg8q9yvst
 github_issue: "1076"
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: implementing
 priority: 10
 depends_on: none
@@ -15,6 +15,12 @@ scope_specs: release-train-supervision
 worktree_head: eb9045905d2a7e5b9676e667dfd6f44b779e8fd2
 next_action: "Codex Driver executing Phase 2 (#1076)"
 updated: 2026-12-27
+shipped_date: 2026-12-27
+shipped_commit: f9bb2a042a88d6bc347bf67b7c7aaac417568f80
+review_gates_required: none
+receipt_sha256: none
+prs: "1078, 1079"
+summary: "Add opt-in upstream framework recap auto-relay and dynamic Herdr handoff in release-train-supervisor 1.31.5 (#1076)"
 ---
 
 # Change Brief: Add opt-in upstream framework recap auto-relay and dynamic Herdr handoff
