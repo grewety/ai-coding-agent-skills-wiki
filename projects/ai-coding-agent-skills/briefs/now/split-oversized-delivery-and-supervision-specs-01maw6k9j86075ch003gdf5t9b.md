@@ -9,9 +9,9 @@ scope_paths: openspec/specs/
 scope_specs: delivery-wiki, release-train-supervision
 lane: now
 status: active
-stage: planning
+stage: implementing
 prs: []
-next_action: "Phase 1 planning & charter-v1 (#1104)"
+next_action: "Phase 2 local verification & commit (#1104)"
 worktree_head: 4e1f41274fff51837c18628a7924442ae6b5eeef
 updated: 2026-12-27
 track: loop-improvement
