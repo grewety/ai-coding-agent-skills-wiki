@@ -5,15 +5,16 @@ project: ai-coding-agent-skills
 slug: wave-drift-514ccca1ad47228c4b3b
 change_id: wave-drift-514ccca1ad47228c4b3b-01maqtbb00wzsqsckqk5a17nep
 github_issue: "1081"
+prs: "1083"
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 gate: full-delivery
 track: loop-improvement
 priority: 6
 depends_on: wave-drift-265cb3573c9dd67cf893-01maqtbb000jn6qb608dq4m18y
-worktree_head: eef4fab0b665567c40506368de919c67be7af5d9
-next_action: "Codex Driver implementing Phase 2 (#1081)"
+worktree_head: 8b929d3ee5833e52e0003f6553c57a4cedb59538
+next_action: "PR #1083 open; waiting for verify + Aikido checks (#1081)"
 updated: 2026-12-27
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs, skills/delivery-operations/wiki-delivery-sync/references/closeout.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki

@@ -8,13 +8,13 @@ github_issue: "1080"
 prs: "1082"
 lane: now
 status: active
-stage: pr-open
+stage: integrated
 gate: full-delivery
 track: loop-improvement
 priority: 7
 depends_on: none
-worktree_head: eee5db6bc3066b699ac007af6ce7c0dcdf0a1ffe
-next_action: "PR #1082 open; waiting for verify + Aikido checks (#1080)"
+worktree_head: 009e62f07310c19b74e42710af78a9e0966906b8
+next_action: "Merged PR #1082; awaiting Wave 23 batched archive after #1081"
 updated: 2026-12-27
 scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, tests/delivery-operations-supervisor.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/documentation.test.mjs, tests/release-notes.test.mjs, tests/well-known-skills.test.mjs
 scope_specs: release-train-supervision
