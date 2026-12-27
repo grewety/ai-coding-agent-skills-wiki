@@ -7,10 +7,10 @@ change_id: wave-drift-ad8cef057eb8fed6495f-01matcr200gyya4jascwwf4e50
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1085
 lane: now
 status: active
-stage: implementing
-prs: []
-worktree_head: 8ac1b7600b40059f1d03d22693cc2baadad571c9
-next_action: Phase 2 implementation and local verification gates
+stage: finishing
+prs: "1086"
+worktree_head: ffb93fbd3e5542084b09eea5c22b2d3190b7cf9a
+next_action: "Monitoring PR #1086 CI checks and review threads"
 gate: full-delivery
 track: loop-improvement
 priority: 7
