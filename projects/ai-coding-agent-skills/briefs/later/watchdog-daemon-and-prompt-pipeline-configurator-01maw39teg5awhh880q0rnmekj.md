@@ -37,6 +37,7 @@ Complete the zero-babysitting Wave-Train experience (Wave D of the 4-wave roadma
      - Skips projects with `wave-train.pause`, expired/exhausted grants, or an open pending Decision Card.
      - Detects crashed/exited runners with active checkpoints (`$WAVE_DIR/state.json`) and restarts `wave-train-runner.mjs` cleanly (with bounded crash-loop backoff, e.g., max 3 restarts in 15 min before escalating to a Decision Card).
      - Detects newly eligible work (`briefs/next/` non-empty, OR Target-Hosted Bus `inbox/incoming/*.json` non-empty for a hub project) while a valid grant is active and no runner is running, and spawns the runner automatically.
+     - Runs a read-only GitHub issue + `/wave-admit` | `/hold` poller and a read-only open/contributed PR poller (using `pr-watch-snapshot.mjs`: changes requested / `BEHIND` / failed checks -> resume; merged -> ship; closed -> park), keeping all external PR comments strictly behind the untrusted-data / trusted-approver admission boundary.
      - Detects stalled runners past their stage heartbeat timeout and logs a diagnostic + bounded recovery or single operator alert.
 2. **Prompt-Driven Per-Project Pipeline Configurator (`wave-train-pipeline` skill / CLI):**
    - Accepts an operator's natural-language request scoped to one project (Step 1 = per-project `$RECORDS_ROOT/pipeline.json`, e.g., *"Add a 3rd independent reviewer using Codex focused on security after Opus"* or *"Add a post-ship deploy + live smoke check"*).

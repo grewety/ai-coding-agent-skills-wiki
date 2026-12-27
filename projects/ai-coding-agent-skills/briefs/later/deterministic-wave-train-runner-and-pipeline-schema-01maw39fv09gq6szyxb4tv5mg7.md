@@ -45,12 +45,12 @@ Invert control of bounded Wave-Trains (Wave B of the 4-wave roadmap): move the o
 3. **Deterministic Wave-Train Runner CLI (`node scripts/wave-train-runner.mjs --project <p> --records-root <dir>`):**
    - Persists durable per-wave checkpoints in `$WAVE_DIR/state.json` so every wave runs at **0% carried Supervisor context** and restarts resume from the last committed checkpoint without duplicating side effects.
    - Executes the complete wave lifecycle:
-     - `PREFLIGHT` (grant, expiry, pause file, `wiki.mjs doctor`, `wave-plan`)
+     - `PREFLIGHT` (grant, expiry, pause file, `wiki.mjs doctor`, `wave-plan`, plus `contribution-admission --preflight` gate for GitHub issue/PR intake before `CLAIM`)
      - `CLAIM` (`wave-train.mjs claim-wave` + atomic `brief-move` to `now` + linked worktree creation)
      - `IMPLEMENT` (dispatch configured Driver adapter + monitor)
      - `VERIFY_AND_REVIEW` (parallel gates + reviewers; on `REQUEST_CHANGES`, abort superseded gates and run bounded fix rounds)
-     - `INTEGRATE` (commit, ff-merge/Refinery/fork-handoff per `merge_authority`, `brief-ship`, worktree removal & `hc kill`)
-     - `RECAP` (fresh stateless LLM turn generating `recap.json` with 7 questions + spec drift + classified quirks)
+     - `INTEGRATE` (commit, operator PR review/CI/Aikido fix loop using `pr-watch-snapshot.mjs` + Refinery, or external fork handoff `Now -> Contributed` + fix/rebase resume `Contributed -> Now` per `merge_authority`, `brief-ship`, worktree removal & `hc kill`)
+     - `RECAP` (fresh stateless LLM turn generating `recap.json` preserving all existing `wiki.mjs wave-recap` goals: 7 questions, full Spec Drift Audit with `--findings`, max-15 pitfalls pruning, Measured ROI keep-or-revert, hard-gov vs `auto_promote` + `next/` overhaul, and classified quirks)
      - `RELAY` (if `framework` quirks exist and Target-Hosted Bus binding + grant allow, drop sanitized envelopes into hub `inbox/incoming/` via Wave A's `inbox-submit`)
      - `SETTLE` (`wave-train.mjs close-wave`)
      - `LOOP` (recheck grant, pause file, budget, and `briefs/next/`; continue automatically until empty or halted).
