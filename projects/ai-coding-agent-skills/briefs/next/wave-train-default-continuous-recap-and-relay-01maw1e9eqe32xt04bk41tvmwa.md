@@ -5,14 +5,18 @@ project: ai-coding-agent-skills
 slug: wave-train-default-continuous-recap-and-relay
 change_id: wave-train-default-continuous-recap-and-relay-01maw1e9eqe32xt04bk41tvmwa
 github_issue: null
+scope_paths: skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json
 scope_specs: none
 lane: next
 status: brief
 stage: brief
 prs: []
-next_action: Confirm planning authority
+next_action: Ready for wave-29 planning after herdr-core-kill-doc
 worktree_head: null
 updated: 2026-12-27
+track: loop-improvement
+priority: 7
+depends_on: herdr-core-kill-doc-and-superseded-e2e-cancel-01maw1e46be1ywq7pz6j6btkmf
 ---
 
 # Change Brief: Make continuous waves, recap, and feedback relay default in wave-train

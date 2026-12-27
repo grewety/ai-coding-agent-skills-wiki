@@ -5,14 +5,18 @@ project: ai-coding-agent-skills
 slug: shadow-store-readiness-lint-and-dirty-isolation
 change_id: shadow-store-readiness-lint-and-dirty-isolation-01maw1dyz4803h7hy5pbq9bj06
 github_issue: null
-scope_specs: none
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, tests/delivery-operations-wave-train.mjs, docs/delivery-operations.md, CHANGELOG.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json
+scope_specs: delivery-wiki
 lane: next
 status: brief
 stage: brief
 prs: []
-next_action: Confirm planning authority
+next_action: Ready for wave-28 planning
 worktree_head: null
 updated: 2026-12-27
+track: loop-improvement
+priority: 9
+depends_on: none
 ---
 
 # Change Brief: Shadow-store readiness-lint and multi-project dirty isolation
