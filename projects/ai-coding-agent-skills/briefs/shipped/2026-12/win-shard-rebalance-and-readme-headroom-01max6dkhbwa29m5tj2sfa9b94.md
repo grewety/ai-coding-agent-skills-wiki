@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: win-shard-rebalance-and-readme-headroom
 change_id: win-shard-rebalance-and-readme-headroom-01max6dkhbwa29m5tj2sfa9b94
-github_issue: 1125
+github_issue: "1125"
 scope_paths: README.md, scripts/limits.json, scripts/check-candidate.mjs, scripts/shard-weights.json, tests/check-candidate.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: "1126"
+prs: "1126, 1127"
 next_action: "Watch PR 1126 CI checks and merge"
 worktree_head: abb68270
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: f61649181ad4935206662a5d3de722cab6be6197
+review_gates_required: none
+receipt_sha256: none
+summary: Rebalanced Windows CI shard 3/6 Wave-C Supervisor runners (-4m55s to 16m55s) and added readmeWarnBytes (15200) guard with README trimmed to 14926 B
 ---
 
 # Change Brief: Rebalance Windows CI shard 3/6 for Wave-C fixtures and add README headroom guard
