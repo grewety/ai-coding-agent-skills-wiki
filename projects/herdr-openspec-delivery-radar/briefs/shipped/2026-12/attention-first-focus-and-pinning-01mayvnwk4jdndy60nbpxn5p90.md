@@ -7,14 +7,19 @@ change_id: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 github_issue: null
 scope_paths: mods/delivery-radar/
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
 priority: 2
 depends_on: none
-prs: []
-next_action: Running Phase 1 planning in linked worktree (external store herdr-openspec-delivery-radar-openspec)
-worktree_head: 43ff114288879e1abc7f01928f6aa2bb16777472
+prs: "2"
+shipped_commit: e1556cce
+review_gates_required: none
+receipt_sha256: none
+summary: Implemented attention-first sections (Needs You > Pinned > Done > collapsed Working/Idle/Snoozed/Settled), synced t3.pins + hc label herdr.pinned, drag matrix, returned persistence, and resolveAgentContext hook in PR 2
+next_action: none
+worktree_head: e1556cce1dea2cabca00a901dd68b52d87a5d375
 updated: 2026-12-28
 ---
 
