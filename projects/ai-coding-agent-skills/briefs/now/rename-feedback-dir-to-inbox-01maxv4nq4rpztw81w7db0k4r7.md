@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/feedbac
 scope_specs: delivery-wiki
 lane: now
 status: active
-stage: planning
+stage: implementing
 track: loop-improvement
 priority: 8
 depends_on: none
 prs: ""
-next_action: Run Phase 1 proposal and charter-v1 review
+next_action: Phase 2 implementation and local gates after charter-v1 R2 APPROVE
 worktree_head: f1e85cb885083078fa12ac378ae4cad8423e9082
 updated: 2026-12-28
 ---
