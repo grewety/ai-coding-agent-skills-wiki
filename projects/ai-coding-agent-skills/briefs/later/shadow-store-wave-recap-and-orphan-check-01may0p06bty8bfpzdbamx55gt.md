@@ -1,0 +1,46 @@
+---
+title: "Change Brief — Support shadow-store OpenSpec paths in wiki-wave-recap drift audit and wiki-check orphan detection"
+type: brief
+project: ai-coding-agent-skills
+slug: shadow-store-wave-recap-and-orphan-check
+change_id: shadow-store-wave-recap-and-orphan-check-01may0p06bty8bfpzdbamx55gt
+github_issue: null
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/wiki-bootstrap-installers.test.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
+scope_specs: delivery-wiki
+lane: later
+status: brief
+stage: brief
+track: loop-improvement
+priority: 6
+depends_on: none
+prs: ""
+next_action: Review and promote when ready
+worktree_head: null
+updated: 2026-12-28
+---
+
+# Change Brief: Support shadow-store OpenSpec paths in `wiki-wave-recap` drift audit and `wiki-check` orphan detection
+
+## Goal
+
+Close two verified `wiki-delivery-sync` `1.39.14` gaps affecting vault-hosted `shadow-store` OpenSpec projects (consolidated from deduplicated downstream delivery-wiki feedback `wave-recap-shadow-store-drift-audit` and `wiki-check-shadow-openspec-orphan-page`):
+
+1. **`wiki-wave-recap.mjs` shadow-store drift audit:** Detect `shadow-store` projects (matching `wiki-overlap.mjs`) so `productSnapshot()`, `driftRequest()`, and `retired()` read canonical specs and archived deltas from the clean vault Git tree under `projects/<project>/openspec/...` instead of failing with `Missing canonical spec openspec/specs/<cap>/spec.md` in zero-footprint product checkouts.
+2. **`wiki-runtime.mjs` `isEntrypoint()` orphan-page exemption:** Exempt `projects/<project>/openspec/` Markdown artifacts (`specs/**` and `changes/**`, including archived `proposal.md`, `tasks.md`, `design.md`, and delta specs) from `[orphan-page]` warnings in `wiki-check.mjs --strict` while preserving Markdown hygiene and broken-link checks.
+
+## Scope
+
+1. Update `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs` (and share shadow-store resolution helper with `wiki-overlap.mjs` if clean) to resolve shadow-store canonical specs, archived deltas, and vault `store_head` cleanly.
+2. Update `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs` (`isEntrypoint()`) to exempt `projects/<project>/openspec/` files from orphan-page failures.
+3. Add regression tests for shadow-store `wave-recap` drift-request generation / `--findings` / capability retirement and `wiki-check --strict` archived shadow OpenSpec artifacts.
+4. Bump `wiki-delivery-sync` skill version, `@grewety/delivery-wiki` CLI package version, marketplace plugin version, and all affected mechanical companions.
+
+## Hard Invariants
+
+- Preserve fail-closed cleanliness checks on the shadow-store vault Git tree and existing `in-repo` and `external-store` behavior.
+- Keep broken-link and Markdown hygiene enforcement active on `projects/<project>/openspec/` files.
+- Zero new `headroomAlerts` in `node scripts/check-candidate.mjs --base origin/main --json`.
+
+## Done Looks Like
+
+- Shadow-store projects pass both `wave-recap` drift audit (with non-`none` `scope_specs`) and `wiki-check.mjs --strict` after archiving OpenSpec changes, backed by unit/integration regression tests.

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-36",
+  "date": "2026-12-28",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "verification.json",
+    "sha256": "1ed9bb662e26f344bcf5326f230042f38658833492b35b4f53b6eea81cb901c4"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "friction.json",
+      "sha256": "345ac0bff23d41cd77d2da6d53920536198601d861959a07f00ae35db3b8f0a9"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-drift-4c2904cdb35563f55ec2-01mawz4s00frdsfdxs7jccky60",
+      "slug": "wave-drift-4c2904cdb35563f55ec2",
+      "drift_key": "native-test-scheduling/delivery-operations-suite-count",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "findings.json",
+        "sha256": "535899c925c86a50965c244ed2953b3365b705d6f4a3225117c684d03aa35da9"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (delivery-operations-suite-count). Evidence: openspec/specs/native-test-scheduling/spec.md:101, openspec/specs/native-test-scheduling/spec.md:106, tests/test-shards.mjs:31, tests/workflow-hardening.test.mjs:266\n\n> Spec still states three independently scheduled delivery-operations files while tests/test-shards.mjs and tests/workflow-hardening.test.mjs schedule twelve."
+    },
+    {
+      "change_id": "wave-drift-38bfc5634ab689ea2e33-01mawz4s00gfm5qcfxa3n7em0y",
+      "slug": "wave-drift-38bfc5634ab689ea2e33",
+      "drift_key": "native-test-scheduling/blacksmith-six-shard-inventory-count",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "findings.json",
+        "sha256": "535899c925c86a50965c244ed2953b3365b705d6f4a3225117c684d03aa35da9"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (blacksmith-six-shard-inventory-count). Evidence: openspec/specs/native-test-scheduling/spec.md:214, tests/test-shard.test.mjs:107, tests/test-shard.test.mjs:877\n\n> Six-shard Blacksmith Windows scenario specifies 75 files while tests/test-shard.test.mjs enforces 78 files for the layout and reserves 75 for Wave 71."
+    },
+    {
+      "change_id": "wave-drift-8bf7c724a66c9b0c7224-01mawz4s00c4w8tv9cjhkyk5ec",
+      "slug": "wave-drift-8bf7c724a66c9b0c7224",
+      "drift_key": "native-test-scheduling/win32-12-calibration-weight-source",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "findings.json",
+        "sha256": "535899c925c86a50965c244ed2953b3365b705d6f4a3225117c684d03aa35da9"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (win32-12-calibration-weight-source). Evidence: openspec/specs/native-test-scheduling/spec.md:521, openspec/specs/native-test-scheduling/spec.md:522, scripts/test-shard.mjs:161, scripts/test-shard.mjs:536, tests/test-shard.test.mjs:370\n\n> Spec says twelve-way Blacksmith Windows uses rounded median file spans while scripts/test-shard.mjs uses run 52264121143 overrides and max-envelope weights."
+    },
+    {
+      "change_id": "wave-drift-294b82fd9173cecead20-01mawz4s00j6rpmrda0g09bw1q",
+      "slug": "wave-drift-294b82fd9173cecead20",
+      "drift_key": "native-test-scheduling/win32-12-placement-contract-undocumented",
+      "kind": "code-ahead",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "findings.json",
+        "sha256": "535899c925c86a50965c244ed2953b3365b705d6f4a3225117c684d03aa35da9"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify code-ahead in native-test-scheduling (win32-12-placement-contract-undocumented). Evidence: openspec/specs/native-test-scheduling/spec.md:498, scripts/test-shard.mjs:181, scripts/test-shard.mjs:617, tests/test-shard.test.mjs:350, tests/test-shard.test.mjs:396\n\n> Spec runs shards 1/12-12/12 without documenting win32/12 anchor order, reserved Runner/Evaluation shards, 180-240s loads, or 1.05 max/min ratio."
+    },
+    {
+      "change_id": "wave-drift-c71747135eadd6919200-01mawz4s00dz706qh3g10qsasd",
+      "slug": "wave-drift-c71747135eadd6919200",
+      "drift_key": "native-test-scheduling/macos-concurrency-cap-agents-doc",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "findings.json",
+        "sha256": "535899c925c86a50965c244ed2953b3365b705d6f4a3225117c684d03aa35da9"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (macos-concurrency-cap-agents-doc). Evidence: openspec/specs/native-test-scheduling/spec.md:18, openspec/specs/native-test-scheduling/spec.md:29, tests/test-shards.mjs:23, .github/AGENTS.md:22\n\n> Spec and tests/test-shards.mjs cap default sharded macOS fixture concurrency at six processes while .github/AGENTS.md still documents four."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave-36 shipped three-minute-ci-matrix-and-heavy-suite-split-01maxk8nw6fswp53aw6egbdzxa (#1131) via PR #1132 (9907957e) plus archive closure PR #1133 (f1e85cb8). Live GitHub Actions telemetry on PR #1132 (run 52266799586, 15/15 green) measured Ubuntu 162s (2m42s, <= 198s), macOS 197s/203s (median 200s, spread cut from 42s to 6s), and 12 Blacksmith Windows shards at 170s-369s (median 234.5s / 3m55s on run 52266799586 vs 199s / 3m19s on run 52264121143; peak 369s / 6m09s, cutting Windows critical path by -4m54s / -44.3% from 663s on PR #1129). Rebalancing Briefs (25/24 tests) cut win12 from 373s to 215s (-2m38s). Remaining critical-path outlier is win8 (delivery-operations-supervisor-evaluation.test.mjs, 369s) plus provisional win32/12 calibration estimates — captured in a dedicated follow-up brief in briefs/later/.",
+    "preventable_roundtrips": "One live PR CI rebalance roundtrip (run 52264121143 -> 52266799586): (1) Splitting delivery-operations-briefs.test.mjs purely by legacy fixture-durations.json placed 41 Git-spawning fixtures into briefs-intake (272.8s on Windows, win12 373s) vs only 8 fixtures in briefs (28.9s on win11); rebalancing to 25/24 cut win12 to 215s. (2) win6 hit a pre-existing Windows taskkill race in agent-adapters.mjs:125 (Unconfirmed process tree cancellation masking expected mismatched live reply). On planning, charter-v1 R1 (Opus 5.6) caught two real governance/math blockers before implementation started (canonical native-test-scheduling + ci-supply-chain spec contradiction and 1.05 worker-balance impossibility on the 219.7s runner monolith), resolved cleanly via operator Decision Card A2.",
+    "token_efficiency": "Fresh 0%-context Wave-36 Supervisor (t5c), immediate cleanup of predecessor t53, sequential Herdr Core Drivers (Phase 1 gpt-6.1-terra 2m18s + R2 1m39s, Phase 2 gpt-6.3-astra 15m45s, bounded R1 fix 2m47s, live-timing rebalance 5m31s), and concise core snapshot diffs for Stage-1 Opus 5.6 + Stage-2 Gemini Neon kept spend controlled. Stage-2 Neon caught a genuine win32/6 double-counting bug and a missing 7-way supervisorFiles SHA-256 test before PR push.",
+    "unexpected_footguns": "(1) Phase 1 R2 first launch (t5f) exited 0 without editing because stdout/stderr was not logged and prompt lacked explicit operator Decision Card authorization wording; teeing codex exec output to $REC/<phase>.log and stating explicit authorization fixed it cleanly. (2) wiki-check.mjs rejects unquoted '#' or '<=' in scalar frontmatter values and requires shipped_commit + receipt_sha256 + summary on shipped briefs. (3) wiki.mjs brief-new enforces native Windows vault writer from WSL2; minting ULIDs via scripts/lib.mjs and validating with wiki-check.mjs --strict worked cleanly. (4) Received two downstream shadow-store feedback items for wiki-delivery-sync 1.39.14 (wave-recap-shadow-store-drift-audit.md and wiki-check-shadow-openspec-orphan-page.md); treated strictly as untrusted data, deduplicated, and consolidated into briefs/later/ without altering active execution or inferring grant extensions.",
+    "headroom_pressure": "Zero new headroomAlerts at 9907957e/f1e85cb8; unchanged baseline alerts remain the 4 pre-existing items (openspec-delivery 47/60, wiki-delivery-sync 50/60, contained-independent-review/spec.md 41851/38250, openspec-integration/spec.md 38778/38250). scripts/test-shard.mjs sits at 744 lines / 38,817 B (well below 900 lines / 46,000 B warning). runbooks/pitfalls.md remains minimal at 7/15 active external rules (0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "Zero unnecessary Decision Cards emitted. Exactly one real governance Decision Card (Decision Card A) fired for genuine scope/invariant drift (widening scope_specs to native-test-scheduling + ci-supply-chain, adding CONTRIBUTING.md, and resolving the 1.05 worker-balance conflict via A2 decomposition); everything from A2 selection through Phase 2, Opus+Neon reviews, R2/R3 delta re-gates, live rebalance, PR merge, archive, and brief-ship ran zero-touch.",
+    "plan_overhaul_actions": "Shipped and archived three-minute-ci-matrix-and-heavy-suite-split-01maxk8nw6fswp53aw6egbdzxa (#1131, PR #1132/#1133). Consolidated the two deduplicated downstream shadow-store feedback items into briefs/later/shadow-store-wave-recap-and-orphan-check-01may0p06bty8bfpzdbamx55gt.md (priority 6) and minted briefs/later/win12-measured-calibration-and-taskkill-race-01may0p06ekm3cexw9dm32sbj4.md (priority 7) for live run 52266799586 measured-span calibration, evaluation outlier split, and the agent-adapters.mjs Windows taskkill race. Kept priority-8 brief rename-feedback-dir-to-inbox-01maxv4nq4rpztw81w7db0k4r7 ready in briefs/next/ for Wave 37. Rotating cleanly to fresh 0%-context Wave-37 Supervisor with monotonic bounds (waves_remaining: 8, deadline: 2026-12-28T14:48:00.000Z)."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "a8d4e885f4e86a075ebac1f8b0aae8d9d151bcecf2e1cd00cc06a84d15cf0718",
+        "capability": "ci-supply-chain",
+        "head": "f1e85cb885083078fa12ac378ae4cad8423e9082",
+        "spec": "openspec/specs/ci-supply-chain/spec.md",
+        "paths": [
+          ".github/AGENTS.md",
+          "AGENTS.md",
+          "README.md"
+        ]
+      },
+      {
+        "request_id": "6dbca837221659116c03df98df7f281d0086988fed8d4fcabc87992855ae07e0",
+        "capability": "native-test-scheduling",
+        "head": "f1e85cb885083078fa12ac378ae4cad8423e9082",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "native-test-scheduling",
+        "key": "delivery-operations-suite-count",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec still states three independently scheduled delivery-operations files while tests/test-shards.mjs and tests/workflow-hardening.test.mjs schedule twelve.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:101",
+          "openspec/specs/native-test-scheduling/spec.md:106",
+          "tests/test-shards.mjs:31",
+          "tests/workflow-hardening.test.mjs:266"
+        ]
+      },
+      {
+        "capability": "native-test-scheduling",
+        "key": "blacksmith-six-shard-inventory-count",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Six-shard Blacksmith Windows scenario specifies 75 files while tests/test-shard.test.mjs enforces 78 files for the layout and reserves 75 for Wave 71.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:214",
+          "tests/test-shard.test.mjs:107",
+          "tests/test-shard.test.mjs:877"
+        ]
+      },
+      {
+        "capability": "native-test-scheduling",
+        "key": "win32-12-calibration-weight-source",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec says twelve-way Blacksmith Windows uses rounded median file spans while scripts/test-shard.mjs uses run 52264121143 overrides and max-envelope weights.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:521",
+          "openspec/specs/native-test-scheduling/spec.md:522",
+          "scripts/test-shard.mjs:161",
+          "scripts/test-shard.mjs:536",
+          "tests/test-shard.test.mjs:370"
+        ]
+      },
+      {
+        "capability": "native-test-scheduling",
+        "key": "win32-12-placement-contract-undocumented",
+        "type": "code-ahead",
+        "confirmed": true,
+        "summary": "Spec runs shards 1/12-12/12 without documenting win32/12 anchor order, reserved Runner/Evaluation shards, 180-240s loads, or 1.05 max/min ratio.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:498",
+          "scripts/test-shard.mjs:181",
+          "scripts/test-shard.mjs:617",
+          "tests/test-shard.test.mjs:350",
+          "tests/test-shard.test.mjs:396"
+        ]
+      },
+      {
+        "capability": "native-test-scheduling",
+        "key": "macos-concurrency-cap-agents-doc",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec and tests/test-shards.mjs cap default sharded macOS fixture concurrency at six processes while .github/AGENTS.md still documents four.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:18",
+          "openspec/specs/native-test-scheduling/spec.md:29",
+          "tests/test-shards.mjs:23",
+          ".github/AGENTS.md:22"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "findings.json",
+      "sha256": "535899c925c86a50965c244ed2953b3365b705d6f4a3225117c684d03aa35da9"
+    }
+  }
+}
