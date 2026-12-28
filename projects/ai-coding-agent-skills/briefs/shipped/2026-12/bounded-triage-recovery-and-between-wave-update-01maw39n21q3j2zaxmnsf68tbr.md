@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: bounded-triage-recovery-and-between-wave-update
 change_id: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr
-github_issue: 1122
+github_issue: "1122"
 scope_paths: skills/delivery-operations/release-train-supervisor/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 track: loop-improvement
 priority: 15
 depends_on: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
-prs: "1123"
+prs: "1123, 1124"
 next_action: "Settle PR #1123 checks and review threads, then squash-merge"
 worktree_head: 4e0f5fac
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 2039a95bdf4c7136d991104e68fad7cbe983ef20
+review_gates_required: none
+receipt_sha256: none
+summary: "Bounded 5-attempt triage recovery, per-(client,model) effort profiles with high clamp, and pre-claim between-wave self-update (release-train-supervisor 1.31.14 / delivery-operations 1.49.21)"
 ---
 
 # Change Brief: Bounded 5-attempt triage recovery and between-wave self-update
