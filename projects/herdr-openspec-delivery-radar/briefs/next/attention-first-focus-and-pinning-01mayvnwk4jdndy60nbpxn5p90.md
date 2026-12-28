@@ -7,7 +7,7 @@ change_id: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 github_issue: null
 scope_paths: mods/delivery-radar/, mods/t3-inbox/
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 2

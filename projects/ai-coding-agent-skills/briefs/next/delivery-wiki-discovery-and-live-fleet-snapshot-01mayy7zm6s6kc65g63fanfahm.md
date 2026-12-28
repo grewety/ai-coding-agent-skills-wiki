@@ -7,7 +7,7 @@ change_id: delivery-wiki-discovery-and-live-fleet-snapshot-01mayy7zm6s6kc65g63fa
 github_issue: null
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/release-train-supervisor/scripts/, packages/delivery-wiki-cli/, tests/
 scope_specs: release-train-supervision
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 12

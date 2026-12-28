@@ -7,7 +7,7 @@ change_id: windows-compat-and-mod-identity-01mayvnwk4avwt7pzm9ksp40hf
 github_issue: null
 scope_paths: mods/t3-inbox/, keys.json, README.md, RECIPE.md, .github/workflows/
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 1

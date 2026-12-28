@@ -7,7 +7,7 @@ change_id: openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw
 github_issue: null
 scope_paths: mods/delivery-radar/, mods/t3-inbox/
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 3
