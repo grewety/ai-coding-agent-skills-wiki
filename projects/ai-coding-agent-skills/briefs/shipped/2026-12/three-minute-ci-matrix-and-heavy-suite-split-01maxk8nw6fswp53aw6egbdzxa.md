@@ -7,16 +7,21 @@ change_id: three-minute-ci-matrix-and-heavy-suite-split-01maxk8nw6fswp53aw6egbdz
 github_issue: 1131
 scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, CONTRIBUTING.md, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md, scripts/fixture-duration-parity.mjs, scripts/matrix-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-helpers.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-wave-train.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling, ci-supply-chain
-lane: now
-status: active
-stage: pr-open
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: "1132"
-next_action: Watch PR 1132 CI and verify 3m18s median
-worktree_head: 97543a12
+prs: "1132, 1133"
+next_action: none
+worktree_head: f1e85cb885083078fa12ac378ae4cad8423e9082
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 9907957e32db8e2630b952b1e4cc202e212e83fc
+review_gates_required: none
+receipt_sha256: none
+summary: Split 3 heavy delivery suites into 9 balanced outer suites and expanded Blacksmith Windows matrix 6 to 12 shards with darwin/2 rebalance (PR 1132, 1133; Windows peak cut -44.3% from 663s to 369s)
 ---
 
 # Change Brief: Target `<= 3m18s` (`3m + 10%`) median CI across all runners via heavy-suite split and 12-shard Windows matrix
