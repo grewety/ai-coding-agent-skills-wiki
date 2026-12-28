@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: bounded-triage-recovery-and-between-wave-update
 change_id: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr
-github_issue: null
+github_issue: 1122
 scope_paths: skills/delivery-operations/release-train-supervisor/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: active
+stage: planning
 track: loop-improvement
 priority: 15
 depends_on: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
 prs: ""
-next_action: Confirm planning authority
-worktree_head: null
+next_action: Run Phase 1 propose and charter-v1 review
+worktree_head: b599dc56
 updated: 2026-12-28
 ---
 
