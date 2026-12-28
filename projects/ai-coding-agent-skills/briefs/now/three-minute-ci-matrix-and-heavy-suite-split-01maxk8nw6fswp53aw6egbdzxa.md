@@ -9,12 +9,12 @@ scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, CONTRIBUTING.md, opens
 scope_specs: native-test-scheduling, ci-supply-chain
 lane: now
 status: active
-stage: proposing
+stage: implementing
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: Phase 1 R2 + charter-v1 R2 (A2 authorized)
+next_action: Phase 2 implementation (gpt-6.3-astra medium)
 worktree_head: 6519a8f6
 updated: 2026-12-28
 ---
