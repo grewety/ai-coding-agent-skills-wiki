@@ -9,13 +9,13 @@ scope_paths: scripts/fixture-duration-parity.mjs, scripts/shard-weights.json, sc
 scope_specs: none
 lane: now
 status: active
-stage: proposing
+stage: implementing
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: Run Phase 1 propose and charter-v1 review
-worktree_head: 43ee0ae79d7ecd52b143dfb9bdd95765298f2a5c
+next_action: Phase 2 implementation and local gates
+worktree_head: edfff957c8daa8736fe070810c0d4d521f42a66f
 updated: 2026-12-28
 ---
 
