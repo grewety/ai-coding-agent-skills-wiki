@@ -8,14 +8,42 @@ permissions:
   contents: read
 
 jobs:
+  select-runners:
+    name: select-runners
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.runners.outputs.matrix }}
+    steps:
+      - name: Select runner matrix
+        id: runners
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const { EVENT_NAME, REPOSITORY, HEAD_REPOSITORY, GITHUB_OUTPUT } = process.env;
+            const useBlacksmith = REPOSITORY === "grewety/ai-coding-agent-skills-wiki" && (
+              EVENT_NAME === "push" ||
+              (EVENT_NAME === "pull_request" && HEAD_REPOSITORY === REPOSITORY)
+            );
+            const os = useBlacksmith
+              ? ["blacksmith-4vcpu-ubuntu-2404", "blacksmith-6vcpu-macos-latest", "blacksmith-4vcpu-windows-2025"]
+              : ["ubuntu-latest", "macos-latest", "windows-latest"];
+            fs.appendFileSync(GITHUB_OUTPUT, "matrix=" + JSON.stringify({ os }) + "\n");
+          '
+
   check:
     name: wiki-check (${{ matrix.os }})
+    needs: select-runners
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+      matrix: ${{ fromJson(needs.select-runners.outputs.matrix) }}
     steps:
       - name: Configure portable Git defaults
         run: |
