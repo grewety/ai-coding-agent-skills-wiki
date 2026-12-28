@@ -7,16 +7,21 @@ change_id: canonical-tightening-worktree-hook-adapters-01maye6m0npb2exjpnrmvz5ge
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1151
 scope_paths: scripts/worktree-lifecycle.mjs, scripts/worktree-lifecycle-helpers.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 88
 depends_on: none
-prs: []
-next_action: "Phase 1 planning and charter-v1 gate"
-worktree_head: 20cc91851249a1bc242d4c2a35fafc8938327737
+prs: "1152, 1156"
+next_action: none
+worktree_head: a5a11b7d16fa019e07087e9c83cdc10069934f28
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: a6d86b6789f74865881d12921fbbdcd713be535e
+review_gates_required: none
+receipt_sha256: none
+summary: Added canonical hook model behind Cursor/Claude/Codex/native format adapters, startup-once frozen finalization, and tightening-only evaluateHookVerdict policy with strict fail-closed mode in scripts/worktree-lifecycle.mjs (PR 1152, 1156)
 ---
 
 # Change Brief: Tightening-only canonical hook adapters and startup-once finalization

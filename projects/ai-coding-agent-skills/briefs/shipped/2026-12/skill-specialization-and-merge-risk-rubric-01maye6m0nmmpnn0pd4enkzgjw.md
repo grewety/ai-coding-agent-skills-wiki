@@ -7,16 +7,21 @@ change_id: skill-specialization-and-merge-risk-rubric-01maye6m0nmmpnn0pd4enkzgjw
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1150
 scope_paths: skills/software-development/openspec-delivery/, tests/openspec-specialization.mjs, tests/openspec-delivery.test.mjs
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 90
 depends_on: none
-prs: []
-next_action: "Phase 1 planning and charter-v1 gate"
-worktree_head: 20cc91851249a1bc242d4c2a35fafc8938327737
+prs: "1154, 1155"
+next_action: none
+worktree_head: 3413f10937ef4c6e7be19b23be59c88c0cf556f7
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 0cdf61e113011b468e4b8bd8fdc2853f35dffffa
+review_gates_required: none
+receipt_sha256: none
+summary: Added fail-closed composable specializes frontmatter validation and deterministic 5-dimension weighted merge-risk PR readiness rubric to openspec-delivery 1.31.0 in openspec-development 1.31.0 (PR 1154, 1155)
 ---
 
 # Change Brief: Composable skill specialization contract and weighted merge-risk PR rubric
