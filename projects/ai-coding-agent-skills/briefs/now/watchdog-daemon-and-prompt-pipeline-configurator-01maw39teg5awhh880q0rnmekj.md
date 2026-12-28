@@ -13,8 +13,8 @@ stage: finishing
 priority: 8
 depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1183]
-next_action: Waiting for PR #1183 CI and Aikido checks to settle for merge and archive
-worktree_head: 64dbbff2e6409e95b82ea2fcca3dd352dd2459fe
+next_action: "Waiting for PR #1183 CI and Aikido checks to settle for merge and archive"
+worktree_head: 5c6baff0fde6cb90bf362930f5f8b42978048f41
 updated: 2026-12-28
 ---
 
