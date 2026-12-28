@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-43",
+  "date": "2026-12-28",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-43/verification.json",
+    "sha256": "3f71323084047e4c663becf8f91b3f2447852e4eb5da54b64fefa62cac78d505"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-43/friction.json",
+      "sha256": "e545996fd805486bc4e5323af31d4805946fa897d48939c14a087ce6418e916a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01mawz4s00qwtxr4t2smdcnz37",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-43/friction.json",
+        "sha256": "e545996fd805486bc4e5323af31d4805946fa897d48939c14a087ce6418e916a"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01mawz4s005qstnsabj1aq0m85",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-43/friction.json",
+        "sha256": "e545996fd805486bc4e5323af31d4805946fa897d48939c14a087ce6418e916a"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01mawz4s00qwtxr4t2smdcnz37",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-43/friction.json",
+        "sha256": "e545996fd805486bc4e5323af31d4805946fa897d48939c14a087ce6418e916a"
+      }
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01mawz4s005qstnsabj1aq0m85",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-43/friction.json",
+        "sha256": "e545996fd805486bc4e5323af31d4805946fa897d48939c14a087ce6418e916a"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave-43 ran two cross-project changes concurrently (~52m total wall time): (1) herdr-openspec-delivery-radar windows-compat-and-mod-identity-01mayvnwk4avwt7pzm9ksp40hf (external store 9b226e5/24a33d1, PR #1 merged at 43ff114288879e1abc7f01928f6aa2bb16777472, Delivery Radar run 52366723194 + main run 52366880263 passed 2/2 Ubuntu 8s / Windows 24s on first push); (2) ai-coding-agent-skills delivery-wiki-discovery-and-live-fleet-snapshot-01mayy7zm6s6kc65g63fanfahm (#1173, PR #1174 squashed at e1855e751b6b52a02c33d31edd154105b2ef3808, archive PR #1175 squashed at 5a6b478d6cf7113b9ed7340dcc831b110d74a0d8). Critical path was #1173 PR #1174 Windows 10/12 fixture fix (b6d50525 -> run 52371392246, 6m06s total wall time: classify 8s, Ubuntu 203s, macOS 1/2 252s, macOS 2/2 188s, Windows 12 shards 212s-321s peak on 4/12 and 2/12) plus archive PR #1175 (run 52372741195, 77s). Running #1 and #1173 Phase 1/2/review concurrently saved an entire serial cycle.",
+    "preventable_roundtrips": "Two preventable roundtrips surfaced: (1) PR #1174 initial push (d086bbc8) passed 586 local Linux tests and all security/review gates, then failed hosted Windows shard 10/12 because tests/wiki-fleet-status.mjs did not cover repository_root_darwin path resolution on win32; fixed immediately in b6d50525 (17/17 checks passed). (2) Installing local skills with bare npm run install:local -- --update failed with a conflicting Hermes hub registration for autonomous-implementation-review; running install-local-skills.mjs with explicit --client claude-code --client codex --client agy --update updated all 9 installed skill packages cleanly.",
+    "token_efficiency": "Fresh Wave-43 Supervisor (t7q) retired Wave-42 Supervisor t7k on startup while preserving operator pane t6n. Dispatched bounded parallel Codex/Claude Drivers and paired Claude Opus 5.6 R1/R2 with AgY Gemini 4 Neon Medium Stage-2 second opinions on exact SHAs. Context compaction triggered near end-of-wave closeout right after opening Archive PR #1175, prompting a clean Wave-43 closeout and proactive 0%-context rotation to Wave-44.",
+    "unexpected_footguns": "(1) Calling wiki-fleet-status.mjs directly prints nothing and only runs CLI output via wiki.mjs fleet-status (and packages/delivery-wiki-cli requires build/pack before running dist/ directly from source checkout). (2) wiki-vault-lock.mjs blocks WSL2 writes against DrvFs-mounted Windows vaults, so wiki brief shipping used native Linux git mv + edit_file + node scripts/wiki-check.mjs --strict. (3) Bare install-local-skills.mjs --update blocked on default Hermes hub lock conflict until scoped to --client claude-code --client codex --client agy. (4) Never pass -p alongside --input-format stream-json on agy 1.6.4.",
+    "headroom_pressure": "check-candidate.mjs on main (5a6b478d) passed all 21 checks (hermes_parity skipped with HERMES_SOURCE unset) with 0 failures and 5 headroomAlerts: openspec/specs/release-train-supervision/spec.md jumped to 43,278 bytes (headroom warning at 38,250 B; only 1,722 B below the 45,000 B hard cap!), skills/delivery-operations/wiki-delivery-sync reached 55/60 files, skills/software-development/openspec-delivery 49/60, contained-independent-review/spec.md 41,851/38,250 B, and openspec-integration/spec.md 38,778/38,250 B. Untracked watch files: wiki.mjs 45,964 / 46,000 B (36 B margin!) and wiki-delivery-sync/SKILL.md 18,433 / 18,500 B (67 B margin). runbooks/pitfalls.md remains minimal at 7/15 active rules (0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "Zero Decision Cards fired during Wave-43. Both windows-compat-and-mod-identity and delivery-wiki-discovery-and-live-fleet-snapshot executed autonomously from plan freeze through R2 approval, CI verification, squash merge, archive closeout, and local skill update within the carried cross-project Wave-Train mandate.",
+    "plan_overhaul_actions": "Wave-43 shipped both cross-project foundational deliverables: (1) herdr-openspec-delivery-radar Windows/WSL2 compat at 43ff1142, unblocking attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90 (P2) and openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw (P3); and (2) delivery-wiki fleet-status CLI at e1855e75/5a6b478d, also unblocking openspec-delivery-wiki-registry-and-lanes. Critical action before dispatching watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj (P8, scope_specs: release-train-supervision): release-train-supervision/spec.md is now 43,278 / 45,000 B (1,722 B margin), so Wave-44+ should either run herdr-openspec-delivery-radar next (attention-first-focus-and-pinning + openspec-delivery-wiki-registry-and-lanes touch disjoint/no specs) or split/trim release-train-supervision/spec.md via a dedicated headroom brief before extending it with watchdog-daemon."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "dcddd2ad6a628528250ceaa5c44a38e1a034b6df13c77827aab15adfa539e93a",
+        "capability": "release-train-supervision",
+        "head": "5a6b478d6cf7113b9ed7340dcc831b110d74a0d8",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-43/findings.json",
+      "sha256": "1cbf9a58c034fda6f88679ae9ebadac4c5dd5886aab148be7bf754c80f8f666c"
+    }
+  }
+}

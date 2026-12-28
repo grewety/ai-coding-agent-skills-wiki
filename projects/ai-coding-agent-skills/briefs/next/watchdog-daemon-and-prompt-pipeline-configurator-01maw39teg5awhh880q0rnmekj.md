@@ -11,9 +11,9 @@ lane: next
 status: brief
 stage: brief
 priority: 8
-depends_on: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr
+depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
 prs: []
-next_action: Ready for Wave 40
+next_action: Blocked on split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j (spec at 43,278/45,000 B)
 worktree_head: null
 updated: 2026-12-28
 ---
