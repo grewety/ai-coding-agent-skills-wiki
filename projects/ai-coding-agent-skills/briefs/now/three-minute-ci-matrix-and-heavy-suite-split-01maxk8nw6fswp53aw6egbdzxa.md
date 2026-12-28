@@ -15,7 +15,7 @@ priority: 10
 depends_on: none
 prs: "1132"
 next_action: Watch PR 1132 CI and verify 3m18s median
-worktree_head: 6d6e7333
+worktree_head: 97543a12
 updated: 2026-12-28
 ---
 
