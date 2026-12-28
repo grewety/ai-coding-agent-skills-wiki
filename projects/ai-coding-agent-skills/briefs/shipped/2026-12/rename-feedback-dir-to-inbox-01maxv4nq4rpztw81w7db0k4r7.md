@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: rename-feedback-dir-to-inbox
 change_id: rename-feedback-dir-to-inbox-01maxv4nq4rpztw81w7db0k4r7
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1134
+github_issue: 1134
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/feedback-loop.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/feedback-loop.mjs, tests/delivery-operations-briefs.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, README.md, AGENTS.md, CHANGELOG.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, openspec/specs/delivery-wiki/spec.md
 scope_specs: delivery-wiki
-lane: now
-status: active
-stage: pr-open
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 8
 depends_on: none
-prs: "#1135"
-next_action: Wait for PR 1135 checks and Aikido Deep Review to settle
-worktree_head: 597478826155025ae63bd53236a63b825c4a5b29
+prs: "1135, 1136"
+next_action: none
+worktree_head: 300c3674bcc3fe227bdd1d958c371322867572be
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 5d84b9cf584352d088b3503a44114ff35d020d61
+review_gates_required: none
+receipt_sha256: none
+summary: Generalized private cross-wiki intake directory to inbox/ with legacy feedback/ fallback, fail-closed directory validation, and inbox-first deduplication (PR 1135, 1136; release-train-supervisor 1.31.15 in delivery-operations 1.49.22)
 ---
 
 # Change Brief: Rename private `feedback/` intake directory to `inbox/` with legacy fallback
