@@ -7,16 +7,21 @@ change_id: shadow-store-wave-recap-and-orphan-check-01may0p06bty8bfpzdbamx55gt
 github_issue: 1138
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/wiki-bootstrap-installers.test.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/delivery-wiki/spec.md
 scope_specs: delivery-wiki
-lane: now
-status: active
-stage: pr-open
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 6
 depends_on: none
-prs: "1141"
-next_action: "Monitor PR #1141 CI, merge, and archive (Issue #1138)"
-worktree_head: e014d8da85aa4f6c2d3773456d9e41c476c492b9
+prs: "1141, 1142"
+next_action: none
+worktree_head: c21ab4dfe36d95d9f034db030f8c1be2f2b16144
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 5de50aa669863fa4268627d2e63e22bb9117834c
+review_gates_required: none
+receipt_sha256: none
+summary: Added fail-closed shadow-store vault HEAD drift auditing in wiki-wave-recap, scoped projects/<project>/openspec/{specs,changes}/ orphan-page exemption in wiki-runtime, and reconciled Later-only issue-intake spec drift (PR 1141, 1142; wiki-delivery-sync and @grewety/delivery-wiki 1.39.16 in delivery-operations 1.49.24)
 ---
 
 # Change Brief: Support shadow-store OpenSpec paths in `wiki-wave-recap` drift audit and `wiki-check` orphan detection
