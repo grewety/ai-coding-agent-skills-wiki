@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: wiki-pty-installer-test-and-help-drift
 change_id: wiki-pty-installer-test-and-help-drift-01may93nara93es6qpa9k7fyyp
-github_issue: null
+github_issue: 1143
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 track: loop-improvement
 priority: 8
 depends_on: none
 prs: ""
-next_action: Ready for Wave 39
-worktree_head: null
+next_action: "Wave 39 Phase 1 planning (Issue #1143)"
+worktree_head: c21ab4dfe36d95d9f034db030f8c1be2f2b16144
 updated: 2026-12-28
 ---
 
