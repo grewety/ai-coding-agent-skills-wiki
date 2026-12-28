@@ -8,7 +8,7 @@ updated: 2026-11-28
 
 Cross-project index. Per-change live state lives inside each active brief under `projects/*/briefs/now/`; run `node scripts/wiki.mjs reconcile` and `node scripts/wiki.mjs view` in a terminal.
 
-- **Projects:** [ai-coding-agent-skills TRAIN](projects/ai-coding-agent-skills/TRAIN.md) ([PROJECT](projects/ai-coding-agent-skills/PROJECT.md)) · [wiki TRAIN](projects/wiki/TRAIN.md) ([PROJECT](projects/wiki/PROJECT.md))
+- **Projects:** [ai-coding-agent-skills TRAIN](projects/ai-coding-agent-skills/TRAIN.md) ([PROJECT](projects/ai-coding-agent-skills/PROJECT.md)) · [herdr-openspec-delivery-radar TRAIN](projects/herdr-openspec-delivery-radar/TRAIN.md) ([PROJECT](projects/herdr-openspec-delivery-radar/PROJECT.md)) · [wiki TRAIN](projects/wiki/TRAIN.md) ([PROJECT](projects/wiki/PROJECT.md))
 
 ## In Flight Across Projects (Dataview)
 
