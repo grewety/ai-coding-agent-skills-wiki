@@ -9,11 +9,11 @@ scope_paths: mods/delivery-radar/
 scope_specs: none
 lane: now
 status: active
-stage: reviewing
+stage: finishing
 priority: 3
 depends_on: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
-prs: []
-next_action: Running Stage-1 Claude Opus 5.6 delta R3 re-gate on 012e43f4
+prs: [https://github.com/forgegod/herdr-openspec-delivery-radar/pull/3]
+next_action: Waiting for PR #3 CI checks to settle for merge and archive
 worktree_head: 012e43f4d5661a4ec91e9e0198bf7bfda4ac0420
 updated: 2026-12-28
 ---
