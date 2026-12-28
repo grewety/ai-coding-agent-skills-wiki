@@ -13,8 +13,8 @@ stage: reviewing
 priority: 3
 depends_on: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 prs: []
-next_action: Running Stage-1 Claude Opus 5.6 R1 code review on 35fe2ac3
-worktree_head: 35fe2ac32d0289da07bb068a1406ed5374f3d15a
+next_action: Running Stage-1 Claude Opus 5.6 R2 re-gate on 508784fc
+worktree_head: 508784fc16a081592dcb35d2f4ee768eac1e6951
 updated: 2026-12-28
 ---
 
