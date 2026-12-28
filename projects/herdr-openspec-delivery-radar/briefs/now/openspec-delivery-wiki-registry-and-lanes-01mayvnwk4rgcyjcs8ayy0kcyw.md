@@ -7,14 +7,14 @@ change_id: openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw
 github_issue: null
 scope_paths: mods/delivery-radar/
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 3
 depends_on: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 prs: []
-next_action: Ready after attention-first-focus-and-pinning (uses resolveAgentContext hook; delivery-wiki fleet-status CLI shipped at 5a6b478d)
-worktree_head: null
+next_action: Running Phase 1 planning in linked worktree (external store herdr-openspec-delivery-radar-openspec)
+worktree_head: e1556cce1dea2cabca00a901dd68b52d87a5d375
 updated: 2026-12-28
 ---
 

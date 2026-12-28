@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: watchdog-daemon-and-prompt-pipeline-configurator
 change_id: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1182
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-supervision/spec.md
 scope_specs: release-train-supervision
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 8
 depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
 prs: []
-next_action: Blocked on split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j (spec at 43,278/45,000 B)
-worktree_head: null
+next_action: Running Phase 1 planning in linked worktree
+worktree_head: 11a82171a2e289a95cb0a8d4864f71dee58d80a7
 updated: 2026-12-28
 ---
 
