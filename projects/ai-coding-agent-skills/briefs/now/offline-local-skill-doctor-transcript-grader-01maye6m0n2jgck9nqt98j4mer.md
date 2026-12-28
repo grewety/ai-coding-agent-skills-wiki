@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: offline-local-skill-doctor-transcript-grader
 change_id: offline-local-skill-doctor-transcript-grader-01maye6m0n2jgck9nqt98j4mer
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1159
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/wiki-skill-doctor.mjs, tests/delivery-operations.test.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 85
 depends_on: none
 prs: []
-next_action: "Ready for Wave-Train planning"
-worktree_head: null
+next_action: "Phase 1 planning in progress"
+worktree_head: "58159e46"
 updated: 2026-12-28
 ---
 
@@ -59,5 +59,5 @@ Add an offline, local-only **`skill-doctor`** diagnostic command to `wiki-delive
 
 ## Done Looks Like
 
-- `node scripts/wiki.mjs skill-doctor --json` grades local fixture transcripts across `claude`, `codex`, and `agy` with scrubbed summaries, deterministic metrics, and zero repo mutations.
+- The new `skill-doctor --json` subcommand of `wiki.mjs` grades local fixture transcripts across `claude`, `codex`, and `agy` with scrubbed summaries, deterministic metrics, and zero repo mutations.
 - All unit, installer, packaging, and `check-candidate.mjs` checks pass cleanly.

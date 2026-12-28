@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: multi-model-review-cross-critique-round
 change_id: multi-model-review-cross-critique-round-01maye6m0nh59m0key46h04yd1
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1160
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, tests/review-cross-critique.mjs, tests/review-candidate.test.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 65
 depends_on: annotated-diff-review-grounding-and-rubric-01maye6m0ncn6q6q7h6a21w3cc
 prs: []
-next_action: "Ready for Wave-Train planning"
-worktree_head: null
+next_action: "Phase 1 planning in progress"
+worktree_head: "58159e46"
 updated: 2026-12-28
 ---
 

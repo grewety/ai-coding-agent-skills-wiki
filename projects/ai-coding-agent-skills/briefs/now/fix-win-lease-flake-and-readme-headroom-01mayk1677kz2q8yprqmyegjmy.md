@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-win-lease-flake-and-readme-headroom
 change_id: fix-win-lease-flake-and-readme-headroom-01mayk1677kz2q8yprqmyegjmy
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1158
 scope_paths: tests/delivery-operations-wave-train.mjs, README.md
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 98
 depends_on: none
 prs: []
-next_action: "Ready for Wave-41 planning"
-worktree_head: null
+next_action: "Phase 1 planning in progress"
+worktree_head: "58159e46"
 updated: 2026-12-28
 ---
 
