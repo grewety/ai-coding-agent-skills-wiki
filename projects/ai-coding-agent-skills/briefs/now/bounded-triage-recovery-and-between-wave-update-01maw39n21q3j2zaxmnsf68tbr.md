@@ -9,13 +9,13 @@ scope_paths: skills/delivery-operations/release-train-supervisor/, tests/deliver
 scope_specs: none
 lane: now
 status: active
-stage: planning
+stage: implementing
 track: loop-improvement
 priority: 15
 depends_on: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
 prs: ""
-next_action: Run Phase 1 propose and charter-v1 review
-worktree_head: b599dc56
+next_action: Execute Phase 2 implementation, tests, gates, and local commit
+worktree_head: 6722dda3
 updated: 2026-12-28
 ---
 
