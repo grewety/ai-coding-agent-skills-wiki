@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: rename-feedback-dir-to-inbox
 change_id: rename-feedback-dir-to-inbox-01maxv4nq4rpztw81w7db0k4r7
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1134
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/feedback-loop.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/feedback-loop.mjs, tests/delivery-operations-briefs.test.mjs, tests/documentation.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, README.md, AGENTS.md, CHANGELOG.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, .claude-plugin/marketplace.json, openspec/specs/delivery-wiki/spec.md
 scope_specs: delivery-wiki
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 track: loop-improvement
 priority: 8
 depends_on: none
 prs: ""
-next_action: Confirm planning authority
-worktree_head: null
+next_action: Run Phase 1 proposal and charter-v1 review
+worktree_head: f1e85cb885083078fa12ac378ae4cad8423e9082
 updated: 2026-12-28
 ---
 
