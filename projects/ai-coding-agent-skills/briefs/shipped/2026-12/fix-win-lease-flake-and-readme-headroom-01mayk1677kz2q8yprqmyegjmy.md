@@ -7,16 +7,21 @@ change_id: fix-win-lease-flake-and-readme-headroom-01mayk1677kz2q8yprqmyegjmy
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1158
 scope_paths: tests/delivery-operations-wave-train.mjs, README.md
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 98
 depends_on: none
-prs: []
-next_action: "Phase 1 planning in progress"
-worktree_head: "58159e46"
+prs: "1161, 1162"
+next_action: none
+worktree_head: ab9c844a8d4d5c6531df743e09e7b9ac78ab4d79
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: e6e2ed38
+review_gates_required: none
+receipt_sha256: none
+summary: Eliminated Windows preclaim runner-lease PID-reuse flake with deterministic ESRCH unused-PID probe and restored 450 B of README.md headroom (15,186 B -> 14,750 B) (PR 1161, 1162)
 ---
 
 # Change Brief: Fix Windows preclaim runner-lease PID-reuse flake and restore `README.md` byte headroom
