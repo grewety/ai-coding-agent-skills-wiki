@@ -9,11 +9,11 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-tr
 scope_specs: release-train-supervision
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 8
 depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
 prs: []
-next_action: Running Phase 1 planning in linked worktree
+next_action: Frozen Phase 1 (0-finding charter-v1); implementing in linked worktree
 worktree_head: 11a82171a2e289a95cb0a8d4864f71dee58d80a7
 updated: 2026-12-28
 ---
