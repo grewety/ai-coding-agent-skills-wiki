@@ -9,13 +9,13 @@ scope_paths: README.md, scripts/limits.json, scripts/check-candidate.mjs, script
 scope_specs: none
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: ""
-next_action: "Phase 2 implementation and local verification gates"
-worktree_head: 10bdc495
+prs: "1126"
+next_action: "Watch PR 1126 CI checks and merge"
+worktree_head: abb68270
 updated: 2026-12-28
 ---
 
