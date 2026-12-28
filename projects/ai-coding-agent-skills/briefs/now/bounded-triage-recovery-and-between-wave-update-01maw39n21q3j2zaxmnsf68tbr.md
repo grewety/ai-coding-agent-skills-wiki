@@ -7,7 +7,7 @@ change_id: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf
 github_issue: null
 scope_paths: skills/delivery-operations/release-train-supervisor/, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: none
-lane: next
+lane: now
 status: brief
 stage: brief
 track: loop-improvement
@@ -16,7 +16,7 @@ depends_on: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz
 prs: ""
 next_action: Confirm planning authority
 worktree_head: null
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Change Brief: Bounded 5-attempt triage recovery and between-wave self-update
