@@ -9,13 +9,13 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/delivery-oper
 scope_specs: none
 lane: now
 status: implementing
-stage: implementing
+stage: finish
 track: loop-improvement
 priority: 12
 depends_on: none
-prs: ""
-next_action: Phase 2 implementation & local verification
-worktree_head: 6c5d441c
+prs: "1120"
+next_action: "Watch PR #1120 CI and Aikido checks then merge"
+worktree_head: b86322be
 updated: 2026-12-27
 ---
 
