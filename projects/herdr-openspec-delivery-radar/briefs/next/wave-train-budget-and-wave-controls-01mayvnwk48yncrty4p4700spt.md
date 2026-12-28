@@ -5,7 +5,7 @@ project: herdr-openspec-delivery-radar
 slug: wave-train-budget-and-wave-controls
 change_id: wave-train-budget-and-wave-controls-01mayvnwk48yncrty4p4700spt
 github_issue: null
-scope_paths: mods/delivery-radar/, mods/t3-inbox/
+scope_paths: mods/delivery-radar/
 scope_specs: none
 lane: next
 status: brief

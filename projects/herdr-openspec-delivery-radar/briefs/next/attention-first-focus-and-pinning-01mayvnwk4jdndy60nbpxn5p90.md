@@ -5,15 +5,15 @@ project: herdr-openspec-delivery-radar
 slug: attention-first-focus-and-pinning
 change_id: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 github_issue: null
-scope_paths: mods/delivery-radar/, mods/t3-inbox/
+scope_paths: mods/delivery-radar/
 scope_specs: none
 lane: next
 status: brief
 stage: brief
 priority: 2
-depends_on: windows-compat-and-mod-identity-01mayvnwk4avwt7pzm9ksp40hf
+depends_on: none
 prs: []
-next_action: Review brief and promote to next/ after Windows compatibility brief
+next_action: Ready for Wave-Train planning (windows-compat-and-mod-identity shipped at 43ff1142)
 worktree_head: null
 updated: 2026-12-28
 ---
