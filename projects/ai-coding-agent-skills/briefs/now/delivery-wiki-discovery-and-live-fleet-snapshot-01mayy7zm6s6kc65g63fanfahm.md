@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-discovery-and-live-fleet-snapshot
 change_id: delivery-wiki-discovery-and-live-fleet-snapshot-01mayy7zm6s6kc65g63fanfahm
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1173
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/release-train-supervisor/scripts/, packages/delivery-wiki-cli/, tests/
 scope_specs: release-train-supervision
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 12
 depends_on: none
 prs: []
-next_action: Review brief and promote to next/ for simple cross-platform read-only fleet telemetry
-worktree_head: null
+next_action: Phase 1 proposal and freeze (Wave-43)
+worktree_head: 556a06d8a24caf008890e35d49b8e5fb00228d09
 updated: 2026-12-28
 ---
 

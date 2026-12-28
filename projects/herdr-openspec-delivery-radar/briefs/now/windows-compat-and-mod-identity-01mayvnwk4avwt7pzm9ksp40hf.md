@@ -7,14 +7,14 @@ change_id: windows-compat-and-mod-identity-01mayvnwk4avwt7pzm9ksp40hf
 github_issue: null
 scope_paths: mods/t3-inbox/, keys.json, README.md, RECIPE.md, .github/workflows/
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 1
 depends_on: none
 prs: []
-next_action: Review brief and promote to next/ for Wave 1 planning
-worktree_head: null
+next_action: Phase 1 proposal and freeze in external store (Wave-43)
+worktree_head: cb0282db70cf0d4a40bc9c935c071deb32083c70
 updated: 2026-12-28
 ---
 
