@@ -7,16 +7,21 @@ change_id: wiki-pty-installer-test-and-help-drift-01may93nara93es6qpa9k7fyyp
 github_issue: 1143
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: none
-lane: now
-status: active
-stage: implementing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 8
 depends_on: none
-prs: ""
-next_action: "Wave 39 Phase 2 implementation (Issue #1143)"
-worktree_head: cfc825a3
+prs: "1145, 1146"
+next_action: none
+worktree_head: e50f6d74dbd9dbd01078f10669b296cccdacc911
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 51a87c2505aa6d55b0f15c652a7b017efa4ffa61
+review_gates_required: none
+receipt_sha256: none
+summary: Detached non-TTY installer confirmation check from controlling terminal, aligned wiki-help issue-intake Later-only Ready wording with nested regression test, and restored 1,114 B cumulative headroom in skills/delivery-operations/AGENTS.md (PR 1145, 1146; wiki-delivery-sync and @grewety/delivery-wiki 1.39.17 in delivery-operations 1.49.25)
 ---
 
 # Change Brief: Fix PTY installer test hang, align `wiki-help` Later-only text, and restore `delivery-operations` `AGENTS.md` headroom
