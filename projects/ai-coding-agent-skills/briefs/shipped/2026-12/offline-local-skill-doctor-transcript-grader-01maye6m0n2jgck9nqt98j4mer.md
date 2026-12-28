@@ -7,16 +7,21 @@ change_id: offline-local-skill-doctor-transcript-grader-01maye6m0n2jgck9nqt98j4m
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1159
 scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/wiki-skill-doctor.mjs, tests/delivery-operations.test.mjs
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 85
 depends_on: none
-prs: []
-next_action: "Phase 1 planning in progress"
-worktree_head: "58159e46"
+prs: "1163, 1164"
+next_action: none
+worktree_head: 4ba46e06b9bc6f604cbf17323ac295e868c969bc
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: c235f545
+review_gates_required: none
+receipt_sha256: none
+summary: Added offline local skill-doctor transcript grader and privacy-safe 4-dimension feedback loop to wiki-delivery-sync 1.40.0 (@grewety/delivery-wiki 1.40.0, delivery-operations 1.50.0) (PR 1163, 1164)
 ---
 
 # Change Brief: Offline local skill-doctor transcript grader and feedback-to-skill loop
