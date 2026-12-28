@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: multi-model-review-cross-critique-round
 change_id: multi-model-review-cross-critique-round-01maye6m0nh59m0key46h04yd1
 github_issue: null
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, tests/review-cross-critique.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, tests/review-cross-critique.mjs, tests/review-candidate.test.mjs
 scope_specs: none
 lane: next
 status: brief
@@ -44,7 +44,7 @@ Add an opt-in, bounded **second-round cross-critique** protocol to `autonomous-i
    - Bound cross-critique strictly to **1 round** inside the existing per-change review spend and round caps (never looping).
    - Keep both reviewers strictly read-only against the same immutable snapshot; synthesize the final disposition by evidence quality (converged consensus -> proceed; unresolved blocking disagreement -> concise Decision Card presenting both critiques side by side).
 3. **Offline deterministic tests & packaging sync:**
-   - Add fixture tests in `tests/review-cross-critique.test.mjs` covering: no-op skip on reviewer agreement, anonymized packet generation on verdict divergence, structured pros/cons schema validation, convergence on revision, fail-closed Decision Card payload on persistent disagreement, and strict 1-round/budget cap enforcement.
+   - Add fixture tests in `tests/review-cross-critique.mjs` imported by `tests/review-candidate.test.mjs` (preserving the calibrated 84-file `tests/*.test.mjs` shard inventory) covering: no-op skip on reviewer agreement, anonymized packet generation on verdict divergence, structured pros/cons schema validation, convergence on revision, fail-closed Decision Card payload on persistent disagreement, and strict 1-round/budget cap enforcement.
    - Synchronize `autonomous-implementation-review` and bundle version metadata.
 
 ## Hard Invariants

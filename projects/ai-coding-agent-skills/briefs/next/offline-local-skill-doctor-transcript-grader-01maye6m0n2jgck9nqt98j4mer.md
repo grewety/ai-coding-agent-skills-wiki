@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: offline-local-skill-doctor-transcript-grader
 change_id: offline-local-skill-doctor-transcript-grader-01maye6m0n2jgck9nqt98j4mer
 github_issue: null
-scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/wiki-skill-doctor.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/, tests/wiki-skill-doctor.mjs, tests/delivery-operations.test.mjs
 scope_specs: none
 lane: next
 status: brief
@@ -43,7 +43,7 @@ Add an offline, local-only **`skill-doctor`** diagnostic command to `wiki-delive
    - Emit actionable, evidence-linked skill-edit proposals (and optional sanitized observation brief drafts via `--emit-observations` into a staging/scratch path, never mutating `AGENTS.md` or `SKILL.md` directly).
 3. **Reference doc, offline fixture tests, & packaging sync:**
    - Document usage, supported harnesses, and strict local-only privacy boundaries in `skills/delivery-operations/wiki-delivery-sync/references/skill-doctor.md`.
-   - Add offline deterministic fixture tests in `tests/wiki-skill-doctor.test.mjs` covering synthetic Claude/Codex/AGY transcripts, secret/path redaction, scoring metrics, missing/unreadable session graceful degradation (`unavailable`), and zero-mutation safety.
+   - Add offline deterministic fixture tests in `tests/wiki-skill-doctor.mjs` imported by `tests/delivery-operations.test.mjs` (preserving the calibrated 84-file `tests/*.test.mjs` shard inventory) covering synthetic Claude/Codex/AGY transcripts, secret/path redaction, scoring metrics, missing/unreadable session graceful degradation (`unavailable`), and zero-mutation safety.
    - Synchronize `wiki-delivery-sync`, `@grewety/delivery-wiki`, and bundle version metadata.
 
 ## Hard Invariants

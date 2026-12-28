@@ -1,0 +1,31 @@
+# Wave wave-40
+
+## Retrospective
+
+### 1. What determined the critical path?
+
+Wave-40 shipped 4 disjoint changes in parallel (1 wiki guide + 3 product features, PRs #1152-#1157): (1) wiki/agent-model-effort-best-fit-guide-01maw7z3pvv4h256y3k9ykpcna (squash-merged on wiki main at 776339a1, shipped in 67f6dc1); (2) #1150 skill-specialization-and-merge-risk-rubric-01maye6m0nmmpnn0pd4enkzgjw (PR #1154 at 0cdf61e1 + archive PR #1155 at 3413f109; openspec-delivery 1.31.0 in openspec-development 1.31.0; live CI 17/17 first try: Ubuntu 169s, macOS 176s/193s, Windows 12 shards 183s-284s median 240.5s, peaks win1/win5 284s); (3) #1151 canonical-tightening-worktree-hook-adapters-01maye6m0npb2exjpnrmvz5ge5 (PR #1152 at a6d86b67 + archive PR #1156 at a5a11b7d; live CI: Ubuntu 157s, macOS 178s/187s, Windows 12 shards 181s-309s median 240.5s, peak win5 309s plus 1 transient win6 rerun); (4) #1149 annotated-diff-review-grounding-and-rubric-01maye6m0ncn6q6q7h6a21w3cc (PR #1153 at 135c3679 + archive PR #1157 at 58159e46 in 29s; autonomous-implementation-review 0.40.0 in autonomous-orchestration 1.30.0; live CI 17/17: Ubuntu 165s, macOS 157s/245s, Windows 12 shards 191s-291s median 243.5s, peak win4 291s). Critical path was Windows 12-shard peak latency (284s-309s) plus sequential companion-file rebases across the 3 product PRs.
+
+### 2. Which round trips were preventable?
+
+Four preventable roundtrips occurred: (1) #1151 PR #1152 failed Ubuntu CI because a new digest-pinning hook test spawned literal 'node' under minimal hook PATH (ENOENT on toolcache runners); fixed with whitespace-safe process.execPath and verified under PATH=/usr/bin:/bin. (2) #1149 PR #1153 failed all 3 OSes on tests/skills.test.mjs:51 asserting '/orchestrator does not edit worker code/' in SKILL.md because targeted local runs omitted tests/skills.test.mjs. (3) #1149 post-rebase onto #1150 pushed skills/autonomous-ai-agents/AGENTS.md chain 6 B over the 24,576 B warn cap; trimmed duplicate parenthetical before push. (4) #1150 R3 test fixture joined unrelated sentences with '\n' instead of '- ' bullets, creating a false logical-paragraph match. Going forward, run tests/skills.test.mjs + check-candidate.mjs after any SKILL.md/AGENTS.md edit and test hook fixtures under PATH=/usr/bin:/bin.
+
+### 3. How efficiently did we use tokens?
+
+Parallel 4-worktree execution with bounded two-stage reviews (Claude Opus 5.6 + AgY Gemini Neon second opinion) caught real defects early and preserved the calibrated 84-file tests/*.test.mjs inventory by placing new suites in modular helpers (tests/openspec-specialization.mjs, tests/review-annotated-diff.mjs). Supervising 4 full multi-round changes in one session triggered context compaction near PR #1153 merge; rotating immediately to a fresh 0%-context Wave-41 Supervisor per AGENTS.md section 9.
+
+### 4. What unexpected problems did we encounter?
+
+(1) Twice-observed Windows 6/12 CI flake in tests/delivery-operations-wave-train.mjs:1589 ('runner: preclaim recovery, lease, writer and challenge identity'): spawnSync(process.execPath, ['--version']).pid returned an exited PID that Windows recycled or kept briefly live to process.kill(dead, 0), throwing 'Error: Outstanding runner lease' on both PR #1152 (run 52317683132) and main a6d86b67 (run 52319583027). Root-caused and scheduled as Wave-41 top-priority fix brief fix-win-lease-flake-and-readme-headroom-01mayk1677kz2q8yprqmyegjmy. (2) Single transient Windows 11/12 flake in tests/review-incremental.test.mjs:314 (received 'supervisor-failed' vs 'receipt-invalid') on PR #1153 run 1 — watch for recurrence. (3) scripts/shard-weights.json pins the exact 84-file tests/*.test.mjs inventory; updated Wave-41 briefs to use modular .mjs helpers. (4) tests/delivery-runtime.test.mjs:508-536 enforces package-local import parity between implementer-runtime.mjs and delegated-delivery.mjs. (5) Minor CLI ergonomics: hc rm accepts one terminal per invocation; worktree-lifecycle.mjs subcommand is 'retire' (not 'remove'); WSL2 drvfs lock requires git mv + git add + wiki-check.mjs --strict.
+
+### 5. Which limits are approaching?
+
+README.md reached 15,186 / 15,200 B at 58159e46 (only 14 B below readmeWarnBytes: 15200 — critical near-miss targeted for immediate restoration to <= 14,750 B in Wave-41 P98 brief fix-win-lease-flake-and-readme-headroom-01mayk1677kz2q8yprqmyegjmy). skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md is 5,464 / 5,500 chars (36 chars left — watch closely in Wave-41 multi-model-review-cross-critique-round). skills/autonomous-ai-agents/AGENTS.md cumulative chain is 24,435 / 24,576 B (141 B headroom). check-candidate.mjs ok: true with 4 unchanged baseline headroomAlerts (openspec-delivery 49/60 files, wiki-delivery-sync 50/60 files, contained-independent-review/spec.md 41,851/38,250 B, openspec-integration/spec.md 38,778/38,250 B; 0 new alerts). scripts/worktree-lifecycle.mjs is 37,188 B; worktree-lifecycle-helpers.mjs is 16,930 B. runbooks/pitfalls.md stays minimal at 7/15 active external rules (0 untracked, 0 shipped fix links, needs_pruning: false).
+
+### 6. Which interruptions were unnecessary?
+
+Zero unnecessary Decision Cards emitted during Wave 40. All 4 changes completed under the Zero-Touch Wave-Train grant including on-brief Frozen-Plan continuations, companion rebases, Low-finding fixes, and archive PR merges. Answered the operator's mid-wave side question on cross-wiki update propagation without blocking Wave-40 execution.
+
+### 7. How should the plan change?
+
+Minted Wave-41 top-priority unblocking brief fix-win-lease-flake-and-readme-headroom-01mayk1677kz2q8yprqmyegjmy (priority 98; tests/delivery-operations-wave-train.mjs + README.md) to eliminate the twice-observed Windows 6/12 dead-PID lease flake (per pitfalls.md Rule 6) and restore >= 450 B of README.md headroom. Updated offline-local-skill-doctor-transcript-grader-01maye6m0n2jgck9nqt98j4mer (priority 85) and multi-model-review-cross-critique-round-01maye6m0nh59m0key46h04yd1 (priority 65) to use modular non-.test.mjs helpers (tests/wiki-skill-doctor.mjs, tests/review-cross-critique.mjs) so Wave-41 Drivers preserve the 84-file shard inventory. All 3 Wave-41 briefs are scope-disjoint for 3-way parallel execution; rotating cleanly to a fresh 0%-context Wave-41 Supervisor with waves_remaining: 4.
