@@ -13,8 +13,8 @@ stage: reviewing
 priority: 8
 depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
 prs: []
-next_action: Running Stage-1 Claude Opus 5.6 R2 re-gate on 53c95e03
-worktree_head: 53c95e030d6170fcb0647e4d0ea8a45ec23b7c0c
+next_action: Running Stage-1 Claude Opus 5.6 R3 re-gate on 41cb29a3
+worktree_head: 41cb29a3953c31817d22d4635733489506bf9350
 updated: 2026-12-28
 ---
 
