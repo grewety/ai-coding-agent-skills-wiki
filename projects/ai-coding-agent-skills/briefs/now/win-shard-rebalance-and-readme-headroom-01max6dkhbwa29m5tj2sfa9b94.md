@@ -9,13 +9,13 @@ scope_paths: README.md, scripts/limits.json, scripts/check-candidate.mjs, script
 scope_specs: none
 lane: now
 status: active
-stage: proposing
+stage: implementing
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: "Phase 1 proposal and charter-v1 planning review"
-worktree_head: 4b379238
+next_action: "Phase 2 implementation and local verification gates"
+worktree_head: 10bdc495
 updated: 2026-12-28
 ---
 
