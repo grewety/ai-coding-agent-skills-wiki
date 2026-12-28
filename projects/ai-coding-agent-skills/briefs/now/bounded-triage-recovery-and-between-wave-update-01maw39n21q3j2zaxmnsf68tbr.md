@@ -9,13 +9,13 @@ scope_paths: skills/delivery-operations/release-train-supervisor/, tests/deliver
 scope_specs: none
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 track: loop-improvement
 priority: 15
 depends_on: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
-prs: ""
-next_action: Execute Phase 2 implementation, tests, gates, and local commit
-worktree_head: 6722dda3
+prs: "1123"
+next_action: "Settle PR #1123 checks and review threads, then squash-merge"
+worktree_head: 4e0f5fac
 updated: 2026-12-28
 ---
 
