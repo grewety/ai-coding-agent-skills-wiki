@@ -9,11 +9,11 @@ scope_paths: mods/delivery-radar/
 scope_specs: none
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 3
 depends_on: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 prs: []
-next_action: Running Phase 1 planning in linked worktree (external store herdr-openspec-delivery-radar-openspec)
+next_action: Frozen Phase 1 (0-finding charter-v1); implementing in linked worktree
 worktree_head: e1556cce1dea2cabca00a901dd68b52d87a5d375
 updated: 2026-12-28
 ---
