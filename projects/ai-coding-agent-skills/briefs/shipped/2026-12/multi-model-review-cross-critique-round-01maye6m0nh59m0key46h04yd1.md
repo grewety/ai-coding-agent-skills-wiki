@@ -7,16 +7,21 @@ change_id: multi-model-review-cross-critique-round-01maye6m0nh59m0key46h04yd1
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1160
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, tests/review-cross-critique.mjs, tests/review-candidate.test.mjs
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 65
 depends_on: annotated-diff-review-grounding-and-rubric-01maye6m0ncn6q6q7h6a21w3cc
-prs: []
-next_action: "Phase 1 planning in progress"
-worktree_head: "58159e46"
+prs: "1165, 1166"
+next_action: none
+worktree_head: 3cf13dddc73948c9c0d950de26841d70d9e6f658
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: c9cd2dab
+review_gates_required: none
+receipt_sha256: none
+summary: Added opt-in bounded 1-round multi-model cross-critique protocol with durable pair custody, anonymized Proposal A/B critique prompts, and paired ledger settlement to autonomous-implementation-review 0.41.0 in autonomous-orchestration 1.31.0 (PR 1165, 1166)
 ---
 
 # Change Brief: Multi-model review cross-critique second round for contested findings
