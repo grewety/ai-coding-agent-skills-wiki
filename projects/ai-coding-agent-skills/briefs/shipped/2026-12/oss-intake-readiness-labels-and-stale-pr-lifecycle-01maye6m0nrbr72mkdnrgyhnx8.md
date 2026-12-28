@@ -7,16 +7,21 @@ change_id: oss-intake-readiness-labels-and-stale-pr-lifecycle-01maye6m0nrbr72mkd
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1168
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-oss-pr-lifecycle.mjs, skills/delivery-operations/wiki-delivery-sync/references/oss-pr-lifecycle.md, tests/wiki-oss-pr-lifecycle.mjs
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 60
 depends_on: offline-local-skill-doctor-transcript-grader-01maye6m0n2jgck9nqt98j4mer
-prs: []
-next_action: "Phase 1 planning in linked worktree (Wave-42 parallel slot B)"
-worktree_head: 3cf13dddc73948c9c0d950de26841d70d9e6f658
+prs: "1171, 1172"
+next_action: none
+worktree_head: 556a06d8a24caf008890e35d49b8e5fb00228d09
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 4aeb860a
+review_gates_required: none
+receipt_sha256: none
+summary: Added authenticated readiness-label intake states, bounded 3-review cap, and pure stateless 7/10/14-day stale-PR lifecycle helper + standalone CLI (wiki-delivery-sync 1.41.0, @grewety/delivery-wiki 1.41.0, delivery-operations 1.51.0) (PR 1171, 1172)
 ---
 
 # Change Brief: Public-OSS intake readiness labels, re-review cap, and stale-PR lifecycle helper
