@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-speedup-pr-resolution-and-retro-capture
 change_id: ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1118
+github_issue: "1118"
 scope_paths: skills/delivery-operations/release-train-supervisor/, tests/test-shards.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/fixture-durations.json, tests/fixture-shards.json, scripts/shard-weights.json
 scope_specs: none
-lane: now
-status: implementing
+lane: shipped
+status: shipped
 stage: finish
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: "1119"
+prs: "1119, 1121"
 next_action: "Watch PR #1119 CI and Aikido checks then merge"
 worktree_head: 9f13f117
-updated: 2026-12-27
+updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 9ecefa6bd157ed741f961d18101cd10dea6e4527
+review_gates_required: none
+receipt_sha256: none
+summary: "Rebalanced Windows CI shard 3/6 (-45% to -50% peak), added hosted CI timing audit to Q1 retrospective, and made grant-bound PR thread resolution explicit (release-train-supervisor 1.31.13)"
 ---
 
 # Change Brief: CI speedup checklist, zero-touch PR thread resolution, and Windows shard balance
