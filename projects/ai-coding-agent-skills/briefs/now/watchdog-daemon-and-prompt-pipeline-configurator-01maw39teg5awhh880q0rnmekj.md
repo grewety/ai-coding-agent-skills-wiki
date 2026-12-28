@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-tr
 scope_specs: release-train-supervision
 lane: now
 status: active
-stage: implementing
+stage: reviewing
 priority: 8
 depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
 prs: []
-next_action: Frozen Phase 1 (0-finding charter-v1); implementing in linked worktree
-worktree_head: 11a82171a2e289a95cb0a8d4864f71dee58d80a7
+next_action: Running Stage-1 Claude Opus 5.6 R1 code review on d7870cae
+worktree_head: d7870cae1fd0f4a053eded193df8d98246d55b55
 updated: 2026-12-28
 ---
 
