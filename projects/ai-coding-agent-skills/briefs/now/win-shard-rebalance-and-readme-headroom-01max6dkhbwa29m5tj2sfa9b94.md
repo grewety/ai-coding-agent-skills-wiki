@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: win-shard-rebalance-and-readme-headroom
 change_id: win-shard-rebalance-and-readme-headroom-01max6dkhbwa29m5tj2sfa9b94
-github_issue: null
+github_issue: 1125
 scope_paths: README.md, scripts/limits.json, scripts/check-candidate.mjs, scripts/shard-weights.json, tests/check-candidate.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: Confirm planning authority
-worktree_head: null
+next_action: "Phase 1 proposal and charter-v1 planning review"
+worktree_head: 4b379238
 updated: 2026-12-28
 ---
 
