@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: three-minute-ci-matrix-and-heavy-suite-split
 change_id: three-minute-ci-matrix-and-heavy-suite-split-01maxk8nw6fswp53aw6egbdzxa
 github_issue: 1131
-scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, scripts/fixture-duration-parity.mjs, scripts/matrix-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-helpers.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-wave-train.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
-scope_specs: none
+scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, CONTRIBUTING.md, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md, scripts/fixture-duration-parity.mjs, scripts/matrix-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-helpers.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-wave-train.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/publishing.test.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
+scope_specs: native-test-scheduling, ci-supply-chain
 lane: now
 status: active
 stage: proposing
@@ -14,7 +14,7 @@ track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: Phase 1 propose & freeze (#1131)
+next_action: Phase 1 R2 + charter-v1 R2 (A1 authorized)
 worktree_head: 6519a8f6
 updated: 2026-12-28
 ---
@@ -52,21 +52,21 @@ Bring the **median CI run time to `<= 3m + 10%` (`<= 3m18s` / `198s`) across ALL
    - `delivery-operations-supervisor-runner.test.mjs` (`537.0s` -> 4 files)
    - `delivery-operations-supervisor.test.mjs` (`416.7s` -> 3 files)
    - `delivery-operations-briefs.test.mjs` (`269.2s` -> 2 files)
-2. Expand the Blacksmith Windows matrix in `.github/workflows/ci.yml` from `6` to `12` shards (`blacksmith-4vcpu-windows-2025 (1/12)`..`(12/12)`), keeping GitHub-hosted fallback (`windows-latest (1/8)`..`(8/8)`) unchanged and updating `scripts/matrix-parity.mjs`, `.github/AGENTS.md`, and `tests/publishing.test.mjs` to stay coherent.
+2. Expand the Blacksmith Windows matrix in `.github/workflows/ci.yml` from `6` to `12` shards (`blacksmith-4vcpu-windows-2025 (1/12)`..`(12/12)`), keeping GitHub-hosted fallback (`windows-latest (1/8)`..`(8/8)`) unchanged and updating `scripts/matrix-parity.mjs`, `.github/AGENTS.md`, `CONTRIBUTING.md`, `tests/publishing.test.mjs`, and narrow OpenSpec spec deltas for `native-test-scheduling` and `ci-supply-chain` (authorized via Decision Card `A1`) to stay coherent.
 3. Update `tests/test-shards.mjs`, `scripts/fixture-duration-parity.mjs` (new suites in `expectedWorkerCounts` with `4` workers, NOT `legacySuites`), `scripts/test-shard.mjs` (12-shard `win32/12` placement separating all split heavy suites + balancing `darwin/2` so both macOS shards sit `<= 3m18s`, while preserving historical 77-file/78-file replay ceilings), `scripts/shard-weights.json` (proportional span apportionment following `calibration.deliveryOperationsSplit` across all four inventory-keyed span tables + additive PR `#1129` `run 52232731767` provenance while keeping historical run IDs/totals/ceilings/raw replays unchanged), `tests/fixture-durations.json`, `tests/fixture-shards.json`, `tests/test-shard.test.mjs`, `tests/workflow-hardening.test.mjs`, and `tests/check-candidate.test.mjs` (`fourWorkerSuites`).
 
 ## Hard Invariants
 
 - Never skip tests, relax assertions, or suppress genuine CI/security findings to shorten CI runtime.
-- Preserve 1-to-1 exact test/subtest/assertion inventory and aggregate V8 coverage across all split files.
-- Keep `tests/check-candidate.test.mjs` (`fourWorkerSuites`) and `tests/workflow-hardening.test.mjs` strictly aligned and passing locally before push.
-- Zero edits to `skills/**`, `openspec/specs/**`, `.claude-plugin/marketplace.json`, `CHANGELOG.md`, `docs/**`, or `README.md`.
+- Preserve 1-to-1 exact test/subtest/assertion inventory (exact 143-title Supervisor+runner SHA-256 `e06231d9...`) and aggregate V8 coverage across all split files, enforcing tighter per-suite peak-worker bounds (`<= 220,000 ms` on the suite holding the `219,733 ms` fixture, `<= 150,000 ms` on all other 6 runner/supervisor split suites, per Decision Card `A1`).
+- Keep `tests/check-candidate.test.mjs` (`fourWorkerSuites`), `tests/publishing.test.mjs`, and `tests/workflow-hardening.test.mjs` strictly aligned and passing locally before push.
+- Zero edits to `skills/**`, `.claude-plugin/marketplace.json`, `CHANGELOG.md`, `docs/**`, `README.md`, or root `AGENTS.md` (only narrow `A1`-authorized deltas for `native-test-scheduling` and `ci-supply-chain` plus `CONTRIBUTING.md`).
 - Zero new `headroomAlerts` in `node scripts/check-candidate.mjs --base origin/main --json`.
 
 ## Non-Goals
 
 - Changing skill runtime behavior or bumping skill/marketplace versions.
-- Modifying `openspec/specs/**`.
+- Modifying any OpenSpec specs outside the narrow `A1`-authorized `native-test-scheduling` and `ci-supply-chain` matrix-size scenarios.
 
 ## Done Looks Like
 
