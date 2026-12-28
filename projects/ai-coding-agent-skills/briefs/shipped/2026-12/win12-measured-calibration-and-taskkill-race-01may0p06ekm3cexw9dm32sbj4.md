@@ -7,16 +7,21 @@ change_id: win12-measured-calibration-and-taskkill-race-01may0p06ekm3cexw9dm32sb
 github_issue: 1137
 scope_paths: .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md, scripts/shard-weights.json, scripts/test-shard.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shard.test.mjs, tests/fixture-shards.json, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: native-test-scheduling
-lane: now
-status: active
-stage: planning
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 7
 depends_on: none
-prs: ""
-next_action: "Wave 38 Phase 1 planning (Issue #1137)"
-worktree_head: null
+prs: "1139, 1140"
+next_action: none
+worktree_head: 3390563ca2fb0827e1ef89137c627b07afc98192
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: edb3527de33b2f6f5783aaab85c20292514e4736
+review_gates_required: none
+receipt_sha256: none
+summary: Calibrated win32/12 shards with PR 1132/1135 spans, balanced win8 evaluation outlier via 86125ms zero-net swap (win8 cut -50.7% to 182s, peak 248s), fixed Windows taskkill ESRCH race, and reconciled 5 native-test-scheduling drift items (PR 1139, 1140; release-train-supervisor 1.31.16 in delivery-operations 1.49.23)
 ---
 
 # Change Brief: Calibrate `win32/12` with measured PR `#1132`/`#1135` spans, trim `win8` evaluation outlier, and fix Windows `taskkill` race in `agent-adapters`

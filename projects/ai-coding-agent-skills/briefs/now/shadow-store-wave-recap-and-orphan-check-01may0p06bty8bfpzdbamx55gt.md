@@ -9,13 +9,13 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-rec
 scope_specs: delivery-wiki
 lane: now
 status: active
-stage: planning
+stage: pr-open
 track: loop-improvement
 priority: 6
 depends_on: none
-prs: ""
-next_action: "Wave 38 Phase 1 planning (Issue #1138)"
-worktree_head: null
+prs: "1141"
+next_action: "Monitor PR #1141 CI, merge, and archive (Issue #1138)"
+worktree_head: e014d8da85aa4f6c2d3773456d9e41c476c492b9
 updated: 2026-12-28
 ---
 
