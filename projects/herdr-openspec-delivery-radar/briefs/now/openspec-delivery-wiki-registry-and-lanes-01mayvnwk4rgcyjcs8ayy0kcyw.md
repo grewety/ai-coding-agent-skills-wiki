@@ -9,12 +9,12 @@ scope_paths: mods/delivery-radar/
 scope_specs: none
 lane: now
 status: active
-stage: implementing
+stage: reviewing
 priority: 3
 depends_on: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 prs: []
-next_action: Frozen Phase 1 (0-finding charter-v1); implementing in linked worktree
-worktree_head: e1556cce1dea2cabca00a901dd68b52d87a5d375
+next_action: Running Stage-1 Claude Opus 5.6 R1 code review on 35fe2ac3
+worktree_head: 35fe2ac32d0289da07bb068a1406ed5374f3d15a
 updated: 2026-12-28
 ---
 
