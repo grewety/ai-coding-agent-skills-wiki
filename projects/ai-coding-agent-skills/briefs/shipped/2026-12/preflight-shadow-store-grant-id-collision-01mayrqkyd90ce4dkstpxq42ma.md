@@ -6,17 +6,22 @@ slug: preflight-shadow-store-grant-id-collision
 change_id: preflight-shadow-store-grant-id-collision-01mayrqkyd90ce4dkstpxq42ma
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1167
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, tests/delivery-operations-wave-train.mjs
-scope_specs: none
-lane: now
-status: active
-stage: proposing
+scope_specs: release-train-supervision
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 95
 depends_on: none
-prs: []
-next_action: "Phase 1 planning in linked worktree (Wave-42 parallel slot A)"
-worktree_head: 3cf13dddc73948c9c0d950de26841d70d9e6f658
+prs: "1169, 1170"
+next_action: none
+worktree_head: 391260dea297bea3203b88923d4497a3834d7a2a
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 119efef8
+review_gates_required: none
+receipt_sha256: none
+summary: Verified grant-bound vault shadow stores in wave-train.mjs preflight with canonical containment and storeOwnership checks (release-train-supervisor 1.31.18, delivery-operations 1.50.1) (PR 1169, 1170)
 ---
 
 # Change Brief: Allow registered vault shadow `store_id` in `wave-train` preflight `openspec_store` check
