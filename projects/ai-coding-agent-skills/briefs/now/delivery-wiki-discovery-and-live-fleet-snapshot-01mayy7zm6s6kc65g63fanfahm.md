@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/deli
 scope_specs: release-train-supervision
 lane: now
 status: active
-stage: implementing
+stage: reviewing
 priority: 12
 depends_on: none
 prs: []
-next_action: Phase 2 implementation (Wave-43)
-worktree_head: 556a06d8a24caf008890e35d49b8e5fb00228d09
+next_action: Stage-1 Opus 5.6 + Stage-2 Neon R1 independent reviews (Wave-43)
+worktree_head: d6e7de87fb568b3a056e17ec1bf4a622d317843f
 updated: 2026-12-28
 ---
 

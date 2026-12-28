@@ -7,14 +7,19 @@ change_id: windows-compat-and-mod-identity-01mayvnwk4avwt7pzm9ksp40hf
 github_issue: null
 scope_paths: mods/t3-inbox/, keys.json, README.md, RECIPE.md, .github/workflows/
 scope_specs: none
-lane: now
-status: active
-stage: implementing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
 priority: 1
 depends_on: none
-prs: []
-next_action: Phase 2 implementation in worktree (Wave-43)
-worktree_head: cb0282db70cf0d4a40bc9c935c071deb32083c70
+prs: "1"
+shipped_commit: 43ff1142
+review_gates_required: none
+receipt_sha256: none
+summary: Moved mod to delivery-radar with Windows/WSL2/POSIX icon lookup, ctrl-shift-s/cmd-shift-s shortcuts, checking() lifecycle guards, bilingual docs, and SHA-pinned Ubuntu+Windows CI (PR 1)
+next_action: none
+worktree_head: 43ff114288879e1abc7f01928f6aa2bb16777472
 updated: 2026-12-28
 ---
 
