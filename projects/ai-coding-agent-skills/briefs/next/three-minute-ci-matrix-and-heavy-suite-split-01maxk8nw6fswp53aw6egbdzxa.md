@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: three-minute-ci-matrix-and-heavy-suite-split
 change_id: three-minute-ci-matrix-and-heavy-suite-split-01maxk8nw6fswp53aw6egbdzxa
 github_issue: null
-scope_paths: .github/workflows/ci.yml, scripts/fixture-duration-parity.mjs, scripts/matrix-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-*.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-*.test.mjs, tests/delivery-operations-wave-train.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
+scope_paths: .github/workflows/ci.yml, scripts/fixture-duration-parity.mjs, scripts/matrix-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-wave-train.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
 scope_specs: none
 lane: next
 status: brief
