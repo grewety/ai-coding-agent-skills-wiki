@@ -9,13 +9,13 @@ scope_paths: scripts/fixture-duration-parity.mjs, scripts/shard-weights.json, sc
 scope_specs: none
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: ""
-next_action: Phase 2 implementation and local gates
-worktree_head: edfff957c8daa8736fe070810c0d4d521f42a66f
+prs: "1129"
+next_action: Watch PR 1129 CI checks, merge, and archive closure PR
+worktree_head: 141bd275b26d97d5c7bacf8a8236b4d5315524fd
 updated: 2026-12-28
 ---
 
