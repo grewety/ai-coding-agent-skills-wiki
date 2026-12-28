@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-32",
+  "date": "2026-12-28",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "verification.json",
+    "sha256": "2f2ebe08e0ae4ce0df3206017dbd9314bbb126ad06ad4f9a468bd0f4d430d8fb"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "friction.json",
+      "sha256": "94da1ccdf635ffefa12e1a909ca000897c52a541f483549148031dd46aa1cc33"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave-32 shipped two parallel disjoint changes (#1118 ci-speedup-pr-resolution-and-retro-capture-01mawsv14ph4212fvp9jdn9zz1 via PR #1119, and #1117 rescue-retrospective-across-mid-wave-rotations-01mawt3jh98q80vs8aexwaq9km via PR #1120) plus batched archive closure PR #1121 (main b599dc56) in ~1h15m wall time. Live GitHub Actions telemetry confirmed a 45%-50% Windows CI critical-path speedup on Verify skills (blacksmith-4vcpu-windows-2025 (3/6)): down from 19m52s (1192s, PR #1115) to 10m55s (655s, PR #1119, run 52188724468) and ~9m55s (PR #1120, run 52191933062), vs 2m13s on Ubuntu and 2m47s-5m07s on peer Windows shards.",
+    "preventable_roundtrips": "Four small preventable roundtrips occurred: (1) both Phase 1 plans needed charter-v1 R2 (no-op parity gate in #1118, hardcoded 1.39.14 pin at tests/delivery-operations-wave-train.mjs:539 for #1117); (2) initial supervisor-decision.json for #1117 omitted planCommit/planDigest and passed unsupported grant keys; (3) Opus 5.6 + Neon surfaced 6 Low findings in #1117 plus 2 post-rebase R2 lows (release-notes 1.49.19 pin and glued compiler-flag paths); (4) AGENTS.md union-merge briefly changed a regex-checked phrase and crossed the 24,576-byte cumulative warning by 44 bytes.",
+    "token_efficiency": "Parallel Phase 1/2 execution and batched archive closure PR #1121 avoided a second archive PR and review roundtrip. Proactive session-rotation.mjs check after PR #1120 measured 482 transcript lines (800 KB, compacted: false), enabling clean wave-boundary rotation to a 0%-context Wave-33 Supervisor. Shipped #1117 (wiki-delivery-sync 1.39.15) enables incremental Q1-Q7 retro-note capture for future waves.",
+    "unexpected_footguns": "(1) Calling pwsh.exe from WSL2 hung on stdin for brief-move, whereas calling Windows node.exe directly with WSLENV=VAULT_STATE and </dev/null succeeded in ~3s. (2) Codex workspace-write mounted Worktree B .git metadata read-only, resolved via host-side Supervisor commit. (3) Ambient /tmp/.git broke delivery-operations-supervisor.test.mjs:921 locally without TMPDIR=/var/tmp, and wiki-bootstrap-installers.test.mjs stalled >5m on WSL2 while passing in hosted CI. (4) install-local-skills.mjs --update hit a pre-existing conflicting Hermes hub registration for autonomous-implementation-review.",
+    "headroom_pressure": "Zero new headroomAlerts introduced at b86322b/b599dc56. Unchanged baseline alerts remain openspec-delivery (47/60 files), wiki-delivery-sync (50/60 files), contained-independent-review/spec.md (41851/38250), and openspec-integration/spec.md (38778/38250). skills/delivery-operations/AGENTS.md cumulative size sits near warning (~24,560/24,576 bytes). pitfalls.md remains minimal at 7/15 active external rules.",
+    "unnecessary_interruptions": "Zero human interruptions occurred during Wave 32; both changes completed end-to-end under 1-Touch Goal-Locked Autopilot and bounded Wave-Train authority.",
+    "plan_overhaul_actions": "Shipped and closed #1118 (PR #1119) and #1117 (PR #1120) plus batched archive PR #1121, unblocking Wave C bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr (priority 15) in briefs/next/ for Wave 33. No synthetic briefs minted."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "findings.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  }
+}
