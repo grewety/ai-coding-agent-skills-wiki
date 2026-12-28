@@ -5,15 +5,17 @@ project: ai-coding-agent-skills
 slug: watchdog-daemon-and-prompt-pipeline-configurator
 change_id: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
 github_issue: null
-scope_specs: none
-lane: later
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-supervision/spec.md
+scope_specs: release-train-supervision
+lane: next
 status: brief
 stage: brief
+priority: 8
 depends_on: bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr
 prs: []
-next_action: Confirm planning authority
+next_action: Ready for Wave 40
 worktree_head: null
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Change Brief: External Watchdog daemon and prompt-driven pipeline configurator

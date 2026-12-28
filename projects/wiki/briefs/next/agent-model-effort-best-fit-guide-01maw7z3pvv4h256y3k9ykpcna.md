@@ -7,13 +7,14 @@ change_id: agent-model-effort-best-fit-guide-01maw7z3pvv4h256y3k9ykpcna
 github_issue: null
 scope_paths: references/agent-model-routing.md, references/agent-cli-token-and-speed-best-practices.md
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
+priority: 6
 prs: []
-next_action: Confirm planning authority
+next_action: Ready for Wave 40 (linked wiki worktree)
 worktree_head: null
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Change Brief: Expand agent-model routing guide with per-model strengths and effort tiers
