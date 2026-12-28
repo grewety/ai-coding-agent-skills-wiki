@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: canonical-tightening-worktree-hook-adapters
 change_id: canonical-tightening-worktree-hook-adapters-01maye6m0npb2exjpnrmvz5ge5
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1151
 scope_paths: scripts/worktree-lifecycle.mjs, scripts/worktree-lifecycle-helpers.mjs, tests/worktree-lifecycle.test.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 88
 depends_on: none
 prs: []
-next_action: "Ready for Wave-Train planning"
-worktree_head: null
+next_action: "Phase 1 planning and charter-v1 gate"
+worktree_head: 20cc91851249a1bc242d4c2a35fafc8938327737
 updated: 2026-12-28
 ---
 

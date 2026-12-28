@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: annotated-diff-review-grounding-and-rubric
 change_id: annotated-diff-review-grounding-and-rubric-01maye6m0ncn6q6q7h6a21w3cc
-github_issue: null
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/, tests/review-annotated-diff.test.mjs, tests/review-candidate.test.mjs
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1149
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/, tests/review-annotated-diff.mjs, tests/review-candidate.test.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 95
 depends_on: none
 prs: []
-next_action: "Ready for Wave-Train planning"
-worktree_head: null
+next_action: "Phase 1 planning and charter-v1 gate"
+worktree_head: 20cc91851249a1bc242d4c2a35fafc8938327737
 updated: 2026-12-28
 ---
 

@@ -7,14 +7,14 @@ change_id: agent-model-effort-best-fit-guide-01maw7z3pvv4h256y3k9ykpcna
 github_issue: null
 scope_paths: references/agent-model-routing.md, references/agent-cli-token-and-speed-best-practices.md
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: implementing
 priority: 6
 depends_on: none
 prs: []
-next_action: Ready for Wave 40 (linked wiki worktree)
-worktree_head: null
+next_action: "Implementing guide updates in linked wiki worktree"
+worktree_head: d31d500664debb7101206400b0b2ffe06655ebf6
 updated: 2026-12-28
 ---
 

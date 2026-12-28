@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: skill-specialization-and-merge-risk-rubric
 change_id: skill-specialization-and-merge-risk-rubric-01maye6m0nmmpnn0pd4enkzgjw
-github_issue: null
-scope_paths: skills/software-development/openspec-delivery/, tests/openspec-specialization.test.mjs, tests/openspec-delivery.test.mjs
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1150
+scope_paths: skills/software-development/openspec-delivery/, tests/openspec-specialization.mjs, tests/openspec-delivery.test.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 90
 depends_on: none
 prs: []
-next_action: "Ready for Wave-Train planning"
-worktree_head: null
+next_action: "Phase 1 planning and charter-v1 gate"
+worktree_head: 20cc91851249a1bc242d4c2a35fafc8938327737
 updated: 2026-12-28
 ---
 
