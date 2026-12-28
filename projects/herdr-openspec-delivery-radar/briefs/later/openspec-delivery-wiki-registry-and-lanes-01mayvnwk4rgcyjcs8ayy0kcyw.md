@@ -1,5 +1,5 @@
 ---
-title: Change Brief — OpenSpec delivery wiki registry and live inbox/release-train lane counters
+title: Change Brief — Live delivery-wiki discovery and read-only inbox/release-train panel
 type: brief
 project: herdr-openspec-delivery-radar
 slug: openspec-delivery-wiki-registry-and-lanes
@@ -13,62 +13,56 @@ stage: brief
 priority: 3
 depends_on: windows-compat-and-mod-identity-01mayvnwk4avwt7pzm9ksp40hf
 prs: []
-next_action: Review brief and promote to next/ after baseline mod identity lands
+next_action: Review brief and promote to next/ once delivery-wiki fleet-status CLI lands
 worktree_head: null
 updated: 2026-12-28
 ---
 
-# Change Brief: OpenSpec delivery wiki registry and live inbox/release-train lane counters
+# Change Brief: Live delivery-wiki discovery and read-only inbox/release-train panel
 
 ## Goal
 
-Extend `herdr-openspec-delivery-radar` with an **OpenSpec Delivery Wiki Registry** panel that discovers and tracks delivery-wiki vaults under maintenance (across both native Windows and WSL2/remote machines) and displays live **Inbox / Intake** counts alongside **Release Train** ticket counts (`Now`, `Next`, `Later`, `Parked`) for every registered wiki and project.
+Extend `herdr-openspec-delivery-radar` with the **simplest, most robust, Windows/WSL2/macOS-interoperable** read-only **Delivery Wikis** panel: discover delivery wikis dynamically by user-configured `(roots, filter, maxDepth)` via **one** trusted installed CLI (`delivery-wiki fleet-status --json`) per host, and render live **Inbox / Intake** counts plus **Release Train** counts (`Now`, `Next`, `Later`, `Parked`) for every discovered wiki and project—with **zero central registry**, **zero disk counting cache**, **zero OS-specific shell commands**, and **zero direct vault/records file access** from the mod.
+
+Companion CLI contract tracked in `delivery-wiki-discovery-and-live-fleet-snapshot-01mayy7zm6s6kc65g63fanfahm`.
 
 ## Problem Context (Sanitized)
 
-- Operators maintaining multiple delivery wikis (each potentially managing several projects, including projects backed by external OpenSpec stores) have no single at-a-glance surface inside `herdr-app` showing where intake items are waiting or how full each release train is.
-- Machine-local OpenSpec & delivery-wiki metadata already exists across well-defined local files:
-  - **OpenSpec store registry:** `~/.local/share/openspec/stores/registry.yaml` (Linux/WSL2) and `%LOCALAPPDATA%\openspec\stores\registry.yaml` (Windows) — lists external OpenSpec stores.
-  - **OpenSpec projects index:** `~/.local/share/openspec/projects.json` (Linux/WSL2) and `%LOCALAPPDATA%\openspec\projects.json` (Windows).
-  - **Per-vault project bindings:** `<vault>/_meta/local.md` YAML frontmatter (`projects: [...]`), listing every project key, repository, `repository_root`, and optional `openspec_store` / `openspec_store_root` maintained by that wiki.
-  - **Per-project delivery lanes:** `<vault>/projects/<project>/briefs/{now,next,later,parked,contributed,shipped}/` and incoming envelopes under `<vault>/incoming/` (or project intake directories).
+- Static central wiki registries drift out of sync when vaults move or change, and OpenSpec's `stores/registry.yaml` intentionally knows nothing about delivery wikis or release trains.
+- Executing a discovered vault's own `scripts/wiki.mjs` is unsafe (a matching folder name becomes code execution) and breaks across mixed vault versions.
+- Windows, WSL2, and macOS differ in shell availability, path separators, and filesystem watcher reliability (`watchFolder` across WSL/DrvFs/SSH is unreliable). Keeping all filesystem walking and JSON reading inside one pure-Node CLI invoked via `exec(..., { on })` eliminates every cross-OS quirk.
 
 ## Scope
 
-1. **Delivery-Wiki Registry storage & auto-discovery (`delivery-registry.js`):**
-   - Store the operator's registered delivery wikis in `~/.config/herdr-app/data/delivery-wikis.json` (machine-local, never committed to git), with schema:
-     - `version: 1`
-     - `wikis: [{ id, label, machine, vaultPath, recordsRoot?, enabled }]`
-   - Provide **one-click Discovery / Import** that inspects:
-     - Existing OpenSpec local config files (`stores/registry.yaml` and `projects.json` on the active machine / WSL guest) to infer parent delivery wikis and registered projects.
-     - Active `spaces()` folders whose directory or parent contains `scripts/wiki.mjs` + `projects/` + `_meta/local.md`.
-     - Manual `+ Add wiki` (`pickFolder` or path input) and `Remove` / `Enable/Disable` controls.
-   - Read each registered wiki's `_meta/local.md` frontmatter (`projects: [...]`) and `projects/*/PROJECT.md` (read-only) to enumerate all maintained projects per wiki without duplicating project metadata.
-2. **Live Inbox / Intake & Release Train lane counters (`delivery-scan.js`):**
-   - For each enabled wiki (and its projects), compute asynchronously off the UI thread (gentle poll while `window()?.visible`, plus `watchFolder` on local/WSL vaults with timer fallback):
-     - **Inbox / Intake count:** pending files in `incoming/` (excluding `.gitkeep`/hidden files) plus any staged intake queue items reported by `wiki.mjs`.
-     - **Release Train counts:** `Now` (in-flight), `Next` (queued for wave), `Later` (backlog), `Parked`, and `Contributed` brief counts across `projects/<project>/briefs/<lane>/*.md` (preferring fast directory/frontmatter scan or `node scripts/wiki.mjs view --json` / `wave-plan --json` via `exec(..., { cwd, on, timeout })`).
-   - Show clear error/offline badges when a remote machine is disconnected or a vault path is unreachable without blocking other wikis.
-3. **Delivery Registry UI section (`delivery-view.js`):**
-   - Render a clean collapsible **Delivery Wikis** section in the sidebar (or toggleable view tab alongside the Attention-First Agents pane) showing:
-     - Per-wiki summary row: wiki label, **Inbox** badge (highlighted when `> 0`), **Now / Next / Later** counts, and expand chevron.
-     - Expanded per-project sub-rows showing individual project lane counts and click-to-focus matching Herdr space / Supervisor terminal.
-   - Plug into the `resolveAgentContext` hook so live Supervisor/Driver cards in the Agents section display their linked wiki/project pill.
+1. **Per-machine discovery settings (no registry, no cache) (`delivery-settings.js`):**
+   - Persist only user search preferences (`roots`, `filter` default `*-delivery-wiki`, `maxDepth` default `3`, keyed by Herdr machine name—never a cached vault list or counts).
+   - Simple settings popover to add/remove roots (`pickFolder` locally, plain path input for WSL/remote hosts), edit `filter` / `maxDepth`, and trigger manual Refresh.
+2. **Single-CLI batched polling (`delivery-client.js`):**
+   - Run **at most one in-flight process per host** via `exec("delivery-wiki", ["fleet-status", ...], { on, timeout })` (with configurable CLI path fallback):
+     - **Discovery + snapshot** (`--root <dir>... --filter <glob> --max-depth <n> --json`) on startup, settings change, manual refresh, or every ~5 minutes while visible.
+     - **Snapshot-only** (`--vault <dir>... --json` using the in-memory discovered list) on window-visible and a gentle visible-only timer (15s when any train is active, 45–60s when idle).
+   - Keep only the latest JSON response **in memory** with `observed_at_ms`; visibly indicate stale/offline/errored hosts without blocking healthy ones.
+3. **Read-only Delivery Wikis UI & agent context hook (`delivery-view.js`):**
+   - Render a collapsible **Delivery Wikis** section showing `wikis[] -> projects[]`:
+     - Wiki header: display alias, aggregate Inbox/Intake badge (highlighted when `> 0`), error/unsupported badge when present.
+     - Project row: project key, **Inbox/Intake** count, **Now / Next / Later / Parked** counts, and click-to-focus matching Herdr space or live Supervisor terminal (`terminals()`).
+   - Render `null` strictly as unavailable (`—` with reason tooltip), never `0`.
+   - Wire into Brief #2's `resolveAgentContext` hook so matching Supervisor/Driver agent cards show a compact wiki/project pill.
 4. **Tests:**
-   - Add offline fixture tests covering registry JSON read/write, OpenSpec `registry.yaml` / `_meta/local.md` parsing, lane & `incoming/` counting, malformed/missing vault isolation, and UI rendering with zero live filesystem or network dependencies.
+   - Offline unit tests covering per-machine settings, single-in-flight coalescing, `--root` vs `--vault` refresh cadence, `observed_at_ms` staleness, `null`-vs-`0` rendering, multi-project vaults, and visibility/`checking()` guards.
 
 ## Hard Invariants
 
-- All wiki and OpenSpec config reads in this brief are **strictly read-only** (never mutate `_meta/local.md`, `briefs/`, `stores/registry.yaml`, or `projects.json`).
-- Never poll while `window()?.visible === false` or during `checking() === true`; coalesce refreshes and enforce bounded command timeouts so `herdr-app` stays responsive.
-- Treat all scanned markdown/frontmatter/filenames as untrusted data (no shell interpolation; always pass argv arrays to `exec`).
-- Keep `~/.config/herdr-app/data/delivery-wikis.json` strictly local and out of any tracked repository.
+- **Never execute a discovered vault's own `scripts/wiki.mjs`**—call only the trusted installed CLI with explicit argv arrays.
+- **Zero OS-specific shell glue (`sh`, `find`, `pwsh`) and zero WSL↔Windows path translation** inside the mod; every host runs its own native `delivery-wiki fleet-status`.
+- **No disk counting cache and no central wiki registry file.**
+- **Strictly read-only in this brief**; guard all background work with `checking()` and pause timers when `window()?.visible === false`.
 
 ## Non-Goals
 
-- Mutating briefs, promoting lanes, or dispatching Drivers from this brief.
-- Wave-Train pause/resume and wave/time-budget controls (covered in the next brief).
+- Implementing `delivery-wiki fleet-status` itself (tracked in `delivery-wiki-discovery-and-live-fleet-snapshot-01mayy7zm6s6kc65g63fanfahm`).
+- Wave-Train status rendering and operator controls (tracked in `wave-train-budget-and-wave-controls-01mayvnwk48yncrty4p4700spt`).
 
 ## Done Looks Like
 
-- Registered delivery wikis (including hub and downstream `*-delivery-wiki` vaults across Windows and WSL2) appear in the sidebar with accurate live **Inbox/Intake** and **Now / Next / Later / Parked** counts, auto-discovery from OpenSpec/vault configs works, and offline fixture tests pass.
+- Configuring `(roots, filter, maxDepth)` discovers and renders live multi-project Inbox/Intake and `Now / Next / Later / Parked` counts across Windows, WSL2, and macOS via one trusted `delivery-wiki fleet-status` call per host, with zero disk cache and passing offline tests + `herdr-app check`.

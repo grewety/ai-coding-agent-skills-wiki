@@ -1,5 +1,5 @@
 ---
-title: Change Brief — Wave-Train wave count, wall-time budget visibility, and operator controls
+title: Change Brief — Wave-Train derived status, countdowns, and governance-safe controls
 type: brief
 project: herdr-openspec-delivery-radar
 slug: wave-train-budget-and-wave-controls
@@ -13,56 +13,58 @@ stage: brief
 priority: 4
 depends_on: openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw
 prs: []
-next_action: Review brief and promote to next/ after delivery wiki registry brief
+next_action: Review brief; ship Stage 1 read-only train telemetry first, keep mutations gated behind framework CLI support
 worktree_head: null
 updated: 2026-12-28
 ---
 
-# Change Brief: Wave-Train wave count, wall-time budget visibility, and operator controls
+# Change Brief: Wave-Train derived status, countdowns, and governance-safe controls
 
 ## Goal
 
-Extend the Delivery Wikis panel in `herdr-openspec-delivery-radar` with live **Wave-Train status, waves remaining, and wall-time / rolling budget management**, giving the operator safe, auditable controls right in the Herdr sidebar to inspect active trains, pause/resume trains, adjust wave and time budgets, and jump straight to the running Supervisor terminal.
+Keep Wave-Train visibility **simple, cross-platform, and strictly governance-safe**: render the **derived** Wave-Train status, remaining waves, local deadline countdown, and rolling spend/run budget already returned by `delivery-wiki fleet-status --json`, paired with one-click **Focus Supervisor** via native `herdr` `terminals()`. Defer any UI mutation controls (Stop-now / Drain / budget edits) cleanly to Stage 2 behind explicit framework CLI subcommands so the sidebar never mutates `grant.json` or raw `$RECORDS_ROOT` files.
+
+Companion read-only CLI contract tracked in `delivery-wiki-discovery-and-live-fleet-snapshot-01mayy7zm6s6kc65g63fanfahm`.
 
 ## Problem Context (Sanitized)
 
-- Active Wave-Trains run bounded loops (`waves_remaining`, `max_waves`, `max_wall_hours`, `deadline`, and `$RECORDS_ROOT/wave-train.pause`) alongside rolling project budgets (`node scripts/wiki.mjs budget-status --all-projects --json`) and per-wave state under `$RECORDS_ROOT/waves/<wave-id>/handover.md` and `state.json`.
-- Today checking how many waves or minutes remain, whether a train is paused, or extending/pausing a train requires opening a shell per wiki and running CLI commands manually.
-- Surfacing wave & budget telemetry directly beside the attention-first agent list lets the operator manage multiple autonomous delivery trains from one place without losing governance boundaries.
+- `grant.json`, the extension ledger (`wave-train-extensions.mjs`), verified claims, `runner.lock` / `state.json`, `wave-train.pause`, and rolling budget ledgers already hold authoritative state—there is no need for a duplicate bounds file or prose scraping.
+- Live Supervisor liveness on Windows, WSL2, and macOS is already observable natively inside `herdr-app` via `terminals()` (without cross-OS PID/heartbeat files).
+- Today `wave-train.pause` aborts the active wave immediately (`wave-train-runner.mjs:298`) rather than gracefully draining before the next claim; shipping read-only visibility + Focus Supervisor first gives immediate operator value across Windows/WSL2/macOS with zero governance risk.
 
 ## Scope
 
-1. **Wave-Train & Budget Telemetry (`delivery-budget.js`):**
-   - For each registered wiki/project (using its bound `$RECORDS_ROOT` / machine), read:
-     - **Rolling project budget:** `node scripts/wiki.mjs budget-status --all-projects --json` (usage, caps, circuit breaker state).
-     - **Active Wave-Train state:** inspect active Supervisor terminal metadata / latest `$RECORDS_ROOT/waves/*/handover.md` or wave-train state JSON for:
-       - Running / Paused / Idle status (detecting `$RECORDS_ROOT/wave-train.pause`).
-       - Active wave ID, `waves_remaining` / `max_waves`.
-       - Wall-time remaining / `deadline` / `max_wall_hours` (rendered as compact countdown e.g. `2w · 1h42m left`, turning warning color when `< 20%` budget remains).
-       - Linked live `hc` Supervisor terminal address (matched by `cwd` / `hc` labels / process command).
-2. **Safe Operator Controls (`delivery-controls.js`):**
-   - **Pause / Resume Wave-Train:** one-click toggle (with undo/toast feedback) that creates or removes the project's `$RECORDS_ROOT/wave-train.pause` kill-switch file through a safe, allowlisted operation (never killing running Driver processes abruptly; obeys the framework's clean halt-before-next-claim contract).
-   - **Budget Adjustment Dialog:** compact modal/popover allowing the operator to:
-     - View/edit rolling budget limits via `node scripts/wiki.mjs budget-status` CLI (strict argv array, validated finite numeric inputs, fail-closed on CLI error).
-     - Record/apply bounded wave/time extension (`+waves`, `+hours`) using the framework's documented budget/grant mechanism (or clearly surfacing when a running Wave-Train requires operator grant re-issue rather than silently editing unsigned state).
-   - **Focus Supervisor:** one-click jump (`pane.focus` / `agent.focus`) to the wiki's live Supervisor terminal, or open a new tab in the wiki folder when idle.
-3. **Sidebar Visual Integration (`delivery-view.js`):**
-   - Display a compact Wave-Train pill on each active wiki/project row: e.g. `▶ W3 · 2/3w · 1h40m` (green/accent), `⏸ Paused` (amber), or `Idle` (dim), plus quick-action hover buttons (`Pause/Resume`, `Budget`, `Focus Supervisor`).
+### Stage 1 — Read-Only Derived Telemetry & Focus Supervisor (v1)
+
+1. **Derived train & budget rendering (`delivery-train-view.js`):**
+   - Render per-project `train` and `budget` fields from `delivery-wiki fleet-status --json`:
+     - **State badge:** `running`, `held`, `ready`, `crashed`, `ended`, `idle`, or `unverified` (with reason tooltip; `null` renders as unavailable `—`, never `0`).
+     - **Separate `paused` boolean badge:** displayed alongside `state` because a train can be simultaneously running and paused.
+     - **Waves & wall-time pill:** `W3 · 2/3w · 1h42m`, ticking the countdown locally in JS from `deadline_ms` without extra CLI polls, highlighting warning state below 20% remaining.
+     - **Rolling budget summary:** surface `budget.paused` and warning `signals[]` (daily/weekly USD & run caps).
+2. **Cross-OS Supervisor terminal matching & focus:**
+   - Match each project's live Supervisor terminal natively via `herdr`'s `terminals()` (`cwd` matching the vault path on the same `machine`, preferring `supervisor-*` / `sup-*` names) and provide one-click **Focus Supervisor** (`pane.focus` / `agent.focus`), or open a tab in the vault folder when idle.
+
+### Stage 2 — Governance-Safe Operator Actions (Follow-Up, CLI-Backed)
+
+3. **Unambiguous Stop-Now / Drain & Extension handoff (`delivery-controls.js`):**
+   - Once the framework CLI exposes explicit, grant-bound mutation commands (clearly separating immediate `wave-train.pause` **"Stop now"** from any future graceful **Drain** marker), wire hover actions that invoke the trusted CLI bound to `(project, grant_sha256)` with confirmation.
+   - For wave/time extensions: never edit `grant.json`; focus the Supervisor terminal with a prefilled operator extension request (or call the framework's authorized extension CLI).
 4. **Tests:**
-   - Add offline fixture tests covering `budget-status --json` parsing, `wave-train.pause` detection & toggle, countdown formatting & low-budget warning thresholds, invalid input rejection in the budget dialog, and live Supervisor terminal matching.
+   - Offline fixture tests covering all train states + separate `paused` flag, local `deadline_ms` countdown ticking, `null`-safe rendering, cross-OS `terminals()` Supervisor matching, and `checking()` guards.
 
 ## Hard Invariants
 
-- **Never bypass OpenSpec/Wave-Train governance:** UI controls must only invoke documented CLI / kill-switch interfaces (`wave-train.pause`, `wiki.mjs budget-status`, `pane.focus`) and must never forge signed grants, skip `charter-v1`/review gates, or silently kill active Drivers.
-- **No shell injection:** All CLI calls use explicit argv arrays (`exec("node", ["scripts/wiki.mjs", ...], { cwd, on })`) with strict numeric validation and bounded timeouts.
-- **Fail closed & isolated:** Unreachable `$RECORDS_ROOT`, missing `budget-status` data, or cross-OS path mismatches surface a clear inline warning badge on that wiki only without crashing the sidebar.
-- Guard all mutations and probes with `checking()` so `herdr-app check` performs zero writes.
+- **Never write to `grant.json`, claims, or `$RECORDS_ROOT` directly from QuickJS.** All reads and future mutations go exclusively through the trusted CLI with argv arrays.
+- **Never conflate `paused` with `state`, and never mislabel immediate abort (`wave-train.pause`) as a graceful drain.**
+- **Zero OS-specific shell commands or PID probing** inside the Herdr mod.
+- **Guard all background work with `checking()`** and pause timers when `window()?.visible === false`.
 
 ## Non-Goals
 
-- Replacing the Supervisor loop or dispatching Drivers directly from the UI mod.
+- Implementing `delivery-wiki fleet-status` or new framework pause/drain commands (tracked in `ai-coding-agent-skills`).
 - Auto-approving `finish` publication authority or overriding Decision Cards from the sidebar.
 
 ## Done Looks Like
 
-- Every registered delivery wiki displays live Wave-Train status (`running`/`paused`/`idle`), remaining waves, wall-time countdown, and rolling budget usage; operators can safely Pause/Resume, inspect/adjust budgets, and jump to the live Supervisor terminal, with full offline test coverage.
+- Stage 1 displays accurate derived Wave-Train state, `paused` flag, remaining waves, local deadline countdown, rolling budget alerts, and one-click Focus Supervisor across Windows, WSL2, and macOS with zero disk cache and full offline unit tests.

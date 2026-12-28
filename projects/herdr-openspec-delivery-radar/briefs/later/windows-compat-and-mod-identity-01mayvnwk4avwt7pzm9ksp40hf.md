@@ -34,14 +34,15 @@ Establish `forgegod/herdr-openspec-delivery-radar` (Apache-2.0 fork of `JinJieBe
 ## Scope
 
 1. **Cross-platform project favicon lookup (`project.js`):**
-   - Avoid spawning `sh` / `base64` on native Windows spaces where POSIX shell tools are absent; probe local files via `readTextFile` / `fs/promises` (when local and readable) or guard/cache unavailable-shell detection per machine (`on`) so native Windows spaces never spam failing `sh` subprocesses.
-   - Preserve full favicon discovery on WSL2, Linux, macOS, and remote Unix machines (`on: machine`).
-   - Add unit tests in `check-inbox.cjs` covering native Windows path normalization (`C:\...`), missing `sh` fallback without repeated retries, and WSL2 Linux path lookup.
+   - Replace `sh` / `base64` shell-outs with pure cross-platform `readTextFile` / `fs/promises` probing when local (falling back cleanly to T3's monogram/folder icon on remote machines where shell tools are unavailable, cached per machine so failing spawns never repeat).
+   - Works identically on Windows (`C:\...`), WSL2, Linux, and macOS with zero OS-specific shell dependencies.
+   - Add unit tests in `check-inbox.cjs` covering native Windows path normalization (`C:\...`), missing-shell fallback without repeated retries, and WSL2/macOS/Linux path lookup.
 2. **Cross-platform keybinding & Windows/WSL2 install documentation (`keys.json`, `README.md`, `RECIPE.md`):**
    - Document platform-appropriate shortcuts (`ctrl-shift-s` on Windows/Linux, `cmd-shift-s` on macOS) and keep `tip.js` shortcut rendering accurate on Windows (`Ctrl+Shift+S`).
    - Document Windows + WSL2 installation into `~/.config/herdr-app/mods/` and `herdr-app check` verification.
    - Preserve Apache-2.0 license, upstream credit to `JinJieBeWater/herdr-t3-inbox`, and `RECIPE.md` / `preview.png` structure required by `herdr.dev/mods`.
-3. **Mod identity & repository hygiene:**
+3. **Mod identity, clean `herdr-app check`, & repository hygiene:**
+   - Guard background `cx.timer.every(...)` / async tasks inside `init()` with `if (!checking())` so `herdr-app check` exits cleanly without stranded-task warnings.
    - Decide and apply a consistent mod folder/command prefix (either keeping clean namespace separation from stock `t3-inbox` as `mods/delivery-radar/` with `delivery-radar.settle` or documented opt-in migration) so users can run it alongside or in place of stock `t3-inbox` without clobbering upstream files.
    - Add a lightweight GitHub Actions CI workflow running `node --test` on Linux and Windows.
 
