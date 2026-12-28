@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: split-supervisor-suite-across-windows-shards
 change_id: split-supervisor-suite-across-windows-shards-01max9hsfk06yktj204q5dwqxr
 github_issue: 1128
-scope_paths: scripts/fixture-duration-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-wave-train.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/fixture-durations.json, tests/fixture-shards.json
+scope_paths: scripts/fixture-duration-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-wave-train.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/workflow-hardening.test.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: none
 lane: now
 status: active
