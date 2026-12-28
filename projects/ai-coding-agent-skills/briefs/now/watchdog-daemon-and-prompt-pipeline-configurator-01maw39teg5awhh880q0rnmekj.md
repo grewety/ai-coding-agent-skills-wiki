@@ -9,11 +9,11 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-tr
 scope_specs: release-train-supervision
 lane: now
 status: active
-stage: reviewing
+stage: finishing
 priority: 8
 depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
-prs: []
-next_action: Running Stage-1 Claude Opus 5.6 delta R5 re-gate on 64dbbff2
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1183]
+next_action: Waiting for PR #1183 CI and Aikido checks to settle for merge and archive
 worktree_head: 64dbbff2e6409e95b82ea2fcca3dd352dd2459fe
 updated: 2026-12-28
 ---
