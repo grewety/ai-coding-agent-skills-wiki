@@ -11,6 +11,7 @@ lane: next
 status: brief
 stage: brief
 priority: 6
+depends_on: none
 prs: []
 next_action: Ready for Wave 40 (linked wiki worktree)
 worktree_head: null
