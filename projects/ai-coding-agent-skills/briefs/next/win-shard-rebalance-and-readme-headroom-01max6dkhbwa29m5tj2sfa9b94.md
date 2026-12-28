@@ -7,7 +7,7 @@ change_id: win-shard-rebalance-and-readme-headroom-01max6dkhbwa29m5tj2sfa9b94
 github_issue: null
 scope_paths: README.md, scripts/limits.json, scripts/check-candidate.mjs, scripts/shard-weights.json, tests/check-candidate.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 track: loop-improvement
