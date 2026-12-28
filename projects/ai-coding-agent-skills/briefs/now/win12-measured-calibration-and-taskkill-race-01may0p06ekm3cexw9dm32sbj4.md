@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: win12-measured-calibration-and-taskkill-race
 change_id: win12-measured-calibration-and-taskkill-race-01may0p06ekm3cexw9dm32sbj4
-github_issue: null
+github_issue: 1137
 scope_paths: .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md, scripts/shard-weights.json, scripts/test-shard.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shard.test.mjs, tests/fixture-shards.json, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: native-test-scheduling
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 track: loop-improvement
 priority: 7
 depends_on: none
 prs: ""
-next_action: Ready for Wave 38
+next_action: "Wave 38 Phase 1 planning (Issue #1137)"
 worktree_head: null
 updated: 2026-12-28
 ---

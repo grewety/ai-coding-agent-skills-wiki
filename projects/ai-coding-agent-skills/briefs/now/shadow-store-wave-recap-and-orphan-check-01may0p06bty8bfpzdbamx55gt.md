@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: shadow-store-wave-recap-and-orphan-check
 change_id: shadow-store-wave-recap-and-orphan-check-01may0p06bty8bfpzdbamx55gt
-github_issue: null
+github_issue: 1138
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/wiki-bootstrap-installers.test.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/delivery-wiki/spec.md
 scope_specs: delivery-wiki
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 track: loop-improvement
 priority: 6
 depends_on: none
 prs: ""
-next_action: Ready for Wave 38
+next_action: "Wave 38 Phase 1 planning (Issue #1138)"
 worktree_head: null
 updated: 2026-12-28
 ---
