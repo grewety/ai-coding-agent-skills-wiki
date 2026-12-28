@@ -40,3 +40,17 @@ Warp is not just a terminal/editor or an Orca alternative; it spans three layers
 - **Warp Cloud / Oz Factory SaaS or AGPL client coupling:** Cloud account/API-key dependency and AGPL-3.0 client licensing conflict with our local-first, zero-daemon, MIT/Node-ESM portability.
 - **Flat `specs/<TICKET>/product.md + tech.md` layout:** Duplicates OpenSpec's structured `proposal` / `specs` / `design` / `tasks` delta and archive lifecycle.
 - **GUI autonomy speedbumps (`QUALITY-512`) and desktop Sentry telemetry:** Desktop UX discoverability concerns outside headless fail-closed release trains.
+
+## Adopted Briefs (Prioritized for Disjoint-Package Parallelism)
+
+- **Wave Group 1 (5-way parallel alongside Wave D Watchdog):**
+  1. [[annotated-diff-review-grounding-and-rubric-01maye6m0ncn6q6q7h6a21w3cc]] (`priority: 95`, `autonomous-implementation-review`)
+  2. [[skill-specialization-and-merge-risk-rubric-01maye6m0nmmpnn0pd4enkzgjw]] (`priority: 90`, `openspec-delivery`)
+  3. [[canonical-tightening-worktree-hook-adapters-01maye6m0npb2exjpnrmvz5ge5]] (`priority: 88`, `scripts/worktree-lifecycle*.mjs`)
+  4. [[offline-local-skill-doctor-transcript-grader-01maye6m0n2jgck9nqt98j4mer]] (`priority: 85`, `wiki-delivery-sync`)
+- **Wave Group 2 (3-way parallel follow-up):**
+  5. [[cross-harness-native-usage-telemetry-01maye6m0n79x1srdm6hpbb6s8]] (`priority: 7`, `release-train-supervisor`, runs after Wave D Watchdog)
+  6. [[multi-model-review-cross-critique-round-01maye6m0nh59m0key46h04yd1]] (`priority: 65`, `autonomous-implementation-review`, depends on #1)
+  7. [[oss-intake-readiness-labels-and-stale-pr-lifecycle-01maye6m0nrbr72mkdnrgyhnx8]] (`priority: 60`, `wiki-delivery-sync`, depends on #4)
+- **Wave Group 3 (post-Watchdog & usage follow-up):**
+  8. [[watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7]] (`priority: 5`, `release-train-supervisor`, depends on Wave D Watchdog)
