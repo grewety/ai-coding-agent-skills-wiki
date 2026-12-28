@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/deli
 scope_specs: release-train-supervision
 lane: now
 status: active
-stage: reviewing
+stage: pr-open
 priority: 12
 depends_on: none
-prs: []
-next_action: Stage-1 Opus 5.6 + Stage-2 Neon R1 independent reviews (Wave-43)
-worktree_head: d6e7de87fb568b3a056e17ec1bf4a622d317843f
+prs: "1174"
+next_action: Watch PR 1174 CI checks and settle Aikido Deep Review
+worktree_head: d086bbc8f5a934c192b524f7c25199186f0503c4
 updated: 2026-12-28
 ---
 
