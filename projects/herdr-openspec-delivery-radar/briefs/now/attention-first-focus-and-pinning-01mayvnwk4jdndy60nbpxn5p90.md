@@ -7,14 +7,14 @@ change_id: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
 github_issue: null
 scope_paths: mods/delivery-radar/
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 2
 depends_on: none
 prs: []
-next_action: Ready for Wave-Train planning (windows-compat-and-mod-identity shipped at 43ff1142)
-worktree_head: null
+next_action: Running Phase 1 planning in linked worktree (external store herdr-openspec-delivery-radar-openspec)
+worktree_head: 43ff114288879e1abc7f01928f6aa2bb16777472
 updated: 2026-12-28
 ---
 

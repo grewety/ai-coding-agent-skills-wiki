@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: split-release-train-supervision-spec
 change_id: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1176
 scope_paths: openspec/specs/release-train-supervision/, openspec/specs/delivery-wiki/, openspec/specs/delivery-wiki-fleet-status/
 scope_specs: release-train-supervision
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 10
 depends_on: none
 track: loop-improvement
 prs: []
-next_action: Ready for Wave-Train planning (unblocks watchdog-daemon)
-worktree_head: null
+next_action: Running Phase 1 planning in linked worktree
+worktree_head: 5a6b478d6cf7113b9ed7340dcc831b110d74a0d8
 updated: 2026-12-28
 ---
 

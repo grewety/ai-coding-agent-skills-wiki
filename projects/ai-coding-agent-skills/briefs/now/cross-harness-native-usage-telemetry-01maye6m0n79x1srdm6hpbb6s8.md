@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: cross-harness-native-usage-telemetry
 change_id: cross-harness-native-usage-telemetry-01maye6m0n79x1srdm6hpbb6s8
-github_issue: null
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/harness-usage.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-recap-proof.mjs, tests/harness-usage.test.mjs
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1177
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/harness-usage.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-recap-proof.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, tests/harness-usage.mjs, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, skills/delivery-operations/AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 7
 depends_on: none
 prs: []
-next_action: "Ready for Wave-Train planning"
-worktree_head: null
+next_action: Running Phase 1 planning in linked worktree
+worktree_head: 5a6b478d6cf7113b9ed7340dcc831b110d74a0d8
 updated: 2026-12-28
 ---
 
