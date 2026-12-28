@@ -3,7 +3,7 @@ title: AI Coding Agent CLI Best Practices — Token Efficiency & Execution Speed
 type: reference
 tags: [architecture, best-practices, tokens, performance, antigravity, codex, claude-code, grok, release-train]
 date: 2026-12-05
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # AI Coding Agent CLI Best Practices — Token Efficiency & Execution Speed
@@ -18,7 +18,7 @@ updated: 2026-12-22
 4. **Targeted-first, full-suite-once verification:** Run focused tests (`node --test tests/<affected>.test.mjs`) during red-green-refactor iterations; run the full test/build/validation suite once at candidate freeze and gate capture. Pipe or bound noisy terminal logs rather than dumping thousands of lines into context.
 5. **One task, one clean session:** Rotate Drivers at phase boundaries (`Phase 1` → `Phase 2` → `PR-fix`) and compact proactively at `60–70%` context utilization before reasoning quality degrades past `80%`.
 6. **Prune per-turn static overhead:** Keep root `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` terse and directive (exact commands + hard invariants, zero conversational fluff) and disable unused MCP servers—every mounted MCP adds thousands of tool-schema tokens to every single turn.
-7. **Right-size model & reasoning effort per phase:** Match heavy frontier models (`claude-opus-5-6`, `gpt-6.3-astra`, `gemini-4-neon`) to architecture and independent review; use balanced `medium` effort (`gpt-6.2-sol`, `claude-sonnet-5-5-medium`, `gemini-4-carbon-medium`) for implementation and fast low-effort models (`gpt-6-luna`, `gemini-4-hydrogen-low`) for mechanical/docs/closure work (see [[references/agent-model-routing]]).
+7. **Right-size model & reasoning effort per phase:** Use `low` for mechanical/docs/archive closure, `medium` for default planning/coding/review, and `high` for security, concurrency, hard debugging, or an explicit tag. Start on a capable model; increase effort for verified depth misses, and increase model tier or switch families for contract/specification/architecture misunderstandings. Automatic retries stop at `high`; `xhigh`/`max` require explicit operator approval (see [[references/agent-model-routing]] and [[bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr]]).
 
 ## 2. Google Antigravity CLI (`agy`)
 
@@ -28,7 +28,7 @@ Grounded in [Antigravity CLI Best Practices](https://antigravity.google/docs/cli
 - **Control context & quota actively:**
   - Start fresh sessions for distinct tasks; use `/compact` with a focus cue before switching sub-tasks, `/btw [question]` for isolated side queries that must not pollute main context, and `/usage` + `/context` to watch headroom.
   - Keep `GEMINI.md` / workspace rules concise (loaded every turn).
-- **Tune `/effort` and model family:** Use `medium` effort for routine implementation and Supervisor orchestration, `low` / `gemini-4-hydrogen` for trivial edits, and reserve `high`/`xhigh` for hard multi-file debugging.
+- **Tune `/effort` and model family:** Use `medium` effort for routine implementation and orchestration (except the permanent wiki Supervisor, pinned to `gemini-4-hydrogen-high --effort high`, and pinned `gemini-4-neon-high --effort high` coding/review routes), `low` / `gemini-4-hydrogen` for trivial edits, and `high` for security, concurrency, hard debugging, or an explicit tag. Automatic escalation is capped at `high`; `xhigh`/`max` require explicit operator approval. A missed check calls for more effort on the same capable model; a misunderstood contract or repeated family blind spot calls for a model-tier increase or family switch.
 - **Tie execution to a local verification loop:** Always specify the exact test command (`npm test`, `node --test ...`, `node scripts/wiki-check.mjs --strict`) so `agy` iterates locally without manual back-and-forth.
 - **Static read-only headless audits:** For cross-family second-opinion reviews, invoke `agy --model claude-opus-5-5-medium --mode plan --disable-slash-commands --settings <deny-command.json> "--print=<prompt>"` so zero shell commands or redundant 5-minute test runs fire inside the print timeout (Pitfalls `#43`, `#48`).
 
@@ -43,7 +43,7 @@ Grounded in [ChatGPT / Codex Best Practices](https://learn.chatgpt.com/guides/be
   4. **Acceptance Test** (exact commands that prove done)
 - **Progressive disclosure via disk-backed state:** Keep long instructions in `$RECORDS_ROOT/changes/<change_id>/phase1-instructions.md` and progress in `tasks.md` / `driver-handover.json`; pass only a `<= 300–500`-char 1-line trigger into Orca/Herdr so TUI bracketed paste never stalls (Pitfall `#44`).
 - **Micro-diffs & prefix-safe tooling:** Prefer `apply_patch` over full-file rewrites; never emit shell heredocs (`<<EOF`) or compound `set -e` wrappers that defeat `--approve-for-me` Auto-review prefix allow-rules and burn approval roundtrips.
-- **Balance reasoning effort & speed modes:** Default to `medium` (`gpt-6.2-sol`) for Phase 2 coding; reserve `high`/`xhigh` (`gpt-6.2-astra`) for complex debugging or reviews. Use `/fast` (`service_tier = "fast"`) selectively when wall-clock speed matters more than rolling-window burn.
+- **Balance reasoning effort & speed modes:** Default to `medium` (`gpt-6.2-sol`) for Phase 2 coding; use `gpt-6.3-astra` at `medium` by default and `high` for targeted complex debugging or reviews. Automatic escalation is capped at `high`; `xhigh`/`max` need explicit operator approval. Use `/fast` (`service_tier = "fast"`) selectively when wall-clock speed matters more than rolling-window burn.
 - **Pre-bundle every phase grant & cap up front:** Include exact integrated token-mode budgets, `maxRounds`, `maxPackets`, and `host.json` `tokenQualification` metadata in turn 1 so Drivers never pause to ask clarifying questions.
 - **Disable startup modals & memory mounts on autonomous Drivers:** Launch with `-c check_for_update_on_startup=false` (Pitfall `#40`) and zero external memory MCPs.
 

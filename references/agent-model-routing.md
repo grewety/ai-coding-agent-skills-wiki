@@ -3,7 +3,7 @@ title: Role-Based Agent & Model Routing Reference
 type: reference
 tags: [architecture, routing, agents, models, release-train, subscriptions]
 date: 2026-12-01
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Role-Based Agent & Model Routing Reference
@@ -35,6 +35,38 @@ Separate routine subscription-backed workloads from token-priced gateways:
 | **Hermes + Nous Portal (`hermes`)** | **Token-priced** (Nous Portal usage) | Single OAuth login (`hermes setup --portal`) covering hundreds of models + bundled **Tool Gateway** (cloud browser, web search, image gen) with dynamic backend routing and `/model` switching. | **Special tasks:** research/web-heavy autonomous runs, specialized multi-profile overflow when OpenAI/Google windows throttle | Token-priced — reserve for special tasks. Keep external memory disabled on autonomous execution Drivers and isolated reviewers per [[runbooks/adapters/README]]. |
 
 ## 3. Recommended Role-Based Routing Matrix
+
+### Best-Fit Task & Effort Guide
+
+Use the model that can handle the task at its baseline effort. Effort adds depth within a model; it does not replace a more capable model when the task is misunderstood.
+
+| Agent / model | Best-fit work | Sweet-spot effort | Known cliff / routing note |
+| :--- | :--- | :--- | :--- |
+| `codex` — `gpt-6-luna` / `Codex-Spark` | Mechanical edits, docs, archive closure | `low` | Move to a stronger model for reasoning-heavy changes. Spark is a speed-focused preview where provisioned. |
+| `codex` — `gpt-6.1-terra` | Planning, orchestration, visual/computer-use work | `medium` | Prefer `gpt-6.2-sol` for balanced implementation. |
+| `codex` — `gpt-6.2-sol` | Balanced coding and routine debugging | `medium` | Raise effort for a verified missed check; change tier for a misunderstood contract. |
+| `codex` — `gpt-6.3-astra` | Complex implementation, deep review, architecture | `medium` default; `high` targeted | Reserve `high` for a specific depth gap; `xhigh`/`max` require explicit operator approval. |
+| `claude` — `claude-haiku-5-5` | Fast lightweight classification and mechanical checks | `low` | Escalate model for nuanced analysis or complex implementation. |
+| `claude` — `claude-sonnet-5-6` | Balanced coding and analysis | `medium` | Escalate to Opus or another family for architectural ambiguity. |
+| `claude` — `claude-opus-5-6` | Primary independent review and high-stakes architecture | `medium` default; `high` targeted | Direct-CLI host OAuth review is `receipt-only`; keep host pins in `_meta/local.md`. |
+| `agy` — `gemini-4-hydrogen` | Lightweight edits; permanent wiki Supervisor default | Supervisor `gemini-4-hydrogen-high` at `high`; lightweight edits `low`/`medium` | Keep Supervisor pin at `gemini-4-hydrogen-high --effort high`; use stronger tier for complex reasoning. |
+| `agy` — `gemini-4-carbon` | Balanced coding and review | `medium`; `high` targeted | Use Neon for deep reasoning or repeated family blind spots. |
+| `agy` — `gemini-4-neon` | Deep reasoning, complex coding, and independent / post-R1 second-opinion review | `high` pinned exception (`gemini-4-neon-high --effort high`) for coding/review/post-R1; `medium` for lighter bounded tasks | Expensive in latency/context; keep pinned `high` for complex coding/review and use `gemini-4-carbon` (`medium`) for routine work. |
+| `agy` — `claude-sonnet-5-5` / `claude-opus-5-5` | Cross-family fallback coding or review | `medium` | Use as a family switch when Gemini misses a contract or repeats a blind spot. |
+| `agy` — `gemini-pro-orchestrator-*` | Orchestration fallback | Provider default / `medium` where supported | Orchestration focused; route implementation to a coding model. |
+| `grok` | 500K-context exploration and fallback | `medium` for bounded tasks | Keep active prompts below the 200K soft threshold. Large inline review packets can time out at `medium`/`high`, truncate JSON at `low`, and spending limits can return HTTP `403`. |
+| `mcode` — `minimax/MiniMax-M4` | Operator-requested cross-family read-only review | `medium` | Use `--mode lightweight --no-ptc`, generous `--max-tokens` headroom for interleaved `<think>` and final JSON; never use `--permission off` or `mcode.ps1` stdin pipes. |
+
+### Baseline & Retry Escalation
+
+- **Three-tier baseline:** `low` for mechanical/docs/archive closure; `medium` for default planning, coding, and review; `high` for security, concurrency, hard debugging, explicit tags, or explicitly pinned high-effort defaults (the permanent wiki Supervisor `gemini-4-hydrogen-high --effort high` and `gemini-4-neon-high --effort high` coding/review/post-R1 routes).
+- **Capable-model-first:** Start on a model capable of the task, usually at `medium`. For a verified depth miss (a missed file, test, or edge-case check), increase effort on that same model: `low` → `medium` → `high`.
+- **Choose the right escalation axis:** For a contract, specification, or architectural misunderstanding—or a repeated model-family blind spot—step up the model tier or switch families. Do not retry the same misunderstanding at higher effort alone.
+- **Automatic ceiling:** Auto-escalation stops at `high`. `xhigh` and `max` are reserved strictly for explicit operator approval.
+
+This policy is aligned with [[bounded-triage-recovery-and-between-wave-update-01maw39n21q3j2zaxmnsf68tbr]].
+
+### Phase-Based Routing Matrix
 
 Because the Supervisor rotates Drivers into fresh tabs at clean phase boundaries (`Phase 1` → `Phase 2` → `PR-fix` / `Review`), select the agent + model per phase:
 
