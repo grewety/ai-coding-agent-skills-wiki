@@ -7,14 +7,19 @@ change_id: agent-model-effort-best-fit-guide-01maw7z3pvv4h256y3k9ykpcna
 github_issue: null
 scope_paths: references/agent-model-routing.md, references/agent-cli-token-and-speed-best-practices.md
 scope_specs: none
-lane: now
-status: active
-stage: implementing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
+shipped_commit: 776339a19a4ba3860b925742669039b204f6e94a
+review_gates_required: none
+receipt_sha256: none
+summary: "Expanded agent-model-routing.md and agent-cli-token-and-speed-best-practices.md with per-agent/model best-fit effort matrix, orthogonal model-vs-effort rule, and high-capped retry escalation (776339a; Claude Opus 5.6 R2 0-finding approved)"
 priority: 6
 depends_on: none
 prs: []
-next_action: "Implementing guide updates in linked wiki worktree"
-worktree_head: d31d500664debb7101206400b0b2ffe06655ebf6
+next_action: none
+worktree_head: null
 updated: 2026-12-28
 ---
 
