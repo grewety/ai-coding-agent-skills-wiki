@@ -7,14 +7,19 @@ change_id: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1182
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner-stages.mjs, skills/delivery-operations/release-train-supervisor/scripts/pipeline-schema.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/pr-watch-snapshot.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-lifecycle.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-extensions.mjs, skills/delivery-operations/release-train-supervisor/scripts/triage-recovery.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-supervision/spec.md
 scope_specs: release-train-supervision
-lane: now
-status: active
-stage: finishing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
 priority: 8
 depends_on: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1183]
-next_action: "Waiting for PR #1183 CI and Aikido checks to settle for merge and archive"
-worktree_head: 5c6baff0fde6cb90bf362930f5f8b42978048f41
+prs: "1183, 1184"
+shipped_commit: 0467935d
+review_gates_required: none
+receipt_sha256: none
+summary: Implemented external Watchdog daemon (wave-train-watchdog.mjs) and prompt-driven pipeline configurator (wave-train-pipeline.mjs) with live runner liveness and deadline tracking in PR 1183 and archived in PR 1184
+next_action: none
+worktree_head: ab18b924182720d7bf4a39fca8cc662a2341851b
 updated: 2026-12-28
 ---
 
