@@ -9,11 +9,11 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/deli
 scope_specs: release-train-supervision
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 12
 depends_on: none
 prs: []
-next_action: Phase 1 proposal and freeze (Wave-43)
+next_action: Phase 2 implementation (Wave-43)
 worktree_head: 556a06d8a24caf008890e35d49b8e5fb00228d09
 updated: 2026-12-28
 ---

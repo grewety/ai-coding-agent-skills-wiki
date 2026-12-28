@@ -9,11 +9,11 @@ scope_paths: mods/t3-inbox/, keys.json, README.md, RECIPE.md, .github/workflows/
 scope_specs: none
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 1
 depends_on: none
 prs: []
-next_action: Phase 1 proposal and freeze in external store (Wave-43)
+next_action: Phase 2 implementation in worktree (Wave-43)
 worktree_head: cb0282db70cf0d4a40bc9c935c071deb32083c70
 updated: 2026-12-28
 ---
