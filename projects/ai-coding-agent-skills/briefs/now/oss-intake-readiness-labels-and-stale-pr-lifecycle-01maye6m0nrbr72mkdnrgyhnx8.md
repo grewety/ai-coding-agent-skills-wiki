@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: oss-intake-readiness-labels-and-stale-pr-lifecycle
 change_id: oss-intake-readiness-labels-and-stale-pr-lifecycle-01maye6m0nrbr72mkdnrgyhnx8
-github_issue: null
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/references/oss-pr-lifecycle.md, tests/wiki-oss-pr-lifecycle.test.mjs
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1168
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-oss-pr-lifecycle.mjs, skills/delivery-operations/wiki-delivery-sync/references/oss-pr-lifecycle.md, tests/wiki-oss-pr-lifecycle.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 60
 depends_on: offline-local-skill-doctor-transcript-grader-01maye6m0n2jgck9nqt98j4mer
 prs: []
-next_action: "Ready for Wave-Train planning"
-worktree_head: null
+next_action: "Phase 1 planning in linked worktree (Wave-42 parallel slot B)"
+worktree_head: 3cf13dddc73948c9c0d950de26841d70d9e6f658
 updated: 2026-12-28
 ---
 
