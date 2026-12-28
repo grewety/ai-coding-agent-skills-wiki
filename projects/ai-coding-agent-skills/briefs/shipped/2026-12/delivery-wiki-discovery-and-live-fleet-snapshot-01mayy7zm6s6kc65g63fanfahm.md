@@ -7,14 +7,19 @@ change_id: delivery-wiki-discovery-and-live-fleet-snapshot-01mayy7zm6s6kc65g63fa
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1173
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/release-train-supervisor/scripts/, packages/delivery-wiki-cli/, tests/
 scope_specs: release-train-supervision
-lane: now
-status: active
-stage: pr-open
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
 priority: 12
 depends_on: none
-prs: "1174"
-next_action: Watch PR 1174 CI checks and settle Aikido Deep Review
-worktree_head: d086bbc8f5a934c192b524f7c25199186f0503c4
+prs: "1174, 1175"
+shipped_commit: e1855e75
+review_gates_required: none
+receipt_sha256: none
+summary: Added cross-platform read-only delivery-wiki fleet-status CLI (zero-cache vault discovery, optional local records_root, lane counts, derived train bounds, rolling budgets) in PRs 1174 and 1175
+next_action: none
+worktree_head: 5a6b478d6cf7113b9ed7340dcc831b110d74a0d8
 updated: 2026-12-28
 ---
 
