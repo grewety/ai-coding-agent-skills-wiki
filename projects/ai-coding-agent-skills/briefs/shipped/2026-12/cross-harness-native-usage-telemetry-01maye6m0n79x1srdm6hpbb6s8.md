@@ -7,14 +7,19 @@ change_id: cross-harness-native-usage-telemetry-01maye6m0n79x1srdm6hpbb6s8
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1177
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/harness-usage.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-recap-proof.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, tests/harness-usage.mjs, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, skills/delivery-operations/AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
 priority: 7
 depends_on: none
-prs: []
-next_action: Running Phase 1 planning in linked worktree
-worktree_head: 5a6b478d6cf7113b9ed7340dcc831b110d74a0d8
+prs: "1180, 1181"
+shipped_commit: 5d60f7ce
+review_gates_required: none
+receipt_sha256: none
+summary: Added read-only cross-harness JSONL usage extractor (harness-usage.mjs) for claude/codex/agy/pi and advisory usage-telemetry.json sidecar in wave-recap-proof.mjs (release-train-supervisor 1.31.19, delivery-operations 1.53.0) in PRs 1180 and 1181
+next_action: none
+worktree_head: 11a82171a2e289a95cb0a8d4864f71dee58d80a7
 updated: 2026-12-28
 ---
 
