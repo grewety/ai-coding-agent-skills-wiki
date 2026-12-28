@@ -14,7 +14,7 @@ track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: Phase 1 R2 + charter-v1 R2 (A1 authorized)
+next_action: Phase 1 R2 + charter-v1 R2 (A2 authorized)
 worktree_head: 6519a8f6
 updated: 2026-12-28
 ---
@@ -52,21 +52,21 @@ Bring the **median CI run time to `<= 3m + 10%` (`<= 3m18s` / `198s`) across ALL
    - `delivery-operations-supervisor-runner.test.mjs` (`537.0s` -> 4 files)
    - `delivery-operations-supervisor.test.mjs` (`416.7s` -> 3 files)
    - `delivery-operations-briefs.test.mjs` (`269.2s` -> 2 files)
-2. Expand the Blacksmith Windows matrix in `.github/workflows/ci.yml` from `6` to `12` shards (`blacksmith-4vcpu-windows-2025 (1/12)`..`(12/12)`), keeping GitHub-hosted fallback (`windows-latest (1/8)`..`(8/8)`) unchanged and updating `scripts/matrix-parity.mjs`, `.github/AGENTS.md`, `CONTRIBUTING.md`, `tests/publishing.test.mjs`, and narrow OpenSpec spec deltas for `native-test-scheduling` and `ci-supply-chain` (authorized via Decision Card `A1`) to stay coherent.
+2. Expand the Blacksmith Windows matrix in `.github/workflows/ci.yml` from `6` to `12` shards (`blacksmith-4vcpu-windows-2025 (1/12)`..`(12/12)`), keeping GitHub-hosted fallback (`windows-latest (1/8)`..`(8/8)`) unchanged and updating `scripts/matrix-parity.mjs`, `.github/AGENTS.md`, `CONTRIBUTING.md`, `tests/publishing.test.mjs`, and narrow OpenSpec spec deltas for `native-test-scheduling` and `ci-supply-chain` (authorized via Decision Card `A2`) to stay coherent.
 3. Update `tests/test-shards.mjs`, `scripts/fixture-duration-parity.mjs` (new suites in `expectedWorkerCounts` with `4` workers, NOT `legacySuites`), `scripts/test-shard.mjs` (12-shard `win32/12` placement separating all split heavy suites + balancing `darwin/2` so both macOS shards sit `<= 3m18s`, while preserving historical 77-file/78-file replay ceilings), `scripts/shard-weights.json` (proportional span apportionment following `calibration.deliveryOperationsSplit` across all four inventory-keyed span tables + additive PR `#1129` `run 52232731767` provenance while keeping historical run IDs/totals/ceilings/raw replays unchanged), `tests/fixture-durations.json`, `tests/fixture-shards.json`, `tests/test-shard.test.mjs`, `tests/workflow-hardening.test.mjs`, and `tests/check-candidate.test.mjs` (`fourWorkerSuites`).
 
 ## Hard Invariants
 
 - Never skip tests, relax assertions, or suppress genuine CI/security findings to shorten CI runtime.
-- Preserve 1-to-1 exact test/subtest/assertion inventory (exact 143-title Supervisor+runner SHA-256 `e06231d9...`) and aggregate V8 coverage across all split files, enforcing tighter per-suite peak-worker bounds (`<= 220,000 ms` on the suite holding the `219,733 ms` fixture, `<= 150,000 ms` on all other 6 runner/supervisor split suites, per Decision Card `A1`).
+- Preserve 1-to-1 exact test/subtest/assertion inventory and aggregate V8 coverage across all split files; per Decision Card `A2`, decompose `"deterministic runner cancels, resumes, relays and settles"` (`219,733 ms`) into independent top-level `fixtureTest` cases (and split the 3 heaviest 2-mode `runnerCases` pairs into single-mode cases) with exact sum-preserving duration apportionment (`2,730,057 ms` total unchanged) so **all 7** runner/supervisor split suites retain `Math.max(...totals) <= 1.05 * Math.min(...totals)` without weakening the balance bound.
 - Keep `tests/check-candidate.test.mjs` (`fourWorkerSuites`), `tests/publishing.test.mjs`, and `tests/workflow-hardening.test.mjs` strictly aligned and passing locally before push.
-- Zero edits to `skills/**`, `.claude-plugin/marketplace.json`, `CHANGELOG.md`, `docs/**`, `README.md`, or root `AGENTS.md` (only narrow `A1`-authorized deltas for `native-test-scheduling` and `ci-supply-chain` plus `CONTRIBUTING.md`).
+- Zero edits to `skills/**`, `.claude-plugin/marketplace.json`, `CHANGELOG.md`, `docs/**`, `README.md`, or root `AGENTS.md` (only narrow `A2`-authorized deltas for `native-test-scheduling` and `ci-supply-chain` plus `CONTRIBUTING.md`).
 - Zero new `headroomAlerts` in `node scripts/check-candidate.mjs --base origin/main --json`.
 
 ## Non-Goals
 
 - Changing skill runtime behavior or bumping skill/marketplace versions.
-- Modifying any OpenSpec specs outside the narrow `A1`-authorized `native-test-scheduling` and `ci-supply-chain` matrix-size scenarios.
+- Modifying any OpenSpec specs outside the narrow `A2`-authorized `native-test-scheduling` and `ci-supply-chain` matrix-size scenarios.
 
 ## Done Looks Like
 
