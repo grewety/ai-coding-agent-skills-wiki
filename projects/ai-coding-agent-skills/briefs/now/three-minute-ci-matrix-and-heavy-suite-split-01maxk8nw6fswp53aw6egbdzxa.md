@@ -9,13 +9,13 @@ scope_paths: .github/AGENTS.md, .github/workflows/ci.yml, CONTRIBUTING.md, opens
 scope_specs: native-test-scheduling, ci-supply-chain
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: ""
-next_action: Phase 2 implementation (gpt-6.3-astra medium)
-worktree_head: 6519a8f6
+prs: "1132"
+next_action: Watch PR 1132 CI and verify 3m18s median
+worktree_head: 6d6e7333
 updated: 2026-12-28
 ---
 
