@@ -5,25 +5,25 @@ project: ai-coding-agent-skills
 slug: win12-measured-calibration-and-taskkill-race
 change_id: win12-measured-calibration-and-taskkill-race-01may0p06ekm3cexw9dm32sbj4
 github_issue: null
-scope_paths: .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md, scripts/shard-weights.json, scripts/test-shard.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shard.test.mjs, tests/fixture-shards.json, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
+scope_paths: .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md, scripts/shard-weights.json, scripts/test-shard.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/test-shard.test.mjs, tests/fixture-shards.json, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: native-test-scheduling
-lane: later
+lane: next
 status: brief
 stage: brief
 track: loop-improvement
 priority: 7
 depends_on: none
 prs: ""
-next_action: Review and promote when ready
+next_action: Ready for Wave 38
 worktree_head: null
 updated: 2026-12-28
 ---
 
-# Change Brief: Calibrate `win32/12` with measured PR `#1132` spans, trim `win8` evaluation outlier, and fix Windows `taskkill` race in `agent-adapters`
+# Change Brief: Calibrate `win32/12` with measured PR `#1132`/`#1135` spans, trim `win8` evaluation outlier, and fix Windows `taskkill` race in `agent-adapters`
 
 ## Goal
 
-Follow up on verified live PR `#1132` (`run 52264121143` and `run 52266799586`) telemetry and Opus 5.6 R3 Low validation notes:
+Follow up on verified live PR `#1132` (`run 52264121143` and `run 52266799586`) + PR `#1135` (`run 52274185213`: Windows 12 shards `187s`–`310s`, median `213.5s`, outliers `win8` `310s`, `win7` `283s`, `win1` `280s`) telemetry and Opus 5.6 R3 Low validation notes:
 
 1. Replace the provisional `win32/12` reserved-slot and even Briefs `150,850 ms` estimates in `scripts/test-shard.mjs` and `tests/test-shard.test.mjs` with measured Blacksmith Windows 12-shard spans from `run 52266799586` (adding an additive calibration record in `scripts/shard-weights.json`).
 2. Trim the `win8` Windows critical-path outlier (`delivery-operations-supervisor-evaluation.test.mjs`: `369s` on `run 52266799586`) by shifting heavy Windows-slow evaluation fixtures across the lighter `delivery-operations-supervisor*.test.mjs` suites (preserving all 7 `<= 1.05` worker bounds and exact 149-title inventory) to push Windows median reliably `<= 198s` (`3m18s`) and peak `<= ~240s`.
