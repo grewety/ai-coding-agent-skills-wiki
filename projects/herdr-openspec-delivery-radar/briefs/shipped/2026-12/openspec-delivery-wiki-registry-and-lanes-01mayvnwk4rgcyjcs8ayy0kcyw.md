@@ -7,14 +7,19 @@ change_id: openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw
 github_issue: null
 scope_paths: mods/delivery-radar/
 scope_specs: none
-lane: now
-status: active
-stage: finishing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
 priority: 3
 depends_on: attention-first-focus-and-pinning-01mayvnwk4jdndy60nbpxn5p90
-prs: [https://github.com/forgegod/herdr-openspec-delivery-radar/pull/3]
-next_action: Waiting for PR #3 CI checks to settle for merge and archive
-worktree_head: 012e43f4d5661a4ec91e9e0198bf7bfda4ac0420
+prs: "3"
+shipped_commit: 40656b3b
+review_gates_required: none
+receipt_sha256: none
+summary: Implemented read-only Delivery Wikis panel, single-CLI delivery-wiki fleet-status client, shared intake aggregation, bounded scroll, closed role/host matching, resolveAgentContext pill, and recipes in PR 3
+next_action: none
+worktree_head: 40656b3b08d96b27ab3c594056f1f07851fc41fa
 updated: 2026-12-28
 ---
 
