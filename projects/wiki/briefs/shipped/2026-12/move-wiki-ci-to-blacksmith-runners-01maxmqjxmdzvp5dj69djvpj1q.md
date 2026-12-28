@@ -7,16 +7,21 @@ change_id: move-wiki-ci-to-blacksmith-runners-01maxmqjxmdzvp5dj69djvpj1q
 github_issue: null
 scope_paths: .github/workflows/wiki-check.yml
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: Confirm planning authority
+next_action: none
 worktree_head: null
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 5c5e4c58f1d312e34d1d39e3d15470fc3b8b86a8
+review_gates_required: none
+receipt_sha256: none
+summary: Moved .github/workflows/wiki-check.yml to Blacksmith Linux, macOS, and Windows runners with a fork-safe GitHub-hosted fallback matrix
 ---
 
 # Change Brief: Move delivery-wiki GitHub Actions (`wiki-check`) to Blacksmith runners
