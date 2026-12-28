@@ -7,7 +7,7 @@ change_id: split-supervisor-suite-across-windows-shards-01max9hsfk06yktj204q5dwq
 github_issue: null
 scope_paths: scripts/shard-weights.json, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-wave-train.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 track: loop-improvement
