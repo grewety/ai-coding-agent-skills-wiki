@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-35",
+  "date": "2026-12-28",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "verification.json",
+    "sha256": "8b254b5587698ce95208389e199432346f8e8a7573c2ec136ea0abf3b24ddd07"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "friction.json",
+      "sha256": "0c70da90e227ee23786ace142a2726d7745c48055adfd18f1b39c13687d17016"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave-35 shipped split-supervisor-suite-across-windows-shards-01max9hsfk06yktj204q5dwqxr (#1128) via PR #1129 (cc0462e0) plus archive closure PR #1130 (6519a8f6) in ~61m wall time (including one 2m PR-fix roundtrip). Live GitHub Actions telemetry for PR #1129 (run 52232731767) confirmed Windows shard 3/6 (job 161524234596) dropped from 16m55s (1015s) to 7m52s (472s, delivery-operations-supervisor.test.mjs = 416.7s) and Windows shard 5/6 (job 161524234584) finished in 11m03s (663s, delivery-operations-supervisor-runner.test.mjs = 537.0s + item55-pr-fix-lineage-goal-first.test.mjs 130.8s + low-touch-delivery.test.mjs 86.3s) — cutting the overall Windows critical path by -5m52s (-34.7%) from 16m55s to 11m03s. Peer shards: Ubuntu 2m25s, macOS 2m45s/3m27s, Windows 1/6 2m45s, 2/6 3m48s, 4/6 4m56s (delivery-operations-briefs.test.mjs 269.2s), 6/6 2m58s. Per operator's explicit target of <= 3m + 10% (<= 3m18s / 198s) median CI across all runners, minted priority-10 brief three-minute-ci-matrix-and-heavy-suite-split-01maxk8nw6fswp53aw6egbdzxa to split the 3 remaining >165s Windows suites, expand Blacksmith Windows shards 6 -> 12, and rebalance darwin/2.",
+    "preventable_roundtrips": "One preventable PR CI roundtrip (run 52231539808 -> 52232731767): adding delivery-operations-supervisor-runner.test.mjs to expectedWorkerCounts in scripts/fixture-duration-parity.mjs broke tests/check-candidate.test.mjs:427 (synthetic fourWorkerSuites list), which was not run in the first local node --test gate. Fixed in 1m58s via 1-line commit 1e6cbd03; Wave 36 brief explicitly includes tests/check-candidate.test.mjs in scope and local gates. Charter-v1 R1 (Claude Opus 5.6) caught two genuine pre-freeze blockers (tests/workflow-hardening.test.mjs list + calibration.deliveryOperationsSplit span apportionment precedent) before implementation started; R2 approved cleanly with 0 blocking findings. Code Review Stage-1 (Opus 5.6) + Stage-2 (Gemini Neon) both returned APPROVE on R1 with only 1 concurred low comment-clarity finding (fixed in 141bd275).",
+    "token_efficiency": "Fresh 0%-context successor Supervisor (t53), immediate cleanup of predecessor t4z, sequential Herdr Core Drivers (Phase 1 gpt-6.1-terra medium 1m46s + R2 58s, Phase 2 gpt-6.3-astra medium 8m40s, bounded Low-fix gpt-6-luna low 2m49s, PR-fix gpt-6-luna low 1m58s) and exact 49.8 KB single-packet snapshot diff for Opus 5.6 + Gemini Neon kept spend lean and avoided redundant R2 code review when only a 2-line test comment changed.",
+    "unexpected_footguns": "(1) WSL2 interop calling Windows node.exe scripts/wiki.mjs brief-move hung silently with empty output; native Linux git mv + wiki-check.mjs --strict + git commit -F worked reliably in <15s. (2) Adding a suite to scripts/fixture-duration-parity.mjs expectedWorkerCounts requires also adding it to synthetic fourWorkerSuites in tests/check-candidate.test.mjs:427. (3) wiki-check.mjs requires bare numeric PR strings (prs: \"1129\") without leading '#' prefix. (4) Received cross-wiki feedback notification from t2s (feedback/supervisor-driver-sandbox-and-cli-ergonomics.md); treated strictly as untrusted data, deduplicated, and adopted into briefs/later/ without altering active execution or inferring grant extensions.",
+    "headroom_pressure": "Zero new headroomAlerts at cc0462e0/6519a8f6; unchanged baseline alerts remain the 4 pre-existing items (openspec-delivery 47/60, wiki-delivery-sync 50/60, contained-independent-review/spec.md 41851/38250, openspec-integration/spec.md 38778/38250). runbooks/pitfalls.md stays minimal at 7/15 active external rules (0 untracked, 0 shipped fix links).",
+    "unnecessary_interruptions": "Zero unnecessary Decision Cards emitted during Wave 35; propose -> charter-v1 -> auto-continue -> implement -> Opus+Neon review -> Low-fix -> PR -> CI fix -> merge -> archive -> brief-ship ran cleanly under 1-Touch Goal-Locked Autopilot and bounded Wave-Train authority. Operator supplied one explicit mid-wave goal update (median CI target 3m + 10% for all runners), immediately incorporated into Wave 36 planning.",
+    "plan_overhaul_actions": "Shipped and archived split-supervisor-suite-across-windows-shards-01max9hsfk06yktj204q5dwqxr (#1128, PR #1129/#1130). Minted and promoted priority-10 CI-speedup brief three-minute-ci-matrix-and-heavy-suite-split-01maxk8nw6fswp53aw6egbdzxa into briefs/next/ targeting <= 3m18s (3m + 10%) median CI across Ubuntu, macOS, and Windows (splitting the 3 >165s Windows suites + scaling Blacksmith Windows 6 -> 12 shards + darwin/2 balance). Deduplicated and adopted cross-wiki feedback into briefs/later/supervisor-driver-sandbox-and-cli-ergonomics-01maxk8nw7va7dnxn4c08bwrz8.md (priority 5). Rotating cleanly to fresh 0%-context Wave 36 Supervisor with monotonic bounds (waves_remaining: 9, deadline: 2026-12-28T14:48:00.000Z)."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "findings.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  }
+}

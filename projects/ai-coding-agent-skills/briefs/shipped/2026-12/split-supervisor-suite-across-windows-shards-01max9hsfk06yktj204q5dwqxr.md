@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: split-supervisor-suite-across-windows-shards
 change_id: split-supervisor-suite-across-windows-shards-01max9hsfk06yktj204q5dwqxr
-github_issue: 1128
+github_issue: "1128"
 scope_paths: scripts/fixture-duration-parity.mjs, scripts/shard-weights.json, scripts/test-shard.mjs, tests/check-candidate.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-wave-train.mjs, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/workflow-hardening.test.mjs, tests/fixture-durations.json, tests/fixture-shards.json
 scope_specs: none
-lane: now
-status: active
-stage: pr-open
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: "1129"
-next_action: Watch PR 1129 CI checks on 1e6cbd03, merge, and archive closure PR
+prs: "1129, 1130"
+next_action: none
 worktree_head: 1e6cbd031e3f2c2a2d6246d5f64698ebdaae2814
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: cc0462e0f3e78afe902e52fcd33ff7ba28c58afb
+review_gates_required: none
+receipt_sha256: none
+summary: Split Supervisor suite across two outer Windows CI shards (3/6 -> 7m52s, 5/6 -> 11m03s, cutting critical path -5m52s / -34.7% from 16m55s with 143/143 registrations and 1914/1914 assertions preserved)
 ---
 
 # Change Brief: Split Supervisor test suite across two outer Windows CI shards
