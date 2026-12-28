@@ -7,15 +7,20 @@ change_id: split-release-train-supervision-spec-01maz3s6nschsqnqghtxv2k82j
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1176
 scope_paths: openspec/specs/release-train-supervision/, openspec/specs/delivery-wiki/, openspec/specs/delivery-wiki-fleet-status/
 scope_specs: release-train-supervision
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-28
 priority: 10
 depends_on: none
 track: loop-improvement
-prs: []
-next_action: Running Phase 1 planning in linked worktree
-worktree_head: 5a6b478d6cf7113b9ed7340dcc831b110d74a0d8
+prs: "1178, 1179"
+shipped_commit: 0c434027
+review_gates_required: none
+receipt_sha256: none
+summary: Extracted 6 delivery-wiki fleet-status requirements into openspec/specs/delivery-wiki-fleet-status/spec.md (8,966 B), reducing release-train-supervision/spec.md to 34,575 B below the 38,250 B headroom cap in PRs 1178 and 1179
+next_action: none
+worktree_head: 9b351902f1dcaf27d2752a5f84feccfa560c7cdc
 updated: 2026-12-28
 ---
 
