@@ -7,16 +7,21 @@ change_id: supervisor-driver-sandbox-and-cli-ergonomics-01maxk8nw7va7dnxn4c08bwr
 github_issue: 1144
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-lifecycle.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/cli-efficiency.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-supervision/spec.md
 scope_specs: release-train-supervision
-lane: now
-status: active
-stage: implementing
+lane: shipped
+status: shipped
+stage: shipped
 track: loop-improvement
 priority: 7
 depends_on: none
-prs: ""
-next_action: "Wave 39 Phase 2 implementation (Issue #1144)"
-worktree_head: 2b32c302
+prs: "1147, 1148"
+next_action: none
+worktree_head: 20cc91851249a1bc242d4c2a35fafc8938327737
 updated: 2026-12-28
+shipped_date: 2026-12-28
+shipped_commit: 0dc7719d9c9f9c4fca9d29b0b25fa5cab3228692
+review_gates_required: none
+receipt_sha256: none
+summary: Added conditional read-only bound-store verification (external, pointer, root-only, shadow, and optional grant.store_id) to wave-train.mjs --preflight, clarified descriptor-3 claim/close boundaries, sandbox handoff, Node LTS pin, AgY stream-json envelope, CI watch timers, shadow store_head mapping, and Herdr tee streaming (PR 1147, 1148; release-train-supervisor 1.31.17 in delivery-operations 1.49.26)
 ---
 
 # Change Brief: Improve Wave-Train preflight store checks, claim-wave CLI ergonomics, and sandbox/AgY docs
