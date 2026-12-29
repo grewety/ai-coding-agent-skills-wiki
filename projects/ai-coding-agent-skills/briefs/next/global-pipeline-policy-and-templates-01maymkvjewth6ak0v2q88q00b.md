@@ -7,16 +7,16 @@ change_id: global-pipeline-policy-and-templates-01maymkvjewth6ak0v2q88q00b
 github_issue: null
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pipeline-resolve.mjs, skills/delivery-operations/release-train-supervisor/scripts/pipeline-schema.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs, skills/delivery-operations/release-train-supervisor/scripts/record-io.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-pipeline-policy.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-supervision/spec.md
 scope_specs: release-train-supervision
-lane: later
+lane: next
 status: brief
 stage: brief
 track: loop-improvement
 priority: 15
 depends_on: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
 prs: []
-next_action: Ready to promote after Wave D ships (may execute staged or split into E1/E2/E3)
+next_action: "Ready for Wave-48 planning (note release-train-supervision/spec.md at 38,245/38,250 B and shard-weights calibration)"
 worktree_head: null
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Change Brief: Global multi-project pipeline policy and templates
