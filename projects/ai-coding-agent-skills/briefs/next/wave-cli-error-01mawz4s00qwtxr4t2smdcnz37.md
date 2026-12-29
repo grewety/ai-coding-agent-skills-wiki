@@ -5,11 +5,15 @@ project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01mawz4s00qwtxr4t2smdcnz37
 github_issue: null
-lane: later
+lane: next
 status: brief
+stage: brief
+priority: 6
+scope_paths: scripts/install-local-skills.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-vault-lock.mjs, tests/local-profile-installation.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations.test.mjs
 gate: full-delivery
 track: loop-improvement
-updated: 2026-12-28
+next_action: "Ready for Wave-47 planning (Hermes .hub install fallback & WSL2 vault-lock ergonomics)"
+updated: 2026-12-29
 scope_specs: none
 ---
 
@@ -25,7 +29,7 @@ Friction log: waves/wave-43/friction.json (SHA-256 e545996fd805486bc4e5323af31d4
 
 Verify the evidence and establish concrete scope before promotion:
 1. `install-local-skills.mjs --update` (all default clients) fails when Hermes profile `default` has a conflicting `.hub` registration (`autonomous-implementation-review`); investigate `--client` auto-fallback vs clearer remediation guidance/flag.
-2. `wiki-vault-lock.mjs` blocks WSL2 mutations against DrvFs-mounted Windows vaults, forcing manual `git mv` + `edit_file` + `wiki-check --strict` fallback during `brief-ship` / `brief-move`.
+2. `wiki-vault-lock.mjs` blocks WSL2 mutations against DrvFs-mounted Windows vaults (`Use the native Windows vault writer`), forcing manual `git mv` + `edit_file` + `wiki-check --strict` fallback during `brief-move` / `brief-ship` (reproduced in Wave-46).
 
 ## Hard Invariants
 
