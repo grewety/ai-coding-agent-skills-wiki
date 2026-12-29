@@ -12,6 +12,7 @@ status: brief
 stage: brief
 track: loop-improvement
 priority: 10
+depends_on: none
 prs: ""
 next_action: "Ready for next wave planning (rebalance Windows 1/12 786s peak measured on PR #1194)"
 worktree_head: null
