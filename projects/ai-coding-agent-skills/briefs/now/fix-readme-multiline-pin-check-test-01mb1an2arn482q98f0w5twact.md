@@ -8,13 +8,13 @@ github_issue: 1222
 scope_paths: tests/check-candidate.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
 lane: now
-status: implementing
-stage: implementing
+status: reviewing
+stage: reviewing
 priority: 20
 depends_on: none
 prs: []
-next_action: Phase 2 implementation in t9y (charter-v1 R1 APPROVE)
-worktree_head: 073442dd25057526a080a7671eac170ad2462e88
+next_action: Stage-2 Opus 5.6 R1 + Neon second opinion on 2daf4802
+worktree_head: 2daf4802f621ce4a0f0a77c3eb64b54f42bf02c2
 updated: 2026-12-29
 ---
 
