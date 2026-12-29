@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01mazhhg00xkm2e523mtbmbh8q
 github_issue: "1199"
-lane: now
-status: blocked
+lane: shipped
+status: shipped
 stage: ci
 gate: full-delivery
 track: loop-improvement
@@ -18,6 +18,11 @@ worktree_head: e5c126edec26b8e1db59beed3075c8a08acc4248
 updated: 2026-12-29
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/review-direct-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
+shipped_date: 2026-12-29
+shipped_commit: 6f6e49c28ce03d1e16225d55571346dec6e0e95d
+review_gates_required: none
+receipt_sha256: none
+summary: "Isolated standalone ~/.codex/packages executables in worktree review while enforcing fail-closed profile denial (PR #1205, archived in PR #1208)"
 ---
 
 # Fix review-direct-worktree symlink overlap with ~/.codex standalone package root
