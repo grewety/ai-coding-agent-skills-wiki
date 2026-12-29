@@ -7,15 +7,20 @@ change_id: global-pipeline-policy-and-templates-01maymkvjewth6ak0v2q88q00b
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1193
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pipeline-resolve.mjs, skills/delivery-operations/release-train-supervisor/scripts/pipeline-schema.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner-stages.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/triage-recovery.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-pipeline-policy.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-pipeline/spec.md
 scope_specs: release-train-pipeline
-lane: now
-status: active
-stage: pr_open
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-29
 track: loop-improvement
 priority: 15
 depends_on: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
-prs: "1194"
-next_action: "Watch PR #1194 CI checks and Aikido settlement"
-worktree_head: 6027f162f5f04394f6d7aa1a15ac07114bc8c5d7
+prs: "1194, 1195"
+shipped_commit: d333c9b2
+review_gates_required: none
+receipt_sha256: none
+summary: Implemented global multi-project pipeline policy, opt-in named templates, live composite approval custody, and prompt-driven global configurator in PR 1194 and archived in PR 1195
+next_action: none
+worktree_head: 724b97fbbf5bf20cbb755966d5b3f0e7e5310157
 updated: 2026-12-29
 ---
 
