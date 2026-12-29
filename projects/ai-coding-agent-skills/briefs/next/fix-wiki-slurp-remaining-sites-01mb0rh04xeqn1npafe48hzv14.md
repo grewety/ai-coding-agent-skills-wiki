@@ -7,7 +7,7 @@ change_id: fix-wiki-slurp-remaining-sites-01mb0rh04xeqn1npafe48hzv14
 github_issue: null
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 10
