@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-53",
+  "date": "2026-12-29",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-53/verification.json",
+    "sha256": "fd31826aa7cbda0d39bc3e117bde7690ba1665cc2e5b5ff11aeb75210f063997"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-53/friction.json",
+      "sha256": "fad4e974e3f1e519168754373688d3f882b16fb46f6b5562150c1fcfd567e31a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01mazhhg0075w5edzy5nrtjr91",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-53/friction.json",
+        "sha256": "fad4e974e3f1e519168754373688d3f882b16fb46f6b5562150c1fcfd567e31a"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-ci-failure-01mazhhg00kk33x3wr02yj7pv9",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-53/friction.json",
+        "sha256": "fad4e974e3f1e519168754373688d3f882b16fb46f6b5562150c1fcfd567e31a"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-drift-e22bcfba320aeed1f020-01mazhhg00wzz1mwjea6sakkza",
+      "slug": "wave-drift-e22bcfba320aeed1f020",
+      "drift_key": "contained-independent-review/managed-reviewer-quarantine-path",
+      "kind": "contradiction",
+      "capability": "contained-independent-review",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-53/drift-results.json",
+        "sha256": "c4ef4079f8adc765f9827f1a71b0f3204ba638a8062eabf2a2926fd33495d6c8"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in contained-independent-review (managed-reviewer-quarantine-path). Evidence: openspec/specs/contained-independent-review/spec.md:333, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/worker-handoff.mjs:418, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/worker-handoff.mjs:424, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-configuration.mjs:86, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-configuration.mjs:149, docs/claude-reviewer.md:175, openspec/specs/xdg-records-layout/spec.md:49\n\n> The spec requires every superseded reviewer clone to be renamed into `openspec-trash/obsolete-<change>-<timestamp>-*`. For the managed cache layout, the code instead moves the clone to `<cache>/trash/obsolete-<change>-<timestamp>-<uuid>/review-workspace`. It uses `openspec-trash` only for unmanaged workspace paths. The reviewer guide and the xdg-records-layout spec both describe the `trash` location, so this scenario is stale for the default layout."
+    },
+    {
+      "change_id": "wave-drift-71b3a2125507a84cac17-01mazhhg00wvzync29txj1vd6t",
+      "slug": "wave-drift-71b3a2125507a84cac17",
+      "drift_key": "delivery-preflight-automation/packaged-skill-script-sink-scope",
+      "kind": "code-ahead",
+      "capability": "delivery-preflight-automation",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-53/drift-results.json",
+        "sha256": "c4ef4079f8adc765f9827f1a71b0f3204ba638a8062eabf2a2926fd33495d6c8"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify code-ahead in delivery-preflight-automation (packaged-skill-script-sink-scope). Evidence: openspec/specs/delivery-preflight-automation/spec.md:126, openspec/specs/delivery-preflight-automation/spec.md:131, scripts/check-candidate-sinks.mjs:9, scripts/check-candidate-sinks.mjs:18, scripts/check-candidate-sinks.mjs:228, scripts/check-candidate-sinks.mjs:239, scripts/check-candidate-sinks.mjs:255, scripts/check-candidate-sinks.mjs:281, scripts/check-candidate-sinks.mjs:287\n\n> The spec limits the filesystem sink gate to added or modified top-level repository scripts. The gate also inspects changed `skills/**/scripts/**/*.mjs` files, with different rules. Added dynamic `open`, `openSync` and `writeFile` calls fail the candidate, while other packaged sinks and packaged-script inspection errors only warn. The requirement describes neither the packaged scope nor the split between failures and warnings."
+    },
+    {
+      "change_id": "wave-drift-1c9159cc81efac06171d-01mazhhg00920ghvypqb0qc2b6",
+      "slug": "wave-drift-1c9159cc81efac06171d",
+      "drift_key": "openspec-integration/package-inventory-omits-intent-driven-testing",
+      "kind": "code-ahead",
+      "capability": "openspec-integration",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-53/drift-results.json",
+        "sha256": "c4ef4079f8adc765f9827f1a71b0f3204ba638a8062eabf2a2926fd33495d6c8"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify code-ahead in openspec-integration (package-inventory-omits-intent-driven-testing). Evidence: openspec/specs/openspec-integration/spec.md:53, openspec/specs/openspec-integration/spec.md:56, openspec/specs/openspec-integration/spec.md:169, .claude-plugin/marketplace.json:43, scripts/build-distribution.mjs:25, CONTRIBUTING.md:49, openspec/specs/executable-specs-and-tdd/spec.md:39\n\n> The `Isolated package choice` requirement and its `Complete package inventory` scenario list three bundles containing seven skills. They omit the shipped fourth bundle, `intent-driven-testing`, with `openspec-spec-as-source` and `test-driven-development`. Wave 53 updated the security requirement in the same spec to nine packages but left this inventory unchanged. The bundle is specified separately in executable-specs-and-tdd, so the gap is confined to this capability's inventory."
+    },
+    {
+      "change_id": "wave-drift-9a7573ae909fc3084352-01mazhhg00ra73w9g6bd9zpfhg",
+      "slug": "wave-drift-9a7573ae909fc3084352",
+      "drift_key": "release-train-pipeline/conditional-config-root-propagation",
+      "kind": "contradiction",
+      "capability": "release-train-pipeline",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-53/drift-results.json",
+        "sha256": "c4ef4079f8adc765f9827f1a71b0f3204ba638a8062eabf2a2926fd33495d6c8"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in release-train-pipeline (conditional-config-root-propagation). Evidence: openspec/specs/release-train-pipeline/spec.md:320, openspec/specs/release-train-pipeline/spec.md:329, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:431, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:93, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:94, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:95\n\n> The spec unconditionally requires the watchdog to pass `--global-config-root` in runner resume argv, and requires runner `lifecycle()` to append the option and set the matching child environment variable. The code does this only when the configuration is `strict`, meaning global files or required policy are active or a root was explicitly overridden. Standalone waves on an unused platform default omit the option, and the spec does not state this exception."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01mazhhg0075w5edzy5nrtjr91",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-53/friction.json",
+        "sha256": "fad4e974e3f1e519168754373688d3f882b16fb46f6b5562150c1fcfd567e31a"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Cross-project Wave 53 executed 4 parallel Drivers on native Linux ext4 with zero DrvFs stalls: Radar PR #8 (cockpit-rail-palette-and-fork-docs) passed Ubuntu+Windows CI in <= 29s; PR #1225 (#1221) Verify docs passed in 37s; PR #1224 (#1222) peak Windows shard 7/12 took 9m01s (541s); PR #1226 (#1223) peak Windows shard 9/12 took 9m06s (546s, Ubuntu passed early, macOS/Windows shards ran 3m45s-9m06s); batched Wave-53 OpenSpec archive PR #1227 Verify docs passed in 45s and main Verify skills (60ddd1e2) passed. Next critical-path focus: shipping fleet-status diagnostics clarity + Wave-Train parallel runner redesign.",
+    "preventable_roundtrips": "Three bounded loops: (1) PR #1226 (#1223) failed 1/2306 tests on Ubuntu (tests/check-candidate.test.mjs:2535) because unnecessary prose additions to AGENTS.md and skills/delivery-operations/AGENTS.md pushed cumulative instruction byte_caps past 24,576 B (fixed in 2f23cdc0 by reverting those 2 unnecessary prose lines); (2) #1223 Stage-2 Opus+Neon R1 flagged 3 Low defects (missing --global-config-root on step 4 preflight, systemd word-0 $ escaping, interrupted createStarters rollback test), fixed before push; (3) Radar PR #8 R1 Opus+Neon caught missing unconditional .on_hover(glow(view, id)) on rail cells + hover popup test gap, fixed before push.",
+    "token_efficiency": "Running native Linux ext4 checkouts eliminated pwsh.exe/DrvFs roundtrips; parallel Opus 5.6 + Neon second-opinion reviews converged in 1-2 rounds; batching #1221/#1222/#1223 into single archive PR #1227 saved 2 CI runs. Noting bare npm resolved to Windows nvm4w npm in WSL2 and stalled on install:local; calling node directly avoided hangs.",
+    "unexpected_footguns": "1) Bare `npm` in this WSL2 shell resolved to Windows nvm4w npm and stalled on install:local, whereas calling `node scripts/...` directly ran cleanly; 2) skills/delivery-operations/AGENTS.md sits at 24,574/24,576 B (2 B under cumulative byte_caps warn threshold) so any addition to root AGENTS.md breaks tests/check-candidate.test.mjs:2535; 3) Proposal Goal Contract scope rejects `/**` globs in wiki-overlap.mjs.",
+    "headroom_pressure": "All 4 updated specs stay well below 38,250 B (contained-independent-review 33,632 B, delivery-preflight-automation 13,614 B, openspec-integration 33,219 B, release-train-pipeline 32,097 B) and README.md is 14,762 B (< 15,200 B). Package file-count warnings remain at wiki-delivery-sync 55/60, openspec-delivery 49/60, release-train-supervisor 46/50; skills/delivery-operations/AGENTS.md cumulative chain is 24,574/24,576 B (only 2 B margin).",
+    "unnecessary_interruptions": "Zero human interruptions across all 4 changes, archive PR #1227, and local skill installation.",
+    "plan_overhaul_actions": "Added projects/wiki/briefs/{now,next,later,parked,contributed}/.gitkeep; minted Wave-54 fleet-status diagnostics briefs (fleet-status-optional-state-diagnostics-01mb1e9286822z3zjw5k4wxaej + radar-optional-bus-and-diagnostics-clarity-01mb1e92djmm1g3bcja8dqkq2q) in next/ alongside parallel-reconcile-wave-train-runner-redesign; will cut over ai-coding-agent-skills-delivery-wiki from symlink to canonical directory after Wave-53 push/CI green; runbooks/pitfalls.md remains at 7 [external] rules."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "83d3045d1e30e1dc489bfee6f2873872da11d6278bdee7d4f7181cb6cb5dc289",
+        "capability": "contained-independent-review",
+        "head": "60ddd1e2feada726cb0d6883b0e4090912e403a9",
+        "spec": "openspec/specs/contained-independent-review/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "8380d647185f0e99e7f6b25feb8e0daa1a164a9ed69d70d8b1c9388a3892de1b",
+        "capability": "delivery-preflight-automation",
+        "head": "60ddd1e2feada726cb0d6883b0e4090912e403a9",
+        "spec": "openspec/specs/delivery-preflight-automation/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "scripts/shard-weights.json"
+        ]
+      },
+      {
+        "request_id": "bec680948dede3b1fa73ba7d30b1b33f2d00bce371125dc5d4775632c2dbbc0b",
+        "capability": "openspec-integration",
+        "head": "60ddd1e2feada726cb0d6883b0e4090912e403a9",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "scripts/limits.json"
+        ]
+      },
+      {
+        "request_id": "b3ee434fc403115fe2b627b1fc38813caf2ebabe3fd790fa9e7078bb184435cb",
+        "capability": "release-train-pipeline",
+        "head": "60ddd1e2feada726cb0d6883b0e4090912e403a9",
+        "spec": "openspec/specs/release-train-pipeline/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [
+      {
+        "capability": "contained-independent-review",
+        "key": "managed-reviewer-quarantine-path",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The spec requires every superseded reviewer clone to be renamed into `openspec-trash/obsolete-<change>-<timestamp>-*`. For the managed cache layout, the code instead moves the clone to `<cache>/trash/obsolete-<change>-<timestamp>-<uuid>/review-workspace`. It uses `openspec-trash` only for unmanaged workspace paths. The reviewer guide and the xdg-records-layout spec both describe the `trash` location, so this scenario is stale for the default layout.",
+        "citations": [
+          "openspec/specs/contained-independent-review/spec.md:333",
+          "skills/autonomous-ai-agents/autonomous-implementation-review/scripts/worker-handoff.mjs:418",
+          "skills/autonomous-ai-agents/autonomous-implementation-review/scripts/worker-handoff.mjs:424",
+          "skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-configuration.mjs:86",
+          "skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-configuration.mjs:149",
+          "docs/claude-reviewer.md:175",
+          "openspec/specs/xdg-records-layout/spec.md:49"
+        ]
+      },
+      {
+        "capability": "delivery-preflight-automation",
+        "key": "packaged-skill-script-sink-scope",
+        "type": "code-ahead",
+        "confirmed": true,
+        "summary": "The spec limits the filesystem sink gate to added or modified top-level repository scripts. The gate also inspects changed `skills/**/scripts/**/*.mjs` files, with different rules. Added dynamic `open`, `openSync` and `writeFile` calls fail the candidate, while other packaged sinks and packaged-script inspection errors only warn. The requirement describes neither the packaged scope nor the split between failures and warnings.",
+        "citations": [
+          "openspec/specs/delivery-preflight-automation/spec.md:126",
+          "openspec/specs/delivery-preflight-automation/spec.md:131",
+          "scripts/check-candidate-sinks.mjs:9",
+          "scripts/check-candidate-sinks.mjs:18",
+          "scripts/check-candidate-sinks.mjs:228",
+          "scripts/check-candidate-sinks.mjs:239",
+          "scripts/check-candidate-sinks.mjs:255",
+          "scripts/check-candidate-sinks.mjs:281",
+          "scripts/check-candidate-sinks.mjs:287"
+        ]
+      },
+      {
+        "capability": "openspec-integration",
+        "key": "package-inventory-omits-intent-driven-testing",
+        "type": "code-ahead",
+        "confirmed": true,
+        "summary": "The `Isolated package choice` requirement and its `Complete package inventory` scenario list three bundles containing seven skills. They omit the shipped fourth bundle, `intent-driven-testing`, with `openspec-spec-as-source` and `test-driven-development`. Wave 53 updated the security requirement in the same spec to nine packages but left this inventory unchanged. The bundle is specified separately in executable-specs-and-tdd, so the gap is confined to this capability's inventory.",
+        "citations": [
+          "openspec/specs/openspec-integration/spec.md:53",
+          "openspec/specs/openspec-integration/spec.md:56",
+          "openspec/specs/openspec-integration/spec.md:169",
+          ".claude-plugin/marketplace.json:43",
+          "scripts/build-distribution.mjs:25",
+          "CONTRIBUTING.md:49",
+          "openspec/specs/executable-specs-and-tdd/spec.md:39"
+        ]
+      },
+      {
+        "capability": "release-train-pipeline",
+        "key": "conditional-config-root-propagation",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The spec unconditionally requires the watchdog to pass `--global-config-root` in runner resume argv, and requires runner `lifecycle()` to append the option and set the matching child environment variable. The code does this only when the configuration is `strict`, meaning global files or required policy are active or a root was explicitly overridden. Standalone waves on an unused platform default omit the option, and the spec does not state this exception.",
+        "citations": [
+          "openspec/specs/release-train-pipeline/spec.md:320",
+          "openspec/specs/release-train-pipeline/spec.md:329",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:431",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:93",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:94",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:95"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-53/drift-results.json",
+      "sha256": "c4ef4079f8adc765f9827f1a71b0f3204ba638a8062eabf2a2926fd33495d6c8"
+    }
+  }
+}
