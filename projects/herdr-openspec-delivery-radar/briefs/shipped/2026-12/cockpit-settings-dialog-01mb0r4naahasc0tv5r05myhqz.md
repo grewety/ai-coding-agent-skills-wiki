@@ -7,8 +7,8 @@ change_id: cockpit-settings-dialog-01mb0r4naahasc0tv5r05myhqz
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/settings-dialog.js, mods/delivery-radar/cockpit-prefs.js, mods/delivery-radar/delivery-client.js, mods/delivery-radar/main.js, mods/delivery-radar/check-settings.cjs, mods/delivery-radar/check-cockpit.cjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged-archived
 priority: 30
 depends_on: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya
@@ -16,6 +16,11 @@ prs: "7"
 next_action: "Close out via brief-ship at Wave-52 recap"
 worktree_head: 88fe9702bba4fe7d29cad249c5d45389c253e387
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 00bf83176efaf4f444e93a3a1a08e4e38852f9b6
+review_gates_required: none
+receipt_sha256: none
+summary: "Replaced inline Delivery settings form with labelled modal dialog and auto/off refresh cadence controls (PR #7)"
 ---
 
 # Change Brief: Cockpit settings: one labelled dialog for wiki discovery, display and refresh
