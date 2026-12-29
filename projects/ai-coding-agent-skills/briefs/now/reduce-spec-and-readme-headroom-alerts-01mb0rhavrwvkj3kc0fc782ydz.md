@@ -9,11 +9,11 @@ scope_paths: README.md, openspec/specs/contained-independent-review/spec.md, ope
 scope_specs: contained-independent-review, openspec-integration
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 30
 depends_on: none
 prs: none
-next_action: "Stage-1 planning (#1216)"
+next_action: "Stage-2 implementation & Opus 5.6 R1 review (#1216)"
 worktree_head: dd50733477d33506a3cd4bd29b9df3d16f24d800
 updated: 2026-12-29
 ---
