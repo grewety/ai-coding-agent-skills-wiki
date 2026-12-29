@@ -9,13 +9,13 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shar
 scope_specs: native-test-scheduling
 lane: now
 status: active
-stage: reviewing
+stage: finishing
 track: loop-improvement
 priority: 10
 depends_on: none
-prs: ""
-next_action: "Stage-2 independent reviews (Opus 5.6 + Neon Medium) & SAST (#1196)"
-worktree_head: 52b1a47d71d59ba438325f70b4feab3e3351043b
+prs: "#1197"
+next_action: "PR #1197 created; watching CI checks and native timings (#1196)"
+worktree_head: ed83e78ff800a5362ca07d7d8f324a1ab57a8a57
 updated: 2026-12-29
 ---
 
