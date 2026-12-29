@@ -9,13 +9,13 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-
 scope_specs: none
 lane: now
 status: active
-stage: proposing
+stage: implementing
 track: loop-improvement
 priority: 8
 depends_on: watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7
 prs: []
-next_action: "Phase 1 proposal and freeze (Wave-47 Driver launching)"
-worktree_head: null
+next_action: "Phase 2 implementation (charter-v1 R4 approved, Driver t8h)"
+worktree_head: 91fb0fb0219130d7aa2d9a8d80836c83d1e0b25c
 updated: 2026-12-29
 ---
 

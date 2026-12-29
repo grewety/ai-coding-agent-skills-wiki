@@ -7,15 +7,16 @@ change_id: wave-cli-error-01mawz4s00qwtxr4t2smdcnz37
 github_issue: 1189
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 6
 scope_paths: scripts/install-local-skills.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-vault-lock.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, packages/delivery-wiki-cli/package.json, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/local-profile-installation.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/wiki-oss-pr-lifecycle.mjs
 gate: full-delivery
 track: loop-improvement
-next_action: "Phase 1 proposal and freeze (Wave-47 Driver launching)"
+next_action: "Phase 2 implementation (charter-v1 R3 approved, Driver t8g)"
 updated: 2026-12-29
 scope_specs: none
 depends_on: none
+worktree_head: 1b68e341b3fb1672ebb6f25d6b7afa6cdff25ede
 ---
 
 # Wave feedback — cli error
