@@ -7,15 +7,20 @@ change_id: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya
 github_issue: null
 scope_paths: mods/delivery-radar/main.js, mods/delivery-radar/cockpit.js, mods/delivery-radar/cockpit-prefs.js, mods/delivery-radar/sidebar.js, mods/delivery-radar/list-view.js, mods/delivery-radar/drag.js, mods/delivery-radar/row-model.js, mods/delivery-radar/delivery-view.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-settings.js, mods/delivery-radar/delivery-client.js, mods/delivery-radar/icons/settings.svg, mods/delivery-radar/icons/refresh-cw.svg, mods/delivery-radar/check-inbox.cjs, mods/delivery-radar/check-fixture.cjs, mods/delivery-radar/check-cockpit.cjs, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-settings.cjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 10
 depends_on: none
-prs: 5
+prs: "5"
 next_action: "Watch Radar PR #5 CI and merge"
 worktree_head: 42e1b002dd7490254de041ade55909ce63c42176
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: c71f6ad5f82c7d8f88e03c0bf8ae031de2d5f8c4
+review_gates_required: none
+receipt_sha256: none
+summary: "Unified Operator Cockpit frame, flowing Overview with Trains, full-height Delivery board, and column layout fix (PR #5)"
 ---
 
 # Change Brief: Cockpit shell: one flowing Overview, a full-height Delivery view and no empty middle
