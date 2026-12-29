@@ -9,12 +9,12 @@ scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/fixture-durati
 scope_specs: native-test-scheduling
 lane: now
 status: active
-stage: phase1
+stage: pr-open
 priority: 20
 depends_on: none
-prs: none
-next_action: Phase 1 planning and charter-v1 review
-worktree_head: null
+prs: 1213
+next_action: "Watch PR #1213 CI and settle checks"
+worktree_head: fdef4b4239f8c86669fa5182f95039f62ad6ea3c
 updated: 2026-12-29
 ---
 

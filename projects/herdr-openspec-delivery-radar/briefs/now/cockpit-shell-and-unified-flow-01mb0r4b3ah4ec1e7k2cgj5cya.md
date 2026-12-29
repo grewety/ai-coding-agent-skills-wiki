@@ -9,12 +9,12 @@ scope_paths: mods/delivery-radar/main.js, mods/delivery-radar/cockpit.js, mods/d
 scope_specs: none
 lane: now
 status: active
-stage: phase1
+stage: pr-open
 priority: 10
 depends_on: none
-prs: none
-next_action: Phase 1 planning and charter-v1 review
-worktree_head: null
+prs: 5
+next_action: "Watch Radar PR #5 CI and merge"
+worktree_head: 42e1b002dd7490254de041ade55909ce63c42176
 updated: 2026-12-29
 ---
 

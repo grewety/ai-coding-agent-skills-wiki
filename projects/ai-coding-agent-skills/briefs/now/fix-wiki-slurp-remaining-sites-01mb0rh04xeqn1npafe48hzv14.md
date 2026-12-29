@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: none
 lane: now
 status: active
-stage: charter-v1
+stage: pr-open
 priority: 10
 depends_on: none
-prs: none
-next_action: Run charter-v1 R1 planning review
-worktree_head: null
+prs: 1212
+next_action: "Watch PR #1212 CI and settle checks"
+worktree_head: 449c970f5d6440110466a316d41568e3b44b41a0
 updated: 2026-12-29
 ---
 
