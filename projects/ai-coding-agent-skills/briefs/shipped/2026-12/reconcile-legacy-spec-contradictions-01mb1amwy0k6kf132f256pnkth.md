@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: reconcile-legacy-spec-contradictions
 change_id: reconcile-legacy-spec-contradictions-01mb1amwy0k6kf132f256pnkth
-github_issue: 1221
+github_issue: "1221"
 scope_paths: openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, delivery-preflight-automation, openspec-integration
-lane: now
-status: merged
+lane: shipped
+status: shipped
 stage: merged
 priority: 30
 depends_on: none
-prs: [1225]
+prs: "1225"
 next_action: "Archive #1221 after Wave-53 #1223 merges"
 worktree_head: ab9c2072c719e2bd1efaf90cf383ffc41f2beffa
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 2101e01ec407f42a2e01cfe7b96caed96d587bbf
+review_gates_required: none
+receipt_sha256: none
+summary: "Reconciled 5 legacy contradictions across review, preflight, and openspec-integration specs (PR #1225)"
 ---
 
 # Change Brief: Reconcile 5 legacy contradictions in contained-independent-review, delivery-preflight-automation, and openspec-integration specs
