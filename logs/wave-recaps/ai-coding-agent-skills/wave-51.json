@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-51",
+  "date": "2026-12-29",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-51/verification.json",
+    "sha256": "55438d1b33486f57fe01a66ab6cdbb387fe247fcb65f3651b056850f69434ea3"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-51/friction.json",
+      "sha256": "ec5d31857e2683f46187c517ccaddb6ca6e6c5ea485bf7111f7016858aadd943"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01mazhhg00d5adcc4y0ksyp2rk",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-51/friction.json",
+        "sha256": "ec5d31857e2683f46187c517ccaddb6ca6e6c5ea485bf7111f7016858aadd943"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-drift-73f00108cf8749e7b5ae-01mazhhg00b9wstbfww1bwbgce",
+      "slug": "wave-drift-73f00108cf8749e7b5ae",
+      "drift_key": "native-test-scheduling/goal-first-stale-evidence-archive-replay-combined",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-51/drift-results.json",
+        "sha256": "e632df8f3b15b9f0e77e3a849929fd669913d2c57561f5a603d5db4b00c3f3f5"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (goal-first-stale-evidence-archive-replay-combined). Evidence: openspec/specs/native-test-scheduling/spec.md:472, tests/item55-pr-fix-lineage-goal-first.test.mjs:152, tests/item55-pr-fix-lineage-goal-first.test.mjs:154, tests/item55-pr-fix-lineage-fixture.mjs:313, tests/item55-pr-fix-lineage-fixture.mjs:317, tests/item55-pr-fix-lineage-fixture.mjs:570, tests/fixture-durations.json:898\n\n> Spec line 472 requires Goal-First stale-evidence controls and archive replay to run as independent fixtures, whereas the test suite registers one 95.3s receipt fixture that runs four stale-lineage rejections before continuing through committed archive replay while the waiver control runs inside readiness."
+    },
+    {
+      "change_id": "wave-drift-9e45fcdcb7fc6b26828a-01mazhhg00accnh48r7ge10h4d",
+      "slug": "wave-drift-9e45fcdcb7fc6b26828a",
+      "drift_key": "native-test-scheduling/fixture-discovery-output-unframed",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-51/drift-results.json",
+        "sha256": "e632df8f3b15b9f0e77e3a849929fd669913d2c57561f5a603d5db4b00c3f3f5"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (fixture-discovery-output-unframed). Evidence: openspec/specs/native-test-scheduling/spec.md:449, openspec/specs/native-test-scheduling/spec.md:461, tests/test-shard.test.mjs:479, tests/test-shard.test.mjs:482, tests/test-shard.test.mjs:1041, tests/test-shard.test.mjs:1042, tests/test-shard.test.mjs:1136\n\n> Spec lines 449 and 461 require fixture-discovery evaluation children to emit a framed inventory, whereas only the worker-estimate check uses FIXTURE_NAMES_JSON framing while assertFixtureInventory and the historical runner replay emit and parse bare JSON stdout."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "PR #1213 recalibrated win32/12 placement and Supervisor weights, cutting PR #1213 pre-rebase (run 52545792941) peak Windows shard 9/12 from 564s (run 52506583519) to 520s and tightening 6/12 (542s -> 484s) and 7/12 (527s -> 450s); on post-rebase PR #1213 (run 52547993217), Windows 9/12 took 596s (15:04:45Z-15:14:41Z), 7/12 took 546s, 4/12 took 478s, and 6/12 took 471s vs ubuntu-2404 197s and macos-latest 257s/309s. Radar PR #5 CI (52546682906) and docs/archive PR #1214 finished quickly; dd507334 Verify skills (52550684923) passed in 58s. Next speedup candidate: splitting the 95.3s combined Goal-First stale-evidence + archive-replay fixture.",
+    "preventable_roundtrips": "Four bounded roundtrips: (1) main 7dfb6b70 hit one intermittent Windows 10/12 failure in tests/review-cross-critique.mjs:323 (run 52539658731, 17098ms) that passed on rerun; (2) Stage-2 caught >100-item merged REST pagination handling in #1211 (wiki-issue-intake.mjs) and clearBody() keyboard-mode drop + cockpitStopVisible Low finding in Radar PR #5, each fixed in one bounded turn; (3) pwsh.exe brief-ship calls from WSL2 needed -NonInteractive -NoProfile < /dev/null to avoid stdin hangs.",
+    "token_efficiency": "Dispatched 3 parallel cross-project Drivers (#1211, #1210, Radar PR #5), restricted Stage-2 R2/R3 checks to changed hunks and targeted re-gates, batched #1210 + #1211 OpenSpec archive into single PR #1214, and rotates cleanly after closeout following mid-closeout context compaction.",
+    "unexpected_footguns": "1) tests/review-cross-critique.mjs:323 hit a transient Windows 10/12 settlement assertion failure on 7dfb6b70 (run 52539658731); 2) Opus 5.6 drift audit at dd507334 confirmed two remaining native-test-scheduling spec contradictions (goal-first-stale-evidence-archive-replay-combined and fixture-discovery-output-unframed); 3) WSL2 pwsh.exe requires -NonInteractive < /dev/null + VAULT_STATE for brief-ship/DrvFs writes while npm in WSL2 needs ~/.nvm/versions/node/v24.6.0/bin on PATH; 4) downstream keyboard-delivery-wiki t6n had an active operator draft, so propagation notice was withheld after confirming --dry-run readiness on all 3 wikis.",
+    "headroom_pressure": "Active check:candidate headroomAlerts on dd507334: skills/delivery-operations/wiki-delivery-sync (55/60 files), skills/delivery-operations/release-train-supervisor (46/50 files), skills/software-development/openspec-delivery (49/60 files), openspec/specs/contained-independent-review/spec.md (41851 B vs 38250 B warn), openspec/specs/openspec-integration/spec.md (38778 B vs 38250 B warn); README.md sits at 15188 B vs 15200 B warn / 16000 B cap.",
+    "unnecessary_interruptions": "Zero unnecessary human interruptions: all Stage-1/Stage-2 continuations, R1/R2 Low fixes, transient main CI rerun (52539658731), squash merges, batched archive PR #1214, local skill/@grewety/delivery-wiki 1.42.3 sync, and wiki runtime upgrade executed automatically under AGENTS.md rules.",
+    "plan_overhaul_actions": "Promote reduce-spec-and-readme-headroom-alerts-01mb0rhavrwvkj3kc0fc782ydz and native-test-scheduling drift/fixture-split remediation into ai-coding-agent-skills/briefs/next/ so Wave-52 pairs 2 disjoint ai-coding-agent-skills Drivers with the 2 newly unblocked disjoint Radar briefs (delivery-train-cards-and-board-01mb0r4g80j9j3w5h7bvsgxnhb and cockpit-settings-dialog-01mb0r4naahasc0tv5r05myhqz) for 4 parallel Drivers; runbooks/pitfalls.md remains at 7 [external] rules."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "a1b1437223843d9e04cde35e8f1de43ad15ee9ef2be589eb1bb12ad4b221e39b",
+        "capability": "native-test-scheduling",
+        "head": "dd50733477d33506a3cd4bd29b9df3d16f24d800",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "native-test-scheduling",
+        "key": "goal-first-stale-evidence-archive-replay-combined",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec line 472 requires Goal-First stale-evidence controls and archive replay to run as independent fixtures, whereas the test suite registers one 95.3s receipt fixture that runs four stale-lineage rejections before continuing through committed archive replay while the waiver control runs inside readiness.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:472",
+          "tests/item55-pr-fix-lineage-goal-first.test.mjs:152",
+          "tests/item55-pr-fix-lineage-goal-first.test.mjs:154",
+          "tests/item55-pr-fix-lineage-fixture.mjs:313",
+          "tests/item55-pr-fix-lineage-fixture.mjs:317",
+          "tests/item55-pr-fix-lineage-fixture.mjs:570",
+          "tests/fixture-durations.json:898"
+        ]
+      },
+      {
+        "capability": "native-test-scheduling",
+        "key": "fixture-discovery-output-unframed",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec lines 449 and 461 require fixture-discovery evaluation children to emit a framed inventory, whereas only the worker-estimate check uses FIXTURE_NAMES_JSON framing while assertFixtureInventory and the historical runner replay emit and parse bare JSON stdout.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:449",
+          "openspec/specs/native-test-scheduling/spec.md:461",
+          "tests/test-shard.test.mjs:479",
+          "tests/test-shard.test.mjs:482",
+          "tests/test-shard.test.mjs:1041",
+          "tests/test-shard.test.mjs:1042",
+          "tests/test-shard.test.mjs:1136"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-51/drift-results.json",
+      "sha256": "e632df8f3b15b9f0e77e3a849929fd669913d2c57561f5a603d5db4b00c3f3f5"
+    }
+  }
+}
