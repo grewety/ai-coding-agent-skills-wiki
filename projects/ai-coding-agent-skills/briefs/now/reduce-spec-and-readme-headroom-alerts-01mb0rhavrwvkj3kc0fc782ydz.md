@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: reduce-spec-and-readme-headroom-alerts
 change_id: reduce-spec-and-readme-headroom-alerts-01mb0rhavrwvkj3kc0fc782ydz
-github_issue: null
+github_issue: "1216"
 scope_paths: README.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, openspec-integration
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 priority: 30
 depends_on: none
 prs: none
-next_action: Confirm planning authority
-worktree_head: null
+next_action: "Stage-1 planning (#1216)"
+worktree_head: dd50733477d33506a3cd4bd29b9df3d16f24d800
 updated: 2026-12-29
 ---
 

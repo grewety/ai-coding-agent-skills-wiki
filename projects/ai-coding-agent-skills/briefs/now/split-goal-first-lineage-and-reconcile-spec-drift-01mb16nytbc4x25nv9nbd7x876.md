@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: split-goal-first-lineage-and-reconcile-spec-drift
 change_id: split-goal-first-lineage-and-reconcile-spec-drift-01mb16nytbc4x25nv9nbd7x876
-github_issue: null
+github_issue: "1215"
 scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-fixture.mjs, tests/test-shard.test.mjs, tests/fixture-durations.json, tests/test-shards.mjs
 scope_specs: native-test-scheduling
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 priority: 10
 depends_on: none
 prs: none
-next_action: Confirm planning authority
-worktree_head: null
+next_action: "Stage-1 planning (#1215)"
+worktree_head: dd50733477d33506a3cd4bd29b9df3d16f24d800
 updated: 2026-12-29
 ---
 

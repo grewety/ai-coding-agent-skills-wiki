@@ -8,13 +8,13 @@ github_issue: null
 scope_paths: mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/icons/triangle-alert.svg, mods/delivery-radar/check-delivery.cjs
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 priority: 20
 depends_on: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya
 prs: none
-next_action: Confirm planning authority
-worktree_head: null
+next_action: "Stage-1 planning"
+worktree_head: c71f6ad5f82c7d88e03c0bf8ae031de2d5f8c4
 updated: 2026-12-29
 ---
 
