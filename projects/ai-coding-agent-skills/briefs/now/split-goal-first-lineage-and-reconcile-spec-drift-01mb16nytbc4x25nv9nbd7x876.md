@@ -7,7 +7,7 @@ change_id: split-goal-first-lineage-and-reconcile-spec-drift-01mb16nytbc4x25nv9n
 github_issue: null
 scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-fixture.mjs, tests/test-shard.test.mjs, tests/fixture-durations.json, tests/test-shards.mjs
 scope_specs: native-test-scheduling
-lane: next
+lane: now
 status: brief
 stage: brief
 priority: 10
