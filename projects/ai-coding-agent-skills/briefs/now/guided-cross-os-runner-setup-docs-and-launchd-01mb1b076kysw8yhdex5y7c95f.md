@@ -9,13 +9,13 @@ friction_id: guided-cross-os-runner-setup-docs-and-launchd-20261229
 scope_paths: docs-lab/guides/wave-train-runner-setup.md, docs-lab/guides/release-train-supervision.md, docs-lab/README.md, docs-lab/message-map.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, scripts/build-docs-site.mjs, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, openspec/specs/release-train-pipeline/spec.md, tests/documentation.test.mjs, tests/docs-site.mjs, tests/wave-train-watchdog.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: release-train-pipeline
 lane: now
-status: fixing
-stage: fixing
+status: reviewing
+stage: reviewing
 priority: 10
 depends_on: none
 prs: []
-next_action: "Bounded R1 Low-fix turn in t9z (3 Low findings)"
-worktree_head: c972ac78b6bf8a6ce2318fa7dead25477b06e20a
+next_action: "Stage-2 Opus 5.6 R2 re-gate on 34320774"
+worktree_head: 343207748414f152fd64ee46b739f8897b1bd5c0
 updated: 2026-12-29
 ---
 
