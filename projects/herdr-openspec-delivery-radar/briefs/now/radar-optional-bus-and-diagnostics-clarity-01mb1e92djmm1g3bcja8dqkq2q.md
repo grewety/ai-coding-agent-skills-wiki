@@ -10,12 +10,12 @@ scope_paths: mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery
 scope_specs: none
 lane: now
 status: active
-stage: stage2-review
+stage: pr-open
 priority: 30
 depends_on: none
-prs: []
-next_action: "Stage-2 independent review R1 (Opus 5.6 + Neon)"
-worktree_head: 7458e22cecee6f3c87a467611cf809be85ca4f1c
+prs: "9"
+next_action: "Watch PR #9 CI checks (Ubuntu + Windows)"
+worktree_head: 958a493318b275c11c673c7bcaf15f52ff2c7e7f
 updated: 2026-12-29
 ---
 
