@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-49",
+  "date": "2026-12-29",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-49/verification.json",
+    "sha256": "8d0c737b73a1bd03fc0c341b912427f8f3ecc8b525dad6af707753c54e282280"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-49/friction.json",
+      "sha256": "8540543069fdc03ae885f183606fc121a19ba1ec8ee84eee54d205bafb0d3f9a"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01mazhhg00jpfqjxbqgeadtfg5",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-49/friction.json",
+        "sha256": "8540543069fdc03ae885f183606fc121a19ba1ec8ee84eee54d205bafb0d3f9a"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-drift-2bd1c71a489488602c44-01mazhhg00njvfn1ssewx7p0m5",
+      "slug": "wave-drift-2bd1c71a489488602c44",
+      "drift_key": "native-test-scheduling/win12-calibration-inputs-run-ids",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-49/drift-results.json",
+        "sha256": "5ff66e0da012547aa2e871cde2e9535ecbc9c8ebf50762efc1ce8dc9b440b76c"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (win12-calibration-inputs-run-ids). Evidence: openspec/specs/native-test-scheduling/spec.md:519, scripts/test-shard.mjs:159\n\n> Spec scenario names runs 52266799586 and 52274185213 and rounded medians for win32/12 placement, whereas scripts/test-shard.mjs reads windowsPlacementMs from runs 52442292922, 52399320030, and 52464123191."
+    },
+    {
+      "change_id": "wave-drift-7a9322ef6818f8e31544-01mazhhg00mhjabz319t7j74y8",
+      "slug": "wave-drift-7a9322ef6818f8e31544",
+      "drift_key": "native-test-scheduling/unsharded-npm-test-concurrency-cap",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-49/drift-results.json",
+        "sha256": "5ff66e0da012547aa2e871cde2e9535ecbc9c8ebf50762efc1ce8dc9b440b76c"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (unsharded-npm-test-concurrency-cap). Evidence: openspec/specs/native-test-scheduling/spec.md:43, tests/test-shards.mjs:17\n\n> Spec caps unsharded native npm test at min(4, CPUs) ignoring overrides, whereas plain npm test calls native(true) (sharded fixture cap 6 macOS / 8 Windows and honors AI_SKILLS_TEST_CONCURRENCY)."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01mazhhg00jpfqjxbqgeadtfg5",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-49/friction.json",
+        "sha256": "8540543069fdc03ae885f183606fc121a19ba1ec8ee84eee54d205bafb0d3f9a"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave-49 ran rebalance-win-shard-1-pipeline-policy-01mb08tmb0bqpsgga209235vks (#1196) sequentially: Phase 1 + 3 charter-v1 rounds (~11m), Phase 2 implementation (~10m), Opus R1 + Neon R1 + bounded R1 test-hardening fix (~9m), PR #1197 CI (~8.5m), and Archive PR #1198 (~1.5m). On PR #1197 run 52476807688, Blacksmith windows-2025 critical-path peak dropped from 786s (baseline run 52464123191) to 519s (-267s / -34%), with shard 1/12 dropping from 786s to 416s (-370s / -47%). Five slowest Windows suites in run 52476807688: delivery-operations-supervisor-runner-boundary.test.mjs (491,602 ms, shard 7/12 519s), runner-recovery (480,470 ms, 5/12 509s), supervisor (446,584 ms, 4/12 477s), lifecycle (437,861 ms, 9/12 493s), and runner-preclaim (395,900 ms, 6/12 422s); macOS shards finished in 250s (1/2) and 334s (2/2).",
+    "preventable_roundtrips": "Phase 1 required 3 charter-v1 rounds because (1) the initial plan omitted the Design Decision 4 must-not-change/must-recompute invariant table and used the outdated pages-parity shard-1 pairing from issue #1196, and (2) the initial 480s policy estimate came from streamed log timestamps rather than job 162299932798 TAP duration_ms (513,324 ms across 15 cases). Extracting exact TEST_SHARD_TIMINGS_MS and TAP duration_ms up front would have saved 2 charter-v1 rounds. Stage-2 Opus R1 + Neon R1 both approved on the first snapshot and concurred on 2 Low test-validation hardening fixes in tests/test-shard.test.mjs, resolved in one bounded fix turn.",
+    "token_efficiency": "Wave-49 Supervisor t8m retired Wave-48 pane t8k on boot while keeping t6n untouched, extracted shard 2/3/10 TEST_SHARD_TIMINGS_MS directly for the Phase 2 Driver, kept all edits within scope_paths, ran Opus 5.6 + Neon Medium against the frozen 724b97fb..52b1a47d diff, and avoided unnecessary R2 code review because the R1 fix touched only tests/test-shard.test.mjs. Current session remains well below 65% context with zero compaction and will rotate cleanly to Wave-50 after CI.",
+    "unexpected_footguns": "(1) node scripts/wiki.mjs reconcile --online failed on WSL2 Ubuntu gh 2.45.0 because scripts/wiki-overlap.mjs:154 passes --slurp to gh api --paginate (unknown flag in gh 2.45.0); (2) invoking hc.exe from WSL2 hangs on Unix socket HC_TERMINAL_SOCKET (must use Linux ~/.local/bin/hc); (3) WSL2 wiki mutations require Windows node.exe with WSLENV=VAULT_STATE and VAULT_STATE set; (4) reproduced Wave-47 wave-cli-error-01mazhhg00xkm2e523mtbmbh8q live: ~/.local/bin/codex symlinks into ~/.codex/packages/standalone/..., tripping review-direct-worktree.mjs:144.",
+    "headroom_pressure": "check-candidate.mjs passed with 0 failures (ok: true, failures: []). Active headroomAlerts: openspec-delivery 49/60 files, release-train-supervisor 46/50 files, wiki-delivery-sync 55/60 files, contained-independent-review/spec.md 41,851/38,250 B, openspec-integration/spec.md 38,778/38,250 B. runbooks/pitfalls.md stays minimal at 7/15 active [external] rules.",
+    "unnecessary_interruptions": "Zero Decision Cards were emitted in Wave-49; Phase 1 freeze, approve-and-run, Stage-2 Opus + Neon reviews, bounded Low-finding fix, PR #1197 CI + timings capture, merge, Archive PR #1198, and brief-ship executed autonomously under Zero-Touch Wave-Train authority.",
+    "plan_overhaul_actions": "Shipped rebalance-win-shard-1-pipeline-policy-01mb08tmb0bqpsgga209235vks (#1196, PRs #1197/#1198). Promote verified unfixed brief wave-cli-error-01mazhhg00xkm2e523mtbmbh8q (review-direct-worktree.mjs:144 overlap with ~/.codex/packages symlink) from later/ to next/ with reproduced root cause, file friction brief for gh 2.45.0 --slurp compatibility in wiki-overlap.mjs, verify wiki main CI, and rotate cleanly to Wave-50."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "5aefa866758f30f3e9b48f272a5d2d64b8ea32e5cb7a8e6bb10a568b3a550bf1",
+        "capability": "native-test-scheduling",
+        "head": "d6308b15a06d5bc22472b07158883dad23a09093",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "native-test-scheduling",
+        "key": "win12-calibration-inputs-run-ids",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec scenario names runs 52266799586 and 52274185213 and rounded medians for win32/12 placement, whereas scripts/test-shard.mjs reads windowsPlacementMs from runs 52442292922, 52399320030, and 52464123191.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:519",
+          "scripts/test-shard.mjs:159"
+        ]
+      },
+      {
+        "capability": "native-test-scheduling",
+        "key": "unsharded-npm-test-concurrency-cap",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec caps unsharded native npm test at min(4, CPUs) ignoring overrides, whereas plain npm test calls native(true) (sharded fixture cap 6 macOS / 8 Windows and honors AI_SKILLS_TEST_CONCURRENCY).",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:43",
+          "tests/test-shards.mjs:17"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-49/drift-results.json",
+      "sha256": "5ff66e0da012547aa2e871cde2e9535ecbc9c8ebf50762efc1ce8dc9b440b76c"
+    }
+  }
+}
