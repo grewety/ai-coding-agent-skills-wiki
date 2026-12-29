@@ -5,7 +5,7 @@ project: herdr-openspec-delivery-radar
 slug: cockpit-settings-dialog
 change_id: cockpit-settings-dialog-01mb0r4naahasc0tv5r05myhqz
 github_issue: null
-scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/settings-dialog.js, mods/delivery-radar/cockpit-prefs.js, mods/delivery-radar/delivery-client.js, mods/delivery-radar/main.js, mods/delivery-radar/check-settings.cjs
+scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/settings-dialog.js, mods/delivery-radar/cockpit-prefs.js, mods/delivery-radar/delivery-client.js, mods/delivery-radar/main.js, mods/delivery-radar/check-settings.cjs, mods/delivery-radar/check-cockpit.cjs
 scope_specs: none
 lane: now
 status: active

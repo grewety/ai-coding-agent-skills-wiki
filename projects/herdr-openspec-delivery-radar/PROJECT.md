@@ -4,6 +4,7 @@ type: project
 repo: forgegod/herdr-openspec-delivery-radar
 repository: forgegod/herdr-openspec-delivery-radar
 project_key: herdr-openspec-delivery-radar
+parallel_companions: mods/delivery-radar/check-cockpit.cjs
 repo_visibility: public
 openspec_mode: external-store
 openspec_store: herdr-openspec-delivery-radar-openspec
@@ -19,6 +20,12 @@ updated: 2026-12-28
 - **Runtime Target:** `herdr-app` (GPUI-kit JS mod on top of `herdr-core` / `hc`, Windows + WSL2 + macOS + Linux)
 - **OpenSpec Storage:** External OpenSpec store (`herdr-openspec-delivery-radar-openspec`) so the public `herdr-mod` repository stays free of `openspec/` planning files and stays cleanly diffable against upstream `JinJieBeWater/herdr-t3-inbox`.
 - **Local Paths & Bindings:** Stored privately in gitignored `_meta/local.md`.
+
+## Parallelism & Conflict Playbook
+
+| Hotspot Path | Collision Trigger | Deterministic Resolution Recipe | Post-Rebase Verification Gate |
+| --- | --- | --- | --- |
+| `mods/delivery-radar/check-cockpit.cjs` | Concurrent cockpit board/train-card layout assertions vs settings-dialog assertions | Merge the train-card/board PR first; rebase the settings-dialog branch onto `origin/main` and preserve the updated machine-header / train-card height assertions alongside the modal settings assertions. | `node --test mods/delivery-radar/check-inbox.cjs` |
 
 ## Verification Gates
 
