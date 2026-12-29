@@ -7,15 +7,20 @@ change_id: reduce-spec-and-readme-headroom-alerts-01mb0rhavrwvkj3kc0fc782ydz
 github_issue: "1216"
 scope_paths: README.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, openspec-integration
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged-pending-archive
 priority: 30
 depends_on: none
-prs: "1217"
+prs: "1217, 1219, 1220"
 next_action: "Batch OpenSpec archive after Wave-52 PRs (#1216)"
 worktree_head: b9c0a0d6dcd758400ba91c48c6279455123e39f5
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 63851ec94ba8b4adf689a6919c3c167c8beaf17f
+review_gates_required: none
+receipt_sha256: none
+summary: "Split contained-independent-review and openspec-integration specs and compressed README headroom below alerts (PR #1217, #1219, #1220; #1216)"
 ---
 
 # Change Brief: Reduce contained-independent-review, openspec-integration, and README headroom pressure
