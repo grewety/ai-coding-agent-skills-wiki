@@ -7,7 +7,7 @@ change_id: rebalance-win-shard-1-pipeline-policy-01mb08tmb0bqpsgga209235vks
 github_issue: null
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-pipeline-policy.mjs, openspec/specs/native-test-scheduling/spec.md
 scope_specs: native-test-scheduling
-lane: next
+lane: now
 status: brief
 stage: brief
 track: loop-improvement
