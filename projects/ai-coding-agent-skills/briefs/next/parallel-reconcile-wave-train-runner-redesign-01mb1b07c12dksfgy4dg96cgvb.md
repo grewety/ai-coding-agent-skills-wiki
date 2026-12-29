@@ -12,6 +12,7 @@ lane: next
 status: brief
 stage: brief
 priority: 15
+depends_on: none
 prs: []
 next_action: Confirm planning authority
 worktree_head: null

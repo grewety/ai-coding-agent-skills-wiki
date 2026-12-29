@@ -10,7 +10,8 @@ scope_specs: contained-independent-review, delivery-preflight-automation, opensp
 lane: next
 status: brief
 stage: brief
-priority: 40
+priority: 30
+depends_on: none
 prs: []
 next_action: Confirm planning authority
 worktree_head: null

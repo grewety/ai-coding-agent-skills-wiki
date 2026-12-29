@@ -10,7 +10,8 @@ scope_specs: none
 lane: next
 status: brief
 stage: brief
-priority: 30
+priority: 20
+depends_on: none
 prs: []
 next_action: Confirm planning authority
 worktree_head: null
