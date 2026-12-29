@@ -7,14 +7,19 @@ change_id: wave-train-budget-and-wave-controls-01mayvnwk48yncrty4p4700spt
 github_issue: null
 scope_paths: mods/delivery-radar/
 scope_specs: none
-lane: now
-status: active
-stage: implementing
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-29
 priority: 4
 depends_on: openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw
-prs: []
-next_action: "Phase 2 implementation (frozen e08f449)"
-worktree_head: null
+prs: "4"
+shipped_commit: fd39f341
+review_gates_required: none
+receipt_sha256: none
+summary: Implemented Stage 1 read-only derived Wave-Train and rolling budget telemetry, informational local countdowns, and cross-OS Focus Supervisor in PR 4
+next_action: none
+worktree_head: fd39f3417c571006b977442cf403bf5e66f51367
 updated: 2026-12-29
 ---
 
