@@ -8,12 +8,12 @@ github_issue: null
 scope_paths: mods/delivery-radar/cockpit.js, mods/delivery-radar/main.js, mods/delivery-radar/mod.json, mods/delivery-radar/check-cockpit.cjs, README.md, README.zh-CN.md, RECIPE.md, RECIPE.zh-CN.md, NOTICE, preview.png
 scope_specs: none
 lane: now
-status: reviewing
-stage: reviewing
+status: fixing
+stage: fixing
 priority: 40
 depends_on: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya, delivery-train-cards-and-board-01mb0r4g80j9j3w5h7bvsgxnhb, cockpit-settings-dialog-01mb0r4naahasc0tv5r05myhqz
 prs: none
-next_action: "Stage-2 Opus 5.6 R1 + Neon second opinion on 865989f"
+next_action: "Bounded R1 fix turn in t9w (rail cell glow/tooltip + hover test)"
 worktree_head: 865989f9cd8576e467eb58b3e10e45244098d13a
 updated: 2026-12-29
 ---
