@@ -8,12 +8,12 @@ github_issue: 1221
 scope_paths: openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, delivery-preflight-automation, openspec-integration
 lane: now
-status: reviewing
-stage: reviewing
+status: pr-open
+stage: pr-open
 priority: 30
 depends_on: none
-prs: []
-next_action: Stage-2 Opus 5.6 R1 + Neon second opinion on c5c308b9
+prs: [1225]
+next_action: "Watch PR #1225 checks and settle review threads"
 worktree_head: c5c308b96048fb0de15001a5e094905f12710f5d
 updated: 2026-12-29
 ---
