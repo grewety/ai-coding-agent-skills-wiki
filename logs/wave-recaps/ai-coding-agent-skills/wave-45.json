@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-45",
+  "date": "2026-12-28",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-45/verification.json",
+    "sha256": "c4db3a93be2051632ba513c5544d6a266874c2137be210cdd54c8afb8b0624f4"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-45/friction.json",
+      "sha256": "40e563d42846f504e8b24fbf99b9ceef8b47ed3ef18fbe6f942ff345fd9b864b"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01mawz4s00cy8te2fg7jgjb560",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-45/friction.json",
+        "sha256": "40e563d42846f504e8b24fbf99b9ceef8b47ed3ef18fbe6f942ff345fd9b864b"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01mawz4s00150hqs67cpkaqj9y",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-45/friction.json",
+        "sha256": "40e563d42846f504e8b24fbf99b9ceef8b47ed3ef18fbe6f942ff345fd9b864b"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-ci-failure-01mawz4s00jrr6vch44zprvwwt",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-45/friction.json",
+        "sha256": "40e563d42846f504e8b24fbf99b9ceef8b47ed3ef18fbe6f942ff345fd9b864b"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01mawz4s00cy8te2fg7jgjb560",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-45/friction.json",
+        "sha256": "40e563d42846f504e8b24fbf99b9ceef8b47ed3ef18fbe6f942ff345fd9b864b"
+      }
+    },
+    {
+      "change_id": "wave-headroom-near-miss-01mawz4s00150hqs67cpkaqj9y",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-45/friction.json",
+        "sha256": "40e563d42846f504e8b24fbf99b9ceef8b47ed3ef18fbe6f942ff345fd9b864b"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave-45 ran 2 disjoint cross-project changes concurrently: (1) herdr-openspec-delivery-radar/openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw (P3, external store 727645e/0116b7f, PR #3 merged 40656b3b08d96b27ab3c594056f1f07851fc41fa, main CI 52391171442 success); (2) ai-coding-agent-skills/watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj (#1182, PR #1183 merged 0467935d9d00143366006ca38301e1fe31e05642 + Archive PR #1184 merged ab18b924182720d7bf4a39fca8cc662a2341851b, main Verify skills 52402001148 & Publish skills 52402001193 success). Critical path was #1182 PR #1183 CI rerun after Windows shard 4/12 failure: fixed in 5c6baff0 -> run 52399320030 passed all 19 checks with peak 665s on Windows shard 7/12 (delivery-operations-supervisor-runner-boundary.test.mjs) vs 219s-352s on shards 2/12-12/12 (plus 527s on 1/12, 434s on 4/12).",
+    "preventable_roundtrips": "Two preventable roundtrips occurred: (1) PR #1183 run 52397122078 failed Windows shard 4/12 in testBeforeClaim due to a tight { timeout: 10000 } subtest limit (23s Windows fixture run) and a 300ms cumulative lock acquisition timeout racing Windows NTFS owner.json writes, resolved cleanly in 5c6baff0; (2) probing pwsh.exe from WSL2 wedged on Windows/DrvFs interop (task-889), reinforcing that WSL2 Supervisors must stay strictly inside native Linux node/git/gh.",
+    "token_efficiency": "Wave-45 Supervisor t7s retired Wave-44 pane t7r while preserving t6n and t6k, executed both changes concurrently through Claude Opus 5.6 + Gemini 4 Neon Medium Stage-2 reviews, hit context compaction during closeout, and rotates cleanly to Wave-46 after full recap/wiki-check CI. Operator expanded the budget mid-wave by +20 waves and +5h (deadline 2026-12-29T06:48:00.000Z, max_wall_hours 26, waves_remaining 29 on rotation).",
+    "unexpected_footguns": "(1) Windows NTFS owner.json writes under CI load raced 50ms/300ms lock timers and 10s subtest caps in testBeforeClaim; (2) unquoted #1183 in wiki frontmatter next_action triggered Malformed frontmatter value in wiki-markdown.mjs; (3) pwsh.exe from WSL2 stalled indefinitely on DrvFs interop; (4) Windows shard 7/12 grew to 665s after absorbing new runner-boundary tests without shard recalibration.",
+    "headroom_pressure": "check-candidate.mjs on ab18b924 passed with 0 failures (failures: []). However openspec/specs/release-train-supervision/spec.md reached 38,245 B (5 B below the 38,250 B warning threshold) and release-train-supervisor is 45/50 files (SKILL.md 18,488 B, 240 lines). Existing 4 headroomAlerts remain: openspec-delivery 49/60 files, wiki-delivery-sync 55/60 files, contained-independent-review/spec.md 41,851/38,250 B, openspec-integration/spec.md 38,778/38,250 B. runbooks/pitfalls.md remains 7/15 active rules.",
+    "unnecessary_interruptions": "Zero Decision Cards were emitted in Wave-45; only operator check-in occurred during the wedged pwsh.exe call alongside the explicit +20w/+5h budget expansion. Local skills refreshed cleanly across claude-code, codex, and agy (9 packages updated each).",
+    "plan_overhaul_actions": "wave-plan --portfolio --all-projects recommends parallel Wave-46 launch with 0 blockers: (1) ai-coding-agent-skills/watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7 (P5), and (2) herdr-openspec-delivery-radar/wave-train-budget-and-wave-controls-01mayvnwk48yncrty4p4700spt (P4). Wave-46 handover flags that watchdog-event-cursor adds tests (or splits boundary tests) and must calibrate scripts/shard-weights.json to pass shard_inventory and address the 665s Windows shard 7/12 outlier."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "9c47df1b4d91cdec0b7cff3c6a595402d1af5e3a19efa854ffbf22d141f1aa9c",
+        "capability": "release-train-supervision",
+        "head": "ab18b924182720d7bf4a39fca8cc662a2341851b",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-45/findings.json",
+      "sha256": "b6c5860baac5aa924e97934ae50cbdcf62e0e85b504921b2b0dda4915ada355c"
+    }
+  }
+}
