@@ -4,15 +4,19 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01mazhhg00jpfqjxbqgeadtfg5
-github_issue: null
-lane: next
-status: brief
+github_issue: "1200"
+lane: now
+status: proposing
+stage: phase-1
 gate: full-delivery
 track: loop-improvement
 priority: 8
 depends_on: none
+prs: none
+next_action: "Phase 1 planning in linked worktree (#1200)"
+worktree_head: d6308b15a06d5bc22472b07158883dad23a09093
 updated: 2026-12-29
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/delivery-operations-portfolio.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: none
 ---
 

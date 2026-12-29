@@ -4,13 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-2bd1c71a489488602c44
 change_id: wave-drift-2bd1c71a489488602c44-01mazhhg00njvfn1ssewx7p0m5
-github_issue: null
-lane: next
-status: brief
+github_issue: "1201"
+lane: now
+status: proposing
+stage: phase-1
 gate: full-delivery
 track: loop-improvement
 priority: 5
 depends_on: none
+prs: none
+next_action: "Phase 1 planning in linked worktree (#1201)"
+worktree_head: d6308b15a06d5bc22472b07158883dad23a09093
 updated: 2026-12-29
 scope_paths: openspec/specs/native-test-scheduling/spec.md
 scope_specs: native-test-scheduling
