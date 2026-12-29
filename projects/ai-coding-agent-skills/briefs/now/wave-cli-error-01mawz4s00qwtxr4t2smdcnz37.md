@@ -4,7 +4,7 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01mawz4s00qwtxr4t2smdcnz37
-github_issue: null
+github_issue: 1189
 lane: now
 status: active
 stage: proposing

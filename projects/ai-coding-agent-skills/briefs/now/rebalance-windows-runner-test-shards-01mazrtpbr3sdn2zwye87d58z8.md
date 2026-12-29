@@ -4,7 +4,7 @@ type: brief
 project: ai-coding-agent-skills
 slug: rebalance-windows-runner-test-shards
 change_id: rebalance-windows-runner-test-shards-01mazrtpbr3sdn2zwye87d58z8
-github_issue: null
+github_issue: 1188
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-wave-train.mjs, tests/test-shard.test.mjs
 scope_specs: none
 lane: now
