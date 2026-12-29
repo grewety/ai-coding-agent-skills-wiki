@@ -7,7 +7,7 @@ change_id: delivery-settings-dialog-01mb0qfpn2nw9fbxay2j9xzc1q
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/main.js, mods/delivery-radar/delivery-view.js, mods/delivery-radar/delivery-client.js, mods/delivery-radar/check-inbox.cjs, RECIPE.md, RECIPE.zh-CN.md
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 20
