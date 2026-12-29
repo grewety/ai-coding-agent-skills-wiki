@@ -9,12 +9,12 @@ scope_paths: README.md, openspec/specs/contained-independent-review/spec.md, ope
 scope_specs: contained-independent-review, openspec-integration
 lane: now
 status: active
-stage: implementing
+stage: merged-pending-archive
 priority: 30
 depends_on: none
-prs: none
-next_action: "Stage-2 implementation & Opus 5.6 R1 review (#1216)"
-worktree_head: dd50733477d33506a3cd4bd29b9df3d16f24d800
+prs: "1217"
+next_action: "Batch OpenSpec archive after Wave-52 PRs (#1216)"
+worktree_head: b9c0a0d6dcd758400ba91c48c6279455123e39f5
 updated: 2026-12-29
 ---
 

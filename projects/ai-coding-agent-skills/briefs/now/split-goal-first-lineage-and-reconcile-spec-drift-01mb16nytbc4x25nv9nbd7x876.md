@@ -9,12 +9,12 @@ scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/item55-pr-fix-
 scope_specs: native-test-scheduling
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 priority: 10
 depends_on: none
-prs: none
-next_action: "Stage-2 implementation (#1215)"
-worktree_head: dd50733477d33506a3cd4bd29b9df3d16f24d800
+prs: "1218"
+next_action: "Watch PR #1218 CI and settle checks (#1215)"
+worktree_head: 47e2bcc052c8fd1ffb3076db6a33a578ce52b755
 updated: 2026-12-29
 ---
 
