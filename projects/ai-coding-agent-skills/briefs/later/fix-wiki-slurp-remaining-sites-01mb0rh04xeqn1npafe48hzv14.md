@@ -1,15 +1,18 @@
 ---
-title: Change Brief — Replace remaining gh api --paginate --slurp calls in wiki-delivery-sync lib and issue-intake
+title: "Change Brief — Replace remaining gh api --paginate --slurp calls in wiki-delivery-sync lib and issue-intake"
 type: brief
 project: ai-coding-agent-skills
 slug: fix-wiki-slurp-remaining-sites
 change_id: fix-wiki-slurp-remaining-sites-01mb0rh04xeqn1npafe48hzv14
 github_issue: null
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs
 scope_specs: none
 lane: later
 status: brief
 stage: brief
-prs: []
+priority: 10
+depends_on: none
+prs: none
 next_action: Confirm planning authority
 worktree_head: null
 updated: 2026-12-29
@@ -19,10 +22,26 @@ updated: 2026-12-29
 
 ## Goal
 
+Eliminate the remaining three `gh api --paginate --slurp` calls in `skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs:490` and `wiki-issue-intake.mjs:193,603` (outside `#1200` scope) so paginated GitHub reads across all `wiki-delivery-sync` commands work cleanly on `gh 2.45.0+` without introducing extra package files (`wiki-delivery-sync` is currently at `55/60` files).
+
 ## Scope
+
+- `skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs` (`line 490` and shared export of `decodePages` if consolidated)
+- `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs` (`lines 193, 603`)
+- `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs` (reuse shared `decodePages` to avoid duplicate logic and respect the `900`-line limit)
+- Plus affected unit tests (`tests/delivery-operations*.test.mjs`) and mechanical companions for `wiki-delivery-sync` / `@grewety/delivery-wiki` / `delivery-operations` (collect exact companion inventory during Phase 1).
 
 ## Hard Invariants
 
+- Preserve fail-closed handling on empty stdout, malformed/truncated/trailing JSON, non-zero `gh` exit, and spawn failures.
+- Keep `wiki-overlap.mjs` `<= 900` lines and `wiki-delivery-sync` `<= 60` files.
+- Keep zero machine-local paths and verify cross-platform CI (`ubuntu`, `macos`, `windows`).
+
 ## Non-Goals
 
+- Do not alter `openspec/specs/` (`skip_specs: true`).
+
 ## Done Looks Like
+
+- `rg -- "--slurp" skills/delivery-operations/wiki-delivery-sync` returns zero live CLI calls.
+- All regression tests, `check:candidate`, `npm run build`, and CI pass.
