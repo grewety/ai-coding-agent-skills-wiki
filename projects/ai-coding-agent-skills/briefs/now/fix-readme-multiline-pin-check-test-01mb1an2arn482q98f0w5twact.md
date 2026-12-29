@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-readme-multiline-pin-check-test
 change_id: fix-readme-multiline-pin-check-test-01mb1an2arn482q98f0w5twact
-github_issue: null
+github_issue: 1222
 scope_paths: tests/check-candidate.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: proposing
+stage: proposing
 priority: 20
 depends_on: none
 prs: []
-next_action: Confirm planning authority
+next_action: Phase 1 OpenSpec planning in linked worktree
 worktree_head: null
 updated: 2026-12-29
 ---

@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: reconcile-legacy-spec-contradictions
 change_id: reconcile-legacy-spec-contradictions-01mb1amwy0k6kf132f256pnkth
-github_issue: null
+github_issue: 1221
 scope_paths: openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, delivery-preflight-automation, openspec-integration
 lane: now
-status: brief
-stage: brief
+status: proposing
+stage: proposing
 priority: 30
 depends_on: none
 prs: []
-next_action: Confirm planning authority
+next_action: Phase 1 OpenSpec planning in linked worktree
 worktree_head: null
 updated: 2026-12-29
 ---

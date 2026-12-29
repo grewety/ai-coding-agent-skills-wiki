@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: guided-cross-os-runner-setup-docs-and-launchd
 change_id: guided-cross-os-runner-setup-docs-and-launchd-01mb1b076kysw8yhdex5y7c95f
-github_issue: null
+github_issue: 1223
 friction_id: guided-cross-os-runner-setup-docs-and-launchd-20261229
 scope_paths: docs-lab/guides/wave-train-runner-setup.md, docs-lab/guides/release-train-supervision.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, openspec/specs/release-train-pipeline/spec.md, tests/documentation.test.mjs, tests/wave-train-watchdog.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: release-train-pipeline
 lane: now
-status: brief
-stage: brief
+status: proposing
+stage: proposing
 priority: 10
 depends_on: none
 prs: []
-next_action: Confirm planning authority
+next_action: Phase 1 OpenSpec planning in linked worktree
 worktree_head: null
 updated: 2026-12-29
 ---
