@@ -7,7 +7,7 @@ change_id: delivery-train-cards-and-board-01mb0r4g80j9j3w5h7bvsgxnhb
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/icons/triangle-alert.svg, mods/delivery-radar/check-delivery.cjs
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 20
