@@ -6,14 +6,14 @@ slug: wave-cli-error
 change_id: wave-cli-error-01mazhhg00xkm2e523mtbmbh8q
 github_issue: "1199"
 lane: now
-status: pr-open
+status: blocked
 stage: ci
 gate: full-delivery
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: "1205"
-next_action: "Watch PR #1205 CI rerun (Windows shard 5/12) and merge/archive (#1199)"
+next_action: "Decision Card B: unblock PR #1205 Windows shard 5/12 testDrainHistory 300s timeout (#1199)"
 worktree_head: e5c126edec26b8e1db59beed3075c8a08acc4248
 updated: 2026-12-29
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/review-direct-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
