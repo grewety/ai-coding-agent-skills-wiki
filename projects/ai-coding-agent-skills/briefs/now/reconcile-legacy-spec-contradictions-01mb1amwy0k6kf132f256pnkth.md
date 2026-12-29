@@ -8,13 +8,13 @@ github_issue: 1221
 scope_paths: openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, delivery-preflight-automation, openspec-integration
 lane: now
-status: proposing
-stage: proposing
+status: implementing
+stage: implementing
 priority: 30
 depends_on: none
 prs: []
-next_action: Phase 1 OpenSpec planning in linked worktree
-worktree_head: null
+next_action: Phase 2 verification and gate capture in t9x (charter-v1 R2 APPROVE)
+worktree_head: 0244535276fefcae78ba552c3d3a6825d2da416b
 updated: 2026-12-29
 ---
 

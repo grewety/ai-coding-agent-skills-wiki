@@ -8,12 +8,12 @@ github_issue: null
 scope_paths: mods/delivery-radar/cockpit.js, mods/delivery-radar/main.js, mods/delivery-radar/mod.json, mods/delivery-radar/check-cockpit.cjs, README.md, README.zh-CN.md, RECIPE.md, RECIPE.zh-CN.md, NOTICE, preview.png
 scope_specs: none
 lane: now
-status: proposing
-stage: proposing
+status: implementing
+stage: implementing
 priority: 40
 depends_on: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya, delivery-train-cards-and-board-01mb0r4g80j9j3w5h7bvsgxnhb, cockpit-settings-dialog-01mb0r4naahasc0tv5r05myhqz
 prs: none
-next_action: Phase 1 OpenSpec planning in external store
+next_action: Phase 2 implementation in t9w (charter-v1 R2 APPROVE)
 worktree_head: null
 updated: 2026-12-29
 ---
