@@ -9,13 +9,13 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-
 scope_specs: none
 lane: now
 status: active
-stage: implementing
+stage: pr-checks
 track: loop-improvement
 priority: 8
 depends_on: watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7
-prs: []
-next_action: "Phase 2 implementation (charter-v1 R4 approved, Driver t8h)"
-worktree_head: 91fb0fb0219130d7aa2d9a8d80836c83d1e0b25c
+prs: [1191]
+next_action: "Watching PR #1191 CI checks"
+worktree_head: 62b3b3d5693567fb7b73e8ed234f17c5a634e297
 updated: 2026-12-29
 ---
 
