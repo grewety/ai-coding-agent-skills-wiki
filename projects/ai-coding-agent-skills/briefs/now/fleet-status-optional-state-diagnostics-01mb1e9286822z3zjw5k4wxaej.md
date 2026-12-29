@@ -10,11 +10,11 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-st
 scope_specs: delivery-wiki-fleet-status
 lane: now
 status: active
-stage: phase1-draft
+stage: implementing
 priority: 30
 depends_on: none
 prs: []
-next_action: "Phase 1 planning (Codex Driver)"
+next_action: "Phase 2 implementation (Codex Driver)"
 worktree_head: 60ddd1e2feada726cb0d6883b0e4090912e403a9
 updated: 2026-12-29
 ---
