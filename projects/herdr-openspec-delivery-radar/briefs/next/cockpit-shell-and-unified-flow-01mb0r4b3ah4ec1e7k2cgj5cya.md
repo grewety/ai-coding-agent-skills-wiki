@@ -7,7 +7,7 @@ change_id: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya
 github_issue: null
 scope_paths: mods/delivery-radar/main.js, mods/delivery-radar/cockpit.js, mods/delivery-radar/cockpit-prefs.js, mods/delivery-radar/sidebar.js, mods/delivery-radar/list-view.js, mods/delivery-radar/drag.js, mods/delivery-radar/row-model.js, mods/delivery-radar/delivery-view.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-settings.js, mods/delivery-radar/delivery-client.js, mods/delivery-radar/icons/settings.svg, mods/delivery-radar/icons/refresh-cw.svg, mods/delivery-radar/check-inbox.cjs, mods/delivery-radar/check-fixture.cjs, mods/delivery-radar/check-cockpit.cjs, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-settings.cjs
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 10
