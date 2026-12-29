@@ -7,7 +7,7 @@ change_id: delivery-wave-time-budget-readability-01mb0qfvra7h9d5y1cz6b6c94j
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-view.js, mods/delivery-radar/check-inbox.cjs, RECIPE.md, RECIPE.zh-CN.md
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 30
