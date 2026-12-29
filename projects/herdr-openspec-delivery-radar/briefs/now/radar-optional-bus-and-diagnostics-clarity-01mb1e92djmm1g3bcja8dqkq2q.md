@@ -8,14 +8,14 @@ github_issue: null
 friction_id: fleet-status-optional-state-diagnostics-and-radar-clarity-20261229
 scope_paths: mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-inbox.cjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: phase1-draft
 priority: 30
 depends_on: none
 prs: []
-next_action: Confirm planning authority
-worktree_head: null
+next_action: "Phase 1 planning (Codex Driver)"
+worktree_head: 1540e7b627141cc04f9878e28d1638839502cd25
 updated: 2026-12-29
 ---
 
