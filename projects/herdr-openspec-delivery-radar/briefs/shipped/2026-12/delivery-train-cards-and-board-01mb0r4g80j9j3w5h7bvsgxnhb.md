@@ -7,8 +7,8 @@ change_id: delivery-train-cards-and-board-01mb0r4g80j9j3w5h7bvsgxnhb
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/icons/triangle-alert.svg, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-cockpit.cjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged-archived
 priority: 20
 depends_on: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya
@@ -16,6 +16,11 @@ prs: "6"
 next_action: "Close out via brief-ship at Wave-52 recap"
 worktree_head: 6587dfbd0293adbec4caede433ec8d3df1f2015d
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: c09f1489b5bcc48cfe941ab8b1c582a1007e4700
+review_gates_required: none
+receipt_sha256: none
+summary: "Replaced abbreviated train lines with scannable Trains cards in Overview and multi-metric project cards in Delivery board (PR #6)"
 ---
 
 # Change Brief: Train cards and Delivery board: waves, time left, budget, lanes and intake at a glance
