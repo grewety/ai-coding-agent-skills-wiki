@@ -14,7 +14,7 @@ priority: 10
 depends_on: none
 prs: "1218"
 next_action: "Watch PR #1218 CI and settle checks (#1215)"
-worktree_head: 47e2bcc052c8fd1ffb3076db6a33a578ce52b755
+worktree_head: c8d253d610de569c36dad45f278f16dc1fef9c20
 updated: 2026-12-29
 ---
 

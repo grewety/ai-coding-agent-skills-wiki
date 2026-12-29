@@ -9,12 +9,12 @@ scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/setti
 scope_specs: none
 lane: now
 status: active
-stage: implementing
+stage: merged-archived
 priority: 30
 depends_on: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya
-prs: none
-next_action: "Stage-2 implementation"
-worktree_head: c71f6ad5f82c7d88e03c0bf8ae031de2d5f8c4
+prs: "7"
+next_action: "Close out via brief-ship at Wave-52 recap"
+worktree_head: 88fe9702bba4fe7d29cad249c5d45389c253e387
 updated: 2026-12-29
 ---
 
