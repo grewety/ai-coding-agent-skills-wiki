@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: watchdog-event-cursor-and-zero-secret-discovery
 change_id: watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7
-github_issue: null
+github_issue: 1185
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, tests/watchdog-event-cursor.test.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 priority: 5
 depends_on: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
 prs: []
-next_action: "Ready for Wave-Train planning"
+next_action: "Phase 1 planning (#1185)"
 worktree_head: null
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Change Brief: Watchdog event-cursor durable restore and zero-secret local discovery

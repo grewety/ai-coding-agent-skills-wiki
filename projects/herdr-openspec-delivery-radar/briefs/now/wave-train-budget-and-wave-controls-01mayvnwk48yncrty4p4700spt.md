@@ -7,15 +7,15 @@ change_id: wave-train-budget-and-wave-controls-01mayvnwk48yncrty4p4700spt
 github_issue: null
 scope_paths: mods/delivery-radar/
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: planning
 priority: 4
 depends_on: openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw
 prs: []
-next_action: Review brief; ship Stage 1 read-only train telemetry first, keep mutations gated behind framework CLI support
+next_action: "Phase 1 planning (Stage 1 read-only train/budget telemetry & Focus Supervisor)"
 worktree_head: null
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Change Brief: Wave-Train derived status, countdowns, and governance-safe controls
