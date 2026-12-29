@@ -8,7 +8,7 @@ github_issue: null
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner-stages.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/
 scope_specs: release-train-pipeline, release-train-supervision
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 15

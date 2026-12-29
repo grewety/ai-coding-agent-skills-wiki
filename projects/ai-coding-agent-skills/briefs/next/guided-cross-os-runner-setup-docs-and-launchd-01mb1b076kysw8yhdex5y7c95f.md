@@ -8,7 +8,7 @@ github_issue: null
 friction_id: guided-cross-os-runner-setup-docs-and-launchd-20261229
 scope_paths: docs-lab/guides/wave-train-runner-setup.md, docs-lab/guides/release-train-supervision.md, docs/delivery-operations.md, README.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, openspec/specs/release-train-pipeline/spec.md, tests/documentation.test.mjs, tests/wave-train-watchdog.test.mjs
 scope_specs: release-train-pipeline
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 10

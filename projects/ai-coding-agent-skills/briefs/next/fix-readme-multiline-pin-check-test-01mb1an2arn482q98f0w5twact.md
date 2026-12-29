@@ -7,7 +7,7 @@ change_id: fix-readme-multiline-pin-check-test-01mb1an2arn482q98f0w5twact
 github_issue: null
 scope_paths: tests/check-candidate.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 30
