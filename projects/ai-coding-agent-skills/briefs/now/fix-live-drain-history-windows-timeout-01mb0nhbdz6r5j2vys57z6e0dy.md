@@ -12,11 +12,11 @@ track: loop-improvement
 priority: 10
 depends_on: none
 lane: now
-status: brief
-stage: brief
-prs: none
-next_action: "Phase 1 proposal and charter-v1 review (#1206)"
-worktree_head: null
+status: pr-open
+stage: ci
+prs: "1207"
+next_action: "Watch PR #1207 CI, merge & archive (#1206), then rebase & ship #1199"
+worktree_head: f4cd9be06fcdbf8cfe17172a92e31303e92fdc5b
 updated: 2026-12-29
 ---
 
