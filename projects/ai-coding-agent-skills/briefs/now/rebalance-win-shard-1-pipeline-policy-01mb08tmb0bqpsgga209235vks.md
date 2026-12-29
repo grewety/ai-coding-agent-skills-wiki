@@ -9,13 +9,13 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shar
 scope_specs: native-test-scheduling
 lane: now
 status: active
-stage: executing
+stage: reviewing
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: "Approved (charter-v1 R3); Phase 2 implementation (#1196)"
-worktree_head: a233f29bf30cd366b7d3591abb06fb825c15f997
+next_action: "Stage-2 independent reviews (Opus 5.6 + Neon Medium) & SAST (#1196)"
+worktree_head: 52b1a47d71d59ba438325f70b4feab3e3351043b
 updated: 2026-12-29
 ---
 
