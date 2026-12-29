@@ -7,7 +7,7 @@ change_id: reduce-spec-and-readme-headroom-alerts-01mb0rhavrwvkj3kc0fc782ydz
 github_issue: null
 scope_paths: README.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, openspec-integration
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 30
