@@ -9,13 +9,13 @@ friction_id: guided-cross-os-runner-setup-docs-and-launchd-20261229
 scope_paths: docs-lab/guides/wave-train-runner-setup.md, docs-lab/guides/release-train-supervision.md, docs-lab/README.md, docs-lab/message-map.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, scripts/build-docs-site.mjs, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, openspec/specs/release-train-pipeline/spec.md, tests/documentation.test.mjs, tests/docs-site.mjs, tests/wave-train-watchdog.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: release-train-pipeline
 lane: now
-status: fixing
-stage: fixing
+status: pr-open
+stage: pr-open
 priority: 10
 depends_on: none
 prs: [1226]
-next_action: "Restore AGENTS.md cumulative byte headroom in t9z for PR #1226 CI"
-worktree_head: 0d98009ad50bbf8b277669c9e871bb1685add003
+next_action: "Watch PR #1226 CI checks after AGENTS.md byte_caps fix"
+worktree_head: 2f23cdc0a57335440283b2ca22dc57f89e8fd0ee
 updated: 2026-12-29
 ---
 
