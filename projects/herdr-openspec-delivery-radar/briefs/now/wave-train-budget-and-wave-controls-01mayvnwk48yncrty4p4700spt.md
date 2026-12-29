@@ -9,11 +9,11 @@ scope_paths: mods/delivery-radar/
 scope_specs: none
 lane: now
 status: active
-stage: planning
+stage: implementing
 priority: 4
 depends_on: openspec-delivery-wiki-registry-and-lanes-01mayvnwk4rgcyjcs8ayy0kcyw
 prs: []
-next_action: "Phase 1 planning (Stage 1 read-only train/budget telemetry & Focus Supervisor)"
+next_action: "Phase 2 implementation (frozen e08f449)"
 worktree_head: null
 updated: 2026-12-29
 ---
