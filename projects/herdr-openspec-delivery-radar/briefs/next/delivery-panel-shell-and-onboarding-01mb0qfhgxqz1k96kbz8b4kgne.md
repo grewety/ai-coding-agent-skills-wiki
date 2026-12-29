@@ -7,7 +7,7 @@ change_id: delivery-panel-shell-and-onboarding-01mb0qfhgxqz1k96kbz8b4kgne
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-view.js, mods/delivery-radar/delivery-client.js, mods/delivery-radar/icons/settings.svg, mods/delivery-radar/icons/refresh-cw.svg, mods/delivery-radar/check-inbox.cjs, RECIPE.md, RECIPE.zh-CN.md
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 10
