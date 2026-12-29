@@ -11,13 +11,18 @@ gate: full-delivery
 track: loop-improvement
 priority: 10
 depends_on: none
-lane: now
-status: pr-open
+lane: shipped
+status: shipped
 stage: ci
 prs: "1207"
 next_action: "Watch PR #1207 CI, merge & archive (#1206), then rebase & ship #1199"
 worktree_head: f4cd9be06fcdbf8cfe17172a92e31303e92fdc5b
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: e48486310ab6e7c81f2abde5a49b8fc85d314ee3
+review_gates_required: none
+receipt_sha256: none
+summary: "Eliminated Windows shard 5/12 testDrainHistory 2s/300s flake via 5x5 events and deterministic performance.now clock (PR #1207, archived in PR #1208)"
 ---
 
 # Change Brief: Fix live drain publication history test 300s Windows NTFS timeout
