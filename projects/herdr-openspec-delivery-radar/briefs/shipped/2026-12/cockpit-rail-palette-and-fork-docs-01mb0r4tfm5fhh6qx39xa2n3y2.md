@@ -7,15 +7,20 @@ change_id: cockpit-rail-palette-and-fork-docs-01mb0r4tfm5fhh6qx39xa2n3y2
 github_issue: null
 scope_paths: mods/delivery-radar/cockpit.js, mods/delivery-radar/main.js, mods/delivery-radar/mod.json, mods/delivery-radar/check-cockpit.cjs, README.md, README.zh-CN.md, RECIPE.md, RECIPE.zh-CN.md, NOTICE, preview.png
 scope_specs: none
-lane: now
-status: pr-open
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 40
 depends_on: cockpit-shell-and-unified-flow-01mb0r4b3ah4ec1e7k2cgj5cya, delivery-train-cards-and-board-01mb0r4g80j9j3w5h7bvsgxnhb, cockpit-settings-dialog-01mb0r4naahasc0tv5r05myhqz
-prs: [8]
+prs: "8"
 next_action: "Watch PR #8 checks and settle review threads"
 worktree_head: 995f0cab08a906e1e7504a523ee42a8d8ca9fdd4
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 1540e7b627141cc04f9878e28d1638839502cd25
+review_gates_required: none
+receipt_sha256: none
+summary: "Added 44px narrow cockpit rail, command palette entries, bilingual docs, NOTICE, and 300px preview (PR #8)"
 ---
 
 # Change Brief: Narrow rail, command palette entries, documentation and fork attribution
