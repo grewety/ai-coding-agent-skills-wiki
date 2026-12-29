@@ -10,11 +10,11 @@ scope_paths: mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery
 scope_specs: none
 lane: now
 status: active
-stage: phase1-draft
+stage: implementing
 priority: 30
 depends_on: none
 prs: []
-next_action: "Phase 1 planning (Codex Driver)"
+next_action: "Phase 2 implementation (Codex Driver)"
 worktree_head: 1540e7b627141cc04f9878e28d1638839502cd25
 updated: 2026-12-29
 ---
