@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: reconcile-native-test-scheduling-drift-and-shard-timings
 change_id: reconcile-native-test-scheduling-drift-and-shard-timings-01mb0rh5gds21d8r5mpx2zree2
-github_issue: 1210
+github_issue: "1210"
 scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shards.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 20
 depends_on: none
-prs: 1213
+prs: "1213"
 next_action: "Watch PR #1213 CI and settle checks"
 worktree_head: fdef4b4239f8c86669fa5182f95039f62ad6ea3c
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: d22f6fe9
+review_gates_required: none
+receipt_sha256: none
+summary: "Reconcile native-test-scheduling spec drift and recalibrate win32/12 placement and Supervisor weights from run 52506583519 (PR #1213, #1210)"
 ---
 
 # Change Brief: Reconcile native-test-scheduling override spec drift and recalibrate Windows shard durations
