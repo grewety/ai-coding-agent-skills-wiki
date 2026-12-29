@@ -8,12 +8,12 @@ github_issue: 1222
 scope_paths: tests/check-candidate.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
 lane: now
-status: pr-open
-stage: pr-open
+status: merged
+stage: merged
 priority: 20
 depends_on: none
 prs: [1224]
-next_action: "Watch PR #1224 checks and settle review threads"
+next_action: "Archive #1222 after Wave-53 merges settle"
 worktree_head: 2daf4802f621ce4a0f0a77c3eb64b54f42bf02c2
 updated: 2026-12-29
 ---

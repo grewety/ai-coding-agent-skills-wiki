@@ -13,8 +13,8 @@ stage: pr-open
 priority: 30
 depends_on: none
 prs: [1225]
-next_action: "Watch PR #1225 checks and settle review threads"
-worktree_head: c5c308b96048fb0de15001a5e094905f12710f5d
+next_action: "Watch rebased PR #1225 checks"
+worktree_head: ab9c2072c719e2bd1efaf90cf383ffc41f2beffa
 updated: 2026-12-29
 ---
 
