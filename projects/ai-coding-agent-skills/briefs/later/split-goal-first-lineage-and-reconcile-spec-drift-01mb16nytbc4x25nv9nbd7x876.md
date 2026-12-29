@@ -1,15 +1,18 @@
 ---
-title: Change Brief — Split Goal-First stale-evidence/archive fixture and reconcile native-test-scheduling drift
+title: "Change Brief — Split Goal-First stale-evidence/archive fixture and reconcile native-test-scheduling drift"
 type: brief
 project: ai-coding-agent-skills
 slug: split-goal-first-lineage-and-reconcile-spec-drift
 change_id: split-goal-first-lineage-and-reconcile-spec-drift-01mb16nytbc4x25nv9nbd7x876
 github_issue: null
-scope_specs: none
+scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-fixture.mjs, tests/test-shard.test.mjs, tests/fixture-durations.json, tests/test-shards.mjs
+scope_specs: native-test-scheduling
 lane: later
 status: brief
 stage: brief
-prs: []
+priority: 10
+depends_on: none
+prs: none
 next_action: Confirm planning authority
 worktree_head: null
 updated: 2026-12-29
@@ -19,10 +22,28 @@ updated: 2026-12-29
 
 ## Goal
 
+1. Resolve confirmed Wave-51 spec contradiction `goal-first-stale-evidence-archive-replay-combined` (`openspec/specs/native-test-scheduling/spec.md:472` vs `tests/item55-pr-fix-lineage-goal-first.test.mjs:152-155`, `tests/item55-pr-fix-lineage-fixture.mjs:313,317,570`, `tests/fixture-durations.json:898`) AND reduce Windows shard critical-path tail latency by splitting the combined `95,298ms` Goal-First stale-evidence + archive-replay `"receipt"` fixture into independent stale-evidence control and archive-replay fixtures (updating `tests/fixture-durations.json`, pinned fixture inventory counts in `tests/test-shard.test.mjs`, and shard placement if needed so peak Windows shards drop from `596s` / `9m56s` in run `52547993217`).
+2. Resolve confirmed Wave-51 spec contradiction `fixture-discovery-output-unframed` (`openspec/specs/native-test-scheduling/spec.md:449,461` vs `tests/test-shard.test.mjs:479,482,1041,1042,1136`) by emitting `FIXTURE_NAMES_JSON ` framing consistently in `assertFixtureInventory` and historical runner replay or clarifying the spec to match intentional bare-JSON discovery vs framed suite checks.
+
 ## Scope
+
+- `openspec/specs/native-test-scheduling/spec.md`
+- `tests/item55-pr-fix-lineage-goal-first.test.mjs`
+- `tests/item55-pr-fix-lineage-fixture.mjs`
+- `tests/test-shard.test.mjs`
+- `tests/fixture-durations.json`
+- `tests/test-shards.mjs`
 
 ## Hard Invariants
 
+- Preserve all Goal-First stale-lineage rejection assertions, waiver control assertions, committed archive replay checks, and un-sharded `node tests/item55-pr-fix-lineage-goal-first.test.mjs` direct execution semantics.
+- Keep `npm test`, `npm run check:candidate`, shard-inventory parity checks, and `openspec validate --all --strict` 100% green.
+
 ## Non-Goals
 
+- Do not alter `openspec/specs/contained-independent-review/spec.md`, `openspec/specs/openspec-integration/spec.md`, or `README.md` (covered separately by `[[reduce-spec-and-readme-headroom-alerts-01mb0rhavrwvkj3kc0fc782ydz]]`).
+
 ## Done Looks Like
+
+- `goal-first-stale-evidence-archive-replay-combined` and `fixture-discovery-output-unframed` are resolved cleanly with zero remaining contradictions on `native-test-scheduling`.
+- Goal-First stale-evidence controls and archive replay execute as independent fixtures calibrated in `tests/fixture-durations.json` and green across full cross-OS CI.
