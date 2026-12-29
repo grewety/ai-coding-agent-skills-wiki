@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-wiki-slurp-remaining-sites
 change_id: fix-wiki-slurp-remaining-sites-01mb0rh04xeqn1npafe48hzv14
-github_issue: 1211
+github_issue: "1211"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 10
 depends_on: none
-prs: 1212
+prs: "1212"
 next_action: "Watch PR #1212 CI and settle checks"
 worktree_head: 449c970f5d6440110466a316d41568e3b44b41a0
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: d637b0ed
+review_gates_required: none
+receipt_sha256: none
+summary: "Replace remaining gh api --paginate --slurp calls in lib.mjs and wiki-issue-intake.mjs with shared decodePages (PR #1212, #1211)"
 ---
 
 # Change Brief: Replace remaining gh api --paginate --slurp calls in wiki-delivery-sync lib and issue-intake
