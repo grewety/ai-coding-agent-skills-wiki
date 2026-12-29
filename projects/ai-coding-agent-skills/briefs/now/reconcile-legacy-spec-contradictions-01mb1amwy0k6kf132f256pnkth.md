@@ -8,12 +8,12 @@ github_issue: 1221
 scope_paths: openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, delivery-preflight-automation, openspec-integration
 lane: now
-status: pr-open
-stage: pr-open
+status: merged
+stage: merged
 priority: 30
 depends_on: none
 prs: [1225]
-next_action: "Watch rebased PR #1225 checks"
+next_action: "Archive #1221 after Wave-53 #1223 merges"
 worktree_head: ab9c2072c719e2bd1efaf90cf383ffc41f2beffa
 updated: 2026-12-29
 ---
