@@ -8,12 +8,12 @@ github_issue: 1222
 scope_paths: tests/check-candidate.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
 lane: now
-status: reviewing
-stage: reviewing
+status: pr-open
+stage: pr-open
 priority: 20
 depends_on: none
-prs: []
-next_action: Stage-2 Opus 5.6 R1 + Neon second opinion on 2daf4802
+prs: [1224]
+next_action: "Watch PR #1224 checks and settle review threads"
 worktree_head: 2daf4802f621ce4a0f0a77c3eb64b54f42bf02c2
 updated: 2026-12-29
 ---
