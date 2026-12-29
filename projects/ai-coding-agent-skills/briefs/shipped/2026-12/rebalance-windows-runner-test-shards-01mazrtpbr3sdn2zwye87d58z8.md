@@ -7,15 +7,20 @@ change_id: rebalance-windows-runner-test-shards-01mazrtpbr3sdn2zwye87d58z8
 github_issue: 1188
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-wave-train.mjs, tests/test-shard.test.mjs
 scope_specs: none
-lane: now
-status: active
-stage: archiving
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-29
 track: loop-improvement
 priority: 8
 depends_on: watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7
-prs: [1191]
-next_action: "Merged PR #1191 (1f388d91); pending OpenSpec archive + brief-ship"
-worktree_head: 1f388d9182ea5eb91e128e15e99ed13959663c7c
+prs: "1191, 1192"
+shipped_commit: 1f388d91
+review_gates_required: none
+receipt_sha256: none
+next_action: none
+worktree_head: 3db1f6c5
+summary: Rebalanced Supervisor fixtures (149 -> 160 titles across existing 12 suites) and win32/12 shards in PR 1191 and archived in PR 1192; cut Blacksmith Windows CI peak from 904s to 492s.
 updated: 2026-12-29
 ---
 
