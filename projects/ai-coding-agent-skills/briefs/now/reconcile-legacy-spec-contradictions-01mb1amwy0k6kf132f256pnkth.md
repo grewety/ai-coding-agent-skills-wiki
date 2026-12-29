@@ -7,7 +7,7 @@ change_id: reconcile-legacy-spec-contradictions-01mb1amwy0k6kf132f256pnkth
 github_issue: null
 scope_paths: openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/openspec-integration/spec.md
 scope_specs: contained-independent-review, delivery-preflight-automation, openspec-integration
-lane: next
+lane: now
 status: brief
 stage: brief
 priority: 30
