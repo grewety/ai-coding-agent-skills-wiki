@@ -13,8 +13,8 @@ stage: finish
 priority: 5
 depends_on: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
 prs: [1186]
-next_action: "Watch PR #1186 CI checks, merge, archive, and ship"
-worktree_head: 997c84d9febd319934df9653832bee431fe6a1f4
+next_action: "Watch PR #1186 CI checks (3dd00126)"
+worktree_head: 3dd0012624fcde3bcb58566697b6926c3bbef6a3
 updated: 2026-12-29
 ---
 
