@@ -7,14 +7,14 @@ change_id: rebalance-windows-runner-test-shards-01mazrtpbr3sdn2zwye87d58z8
 github_issue: null
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-wave-train.mjs, tests/test-shard.test.mjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 track: loop-improvement
 priority: 8
 depends_on: watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7
 prs: []
-next_action: "Ready for Wave-47 planning (cuts 904s/563s/518s Windows CI tail shards)"
+next_action: "Phase 1 proposal and freeze (Wave-47 Driver launching)"
 worktree_head: null
 updated: 2026-12-29
 ---
