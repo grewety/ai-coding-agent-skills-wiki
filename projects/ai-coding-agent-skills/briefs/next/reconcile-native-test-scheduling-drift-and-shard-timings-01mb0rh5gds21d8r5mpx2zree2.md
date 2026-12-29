@@ -7,7 +7,7 @@ change_id: reconcile-native-test-scheduling-drift-and-shard-timings-01mb0rh5gds2
 github_issue: null
 scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shards.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 20
