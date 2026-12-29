@@ -327,6 +327,7 @@ export function checkOrphans(markdown, incomingLinks, findings) {
 
 function isEntrypoint(file) {
   if (topLevelEntrypoints.has(file)) return true;
+  if (/^projects\/[^/]+\/openspec\/(?:specs|changes)\//.test(file)) return true;
   if (file.startsWith("logs/")) return true;
   if (/^projects\/[^/]+\/(?:PROJECT|TRAIN)\.md$/.test(file)) return true;
   if (/^projects\/[^/]+\/briefs\//.test(file)) return true;
@@ -419,10 +420,14 @@ const reviewScript = "wiki-review-gates.mjs";
 const markdownScript = "wiki-markdown.mjs";
 const rotationAdapters = "session-rotation-adapters.mjs";
 const busScripts = ["wiki-vault-lock.mjs", "wiki-bus.mjs"];
+const skillDoctor = "wiki-skill-doctor.mjs";
+const fleetScript = "wiki-fleet-status.mjs";
+const ossLifecycle = "wiki-oss-pr-lifecycle.mjs";
 export const scriptNames = [
   ...scriptsV16, "bootstrap.mjs", "wiki-claims.mjs", ...hygieneScripts, ...extractedScripts,
   envProbeScript, portfolioScript, heartbeatScript, issueIntakeScript, "session-rotation.mjs",
-  contributionScript, ...domainHelpers, groomingScript, reviewScript, markdownScript, rotationAdapters, ...busScripts,
+  contributionScript, ...domainHelpers, groomingScript, reviewScript, markdownScript, rotationAdapters, ...busScripts, skillDoctor, ossLifecycle,
+  fleetScript,
 ];
 export const bootstrapPath = "scripts/bootstrap.mjs";
 export const runtimeV16 = [...scriptsV16.map((name) => `scripts/${name}`), "assets/pre-commit", ".githooks/pre-commit"];
@@ -441,7 +446,10 @@ const runtimePreReview = [...runtimePreGrooming, `scripts/${groomingScript}`];
 const runtimePreCustomReview = [...runtimePreReview, "scripts/" + reviewScript];
 const runtimePreRotationAdapters = [...runtimePreCustomReview, "scripts/" + markdownScript];
 const runtimePreBus = [...runtimePreRotationAdapters, "scripts/" + rotationAdapters];
-export const runtimeNames = [...runtimePreBus, ...busScripts.map(name => "scripts/" + name)];
+const runtimePreSkillDoctor = [...runtimePreBus, ...busScripts.map(name => "scripts/" + name)];
+export const runtimePreOssLifecycle = [...runtimePreSkillDoctor, `scripts/${skillDoctor}`];
+export const runtimePreFleet = [...runtimePreOssLifecycle, `scripts/${ossLifecycle}`];
+export const runtimeNames = [...runtimePreFleet, `scripts/${fleetScript}`];
 export const runtimePreRecap = runtimeV16.filter((name) => name !== "scripts/wiki-wave-recap.mjs");
 export const runtimePreWave = runtimePreRecap.filter((name) => name !== "scripts/wiki-wave.mjs");
 export const ownershipPath = "scripts/runtime-manifest.json";
@@ -523,11 +531,18 @@ export function parseRuntimeOwnership(manifestBytes, recorded) {
   const inventories = [runtimePreWave, runtimePreRecap, runtimeV16, runtimePreClaims, runtimePreHygiene, runtimePreExtraction,
     runtimePreEnvProbe, runtimePrePortfolio, runtimePreHeartbeat, runtimePreIssueIntake, runtimePreSessionRotation,
     runtimePreContribution, runtimePreDomainSplit, runtimePreGrooming, runtimePreReview, runtimePreCustomReview,
-    runtimePreRotationAdapters, runtimePreBus, runtimeNames];
-  // A reconciled vault can retain its baseline-verified bootstrap while restoring
-  // a pre-wave or pre-recap runtime. Historical manifests never claim it.
+    runtimePreRotationAdapters, runtimePreBus, runtimePreSkillDoctor, runtimePreOssLifecycle, runtimePreFleet, runtimeNames];
+  // A reconciled vault can retain bootstrap and either standalone helper
+  // across a wave rollback only with matching recorded ownership hashes.
   if (recorded?.manifest.some(({ path, sha256 }) => path === bootstrapPath && sha256 === previous[bootstrapPath])) {
-    inventories.push([...runtimePreWave, bootstrapPath], [...runtimePreRecap, bootstrapPath]);
+    const retained = [bootstrapPath];
+    for (const script of [skillDoctor, ossLifecycle]) {
+      const file = `scripts/${script}`;
+      if (recorded.manifest.some(({ path, sha256 }) => path === file && sha256 === previous[file])) {
+        retained.push(file);
+      }
+    }
+    inventories.push([...runtimePreWave, ...retained], [...runtimePreRecap, ...retained]);
   }
   if (!inventories.some(owns)) {
     throw new Error("Ambiguous runtime ownership");
@@ -623,4 +638,34 @@ export function mainHealthChecks(root, bindings, options) {
     }
   }
   return checks;
+}
+
+export function validRecordsRoot(value, paths = path) {
+  return typeof value === "string" && paths.isAbsolute(value) && !/[\p{Cc}`]/u.test(value) &&
+    (paths !== path.win32 || /^(?:[a-z]:[\\/]|[\\/]{2}[^\\/]+[\\/][^\\/]+)/i.test(value)) &&
+    !value.split(paths === path.win32 ? /[\\/]/ : "/").some(part => part === "." || part === "..");
+}
+
+export function mergeRecordsRoot(selected, declared, value) {
+  if (value === undefined) return;
+  if (!validRecordsRoot(value)) throw new Error("Expected an absolute records_root");
+  if (selected.records_root !== undefined && selected.records_root !== value) {
+    throw new Error("Conflicting records_root binding");
+  }
+  selected.records_root = value;
+  if (!declared) return;
+  const local = "records_root_" + process.platform;
+  const scoped = Object.hasOwn(declared, local) || (!Object.hasOwn(declared, "records_root") &&
+    Object.keys(declared).some(key => /_root_(win32|linux|darwin)$/.test(key)));
+  declared[scoped ? local : "records_root"] = value;
+}
+
+export function recordsScalar(value) {
+  if (value.startsWith('"')) {
+    try { return JSON.parse(value); }
+    catch { return null; }
+  }
+  if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replace(/''/g, "'");
+  if (/[#{}\[\]&*!|>'"%@]/.test(value)) return null;
+  return value;
 }

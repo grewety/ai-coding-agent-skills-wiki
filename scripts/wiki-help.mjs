@@ -154,6 +154,8 @@ Commands:
   heartbeat   Check for dispatchable work and measure improvement signals offline
   issue-intake  Review GitHub issue approval and optionally create brief skeletons
   portfolio-digest  Render a daily or weekly Portfolio Improvement Ledger
+  fleet-status Observe local wikis without running vault code
+  skill-doctor Grade local skill usage offline without selecting a vault
   doctor      Run local preflight; use --online to check GitHub authentication
 
 Run "node scripts/wiki.mjs <command> --help" for detailed options and examples.
@@ -171,7 +173,8 @@ For selected comments repeat --comment <number>:issue:<id> or --comment <number>
 --prune-evidence --write removes only verified seven-day shipped private snapshots.
 Use an absolute private --records-root outside Git or set RECORDS_ROOT.
 Offline and read-only by default. --input replays issue snapshots. --online reads GitHub.
---write creates at most five missing briefs by default. Only live approval can create Next briefs.
+--write creates at most five missing briefs by default.
+New issue briefs enter Later. Only live approval can mark an actionable issue Ready.
 `,
   heartbeat: `Usage:
   node scripts/wiki.mjs heartbeat [--all-projects | --project <name>] [--online] [--propose-later] [--max-proposals <n>] [--pause-file <path>] [--records-root <dir>] [--max-drivers <n>] [--now <iso>] [--root <dir>] [--json]
@@ -196,7 +199,7 @@ or use --json for the versioned inventory. Keep output private because it includ
   node scripts/wiki.mjs init --root <git-vault> --confirm --preview-id <id>
 
 Preview initialization before writing. Existing conflicting files require reconciliation.`,
-  "project-add": `Usage: node scripts/wiki.mjs project-add --root <git-vault> --project <slug> --repository <owner/name> --repository-root <git-root> [--repository-host <host>] [--merge-authority operator|external --upstream-repository owner/name [--upstream-branch branch]] [--openspec-store <id>] [--openspec-store-root <dir>] [--dry-run] [--confirm]\nPreview the vault write; the selected repository is inspected but never modified.`,
+  "project-add": `Usage: node scripts/wiki.mjs project-add --root <git-vault> --project <slug> --repository <owner/name> --repository-root <git-root> [--records-root <dir>] [--repository-host <host>] [--merge-authority operator|external --upstream-repository owner/name [--upstream-branch branch]] [--openspec-store <id>] [--openspec-store-root <dir>] [--dry-run] [--confirm]\nPreview the vault write; the selected repository is inspected but never modified.`,
   adopt: `Usage:
   node scripts/wiki.mjs adopt --root <git-vault> --dry-run
   node scripts/wiki.mjs adopt --root <git-vault> --confirm --preview-id <id> [--acknowledge-customizations]`,
@@ -415,8 +418,23 @@ recorded main CI signal in place. RECORDS_ROOT supplies the default path.`,
 Including shipped_change_ids automatically enables the drift audit without a flag.
 Preview drift requests first. Add --all-specs only for a full sweep.
 Return --findings <relative-json> under the evidence root to complete the audit.
+Preview without write flags. All writes (including --prune-pitfalls) take the vault lock.
+WSL2 DrvFs requires a native Windows writer. Explicit VAULT_STATE permits only
+previews because wave-recap has no --commit option.
 The write flags separately persist the recap and later briefs.`,
 
+  "fleet-status": `Usage:
+  node scripts/wiki.mjs fleet-status [--root <dir> ...] [--filter '*-delivery-wiki'] [--max-depth 3] [--vault <dir> ...] [--now <iso>] --json
+Read-only advisory snapshot. Repeat --root or --vault for multiple locations.`,
+  "skill-doctor": `Usage:
+  node scripts/wiki.mjs skill-doctor [--repo <dir>] [--project <name>] [--since <days>]
+    [--include-global-skills] [--json] [--dry-run] [--report <dir>] [--emit-observations <dir>]
+    [--claude-dir <dir>] [--codex-dir <dir>] [--agy-dir <dir>] [--skills-dir <dir>]
+
+Grade local transcripts and skill size offline over 14 days by default.
+Only explicit output flags write private advisory files outside source trees.
+Example:
+  node scripts/wiki.mjs skill-doctor --repo . --since 7 --json`,
   doctor: `Usage:
   node scripts/wiki.mjs doctor [--root <dir>] [--json] [--readiness-lint] [--online]
 
