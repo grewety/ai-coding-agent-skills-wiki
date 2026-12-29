@@ -11,7 +11,7 @@ gate: full-delivery
 track: loop-improvement
 priority: 10
 depends_on: none
-lane: next
+lane: now
 status: brief
 stage: brief
 prs: none
