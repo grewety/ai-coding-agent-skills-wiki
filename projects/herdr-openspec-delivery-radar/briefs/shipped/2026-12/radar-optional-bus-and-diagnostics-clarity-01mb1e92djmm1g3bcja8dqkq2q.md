@@ -8,8 +8,8 @@ github_issue: null
 friction_id: fleet-status-optional-state-diagnostics-and-radar-clarity-20261229
 scope_paths: mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-inbox.cjs
 scope_specs: none
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 30
 depends_on: none
@@ -17,6 +17,11 @@ prs: "9"
 next_action: "Watch PR #9 CI checks (Ubuntu + Windows)"
 worktree_head: 958a493318b275c11c673c7bcaf15f52ff2c7e7f
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 470675673633f14a78fc6241985b382594f75847
+review_gates_required: none
+receipt_sha256: none
+summary: "Separated unconfigured optional bus/budget/grant states from error badges in Delivery Radar (PR #9)"
 ---
 
 # Change Brief: Separate Unconfigured Optional Bus and `fleet-status` States from Error Badges in Delivery Radar
