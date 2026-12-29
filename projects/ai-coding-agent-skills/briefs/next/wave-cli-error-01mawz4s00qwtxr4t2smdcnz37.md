@@ -15,6 +15,7 @@ track: loop-improvement
 next_action: "Ready for Wave-47 planning (Hermes .hub install fallback & WSL2 vault-lock ergonomics)"
 updated: 2026-12-29
 scope_specs: none
+depends_on: none
 ---
 
 # Wave feedback — cli error
