@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-tr
 scope_specs: none
 lane: now
 status: active
-stage: implementing
+stage: finish
 priority: 5
 depends_on: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
-prs: []
-next_action: "Phase 2 implementation (#1185)"
-worktree_head: null
+prs: [1186]
+next_action: "Watch PR #1186 CI checks, merge, archive, and ship"
+worktree_head: 997c84d9febd319934df9653832bee431fe6a1f4
 updated: 2026-12-29
 ---
 
