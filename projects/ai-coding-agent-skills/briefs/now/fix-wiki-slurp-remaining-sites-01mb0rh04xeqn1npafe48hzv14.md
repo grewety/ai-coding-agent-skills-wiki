@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: fix-wiki-slurp-remaining-sites
 change_id: fix-wiki-slurp-remaining-sites-01mb0rh04xeqn1npafe48hzv14
-github_issue: null
+github_issue: 1211
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs
 scope_specs: none
 lane: now
-status: brief
-stage: brief
+status: active
+stage: charter-v1
 priority: 10
 depends_on: none
 prs: none
-next_action: Confirm planning authority
+next_action: Run charter-v1 R1 planning review
 worktree_head: null
 updated: 2026-12-29
 ---

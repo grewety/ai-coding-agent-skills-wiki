@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: reconcile-native-test-scheduling-drift-and-shard-timings
 change_id: reconcile-native-test-scheduling-drift-and-shard-timings-01mb0rh5gds21d8r5mpx2zree2
-github_issue: null
+github_issue: 1210
 scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shards.mjs, tests/test-shard.test.mjs
 scope_specs: native-test-scheduling
 lane: now
-status: brief
-stage: brief
+status: active
+stage: phase1
 priority: 20
 depends_on: none
 prs: none
-next_action: Confirm planning authority
+next_action: Phase 1 planning and charter-v1 review
 worktree_head: null
 updated: 2026-12-29
 ---
