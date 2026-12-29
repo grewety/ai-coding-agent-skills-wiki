@@ -5,17 +5,17 @@ project: ai-coding-agent-skills
 slug: global-pipeline-policy-and-templates
 change_id: global-pipeline-policy-and-templates-01maymkvjewth6ak0v2q88q00b
 github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1193
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pipeline-resolve.mjs, skills/delivery-operations/release-train-supervisor/scripts/pipeline-schema.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner-stages.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-pipeline-policy.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-pipeline/spec.md
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/pipeline-resolve.mjs, skills/delivery-operations/release-train-supervisor/scripts/pipeline-schema.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner-stages.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs, skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/triage-recovery.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, tests/delivery-operations-pipeline-policy.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md, openspec/specs/release-train-pipeline/spec.md
 scope_specs: release-train-pipeline
 lane: now
 status: active
-stage: proposing
+stage: implementing
 track: loop-improvement
 priority: 15
 depends_on: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
 prs: ""
-next_action: "Phase 1 planning for #1193 in linked worktree"
-worktree_head: 3db1f6c588721de84538a939b37c5013be38f533
+next_action: "Phase 2 implementation for #1193 (charter-v1 R6 APPROVED)"
+worktree_head: c4668c684dd629a6951300e4d3f9d76ff7a496d4
 updated: 2026-12-29
 ---
 
