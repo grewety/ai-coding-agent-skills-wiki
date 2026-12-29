@@ -7,15 +7,20 @@ change_id: split-goal-first-lineage-and-reconcile-spec-drift-01mb16nytbc4x25nv9n
 github_issue: "1215"
 scope_paths: openspec/specs/native-test-scheduling/spec.md, tests/item55-pr-fix-lineage-goal-first.test.mjs, tests/item55-pr-fix-lineage-fixture.mjs, tests/test-shard.test.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/test-shards.mjs, tests/delivery-operations-supervisor.test.mjs
 scope_specs: native-test-scheduling
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 10
 depends_on: none
-prs: "1218"
+prs: "1218, 1220"
 next_action: "Watch PR #1218 CI and settle checks (#1215)"
 worktree_head: c8d253d610de569c36dad45f278f16dc1fef9c20
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 31521611c714ba31aea05f28c0d8e3725a6af785
+review_gates_required: none
+receipt_sha256: none
+summary: "Split Goal-First stale-evidence/archive-replay fixture, cut peak Windows shard latency, and reconciled native-test-scheduling spec drift (PR #1218, #1220; #1215)"
 ---
 
 # Change Brief: Split Goal-First stale-evidence/archive fixture and reconcile native-test-scheduling drift
