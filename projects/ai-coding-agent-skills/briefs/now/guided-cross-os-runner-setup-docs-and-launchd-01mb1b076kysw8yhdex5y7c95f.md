@@ -9,13 +9,13 @@ friction_id: guided-cross-os-runner-setup-docs-and-launchd-20261229
 scope_paths: docs-lab/guides/wave-train-runner-setup.md, docs-lab/guides/release-train-supervision.md, docs-lab/README.md, docs-lab/message-map.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, scripts/build-docs-site.mjs, skills/delivery-operations/AGENTS.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-pipeline.mjs, openspec/specs/release-train-pipeline/spec.md, tests/documentation.test.mjs, tests/docs-site.mjs, tests/wave-train-watchdog.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: release-train-pipeline
 lane: now
-status: implementing
-stage: implementing
+status: reviewing
+stage: reviewing
 priority: 10
 depends_on: none
 prs: []
-next_action: Phase 2 implementation in t9z (charter-v1 R2 APPROVE)
-worktree_head: 6756b9724c252c1d8a03a0c7bf4820b070e06176
+next_action: "Stage-2 Opus 5.6 R1 + Neon second opinion + SAST on c972ac78"
+worktree_head: c972ac78b6bf8a6ce2318fa7dead25477b06e20a
 updated: 2026-12-29
 ---
 
