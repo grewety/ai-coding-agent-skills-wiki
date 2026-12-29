@@ -9,13 +9,13 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/delivery-
 scope_specs: none
 lane: now
 status: active
-stage: pr-checks
+stage: archiving
 track: loop-improvement
 priority: 8
 depends_on: watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7
 prs: [1191]
-next_action: "Watching PR #1191 CI checks"
-worktree_head: 62b3b3d5693567fb7b73e8ed234f17c5a634e297
+next_action: "Merged PR #1191 (1f388d91); pending OpenSpec archive + brief-ship"
+worktree_head: 1f388d9182ea5eb91e128e15e99ed13959663c7c
 updated: 2026-12-29
 ---
 
