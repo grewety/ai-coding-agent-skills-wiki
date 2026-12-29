@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: rebalance-win-shard-1-pipeline-policy
 change_id: rebalance-win-shard-1-pipeline-policy-01mb08tmb0bqpsgga209235vks
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1196
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/fixture-durations.json, tests/fixture-shards.json, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-pipeline-policy.mjs, openspec/specs/native-test-scheduling/spec.md
 scope_specs: native-test-scheduling
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: ""
-next_action: "Ready for next wave planning (rebalance Windows 1/12 786s peak measured on PR #1194)"
-worktree_head: null
+next_action: "Phase 1 planning & charter-v1 review (#1196)"
+worktree_head: 724b97fbbf5bf20cbb755966d5b3f0e7e5310157
 updated: 2026-12-29
 ---
 
