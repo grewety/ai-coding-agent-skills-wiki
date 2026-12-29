@@ -7,7 +7,7 @@ change_id: cockpit-rail-palette-and-fork-docs-01mb0r4tfm5fhh6qx39xa2n3y2
 github_issue: null
 scope_paths: mods/delivery-radar/cockpit.js, mods/delivery-radar/main.js, mods/delivery-radar/mod.json, mods/delivery-radar/check-cockpit.cjs, README.md, README.zh-CN.md, RECIPE.md, RECIPE.zh-CN.md, NOTICE, preview.png
 scope_specs: none
-lane: next
+lane: now
 status: brief
 stage: brief
 priority: 40
