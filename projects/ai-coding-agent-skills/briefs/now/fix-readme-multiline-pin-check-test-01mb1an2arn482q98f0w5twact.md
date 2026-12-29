@@ -8,13 +8,13 @@ github_issue: 1222
 scope_paths: tests/check-candidate.test.mjs, scripts/check-candidate.mjs
 scope_specs: none
 lane: now
-status: proposing
-stage: proposing
+status: implementing
+stage: implementing
 priority: 20
 depends_on: none
 prs: []
-next_action: Phase 1 OpenSpec planning in linked worktree
-worktree_head: null
+next_action: Phase 2 implementation in t9y (charter-v1 R1 APPROVE)
+worktree_head: 073442dd25057526a080a7671eac170ad2462e88
 updated: 2026-12-29
 ---
 
