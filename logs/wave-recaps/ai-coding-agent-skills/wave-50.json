@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-50",
+  "date": "2026-12-29",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-50/verification.json",
+    "sha256": "4f97ed071d5fec19bd6907a1909e7ddcd07ffb317a386fb057499ca27d974960"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-50/friction.json",
+      "sha256": "4885acc255a012ae310c4e2348b794ad4759127ade9332d655b070f66451341c"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01mazhhg00zr0ncb6jn8y3djrc",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-50/friction.json",
+        "sha256": "4885acc255a012ae310c4e2348b794ad4759127ade9332d655b070f66451341c"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-drift-cf47bc3f114afdfbf0bf-01mazhhg00f6cjv4d6tf7ncs23",
+      "slug": "wave-drift-cf47bc3f114afdfbf0bf",
+      "drift_key": "native-test-scheduling/override-changes-fixture-job-layout",
+      "kind": "contradiction",
+      "capability": "native-test-scheduling",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-50/drift-results.json",
+        "sha256": "29c93e49b7baae390145dee5ddf28c3e2f07c7f003fdb3f274c58ee9f6cb79a0"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in native-test-scheduling (override-changes-fixture-job-layout). Evidence: openspec/specs/native-test-scheduling/spec.md:43, openspec/specs/native-test-scheduling/spec.md:107, tests/test-shards.mjs:22, tests/test-shards.mjs:121, tests/test-shards.mjs:437, tests/test-shards.mjs:441, tests/test-shards.mjs:444, tests/test-shards.mjs:446\n\n> Spec line 43 says overrides SHALL NOT change shard counts, duration estimates or job order, whereas sharded native runs pass the override-derived concurrency to fixtureWorkerCount, recomputing per-job duration estimates (estimate / count) and re-sorting jobs while keeping CI shard counts, total file estimates and fixture isolation unchanged."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Critical path shifted from flaky Windows 5/12 reruns to steady-state 9.4m Windows shards: on PR #1205 (run 52506583519), ubuntu-2404 took 189s, macos-latest 221s/312s, and windows-2025 peaked at 9/12 (564s), 6/12 (542s), 7/12 (527s), and 4/12 (520s), while fixed shard 5/12 finished cleanly in 435s (454s on PR #1207 run 52504616715). Target for Wave-51+: recalibrate fixture-durations.json and test-shards.mjs weights using post-#1206 Windows shard timings so top shards drop from 564s toward ~420s.",
+    "preventable_roundtrips": "Three roundtrips: (1) #1199 Phase 2 initially assumed unchanged launchSource would accept a .codex stub without extending boundedProfiles, resolved via Decision Card A1 cleanly without rework on code; (2) PR #1205 hit two Windows 5/12 CI failures (342.4s and 347.3s) before Pitfall #6 analysis diagnosed the 2s idleDeadline wall-clock race in testDrainHistory (fixed cleanly in PR #1207/#1206); (3) PR #1207 failed once on 5/12 (93.0s) before pinning performance.now deterministically in testDrainHistory.",
+    "token_efficiency": "Kept static Opus 5.6 R1 and Neon Medium R1 diffs strictly scoped and re-ran lightweight Opus 5.6 R2 incremental checks on test-only R1 fixes (#1200, #1199, #1206) instead of full re-reviews. Wave-50 compacted once mid-wave before #1199 R1 and rotates cleanly at wave closeout.",
+    "unexpected_footguns": "1) testDrainHistory 261-event NTFS fsync load plus a 2,000ms wall-clock idleDeadline caused three intermittent Unconfirmed Driver custody CI failures under 8-worker Windows shard contention; pinning performance.now + 5x5 batches cured it (#1206). 2) Installed Delivery Radar layout uses column sidebar-lists, causing main.js inboxMode=false (captured in Wave-51 Radar Cockpit brief #1). 3) Missing VAULT_STATE / DrvFs mismatch errors resolved by pinning MARS win32 VAULT_STATE and --commit.",
+    "headroom_pressure": "check-candidate headroomAlerts remain active on origin/main: skills/delivery-operations/wiki-delivery-sync (55/60 files), skills/delivery-operations/release-train-supervisor (46/50 files), skills/software-development/openspec-delivery (49/60 files), openspec/specs/contained-independent-review/spec.md (41851 B vs 38250 B warn), openspec/specs/openspec-integration/spec.md (38778 B vs 38250 B warn); README.md sits at 15,188 B vs 15,200 B warn after #1199.",
+    "unnecessary_interruptions": "All routine Stage-1/Stage-2 gate continuations, R1 Low test fixes, and PR merges executed cleanly without interrupting the operator; only Decision Cards A (#1199 launchSource scope expansion) and B (PR #1205 Strike-3 CI unblock #1206) were escalated per AGENTS.md governance rules.",
+    "plan_overhaul_actions": "Shipped #1206 to cure testDrainHistory in-wave; promote remaining gh api --paginate --slurp fixes in lib.mjs:490 and wiki-issue-intake.mjs:193,603 (#1 priority in ai-coding-agent-skills/next/), prioritize native-test-scheduling override-changes-fixture-job-layout spec contradiction + Windows shard recalibration, address README.md/wiki-delivery-sync/spec byte headroom alerts, and queued 4 sequential Opus 5.6 High Cockpit briefs in herdr-openspec-delivery-radar/briefs/next/."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "d6c82652d5afcc26f07e9ef955527354a073c1d852e95370e19deab03c90c227",
+        "capability": "native-test-scheduling",
+        "head": "3290710c87ca00d5430574df01f4bd63d4c2f9d5",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "native-test-scheduling",
+        "key": "override-changes-fixture-job-layout",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec line 43 says overrides SHALL NOT change shard counts, duration estimates or job order, whereas sharded native runs pass the override-derived concurrency to fixtureWorkerCount, recomputing per-job duration estimates (estimate / count) and re-sorting jobs while keeping CI shard counts, total file estimates and fixture isolation unchanged.",
+        "citations": [
+          "openspec/specs/native-test-scheduling/spec.md:43",
+          "openspec/specs/native-test-scheduling/spec.md:107",
+          "tests/test-shards.mjs:22",
+          "tests/test-shards.mjs:121",
+          "tests/test-shards.mjs:437",
+          "tests/test-shards.mjs:441",
+          "tests/test-shards.mjs:444",
+          "tests/test-shards.mjs:446"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-50/drift-results.json",
+      "sha256": "29c93e49b7baae390145dee5ddf28c3e2f07c7f003fdb3f274c58ee9f6cb79a0"
+    }
+  }
+}
