@@ -6,17 +6,17 @@ slug: wave-cli-error
 change_id: wave-cli-error-01mazhhg00xkm2e523mtbmbh8q
 github_issue: "1199"
 lane: now
-status: proposing
-stage: phase-1
+status: blocked
+stage: phase-2
 gate: full-delivery
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: none
-next_action: "Phase 1 planning in linked worktree (#1199)"
+next_action: "Decision Card A: reconcile Linux bwrap .codex mount-namespace probe (#1199)"
 worktree_head: d6308b15a06d5bc22472b07158883dad23a09093
 updated: 2026-12-29
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/review-direct-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/review-direct-runtime.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs
 scope_specs: none
 ---
 

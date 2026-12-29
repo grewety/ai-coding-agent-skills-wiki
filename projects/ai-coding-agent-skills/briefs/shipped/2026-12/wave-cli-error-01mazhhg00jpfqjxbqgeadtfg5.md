@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: wave-cli-error
 change_id: wave-cli-error-01mazhhg00jpfqjxbqgeadtfg5
 github_issue: "1200"
-lane: now
-status: proposing
-stage: phase-1
+lane: shipped
+status: shipped
+stage: finishing
 gate: full-delivery
 track: loop-improvement
 priority: 8
 depends_on: none
-prs: none
-next_action: "Phase 1 planning in linked worktree (#1200)"
-worktree_head: d6308b15a06d5bc22472b07158883dad23a09093
+prs: "1203, 1204"
+next_action: "Shipped PR #1203 (309f65be) and archived in PR #1204 (35cfe574) (#1200)"
+worktree_head: 5b30b29325522df020afbd9d51f35241f6de796d
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 35cfe574
+review_gates_required: none
+receipt_sha256: none
+summary: "Replaced unsupported gh api --paginate --slurp in wiki-overlap requestGitHub with portable JSON page decoding, added cross-page verifyRemoteClaims regressions, and shipped wiki-delivery-sync 1.42.2 / delivery-operations 1.56.1 in PR #1203 (archived in PR #1204)."
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-overlap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, .claude-plugin/marketplace.json, packages/delivery-wiki-cli/package.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: none
 ---

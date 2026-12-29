@@ -5,17 +5,22 @@ project: ai-coding-agent-skills
 slug: wave-drift-2bd1c71a489488602c44
 change_id: wave-drift-2bd1c71a489488602c44-01mazhhg00njvfn1ssewx7p0m5
 github_issue: "1201"
-lane: now
-status: proposing
-stage: phase-1
+lane: shipped
+status: shipped
+stage: finishing
 gate: full-delivery
 track: loop-improvement
 priority: 5
 depends_on: none
-prs: none
-next_action: "Phase 1 planning in linked worktree (#1201)"
-worktree_head: d6308b15a06d5bc22472b07158883dad23a09093
+prs: "1202, 1204"
+next_action: "Shipped PR #1202 (993745d3) and archived in PR #1204 (35cfe574) (#1201)"
+worktree_head: 993745d3fa5dc49f34d51aed7b808e3dc9bce385
 updated: 2026-12-29
+shipped_date: 2026-12-29
+shipped_commit: 35cfe574
+review_gates_required: none
+receipt_sha256: none
+summary: "Aligned native-test-scheduling spec with win32/12 calibration provenance (52442292922, 52399320030, 52464123191, historical 52266799586/52274185213, median fallback) and unsplit vs. sharded npm test paths in PR #1202 (promoted and archived in PR #1204)."
 scope_paths: openspec/specs/native-test-scheduling/spec.md
 scope_specs: native-test-scheduling
 drift_key: native-test-scheduling/win12-calibration-inputs-run-ids
