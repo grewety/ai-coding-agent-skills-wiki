@@ -4,17 +4,22 @@ type: brief
 project: ai-coding-agent-skills
 slug: watchdog-event-cursor-and-zero-secret-discovery
 change_id: watchdog-event-cursor-and-zero-secret-discovery-01maye6m0ns8nzpyqzzxvh9sc7
-github_issue: 1185
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1185
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs, tests/watchdog-event-cursor.test.mjs
 scope_specs: none
-lane: now
-status: active
-stage: finish
+lane: shipped
+status: shipped
+stage: shipped
+shipped_date: 2026-12-29
 priority: 5
 depends_on: watchdog-daemon-and-prompt-pipeline-configurator-01maw39teg5awhh880q0rnmekj
-prs: [1186]
-next_action: "Watch PR #1186 CI checks (3dd00126)"
-worktree_head: 3dd0012624fcde3bcb58566697b6926c3bbef6a3
+prs: "1186, 1187"
+shipped_commit: f3ab7613
+review_gates_required: none
+receipt_sha256: none
+summary: Implemented durable parent-child event cursors, normal-path and recovery draining, and zero-secret loopback local discovery in PR 1186 and archived in PR 1187
+next_action: none
+worktree_head: 0f1f05c9
 updated: 2026-12-29
 ---
 
