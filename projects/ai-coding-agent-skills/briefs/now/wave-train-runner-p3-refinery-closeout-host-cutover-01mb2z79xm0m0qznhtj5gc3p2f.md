@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-runner-p3-refinery-closeout-host-cutover
 change_id: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1244
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229-p3
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-derivation.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-derivation.mjs, tests/wave-train-watchdog.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-pipeline-policy.mjs, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline, release-train-supervision
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 17
 depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj, wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
 prs: []
-next_action: Ready for Wave 57 dispatch (Phase 2 shipped at 3ea70b82; apply Wave 56 headroom & Windows constraints)
-worktree_head: null
+next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
+worktree_head: 3ea70b82078932522cf822656cb771b065e4868d
 updated: 2026-12-30
 ---
 

@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-windows-shard-rebalance-and-tick-calibration
 change_id: ci-windows-shard-rebalance-and-tick-calibration-01mb3jrkxzq9677g490kw94mhc
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1243
 track: loop-improvement
 priority: 12
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, openspec/specs/native-test-scheduling/spec.md, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 prs: []
-next_action: Ready for Wave 57 promotion and planning
-worktree_head: null
+next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
+worktree_head: 3ea70b82078932522cf822656cb771b065e4868d
 updated: 2026-12-30
 ---
 
