@@ -6,7 +6,7 @@ slug: wave-train-runner-p3-refinery-closeout-host-cutover
 change_id: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
 github_issue: null
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229-p3
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-derivation.mjs, tests/delivery-operations-wave-train.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline, release-train-supervision
 lane: next
 status: brief
@@ -14,7 +14,7 @@ stage: brief
 priority: 17
 depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj, wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
 prs: []
-next_action: Wait for Phase 2 shipment, then confirm planning authority
+next_action: Ready for Wave 57 dispatch (Phase 2 shipped at 3ea70b82; apply Wave 56 headroom & Windows constraints)
 worktree_head: null
 updated: 2026-12-30
 ---
@@ -45,6 +45,9 @@ Complete the reconcile-and-tick Wave-Train runner with exact-SHA PR & Refinery i
   - Cleanly retire superseded legacy journal/event-cursor code (`wave-train-runner-stages.mjs` / `wave-train-watchdog.mjs` obsolete journal paths) and obsolete tests; include `REMOVED`/`MODIFIED` deltas for `openspec/specs/release-train-supervision/spec.md` (reclaiming byte headroom) alongside updated requirements in `openspec/specs/release-train-pipeline/spec.md`.
 - **Crash-injection & end-to-end tests:**
   - Crash-injection tests across push, PR create, Refinery merge, brief move, and wave closeout across Linux, macOS, and Windows.
+- **Wave 56 Recap Headroom & Cross-OS Constraints (from `logs/wave-recaps/ai-coding-agent-skills/wave-56.md`):**
+  - `skills/delivery-operations/release-train-supervisor` is currently at **`50/50 files`** (hard limit) and both `openspec/specs/release-train-pipeline/spec.md` (`40,372 B`) and `openspec/specs/release-train-supervision/spec.md` (`40,685 B`) exceed the `38,250 B` spec warning threshold. Retire/consolidate legacy files so `release-train-supervisor` stays `<= 50` files and prune obsolete legacy spec clauses via `REMOVED`/`MODIFIED` deltas to reclaim headroom.
+  - Preserve Wave 56 Windows fixes (`< /dev/null` on WSL2-to-Windows probes, detached Node parent for hidden PowerShell Job monitors, isolated Windows profile env).
 - **Pre-approved mechanical companions (per root `AGENTS.md`):**
   - `skills/delivery-operations/release-train-supervisor/SKILL.md`, `skills/delivery-operations/AGENTS.md`, `CHANGELOG.md`, `README.md`, `AGENTS.md`, `.claude-plugin/marketplace.json`, `docs/environment-preparation.md`, `docs/claude-installation.md`, `docs/delivery-operations.md`, `docs/openspec-workflow.md`, `tests/claude-packaging.test.mjs`, `tests/well-known-skills.test.mjs`, `tests/release-notes.test.mjs`, `tests/documentation.test.mjs`.
 

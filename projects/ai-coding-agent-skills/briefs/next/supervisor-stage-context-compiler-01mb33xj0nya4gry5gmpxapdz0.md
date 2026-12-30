@@ -5,17 +5,15 @@ project: ai-coding-agent-skills
 slug: supervisor-stage-context-compiler
 change_id: supervisor-stage-context-compiler-01mb33xj0nya4gry5gmpxapdz0
 github_issue: null
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/wiki-delivery-sync/SKILL.md, openspec/specs/delivery-wiki/spec.md, packages/delivery-wiki-cli/package.json, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/wiki-delivery-sync/SKILL.md, openspec/specs/delivery-wiki/spec.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md
 scope_specs: delivery-wiki
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 20
 depends_on: local-structured-role-config-and-rotation-01mb33xhr64wmfesc5w6fbrwr1
 prs: []
-next_action: Confirm promotion and planning authority
-worktree_head: null
-updated: 2026-12-30
+next_action: Ready for Wave 57 parallel dispatch (local-structured-role-config-and-rotation shipped at cb0ae2e5)
 ---
 
 # Change Brief: Project- and Stage-Scoped Supervisor Boot & Context Compiler (P0.1)
