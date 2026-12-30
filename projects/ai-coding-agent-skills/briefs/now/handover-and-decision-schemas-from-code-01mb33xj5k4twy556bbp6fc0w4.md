@@ -4,12 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: handover-and-decision-schemas-from-code
 change_id: handover-and-decision-schemas-from-code-01mb33xj5k4twy556bbp6fc0w4
-github_issue: null
+github_issue: "1263"
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, openspec/specs/release-train-handover-contracts/spec.md, tests/delivery-operations-supervisor-runner-recovery.test.mjs, skills/delivery-operations/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-handover-contracts
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 12
 depends_on: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
 brief_review_status: approved
@@ -17,8 +17,8 @@ brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: c88c0f856c2563f43b8654c55b462b5e0290e98c91aeb0017d3ce6be03b394e5
 prs: []
-next_action: "Dual-model approved (c88c0f85); ready to promote to Wave 58 after P3 ships"
-worktree_head: null
+next_action: "Phase 1 proposing in change/handover-and-decision-schemas-from-code-01mb33xj5k4twy556bbp6fc0w4 (#1263)"
+worktree_head: 39adfd3a00000000000000000000000000000000
 updated: 2026-12-30
 ---
 
