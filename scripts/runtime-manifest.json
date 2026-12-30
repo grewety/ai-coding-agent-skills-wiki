@@ -5,7 +5,7 @@
   "scripts/wiki-overlap.mjs": "c0baba1c58dd148e7e56a53516eeb37ae0982708bdc02a480cc703a9898c802d",
   "scripts/wiki-wave.mjs": "f16420adbdde258880a0c10efaae68daa20edcd9c8646aae95db952c70c8aa91",
   "scripts/wiki-wave-recap.mjs": "4a48dca73696a13c0ba5f84d818b9f086256f7b8c2d1bba4d3889a2d4007e3d4",
-  "scripts/scaffold.mjs": "274169e9857ae224746001da4795f045cedc8b698f4533d52a2b51041bb5ef52",
+  "scripts/scaffold.mjs": "a21d938b46220106395196bc92ea248bdf914a9ea4598d6df4a9edd43752820e",
   "assets/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   ".githooks/pre-commit": "2711a32e733eafdd1a59f68aeca5fa65a5e660157a43c6f561254881ac4ac58a",
   "scripts/bootstrap.mjs": "15a421f328ee65f28b62a524fa40979af4625fda71f8ce789cec5c5414ddc798",
@@ -34,5 +34,5 @@
   "scripts/wiki-bus.mjs": "8cf13b3f2b68cf572d0067077dff7d489754e03a9bd1977c3c18a7bd22f6774d",
   "scripts/wiki-skill-doctor.mjs": "955b2567fb9837108b19b7a550aa9bae0c1a856f0ce84d75df79e692099ad7c1",
   "scripts/wiki-oss-pr-lifecycle.mjs": "fe73e66e04115cb23a3f7c5a9f7300b60b4d8ceb197da9c6418774e05ea47b3d",
-  "scripts/wiki-fleet-status.mjs": "1234e9cbc6ce693a8e3b7c96c16abe1cbfa126a819040b6edf0bff0a4feacee3"
+  "scripts/wiki-fleet-status.mjs": "5be0ee1ab100b7381f2b7f6063383a8e1ec0a52e013ea5b7f21bbc4efa219101"
 }
