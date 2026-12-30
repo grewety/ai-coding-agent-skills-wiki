@@ -13,7 +13,7 @@ stage: brief
 priority: 10
 depends_on: none
 prs: []
-next_action: "Dual-model verify rewritten brief and promote to Wave 58"
+next_action: "Dual-model re-verify refined brief and promote to Wave 58"
 worktree_head: null
 updated: 2026-12-30
 ---
@@ -24,26 +24,32 @@ updated: 2026-12-30
 
 ## Goal
 
-Split cohesive requirement domains out of `openspec/specs/delivery-wiki/spec.md` into three dedicated capability specs (`delivery-wiki-context`, `delivery-wiki-recap`, `delivery-wiki-planning`) while keeping `project-brief-review-gate` under its existing independent capability and preserving 100% requirement traceability and normative semantics verbatim.
+Split cohesive requirement domains out of `openspec/specs/delivery-wiki/spec.md` into three dedicated capability specs (`delivery-wiki-context`, `delivery-wiki-recap`, `delivery-wiki-planning`) while keeping `project-brief-review-gate` under its existing independent capability and preserving 100% requirement traceability and normalized requirement/scenario semantics verbatim.
 
 ## Scope
 
-- Use proper OpenSpec `REMOVED` deltas (with `Reason`/`Migration`) in `openspec/specs/delivery-wiki/spec.md` and `ADDED` deltas in new capabilities `openspec/specs/delivery-wiki-context/spec.md`, `openspec/specs/delivery-wiki-recap/spec.md`, and `openspec/specs/delivery-wiki-planning/spec.md`.
-- Include a complete before-and-after requirement-name and scenario-count traceability table in `design.md` proving zero omissions, zero duplicate ownership, and zero weakened security assertions.
-- Update `tests/openspec-metadata.test.mjs` only if needed for capability/metadata assertions; keep generic `scripts/check-candidate.mjs` limits untouched.
-- Downstream wiki-side `scope_specs` rebinding on open `later/` briefs is performed separately in the wiki repo after archive (not product scope).
+- Author native OpenSpec change deltas under `openspec/changes/<change_id>/specs/`:
+  - `REMOVED` deltas (each with explicit `Reason` and `Migration`) in `openspec/changes/<change_id>/specs/delivery-wiki/spec.md`.
+  - `ADDED` deltas (each with a `## Purpose` section) in `openspec/changes/<change_id>/specs/delivery-wiki-context/spec.md`, `delivery-wiki-recap/spec.md`, and `delivery-wiki-planning/spec.md`.
+- **Deterministic requirement allocation (agreed upfront):**
+  - `delivery-wiki-context`: Supervisor stage-context compiler (`wiki.mjs context`), boot projection, completeness markers, and read-only context compilation requirements.
+  - `delivery-wiki-recap`: Wave recap, friction mining, drift audit orchestration, pitfalls audit/budget, and retrospective evidence requirements.
+  - `delivery-wiki-planning`: `wave-plan`, `overlap-check`, `parallel_companions`, `Offline backlog audit`, `Guarded backlog changes`, and readiness-lint planning requirements.
+  - `delivery-wiki`: Core vault structure, brief lifecycle (`brief-new`/`brief-move`/`brief-ship`), `reconcile`, `view`, `doctor`, and managed runtime baseline requirements.
+- Include a complete before-and-after requirement-name, scenario-count, and normalized-text-hash traceability table in `design.md` proving zero omissions, zero duplicate ownership, and zero weakened assertions.
+- Verify no existing tests, docs, or drift-audit fixtures break on moved requirement paths; update `tests/openspec-metadata.test.mjs` only if capability/metadata checks require it (keep `scripts/check-candidate.mjs` generic limits untouched).
+- Verify canonical `openspec/specs/delivery-wiki*.md` projections via `check:candidate` `archive_projection` and post-archive validation; downstream wiki-side `scope_specs` rebinding happens separately in the wiki repo after archive.
 
 ## Hard Invariants
 
-- Preserve every existing requirement, scenario, security rule, and normative contract byte-for-byte in meaning during the split (zero weakened assertions or silent omissions).
-- Keep all four resulting spec files comfortably below warning headroom (`< 38,250` bytes).
+- Preserve every existing requirement, scenario, security rule, and normative contract byte-for-byte in meaning during the split (zero weakened assertions, duplicate ownership, or silent omissions).
+- Keep all four projected/canonical spec files comfortably below warning headroom (`< 38,250` bytes).
 - Zero runtime CLI or skill code changes.
 
 ## Non-Goals
 
-- Changing runtime CLI behavior, altering `scripts/limits.json`, or modifying `project-brief-review-gate/spec.md`.
+- Changing runtime CLI behavior, altering `scripts/limits.json`, or modifying `openspec/specs/project-brief-review-gate/spec.md`.
 
 ## Done Looks Like
 
-- `openspec/specs/delivery-wiki/spec.md`, `delivery-wiki-context/spec.md`, `delivery-wiki-recap/spec.md`, and `delivery-wiki-planning/spec.md` are all `< 38,250` bytes with complete traceability in `design.md` (listing exact requirement IDs owned by each new capability so wiki briefs can rebind cleanly post-archive).
-- `openspec validate --all --strict`, `npm run validate:openspec -- --require-issue`, `npm test`, and `npm run check:candidate -- --base origin/main --json` pass cleanly with zero `delivery-wiki` headroom alerts.
+- Change-local `REMOVED`/`ADDED` deltas validate cleanly with `openspec validate --all --strict` and `npm run validate:openspec -- --require-issue`; projected post-archive specs (`delivery-wiki`, `delivery-wiki-context`, `delivery-wiki-recap`, `delivery-wiki-planning`) all sit `< 38,250` bytes with complete normalized traceability in `design.md`; `npm test` and `npm run check:candidate -- --base origin/main --json` pass cleanly with zero `delivery-wiki` headroom alerts.

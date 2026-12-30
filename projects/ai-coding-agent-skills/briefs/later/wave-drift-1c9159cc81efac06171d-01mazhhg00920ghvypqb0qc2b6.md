@@ -15,8 +15,12 @@ depends_on: none
 gate: full-delivery
 track: loop-improvement
 drift_key: openspec-integration/package-inventory-omits-intent-driven-testing
+brief_review_status: approved
+brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
+brief_review_at: 2026-12-30
+brief_review_sha256: 93e473724d7ee1696293002c6a9adb39bfe4edcc3e4ab0db7a81c8ea508dc309
 prs: []
-next_action: "Dual-model verify rewritten umbrella brief and promote to Wave 58"
+next_action: "Dual-model approved (93e47372); ready to promote to Wave 58"
 worktree_head: null
 updated: 2026-12-30
 ---
