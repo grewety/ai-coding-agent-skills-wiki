@@ -6,7 +6,7 @@ slug: wave-train-runner-p2-tick-wrapper-parallel-dispatch
 change_id: wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
 github_issue: null
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229-p2
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-derivation.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline, release-train-supervision
 lane: next
 status: brief
@@ -14,7 +14,7 @@ stage: brief
 priority: 16
 depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj
 prs: []
-next_action: Wait for Phase 1 shipment, then confirm planning authority
+next_action: "Confirm planning authority (Phase 1 shipped in PR #1232/#1233)"
 worktree_head: null
 updated: 2026-12-30
 ---
@@ -46,7 +46,7 @@ Implement the active reconcile-and-tick execution engine (`tick --once`) on top 
   - Write `$RECORDS_ROOT/waves/<wave_id>.json` (`grant_id`, `wave_ordinal`, `members[]`, `started_at`) before moving briefs to `now/`; waves consumed = count of wave files for that grant; partial claims resume deterministically from `members[]`.
   - Check candidates against all active/recovering slots on the same origin using case-normalized paths, serialize shared wiki checkout mutations, verify actual `git diff` against `scope_paths` before review, and enforce portfolio-wide `max_drivers`.
 - **Spec & crash-injection tests:**
-  - Update `openspec/specs/release-train-pipeline/spec.md` and `openspec/specs/release-train-supervision/spec.md`.
+  - Update `openspec/specs/release-train-pipeline/spec.md` and `openspec/specs/release-train-supervision/spec.md` (also aligning the two Wave 55 post-ship Low spec drift notes: exhausted-grant `status` vs `explain-slot` slot visibility, and `UNKNOWN` mergeability hold precedence).
   - Crash-injection tests for faults before/after tick lock, `launching` write, wrapper spawn, dirty worktree crash, local gate run, independent review, simultaneous manual + scheduled ticks, and pause-while-hung reaping.
 - **Pre-approved mechanical companions (per root `AGENTS.md`):**
   - `skills/delivery-operations/release-train-supervisor/SKILL.md`, `skills/delivery-operations/AGENTS.md`, `CHANGELOG.md`, `README.md`, `AGENTS.md`, `.claude-plugin/marketplace.json`, `docs/environment-preparation.md`, `docs/claude-installation.md`, `docs/delivery-operations.md`, `docs/openspec-workflow.md`, `tests/claude-packaging.test.mjs`, `tests/well-known-skills.test.mjs`, `tests/release-notes.test.mjs`, `tests/documentation.test.mjs`.

@@ -5,9 +5,9 @@ project: ai-coding-agent-skills
 slug: effective-review-policy-resolver
 change_id: effective-review-policy-resolver-01mb33xjajw7q9e08p75a7edr6
 github_issue: null
-scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, openspec/specs/openspec-planning-and-freeze/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/
+scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/AGENTS.md, openspec/specs/openspec-planning-and-freeze/spec.md, tests/openspec-policy-context.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md
 scope_specs: openspec-planning-and-freeze
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 22
