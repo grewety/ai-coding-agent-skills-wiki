@@ -1,49 +1,51 @@
 ---
-title: Change Brief — Enforce 0600 modes on rotation handover files and clarify fleet-status handover diagnostics
+title: "Change Brief — Enforce 0600 modes on rotation handover files and clarify fleet-status diagnostics & idle provenance"
 type: brief
 project: ai-coding-agent-skills
 slug: rotation-handover-private-modes-and-fleet-status
 change_id: rotation-handover-private-modes-and-fleet-status-01mb3kswd1a7wh9wd5cmgv04mz
 github_issue: null
 track: loop-improvement
-priority: 30
-depends_on: supervisor-stage-context-compiler-01mb33xj0nya4gry5gmpxapdz0
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/wiki-delivery-sync/SKILL.md, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations.test.mjs, packages/delivery-wiki-cli/package.json
+priority: 16
+depends_on: dual-model-brief-review-and-dedupe-gate-01mb3r948353jpwdqk2qchv5pz
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations.test.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki-fleet-status
 lane: later
 status: brief
 stage: brief
 prs: []
-next_action: Ready for review/promotion after supervisor-stage-context-compiler ships
+next_action: "Dual-model verify rewritten brief for Wave 59"
 worktree_head: null
 updated: 2026-12-30
 ---
 
-# Change Brief: Enforce 0600 modes on rotation handover files and clarify fleet-status handover diagnostics
+# Change Brief: Enforce 0600 Modes on Rotation Handover Files & Clarify `fleet-status` Diagnostics and Idle Provenance
 
-> Observed live during Wave 57 (`fleet-status --json`): `waves/wave-56-resume/handover.md` and `waves/wave-57/handover.md` were written with mode `0664` (umask) instead of `0600`, causing `wiki-fleet-status.mjs` (`handoverWithoutGrant`) to fail with `Unsafe record permissions` (`train.state: "unverified"`). Once permissions were fixed with `chmod 600`, `fleet-status` immediately reported `handover-without-grant` because `waves/wave-*/handover.md` rotation artifacts existed without `grant.json` during interactive/CLI-bound Wave-Train supervision.
+> Consolidates `fleet-status-idle-records-provenance-01mb33xkkj6r4gzqvrrejfcfd5` into `rotation-handover-private-modes-and-fleet-status-01mb3kswd1a7wh9wd5cmgv04mz` (same owning file `wiki-fleet-status.mjs`, same spec `delivery-wiki-fleet-status`, same test `tests/wiki-fleet-status.mjs`).
+> Observed live during Wave 57: `lib.mjs` `atomicWrite` wrote `waves/wave-*/handover.md` and `rotation-prompt.md` with permissive `0664` modes under `umask 002`, triggering `Unsafe record permissions` in `wiki-fleet-status.mjs`.
 
 ## Goal
 
-Ensure all `wave-plan --emit-rotation` / `session-rotation` writes under `$RECORDS_ROOT/waves/` enforce owner-only `0600` file / `0700` directory permissions atomically (never inheriting permissive umask `0664`), and ensure `wiki-fleet-status.mjs` distinguishes valid interactive/CLI rotation handovers from ungranted orphan wave handovers (and surfaces exact offending file paths on permission failures instead of generic `Unsafe record permissions`).
+1. Add a dedicated private-write helper in `skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs` (used explicitly by `wiki-wave.mjs` and `session-rotation.mjs` without altering non-private `atomicWrite` callers) so all `waves/<wave>/` artifacts (`handover.md`, `rotation-prompt.md`) are created atomically with `0700` directories and `0600` files from initial temp-file creation—failing closed if existing parents/files have unsafe modes or symlinks.
+2. Enhance `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs` (and `openspec/specs/delivery-wiki-fleet-status/spec.md`) with backward-compatible schema-v1 additive diagnostics:
+   - Emit validated relative identifiers (e.g., `waves/wave-57/handover.md`) and actionable remediation hints on `Unsafe record permissions` without exposing absolute `$RECORDS_ROOT` paths.
+   - Preserve `handover-without-grant` unverified status and zero inferred grant authority (matching the existing contract), while emitting an additive advisory classification distinguishing clean rotation handovers (absent runner mutation artifacts `state.json`/`runner.lock`/`runner-slot.json`) from ungranted runner mutations.
+   - Emit an explicit backward-compatible provenance/severity classification distinguishing an uninitialized default `$RECORDS_ROOT/<project>` `ENOENT` on a verified idle project (`lanes.now === 0`) from a missing explicitly configured `records_root` (which must remain an actionable error).
 
 ## Scope
 
-- Update `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs` (when `--handover-file` / `--rotation-file` are written or staged) and `session-rotation.mjs` so all `waves/<wave>/` artifacts (`handover.md`, `rotation-prompt.md`, `pointer.txt`) are created with `0700` directories and `0600` files (or fail closed if an existing parent/file cannot be secured).
-- Update `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs` (and `openspec/specs/delivery-wiki-fleet-status/spec.md`) so:
-  - `Unsafe record permissions` diagnostics include a safe relative identifier (e.g., `waves/wave-57/handover.md`) plus an optional actionable remediation hint field (without disclosing `$RECORDS_ROOT` absolute paths).
-  - `handoverWithoutGrant` accurately classifies valid CLI/rotation `waves/wave-*/handover.md` states vs actual ungranted runner mutations (`state.json` / `runner.lock` without `grant.json`).
-- Add regression coverage in `tests/wiki-fleet-status.mjs` and `tests/delivery-operations.test.mjs`, plus mechanical companion bumps (`wiki-delivery-sync`, `@grewety/delivery-wiki`, `delivery-operations` bundle, guides).
+- Update `lib.mjs`, `wiki-wave.mjs`, `session-rotation.mjs`, `wiki-fleet-status.mjs`, `wiki-delivery-sync/SKILL.md`, `openspec/specs/delivery-wiki-fleet-status/spec.md`, `tests/wiki-fleet-status.mjs`, and `tests/delivery-operations.test.mjs` (extracting a small helper if needed to stay `<= 900` lines/file and `<= 60` files in `wiki-delivery-sync`), plus pre-approved mechanical companions.
 
 ## Hard Invariants
 
-- Never weaken `privateEntry` `(mode & 0o077) === 0` enforcement on sensitive records or disclose machine-local absolute paths in public/diagnostics output.
-- Never synthesize or infer a `grant.json` from a `handover.md` file.
+- Never weaken `privateEntry` `(mode & 0o077) === 0` enforcement, symlink rejection, or Windows ACL checks, and never disclose machine-local absolute paths in diagnostics output.
+- Never synthesize or infer a `grant.json` from a `handover.md` file; preserve schema-v1 compatibility (`null` vs `0`, unverified status on missing grant).
+- Only classify idle default `ENOENT` as benign when lane inventory is verified and `lanes.now === 0`; explicit missing overrides, symlinks, unsafe modes, and corrupt evidence always remain actionable errors.
 
 ## Non-Goals
 
-- Changing `release-train-supervisor` tick/grant schemas or auto-repairing permissions on read-only `fleet-status` inspection.
+- Auto-repairing permissions on read-only `fleet-status` inspection or changing `release-train-supervisor` tick/grant schemas.
 
 ## Done Looks Like
 
-- `wiki.mjs wave-plan --emit-rotation` and `session-rotation.mjs` always write `0600` files in `0700` directories, `fleet-status` reports exact relative identifiers on unsafe modes, and `handover-without-grant` no longer false-alarms on clean interactive rotation handovers.
+- `wave-plan --emit-rotation` and `session-rotation.mjs` always write `0600` files in `0700` directories across `umask 002/022/077`, `fleet-status` emits validated relative identifiers, advisory rotation provenance, and default-idle `ENOENT` provenance under schema v1, and all tests + `check:candidate` pass cleanly.
