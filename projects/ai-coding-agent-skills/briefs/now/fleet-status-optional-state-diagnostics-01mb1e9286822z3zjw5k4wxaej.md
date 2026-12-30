@@ -10,12 +10,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-st
 scope_specs: delivery-wiki-fleet-status
 lane: now
 status: active
-stage: stage2-review
+stage: pr-open
 priority: 30
 depends_on: none
-prs: []
-next_action: "Stage-2 independent review R1 (Opus 5.6 + Neon)"
-worktree_head: bba921903711bb0783ce604991f00d842636f806
+prs: "1229"
+next_action: "Watch PR #1229 CI + Aikido checks"
+worktree_head: b2f18a5b242ae657464c3638461ca2cc9b7dbcf0
 updated: 2026-12-29
 ---
 
