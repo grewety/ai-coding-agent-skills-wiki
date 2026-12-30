@@ -9,16 +9,16 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/handove
 scope_specs: release-train-handover-contracts
 lane: now
 status: active
-stage: proposing
+stage: review
 priority: 12
 depends_on: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
 brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: c88c0f856c2563f43b8654c55b462b5e0290e98c91aeb0017d3ce6be03b394e5
-prs: []
-next_action: "Phase 1 proposing in change/handover-and-decision-schemas-from-code-01mb33xj5k4twy556bbp6fc0w4 (#1263)"
-worktree_head: 39adfd3a00000000000000000000000000000000
+prs: "1264"
+next_action: "Watch PR #1264 CI checks (84d4abb9, Stage 2 R2 APPROVE 0 findings)"
+worktree_head: 84d4abb922bef755f1d46da1a1b14bbd1d2cafd7
 updated: 2026-12-30
 ---
 
