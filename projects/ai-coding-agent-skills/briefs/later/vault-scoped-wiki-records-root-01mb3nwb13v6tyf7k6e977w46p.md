@@ -33,11 +33,17 @@ Eliminate cross-vault private state collisions for the self-referential `project
 - Because that fallback path is keyed solely by `"wiki"` with no vault discriminator, **every** delivery-wiki vault on the same machine without an explicit per-vault `records_root` binding silently shares the same `wiki/inbox/`, `wiki/waves/`, and `wiki/budget` directories.
 - Consequence: a pending inbox note written for Vault A's self-referential `wiki` project appears as `inbox.pending_notes: 1` on Vault B in `fleet-status --json` (and train/budget/handover files can collide across unrelated vaults).
 
-### Candidate Design Directions (to resolve during shaping/proposal)
+### Preferred Resolution Precedence (operator-agreed)
 
-1. **Vault-scoped default standalone path for `project_key: wiki`:** Pass the canonical vault root (or vault basename + short SHA-256 hash, matching `.vault-state-<hash>`) into `standaloneRoots("wiki", ...)` so default state resolves under a vault-unique directory (e.g., `<state-base>/openspec-delivery/wikis/<vault-slug>-<hash>` or `<state-base>/openspec-delivery/<vault-slug>-<hash>/wiki`).
-2. **Explicit `_meta/local.md` binding + `doctor` / `fleet-status` collision guard:** Scaffold a vault-scoped `records_root` for `wiki` during `init`/`adopt`/`local-config`, and emit a clear diagnostic in `fleet-status` and `doctor` whenever two registered vaults resolve to the same `records_root` path.
-3. **Backward-compatible migration / readback:** Define safe detection and non-destructive migration guidance for any pre-existing notes or state under legacy `<state-base>/openspec-delivery/wiki/` without silently dropping or misattributing pending inbox notes.
+Resolve `records_root` for the self-referential `project_key: wiki` in strict precedence order:
+1. **Explicit `_meta/local.md` override:** Honor `records_root_<platform>` / `records_root` when declared for `project_key: wiki` (highest precedence).
+2. **Stable vault identity (`vault_id` or `repository` in `projects/wiki/PROJECT.md`):** Derive a deterministic, vault-unique slug/hash from the vault's declared identity so default state survives local directory renames and stays consistent across linked worktrees with zero cross-vault coordination.
+3. **Canonical vault path hash fallback (`<vault-basename>-<short-sha256(canonicalPath)>`):** Fall back to a canonical-path hash (matching `.vault-state-<hash>`) for newly initialized local-only vaults that do not yet declare a `vault_id` or `repository`.
+
+### Companion Guardrails
+
+- **Collision detection (`fleet-status` / `doctor`):** Emit an actionable, privacy-safe diagnostic whenever two registered vaults resolve to the same `records_root` path.
+- **Backward-compatible migration / readback:** Detect and report legacy notes or state under unscoped `<state-base>/openspec-delivery/wiki/` without silently dropping or misattributing pending inbox notes.
 
 ## Scope
 
