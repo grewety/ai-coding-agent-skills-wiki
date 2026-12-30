@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: local-structured-role-config-and-rotation
 change_id: local-structured-role-config-and-rotation-01mb33xhr64wmfesc5w6fbrwr1
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1235
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki/spec.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: delivery-wiki
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 18
 depends_on: none
 prs: []
-next_action: Confirm promotion and planning authority
-worktree_head: null
+next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
+worktree_head: 3e903c6fd65ad8168e0f3338f7615b2c8ca273e7
 updated: 2026-12-30
 ---
 

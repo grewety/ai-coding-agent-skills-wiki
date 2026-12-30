@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: effective-review-policy-resolver
 change_id: effective-review-policy-resolver-01mb33xjajw7q9e08p75a7edr6
-github_issue: null
+github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1236
 scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/AGENTS.md, openspec/specs/openspec-planning-and-freeze/spec.md, tests/openspec-policy-context.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md
 scope_specs: openspec-planning-and-freeze
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 22
 depends_on: none
 prs: []
-next_action: Confirm promotion and planning authority
-worktree_head: null
+next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
+worktree_head: 3e903c6fd65ad8168e0f3338f7615b2c8ca273e7
 updated: 2026-12-30
 ---
 
