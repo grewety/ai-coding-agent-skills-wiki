@@ -4,12 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: domain-split-delivery-wiki-spec
 change_id: domain-split-delivery-wiki-spec-01mb3qj84depzzksmm0jyh9r0c
-github_issue: null
+github_issue: 1253
 scope_paths: openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-context/spec.md, openspec/specs/delivery-wiki-recap/spec.md, openspec/specs/delivery-wiki-planning/spec.md, tests/openspec-metadata.test.mjs
 scope_specs: delivery-wiki, delivery-wiki-context, delivery-wiki-recap, delivery-wiki-planning
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: phase1
 priority: 10
 depends_on: none
 brief_review_status: approved
@@ -17,8 +17,8 @@ brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: e0fa052c9dd2adc063e76790303f7466e51b683d9a0502cd90360da740d94791
 prs: []
-next_action: "Dual-model approved (e0fa052c); ready to promote to Wave 58"
-worktree_head: null
+next_action: "Wave 58 Slot 2 Phase 1 planning in worktree (issue #1253)"
+worktree_head: 26febba17c580f5c3b309e77b2ed295ed42651ff
 updated: 2026-12-30
 ---
 

@@ -4,12 +4,12 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-1c9159cc81efac06171d
 change_id: wave-drift-1c9159cc81efac06171d-01mazhhg00920ghvypqb0qc2b6
-github_issue: null
+github_issue: 1254
 scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/contained-independent-review/spec.md
 scope_specs: openspec-integration, delivery-preflight-automation, contained-independent-review
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: phase1
 priority: 14
 depends_on: none
 gate: full-delivery
@@ -20,8 +20,8 @@ brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: 93e473724d7ee1696293002c6a9adb39bfe4edcc3e4ab0db7a81c8ea508dc309
 prs: []
-next_action: "Dual-model approved (93e47372); ready to promote to Wave 58"
-worktree_head: null
+next_action: "Wave 58 Slot 3 Phase 1 planning in worktree (issue #1254)"
+worktree_head: 26febba17c580f5c3b309e77b2ed295ed42651ff
 updated: 2026-12-30
 ---
 
