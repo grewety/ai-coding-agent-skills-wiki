@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: domain-split-delivery-wiki-spec
 change_id: domain-split-delivery-wiki-spec-01mb3qj84depzzksmm0jyh9r0c
-github_issue: 1253
+github_issue: "1253"
 scope_paths: openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-context/spec.md, openspec/specs/delivery-wiki-recap/spec.md, openspec/specs/delivery-wiki-planning/spec.md, tests/openspec-metadata.test.mjs
 scope_specs: delivery-wiki, delivery-wiki-context, delivery-wiki-recap, delivery-wiki-planning
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
 priority: 10
 depends_on: none
@@ -16,10 +16,15 @@ brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: e0fa052c9dd2adc063e76790303f7466e51b683d9a0502cd90360da740d94791
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/1255
+prs: "1255, 1256"
 next_action: "Watch PR #1255 CI checks (3737103a, Stage 2 R1 + Neon APPROVE), merge via Refinery, archive, and brief-ship"
 worktree_head: 3737103a02b83c567abf79a041b6f24a03d1d456
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: 7c0c191fbc0495780b3087243c954925019e638c
+review_gates_required: none
+receipt_sha256: none
+summary: "Split monolithic delivery-wiki spec into delivery-wiki, delivery-wiki-context, delivery-wiki-recap, and delivery-wiki-planning (38 requirements, 121 scenarios)"
 ---
 
 # Change Brief — Split monolithic delivery-wiki spec along domain boundaries for higher parallelism
