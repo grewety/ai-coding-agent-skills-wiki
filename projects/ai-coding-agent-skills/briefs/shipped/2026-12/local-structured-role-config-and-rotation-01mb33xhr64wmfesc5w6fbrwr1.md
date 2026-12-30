@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: local-structured-role-config-and-rotation
 change_id: local-structured-role-config-and-rotation-01mb33xhr64wmfesc5w6fbrwr1
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1235
+github_issue: "1235"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki/spec.md, openspec/specs/hermes-supervisor-dispatch/spec.md, packages/delivery-wiki-cli/package.json, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/delivery-operations-wave-train.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: delivery-wiki, hermes-supervisor-dispatch
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 18
 depends_on: none
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1237]
+prs: "1237, 1239"
 next_action: "Watch PR #1237 CI and Aikido checks"
 worktree_head: 3ad188aa163907b26ef998caf06b214ab1861419
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: cb0ae2e577474f28c481af09f97a0d28d2767f71
+review_gates_required: none
+receipt_sha256: none
+summary: "Structured _meta/local.md role config and rotation model/effort support (#1235)"
 ---
 
 # Change Brief: Structured `_meta/local.md` Role Config and Rotation Model/Effort Support
