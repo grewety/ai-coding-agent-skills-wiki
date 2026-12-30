@@ -7,15 +7,20 @@ change_id: radar-tooltip-dedup-and-idle-records-clarity-01mb2xtzc22ztx4ztrvsr9v6
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-inbox.cjs
 scope_specs: none
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: pr-open
 priority: 25
 depends_on: none
-prs: []
-next_action: Propose Phase 1 artifacts in external store and run charter-v1 review
-worktree_head: 470675673633f14a78fc6241985b382594f75847
+prs: "10"
+next_action: "Merged PR #10; shipping brief"
+worktree_head: 79cfc8740921aafdaddbc2980dc437adc5e10376
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: 881825c4977967cc7c0938259875529401727e21
+review_gates_required: none
+receipt_sha256: none
+summary: "Deduplicated wiki header tooltips, grouped repeated diagnostics, and clarified idle records_root ENOENT (PR #10)"
 ---
 
 # Change Brief: Deduplicate Wiki Header Tooltips and Handle Uninitialized `records_root` Noise in Delivery Radar
