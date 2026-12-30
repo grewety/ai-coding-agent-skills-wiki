@@ -12,7 +12,7 @@ lane: next
 status: brief
 stage: brief
 priority: 17
-depends_on: wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
+depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj, wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
 prs: []
 next_action: Wait for Phase 2 shipment, then confirm planning authority
 worktree_head: null
