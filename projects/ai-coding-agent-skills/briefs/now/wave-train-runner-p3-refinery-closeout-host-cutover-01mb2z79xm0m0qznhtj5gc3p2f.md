@@ -14,8 +14,8 @@ stage: review
 priority: 17
 depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj, wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
 prs: https://github.com/grewety/ai-coding-agent-skills/pull/1247
-next_action: "Watch PR #1247 CI (9b603c06, R3 delta APPROVE, Windows 45s/180s/270s/285s/290s timeouts) and merge via Refinery"
-worktree_head: 9b603c06608ba95c6448d3fddd4d09629db8bf80
+next_action: "Watch PR #1247 CI (0bcd6689, delta APPROVE, Windows teardown grace aligned with observationMs) and merge via Refinery"
+worktree_head: 0bcd6689c6c4b6c83b79aaa38586779627f85489
 updated: 2026-12-30
 ---
 
