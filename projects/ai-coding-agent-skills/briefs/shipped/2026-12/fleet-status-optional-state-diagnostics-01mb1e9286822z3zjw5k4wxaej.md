@@ -8,15 +8,20 @@ github_issue: "1228"
 friction_id: fleet-status-optional-state-diagnostics-and-radar-clarity-20261229
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki-fleet-status
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 30
 depends_on: none
-prs: "1229"
+prs: "1229, 1230"
 next_action: "Watch PR #1229 CI + Aikido checks"
 worktree_head: b2f18a5b242ae657464c3638461ca2cc9b7dbcf0
-updated: 2026-12-29
+updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: ed95c0efd81f79a12bf6ad116d827957b666de46
+review_gates_required: none
+receipt_sha256: none
+summary: "Eliminated false-positive fleet-status diagnostics for optional bus, budget, inbox, empty lanes, and grantless handovers (#1228, PR #1229)"
 ---
 
 # Change Brief: Eliminate False-Positive `fleet-status` Diagnostics for Optional Bus, Budget, Inbox, and Empty Wiki Lanes
