@@ -9,16 +9,16 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: project-brief-review-gate
 lane: now
 status: active
-stage: proposing
+stage: review
 priority: 11
 depends_on: none
 brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: 2170e3c3363769290196aaf273bb2939c2b17ee1bac5fdb36d8077622e4f4233
-prs: []
-next_action: "Phase 1 proposing in change/dual-model-brief-review-and-dedupe-gate-01mb3r948353jpwdqk2qchv5pz (#1262)"
-worktree_head: 39adfd3a00000000000000000000000000000000
+prs: "1265"
+next_action: "Watch PR #1265 CI checks (793221d9, Stage 2 R2 APPROVE 0 findings)"
+worktree_head: 793221d90cd95405a50387c3dc5c548cff9872c7
 updated: 2026-12-30
 ---
 
