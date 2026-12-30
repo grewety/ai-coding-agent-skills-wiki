@@ -7,14 +7,14 @@ change_id: radar-tooltip-dedup-and-idle-records-clarity-01mb2xtzc22ztx4ztrvsr9v6
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-inbox.cjs
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 25
 depends_on: none
 prs: []
-next_action: Confirm planning authority
-worktree_head: null
+next_action: Propose Phase 1 artifacts in external store and run charter-v1 review
+worktree_head: 470675673633f14a78fc6241985b382594f75847
 updated: 2026-12-30
 ---
 

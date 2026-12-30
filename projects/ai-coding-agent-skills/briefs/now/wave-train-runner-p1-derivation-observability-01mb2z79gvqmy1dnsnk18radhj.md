@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-runner-p1-derivation-observability
 change_id: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj
-github_issue: null
+github_issue: 1231
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229-p1
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 priority: 15
 depends_on: none
 prs: []
-next_action: Confirm planning authority
-worktree_head: null
+next_action: Propose Phase 1 artifacts and run charter-v1 planning review
+worktree_head: 9bb36c89cf20eb81ea50d437ba5d6e45ad52c04f
 updated: 2026-12-30
 ---
 
