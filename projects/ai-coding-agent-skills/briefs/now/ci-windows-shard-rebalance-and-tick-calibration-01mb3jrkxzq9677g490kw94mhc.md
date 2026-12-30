@@ -12,10 +12,10 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, openspec/specs/
 scope_specs: native-test-scheduling
 lane: now
 status: active
-stage: implementing
-prs: []
-next_action: "Phase 2 implementation (auto-approved frozen plan 67cc6bf4)"
-worktree_head: 67cc6bf40566a1580d474fbb513efd42ff9de152
+stage: review
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/1249
+next_action: "Watch PR #1249 CI checks (0292da65, Stage-2 R2 APPROVE), merge via Refinery, archive, and brief-ship"
+worktree_head: 0292da65588cfa637cfd232684495b9166286051
 updated: 2026-12-30
 ---
 
