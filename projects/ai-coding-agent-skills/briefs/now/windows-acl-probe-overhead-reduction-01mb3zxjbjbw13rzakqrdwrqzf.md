@@ -16,10 +16,10 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/record-
 scope_specs: native-delivery-portability
 lane: now
 status: active
-stage: phase1
-prs: []
-next_action: "Wave 58 Slot 1 Phase 1 planning in worktree (issue #1252)"
-worktree_head: 26febba17c580f5c3b309e77b2ed295ed42651ff
+stage: review
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/1259
+next_action: "Watch PR #1259 CI checks (rebased 66870f77, Stage 2 R2 APPROVE, opengrep 0 findings), merge via Refinery, archive, and brief-ship"
+worktree_head: 66870f77eb12c675bb2111ab934e70f03ec35ce6
 updated: 2026-12-30
 ---
 
