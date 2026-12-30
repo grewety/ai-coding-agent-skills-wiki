@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/deli
 scope_specs: delivery-wiki
 lane: now
 status: active
-stage: implementing
+stage: review
 priority: 20
 depends_on: local-structured-role-config-and-rotation-01mb33xhr64wmfesc5w6fbrwr1
-prs: []
-next_action: "Phase 2 implementation (auto-approved frozen plan ecad940b)"
-worktree_head: ecad940b1e4ee2f01dc98048124e8e2cb00350a6
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/1246
+next_action: "Watch PR #1246 CI checks, merge via Refinery on green, archive, and brief-ship"
+worktree_head: 7fab9b818b108d8acb8813d793f48cf56ee0feff
 updated: 2026-12-30
 ---
 
