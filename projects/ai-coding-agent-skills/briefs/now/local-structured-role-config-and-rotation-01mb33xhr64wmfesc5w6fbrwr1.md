@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/deli
 scope_specs: delivery-wiki, hermes-supervisor-dispatch
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 priority: 18
 depends_on: none
-prs: []
-next_action: "Phase 2 local implementation (bound to planCommit 72595e93)"
-worktree_head: 72595e93ad06826e14a7b0e7e8236836c5bfe8fc
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1237]
+next_action: "Watch PR #1237 CI and Aikido checks"
+worktree_head: 3ad188aa163907b26ef998caf06b214ab1861419
 updated: 2026-12-30
 ---
 
