@@ -10,12 +10,12 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skill
 scope_specs: release-train-pipeline, release-train-supervision
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 16
 depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj
 prs: []
-next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
-worktree_head: 3e903c6fd65ad8168e0f3338f7615b2c8ca273e7
+next_action: "Phase 2 local implementation (bound to planCommit 1df2ad7c)"
+worktree_head: 1df2ad7c59565c5b5b882cd29f27befe9df8d707
 updated: 2026-12-30
 ---
 

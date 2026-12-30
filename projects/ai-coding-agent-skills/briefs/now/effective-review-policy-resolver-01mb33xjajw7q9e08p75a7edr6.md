@@ -9,12 +9,12 @@ scope_paths: skills/software-development/openspec-delivery/scripts/, skills/soft
 scope_specs: openspec-planning-and-freeze
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 22
 depends_on: none
 prs: []
-next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
-worktree_head: 3e903c6fd65ad8168e0f3338f7615b2c8ca273e7
+next_action: "Phase 2 local implementation (bound to planCommit 17d479e6)"
+worktree_head: 17d479e62222ec6ea8cfb35b3736cfca162fa422
 updated: 2026-12-30
 ---
 
