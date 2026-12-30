@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/deli
 scope_specs: delivery-wiki
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 20
 depends_on: local-structured-role-config-and-rotation-01mb33xhr64wmfesc5w6fbrwr1
 prs: []
-next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
-worktree_head: 3ea70b82078932522cf822656cb771b065e4868d
+next_action: "Phase 2 implementation (auto-approved frozen plan ecad940b)"
+worktree_head: ecad940b1e4ee2f01dc98048124e8e2cb00350a6
 updated: 2026-12-30
 ---
 
