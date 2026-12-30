@@ -24,17 +24,22 @@ updated: 2026-12-30
 
 ## Goal
 
-Enable rolling slot backfill in `wave-train-runner.mjs` / `runner-tick.mjs` / `runner-integration.mjs` so that when an authorized wave member's local Driver slot retires into asynchronous hosted PR CI wait, the runner can backfill the freed local slot with the next verified disjoint, already-authorized frozen member (or explicitly enrolled successor under bounded custody) without stalling the entire local slot pool on wave-wide CI barriers.
+Enable rolling slot backfill, two-pool concurrency, smart Refinery merge ordering, and post-ship unblocking notifications in `wave-train-runner.mjs` / `runner-tick.mjs` / `runner-integration.mjs`:
+
+1. **Two-pool capacity (`active_drivers` vs. `in_ci_prs`):** When an authorized wave member's local Driver slot retires into asynchronous hosted PR CI wait, free the local execution slot immediately so the runner can backfill with the next verified disjoint, already-authorized member without stalling the local slot pool on wave-wide CI barriers.
+2. **Deterministic Refinery merge ordering:** When multiple independent PRs are `CLEAN` concurrently, order Refinery squash merges deterministically using structured policy hints (CI-accelerating and smallest-rebase-blast-radius PRs first) rather than naive FIFO.
+3. **Post-ship unblocking handoff:** Immediately after each member ships and archives, surface newly unblocked `later/` briefs (via `wiki.mjs wave-plan --explain --json`) into the rule-bound grooming/review/promotion pipeline so newly unblocked work is prioritized, deduplicated, overhauled, dual-model reviewed, and promoted to `next/` without waiting for a manual wave reset.
 
 ## Scope
 
 - Update `wave-train-runner.mjs`, `runner-tick.mjs`, `runner-integration.mjs`, `runner-custody.mjs`, `runner-derivation.mjs`, `references/wave-train.md`, `release-train-supervisor/SKILL.md`, `openspec/specs/release-train-pipeline/spec.md`, and `tests/wave-train-runner-tick.mjs` / `tests/wave-train-runner-derivation.mjs` / `tests/delivery-operations-wave-train.mjs` (plus pre-approved mechanical companions).
-- Count published PR diffs, active worktrees, claims, and unmerged spec deltas against `overlap-check` even after a local execution slot retires.
+- Track `active_drivers <= max_drivers` separately from `in_ci_prs <= max_open_prs`, counting published PR diffs, active worktrees, claims, and unmerged spec deltas against `overlap-check` even after a local execution slot retires.
+- Consume structured `merge_order_hint` and `newly_unblocked` outputs from `delivery-wiki-planning` without duplicating scheduling prose in runner docs.
 
 ## Hard Invariants
 
 - Never weaken P3's exact-SHA verification, sequential Refinery squash-merge custody, pause handling, budget/grant expiry accounting, recovery idempotence, or green integrated `main` verification before settlement.
-- Never backfill a conflicting brief (must pass strict `overlap-check` against in-flight PR diffs, active worktrees, and unmerged spec deltas) or enroll unauthorized members outside the verified grant.
+- Never backfill a conflicting brief (must pass strict `overlap-check` against in-flight PR diffs, active worktrees, and unmerged spec deltas), enroll unauthorized members outside the verified grant, or auto-promote an unreviewed/un-groomed brief past `brief_review_gate`.
 - Respect `runner-tick.mjs <= 900` lines and `release-train-supervisor <= 50` files (extract/consolidate cleanly without exceeding package file caps).
 
 ## Non-Goals
