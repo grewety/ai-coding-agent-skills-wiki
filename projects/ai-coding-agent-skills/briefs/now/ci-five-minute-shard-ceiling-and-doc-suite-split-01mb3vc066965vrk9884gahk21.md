@@ -12,7 +12,7 @@ brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: 892dd0fb586142d731f8829492a2d6a3e60f265710c5fc14d80c47306fb4ea4e
-scope_paths: scripts/limits.json, scripts/check-candidate.mjs, scripts/fixture-duration-parity.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, .github/workflows/ci.yml, .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md, openspec/specs/ci-supply-chain/spec.md, tests/documentation.test.mjs, tests/docs-site.mjs, tests/docs-site.test.mjs, tests/openspec-policy-context.mjs, tests/openspec-policy-context.test.mjs, tests/wave-train-watchdog.mjs, tests/wave-train-watchdog.test.mjs, tests/wave-train-runner-derivation.mjs, tests/wave-train-runner-derivation.test.mjs, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-tick.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-core.test.mjs, tests/fixture-shards.json, tests/fixture-durations.json, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/check-candidate.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs
+scope_paths: scripts/limits.json, scripts/check-candidate.mjs, scripts/fixture-duration-parity.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, .github/workflows/ci.yml, .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md, openspec/specs/ci-supply-chain/spec.md, tests/documentation.test.mjs, tests/docs-site.mjs, tests/docs-site.test.mjs, tests/openspec-policy-context.mjs, tests/openspec-policy-context.test.mjs, tests/wave-train-watchdog.mjs, tests/wave-train-watchdog.test.mjs, tests/wave-train-runner-derivation.mjs, tests/wave-train-runner-derivation.test.mjs, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-tick.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-core.test.mjs, tests/fixture-shards.json, tests/fixture-durations.json, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/check-candidate.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs
 scope_specs: native-test-scheduling, ci-supply-chain
 lane: now
 status: active
@@ -60,6 +60,12 @@ updated: 2026-12-30
 
 - Changing production skill behavior, OpenSpec schemas, or GitHub-hosted fallback runner counts.
 - Weakening Windows ACL/isolation fixtures or disabling native Windows/macOS CI coverage.
+
+## Operator Amendment (Decision Card A -> A2, 2026-12-30)
+
+- Include `tests/publishing.test.mjs` in scope (updating line 105 so `verify` permits `actions: read` while keeping `verify-native` `--shard ${{ matrix.shard }}/${{ matrix.total_shards }}` untouched for line 97 compatibility).
+- Ship the 5-suite unbundling out of `tests/documentation.test.mjs` (plus unconditional `verify-fast` coverage) and refresh `scripts/shard-weights.json` / `calibration` from post-`#1252` live Blacksmith `run 52834254255` (and this PR's live run before final review).
+- Keep the `<= 300s` `verify` observed duration check and `check:candidate` `ciBlacksmithWallWarnMs` (`200000`) / `ciBlacksmithWallMaxMs` (`240000`) predictive replay check **advisory** (emitting structured warnings / GitHub step summary without failing `verify` or `check:candidate` on duration breach) until a follow-up brief brings Windows `10/12` (`387s`) and `2/12` (`306s`) cleanly below `270s` and flips the check to blocking.
 
 ## Done Looks Like
 
