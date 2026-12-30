@@ -31,7 +31,7 @@ Ensure all `wave-plan --emit-rotation` / `session-rotation` writes under `$RECOR
 
 - Update `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs` (when `--handover-file` / `--rotation-file` are written or staged) and `session-rotation.mjs` so all `waves/<wave>/` artifacts (`handover.md`, `rotation-prompt.md`, `pointer.txt`) are created with `0700` directories and `0600` files (or fail closed if an existing parent/file cannot be secured).
 - Update `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs` (and `openspec/specs/delivery-wiki-fleet-status/spec.md`) so:
-  - `Unsafe record permissions` diagnostics include a safe relative identifier (e.g., `waves/wave-57/handover.md`) without disclosing `$RECORDS_ROOT` absolute paths.
+  - `Unsafe record permissions` diagnostics include a safe relative identifier (e.g., `waves/wave-57/handover.md`) plus an optional actionable remediation hint field (without disclosing `$RECORDS_ROOT` absolute paths).
   - `handoverWithoutGrant` accurately classifies valid CLI/rotation `waves/wave-*/handover.md` states vs actual ungranted runner mutations (`state.json` / `runner.lock` without `grant.json`).
 - Add regression coverage in `tests/wiki-fleet-status.mjs` and `tests/delivery-operations.test.mjs`, plus mechanical companion bumps (`wiki-delivery-sync`, `@grewety/delivery-wiki`, `delivery-operations` bundle, guides).
 
