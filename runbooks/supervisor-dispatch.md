@@ -156,7 +156,7 @@ Prefer an atomic JSON handover channel in `$RECORDS_ROOT/<change_id>/` (target X
 
 ## 7. Parallel Driver Slots & Multiplexed Supervision
 
-For an authorized cross-project wave, run `node scripts/wiki.mjs wave-plan --max-drivers 5 --readiness-lint --json`. Omitting `--project` selects `all-projects`. Treat five as a ceiling. Resolve readiness findings and sequence changes sharing writable store artifacts. Check that wiki and product primary `main` checkouts are clean before claiming briefs and keep them clean throughout. Pair a linked wiki worktree at `$XDG_CACHE_HOME/openspec-delivery/wiki/worktrees/<change_id>` or `%LOCALAPPDATA%\openspec-delivery\wiki\cache\worktrees\<change_id>` with disjoint product Drivers in their own linked worktrees.
+For an authorized cross-project wave, run `node scripts/wiki.mjs wave-plan --max-drivers 10 --readiness-lint --json`. Omitting `--project` selects `all-projects`. Scale concurrent Drivers up to all verified disjoint ready briefs within host CPU/RAM bounds (e.g., 8–12 slots across disjoint specs and repos on 32-core hosts). Resolve readiness findings and sequence changes sharing writable store artifacts. Check that wiki and product primary `main` checkouts are clean before claiming briefs and keep them clean throughout. Pair a linked wiki worktree at `$XDG_CACHE_HOME/openspec-delivery/wiki/worktrees/<change_id>` or `%LOCALAPPDATA%\openspec-delivery\wiki\cache\worktrees\<change_id>` with disjoint product Drivers in their own linked worktrees.
 
 When supervising 2+ concurrent Driver sessions across disjoint changes (`briefs/now/<change_id>.md`):
 
