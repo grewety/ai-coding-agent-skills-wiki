@@ -9,12 +9,12 @@ scope_paths: skills/software-development/openspec-delivery/scripts/, skills/soft
 scope_specs: openspec-planning-and-freeze
 lane: now
 status: active
-stage: implementing
+stage: pr-open
 priority: 22
 depends_on: none
-prs: []
-next_action: "Phase 2 local implementation (bound to planCommit 17d479e6)"
-worktree_head: 17d479e62222ec6ea8cfb35b3736cfca162fa422
+prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1238]
+next_action: "Watch PR #1238 CI and Aikido checks"
+worktree_head: 8ffafeaaa68da269cd237fa1d504668fe5cf14fc
 updated: 2026-12-30
 ---
 
