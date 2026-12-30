@@ -4,7 +4,7 @@ type: brief
 project: ai-coding-agent-skills
 slug: windows-acl-probe-overhead-reduction
 change_id: windows-acl-probe-overhead-reduction-01mb3zxjbjbw13rzakqrdwrqzf
-github_issue: 1252
+github_issue: "1252"
 track: loop-improvement
 priority: 6
 depends_on: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
@@ -14,13 +14,18 @@ brief_review_at: 2026-12-30
 brief_review_sha256: 3fd88b1004e65e29f5c92735fd7d3e7397ea6b8cd46d033bbb860e677d75e348
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/record-io.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/record-io.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, openspec/specs/native-delivery-portability/spec.md, tests/record-io-containment.test.mjs, tests/wave-train-runner-tick.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/check-candidate.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: native-delivery-portability
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/1259
+prs: "1259, 1260"
 next_action: "Watch PR #1259 CI checks (rebased 66870f77, Stage 2 R2 APPROVE, opengrep 0 findings), merge via Refinery, archive, and brief-ship"
 worktree_head: 66870f77eb12c675bb2111ab934e70f03ec35ce6
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: 39adfd3a7837d330a388e6ccad1755941a3ba8c4
+review_gates_required: none
+receipt_sha256: none
+summary: "Replace cold PowerShell ACL spawns in both record-io.mjs copies with lazily initialized resident Worker + powershell.exe live-ACL reader (delivery-operations 1.62.0, wiki-delivery-sync 1.45.0, release-train-supervisor 1.35.0)"
 ---
 
 # Change Brief: CI & runtime speed: resident Windows ACL worker for delivery-operations record-io
