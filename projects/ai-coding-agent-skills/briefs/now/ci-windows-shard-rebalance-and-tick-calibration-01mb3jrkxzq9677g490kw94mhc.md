@@ -14,8 +14,8 @@ lane: now
 status: active
 stage: review
 prs: https://github.com/grewety/ai-coding-agent-skills/pull/1249
-next_action: "Watch PR #1249 CI checks (0292da65, Stage-2 R2 APPROVE), merge via Refinery, archive, and brief-ship"
-worktree_head: 0292da65588cfa637cfd232684495b9166286051
+next_action: "Watch rebased PR #1249 CI checks (624bd3f1 onto b71799db), merge via Refinery, archive, and brief-ship"
+worktree_head: 624bd3f1d218528065678cb2a31ffcdc45c1fe5c
 updated: 2026-12-30
 ---
 
