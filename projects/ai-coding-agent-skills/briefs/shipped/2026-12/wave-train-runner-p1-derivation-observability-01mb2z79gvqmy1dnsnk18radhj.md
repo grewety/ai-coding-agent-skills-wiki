@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-runner-p1-derivation-observability
 change_id: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj
-github_issue: 1231
+github_issue: "1231"
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229-p1
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline
-lane: now
-status: active
-stage: proposing
+lane: shipped
+status: shipped
+stage: pr-open
 priority: 15
 depends_on: none
-prs: []
-next_action: Propose Phase 1 artifacts and run charter-v1 planning review
-worktree_head: 9bb36c89cf20eb81ea50d437ba5d6e45ad52c04f
+prs: "1232, 1233"
+next_action: "Watch PR #1232 CI checks and merge"
+worktree_head: 20da417571dad419ca408746e243e588a1c75cde
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: 3e903c6fd65ad8168e0f3338f7615b2c8ca273e7
+review_gates_required: none
+receipt_sha256: none
+summary: "Wave-Train runner Phase 1: read-only slot derivation, single-writer checkpoints, cross-OS custody, and timer-context doctor (#1231, PRs #1232/#1233)"
 ---
 
 # Change Brief: Wave-Train Runner Phase 1 — Read-Only Derivation and Observability
