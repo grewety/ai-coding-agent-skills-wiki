@@ -1,0 +1,37 @@
+---
+title: "Change Brief — P0.3: Effective review budget and phase-grant policy resolver"
+type: brief
+project: ai-coding-agent-skills
+slug: effective-review-policy-resolver
+change_id: effective-review-policy-resolver-01mb33xjajw7q9e08p75a7edr6
+github_issue: null
+scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, openspec/specs/openspec-planning-and-freeze/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/
+scope_specs: openspec-planning-and-freeze
+lane: later
+status: brief
+stage: brief
+priority: 22
+depends_on: none
+prs: []
+next_action: Confirm promotion and planning authority
+worktree_head: null
+updated: 2026-12-30
+---
+
+# Change Brief: Effective Review Budget & Phase-Grant Policy Resolver (P0.3)
+
+> Tri-model ROI synthesis: eliminates conflicting USD vs token accounting, 120m vs 180m duration, 2 vs 4 rounds, and 10 vs 20 packet prose drift.
+
+## Goal
+
+Expose a read-only `delivery-cli.mjs policy-context --change <id> --phase <planning|execution|finish> --json` projection that resolves the effective accounting mode (tokens vs legacy USD), max reviews, max rounds, max packets, token/USD ceilings, duration ceiling, remaining allowances, and policy provenance directly from the **integrated parent commit's** `openspec-low-touch` marker and host config.
+
+## Hard Invariants
+
+- Policy MUST always be read from the verified integrated parent commit (never from an unmerged branch).
+- Read-only; never grants authority or weakens caps.
+- Preserve legacy USD accounting compatibility for historical parent revisions.
+
+## Done Looks Like
+
+- Supervisors and Drivers query `policy-context --json` for exact phase-brief limits with provenance; stale USD/token tables can be retired from wiki prose.

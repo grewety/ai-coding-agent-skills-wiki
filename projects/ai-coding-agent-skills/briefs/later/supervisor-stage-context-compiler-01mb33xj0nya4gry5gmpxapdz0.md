@@ -1,0 +1,37 @@
+---
+title: "Change Brief — P0.1: Project- and stage-scoped Supervisor boot and context compiler"
+type: brief
+project: ai-coding-agent-skills
+slug: supervisor-stage-context-compiler
+change_id: supervisor-stage-context-compiler-01mb33xj0nya4gry5gmpxapdz0
+github_issue: null
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/delivery-operations/wiki-delivery-sync/SKILL.md, openspec/specs/delivery-wiki/spec.md, packages/delivery-wiki-cli/package.json, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/
+scope_specs: delivery-wiki
+lane: later
+status: brief
+stage: brief
+priority: 20
+depends_on: local-structured-role-config-and-rotation-01mb33xhr64wmfesc5w6fbrwr1
+prs: []
+next_action: Confirm promotion and planning authority
+worktree_head: null
+updated: 2026-12-30
+---
+
+# Change Brief: Project- and Stage-Scoped Supervisor Boot & Context Compiler (P0.1)
+
+> Tri-model ROI synthesis (Opus 5.6 High + Codex Astra 6.3 High + Gemini Neon High): largest Supervisor context-window win (~40-64 KB / 10-16k tokens saved per session).
+
+## Goal
+
+Add `node scripts/wiki.mjs context --project <name|all> --stage <boot|plan|dispatch|monitor|review|finish|closeout|rotate> [--change-id <id>] --json` (building on `recap`, `reconcile --json`, and `view`) that compiles a compact, deterministic, completeness-checked JSON projection containing only the bindings, active briefs, drift, holds, effective roles, and required references for the current project and stage—replacing unconditional reading of every `PROJECT.md`, `TRAIN.md`, and full `supervisor-dispatch.md` at boot.
+
+## Hard Invariants
+
+- Read-only; zero mutations or grants.
+- Explicit completeness markers (never silent character truncation of mandatory policy).
+- Brief goals, invariants, and non-goals stay prose and are read in full for the active change.
+
+## Done Looks Like
+
+- Fresh Supervisor boot consumes `wiki.mjs context --stage boot --json` (cutting boot load from ~24-27k tokens toward ~3-5k tokens) with full test coverage.
