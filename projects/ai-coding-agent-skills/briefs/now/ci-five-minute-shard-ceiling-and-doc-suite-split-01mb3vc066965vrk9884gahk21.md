@@ -18,8 +18,8 @@ lane: now
 status: active
 stage: review
 prs: "1266"
-next_action: "Watch PR #1266 CI checks (45371bbf, Stage 2 R2 APPROVE 0 findings); refresh provisional weights from live run"
-worktree_head: 45371bbf8730ec4d0d895e9c8365792d19b01786
+next_action: "Watch PR #1266 refreshed CI checks (e9a885d4, rebased onto 20c707ad, weights refreshed from run 52861165436, Stage 2 R3 APPROVE 0 findings)"
+worktree_head: e9a885d465a8cbb36f29610331f9c8feb9d6a26b
 updated: 2026-12-30
 ---
 
