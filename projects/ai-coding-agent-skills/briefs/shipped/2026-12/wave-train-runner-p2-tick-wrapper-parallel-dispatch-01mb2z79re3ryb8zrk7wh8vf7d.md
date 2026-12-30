@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-runner-p2-tick-wrapper-parallel-dispatch
 change_id: wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1234
+github_issue: "1234"
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229-p2
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-derivation.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline, release-train-supervision
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review-passed
 priority: 16
 depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj
-prs: []
+prs: "1241, 1242"
 next_action: "Passed AgY R3 at 1164ae5c; rebase onto origin/main (after PR #1238 merges, bumping delivery-operations 1.58.0->1.59.0), verify & push PR"
 worktree_head: 1164ae5c7e9d53d93acfbf56292be13c68d7dc52
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: 3ea70b82078932522cf822656cb771b065e4868d
+review_gates_required: none
+receipt_sha256: none
+summary: "Wave-Train runner Phase 2: exclusive tick, detached wrapper, observe/reap, and parallel dispatch (#1234)"
 ---
 
 # Change Brief: Wave-Train Runner Phase 2 — Exclusive Tick, Detached Wrapper, Observe/Reap, and Parallel Dispatch
