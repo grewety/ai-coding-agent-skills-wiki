@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-56",
+  "date": "2026-12-30",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-56/verification.json",
+    "sha256": "04becedd84eab875259d9294585933bc34dcdb32c8f0219f42664c49ce3d8f15"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-56/friction.json",
+      "sha256": "17761b400004852e968c891cf7375c1ae514aa19ba82aec772811ff8c7438ce7"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 0,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 56 shipped 3 parallel changes (#1235, #1236, #1234): Slot 2 (#1235, local-structured-role-config-and-rotation, PR #1237 ddd5e401 / Archive PR #1239 cb0ae2e5) passed Ubuntu in 4m22s, macOS 4m35s-5m18s, Windows shards 3m54s-8m28s; Slot 3 (#1236, effective-review-policy-resolver, PR #1238 d4768d42 / Archive PR #1240 ff2027b2) passed Ubuntu in 2m43s, macOS 4m04s-5m45s, Windows shards 4m01s-8m27s (Archive PR #1240 Verify docs 48s); Slot 1 (#1234, wave-train-runner-p2-tick-wrapper-parallel-dispatch, PR #1241 4b30d12e / Archive PR #1242 3ea70b82) passed Ubuntu in 2m59s, macOS 4m25s-5m59s, Windows shards 4m04s-16m58s (peaking on shard 3/12 at 16m58s, next 4/12 at 10m01s; Archive PR #1242 Verify docs 46s). Dominant critical path was Windows shard 3/12 (16m58s) plus Windows CI remediation turns for PR #1238 and PR #1241.",
+    "preventable_roundtrips": "(1) PR #1238 failed 1 hosted Windows CI run (shard 3/12) because tests/openspec-policy-context.mjs fixture() overrode HOME while inheriting USERPROFILE/APPDATA/LOCALAPPDATA—fixed in b86cd9dc after native Windows reproduction; (2) PR #1241 failed 1 hosted Windows CI run (shard 3/12, 17m25s) because runner-wrapper.mjs spawned powershell.exe with detached:true (DETACHED_PROCESS), exiting before -Command on Windows Node 26—fixed locally via detached Node parent + IPC PID validation + Windows Job regression test (6ce93b08) and 3 AgY delta-review Low fixes (85813050) before second push (17/17 green).",
+    "token_efficiency": "Supervisor t10t rotated cleanly out of compacted context (793 transcript lines) into 0%-context visible successor t10y (agy gemini-4-hydrogen-high --effort high), which retired t10t immediately on boot. When claude CLI hit 429 rate limits mid-wave, AgY (claude-opus-5-5-medium) completed R3 and the 129-line Windows delta review (84s, 72,806 tokens) without stalling. Driver prompts stayed single-line via hc send pointing to instruction files under $RECORDS_ROOT.",
+    "unexpected_footguns": "1) Windows powershell.exe spawned with Node detached:true (DETACHED_PROCESS) exits with code 0 before executing -Command (runner-wrapper.mjs nativeWorkload); 2) tests/openspec-policy-context.mjs inherited Windows USERPROFILE/APPDATA/LOCALAPPDATA when only HOME was isolated, and PowerShell startup touched AppData during initial ACL checks; 3) claude CLI hit 429 rate limits mid-wave; 4) WSL2 invocations of powershell.exe block on inherited stdin without </dev/null; 5) install-local-skills.mjs --update --all still hits the pre-existing Hermes .hub registration conflict in profile 'default' (worked around with --client claude-code --client codex --client agy --client grok).",
+    "headroom_pressure": "Post-merge check-candidate.mjs on main (3ea70b82) passes (ok: true, 0 failures) with 5 headroomAlerts: release-train-supervisor at 50/50 files (at cap), openspec/specs/release-train-pipeline/spec.md at 40,372 B (>38,250 B warning), openspec/specs/release-train-supervision/spec.md at 40,685 B (>38,250 B warning), wiki-delivery-sync at 56/60 files, and openspec-delivery at 50/60 files. runbooks/pitfalls.md remains at 7 [external] rules (<=15).",
+    "unnecessary_interruptions": "Zero operator Decision Cards were needed during Wave 56 resumption, Windows CI remediation, delta review, merge, archive, brief-ship, and local CLI sync under the carried Wave 56 grant.",
+    "plan_overhaul_actions": "briefs/next/ retains wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f for Wave 57. Key inputs for Wave 57: (a) release-train-supervisor is at 50/50 files and both release-train-pipeline/spec.md (40,372 B) and release-train-supervision/spec.md (40,685 B) exceed the 38,250 B spec warning threshold—Phase 3 should avoid net-new files or consolidate/adjust caps per PROJECT.md Rule 8; (b) shard 3/12 (16m58s) is ~5.7x Ubuntu and ~1.7x shard 4/12, making Windows test shard balancing worth revisiting when modifying tick suites. Halting cleanly with auto_promote:false and waves_remaining:1."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "ee7136db983a063680588b00eeea6d432bf5d43c6f76796d8cafc4d16e5585c4",
+        "capability": "delivery-wiki",
+        "head": "3ea70b82078932522cf822656cb771b065e4868d",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "b5768858b94403cea52d4c4398f734c78adc56520ee590dc1e380541a23950ed",
+        "capability": "hermes-supervisor-dispatch",
+        "head": "3ea70b82078932522cf822656cb771b065e4868d",
+        "spec": "openspec/specs/hermes-supervisor-dispatch/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "480eb4fd4cd33957245c4322c3e8e35ac5484219241fb2d3ab5b3823ea70963d",
+        "capability": "openspec-planning-and-freeze",
+        "head": "3ea70b82078932522cf822656cb771b065e4868d",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "8de212aa643a8891f12b8480032ec5f9612ffd5c004accd9151d91ed7e5826be",
+        "capability": "release-train-pipeline",
+        "head": "3ea70b82078932522cf822656cb771b065e4868d",
+        "spec": "openspec/specs/release-train-pipeline/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "c54480829fc786a4f69cebd7d8d38f4d32fc6385118e9c3c8a630f67106aa613",
+        "capability": "release-train-supervision",
+        "head": "3ea70b82078932522cf822656cb771b065e4868d",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-56/drift-results.json",
+      "sha256": "a3b4e4a21ef24e1f41ff7cfe95652741b3f1c475255ddf1b7151a34a1e9feb7e"
+    }
+  }
+}
