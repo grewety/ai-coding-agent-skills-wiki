@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/, skills/deli
 scope_specs: delivery-wiki, hermes-supervisor-dispatch
 lane: now
 status: active
-stage: proposing
+stage: implementing
 priority: 18
 depends_on: none
 prs: []
-next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
-worktree_head: 3e903c6fd65ad8168e0f3338f7615b2c8ca273e7
+next_action: "Phase 2 local implementation (bound to planCommit 72595e93)"
+worktree_head: 72595e93ad06826e14a7b0e7e8236836c5bfe8fc
 updated: 2026-12-30
 ---
 
