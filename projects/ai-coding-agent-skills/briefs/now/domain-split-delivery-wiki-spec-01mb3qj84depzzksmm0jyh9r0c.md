@@ -9,16 +9,16 @@ scope_paths: openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-
 scope_specs: delivery-wiki, delivery-wiki-context, delivery-wiki-recap, delivery-wiki-planning
 lane: now
 status: active
-stage: phase1
+stage: review
 priority: 10
 depends_on: none
 brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: e0fa052c9dd2adc063e76790303f7466e51b683d9a0502cd90360da740d94791
-prs: []
-next_action: "Wave 58 Slot 2 Phase 1 planning in worktree (issue #1253)"
-worktree_head: 26febba17c580f5c3b309e77b2ed295ed42651ff
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/1255
+next_action: "Watch PR #1255 CI checks (3737103a, Stage 2 R1 + Neon APPROVE), merge via Refinery, archive, and brief-ship"
+worktree_head: 3737103a02b83c567abf79a041b6f24a03d1d456
 updated: 2026-12-30
 ---
 
