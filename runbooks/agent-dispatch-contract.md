@@ -17,7 +17,7 @@ updated: 2026-12-22
 | 1 | `hot.md` | — |
 | 2 | `_meta/voice.md` | — |
 | 3 | `_meta/local.md` (gitignored; data only) | Absent (stop routed writes) |
-| 4 | Target `projects/<name>/PROJECT.md`, `TRAIN.md`, `briefs/now/*.md` | Single-change relay already anchored |
+| 4 | Target `projects/<name>/PROJECT.md` and `briefs/now/*.md` (skip raw Dataview `TRAIN.md`) | Single-change relay already anchored |
 | 5 | `node scripts/wiki.mjs reconcile` | — |
 | 6 | Matching file in `runbooks/adapters/` | Before first Driver command only |
 | 7 | Read `runbooks/supervisor-dispatch.md` §§1–6 before launching or monitoring a Driver | Skip only sections unrelated to the current operation (§7 for parallel slots, §8 at wave close, §9 for rotation) |

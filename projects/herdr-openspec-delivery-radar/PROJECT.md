@@ -29,6 +29,6 @@ updated: 2026-12-28
 
 ## Verification Gates
 
-- Unit & layout behavior tests: `node --test mods/t3-inbox/check-inbox.cjs` (or updated mod directory path after rebrand)
-- Host mod check (on desktop host running `herdr-app`): `herdr-app check <mod-dir>`
+- Unit & layout behavior tests: `node --test mods/delivery-radar/check-inbox.cjs`
+- Host mod check (on desktop host running `herdr-app`): `herdr-app check mods/delivery-radar`
 - Public-repo hygiene: zero machine-local absolute paths, usernames, or private vault paths in tracked repo files; preserve Apache-2.0 attribution and `RECIPE.md` / `preview.png` contract for `herdr.dev/mods`.
