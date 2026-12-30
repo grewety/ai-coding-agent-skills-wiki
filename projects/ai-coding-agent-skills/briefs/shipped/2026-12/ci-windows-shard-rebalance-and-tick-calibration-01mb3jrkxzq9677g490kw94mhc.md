@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: ci-windows-shard-rebalance-and-tick-calibration
 change_id: ci-windows-shard-rebalance-and-tick-calibration-01mb3jrkxzq9677g490kw94mhc
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1243
+github_issue: "1243"
 track: loop-improvement
 priority: 12
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, openspec/specs/native-test-scheduling/spec.md, tests/test-shard.test.mjs, tests/test-shards.mjs, tests/workflow-hardening.test.mjs
 scope_specs: native-test-scheduling
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/1249
+prs: "1249, 1251"
 next_action: "Watch rebased PR #1249 CI checks (624bd3f1 onto b71799db), merge via Refinery, archive, and brief-ship"
 worktree_head: 624bd3f1d218528065678cb2a31ffcdc45c1fe5c
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: 26febba17c580f5c3b309e77b2ed295ed42651ff
+review_gates_required: none
+receipt_sha256: none
+summary: "Rebalance Blacksmith Windows and macOS test shards and calibrate Wave 55-56 suites (#1243)"
 ---
 
 # Change Brief: CI speed: rebalance Windows test shards and calibrate Wave 55-56 suites
