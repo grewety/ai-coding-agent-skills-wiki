@@ -12,10 +12,10 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, openspec/specs/
 scope_specs: native-test-scheduling
 lane: now
 status: active
-stage: proposing
+stage: implementing
 prs: []
-next_action: "Phase 1 planning (uncommitted OpenSpec draft)"
-worktree_head: 3ea70b82078932522cf822656cb771b065e4868d
+next_action: "Phase 2 implementation (auto-approved frozen plan 67cc6bf4)"
+worktree_head: 67cc6bf40566a1580d474fbb513efd42ff9de152
 updated: 2026-12-30
 ---
 
