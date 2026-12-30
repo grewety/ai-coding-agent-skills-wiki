@@ -12,8 +12,12 @@ status: brief
 stage: brief
 priority: 10
 depends_on: none
+brief_review_status: approved
+brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
+brief_review_at: 2026-12-30
+brief_review_sha256: e0fa052c9dd2adc063e76790303f7466e51b683d9a0502cd90360da740d94791
 prs: []
-next_action: "Dual-model re-verify refined brief and promote to Wave 58"
+next_action: "Dual-model approved (e0fa052c); ready to promote to Wave 58"
 worktree_head: null
 updated: 2026-12-30
 ---

@@ -12,8 +12,12 @@ status: brief
 stage: brief
 priority: 12
 depends_on: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
+brief_review_status: approved
+brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
+brief_review_at: 2026-12-30
+brief_review_sha256: c88c0f856c2563f43b8654c55b462b5e0290e98c91aeb0017d3ce6be03b394e5
 prs: []
-next_action: "Dual-model re-verify refined brief and promote to Wave 58 after P3 ships"
+next_action: "Dual-model approved (c88c0f85); ready to promote to Wave 58 after P3 ships"
 worktree_head: null
 updated: 2026-12-30
 ---
