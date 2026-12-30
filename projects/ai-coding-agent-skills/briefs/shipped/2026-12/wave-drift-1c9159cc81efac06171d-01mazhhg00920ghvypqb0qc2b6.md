@@ -4,11 +4,11 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-drift-1c9159cc81efac06171d
 change_id: wave-drift-1c9159cc81efac06171d-01mazhhg00920ghvypqb0qc2b6
-github_issue: 1254
+github_issue: "1254"
 scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/contained-independent-review/spec.md
 scope_specs: openspec-integration, delivery-preflight-automation, contained-independent-review
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
 priority: 14
 depends_on: none
@@ -19,10 +19,15 @@ brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: 93e473724d7ee1696293002c6a9adb39bfe4edcc3e4ab0db7a81c8ea508dc309
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/1257
+prs: "1257, 1258"
 next_action: "Watch PR #1257 CI checks (f6765584, Stage 2 R1 + Neon APPROVE), merge via Refinery, archive, and brief-ship"
 worktree_head: f6765584a8dfb28ab5a3f88d55976023bec236cf
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: 36e76d660e8658b3b2821dd525c469023e8e636a
+review_gates_required: none
+receipt_sha256: none
+summary: "Reconcile Wave 53 code-ahead drift across openspec-integration, delivery-preflight-automation, and contained-independent-review"
 ---
 
 # Change Brief — Spec-drift reconciliation (Wave 53 code-ahead across 3 capabilities)
