@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: effective-review-policy-resolver
 change_id: effective-review-policy-resolver-01mb33xjajw7q9e08p75a7edr6
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1236
+github_issue: "1236"
 scope_paths: skills/software-development/openspec-delivery/scripts/, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/openspec-delivery/references/delivery-policy.md, skills/software-development/AGENTS.md, openspec/specs/openspec-planning-and-freeze/spec.md, tests/openspec-policy-context.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, .cursor-plugin/marketplace.json, .agents/plugins/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md
 scope_specs: openspec-planning-and-freeze
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 22
 depends_on: none
-prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1238]
+prs: "1238, 1240"
 next_action: "Watch rebased PR #1238 CI and Aikido checks"
 worktree_head: 8a656d25cfcace4371cffc37b8bf0c961e5cf06e
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: ff2027b2a5f2164ab52e4c947c601c81fbd1fe95
+review_gates_required: none
+receipt_sha256: none
+summary: "Effective review budget and phase-grant policy resolver (#1236)"
 ---
 
 # Change Brief: Effective Review Budget & Phase-Grant Policy Resolver (P0.3)
