@@ -9,7 +9,7 @@ scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/deliver
 scope_specs: openspec-integration, delivery-preflight-automation, contained-independent-review
 lane: now
 status: active
-stage: phase1
+stage: review
 priority: 14
 depends_on: none
 gate: full-delivery
@@ -19,9 +19,9 @@ brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: 93e473724d7ee1696293002c6a9adb39bfe4edcc3e4ab0db7a81c8ea508dc309
-prs: []
-next_action: "Wave 58 Slot 3 Phase 1 planning in worktree (issue #1254)"
-worktree_head: 26febba17c580f5c3b309e77b2ed295ed42651ff
+prs: https://github.com/grewety/ai-coding-agent-skills/pull/1257
+next_action: "Watch PR #1257 CI checks (f6765584, Stage 2 R1 + Neon APPROVE), merge via Refinery, archive, and brief-ship"
+worktree_head: f6765584a8dfb28ab5a3f88d55976023bec236cf
 updated: 2026-12-30
 ---
 
