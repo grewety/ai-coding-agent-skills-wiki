@@ -7,7 +7,7 @@ change_id: radar-tooltip-dedup-and-idle-records-clarity-01mb2xtzc22ztx4ztrvsr9v6
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-board.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-inbox.cjs
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 25
