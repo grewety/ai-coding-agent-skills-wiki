@@ -13,8 +13,8 @@ stage: pr-open
 priority: 22
 depends_on: none
 prs: [https://github.com/grewety/ai-coding-agent-skills/pull/1238]
-next_action: "Watch PR #1238 CI and Aikido checks"
-worktree_head: 8ffafeaaa68da269cd237fa1d504668fe5cf14fc
+next_action: "Watch rebased PR #1238 CI and Aikido checks"
+worktree_head: 8a656d25cfcace4371cffc37b8bf0c961e5cf06e
 updated: 2026-12-30
 ---
 
