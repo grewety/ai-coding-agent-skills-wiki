@@ -7,7 +7,7 @@ change_id: handover-and-decision-schemas-from-code-01mb33xj5k4twy556bbp6fc0w4
 github_issue: null
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, openspec/specs/release-train-handover-contracts/spec.md, tests/delivery-operations-supervisor-runner-recovery.test.mjs, skills/delivery-operations/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-handover-contracts
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 12

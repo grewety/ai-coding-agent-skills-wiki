@@ -14,7 +14,7 @@ brief_review_at: 2026-12-30
 brief_review_sha256: 3fd88b1004e65e29f5c92735fd7d3e7397ea6b8cd46d033bbb860e677d75e348
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/record-io.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/record-io.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/AGENTS.md, packages/delivery-wiki-cli/package.json, openspec/specs/native-delivery-portability/spec.md, tests/record-io-containment.test.mjs, tests/wave-train-runner-tick.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/check-candidate.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: native-delivery-portability
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []

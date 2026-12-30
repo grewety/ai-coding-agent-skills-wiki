@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-57",
+  "date": "2026-12-30",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-57/verification.json",
+    "sha256": "7411dc4f7a5263ce52ec8c3d5b15c6ecdea3163f3f0a470f37bbc1e9e31b6fd7"
+  },
+  "friction": {
+    "status": "unavailable",
+    "evidence": {
+      "source": "waves/wave-57/friction.json",
+      "sha256": "aa170aa11f54fce7b38c9a54ffd3ac6bad7ea0d73abbd31ac3af3ce5f0db0ba9"
+    },
+    "reason": "incomplete_or_invalid",
+    "diagnostics": [
+      "events[0], events[1], events[2]: expected one of receipt_retry, cli_error, schema_error, shell_startup_race, headroom_near_miss, overlap_collision, goal_drift, scope_drift, invariant_drift, ci_failure, security_finding, governance_observation"
+    ],
+    "receipt_retries": null,
+    "counts": null
+  },
+  "candidates": [
+    {
+      "change_id": "wave-drift-bf1a3f1697cefdd2d705-01mb23y700fyhhm3y2gnf5hph8",
+      "slug": "wave-drift-bf1a3f1697cefdd2d705",
+      "drift_key": "release-train-pipeline/tick-lifecycle-children-root-propagation-unimplemented",
+      "kind": "contradiction",
+      "capability": "release-train-pipeline",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-57/drift-results.json",
+        "sha256": "711647eab0c653b4525e6efee513f0a065745b3973cfce19763dcad2c8f9cb63"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in release-train-pipeline (tick-lifecycle-children-root-propagation-unimplemented). Evidence: openspec/specs/release-train-pipeline/spec.md:337, openspec/specs/release-train-pipeline/spec.md:339, openspec/specs/release-train-pipeline/spec.md:343, openspec/specs/release-train-pipeline/spec.md:349, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:649, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:669, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:853, skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:10, skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:181, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:147, skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs:766\n\n> Spec requires tick to pass --global-config-root and OPENSPEC_DELIVERY_GLOBAL_CONFIG_ROOT to wave-train.mjs claim-wave/close-wave children, but tick now runs claim (admit) and closeout (closeWave) in-process after P3 retired legacy lifecycle spawns; no tick path executes those scenarios."
+    },
+    {
+      "change_id": "wave-drift-e67452ef2eb2fd7d2b61-01mb23y700p2daenkv62ce3bes",
+      "slug": "wave-drift-e67452ef2eb2fd7d2b61",
+      "drift_key": "release-train-pipeline/tick-clamped-rung-timeout-not-enforced",
+      "kind": "contradiction",
+      "capability": "release-train-pipeline",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-57/drift-results.json",
+        "sha256": "711647eab0c653b4525e6efee513f0a065745b3973cfce19763dcad2c8f9cb63"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in release-train-pipeline (tick-clamped-rung-timeout-not-enforced). Evidence: openspec/specs/release-train-pipeline/spec.md:118, openspec/specs/release-train-pipeline/spec.md:127, openspec/specs/release-train-pipeline/spec.md:160, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:346, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:350, skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs:39\n\n> Spec requires clamped stepEffort/triageProfile selections to enforce the usable rung timeout ceiling, but wave-train-runner.mjs selection() computes Math.min(timeout, rules.timeout, step.timeout) without including profile.timeoutMs, and recovery launches use stepEffort instead of triageProfile."
+    },
+    {
+      "change_id": "wave-drift-8f7785fb7425f3381caf-01mb23y700sq3pqqfba7ph5rbe",
+      "slug": "wave-drift-8f7785fb7425f3381caf",
+      "drift_key": "release-train-pipeline/tick-never-runs-required-second-opinion",
+      "kind": "contradiction",
+      "capability": "release-train-pipeline",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-57/drift-results.json",
+        "sha256": "711647eab0c653b4525e6efee513f0a065745b3973cfce19763dcad2c8f9cb63"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in release-train-pipeline (tick-never-runs-required-second-opinion). Evidence: openspec/specs/release-train-pipeline/spec.md:127, openspec/specs/release-train-pipeline/spec.md:137, openspec/specs/release-train-pipeline/spec.md:169, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:347, skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs:38, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:784, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:786\n\n> Spec requires a policy-permitted secondOpinion to run rather than always holding, but wave-train-runner.mjs selection() unconditionally throws Independent second opinion required whenever stepEffort reports secondOpinion, forcing a policy slot hold on every tick."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 57 shipped all 3 parallel changes (#1245, #1244, #1243): Slot 3 (#1245, supervisor-stage-context-compiler, PR #1246 29be5ae9 / Archive PR #1248 7dd6715d) shipped first; Slot 2 (#1244, wave-train-runner-p3, PR #1247 4944bf91 / Archive PR #1250 b71799db) dominated critical path because Windows shard 3/12 ran wave-train-runner-tick.mjs (19m42s even at 4-way concurrency due to per-call cold powershell.exe ACL spawns in record-io.mjs) alongside documentation.test.mjs (~10m) for ~30m per CI push across 3 Windows timeout remediation pushes; Slot 1 (#1243, ci-windows-shard-rebalance-and-tick-calibration, PR #1249 228b2a18 / Archive PR #1251 26febba1) rebased cleanly onto b71799db and passed 11/12 Windows shards in <9m, with shard 3/12 finishing in ~31m before Wave 58's resident Windows ACL worker and 5-minute shard ceiling take effect.",
+    "preventable_roundtrips": "(1) PR #1247 required 3 Windows CI cycles on subtest 17 because observationMs (15s), runTick/CLI/watchdog margins (180s/195s/200s -> 270s/285s/290s), and teardown grace (15s -> observationMs) had not been scaled together for Windows cold PowerShell ACL latency, and AgY Claude Opus 5.5 delta review caught the inverted CLI/watchdog bounds and missing post-observation headroom before pushing; (2) PR #1249 required 1 $0 --failed CI rerun on macOS 2/2 due to a pre-existing acquireTick cold tick.guard race (runner-tick.mjs:113), now tracked in tick-guard-init-contention-race-fix-01mb47erpcww0sbpt54fc3mpt3.",
+    "token_efficiency": "Supervisor t11b rotated cleanly at 560 transcript lines (0 compactions) into 0%-context visible successor t11n (agy gemini-4-hydrogen-high), which immediately retired t11b and stayed well below rotation cap throughout closeout. Idle PR #1247 CI time was used productively to draft and dual-model approve windows-acl-probe-overhead-reduction-01mb3zxjbjbw13rzakqrdwrqzf (R1-R3, 0 findings) and expand 3 pending parallel-planning briefs. Operator-prompted scratch-script audit uncovered 35 ad-hoc .mjs scripts written across 3 delivery-wiki Supervisor sessions in 1 day (26 read-only review/NDJSON scripts, 6 Herdr Core wave-launch scripts, 1 batch grant script) — minted 2 default-tool briefs and established recurring Q3 scratch-script mining.",
+    "unexpected_footguns": "1) record-io.mjs verifyWindowsAcl spawns a cold powershell.exe per custody check (~14 spawns per reap(), ~250 per P3 integration subtest), turning 36.8s Linux tests into 19m42s on 4-vCPU Windows CI and starving 15s observation/teardown grace timers (already solved in agent-configuration.mjs via resident Worker); 2) acquireTick (runner-tick.mjs:113) cold tick.guard creation via publishBytes can throw 'Expected a confined regular file' instead of EEXIST under concurrent contenders on Linux/macOS; 3) claude CLI host OAuth hit weekly limit (resolved seamlessly via AgY claude-opus-5-5-high $0 fallback); 4) opengrep-cli binary lives under ~/.cache/aikido-mcp/opengrep-*/opengrep-cli rather than global PATH.",
+    "headroom_pressure": "Post-Wave-57 check-candidate.mjs on main (26febba1) passes (ok: true, 0 failures) with 7 headroomAlerts: release-train-supervisor at 50/50 files, wiki-delivery-sync at 57/60 files, openspec-delivery at 50/60 files, wiki.mjs at 46,212/50,000 bytes, delivery-wiki/spec.md at 40,505 B (>38,250 B warning, addressed in Wave 58 domain-split-delivery-wiki-spec), release-train-pipeline/spec.md at 39,887 B (>38,250 B), and release-train-supervision/spec.md at 40,479 B (>38,250 B). runbooks/pitfalls.md remains minimal at 7 [external] rules (<=15).",
+    "unnecessary_interruptions": "Zero operator Decision Cards were needed during Wave 57 Windows CI remediation, R1-R3 delta reviews, Refinery merges, archives, brief-ship, local WSL2+Windows CLI sync, or hub wiki 1.44.0 runtime upgrade under the active Wave-Train grant.",
+    "plan_overhaul_actions": "1) Deleted resolved drift stub wave-drift-9a7573ae909fc3084352 (superseded by P3). 2) Created and dual-model approved windows-acl-probe-overhead-reduction-01mb3zxjbjbw13rzakqrdwrqzf (priority 6, 3fd88b10) to bring resident Windows ACL Worker to record-io.mjs alongside Wave 58's ci-five-minute-shard-ceiling-and-doc-suite-split (priority 5). 3) Expanded rolling-slot-backfill, structured-parallel-companions-and-recipes, and structured-contract-governance briefs with two-pool concurrency, smart Refinery merge order, fanout-weighted wave-plan --explain, idle-CI grooming, and rule-bound post-ship unblocking promotion. 4) Minted tick-guard-init-contention-race-fix, generic-readonly-review-dispatch-cli, and herdr-core-wave-launch-and-batch-grant-cli in later/. 5) Promoting the 4 mutually disjoint dual-approved Wave 58 briefs (ci-five-minute-shard-ceiling, windows-acl-probe-overhead-reduction, domain-split-delivery-wiki-spec, wave-drift-1c9159cc81efac06171d) plus dual-approved handover-and-decision-schemas-from-code & dual-model-brief-review-and-dedupe-gate into next/ for wave-plan selection."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "9bf4bc19668d52f8df910eaa634d31b147df8462ddb2a556355d1e3bde736667",
+        "capability": "delivery-wiki",
+        "head": "26febba17c580f5c3b309e77b2ed295ed42651ff",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "77c70e959e1b62ac7be8b37736a9364a7d4137a7b5f49470febfbef47ae48a96",
+        "capability": "native-test-scheduling",
+        "head": "26febba17c580f5c3b309e77b2ed295ed42651ff",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      },
+      {
+        "request_id": "6d0a958ab8350557bae67ad4858e997f9e8b3aa3dc45e722ae18ce723e8c3c26",
+        "capability": "release-train-pipeline",
+        "head": "26febba17c580f5c3b309e77b2ed295ed42651ff",
+        "spec": "openspec/specs/release-train-pipeline/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "93ff63f294f9e3a7b87d502bc7b8c58022ffaf0872ca9495a160c1c6d990ebcd",
+        "capability": "release-train-supervision",
+        "head": "26febba17c580f5c3b309e77b2ed295ed42651ff",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "release-train-pipeline",
+        "key": "tick-lifecycle-children-root-propagation-unimplemented",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec requires tick to pass --global-config-root and OPENSPEC_DELIVERY_GLOBAL_CONFIG_ROOT to wave-train.mjs claim-wave/close-wave children, but tick now runs claim (admit) and closeout (closeWave) in-process after P3 retired legacy lifecycle spawns; no tick path executes those scenarios.",
+        "citations": [
+          "openspec/specs/release-train-pipeline/spec.md:337",
+          "openspec/specs/release-train-pipeline/spec.md:339",
+          "openspec/specs/release-train-pipeline/spec.md:343",
+          "openspec/specs/release-train-pipeline/spec.md:349",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:649",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:669",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:853",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:10",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:181",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:147",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train.mjs:766"
+        ]
+      },
+      {
+        "capability": "release-train-pipeline",
+        "key": "tick-clamped-rung-timeout-not-enforced",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec requires clamped stepEffort/triageProfile selections to enforce the usable rung timeout ceiling, but wave-train-runner.mjs selection() computes Math.min(timeout, rules.timeout, step.timeout) without including profile.timeoutMs, and recovery launches use stepEffort instead of triageProfile.",
+        "citations": [
+          "openspec/specs/release-train-pipeline/spec.md:118",
+          "openspec/specs/release-train-pipeline/spec.md:127",
+          "openspec/specs/release-train-pipeline/spec.md:160",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:346",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:350",
+          "skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs:39"
+        ]
+      },
+      {
+        "capability": "release-train-pipeline",
+        "key": "tick-never-runs-required-second-opinion",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Spec requires a policy-permitted secondOpinion to run rather than always holding, but wave-train-runner.mjs selection() unconditionally throws Independent second opinion required whenever stepEffort reports secondOpinion, forcing a policy slot hold on every tick.",
+        "citations": [
+          "openspec/specs/release-train-pipeline/spec.md:127",
+          "openspec/specs/release-train-pipeline/spec.md:137",
+          "openspec/specs/release-train-pipeline/spec.md:169",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:347",
+          "skills/delivery-operations/release-train-supervisor/scripts/effort-profiles.mjs:38",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:784",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:786"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-57/drift-results.json",
+      "sha256": "711647eab0c653b4525e6efee513f0a065745b3973cfce19763dcad2c8f9cb63"
+    }
+  }
+}

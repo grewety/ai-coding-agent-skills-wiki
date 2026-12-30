@@ -7,7 +7,7 @@ change_id: domain-split-delivery-wiki-spec-01mb3qj84depzzksmm0jyh9r0c
 github_issue: null
 scope_paths: openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-context/spec.md, openspec/specs/delivery-wiki-recap/spec.md, openspec/specs/delivery-wiki-planning/spec.md, tests/openspec-metadata.test.mjs
 scope_specs: delivery-wiki, delivery-wiki-context, delivery-wiki-recap, delivery-wiki-planning
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 10

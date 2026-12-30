@@ -7,7 +7,7 @@ change_id: wave-drift-1c9159cc81efac06171d-01mazhhg00920ghvypqb0qc2b6
 github_issue: null
 scope_paths: openspec/specs/openspec-integration/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/contained-independent-review/spec.md
 scope_specs: openspec-integration, delivery-preflight-automation, contained-independent-review
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 14
