@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-58",
+  "date": "2026-12-30",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-58/verification.json",
+    "sha256": "dbde67802f7c6bce409bec5c2950c5422f39756c7e943c54648e5f2cecba2573"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-58/friction.json",
+      "sha256": "9b5e503c7312c1cce3a875b3b2862d8ed6cb6a89c69b075087d54ddcd7c3a5c8"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 1,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 1,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01mb23y7005d27r20cmsqg3b53",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-58/friction.json",
+        "sha256": "9b5e503c7312c1cce3a875b3b2862d8ed6cb6a89c69b075087d54ddcd7c3a5c8"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-schema-error-01mb23y700w740nrd4gaqsme7v",
+      "slug": "wave-schema-error",
+      "kind": "schema_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-58/friction.json",
+        "sha256": "9b5e503c7312c1cce3a875b3b2862d8ed6cb6a89c69b075087d54ddcd7c3a5c8"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Add a targeted fixture for the schema error."
+    },
+    {
+      "change_id": "wave-scope-drift-01mb23y700vw7mxpp9jg8yhth4",
+      "slug": "wave-scope-drift",
+      "kind": "scope_drift",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-58/friction.json",
+        "sha256": "9b5e503c7312c1cce3a875b3b2862d8ed6cb6a89c69b075087d54ddcd7c3a5c8"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the observed scope drift."
+    },
+    {
+      "change_id": "wave-ci-failure-01mb23y7003vg1fk0m34bhywe1",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-58/friction.json",
+        "sha256": "9b5e503c7312c1cce3a875b3b2862d8ed6cb6a89c69b075087d54ddcd7c3a5c8"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01mb23y7005d27r20cmsqg3b53",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-58/friction.json",
+        "sha256": "9b5e503c7312c1cce3a875b3b2862d8ed6cb6a89c69b075087d54ddcd7c3a5c8"
+      }
+    },
+    {
+      "change_id": "wave-schema-error-01mb23y700w740nrd4gaqsme7v",
+      "kind": "schema_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-58/friction.json",
+        "sha256": "9b5e503c7312c1cce3a875b3b2862d8ed6cb6a89c69b075087d54ddcd7c3a5c8"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 58 shipped all 3 parallel changes (#1253 PR #1255/#1256 7c0c191f, #1254 PR #1257/#1258 36e76d66, #1252 PR #1259/#1260 39adfd3a). Slot 1 (#1252) resident Windows ACL worker cut Windows delivery-operations-supervisor-runner-recovery.test.mjs to 211.3s (3m 31s vs 19m 42s baseline, 5.6x faster), delivery-operations-supervisor-runner.test.mjs to 86.7s, delivery-operations-supervisor-runner-boundary.test.mjs to 73.4s, delivery-operations-supervisor-runner-preclaim.test.mjs to 44.2s, and record-io-containment.test.mjs (6 native Windows ACL/reparse/orphan tests) to 5.7s. Remaining CI critical-path outlier on Windows shard 3/12 was documentation.test.mjs at 717.3s (11m 57s; 15m 23s shard total), targeted next by Wave 59 ci-five-minute-shard-ceiling-and-doc-suite-split.",
+    "preventable_roundtrips": "(1) tests/wiki-oss-pr-lifecycle.mjs:231 failed npm test because root AGENTS.md openspec-mechanical-companions for wiki-delivery-sync omitted it, forcing a mid-Phase-2 Goal Contract amendment (65f6d624) + charter-v1 R3; (2) initial supervisor-decision.json included unsupported grants fields rejected by handover-write.mjs --read-decision; (3) shell umask 002 caused initial private-fixture ACL test failures in Slot 2 before running with umask 022.",
+    "token_efficiency": "Used $0 agy gemini-4-neon-medium for all Stage 2 cross-family second opinions and Slot 1 charter-v1 R3, kept claude-opus-5-6 API fallback spend to $4.81 (<= $10.00/wave cap) across 5 reviews after agy claude-opus-5-5-high hit third-party quota (429), shared one agy-readonly-settings.json across Wave 58, and wrote 0 ad-hoc .mjs scratch scripts.",
+    "unexpected_footguns": "(1) agy claude-opus-5-5-high hit 429 third-party quota (159h16m reset); (2) agy -p --settings attempted a custom Subagent call until explicit no-subagent prompt + stream-json mode was used; (3) wslpath -w /var/tmp/... produced a UNC path rejected by Windows npm.cmd (fixed by staging in Windows $env:TEMP); (4) tests/wiki-oss-pr-lifecycle.mjs omitted from root AGENTS.md openspec-mechanical-companions.",
+    "headroom_pressure": "Post-Wave-58 delivery-wiki/spec.md dropped from 40,505 B to 31,044 B (with delivery-wiki-context 2,974 B, delivery-wiki-planning 3,882 B, delivery-wiki-recap 3,337 B), eliminating the delivery-wiki/spec.md headroom alert. Remaining alerts on main: release-train-supervisor 50/50 files, wiki-delivery-sync 57/60 files, openspec-delivery 50/60 files, wiki.mjs 46,212/50,000 B, release-train-pipeline/spec.md 39,887 B, release-train-supervision/spec.md 40,479 B. runbooks/pitfalls.md remains minimal at 7 [external] rules (<=15).",
+    "unnecessary_interruptions": "Zero operator Decision Cards were needed across all 3 Wave 58 slots, including Phase 1/2 corrections, the zero-drift tests/wiki-oss-pr-lifecycle.mjs mechanical companion amendment, Slot 1 Stage 2 Low retirement-stall fix, macOS CI flake reruns, 6 PR/Archive PR merges, local + Windows 1.45.0 CLI sync, and hub wiki 1.45.0 upgrade.",
+    "plan_overhaul_actions": "Shipping windows-acl-probe-overhead-reduction and domain-split-delivery-wiki-spec unblocks all 3 dual-approved Wave 59 briefs already queued in briefs/next/ (ci-five-minute-shard-ceiling-and-doc-suite-split, dual-model-brief-review-and-dedupe-gate, handover-and-decision-schemas-from-code); carry Wave 57 R7 3 Low notes into ci-five-minute-shard-ceiling-and-doc-suite-split Phase 1 and include tests/wiki-oss-pr-lifecycle.mjs in wiki-delivery-sync openspec-mechanical-companions in the next wiki-delivery-sync bump."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "e5338373cf29d9336ee4a295d6a4ae1e26414cb0cd746998855979fe44185a95",
+        "capability": "contained-independent-review",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/contained-independent-review/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "4edb44e8b4c2f41e23d39c20e5d30a763ba1cda31f6e51d4384c7c7c2d88e2c8",
+        "capability": "delivery-preflight-automation",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/delivery-preflight-automation/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "scripts/shard-weights.json"
+        ]
+      },
+      {
+        "request_id": "0253a8bbea1bdb1ac2fd2401a1343c7604e0458fb38d3df9576bf29a18b918d2",
+        "capability": "delivery-wiki",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "0e87af3b03c824bc21aee80057938fcbc8f0b97f26961edef9f309c06fa02bee",
+        "capability": "delivery-wiki-context",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/delivery-wiki-context/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "26feb6e348ad8c17754209da0247a7ca3249901d3003cc9aa43ede7955c5dea1",
+        "capability": "delivery-wiki-planning",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/delivery-wiki-planning/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "91a0e8d5a7b3b5e07461e3bb5b9c53922e55e25d594e58c298af17d66bb0a6fa",
+        "capability": "delivery-wiki-recap",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/delivery-wiki-recap/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "6f7367ac7cb814a68478bdb64d803f7d73d147c4aebbe4ba3fc66791d3411e06",
+        "capability": "native-delivery-portability",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/native-delivery-portability/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "8f993161e67666130ca1d75d563606b678b0d3b0961916313907ffe9dc52b77a",
+        "capability": "openspec-integration",
+        "head": "39adfd3a7837d330a388e6ccad1755941a3ba8c4",
+        "spec": "openspec/specs/openspec-integration/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "scripts/limits.json"
+        ]
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-58/drift-results.json",
+      "sha256": "1507f593f5a8e9309dc69b9380de2e2cf2c0d776efd11a9e4452327d8cc935d6"
+    }
+  }
+}
