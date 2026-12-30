@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-runner-p3-refinery-closeout-host-cutover
 change_id: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
-github_issue: https://github.com/grewety/ai-coding-agent-skills/issues/1244
+github_issue: "1244"
 friction_id: parallel-reconcile-wave-train-runner-redesign-20261229-p3
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/release-train-supervisor/references/, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, openspec/specs/release-train-supervision/spec.md, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-derivation.mjs, tests/wave-train-watchdog.mjs, tests/delivery-operations-wave-train.mjs, tests/delivery-operations-pipeline-policy.mjs, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/delivery-operations-supervisor-lifecycle.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-preclaim.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations-supervisor-runner.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline, release-train-supervision
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
 priority: 17
 depends_on: wave-train-runner-p1-derivation-observability-01mb2z79gvqmy1dnsnk18radhj, wave-train-runner-p2-tick-wrapper-parallel-dispatch-01mb2z79re3ryb8zrk7wh8vf7d
-prs: https://github.com/grewety/ai-coding-agent-skills/pull/1247
+prs: "1247, 1250"
 next_action: "Watch PR #1247 CI (0bcd6689, delta APPROVE, Windows teardown grace aligned with observationMs) and merge via Refinery"
 worktree_head: 0bcd6689c6c4b6c83b79aaa38586779627f85489
 updated: 2026-12-30
+shipped_date: 2026-12-30
+shipped_commit: b71799db2a08c88772b78f1d23c5b856c7b397e9
+review_gates_required: none
+receipt_sha256: none
+summary: "Wave-Train runner Phase 3: exact-SHA PR/Refinery integration, idempotent closeout, built-in JSON host, and legacy cutover (#1244)"
 ---
 
 # Change Brief: Wave-Train Runner Phase 3 — PR/Refinery, Idempotent Closeout, Built-In Host, and Legacy Cutover
