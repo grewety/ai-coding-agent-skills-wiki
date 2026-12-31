@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: openspec-policy-context-git-maintenance-race-fix
 change_id: openspec-policy-context-git-maintenance-race-fix-01mb5nwcv90r09nqbeqrg1gb3e
-github_issue: null
+github_issue: "1277"
 track: loop-improvement
 priority: 6
 depends_on: none
 scope_paths: tests/openspec-policy-context.test.mjs, AGENTS.md
 scope_specs: none
-lane: next
-status: brief
-stage: brief
+lane: now
+status: in-progress
+stage: proposing
 prs: []
-next_action: Dual-model brief review R2 before promotion to next/
-worktree_head: null
+next_action: "Phase 1 planning (#1277)"
+worktree_head: 4b3aca37ac0b1f2d34eac160f5a6bfe5b5e57331
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra

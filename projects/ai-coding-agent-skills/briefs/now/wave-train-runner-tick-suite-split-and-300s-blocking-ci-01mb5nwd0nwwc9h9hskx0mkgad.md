@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: wave-train-runner-tick-suite-split-and-300s-blocking-ci
 change_id: wave-train-runner-tick-suite-split-and-300s-blocking-ci-01mb5nwd0nwwc9h9hskx0mkgad
-github_issue: null
+github_issue: "1276"
 track: loop-improvement
 priority: 8
 depends_on: none
 scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/wave-train-runner-tick-closeout.test.mjs, tests/wave-train-runner-tick-helpers.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/limits.json, scripts/AGENTS.md, .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/check-candidate.test.mjs, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md
 scope_specs: ci-supply-chain, native-test-scheduling
-lane: next
-status: brief
-stage: brief
+lane: now
+status: in-progress
+stage: proposing
 prs: []
-next_action: Dual-model brief review R2 before promotion to next/
-worktree_head: null
+next_action: "Phase 1 planning (#1276)"
+worktree_head: 4b3aca37ac0b1f2d34eac160f5a6bfe5b5e57331
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
