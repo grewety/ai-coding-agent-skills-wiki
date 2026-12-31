@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-tr
 scope_specs: release-train-supervision, herdr-supervision
 lane: now
 status: brief
-stage: reviewing
-prs: []
-next_action: "Stage 2 R2 approved (1 Low fix in progress on t12z from 30da6f92)"
-worktree_head: 30da6f92201ee4ba987332b7541422584d231a63
+stage: pr-open
+prs: "1293"
+next_action: "Watch PR #1293 3-OS CI and Aikido checks, then merge"
+worktree_head: e78d369cb9820f9dc568c917dc61997aea30be8c
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
