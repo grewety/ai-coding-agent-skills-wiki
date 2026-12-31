@@ -12,10 +12,10 @@ scope_paths: tests/openspec-policy-context.test.mjs, openspec/specs/openspec-pla
 scope_specs: openspec-planning-and-freeze
 lane: now
 status: in-progress
-stage: pr-open
+stage: merged-awaiting-archive
 prs: "1278"
-next_action: "Monitor PR #1278 checks (#1277)"
-worktree_head: 5223307a745b70063585cc9ba2a8639ea1649e76
+next_action: "Verify main CI on 2091d4fc and archive after #1276 PR CI"
+worktree_head: 2091d4fc38824c349c0d4a107580eccb17090944
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
