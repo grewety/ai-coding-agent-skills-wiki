@@ -10,10 +10,10 @@ priority: 8
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-dispatch.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, openspec/specs/independent-review-cross-family-and-agy/spec.md, scripts/shard-weights.json, tests/review-dispatch.test.mjs, tests/test-shard.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/claude-reviewer.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md
 scope_specs: independent-review-cross-family-and-agy
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged-awaiting-archive
-prs: ["1273"]
+prs: "1273, 1275"
 next_action: "Verify main CI on 89c54b67, then archive via Archive PR and brief-ship (#1271)"
 worktree_head: 89c54b67c94796c1fb3cade82d8d02b135f118ef
 updated: 2026-12-31
@@ -27,6 +27,11 @@ brief_review_2_by: agy/gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 237f504d10033d45242630bd7eb4d15a5bc820ff5e7a1f21c6134e42fea72537
 brief_review_2_family: google
+shipped_date: 2026-12-31
+shipped_commit: 89c54b67c94796c1fb3cade82d8d02b135f118ef
+review_gates_required: none
+receipt_sha256: none
+summary: "Added standalone advisory read-only review-dispatch.mjs CLI for brief-dual, stage1/2, delta, and second-opinion reviews with cross-family routing, AgY NDJSON validation, 3-OS worktree integrity, and atomic --out"
 ---
 
 # Change Brief: Standalone Advisory Read-Only CLI for Brief, Delta, and Second-Opinion Reviews
