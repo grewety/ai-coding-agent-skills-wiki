@@ -9,13 +9,13 @@ priority: 45
 depends_on: none
 scope_paths: mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-board.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-inbox.cjs
 scope_specs: none
-lane: later
+lane: now
 status: brief
-stage: brief
+stage: phase1-planning
 prs: []
-next_action: Ready for review and promotion in herdr-openspec-delivery-radar
-worktree_head: null
-updated: 2026-12-30
+next_action: Driver Phase 1 planning in external store
+worktree_head: 881825c4977967cc7c0938259875529401727e21
+updated: 2026-12-31
 ---
 
 # Change Brief: Actionable remediation hints for Delivery Radar status diagnostics
