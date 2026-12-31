@@ -12,9 +12,9 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/runner-
 scope_specs: release-train-pipeline
 lane: now
 status: active
-stage: reviewing
-prs: []
-next_action: "Stage 2 independent review on 6c149643 (#1270)"
+stage: pr-open
+prs: ["1272"]
+next_action: "Watch PR #1272 checks and Deep Review to settle (#1270)"
 worktree_head: 6c149643f02b01fb1fd5c2f7176bb0a7ce72efb3
 updated: 2026-12-31
 brief_review_status: approved
