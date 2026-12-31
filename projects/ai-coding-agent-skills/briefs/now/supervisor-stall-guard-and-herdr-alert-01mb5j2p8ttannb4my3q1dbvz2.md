@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-tr
 scope_specs: release-train-supervision, herdr-supervision
 lane: now
 status: brief
-stage: implementing
+stage: reviewing
 prs: []
-next_action: Driver Phase 2 implementation and local gates
-worktree_head: c4f5e5bf3a6d615d3c0b53f42fdb7fbf4e1cc62c
+next_action: Stage 2 independent review of de306f54
+worktree_head: de306f544a4d7d046cf91bebde3a6d4e4eec5c23
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
