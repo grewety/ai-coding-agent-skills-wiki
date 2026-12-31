@@ -1,7 +1,7 @@
 import { inspectPlanning } from "./wiki-briefs.mjs";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { parseFrontmatter, sameNativePath } from "./lib.mjs";
+import { nextPromotionPolicy, parseFrontmatter, sameNativePath } from "./lib.mjs";
 import { inspectVaultBaseline } from "./scaffold.mjs";
 import { standaloneRoots, hermesReadiness, boundRepositoryState, privateSafe, diagnoseBindings, mergeStoreOptions, inspectRelationshipHealth, resolveStore, verifyRoot } from "./scaffold-paths.mjs";
 import { checkVault } from "./wiki-check.mjs";
@@ -10,7 +10,7 @@ import { workspaceOverview } from "./wiki-help.mjs";
 import {
   attempt, containsDirectory, controls, directExecutable, executable, localPathMatch,
   privateLeaf, probeContext, readLocalFile, shellName, sshAgent, supervisorReadiness,
-  observeHost,
+  inspectAgyHomes, observeHost,
 } from "./wiki-env-probe-host.mjs";
 
 export { noteOwnership, setupHints, supervisorReadiness };
@@ -178,10 +178,12 @@ function vaultObservation(root, context, hooks) {
   const local = inspectLocal(canonical, context, git, verifyPrivate);
   const provenance = canonical ? attempt(() => baseline(canonical)) : null;
   // The strict checker scans tracked text. Never send it an unverified private note.
-  const checks = canonical && local.state.bodyState !== "unverified" ? attempt(() => wikiCheck(canonical)) : null;
+  const promotionPolicies = [];
+  const checks = canonical && local.state.bodyState !== "unverified" ?
+    attempt(() => wikiCheck(canonical, { promotionPolicies })) : null;
   const hooksValue = git(["config", "--get", "core.hooksPath"]).stdout?.trim();
   const hooksPath = hooksValue && !controls.test(hooksValue) && !hooksValue.includes("://") ? hooksValue : null;
-  const vault = { root: canonical ?? root, scaffolded: Boolean(provenance?.runtimeVerified),
+  const vault = { promotionPolicies, root: canonical ?? root, scaffolded: Boolean(provenance?.runtimeVerified),
     baselineStatus: provenance?.status ?? "unverified", baselineVersion: provenance?.recorded?.skill_version ?? null,
     baselineRevision: provenance?.recorded?.baseline_revision ?? null, hooksPath };
   const baselineRecorded = vault.baselineStatus === "recorded";
@@ -198,6 +200,94 @@ function vaultObservation(root, context, hooks) {
   ].filter(Boolean);
   return { vault, rootVerified: Boolean(canonical), local,
     verification: { wikiCheckOk, hooksConfigured, baselineRecorded, pendingActions } };
+}
+
+const supervisorTools = ["command", "write_file", "read_file", "mcp"];
+
+function collectAgySettings(data, { root, bindings, paths, absolute, blocked, interactive, actions, unknown }) {
+  const { toolPermission, trustedWorkspaces, allowNonWorkspaceAccess, permissions } = data;
+  if (toolPermission === "strict") blocked.add("tool_permission_strict");
+  else if (toolPermission !== undefined && toolPermission !== "always-proceed") {
+    if (typeof toolPermission !== "string" || !/^[a-z]+(?:-[a-z]+)*$/.test(toolPermission)) unknown.add("invalid_tool_permission");
+    else interactive.add("tool_permission_not_always_proceed");
+  }
+  if (trustedWorkspaces !== undefined) {
+    if (!Array.isArray(trustedWorkspaces) || !trustedWorkspaces.every(absolute)) unknown.add("invalid_trusted_workspaces");
+    else if (!trustedWorkspaces.some(value => paths.relative(root, value) === "")) interactive.add("wiki_not_trusted");
+  }
+  if (allowNonWorkspaceAccess !== undefined && typeof allowNonWorkspaceAccess !== "boolean") {
+    unknown.add("invalid_workspace_access");
+  } else if (allowNonWorkspaceAccess === false && bindings.some(({ repository_root }) =>
+    repository_root && !containsDirectory(root, repository_root, paths))) {
+    interactive.add("non_workspace_access_disabled");
+  }
+  if (permissions === undefined) return;
+  if (!permissions || typeof permissions !== "object" || Array.isArray(permissions)) {
+    unknown.add("invalid_permissions");
+    return;
+  }
+  for (const [effect, rules] of Object.entries(permissions)) {
+    const rank = ["allow", "ask", "deny"].indexOf(effect);
+    if (rank < 0 || !Array.isArray(rules)) {
+      unknown.add("invalid_permissions");
+      continue;
+    }
+    for (const rule of rules) {
+      const match = typeof rule === "string" && /^([a-z][a-z0-9_]*)\(([^()\x00-\x1f]+)\)$/.exec(rule);
+      if (rule !== "*" && (!match || !match[2].trim() || ![...supervisorTools, "read_url"].includes(match[1]))) {
+        unknown.add("invalid_permission_rule");
+        continue;
+      }
+      for (const tool of supervisorTools) {
+        if (rule === "*" || tool === match[1]) actions.set(tool, Math.max(rank, actions.get(tool) ?? 0));
+      }
+    }
+  }
+}
+
+export function agyReadiness(root, bindings, options, discovery) {
+  const context = probeContext(options);
+  const { paths, get, windows, absolute } = context;
+  const skipped = discovery === "missing" || (discovery === undefined && !executable("agy", context));
+  const blocked = new Set();
+  const unknown = new Set();
+  const interactive = new Set();
+  const actions = new Map();
+  if (!skipped) {
+    const home = get("HOME");
+    const profile = get(windows ? "USERPROFILE" : "HOME") ?? options.home ?? context.home;
+    const resolvedRoot = paths.resolve(root);
+    const roots = { profile, runtime: home || profile };
+    const findings = inspectAgyHomes(roots, context, data =>
+      collectAgySettings(data, { root: resolvedRoot, bindings, paths, absolute, blocked, interactive, actions, unknown }));
+    for (const reason of findings) {
+      if (reason === "blocking_pretooluse_hook") blocked.add(reason);
+      else unknown.add(reason);
+    }
+    for (const rank of actions.values()) {
+      if (rank === 2) blocked.add("permissions_deny_supervisor_tool");
+      if (rank === 1) blocked.add("permissions_ask_supervisor_tool");
+    }
+  }
+  const shared = [...blocked, ...unknown].sort();
+  const reasons = [...shared, ...interactive].sort();
+  const zeroTouchStatus = skipped ? "skipped" : blocked.size ? "blocked" : unknown.size ? "indeterminate" : "ready";
+  const interactiveStatus = interactive.size ? "blocked" : zeroTouchStatus;
+  return {
+    status: interactiveStatus, interactiveStatus, zeroTouchStatus,
+    interactiveReady: interactiveStatus === "ready", zeroTouchReady: zeroTouchStatus === "ready",
+    reasons, shared, interactive: [...interactive].sort(), zeroTouch: [],
+    counts: { shared: shared.length, interactive: interactive.size, zeroTouch: 0, total: reasons.length },
+  };
+}
+
+export function checkAgyLaunch(root, bindings, options, args) {
+  const result = agyReadiness(root, bindings, options, "launch");
+  const mode = args.slice(1, -2).includes("--dangerously-skip-permissions") ? "zeroTouch" : "interactive";
+  const status = result[mode + "Status"];
+  if (status !== "ready") {
+    throw new Error("AgY " + status + ": " + [...result.shared, ...result[mode]].sort().join(","));
+  }
 }
 
 export function envProbe(root, hooks = {}) {
@@ -229,10 +319,20 @@ export function envProbe(root, hooks = {}) {
         run: args => directExecutable(inventory.hermes.path, context) &&
           context.run(inventory.hermes.path, args, { runtime: true }) });
     if (hermesSupervisor.status === "fail") verification.pendingActions.push(project_key + " verify Hermes Supervisor binding.");
-    const profilePath = binding.project_path + "/PROJECT.md";
-    const profile = !wiki && privateLeaf(context.paths.join(vault.root, profilePath), context)
-      ? parseFrontmatter(readLocalFile(vault.root, profilePath, context)).data : {};
+    const profilePath = (wiki ? "projects/wiki" : binding.project_path) + "/PROJECT.md";
     const relationships = [];
+    let profile = {};
+    let promotion;
+    try {
+      if (!rootVerified || !privateLeaf(context.paths.join(vault.root, profilePath), context)?.isFile()) {
+        throw new Error("Missing project profile");
+      }
+      profile = parseFrontmatter(readLocalFile(vault.root, profilePath, context)).data;
+      promotion = nextPromotionPolicy(profile);
+    } catch {
+      promotion = { nextPromotionPolicy: null, error: "Cannot verify next_promotion_policy in PROJECT.md" };
+      relationships.push(promotion.error);
+    }
     let store;
     let lifecycle;
     try {
@@ -265,17 +365,18 @@ export function envProbe(root, hooks = {}) {
     if (policy.linkedWorktreeWarning) {
       verification.pendingActions.push("Use the delivery wiki's primary checkout. Linked wiki worktrees omit gitignored _meta/local.md.");
     }
-    return { project_key, repository, repository_root, hermesSupervisor, reciprocalPointerStatus, relationships,
+    return { project_key, ...promotion, repository, repository_root, hermesSupervisor, reciprocalPointerStatus, relationships,
       ...(lifecycle && { lifecycle, skillsScope: lifecycle.skillsScope, operations: lifecycle.operations }),
       ...(store.externalStore && store), ...roots,
       hostConfig: hostSummary(roots.configRoot, context), worktreePolicy: policy };
   });
   return { schemaVersion: 1, platform: { os: context.platform, arch: context.arch, shell: shellName(context) },
+    agyReadiness: agyReadiness(vault.root, local.projects, hooks, inventory.agy.status),
     vault, tools: inventory, multiplexers: { ...multiplexerInventory, workspaces, worktrunk },
     ssh: sshAgent(context), projects, localConfig: local.state, verification };
 }
 
-export function renderOverview({ vault, localConfig, projects, tools, multiplexers, ssh, platform, verification }) {
+export function renderOverview({ vault, localConfig, projects, tools, multiplexers, ssh, platform, verification, agyReadiness }) {
   const display = (value) => JSON.stringify(String(value ?? "unavailable")).slice(1, -1);
   const inventory = (rows) => Object.entries(rows).filter(([, entry]) => entry !== null)
     .map(([name, entry]) => entry.status === "missing" ? `${name} (missing)` :
@@ -298,6 +399,7 @@ export function renderOverview({ vault, localConfig, projects, tools, multiplexe
     `- ${platform.os}/${platform.arch}, shell: ${platform.shell ?? "unknown"}, SSH agent: ${ssh.transport ?? "unavailable"}.`,
     `- Private note: ${localConfig.bodyState}, ${localConfig.frontmatterFormat}, ${localConfig.safe ? "ignored and untracked" : "safety unverified"}.`,
     `- CLIs: ${inventory(tools).join(", ")}.`,
+    `- agyReadiness: ${JSON.stringify(agyReadiness)}`,
     `- Multiplexers: ${inventory(multiplexerInventory).join(", ")}.`,
     ...projects.flatMap(({ project_key, configRoot, recordsRoot, worktreesRoot, hostConfig }) => [
       `- ${project_key} standalone roots: config ${display(configRoot)}, records ${display(recordsRoot)}, worktrees ${display(worktreesRoot)}.`,
