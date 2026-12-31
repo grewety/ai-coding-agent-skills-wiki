@@ -17,6 +17,16 @@ prs: []
 next_action: Dual-model review R8 (Codex + AgY) before promotion to next/
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.3-astra
+brief_review_at: 2026-12-31
+brief_review_sha256: 9199eda2dc25158b8de107231d38491674f4bdaa12601dccb7c2303509c3e16b
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-high
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 9199eda2dc25158b8de107231d38491674f4bdaa12601dccb7c2303509c3e16b
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Direct-CLI Review — On-Demand `ANTHROPIC_API_KEY` Failover on OAuth Quota Exhaustion
