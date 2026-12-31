@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/runner-
 scope_specs: release-train-pipeline
 lane: now
 status: active
-stage: proposing
+stage: implementing
 prs: []
-next_action: "Phase 1 proposing in change/tick-guard-init-contention-race-fix-01mb47erpcww0sbpt54fc3mpt3 (#1270)"
-worktree_head: e27df1396714200dbdc3c192d186c2ebe90aa903
+next_action: "Phase 2 implementing in change/tick-guard-init-contention-race-fix-01mb47erpcww0sbpt54fc3mpt3 (#1270)"
+worktree_head: 9d1ded8e786530ba01ea1e92b2414d0cdadc9b51
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex/gpt-6.3-astra
