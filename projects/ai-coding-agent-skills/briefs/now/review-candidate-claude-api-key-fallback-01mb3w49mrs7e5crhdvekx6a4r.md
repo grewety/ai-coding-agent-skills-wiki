@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: review-candidate-claude-api-key-fallback
 change_id: review-candidate-claude-api-key-fallback-01mb3w49mrs7e5crhdvekx6a4r
-github_issue: null
+github_issue: "1281"
 track: loop-improvement
 priority: 22
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-schemas.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-spend.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-receipt.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-stream-audit.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-cross-critique.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/worker-handoff.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-role-config.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-role-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/openspec-delivery/scripts/agent-role-config.mjs, skills/software-development/openspec-delivery/scripts/agent-role-adapters.mjs, skills/software-development/openspec-delivery/scripts/delivery-status.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/local-harness.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, openspec/specs/independent-review-cross-family-and-agy/spec.md, openspec/specs/contained-independent-review/spec.md, docs/claude-reviewer.md, docs/openspec-review-configuration.md, docs/openspec-operator-runbook.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, .cursor-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, README.md, AGENTS.md, CHANGELOG.md, tests/review-direct-fixture.mjs, tests/review-direct-receipts.test.mjs, tests/review-direct-runtime.test.mjs, tests/review-candidate.test.mjs, tests/review-incremental.test.mjs, tests/low-touch-review.test.mjs, tests/low-touch-delivery.test.mjs, tests/agent-setup.test.mjs, tests/delivery-preflight.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: independent-review-cross-family-and-agy, contained-independent-review
-lane: next
-status: brief
-stage: brief
+lane: now
+status: in-progress
+stage: proposing
 prs: []
-next_action: Dual-model review R8 (Codex + AgY) before promotion to next/
+next_action: "Run Phase 1 planning and freeze in linked worktree (#1281)"
 worktree_head: null
 updated: 2026-12-31
 brief_review_status: approved
