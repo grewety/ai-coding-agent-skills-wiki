@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/deli
 scope_specs: delivery-wiki, delivery-wiki-planning
 lane: now
 status: brief
-stage: reviewing
-prs: []
-next_action: "Stage 2 R2 fixes pending (wiki-wave.mjs:255 mid-wave fail-closed, wiki-help.mjs:384)"
-worktree_head: 32949dab5a71f8c0e0a469ae8aeac3a97206e177
+stage: pr-open
+prs: "1290"
+next_action: "Watch PR #1290 3-OS CI and Aikido checks, then merge"
+worktree_head: e6ebcd19d27092363f09c6b6da6871eb11b4922f
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
