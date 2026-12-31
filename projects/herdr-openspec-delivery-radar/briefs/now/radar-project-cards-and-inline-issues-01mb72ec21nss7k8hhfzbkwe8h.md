@@ -13,9 +13,9 @@ stage: reviewing
 priority: 10
 depends_on: none
 prs: []
-next_action: "Phase 1 draft passed strict validation in herdr-openspec-delivery-radar-openspec. Obtain independent charter-v1 review and verify Phase 2 authority before implementation."
+next_action: "Revised external draft passes strict validation. Reconcile its brief-first card hierarchy and single-line spend footer with the approved brief before charter review or implementation."
 worktree_head: 5732a87518de75b878dc874b6f1a0c4bffcd4891
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Change Brief: Per-project cards, inline diagnostics, Overview alerts and dual-tab preview

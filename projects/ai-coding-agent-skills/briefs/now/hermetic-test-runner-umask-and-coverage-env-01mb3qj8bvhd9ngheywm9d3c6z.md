@@ -13,9 +13,9 @@ stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "C1 preserves nested CLI coverage and isolates native scratch. Verify the reciprocal binding, renew charter-v1 review on the amended plan, then run independent Stage 2 review."
-worktree_head: 95091ff298d9e55035b750476764b2c257a00806
-updated: 2026-12-31
+next_action: "Binding verified. The corrected C1 Goal Contract binds all six planning inputs. Renew charter-v1 review, then run independent Stage 2 review."
+worktree_head: 8e510622ca84cde1002758a0b74397c0e2d814f6
+updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
 brief_review_at: 2026-12-31
