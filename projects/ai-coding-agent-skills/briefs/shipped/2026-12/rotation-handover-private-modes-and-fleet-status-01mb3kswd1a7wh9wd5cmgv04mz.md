@@ -10,8 +10,8 @@ priority: 16
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation-adapters.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-oss-pr-lifecycle.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/delivery-operations.md, docs/claude-installation.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki-fleet-status
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
 prs: "1294"
 next_action: "Watch PR #1294 3-OS CI and merge when green"
@@ -27,6 +27,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 46f9798488c90c11557c127418c93f0fb7e8fac0922c2a21e7eb831fc214de8f
 brief_review_2_family: gemini
+shipped_date: 2026-12-31
+shipped_commit: 22ae0901f07e6e85659870473ef0a0fe18cf7c42
+review_gates_required: none
+receipt_sha256: none
+summary: "PR #1294 merged (22ae0901) and archived (PR #1295, fd7ef4dc); wiki-delivery-sync 1.49.0 shipped across clean vaults."
 ---
 
 # Change Brief: Enforce 0600 Modes on Rotation Handover Files & Clarify `fleet-status` Diagnostics and Idle Provenance
