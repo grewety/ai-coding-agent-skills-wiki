@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: implementing
+stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "Codex t130 applying C1 coverage-preservation amendment, diagnosing 022 wiki-skill-doctor exit, and preparing Stage 2"
-worktree_head: 40cac2acd99f54c19ca2d6741edbfcc891c9ab21
+next_action: "C1 preserves nested CLI coverage and isolates native scratch. Verify the reciprocal binding, renew charter-v1 review on the amended plan, then run independent Stage 2 review."
+worktree_head: 95091ff298d9e55035b750476764b2c257a00806
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra

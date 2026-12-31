@@ -9,12 +9,12 @@ scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/deliv
 scope_specs: none
 lane: now
 status: brief
-stage: brief
+stage: planning
 priority: 10
 depends_on: none
 prs: []
-next_action: "Promote to now/ and launch Agy Carbon High Phase 1 planning (external store herdr-openspec-delivery-radar-openspec)"
-worktree_head: null
+next_action: "Monitor Phase 1 planning in herdr-openspec-delivery-radar-openspec and verify strict validation and the product checkout before plan review."
+worktree_head: 5732a87518de75b878dc874b6f1a0c4bffcd4891
 updated: 2026-12-31
 ---
 
