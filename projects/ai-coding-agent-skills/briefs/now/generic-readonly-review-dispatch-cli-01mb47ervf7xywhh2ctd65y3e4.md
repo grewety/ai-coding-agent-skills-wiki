@@ -12,10 +12,10 @@ scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/script
 scope_specs: independent-review-cross-family-and-agy
 lane: now
 status: active
-stage: implementing
+stage: reviewing
 prs: []
-next_action: "Phase 2 implementing in change/generic-readonly-review-dispatch-cli-01mb47ervf7xywhh2ctd65y3e4 (#1271)"
-worktree_head: a3731a062aeabf2b0b4b205ee25609e7f6f322cc
+next_action: "Stage 2 independent review on 022a2903 (#1271)"
+worktree_head: 022a2903c9f1c8cb6eeb0ad984b6d015ba2b9e2d
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex/gpt-6.3-astra
