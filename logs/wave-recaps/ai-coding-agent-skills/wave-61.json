@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-61",
+  "date": "2026-12-31",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-61/verification.json",
+    "sha256": "871df3f0f5263cbda4b32acc519854061080092713dd00693d799dd39ee164d8"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-61/friction.json",
+      "sha256": "baac1a8a89952b3ba3d1630fa7df9bdca7e6c0c63ee0e71562837670c2c4fd26"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-headroom-near-miss-01mb4pay00kkps8a9y13vmegjd",
+      "slug": "wave-headroom-near-miss",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-61/friction.json",
+        "sha256": "baac1a8a89952b3ba3d1630fa7df9bdca7e6c0c63ee0e71562837670c2c4fd26"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Review observed headroom and the approved scheduling bounds."
+    },
+    {
+      "change_id": "wave-ci-failure-01mb4pay00emmwq3dhghjq84rn",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-61/friction.json",
+        "sha256": "baac1a8a89952b3ba3d1630fa7df9bdca7e6c0c63ee0e71562837670c2c4fd26"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-headroom-near-miss-01mb4pay00kkps8a9y13vmegjd",
+      "kind": "headroom_near_miss",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-61/friction.json",
+        "sha256": "baac1a8a89952b3ba3d1630fa7df9bdca7e6c0c63ee0e71562837670c2c4fd26"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 61 shipped #1277 (PR #1278 2091d4fc) and #1276 (PR #1279 17d51b2d, batch-archived via PR #1282 484b188e). On PR #1279 run 52969270117, Windows 1/12 hit 302s because wave-train-runner-tick-settlement.test.mjs ran 4 sequential runTick() calls (279.8s). Splitting settlement into 2 concurrent isolated() halves cut 1/12 to 203s, and rebalancing windowsHeavySeeds from all 95 measured spans in run 52972684484 brought run 52976339231 Windows shards down to 170s-262s (Ubuntu 172s, macOS 219s/274s, verify 300s blocking check passed).",
+    "preventable_roundtrips": "(1) PR #1279 run 52969270117 hit 12/12 Windows PID-reuse flake at tests/delivery-operations-wave-train.mjs:1903 (fixed deterministically via deadPid() across tick helpers and #1280); (2) #1279 needed one extra rebalance commit (054a8d46) to bring 8/12 (291s) and 10/12 (282s) safely under <=270s.",
+    "token_efficiency": "Reused $0 agy Stage 2 delta review after #1276 split and shard rebalance (APPROVE, 0 findings).",
+    "unexpected_footguns": "On 1-vCPU runners, 4 sequential runTick() cases in a single non-split suite serialize to ~280s, and spawnSync(node).pid on Windows can be rapidly reused unless guarded by ESRCH deadPid().",
+    "headroom_pressure": "Post-#1282 main check:candidate passed (ok: true) with native-test-scheduling/spec.md at 38,199 B (< 38,250 B) and ci-supply-chain/spec.md at 26,189 B.",
+    "unnecessary_interruptions": "Zero unnecessary Decision Cards.",
+    "plan_overhaul_actions": "Resolved the Wave 60 CI critical-path bottleneck (cut PR CI from ~11m to ~4.5m and enabled blocking 300s Blacksmith enforcement) and fixed the Git maintenance.lock race cleanly."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "8b1a124ecf721cb58729f77f04f6cff7928ad3b258864eb3b07d69662ec07ee1",
+        "capability": "ci-supply-chain",
+        "head": "2d8b744c116846153cc8e0c35194ff697c43bb8f",
+        "spec": "openspec/specs/ci-supply-chain/spec.md",
+        "paths": [
+          ".github/AGENTS.md",
+          "AGENTS.md",
+          "README.md",
+          "scripts/limits.json"
+        ]
+      },
+      {
+        "request_id": "77dce5e8b6229193f9bd3b9a2edf9bace46c902eb4f16691d5ba1e0ccea676c9",
+        "capability": "native-test-scheduling",
+        "head": "2d8b744c116846153cc8e0c35194ff697c43bb8f",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      },
+      {
+        "request_id": "56019ed2e9317048acfe2f5c560a67041f7a0312c0cda38fbec3310cddf26d36",
+        "capability": "openspec-planning-and-freeze",
+        "head": "2d8b744c116846153cc8e0c35194ff697c43bb8f",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-61/drift-results.json",
+      "sha256": "fd4b850c879973e5c327e228ff55563b08eea396d37a0954f1652db4e19b63d2"
+    }
+  }
+}
