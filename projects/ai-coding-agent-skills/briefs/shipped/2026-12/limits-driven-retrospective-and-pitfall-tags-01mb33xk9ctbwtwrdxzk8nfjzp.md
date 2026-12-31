@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: limits-driven-retrospective-and-pitfall-tags
 change_id: limits-driven-retrospective-and-pitfall-tags-01mb33xk9ctbwtwrdxzk8nfjzp
-github_issue: 1296
+github_issue: "1296"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-pitfalls.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/wave-friction.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-context/spec.md, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, packages/delivery-wiki-cli/package.json, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/delivery-operations.md, docs/claude-installation.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md
 scope_specs: delivery-wiki, delivery-wiki-context
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 28
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
-prs: "1298"
+prs: "1298, 1299"
 next_action: "Watch PR #1298 3-OS CI and Aikido checks on a369fc1a, then merge"
 worktree_head: a369fc1a2f435e97ec3484a04a5f230889577a67
 updated: 2026-12-31
@@ -26,6 +26,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: d3511acb9d05f7c79b3a095efae70ffb5eae127843e0c49997c553e3a0f22327
 brief_review_2_family: gemini
+shipped_date: 2026-12-31
+shipped_commit: 522fafa2
+review_gates_required: none
+receipt_sha256: none
+summary: Reuse authoritative scripts/limits.json in heartbeat/wave-recap and add filterable pitfall tags
 ---
 
 # Change Brief: Limits-Driven Retrospective & Filterable Pitfall Tags (P1.9)
