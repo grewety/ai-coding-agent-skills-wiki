@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/deli
 scope_specs: delivery-wiki, delivery-wiki-planning
 lane: now
 status: brief
-stage: implementing
+stage: reviewing
 prs: []
-next_action: Driver Phase 2 implementation and local gates
-worktree_head: 01eece90f55166f1cd298a506ba54a2fa0e20f46
+next_action: Stage 2 independent review of d768fb58
+worktree_head: d768fb5874ca3f0a8496e677ea57321a39f19d61
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
