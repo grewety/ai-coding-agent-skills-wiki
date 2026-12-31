@@ -9,13 +9,18 @@ priority: 45
 depends_on: none
 scope_paths: mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-board.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-inbox.cjs
 scope_specs: none
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
 prs: "11"
 next_action: "Watch PR #11 CI checks and merge"
 worktree_head: f7aca69aad2c201990cb4a7e60334e688532dce9
 updated: 2026-12-31
+shipped_date: 2026-12-31
+shipped_commit: 5732a87518de75b878dc874b6f1a0c4bffcd4891
+review_gates_required: none
+receipt_sha256: none
+summary: "Mapped fleet-status diagnostic reasons to actionable remediation guidance with safe relative hints and secondary codes (PR #11)"
 ---
 
 # Change Brief: Actionable remediation hints for Delivery Radar status diagnostics
