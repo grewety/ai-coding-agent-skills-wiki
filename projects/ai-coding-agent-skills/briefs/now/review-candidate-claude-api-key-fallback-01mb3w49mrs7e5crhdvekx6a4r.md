@@ -15,7 +15,7 @@ status: in-progress
 stage: pr-open
 prs: ["1284"]
 next_action: "Watch rebased PR #1284 CI and squash-merge on green (#1281)"
-worktree_head: 2d8e9e51ab0b1e7c1ce168aa735331ec152138eb
+worktree_head: f1a8c965d2c45c8728901732e402c5431f65186e
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
