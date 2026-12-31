@@ -15,7 +15,7 @@ status: in-progress
 stage: pr-open
 prs: ["1284"]
 next_action: "Watch PR #1284 CI and rebase onto main after PR #1283 merges (#1281)"
-worktree_head: fa16d84659f0e77ad6a8f2422a34e6fbfeafbbcc
+worktree_head: 19368942a1a9175cb2154a97a9279af22ad6a904
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
