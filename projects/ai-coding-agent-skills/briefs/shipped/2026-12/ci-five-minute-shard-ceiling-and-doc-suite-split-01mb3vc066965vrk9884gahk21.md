@@ -14,13 +14,18 @@ brief_review_at: 2026-12-30
 brief_review_sha256: 892dd0fb586142d731f8829492a2d6a3e60f265710c5fc14d80c47306fb4ea4e
 scope_paths: scripts/limits.json, scripts/check-candidate.mjs, scripts/fixture-duration-parity.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, .github/workflows/ci.yml, .github/AGENTS.md, openspec/specs/native-test-scheduling/spec.md, openspec/specs/ci-supply-chain/spec.md, tests/documentation.test.mjs, tests/docs-site.mjs, tests/docs-site.test.mjs, tests/openspec-policy-context.mjs, tests/openspec-policy-context.test.mjs, tests/wave-train-watchdog.mjs, tests/wave-train-watchdog.test.mjs, tests/wave-train-runner-derivation.mjs, tests/wave-train-runner-derivation.test.mjs, tests/wave-train-runner-tick.mjs, tests/wave-train-runner-tick.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-core.test.mjs, tests/fixture-shards.json, tests/fixture-durations.json, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/check-candidate.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/publishing.test.mjs
 scope_specs: native-test-scheduling, ci-supply-chain
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
-prs: "1266"
+prs: "1266, 1268"
 next_action: "Watch PR #1266 refreshed CI checks (e9a885d4, rebased onto 20c707ad, weights refreshed from run 52861165436, Stage 2 R3 APPROVE 0 findings)"
 worktree_head: e9a885d465a8cbb36f29610331f9c8feb9d6a26b
-updated: 2026-12-30
+updated: 2026-12-31
+shipped_date: 2026-12-31
+shipped_commit: eabf88639e7842871d91b471cc954195c8216b56
+review_gates_required: none
+receipt_sha256: none
+summary: "Unbundled 5 slow suites out of documentation.test.mjs, refreshed shard weights, and added advisory 300s Blacksmith CI timing diagnostics"
 ---
 
 # Change Brief: CI Guardrail — Enforce 5-Minute Blacksmith Wall-Time Ceiling & Unbundle Slow Suites from `documentation.test.mjs`
