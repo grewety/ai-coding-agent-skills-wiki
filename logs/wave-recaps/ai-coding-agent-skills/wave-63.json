@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-63",
+  "date": "2026-12-31",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-63/verification.json",
+    "sha256": "568afaf4be5741e9f7bb5c48bd0e61ad9b732c82975152c8e00f129796caba5d"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-63/friction.json",
+      "sha256": "01ed872e6fde3ddf6b377d8432e81507b6672fa4bfda8280c176e3b60e0b5304"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "headroom": {
+    "status": "unavailable",
+    "reason": "missing",
+    "legacy_reported": 1
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01mb4pay00g33e840h3pkjvetr",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/friction.json",
+        "sha256": "01ed872e6fde3ddf6b377d8432e81507b6672fa4bfda8280c176e3b60e0b5304"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    },
+    {
+      "change_id": "wave-drift-a609f66f8b62a5ce01db-01mb4pay00qckhg0se82cgx6et",
+      "slug": "wave-drift-a609f66f8b62a5ce01db",
+      "drift_key": "delivery-wiki/headroom-accepts-unverified-measurements",
+      "kind": "contradiction",
+      "capability": "delivery-wiki",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki (headroom-accepts-unverified-measurements). Evidence: openspec/specs/delivery-wiki/spec.md:603, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs:299, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs:328, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs:415\n\n> Candidate replay accepts a spec byte count when the pinned gate report contains no measurement for that path. A project warning override can then turn the unverified count into a near-miss candidate and provisional hint. The spec requires verified candidate measurements for both."
+    },
+    {
+      "change_id": "wave-drift-a0e5bd4f31c4c89407c7-01mb4pay00d3vfmwy77qs7vk84",
+      "slug": "wave-drift-a0e5bd4f31c4c89407c7",
+      "drift_key": "delivery-wiki-context/context-projects-rules-outside-active-section",
+      "kind": "contradiction",
+      "capability": "delivery-wiki-context",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki-context (context-projects-rules-outside-active-section). Evidence: openspec/specs/delivery-wiki-context/spec.md:62, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs:116, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs:351, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs:349, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-pitfalls.mjs:140\n\n> Context resolves `## **Active Rules**` to the required `active-rules` anchor. The pitfall parser recognizes only the literal `## Active Rules` heading, so it can return a numbered introduction as active rules and omit the actual active section."
+    },
+    {
+      "change_id": "wave-drift-426cf619c423c777c0f4-01mb4pay00e0g0xttjb8gb8bzv",
+      "slug": "wave-drift-426cf619c423c777c0f4",
+      "drift_key": "delivery-wiki-fleet-status/fleet-rejects-current-tick-grants",
+      "kind": "contradiction",
+      "capability": "delivery-wiki-fleet-status",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki-fleet-status (fleet-rejects-current-tick-grants). Evidence: openspec/specs/delivery-wiki-fleet-status/spec.md:77, openspec/specs/delivery-wiki-fleet-status/spec.md:108, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:96, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:353, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:387, skills/delivery-operations/release-train-supervisor/scripts/wave-train-lifecycle.mjs:72, skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:154\n\n> Fleet status and session rotation reject valid live tick grants as having unknown controls. Their grant parser omits the host and pipeline pins and the closeout key used by the current tick runner, so neither path reaches claim or bound derivation for those grants."
+    },
+    {
+      "change_id": "wave-drift-11ea8ac96468da731e8a-01mb4pay0022xecjswehk5k8m0",
+      "slug": "wave-drift-11ea8ac96468da731e8a",
+      "drift_key": "delivery-wiki-fleet-status/fleet-ignores-wrong-type-inbox-notes",
+      "kind": "contradiction",
+      "capability": "delivery-wiki-fleet-status",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki-fleet-status (fleet-ignores-wrong-type-inbox-notes). Evidence: openspec/specs/delivery-wiki-fleet-status/spec.md:38, openspec/specs/delivery-wiki-fleet-status/spec.md:55, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:669, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:767\n\n> Fleet status silently skips a directory with a note filename such as `inbox/note.md` and can report zero pending notes. The spec requires a null count and a diagnostic when a records entry has the wrong type."
+    },
+    {
+      "change_id": "wave-drift-8ef0738d8ebeb6bf2e1c-01mb4pay00devrtgevhxw3xv2d",
+      "slug": "wave-drift-8ef0738d8ebeb6bf2e1c",
+      "drift_key": "delivery-wiki-planning/promotion-advice-diverges-on-unreadable-now",
+      "kind": "contradiction",
+      "capability": "delivery-wiki-planning",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in delivery-wiki-planning (promotion-advice-diverges-on-unreadable-now). Evidence: openspec/specs/delivery-wiki-planning/spec.md:97, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:38, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:304, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:328, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:619, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:364\n\n> For an after-wave project with an unreadable Now directory, wave-plan reports the project's policy and an unavailable revisit. The same inventory error aborts brief-audit, including its all-projects form. The spec requires equivalent revisit classifications and project-specific policy provenance."
+    },
+    {
+      "change_id": "wave-drift-34323fba73bae4c6a5e2-01mb4pay00raz8gwnytpq5053d",
+      "slug": "wave-drift-34323fba73bae4c6a5e2",
+      "drift_key": "herdr-supervision/stall-recovery-allows-zero-remaining-waves",
+      "kind": "contradiction",
+      "capability": "herdr-supervision",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in herdr-supervision (stall-recovery-allows-zero-remaining-waves). Evidence: openspec/specs/herdr-supervision/spec.md:153, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:101, skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:542, skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:548, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:386, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:396\n\n> The watchdog can reserve and launch stall recovery during the final open wave, after that claim has consumed the last granted wave. It checks an exhaustion flag that the runner sets only after the final wave closes. The spec requires positive remaining waves before recovery."
+    },
+    {
+      "change_id": "wave-drift-4df2ba42ca9a5a4b14b8-01mb4pay00736me1nf4nvb7h72",
+      "slug": "wave-drift-4df2ba42ca9a5a4b14b8",
+      "drift_key": "release-train-supervision/superseded-wave-halt-still-blocks",
+      "kind": "contradiction",
+      "capability": "release-train-supervision",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in release-train-supervision (superseded-wave-halt-still-blocks). Evidence: openspec/specs/release-train-supervision/spec.md:226, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs:385, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs:389, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs:393\n\n> The decision bridge applies the latest project-wide wave resolution and also reapplies the latest wave resolution for the requested change. An older wave halt can therefore block that change after a newer wave proceed for another change, even with no applicable slot halt."
+    },
+    {
+      "change_id": "wave-drift-bd27251dd777fe05825f-01mb4pay00e634g5anq7757b38",
+      "slug": "wave-drift-bd27251dd777fe05825f",
+      "drift_key": "release-train-supervision/stall-recovery-counts-settled-peers",
+      "kind": "contradiction",
+      "capability": "release-train-supervision",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-63/drift-results.json",
+        "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Verify contradiction in release-train-supervision (stall-recovery-counts-settled-peers). Evidence: openspec/specs/release-train-supervision/spec.md:580, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:240, skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:255, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:708\n\n> The watchdog can count an already settled member as the only eligible peer while the remaining members are held by slot decisions. The tick dispatcher treats that member's settlement as terminal. The spec requires recovery to stop when no eligible peer remains."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 63 shipped four changes (#1287 6684edbb, #1292 fd7ef4dc, #1288 e75acf44, #1296 522fafa2), completed #1300 Phase 1 charter-v1 R5 freeze at 0395aab2 (Phase 2 held on #1289), and promoted A2 external webhook push (decision-gate-external-push-notifications) through R20 dual-model approval to next/. PR #1298 CI passed 17/17 checks on 3 OSes after 1 rerun of a pre-existing Windows 5/12 pre-work denial flake and fixing cumulative AGENTS.md byte budget regression on rebase.",
+    "preventable_roundtrips": "On #1296 (PR #1298), initial rebase left cumulative AGENTS.md chains over 24,576 B and a trimmed sentence broke tests/check-candidate.test.mjs literal assertions; both were caught cleanly in local checks and fixed at a369fc1a (24,259 B / 24,430 B) before Stage 2 R5. On A2 external push (R1-R20), dual-model brief review prevented 15+ cross-OS Python/distlib/CPython/Windows-ACL/reapHost/top-level-await pitfalls before OpenSpec propose; streamlining local Hermes CLI subprocess execution to a dedicated follow-up brief eliminated recurring Python site.py/distlib complexity cleanly.",
+    "token_efficiency": "Following local host Claude OAuth weekly quota exhaustion and agy opus-5.5 429 limits, Supervisor seamlessly used ANTHROPIC_API_KEY fallback (--max-budget-usd 2.00) for Claude Opus 5.6 Stage 2 R5 (#1296) and charter-v1 R4/R5 (#1300), paired with $0 Codex gpt-6.2-sol and Agy gemini-4-neon-medium reviews across all 20 A2 rounds and 8 #1300 rounds. All skills and @grewety/delivery-wiki@1.50.0 were synced locally across downstream wikis.",
+    "unexpected_footguns": "1) Windows 5/12 pre-work denial flake on PR #1298; 2) cumulative AGENTS.md chain near 24,576 B ceiling (24,430 B on skills/delivery-operations/AGENTS.md); 3) record-io.mjs byte-identity coupling across release-train-supervisor and wiki-delivery-sync (tests/record-io-containment.test.mjs:265); 4) top-level await deadlock risk in decision-gate-bridge.mjs:563 and wave-train.mjs:759; 5) Windows C:\\ root InheritOnly+AppendData ACLs and CPython .pth/distlib startup complexity.",
+    "headroom_pressure": "check:candidate on main 522fafa2 is green with headroomAlerts: autonomous-implementation-review 46/60 files, openspec-delivery 50/60, release-train-supervisor 50/50, wiki-delivery-sync 58/60 (wiki-help.mjs 46,914/50,000 B), delivery-wiki/spec.md 41,502 B, release-train-pipeline/spec.md 40,499 B, release-train-supervision/spec.md 42,076 B, test-shard.mjs 927 L, win32 2/12 wave-train-runner-tick.test.mjs 205,059 ms, and cumulative skills/delivery-operations/AGENTS.md 24,430/24,576 B (only 146 B spare). runbooks/pitfalls.md remains minimal at 7 [external] rules (<= 15).",
+    "unnecessary_interruptions": "Zero unnecessary Decision Cards interrupted the operator across Wave 63 (#1296 Stage 2/CI/merge/archive/ship, 1.50.0 upgrades, #1300 charter-v1 R5 freeze, and A2 R1-R20 hardening ran zero-touch; only real governance stops remain held for operator input: #1289 C1/C2/C3 at t130 and Radar A2 t3-inbox-ergonomics-design-review).",
+    "plan_overhaul_actions": "Overhauled wave queue cleanly: shipped #1287/#1292/#1288/#1296, froze #1300 at 0395aab2 with explicit Phase 2 hold on #1289 (shared tests/delivery-operations-supervisor.test.mjs), promoted R20-approved A2 external webhook push to briefs/next/, verified herdr-openspec-delivery-radar and all projects/*/inbox empty with Radar A2 awaiting explicit operator design approval, and verified wave-63 friction/headroom alerts against existing briefs without inventing synthetic tasks."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "3b3bea7a365da4c9771b53adb0b3aed946b418479cff43ce83e8d203af8b43eb",
+        "capability": "delivery-wiki",
+        "head": "522fafa290d9ad78cd15b34fe0c49d9f7ec95a31",
+        "spec": "openspec/specs/delivery-wiki/spec.md",
+        "paths": [
+          "scripts/limits.json"
+        ]
+      },
+      {
+        "request_id": "b7fb1165d7fe48279f75d28a4d011a4b4aef8dbe1a1c687953b9c4415c781c6f",
+        "capability": "delivery-wiki-context",
+        "head": "522fafa290d9ad78cd15b34fe0c49d9f7ec95a31",
+        "spec": "openspec/specs/delivery-wiki-context/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "2df8054a4c14b766fda9949e73768735a82769b0ef1d28c0973f31c0091a0de1",
+        "capability": "delivery-wiki-fleet-status",
+        "head": "522fafa290d9ad78cd15b34fe0c49d9f7ec95a31",
+        "spec": "openspec/specs/delivery-wiki-fleet-status/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "2c8891873666b0c0a2131e83c9e54f421ed36b9184cb2ba9442ea95b93faee75",
+        "capability": "delivery-wiki-planning",
+        "head": "522fafa290d9ad78cd15b34fe0c49d9f7ec95a31",
+        "spec": "openspec/specs/delivery-wiki-planning/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "5f0c43c159e2226e29558a7d4d1d9f6faf4f743a3e14ec9208e2aa3df6c5b249",
+        "capability": "herdr-supervision",
+        "head": "522fafa290d9ad78cd15b34fe0c49d9f7ec95a31",
+        "spec": "openspec/specs/herdr-supervision/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "2581a28ed6fc8d54394615a89b5223d02f3a14fb8675e02401f92fe4a8a665be",
+        "capability": "release-train-supervision",
+        "head": "522fafa290d9ad78cd15b34fe0c49d9f7ec95a31",
+        "spec": "openspec/specs/release-train-supervision/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "capability": "delivery-wiki",
+        "key": "headroom-accepts-unverified-measurements",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Candidate replay accepts a spec byte count when the pinned gate report contains no measurement for that path. A project warning override can then turn the unverified count into a near-miss candidate and provisional hint. The spec requires verified candidate measurements for both.",
+        "citations": [
+          "openspec/specs/delivery-wiki/spec.md:603",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs:299",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs:328",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs:415"
+        ]
+      },
+      {
+        "capability": "delivery-wiki-context",
+        "key": "context-projects-rules-outside-active-section",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Context resolves `## **Active Rules**` to the required `active-rules` anchor. The pitfall parser recognizes only the literal `## Active Rules` heading, so it can return a numbered introduction as active rules and omit the actual active section.",
+        "citations": [
+          "openspec/specs/delivery-wiki-context/spec.md:62",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs:116",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs:351",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs:349",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-pitfalls.mjs:140"
+        ]
+      },
+      {
+        "capability": "delivery-wiki-fleet-status",
+        "key": "fleet-rejects-current-tick-grants",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Fleet status and session rotation reject valid live tick grants as having unknown controls. Their grant parser omits the host and pipeline pins and the closeout key used by the current tick runner, so neither path reaches claim or bound derivation for those grants.",
+        "citations": [
+          "openspec/specs/delivery-wiki-fleet-status/spec.md:77",
+          "openspec/specs/delivery-wiki-fleet-status/spec.md:108",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:96",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:353",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:387",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-lifecycle.mjs:72",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-runner.mjs:154"
+        ]
+      },
+      {
+        "capability": "delivery-wiki-fleet-status",
+        "key": "fleet-ignores-wrong-type-inbox-notes",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "Fleet status silently skips a directory with a note filename such as `inbox/note.md` and can report zero pending notes. The spec requires a null count and a diagnostic when a records entry has the wrong type.",
+        "citations": [
+          "openspec/specs/delivery-wiki-fleet-status/spec.md:38",
+          "openspec/specs/delivery-wiki-fleet-status/spec.md:55",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:669",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs:767"
+        ]
+      },
+      {
+        "capability": "delivery-wiki-planning",
+        "key": "promotion-advice-diverges-on-unreadable-now",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "For an after-wave project with an unreadable Now directory, wave-plan reports the project's policy and an unavailable revisit. The same inventory error aborts brief-audit, including its all-projects form. The spec requires equivalent revisit classifications and project-specific policy provenance.",
+        "citations": [
+          "openspec/specs/delivery-wiki-planning/spec.md:97",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:38",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:304",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:328",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs:619",
+          "skills/delivery-operations/wiki-delivery-sync/scripts/wiki-briefs.mjs:364"
+        ]
+      },
+      {
+        "capability": "herdr-supervision",
+        "key": "stall-recovery-allows-zero-remaining-waves",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The watchdog can reserve and launch stall recovery during the final open wave, after that claim has consumed the last granted wave. It checks an exhaustion flag that the runner sets only after the final wave closes. The spec requires positive remaining waves before recovery.",
+        "citations": [
+          "openspec/specs/herdr-supervision/spec.md:153",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:101",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:542",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-integration.mjs:548",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:386",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:396"
+        ]
+      },
+      {
+        "capability": "release-train-supervision",
+        "key": "superseded-wave-halt-still-blocks",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The decision bridge applies the latest project-wide wave resolution and also reapplies the latest wave resolution for the requested change. An older wave halt can therefore block that change after a newer wave proceed for another change, even with no applicable slot halt.",
+        "citations": [
+          "openspec/specs/release-train-supervision/spec.md:226",
+          "skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs:385",
+          "skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs:389",
+          "skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs:393"
+        ]
+      },
+      {
+        "capability": "release-train-supervision",
+        "key": "stall-recovery-counts-settled-peers",
+        "type": "contradiction",
+        "confirmed": true,
+        "summary": "The watchdog can count an already settled member as the only eligible peer while the remaining members are held by slot decisions. The tick dispatcher treats that member's settlement as terminal. The spec requires recovery to stop when no eligible peer remains.",
+        "citations": [
+          "openspec/specs/release-train-supervision/spec.md:580",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:240",
+          "skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs:255",
+          "skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs:708"
+        ]
+      }
+    ],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-63/drift-results.json",
+      "sha256": "4958ce4d297a0b09a2784e38bd2f261a077bf74de96ddc2c14ed6682516dbc97"
+    }
+  }
+}
