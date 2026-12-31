@@ -17,9 +17,9 @@ brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: c88c0f856c2563f43b8654c55b462b5e0290e98c91aeb0017d3ce6be03b394e5
 prs: "1264"
-next_action: "Watch PR #1264 CI checks (84d4abb9, Stage 2 R2 APPROVE 0 findings)"
-worktree_head: 84d4abb922bef755f1d46da1a1b14bbd1d2cafd7
-updated: 2026-12-30
+next_action: "Watch PR #1264 CI checks on rebased e689e54a (Stage 2 rebase review agy gemini-4-neon-high APPROVE 0 findings)"
+worktree_head: e689e54a2e35569f0427fa6a1ca62e7c098da3da
+updated: 2026-12-31
 ---
 
 # Change Brief: Handover & Decision Schemas from Executable Code (P0.2)
