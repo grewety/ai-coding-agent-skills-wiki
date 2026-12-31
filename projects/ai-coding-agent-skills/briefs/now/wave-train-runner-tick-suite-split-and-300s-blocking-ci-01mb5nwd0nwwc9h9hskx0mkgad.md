@@ -14,8 +14,8 @@ lane: now
 status: in-progress
 stage: pr-open
 prs: "1279"
-next_action: "Watch PR #1279 CI (6-suite tick split b7795bd4) and verify <= 270s across 15 Blacksmith shards (#1276)"
-worktree_head: b7795bd48d160ac3f47298d96951944d37218549
+next_action: "Watch PR #1279 CI (rebalance2 b3d8693b) and verify <= 270s across 15 Blacksmith shards (#1276)"
+worktree_head: b3d8693b1d9398c79b2310befa042f3653e94fc4
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
