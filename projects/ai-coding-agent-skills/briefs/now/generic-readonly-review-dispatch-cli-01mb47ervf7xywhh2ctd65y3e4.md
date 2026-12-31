@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: generic-readonly-review-dispatch-cli
 change_id: generic-readonly-review-dispatch-cli-01mb47ervf7xywhh2ctd65y3e4
-github_issue: null
+github_issue: "1271"
 track: loop-improvement
 priority: 8
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-dispatch.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, openspec/specs/independent-review-cross-family-and-agy/spec.md, scripts/shard-weights.json, tests/review-dispatch.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/claude-reviewer.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md
 scope_specs: independent-review-cross-family-and-agy
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 prs: []
-next_action: Dual-model brief review before promotion to next/
-worktree_head: null
+next_action: "Phase 1 proposing in change/generic-readonly-review-dispatch-cli-01mb47ervf7xywhh2ctd65y3e4 (#1271)"
+worktree_head: e27df1396714200dbdc3c192d186c2ebe90aa903
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex/gpt-6.3-astra

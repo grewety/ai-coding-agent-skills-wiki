@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: tick-guard-init-contention-race-fix
 change_id: tick-guard-init-contention-race-fix-01mb47erpcww0sbpt54fc3mpt3
-github_issue: null
+github_issue: "1270"
 track: loop-improvement
 priority: 9
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs, skills/delivery-operations/release-train-supervisor/scripts/runner-wrapper.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, tests/wave-train-runner-tick.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline
-lane: next
-status: brief
-stage: brief
+lane: now
+status: active
+stage: proposing
 prs: []
-next_action: Dual-model brief review before promotion to next/
-worktree_head: null
+next_action: "Phase 1 proposing in change/tick-guard-init-contention-race-fix-01mb47erpcww0sbpt54fc3mpt3 (#1270)"
+worktree_head: e27df1396714200dbdc3c192d186c2ebe90aa903
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex/gpt-6.3-astra
