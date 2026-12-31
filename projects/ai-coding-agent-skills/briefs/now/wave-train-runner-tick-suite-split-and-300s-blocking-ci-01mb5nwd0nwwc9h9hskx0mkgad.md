@@ -12,10 +12,10 @@ scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick
 scope_specs: ci-supply-chain, native-test-scheduling
 lane: now
 status: in-progress
-stage: implementing
-prs: []
-next_action: "Phase 2 implementation (#1276)"
-worktree_head: bdebc7da74bbadd1338233c0d37741be1ad7e3d0
+stage: pr-open
+prs: "1279"
+next_action: "Monitor PR #1279 checks and verify <= 270s across 15 Blacksmith shards (#1276)"
+worktree_head: be6c68d6e90e707596a4f49e5809f60dc9c36cc5
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
