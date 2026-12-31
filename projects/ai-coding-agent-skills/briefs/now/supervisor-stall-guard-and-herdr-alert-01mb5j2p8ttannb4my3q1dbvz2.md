@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: supervisor-stall-guard-and-herdr-alert
 change_id: supervisor-stall-guard-and-herdr-alert-01mb5j2p8ttannb4my3q1dbvz2
-github_issue: null
+github_issue: 1288
 track: loop-improvement
 priority: 7
 depends_on: wave-train-runner-tick-suite-split-and-300s-blocking-ci-01mb5nwd0nwwc9h9hskx0mkgad
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs, skills/delivery-operations/release-train-supervisor/scripts/runner-custody.mjs, skills/delivery-operations/release-train-supervisor/scripts/orca-driver-adapter.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/orca.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, skills/AGENTS.md, openspec/specs/release-train-supervision/spec.md, openspec/specs/herdr-supervision/spec.md, tests/wave-train-watchdog.test.mjs, tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/herdr-selection.test.mjs, tests/orca-environment-support.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: release-train-supervision, herdr-supervision
-lane: next
+lane: now
 status: brief
-stage: brief
+stage: phase1-planning
 prs: []
-next_action: Dual-model brief review R3 after Wave 61 runner-tick split lands
-worktree_head: null
+next_action: Driver Phase 1 planning and strict validation
+worktree_head: 2d8b744c116846153cc8e0c35194ff697c43bb8f
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
