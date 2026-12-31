@@ -10,10 +10,10 @@ priority: 9
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs, skills/delivery-operations/release-train-supervisor/scripts/runner-wrapper.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-pipeline/spec.md, tests/wave-train-runner-tick.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: release-train-pipeline
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: merged-awaiting-archive
-prs: ["1272"]
+prs: "1272, 1274"
 next_action: "Verify main CI on 0c0526d0, then archive via Archive PR and brief-ship (#1270)"
 worktree_head: 0c0526d0aa72b88ee7bd67657f5ad1e756658556
 updated: 2026-12-31
@@ -27,6 +27,11 @@ brief_review_2_by: agy/gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: b566f222171b111e879350c8e7b8e436e17bdf0fe8119b2b6dfe5c35c1699baa
 brief_review_2_family: google
+shipped_date: 2026-12-31
+shipped_commit: 0c0526d0aa72b88ee7bd67657f5ad1e756658556
+review_gates_required: none
+receipt_sha256: none
+summary: "Serialized cold-root tick.guard initialization in acquireTick/prepareGuard (#185) and hardened Windows scratch() teardown (#193)"
 ---
 
 # Change Brief: Fix concurrent `tick.guard` initialization race in `acquireTick` & Windows `EBUSY` cleanup
