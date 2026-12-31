@@ -11,10 +11,10 @@ urgent: true
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/session-rotation.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, scripts/AGENTS.md, scripts/readonly-review-env.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-fixture.mjs, tests/delivery-operations-briefs.test.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations-supervisor-helpers.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-fleet-status.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/run-readonly-review.test.mjs, openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-readiness/spec.md, openspec/specs/delivery-wiki-onboarding/spec.md, openspec/specs/worktree-readonly-review/spec.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-reviewer.md, docs/claude-installation.md, docs/openspec-workflow.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
 scope_specs: delivery-wiki, delivery-wiki-readiness, delivery-wiki-onboarding, worktree-readonly-review
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: ["1283"]
+prs: "1283, 1285"
 next_action: "Watch PR #1283 CI and squash-merge on green"
 worktree_head: 35153fa67affa860e44c75a27867233810b9c8e8
 updated: 2026-12-31
@@ -28,6 +28,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 8e13360dc4d3e9e3427f07c88ce0255c4417d5641bc421529a3172e466abaaa4
 brief_review_2_family: gemini
+shipped_date: 2026-12-31
+shipped_commit: 304950dfa4e9bdf0a0f3fbcf2a288d436754ce71
+review_gates_required: none
+receipt_sha256: none
+summary: "Added static AgY PreToolUse/settings readiness preflight, launch enforcement, and fixed readonly-review grants (#1280, PR #1283)"
 ---
 
 # Change Brief: AgY PreToolUse Hook Preflight, Herdr/Orca Stall Prevention & Readonly-Review Grant Cleanup
