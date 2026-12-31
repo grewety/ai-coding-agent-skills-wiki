@@ -13,7 +13,7 @@ stage: reviewing
 priority: 10
 depends_on: none
 prs: []
-next_action: "Revised external draft passes strict validation. Reconcile its brief-first card hierarchy and single-line spend footer with the approved brief before charter review or implementation."
+next_action: "Operator approved Brief-First and B1. Review the five validated external inputs under charter-v1, then freeze and dispatch Phase 2 on the existing Driver."
 worktree_head: 5732a87518de75b878dc874b6f1a0c4bffcd4891
 updated: 2027-01-01
 ---
@@ -34,6 +34,13 @@ Implement the operator-approved Cockpit UI refinement across both **Overview** (
 3. **Overview issue cues (`cockpit.js`, `delivery-board.js`, `delivery-train-view.js`):** Add `⚠ N` indicator to `#cockpit-delivery` tab and `#cockpit-trains` heading (`cockpit-trains-issues`), plus a `16px` compact issue line directly below `trainTitle` inside compact `Trains` cards (`view.trainsH = 24 + heights.reduce((s, h) => s + h + 4, 0)`).
 4. **Tests, dual-tab `preview.png` & bilingual docs (`check-delivery.cjs`, `check-cockpit.cjs`, `preview.png`, `README*.md`, `RECIPE*.md`):** Update tests for `h(40)` wiki headers, leading monograms, idle badge suppression, `trainsH`, and inline diagnostic coverage; regenerate `preview.png` as a side-by-side `Overview` + `Delivery` composite and update English/Chinese docs.
 
+### Brief-First hierarchy and B1 spend footer
+
+- On Delivery, put Briefs immediately below the title and any actionable alert. Show Now, Next, Later and Parked as count tiles. Tint active Now and Next, distinguish unknown counts from zero, and size pipeline segments in proportion to known positive counts. Omit an empty bar. Show nonzero and unknown Intake buckets as chips and collapse four known zeroes to `Intake 0`.
+- Follow Briefs with one compact Wave summary and a slim 3px progress bar when the train has wave data or an active lifecycle state. Omit empty idle telemetry.
+- Show at most one 11px Spend line when budget data exists. Keep healthy Day and Week amounts muted, and emphasize only warnings or pauses. Omit the line when data is absent. Remove dollar gauges, stacked windows, repeated signals and placeholder copy. Preserve inline actionable budget diagnostics.
+- In Overview, follow the title and optional issue cue with a 16px Now, Next, Later and Intake row. Combine optional Wave and trailing spend in a single row. Include every visible row in the card height. The issues link and unlinked cards open Delivery.
+
 ## Scope
 
 - Product implementation & tests in `mods/delivery-radar/{delivery-settings.js,delivery-model.js,delivery-train-view.js,delivery-board.js,cockpit.js,check-delivery.cjs,check-cockpit.cjs}`.
@@ -52,6 +59,8 @@ Implement the operator-approved Cockpit UI refinement across both **Overview** (
 - Modifying `list-view.js`, `row-view.js`, `focus.js`, `button.js`, `color.js`, or `main.js`, removing `t3-inbox-ergonomics-design-review-01mb1an7nyxfw2jp9r80n32ace` from `later/`, or weakening `deliveryLabel` / `recordHint` sanitization.
 
 ## Done Looks Like
+
+- Verify card order, proportional counts, unknown and empty lanes, Intake summaries, Wave visibility, spend states and compact heights in both tabs. The dual-tab preview shows Briefs ahead of Wave and spend.
 
 - Projects in both `Overview` (`Trains`) and `Delivery` render as clear bordered monogrammed cards with `0` visual bleed; all issues & remediations read plainly inline on dark and light Herdr themes at `300px` width (zoom `1` and `1.1`).
 - `node --test mods/delivery-radar/check-inbox.cjs` and `herdr-app check mods/delivery-radar` pass; dual-tab `preview.png` and bilingual docs are updated and verified.
