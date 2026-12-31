@@ -14,8 +14,8 @@ lane: now
 status: active
 stage: reviewing
 prs: []
-next_action: "Stage 2 independent review on 022a2903 (#1271)"
-worktree_head: 022a2903c9f1c8cb6eeb0ad984b6d015ba2b9e2d
+next_action: "Stage 2 R2 review on d1b3e610 (#1271)"
+worktree_head: d1b3e61072f0eaff3f61d845566e4ab864b61954
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex/gpt-6.3-astra
