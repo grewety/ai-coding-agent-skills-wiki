@@ -17,6 +17,16 @@ prs: []
 next_action: "Run R4 dual-model brief review before promotion to next/ (recheck headroom after #1292 merges)"
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.2-sol
+brief_review_at: 2026-12-31
+brief_review_sha256: 2dcc5211be527f7fff619f57c58dbc63004ceb64f846fec96ac2e772e2dfbe3c
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-medium
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 2dcc5211be527f7fff619f57c58dbc63004ceb64f846fec96ac2e772e2dfbe3c
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Document `opencode` Standalone Read-Only Reviewer Adapter and Improve Intake/Readiness Diagnostics
