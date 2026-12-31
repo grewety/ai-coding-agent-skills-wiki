@@ -14,8 +14,8 @@ lane: now
 status: in-progress
 stage: pr-open
 prs: "1279"
-next_action: "Execute 6-way tick fallback split & tight tick-shard companion cap on t12g; verify local Windows & PR #1279 <= 270s (#1276)"
-worktree_head: cb3d4b97d3f3c3bd2c50d6bffd0670fdf50f075f
+next_action: "Watch PR #1279 CI (6-suite tick split b7795bd4) and verify <= 270s across 15 Blacksmith shards (#1276)"
+worktree_head: b7795bd48d160ac3f47298d96951944d37218549
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
