@@ -7,8 +7,8 @@ change_id: dual-model-brief-review-and-dedupe-gate-01mb3r948353jpwdqk2qchv5pz
 github_issue: "1262"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-review-gates.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/references/brief-custody.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, openspec/specs/project-brief-review-gate/spec.md, tests/wiki-review-gates.mjs, tests/wiki-brief-grooming.mjs, tests/delivery-operations-briefs-intake.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-oss-pr-lifecycle.mjs, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/documentation.test.mjs
 scope_specs: project-brief-review-gate
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
 priority: 11
 depends_on: none
@@ -16,10 +16,15 @@ brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: 2170e3c3363769290196aaf273bb2939c2b17ee1bac5fdb36d8077622e4f4233
-prs: "1265"
+prs: "1265, 1267"
 next_action: "Watch PR #1265 CI checks (793221d9, Stage 2 R2 APPROVE 0 findings)"
 worktree_head: 793221d90cd95405a50387c3dc5c548cff9872c7
-updated: 2026-12-30
+updated: 2026-12-31
+shipped_date: 2026-12-31
+shipped_commit: 20c707ad02a12e4ec260eb81b0ef5819a34cb3f5
+review_gates_required: none
+receipt_sha256: none
+summary: "Enforced hash-bound dual-model brief review, brief-review-record CAS custody, and advisory Later dedupe checks"
 ---
 
 # Change Brief — Enforce hash-bound dual-model brief review and backlog dedupe in wiki tooling
