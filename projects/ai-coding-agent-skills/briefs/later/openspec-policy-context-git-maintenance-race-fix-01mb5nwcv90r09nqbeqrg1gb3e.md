@@ -8,13 +8,13 @@ github_issue: null
 track: loop-improvement
 priority: 6
 depends_on: none
-scope_paths: tests/openspec-policy-context.test.mjs
+scope_paths: tests/openspec-policy-context.test.mjs, AGENTS.md
 scope_specs: none
 lane: later
 status: brief
 stage: brief
 prs: []
-next_action: Dual-model brief review before promotion to next/
+next_action: Dual-model brief review R2 before promotion to next/
 worktree_head: null
 updated: 2026-12-31
 ---
@@ -29,17 +29,18 @@ Eliminate the `git` background maintenance race in `tests/openspec-policy-contex
 
 ## Scope
 
-- Update `fixture()` in `tests/openspec-policy-context.test.mjs` to disable automatic background Git maintenance (`maintenance.auto=false`, `gc.auto=0`) in the fixture repo/config before `commit()` calls, and add a focused regression test proving `snapshot()` remains strict on real file/index/HEAD mutations.
+- Update `fixture()` in `tests/openspec-policy-context.test.mjs` to call the existing `configureFixtureGit(repo)` helper from `tests/git-fixture-maintenance.mjs` (setting and verifying local `maintenance.auto=false` and `gc.auto=0` without touching enclosing checkouts) immediately after `git("init", "-q", "-b", "main")`, and add a focused regression assertion proving `snapshot()` still fails closed on real working-tree/index/`HEAD` mutations.
+- Keep `AGENTS.md` in `scope_paths` only if an updated verification note is needed (otherwise leave untouched).
 
 ## Hard Invariants
 
 - Never relax `snapshot(root)` assertions against working-tree files, index, `HEAD`, refs, or `OPENSPEC_DELIVERY_*` state/config paths.
-- Keep `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM` fixture isolation intact.
+- Keep `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM` fixture isolation intact and reuse `tests/git-fixture-maintenance.mjs` rather than duplicating config helpers.
 
 ## Non-Goals
 
-- Modifying `delivery-cli.mjs` `policy-context` runtime code or other unrelated test suites.
+- Modifying `delivery-cli.mjs` `policy-context` runtime code, `tests/git-fixture-maintenance.mjs`, or shard inventory (`tests/test-shard.test.mjs`).
 
 ## Done Looks Like
 
-- `tests/openspec-policy-context.test.mjs` passes deterministically under repeated runs and concurrent Git 2.55+ CI runners with zero `maintenance.lock` `ENOENT` or `mtimeMs` flakes, and all repository gates pass.
+- `tests/openspec-policy-context.test.mjs` reuses `configureFixtureGit(repo)`, passes deterministically under repeated runs and concurrent Git 2.55+ CI runners with zero `maintenance.lock` `ENOENT` or `mtimeMs` flakes, and all repository gates pass.

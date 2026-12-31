@@ -8,13 +8,13 @@ github_issue: null
 track: loop-improvement
 priority: 8
 depends_on: none
-scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/wave-train-runner-tick-closeout.test.mjs, scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/limits.json, .github/workflows/ci.yml, .github/AGENTS.md, tests/test-shard.test.mjs, tests/ci-supply-chain.test.mjs, tests/check-candidate.test.mjs, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md
+scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/wave-train-runner-tick-closeout.test.mjs, tests/wave-train-runner-tick-helpers.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/limits.json, scripts/AGENTS.md, .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/check-candidate.test.mjs, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md
 scope_specs: ci-supply-chain, native-test-scheduling
 lane: later
 status: brief
 stage: brief
 prs: []
-next_action: Dual-model brief review before promotion to next/
+next_action: Dual-model brief review R2 before promotion to next/
 worktree_head: null
 updated: 2026-12-31
 ---
@@ -25,20 +25,21 @@ updated: 2026-12-31
 
 ## Goal
 
-1. Split `tests/wave-train-runner-tick.test.mjs` cleanly into balanced, independent `tests/wave-train-runner-tick*.test.mjs` suites and rebalance `scripts/shard-weights.json` (plus `tests/test-shard.test.mjs` keeping historical replay digests intact) so every Blacksmith shard on Linux, macOS, and Windows completes cleanly under `<= 270s` (`<= 300s` ceiling).
-2. Flip `.github/workflows/ci.yml` `verify` observed Blacksmith `<= ciBlacksmithJobMaxSeconds` (`300s`) check from advisory warning to blocking failure (while keeping retryable Windows transient tolerance bounded and preserving all `filter=all` / `job.id` dedupe / `BLACKSMITH_MATRIX` / `verify-fast` invariants), and update `tests/ci-supply-chain.test.mjs`, `scripts/check-candidate.mjs` / `tests/check-candidate.test.mjs`, and specs.
+1. Split `tests/wave-train-runner-tick.test.mjs` cleanly into balanced, standalone `tests/wave-train-runner-tick*.test.mjs` suites (sharing fixtures via non-test `tests/wave-train-runner-tick-helpers.mjs`) and update `scripts/test-shard.mjs`, `tests/test-shards.mjs`, `scripts/shard-weights.json`, `tests/test-shard.test.mjs`, and `tests/native-test-scheduling.test.mjs` so every Blacksmith shard on Linux, macOS, and Windows completes cleanly under `<= 270s` (`<= 300s` hard ceiling) while preserving immutable historical `52749950330`/`52834254255` replay digests.
+2. Flip `.github/workflows/ci.yml` `verify` observed Blacksmith `<= ciBlacksmithJobMaxSeconds` (`300s`) check from advisory warning to blocking failure (retaining existing highest-`run_attempt` selection on rerun and `5 × 3s` `completed_at` polling with zero `> 300s` grace exemptions), update `verify-fast` (`17 -> 19` focused offline suites, adding both split tick suites unconditionally), and synchronize `scripts/check-candidate.mjs` (selecting the refreshed active calibration without altering historical evidence, keeping advisory `200,000`/`240,000 ms` replay thresholds clearly distinct from the `270s` PR acceptance / `300s` blocking CI ceiling), `tests/workflow-hardening.test.mjs`, `tests/ci-supply-chain.test.mjs`, `tests/check-candidate.test.mjs`, `.github/AGENTS.md`, `scripts/AGENTS.md`, `AGENTS.md`, and specs.
 
 ## Scope
 
-- Split `tests/wave-train-runner-tick.test.mjs` along clean domain boundaries (no test deletions, no weakened assertions, preserving positive `maxRetries` on every recursive `rmSync`) into standalone `tests/wave-train-runner-tick*.test.mjs` suites (`<= 240s` per shard on Windows).
-- Update `scripts/shard-weights.json` (calibrated from live Windows/macOS/Linux `TEST_SHARD_TIMINGS_MS` measurements) and `tests/test-shard.test.mjs` (preserving historical `52749950330` / `52834254255` replay digests separately from the new inventory).
-- Flip `.github/workflows/ci.yml` `verify` `> ciBlacksmithJobMaxSeconds` check to blocking, update `.github/AGENTS.md` fast/shard notes, `tests/ci-supply-chain.test.mjs`, `scripts/check-candidate.mjs` / `tests/check-candidate.test.mjs`, and `openspec/specs/{ci-supply-chain,native-test-scheduling}/spec.md` (keeping both specs `< 38,250` bytes).
+- Split `tests/wave-train-runner-tick.test.mjs` along clean domain boundaries (preserving every test, assertion, isolated child-process execution, bounded concurrency, and positive `maxRetries` on every recursive `rmSync`) into `tests/wave-train-runner-tick.test.mjs`, `tests/wave-train-runner-tick-custody.test.mjs`, and `tests/wave-train-runner-tick-closeout.test.mjs` (plus optional `tests/wave-train-runner-tick-helpers.mjs`).
+- Update `scripts/test-shard.mjs` (separating all three tick suites onto distinct Windows shards without altering historical replay), `tests/test-shards.mjs` (marking all three Linux standalone), `scripts/shard-weights.json` (calibrated from post-split live Windows/macOS/Linux `TEST_SHARD_TIMINGS_MS` readings), `tests/test-shard.test.mjs`, and `tests/native-test-scheduling.test.mjs`.
+- Update `.github/workflows/ci.yml` (`verify` blocking on `> ciBlacksmithJobMaxSeconds`, `verify-fast` `17 -> 19` suites), `scripts/check-candidate.mjs` / `scripts/limits.json` / `tests/check-candidate.test.mjs`, `tests/workflow-hardening.test.mjs`, `tests/ci-supply-chain.test.mjs`, `.github/AGENTS.md`, `scripts/AGENTS.md`, `AGENTS.md`, and `openspec/specs/{ci-supply-chain,native-test-scheduling}/spec.md` (performing lossless consolidation of superseded historical prose in `native-test-scheduling/spec.md`, currently `38,177 B`, so both specs stay `< 38,250 B` without dropping invariants).
+- Note sequencing/rebase discipline: if Supervisor/test-suite changes land concurrently or earlier, rebase and recalibrate from live PR `TEST_SHARD_TIMINGS_MS` on the combined head before finalizing blocking `300s` acceptance.
 
 ## Hard Invariants
 
-- Zero dropped test cases or weakened assertions from `tests/wave-train-runner-tick.test.mjs`, and preserve positive `maxRetries` on every recursive `rmSync`.
-- Never falsify historical CI replay digests in `tests/test-shard.test.mjs`.
-- Keep `verify` `permissions: { actions: read }` only, zero `${{ }}` in `run:`, both specs `< 38,250` bytes, and prove `<= 270s` across all 15 Blacksmith shards on live PR CI before merge.
+- Zero dropped test cases or weakened assertions from `tests/wave-train-runner-tick.test.mjs`, zero fast-path coverage regression (`verify-fast` includes all 3 tick suites, `19` total), and positive `maxRetries` preserved on every recursive `rmSync`.
+- Never falsify historical `52749950330` or `52834254255` CI replay digests in `tests/test-shard.test.mjs`.
+- Keep `verify` `permissions: { actions: read }` only, zero `${{ }}` in `run:`, both specs `< 38,250` bytes via lossless consolidation, and prove `<= 270s` across all 15 Blacksmith shards on live PR CI before merge (falling back to further splitting if any shard exceeds `270s`).
 
 ## Non-Goals
 
@@ -46,4 +47,4 @@ updated: 2026-12-31
 
 ## Done Looks Like
 
-- All 15 Blacksmith PR CI shards finish cleanly in `<= 270s` (cutting full PR CI from `~11m` to `~4.5m`), `verify` enforces the `<= 300s` Blacksmith ceiling as a blocking check, and full 3-OS CI passes cleanly.
+- All 15 Blacksmith PR CI shards finish cleanly in `<= 270s` (cutting full PR CI from `~11m` to `~4.5m`), `verify` enforces the `<= 300s` Blacksmith ceiling as a blocking check, `verify-fast` runs all `19` suites, and full 3-OS CI passes cleanly.
