@@ -4,18 +4,28 @@ type: brief
 project: ai-coding-agent-skills
 slug: hermetic-test-runner-umask-and-coverage-env
 change_id: hermetic-test-runner-umask-and-coverage-env-01mb3qj8bvhd9ngheywm9d3c6z
-github_issue: null
+github_issue: 1289
 scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cli-compatibility.mjs, tests/openspec-metadata.test.mjs, tests/git-environment.test.mjs, tests/wave-train-runner-tick-helpers.mjs, tests/native-test-scheduling.test.mjs, tests/delivery-operations-supervisor.test.mjs, openspec/specs/test-runner-isolation
 scope_specs: none
-lane: later
+lane: now
 status: brief
-stage: brief
+stage: phase1-planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "Run R3 dual-model brief review before immediate promotion to next/"
-worktree_head: null
+next_action: Driver Phase 1 planning and strict validation
+worktree_head: 2d8b744c116846153cc8e0c35194ff697c43bb8f
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.3-astra
+brief_review_at: 2026-12-31
+brief_review_sha256: 9a3c8632f23c16760cb02ea616ce2f9a2cc638d2befe0b807a1a15247289bad7
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-high
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 9a3c8632f23c16760cb02ea616ce2f9a2cc638d2befe0b807a1a15247289bad7
+brief_review_2_family: gemini
 ---
 
 # Change Brief — Enforce hermetic umask and NODE_V8_COVERAGE child-env isolation in test suites
