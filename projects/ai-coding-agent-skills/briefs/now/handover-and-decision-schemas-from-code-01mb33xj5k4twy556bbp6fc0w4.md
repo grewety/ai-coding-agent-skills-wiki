@@ -17,8 +17,8 @@ brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: c88c0f856c2563f43b8654c55b462b5e0290e98c91aeb0017d3ce6be03b394e5
 prs: "1264"
-next_action: "Watch PR #1264 CI checks on rebased e689e54a (Stage 2 rebase review agy gemini-4-neon-high APPROVE 0 findings)"
-worktree_head: e689e54a2e35569f0427fa6a1ca62e7c098da3da
+next_action: "Watch PR #1264 CI checks on rebased bac5f19b (Stage 2 rebase review agy gemini-4-neon-high APPROVE 0 findings)"
+worktree_head: bac5f19baaf618cebb317ae37429cd79b2c6de38
 updated: 2026-12-31
 ---
 
