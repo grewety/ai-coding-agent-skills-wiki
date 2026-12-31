@@ -10,13 +10,23 @@ priority: 6
 depends_on: none
 scope_paths: tests/openspec-policy-context.test.mjs, AGENTS.md
 scope_specs: none
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
 next_action: Dual-model brief review R2 before promotion to next/
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.3-astra
+brief_review_at: 2026-12-31
+brief_review_sha256: 78acce9a7caa0607d1c102c25b02da7375de3e2f6548cd3b6fdebab3af59049e
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-high
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 78acce9a7caa0607d1c102c25b02da7375de3e2f6548cd3b6fdebab3af59049e
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Disable Detached `git` Background Maintenance in `tests/openspec-policy-context.test.mjs`

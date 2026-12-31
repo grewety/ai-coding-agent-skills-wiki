@@ -10,13 +10,23 @@ priority: 8
 depends_on: none
 scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/wave-train-runner-tick-closeout.test.mjs, tests/wave-train-runner-tick-helpers.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/limits.json, scripts/AGENTS.md, .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/check-candidate.test.mjs, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md
 scope_specs: ci-supply-chain, native-test-scheduling
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
 next_action: Dual-model brief review R2 before promotion to next/
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.3-astra
+brief_review_at: 2026-12-31
+brief_review_sha256: ec8419a8650a58cd814a3bceee5104ab6d00bf6558b791b5a3e521f88b9e6dd1
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-high
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: ec8419a8650a58cd814a3bceee5104ab6d00bf6558b791b5a3e521f88b9e6dd1
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Split `tests/wave-train-runner-tick.test.mjs` Below `270s` on Windows `9/12` & Enforce Blocking `300s` CI Ceiling
