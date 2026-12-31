@@ -16,6 +16,16 @@ prs: []
 next_action: "Final dual-model brief review on post-#1287/#1288 main before promotion"
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.2-sol
+brief_review_at: 2026-12-31
+brief_review_sha256: 3b4de2d6ef9915cc22fd56ddf562866e8e590e7a9234347d38326db054429e36
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-medium
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 3b4de2d6ef9915cc22fd56ddf562866e8e590e7a9234347d38326db054429e36
+brief_review_2_family: gemini
 ---
 
 # Change Brief — Enable rolling slot backfill in Wave-Train runner
