@@ -10,10 +10,10 @@ priority: 7
 depends_on: wave-train-runner-tick-suite-split-and-300s-blocking-ci-01mb5nwd0nwwc9h9hskx0mkgad
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/runner-tick.mjs, skills/delivery-operations/release-train-supervisor/scripts/runner-custody.mjs, skills/delivery-operations/release-train-supervisor/scripts/orca-driver-adapter.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/scripts/agent-adapters.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/orca.md, skills/delivery-operations/release-train-supervisor/references/driver-safeguards.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, skills/AGENTS.md, openspec/specs/release-train-supervision/spec.md, openspec/specs/herdr-supervision/spec.md, tests/wave-train-watchdog.test.mjs, tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/herdr-selection.test.mjs, tests/orca-environment-support.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/openspec-workflow.md
 scope_specs: release-train-supervision, herdr-supervision
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "1293"
+prs: "1293, 1297"
 next_action: "Watch rebased PR #1293 3-OS CI and Aikido checks, then merge"
 worktree_head: c54c25d2bd82428470352564a0b637cce0a318c9
 updated: 2026-12-31
@@ -27,6 +27,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 78f027abd639d5af2991311bb7a8c8d1308c5facda2ed88c84c3427e85b3a3e4
 brief_review_2_family: gemini
+shipped_date: 2026-12-31
+shipped_commit: 8e878e3839f2e3d75743a3fb068548c1df0b4335
+review_gates_required: none
+receipt_sha256: none
+summary: "Shipped Supervisor stall guard, strictly read-only recovery analyzer, multi-slot decision bridge, and Herdr/Orca local Decision Card alerts (#1288, PRs #1293 and #1297)"
 ---
 
 # Change Brief: Supervisor Stall Guard, Recovery Agent Launch & Herdr/Orca Decision Card Alerts (A1)
