@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-59",
+  "date": "2026-12-31",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "waves/wave-59/verification.json",
+    "sha256": "a918cb128a7829c708f2895eaea19a94334f635960cf1b7a289cf42f85de021c"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "waves/wave-59/friction.json",
+      "sha256": "12cf4bd280c907ad42924461bdb0bc89476fa5ac1183951b6e5f8a52a498d506"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 0,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 1,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01mb4pay00dtkbjreav4e7gnjj",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-59/friction.json",
+        "sha256": "12cf4bd280c907ad42924461bdb0bc89476fa5ac1183951b6e5f8a52a498d506"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-scope-drift-01mb4pay00kh2xxtdpm3gcd7xg",
+      "slug": "wave-scope-drift",
+      "kind": "scope_drift",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-59/friction.json",
+        "sha256": "12cf4bd280c907ad42924461bdb0bc89476fa5ac1183951b6e5f8a52a498d506"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the observed scope drift."
+    },
+    {
+      "change_id": "wave-ci-failure-01mb4pay00yzhhk9bsycc1v89w",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-59/friction.json",
+        "sha256": "12cf4bd280c907ad42924461bdb0bc89476fa5ac1183951b6e5f8a52a498d506"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01mb4pay00dtkbjreav4e7gnjj",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "waves/wave-59/friction.json",
+        "sha256": "12cf4bd280c907ad42924461bdb0bc89476fa5ac1183951b6e5f8a52a498d506"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 59 shipped all 3 parallel changes (#1262 PR #1265/#1267 20c707ad, #1261 PR #1266/#1268 eabf8863, #1263 PR #1264/#1269 bf459eaa). Slot 1 (#1261) unbundled 5 heavy suites out of tests/documentation.test.mjs and refreshed shard weights: on PR #1264 (run 52869039361), Windows 3/12 dropped from 811-946s down to 208s, and 14 of 15 Blacksmith shards finished in 81-290s (ubuntu 196s, macos 1/2 272s, macos 2/2 197s, win 10/12 290s). The sole remaining shard >300s is Windows 9/12 (tests/wave-train-runner-tick.test.mjs) at 650s.",
+    "preventable_roundtrips": "(1) Pre-existing wave-train-runner-tick.test.mjs #185 (acquireTick guard init contention race) and #193 (Windows scratch EBUSY rmdir) caused repeated CI flakes across PR #1264, PR #1266 (macos 1/2), main 52862941841, and main 52868882008; (2) Publish skills 52870858028 failed npm test in tests/openspec-policy-context.test.mjs:198 when git background maintenance created repo/.git/objects/maintenance.lock; (3) #1261 omitted tests/publishing.test.mjs until Decision Card A -> A2 amended scope.",
+    "token_efficiency": "Claude OAuth and agy claude-opus-5-5-high hit 429 quota, and pay-as-you-go ANTHROPIC_API_KEY spent $3.69 across 4 reviews ($1.67+$0.77+$0.88+$0.37) before returning 401; switched cleanly to $0 cross-family agy gemini-4-neon-high / gemini-4-neon-medium with shared agy-readonly-settings.json (Stage 2 R3 on #1261 and Stage 2 rebase on #1263 both passed in 1 round at $0). Proactively rotated Supervisor t120 -> t128 on context compaction.",
+    "unexpected_footguns": "(1) ANTHROPIC_API_KEY returned 401 Invalid API key mid-wave; (2) tests/openspec-policy-context.test.mjs:198 snapshot test raced with git background objects/maintenance.lock during unsharded npm test in Publish skills; (3) #1263 parallel_companions rebase onto #1261+#1262 pushed combined AGENTS.md 7 bytes over warning threshold until Driver t123 tightened one sentence.",
+    "headroom_pressure": "check:candidate on main (e27df139) passes (ok: true) with package alerts release-train-supervisor 50/50 files, wiki-delivery-sync 57/60 files, openspec-delivery 50/60 files, wiki-help.mjs 46,600/50,000 B, wiki.mjs 46,464/50,000 B; spec byte_caps alerts release-train-pipeline/spec.md 39,887 B and release-train-supervision/spec.md 40,479 B (while new release-train-handover-contracts/spec.md stays well below 38,250 B); predictive blacksmith_wall alerts remain for multi-worker Supervisor suites and win32 9/12 wave-train-runner-tick.test.mjs (576,942 ms). runbooks/pitfalls.md remains minimal at 7 [external] rules (<=15).",
+    "unnecessary_interruptions": "Only 1 operator Decision Card fired in Wave 59 (Decision Card A -> A2 on #1261 to include tests/publishing.test.mjs and keep 300s CI timing checks advisory while Windows 9/12 and 10/12 exceed 270s); all rebases, Stage 2 rebase review, CI flake reruns, 3 Archive PRs, local/Windows 1.46.0 sync, and hub wiki 1.46.0 upgrade ran zero-touch.",
+    "plan_overhaul_actions": "Update tick-guard-init-contention-race-fix-01mb47erpcww0sbpt54fc3mpt3 to cover both #185 acquireTick guard race and #193 Windows EBUSY cleanup in tests/wave-train-runner-tick.test.mjs (updating the renamed .test.mjs path) and promote it alongside disjoint generic-readonly-review-dispatch-cli-01mb47ervf7xywhh2ctd65y3e4 for Wave 60 after dual-model review. Add a follow-up brief to split/speed tests/wave-train-runner-tick.test.mjs (<270s on win32 9/12) and flip CI 300s check to blocking."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "c06e945ed1a68957c176c35dcebc93aa1ef6b1b6ea531643544594c824808434",
+        "capability": "ci-supply-chain",
+        "head": "e27df1396714200dbdc3c192d186c2ebe90aa903",
+        "spec": "openspec/specs/ci-supply-chain/spec.md",
+        "paths": [
+          ".github/AGENTS.md",
+          "AGENTS.md",
+          "README.md",
+          "scripts/limits.json"
+        ]
+      },
+      {
+        "request_id": "fe1d3953c709d35beaafc0f8e6ea08200b23967aa67689362ee49e9bcd98cf46",
+        "capability": "native-test-scheduling",
+        "head": "e27df1396714200dbdc3c192d186c2ebe90aa903",
+        "spec": "openspec/specs/native-test-scheduling/spec.md",
+        "paths": [
+          "tests/run-readonly-review.test.mjs"
+        ]
+      },
+      {
+        "request_id": "408e38b61a92c2e39861edd4dd51be39a5b731a13f17ecdcc1ac137fc29f740a",
+        "capability": "project-brief-review-gate",
+        "head": "e27df1396714200dbdc3c192d186c2ebe90aa903",
+        "spec": "openspec/specs/project-brief-review-gate/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "e5daf93248ecacc73edce41baed29dc7c0d797df6a7b70f99336ca2d138c1bf0",
+        "capability": "release-train-handover-contracts",
+        "head": "e27df1396714200dbdc3c192d186c2ebe90aa903",
+        "spec": "openspec/specs/release-train-handover-contracts/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "waves/wave-59/drift-results.json",
+      "sha256": "ba6ddf71eca94275bbc6f410e7e9f0dc169c6fbafc24a315a97baedebf10770e"
+    }
+  }
+}
