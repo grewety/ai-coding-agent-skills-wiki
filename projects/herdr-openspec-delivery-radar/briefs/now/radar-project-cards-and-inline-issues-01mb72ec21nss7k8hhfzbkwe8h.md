@@ -9,11 +9,11 @@ scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/deliv
 scope_specs: none
 lane: now
 status: brief
-stage: planning
+stage: reviewing
 priority: 10
 depends_on: none
 prs: []
-next_action: "Monitor Phase 1 planning in herdr-openspec-delivery-radar-openspec and verify strict validation and the product checkout before plan review."
+next_action: "Phase 1 draft passed strict validation in herdr-openspec-delivery-radar-openspec. Obtain independent charter-v1 review and verify Phase 2 authority before implementation."
 worktree_head: 5732a87518de75b878dc874b6f1a0c4bffcd4891
 updated: 2026-12-31
 ---
