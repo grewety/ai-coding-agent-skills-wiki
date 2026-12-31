@@ -12,9 +12,9 @@ scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/script
 scope_specs: independent-review-cross-family-and-agy
 lane: now
 status: active
-stage: reviewing
-prs: []
-next_action: "Stage 2 R2 review on d1b3e610 (#1271)"
+stage: pr-open
+prs: ["1273"]
+next_action: "Watch PR #1273 checks and Deep Review to settle (#1271)"
 worktree_head: d1b3e61072f0eaff3f61d845566e4ab864b61954
 updated: 2026-12-31
 brief_review_status: approved
