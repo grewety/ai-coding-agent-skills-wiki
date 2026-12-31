@@ -7,8 +7,8 @@ change_id: handover-and-decision-schemas-from-code-01mb33xj5k4twy556bbp6fc0w4
 github_issue: "1263"
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/SKILL.md, openspec/specs/release-train-handover-contracts/spec.md, tests/delivery-operations-supervisor-runner-recovery.test.mjs, skills/delivery-operations/AGENTS.md, .claude-plugin/marketplace.json, CHANGELOG.md, README.md, AGENTS.md, docs/delivery-operations.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: release-train-handover-contracts
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: review
 priority: 12
 depends_on: wave-train-runner-p3-refinery-closeout-host-cutover-01mb2z79xm0m0qznhtj5gc3p2f
@@ -16,10 +16,15 @@ brief_review_status: approved
 brief_review_by: "codex/gpt-6.3-astra + agy/claude-opus-5-5-high"
 brief_review_at: 2026-12-30
 brief_review_sha256: c88c0f856c2563f43b8654c55b462b5e0290e98c91aeb0017d3ce6be03b394e5
-prs: "1264"
+prs: "1264, 1269"
 next_action: "Watch PR #1264 CI checks on rebased bac5f19b (Stage 2 rebase review agy gemini-4-neon-high APPROVE 0 findings)"
 worktree_head: bac5f19baaf618cebb317ae37429cd79b2c6de38
 updated: 2026-12-31
+shipped_date: 2026-12-31
+shipped_commit: bf459eaa3262cf7e4591d8a934325dc0b073d961
+review_gates_required: none
+receipt_sha256: none
+summary: Exported validator-backed handover and decision schemas and non-authorizing templates offline from handover-write.mjs
 ---
 
 # Change Brief: Handover & Decision Schemas from Executable Code (P0.2)
