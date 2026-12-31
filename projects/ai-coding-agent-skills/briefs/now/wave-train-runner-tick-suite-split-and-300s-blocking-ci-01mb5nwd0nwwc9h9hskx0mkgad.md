@@ -12,10 +12,10 @@ scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick
 scope_specs: ci-supply-chain, native-test-scheduling
 lane: now
 status: in-progress
-stage: pr-recalibrating
+stage: pr-open
 prs: "1279"
-next_action: "4-way tick split + PR #1279 52956563539 calibration to achieve <= 270s on all 15 Blacksmith shards (#1276)"
-worktree_head: be6c68d6e90e707596a4f49e5809f60dc9c36cc5
+next_action: "Monitor PR #1279 checks (4-way split) and verify <= 270s across 15 Blacksmith shards (#1276)"
+worktree_head: 8bb1287afe0e2d3dff870ac6e6dea7e5d0dd033a
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
