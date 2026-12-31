@@ -10,10 +10,10 @@ priority: 22
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-preflight.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-schemas.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-spend.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-receipt.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-stream-audit.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-worktree.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-cross-critique.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/worker-handoff.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-role-config.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/agent-role-adapters.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/openspec-delivery/scripts/agent-role-config.mjs, skills/software-development/openspec-delivery/scripts/agent-role-adapters.mjs, skills/software-development/openspec-delivery/scripts/delivery-status.mjs, skills/software-development/openspec-delivery/scripts/protected-finish.mjs, skills/software-development/openspec-delivery/scripts/local-harness.mjs, skills/software-development/openspec-delivery/SKILL.md, skills/software-development/AGENTS.md, openspec/specs/independent-review-cross-family-and-agy/spec.md, openspec/specs/contained-independent-review/spec.md, docs/claude-reviewer.md, docs/openspec-review-configuration.md, docs/openspec-operator-runbook.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, .cursor-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, README.md, AGENTS.md, CHANGELOG.md, tests/review-direct-fixture.mjs, tests/review-direct-receipts.test.mjs, tests/review-direct-runtime.test.mjs, tests/review-candidate.test.mjs, tests/review-incremental.test.mjs, tests/low-touch-review.test.mjs, tests/low-touch-delivery.test.mjs, tests/agent-setup.test.mjs, tests/delivery-preflight.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: independent-review-cross-family-and-agy, contained-independent-review
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: ["1284"]
+prs: "1284, 1286"
 next_action: "Watch rebased PR #1284 CI and squash-merge on green (#1281)"
 worktree_head: f1a8c965d2c45c8728901732e402c5431f65186e
 updated: 2026-12-31
@@ -27,6 +27,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 9199eda2dc25158b8de107231d38491674f4bdaa12601dccb7c2303509c3e16b
 brief_review_2_family: gemini
+shipped_date: 2026-12-31
+shipped_commit: b23c6fae7fab950117f3f73507ab4cd3ad5d4539
+review_gates_required: none
+receipt_sha256: none
+summary: "Added explicit opt-in ANTHROPIC_API_KEY failover on OAuth quota exhaustion with USD ledger custody (#1281, PR #1284)"
 ---
 
 # Change Brief: Direct-CLI Review — On-Demand `ANTHROPIC_API_KEY` Failover on OAuth Quota Exhaustion
