@@ -7,7 +7,7 @@ change_id: limits-driven-retrospective-and-pitfall-tags-01mb33xk9ctbwtwrdxzk8nfj
 github_issue: null
 scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-pitfalls.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/wave-friction.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-context/spec.md, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, packages/delivery-wiki-cli/package.json, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/delivery-operations.md, docs/claude-installation.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md
 scope_specs: delivery-wiki, delivery-wiki-context
-lane: later
+lane: next
 status: brief
 stage: brief
 priority: 28
@@ -16,6 +16,16 @@ prs: []
 next_action: "Run R3 dual-model brief review; promote after #1287 merges"
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.3-astra
+brief_review_at: 2026-12-31
+brief_review_sha256: d3511acb9d05f7c79b3a095efae70ffb5eae127843e0c49997c553e3a0f22327
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-high
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: d3511acb9d05f7c79b3a095efae70ffb5eae127843e0c49997c553e3a0f22327
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Limits-Driven Retrospective & Filterable Pitfall Tags (P1.9)
