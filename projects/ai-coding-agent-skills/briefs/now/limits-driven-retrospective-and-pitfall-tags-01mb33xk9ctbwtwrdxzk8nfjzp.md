@@ -13,8 +13,8 @@ stage: pr-open
 priority: 28
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: "1298"
-next_action: "Watch PR #1298 3-OS CI and Aikido checks on d35aeaad, then merge"
-worktree_head: d35aeaad970bffb9021029df6fbc448535d060e1
+next_action: "Watch PR #1298 3-OS CI and Aikido checks on a369fc1a, then merge"
+worktree_head: a369fc1a2f435e97ec3484a04a5f230889577a67
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
