@@ -13,7 +13,7 @@ stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "C1 charter-v1 passed with zero findings on all six inputs. Hold for the AgY second opinion and independent Stage 2 review. The host rejected an unverified Orca hook before launch."
+next_action: "C1 charter passed. Stage 2 Opus R1 raised three Low findings on native scratch checks, wiki dry-run coverage and fallback tests. AgY second opinion blocked by unverified Orca hook. Keep the candidate fixed pending that review, then correct and re-gate."
 worktree_head: 8e510622ca84cde1002758a0b74397c0e2d814f6
 updated: 2027-01-01
 brief_review_status: approved
