@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: implementing
+stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: Driver Phase 2 implementation and verification on t130
-worktree_head: afe77e49ac20a80fbc871e5e37f66041f9ffb6c0
+next_action: "Awaiting operator Decision Card (C1/C2/C3) at t130"
+worktree_head: 40cac2acd99f54c19ca2d6741edbfcc891c9ab21
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
