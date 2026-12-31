@@ -12,10 +12,10 @@ scope_paths: tests/openspec-policy-context.test.mjs, openspec/specs/openspec-pla
 scope_specs: openspec-planning-and-freeze
 lane: now
 status: in-progress
-stage: implementing
-prs: []
-next_action: "Phase 2 implementation (#1277)"
-worktree_head: 8c6b62060b1363688c3ad8ce3841240b456c1f00
+stage: pr-open
+prs: "1278"
+next_action: "Monitor PR #1278 checks (#1277)"
+worktree_head: 5223307a745b70063585cc9ba2a8639ea1649e76
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
