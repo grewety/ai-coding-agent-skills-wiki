@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/runner-
 scope_specs: release-train-pipeline
 lane: now
 status: active
-stage: pr-open
+stage: merged-awaiting-archive
 prs: ["1272"]
-next_action: "Watch PR #1272 checks and Deep Review to settle (#1270)"
-worktree_head: 6c149643f02b01fb1fd5c2f7176bb0a7ce72efb3
+next_action: "Verify main CI on 0c0526d0, then archive via Archive PR and brief-ship (#1270)"
+worktree_head: 0c0526d0aa72b88ee7bd67657f5ad1e756658556
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex/gpt-6.3-astra
