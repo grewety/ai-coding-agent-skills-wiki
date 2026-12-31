@@ -10,10 +10,10 @@ priority: 6
 depends_on: none
 scope_paths: tests/openspec-policy-context.test.mjs, openspec/specs/openspec-planning-and-freeze/spec.md, AGENTS.md
 scope_specs: openspec-planning-and-freeze
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: merged-awaiting-archive
-prs: "1278"
+prs: "1278, 1282"
 next_action: "Verify main CI on 2091d4fc and archive after #1276 PR CI"
 worktree_head: 2091d4fc38824c349c0d4a107580eccb17090944
 updated: 2026-12-31
@@ -27,6 +27,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 78acce9a7caa0607d1c102c25b02da7375de3e2f6548cd3b6fdebab3af59049e
 brief_review_2_family: gemini
+shipped_date: 2026-12-31
+shipped_commit: 2091d4fc38824c349c0d4a107580eccb17090944
+review_gates_required: none
+receipt_sha256: none
+summary: "Disabled detached git maintenance in openspec-policy-context fixtures (#1277, PR #1278)"
 ---
 
 # Change Brief: Disable Detached `git` Background Maintenance in `tests/openspec-policy-context.test.mjs`

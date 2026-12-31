@@ -10,10 +10,10 @@ priority: 8
 depends_on: none
 scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/wave-train-runner-tick-guards.test.mjs, tests/wave-train-runner-tick-closeout.test.mjs, tests/wave-train-runner-tick-settlement.test.mjs, tests/wave-train-runner-tick-recovery.test.mjs, tests/wave-train-runner-tick-helpers.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/limits.json, scripts/AGENTS.md, .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/check-candidate.test.mjs, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md
 scope_specs: ci-supply-chain, native-test-scheduling
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "1279"
+prs: "1279, 1282"
 next_action: "Watch PR #1279 CI (rebalance2 b3d8693b) and verify <= 270s across 15 Blacksmith shards (#1276)"
 worktree_head: b3d8693b1d9398c79b2310befa042f3653e94fc4
 updated: 2026-12-31
@@ -27,6 +27,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: ec8419a8650a58cd814a3bceee5104ab6d00bf6558b791b5a3e521f88b9e6dd1
 brief_review_2_family: gemini
+shipped_date: 2026-12-31
+shipped_commit: 17d51b2dd3f4f9ef79cbfa0ca1521e445bf39eb0
+review_gates_required: none
+receipt_sha256: none
+summary: "Split wave-train-runner-tick suite and enforced blocking 300s Blacksmith CI ceiling (#1276, PR #1279)"
 ---
 
 # Change Brief: Split `tests/wave-train-runner-tick.test.mjs` Below `270s` on Windows `9/12` & Enforce Blocking `300s` CI Ceiling
