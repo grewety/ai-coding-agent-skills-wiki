@@ -9,11 +9,11 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: reviewing
+stage: implementing
 priority: 14
 depends_on: none
 prs: []
-next_action: "Awaiting operator Decision Card (C1/C2/C3) at t130"
+next_action: "Codex t130 applying C1 coverage-preservation amendment, diagnosing 022 wiki-skill-doctor exit, and preparing Stage 2"
 worktree_head: 40cac2acd99f54c19ca2d6741edbfcc891c9ab21
 updated: 2026-12-31
 brief_review_status: approved
