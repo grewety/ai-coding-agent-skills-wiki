@@ -14,8 +14,8 @@ lane: now
 status: in-progress
 stage: pr-open
 prs: "1279"
-next_action: "Monitor PR #1279 checks (4-way split) and verify <= 270s across 15 Blacksmith shards (#1276)"
-worktree_head: 8bb1287afe0e2d3dff870ac6e6dea7e5d0dd033a
+next_action: "Monitor PR #1279 checks (rebalanced 4-way split) and verify <= 270s across 15 Blacksmith shards (#1276)"
+worktree_head: cb3d4b97d3f3c3bd2c50d6bffd0670fdf50f075f
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
