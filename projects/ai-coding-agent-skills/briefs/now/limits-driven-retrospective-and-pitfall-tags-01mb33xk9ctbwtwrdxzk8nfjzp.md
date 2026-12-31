@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/deli
 scope_specs: delivery-wiki, delivery-wiki-context
 lane: now
 status: brief
-stage: proposing
+stage: implementing
 priority: 28
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: []
-next_action: "Complete Phase 1 OpenSpec propose, charter-v1 plan review, and freeze (#1296)"
-worktree_head: null
+next_action: "Freeze plan (db6ac19c) and run Phase 2 implementation + verification (#1296)"
+worktree_head: db6ac19c17ec91498c5c75c0877e4c9027db4be9
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
