@@ -8,8 +8,8 @@ github_issue: "1277"
 track: loop-improvement
 priority: 6
 depends_on: none
-scope_paths: tests/openspec-policy-context.test.mjs, AGENTS.md
-scope_specs: none
+scope_paths: tests/openspec-policy-context.test.mjs, openspec/specs/openspec-planning-and-freeze/spec.md, AGENTS.md
+scope_specs: openspec-planning-and-freeze
 lane: now
 status: in-progress
 stage: proposing
