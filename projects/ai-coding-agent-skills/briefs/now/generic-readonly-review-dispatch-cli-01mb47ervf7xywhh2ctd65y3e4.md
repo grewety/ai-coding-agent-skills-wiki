@@ -12,10 +12,10 @@ scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/script
 scope_specs: independent-review-cross-family-and-agy
 lane: now
 status: active
-stage: pr-open
+stage: merged-awaiting-archive
 prs: ["1273"]
-next_action: "Watch PR #1273 checks and Deep Review to settle (#1271)"
-worktree_head: d1b3e61072f0eaff3f61d845566e4ab864b61954
+next_action: "Verify main CI on 89c54b67, then archive via Archive PR and brief-ship (#1271)"
+worktree_head: 89c54b67c94796c1fb3cade82d8d02b135f118ef
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex/gpt-6.3-astra
