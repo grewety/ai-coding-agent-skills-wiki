@@ -11,10 +11,10 @@ scope_paths: mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery
 scope_specs: none
 lane: now
 status: brief
-stage: implementing
-prs: []
-next_action: Driver Phase 2 implementation and check-inbox.cjs verification
-worktree_head: 881825c4977967cc7c0938259875529401727e21
+stage: pr-open
+prs: "11"
+next_action: "Watch PR #11 CI checks and merge"
+worktree_head: f7aca69aad2c201990cb4a7e60334e688532dce9
 updated: 2026-12-31
 ---
 
