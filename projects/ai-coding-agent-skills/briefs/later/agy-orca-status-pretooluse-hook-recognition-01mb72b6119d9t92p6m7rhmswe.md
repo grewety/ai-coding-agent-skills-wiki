@@ -5,8 +5,8 @@ project: ai-coding-agent-skills
 slug: agy-orca-status-pretooluse-hook-recognition
 change_id: agy-orca-status-pretooluse-hook-recognition-01mb72b6119d9t92p6m7rhmswe
 github_issue: null
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, tests/delivery-operations-fixture.mjs, openspec/specs/delivery-wiki-readiness/spec.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/openspec-workflow.md, packages/delivery-wiki-cli/package.json, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
-scope_specs: delivery-wiki-readiness
+scope_paths: scripts/readonly-review-env.mjs, tests/run-readonly-review.test.mjs, docs/claude-reviewer.md, openspec/specs/worktree-readonly-review/spec.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, tests/delivery-operations-fixture.mjs, openspec/specs/delivery-wiki-readiness/spec.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/openspec-workflow.md, packages/delivery-wiki-cli/package.json, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_specs: delivery-wiki-readiness, worktree-readonly-review
 lane: later
 status: brief
 stage: brief
@@ -15,7 +15,7 @@ depends_on: none
 prs: []
 next_action: "Verify the complete hook against a trusted release and obtain dual-model review before promotion. Sequence with vault isolation (#1300) because the probe tests overlap."
 worktree_head: null
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Change Brief: Recognize benign orca-status PreToolUse wrapper in inspectAgyHook
@@ -28,6 +28,7 @@ Teach `inspectAgyHook` in `skills/delivery-operations/wiki-delivery-sync/scripts
 
 - `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs` and the existing AgY readiness fixtures in `tests/delivery-operations-fixture.mjs` and `tests/delivery-operations-env-probe.test.mjs`.
 - Reconcile the narrow exception with the existing static inspection requirement in `delivery-wiki-readiness` and the local environment onboarding guide. Keep version, packaging, installation and documentation changes confined to the mechanical companions in `scope_paths`.
+- Apply the same recognition rules to host-authenticated read-only reviews in `scripts/readonly-review-env.mjs`. Wave 64 reproduced the rejection in both the wiki probe and `prepareHostAgy` before launch. The `worktree-readonly-review` contract requires parity. Exercise both entry points with shared fixtures, including both Windows homes, and update the reviewer guide.
 
 ## Hard Invariants
 

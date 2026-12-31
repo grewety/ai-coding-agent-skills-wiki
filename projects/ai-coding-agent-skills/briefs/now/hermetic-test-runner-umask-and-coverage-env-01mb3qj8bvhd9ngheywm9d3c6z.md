@@ -13,7 +13,7 @@ stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "Binding verified. The corrected C1 Goal Contract binds all six planning inputs. Renew charter-v1 review, then run independent Stage 2 review."
+next_action: "C1 charter-v1 passed with zero findings on all six inputs. Hold for the AgY second opinion and independent Stage 2 review. The host rejected an unverified Orca hook before launch."
 worktree_head: 8e510622ca84cde1002758a0b74397c0e2d814f6
 updated: 2027-01-01
 brief_review_status: approved
