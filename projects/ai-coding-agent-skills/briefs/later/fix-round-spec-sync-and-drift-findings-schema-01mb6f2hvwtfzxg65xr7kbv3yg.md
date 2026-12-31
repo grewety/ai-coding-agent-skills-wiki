@@ -17,6 +17,16 @@ prs: []
 next_action: "Run R8 dual-model brief review; promote after #1288 (PR #1293) and #1292 (PR #1294) merge"
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.2-sol
+brief_review_at: 2026-12-31
+brief_review_sha256: 472abef43635760915f0aa9c08b161fac3dee7d49187c28d6daccd22a781c366
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-medium
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 472abef43635760915f0aa9c08b161fac3dee7d49187c28d6daccd22a781c366
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Synchronize OpenSpec Deltas During Fix Rounds and Document Drift Findings Schema
