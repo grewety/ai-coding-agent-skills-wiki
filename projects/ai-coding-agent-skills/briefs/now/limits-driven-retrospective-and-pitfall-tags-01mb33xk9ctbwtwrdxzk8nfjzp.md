@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/deli
 scope_specs: delivery-wiki, delivery-wiki-context
 lane: now
 status: brief
-stage: implementing
+stage: pr-open
 priority: 28
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
-prs: []
-next_action: "Freeze plan (db6ac19c) and run Phase 2 implementation + verification (#1296)"
-worktree_head: db6ac19c17ec91498c5c75c0877e4c9027db4be9
+prs: "1298"
+next_action: "Watch PR #1298 3-OS CI and Aikido checks on 31e55260, then merge"
+worktree_head: 31e552603fbbbee43f36c93924a5e8c60bb6b4b7
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
