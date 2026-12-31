@@ -4,7 +4,7 @@ type: brief
 project: ai-coding-agent-skills
 slug: rotation-handover-private-modes-and-fleet-status
 change_id: rotation-handover-private-modes-and-fleet-status-01mb3kswd1a7wh9wd5cmgv04mz
-github_issue: null
+github_issue: 1292
 track: loop-improvement
 priority: 16
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: delivery-wiki-fleet-status
 lane: now
 status: brief
-stage: brief
+stage: phase1-planning
 prs: []
-next_action: "Run R2 dual-model brief review; promote & launch once #1287 merges"
-worktree_head: null
+next_action: "Driver Phase 1 planning and strict validation on driver-1292"
+worktree_head: 6684edbb8038f283896454ba219c50bba56814f1
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
