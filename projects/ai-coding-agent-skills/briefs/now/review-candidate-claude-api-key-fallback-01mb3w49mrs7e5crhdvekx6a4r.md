@@ -12,9 +12,9 @@ scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/script
 scope_specs: independent-review-cross-family-and-agy, contained-independent-review
 lane: now
 status: in-progress
-stage: review-approved
-prs: []
-next_action: "Finish 32-core Windows verification on fa16d846, then push & open PR (#1281)"
+stage: pr-open
+prs: ["1284"]
+next_action: "Watch PR #1284 CI and rebase onto main after PR #1283 merges (#1281)"
 worktree_head: fa16d84659f0e77ad6a8f2422a34e6fbfeafbbcc
 updated: 2026-12-31
 brief_review_status: approved
