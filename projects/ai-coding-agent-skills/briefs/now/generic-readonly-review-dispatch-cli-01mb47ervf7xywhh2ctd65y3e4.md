@@ -8,7 +8,7 @@ github_issue: "1271"
 track: loop-improvement
 priority: 8
 depends_on: none
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-dispatch.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, openspec/specs/independent-review-cross-family-and-agy/spec.md, scripts/shard-weights.json, tests/review-dispatch.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/claude-reviewer.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-dispatch.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, openspec/specs/independent-review-cross-family-and-agy/spec.md, scripts/shard-weights.json, tests/review-dispatch.test.mjs, tests/test-shard.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/claude-reviewer.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md
 scope_specs: independent-review-cross-family-and-agy
 lane: now
 status: active
