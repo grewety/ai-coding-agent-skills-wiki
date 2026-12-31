@@ -8,13 +8,13 @@ github_issue: "1276"
 track: loop-improvement
 priority: 8
 depends_on: none
-scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/wave-train-runner-tick-closeout.test.mjs, tests/wave-train-runner-tick-recovery.test.mjs, tests/wave-train-runner-tick-helpers.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/limits.json, scripts/AGENTS.md, .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/check-candidate.test.mjs, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md
+scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick-custody.test.mjs, tests/wave-train-runner-tick-guards.test.mjs, tests/wave-train-runner-tick-closeout.test.mjs, tests/wave-train-runner-tick-settlement.test.mjs, tests/wave-train-runner-tick-recovery.test.mjs, tests/wave-train-runner-tick-helpers.mjs, scripts/test-shard.mjs, scripts/shard-weights.json, scripts/check-candidate.mjs, scripts/limits.json, scripts/AGENTS.md, .github/workflows/ci.yml, .github/AGENTS.md, AGENTS.md, tests/test-shards.mjs, tests/test-shard.test.mjs, tests/native-test-scheduling.test.mjs, tests/workflow-hardening.test.mjs, tests/ci-supply-chain.test.mjs, tests/check-candidate.test.mjs, openspec/specs/ci-supply-chain/spec.md, openspec/specs/native-test-scheduling/spec.md
 scope_specs: ci-supply-chain, native-test-scheduling
 lane: now
 status: in-progress
 stage: pr-open
 prs: "1279"
-next_action: "Monitor PR #1279 checks (rebalanced 4-way split) and verify <= 270s across 15 Blacksmith shards (#1276)"
+next_action: "Execute 6-way tick fallback split & tight tick-shard companion cap on t12g; verify local Windows & PR #1279 <= 270s (#1276)"
 worktree_head: cb3d4b97d3f3c3bd2c50d6bffd0670fdf50f075f
 updated: 2026-12-31
 brief_review_status: approved
