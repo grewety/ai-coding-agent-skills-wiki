@@ -13,10 +13,10 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mj
 scope_specs: delivery-wiki, delivery-wiki-readiness, delivery-wiki-onboarding, worktree-readonly-review
 lane: now
 status: in-progress
-stage: proposing
-prs: []
-next_action: "Run Phase 1 planning and freeze in linked worktree (#1280)"
-worktree_head: null
+stage: pr-open
+prs: ["1283"]
+next_action: "Watch PR #1283 CI and squash-merge on green"
+worktree_head: ff9efa9886a68ea5e1899e134bff202ab515bf7f
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
