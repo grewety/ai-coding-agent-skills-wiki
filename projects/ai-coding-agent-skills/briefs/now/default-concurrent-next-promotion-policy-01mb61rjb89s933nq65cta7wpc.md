@@ -14,8 +14,8 @@ lane: now
 status: brief
 stage: reviewing
 prs: []
-next_action: Stage 2 independent review of d768fb58
-worktree_head: d768fb5874ca3f0a8496e677ea57321a39f19d61
+next_action: "Stage 2 R2 fixes pending (wiki-wave.mjs:255 mid-wave fail-closed, wiki-help.mjs:384)"
+worktree_head: 32949dab5a71f8c0e0a469ae8aeac3a97206e177
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
