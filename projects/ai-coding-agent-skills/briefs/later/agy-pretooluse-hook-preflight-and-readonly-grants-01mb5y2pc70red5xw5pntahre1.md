@@ -18,6 +18,16 @@ prs: []
 next_action: Dual-model brief review R7 (final check) before promotion to next/
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.3-astra
+brief_review_at: 2026-12-31
+brief_review_sha256: 8e13360dc4d3e9e3427f07c88ce0255c4417d5641bc421529a3172e466abaaa4
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-high
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 8e13360dc4d3e9e3427f07c88ce0255c4417d5641bc421529a3172e466abaaa4
+brief_review_2_family: gemini
 ---
 
 # Change Brief: AgY PreToolUse Hook Preflight, Herdr/Orca Stall Prevention & Readonly-Review Grant Cleanup
