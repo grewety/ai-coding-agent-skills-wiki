@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: delivery-wiki-fleet-status
 lane: now
 status: brief
-stage: implementing
-prs: []
-next_action: "Driver Phase 2 implementation and verification on t131"
-worktree_head: 0bb3bbe569b9ea28d3d93e1238ce7cce3b6e9124
+stage: pr-open
+prs: "1294"
+next_action: "Watch PR #1294 3-OS CI and merge when green"
+worktree_head: 0473d3db077c223b63d895bf2db02107141d63c2
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
