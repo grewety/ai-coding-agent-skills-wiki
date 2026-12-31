@@ -5,15 +5,15 @@ project: ai-coding-agent-skills
 slug: agy-orca-status-pretooluse-hook-recognition
 change_id: agy-orca-status-pretooluse-hook-recognition-01mb72b6119d9t92p6m7rhmswe
 github_issue: null
-scope_paths: skills/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, tests/delivery-operations-env-probe.test.mjs
-scope_specs: none
+scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, tests/delivery-operations-fixture.mjs, openspec/specs/delivery-wiki-readiness/spec.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, CHANGELOG.md, README.md, AGENTS.md, docs/environment-preparation.md, .claude-plugin/marketplace.json, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-installation.md, docs/openspec-workflow.md, packages/delivery-wiki-cli/package.json, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_specs: delivery-wiki-readiness
 lane: later
 status: brief
 stage: brief
 priority: 4
 depends_on: none
 prs: []
-next_action: "Complete dual-model brief review and promote to next/ (authorized under Wave-64 R1)"
+next_action: "Verify the complete hook against a trusted release and obtain dual-model review before promotion. Sequence with vault isolation (#1300) because the probe tests overlap."
 worktree_head: null
 updated: 2026-12-31
 ---
@@ -22,17 +22,17 @@ updated: 2026-12-31
 
 ## Goal
 
-Teach `inspectAgyHook` in `skills/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs` to safely recognize Orca's installed `orca-status` `PreToolUse` wrapper (`/bin/sh -c '... ~/.orca/agent-hooks/antigravity-hook.sh ...'` with `{"decision":"allow"}` fallback) so unattended `agy` Supervisor rotations (`session-rotation.mjs` + `env-probe`) do not fail closed with `unverified_pretooluse_hook` on hosts where Orca's status hook is present.
+Teach `inspectAgyHook` in `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs` to safely recognize Orca's installed `orca-status` `PreToolUse` wrapper (`/bin/sh -c '... ~/.orca/agent-hooks/antigravity-hook.sh ...'` with `{"decision":"allow"}` fallback) so unattended `agy` Supervisor rotations (`session-rotation.mjs` + `env-probe`) do not fail closed with `unverified_pretooluse_hook` on hosts where Orca's status hook is present.
 
 ## Scope
 
-- `skills/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs` (plus packaged/synced `wiki-delivery-sync` copies if mirrored by build/sync tests)
-- `tests/delivery-operations-env-probe.test.mjs`
+- `skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe-host.mjs` and the existing AgY readiness fixtures in `tests/delivery-operations-fixture.mjs` and `tests/delivery-operations-env-probe.test.mjs`.
+- Reconcile the narrow exception with the existing static inspection requirement in `delivery-wiki-readiness` and the local environment onboarding guide. Keep version, packaging, installation and documentation changes confined to the mechanical companions in `scope_paths`.
 
 ## Hard Invariants
 
 - **Never loosen `-c` generally:** Arbitrary `sh -c` / `bash -c` / dynamic shell commands MUST continue failing closed (`unverified_pretooluse_hook`), and any `"decision":"ask"` / `"force_ask"` literal or return arm MUST continue returning `blocking_pretooluse_hook`.
-- Match strictly the exact Orca `orca-status` wrapper shape (`ORCA_ANTIGRAVITY_EVENT='PreToolUse' /bin/sh '<home>/.orca/agent-hooks/antigravity-hook.sh'` + fallback `printf '%s\n' '{"decision":"allow"}'`), read the target `antigravity-hook.sh` safely via `agyBytes` (`O_RDONLY | O_NOFOLLOW` + unlinked regular-file boundary), and verify statically that the `PreToolUse)` case arm unconditionally outputs `{"decision":"allow"}` and exits/breaks cleanly before any interactive prompt risk (rejecting any modified/unexpected `antigravity-hook.sh` or `"ask"` / `"force_ask"` occurrence).
+- Recognize only the exact reviewed Orca wrapper and its canonical in-home script. Preserve the existing `agyBytes` checks for file identity, size, links and containment. Validate the entire script against an independently verified release. The installed hook continues with status reporting after its `PreToolUse` case prints `allow`. A match on that case alone cannot prove the rest of the script is safe. Hold on unknown versions or changes anywhere in the file, including after the case. Never derive trust from the local installation alone.
 - Never commit machine-local usernames or absolute paths in fixtures or tracked files.
 
 ## Non-Goals
@@ -41,5 +41,6 @@ Teach `inspectAgyHook` in `skills/wiki-delivery-sync/scripts/wiki-env-probe-host
 
 ## Done Looks Like
 
-- `agyReadiness()` reports `status: "ready"` (`zeroTouchReady: true`) on hosts carrying Orca's unmodified `orca-status` `hooks.json` + `antigravity-hook.sh`, while tampered wrappers, tampered hook scripts, arbitrary `-c` commands, and `"ask"` / `"force_ask"` hooks remain blocked/indeterminate in `tests/delivery-operations-env-probe.test.mjs`.
+- `agyReadiness()` reports `status: "ready"` (`zeroTouchReady: true`) on otherwise eligible hosts carrying the verified release of Orca's unmodified `orca-status` `hooks.json` + `antigravity-hook.sh`, while tampered wrappers, tampered hook scripts, arbitrary `-c` commands, and `"ask"` / `"force_ask"` hooks remain blocked/indeterminate in `tests/delivery-operations-env-probe.test.mjs`.
+- Regression tests cover an unchanged allow case followed by a modified suffix, an unverified script version, unsafe paths and coexisting blockers. Verify the probe never executes the wrapper or script.
 - `npm test`, `npm run build`, and candidate checks pass cleanly.
