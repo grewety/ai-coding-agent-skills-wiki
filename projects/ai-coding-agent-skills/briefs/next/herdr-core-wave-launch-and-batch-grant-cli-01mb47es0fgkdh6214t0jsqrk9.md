@@ -10,13 +10,23 @@ priority: 13
 depends_on: supervisor-stall-guard-and-herdr-alert-01mb5j2p8ttannb4my3q1dbvz2
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/herdr-supervision/spec.md, openspec/specs/release-train-driver-runtime/spec.md, openspec/specs/release-train-supervision/spec.md, tests/herdr-selection.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: herdr-supervision, release-train-driver-runtime, release-train-supervision
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
 next_action: "Run R2 dual-model brief review; promote after #1288 merges"
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.3-astra
+brief_review_at: 2026-12-31
+brief_review_sha256: c81f159591fee70623915217a12f37109ca6531960eea516c8aa8b493105ecc7
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-high
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: c81f159591fee70623915217a12f37109ca6531960eea516c8aa8b493105ecc7
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Default CLI for multi-slot Herdr Core wave launch and batch decision grants
