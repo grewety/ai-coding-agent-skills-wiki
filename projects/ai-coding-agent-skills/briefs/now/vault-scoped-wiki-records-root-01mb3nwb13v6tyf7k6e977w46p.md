@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: xdg-records-layout, delivery-wiki-fleet-status, delivery-wiki-onboarding, external-contribution-intake
 lane: now
 status: brief
-stage: proposing
+stage: frozen
 priority: 15
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: []
-next_action: "Finish Phase 1 charter-v1 freeze review in driver-vault-records; hold Phase 2 execution until active #1289 closes or its selected C1/C2/C3 disposition is executed and clears the shared-file overlap on tests/delivery-operations-supervisor.test.mjs"
-worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
+next_action: "Plan frozen cleanly (charter-v1 R5 0 findings at 0395aab2); hold Phase 2 execution until active #1289 closes or completes C1/C2/C3 disposition freeing tests/delivery-operations-supervisor.test.mjs"
+worktree_head: 0395aab23f0ca254cfc6610d937020850e620db2
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.2-sol
