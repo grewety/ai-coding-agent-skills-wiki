@@ -12,10 +12,10 @@ scope_paths: tests/wave-train-runner-tick.test.mjs, tests/wave-train-runner-tick
 scope_specs: ci-supply-chain, native-test-scheduling
 lane: now
 status: in-progress
-stage: proposing
+stage: implementing
 prs: []
-next_action: "Phase 1 planning (#1276)"
-worktree_head: 4b3aca37ac0b1f2d34eac160f5a6bfe5b5e57331
+next_action: "Phase 2 implementation (#1276)"
+worktree_head: bdebc7da74bbadd1338233c0d37741be1ad7e3d0
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
