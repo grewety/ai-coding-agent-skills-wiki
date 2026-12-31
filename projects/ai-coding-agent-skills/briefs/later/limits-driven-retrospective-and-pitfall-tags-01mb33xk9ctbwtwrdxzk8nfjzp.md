@@ -5,33 +5,34 @@ project: ai-coding-agent-skills
 slug: limits-driven-retrospective-and-pitfall-tags
 change_id: limits-driven-retrospective-and-pitfall-tags-01mb33xk9ctbwtwrdxzk8nfjzp
 github_issue: null
-scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, openspec/specs/delivery-wiki/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/
-scope_specs: delivery-wiki
+scope_paths: skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave-recap.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-wave.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-pitfalls.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/wave-friction.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/AGENTS.md, openspec/specs/delivery-wiki/spec.md, openspec/specs/delivery-wiki-context/spec.md, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, packages/delivery-wiki-cli/package.json, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/delivery-operations.md, docs/claude-installation.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md
+scope_specs: delivery-wiki, delivery-wiki-context
 lane: later
 status: brief
 stage: brief
 priority: 28
-depends_on: supervisor-stage-context-compiler-01mb33xj0nya4gry5gmpxapdz0
+depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: []
-next_action: Confirm promotion and planning authority
+next_action: "Run R2 dual-model brief review; promote after #1287 merges"
 worktree_head: null
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # Change Brief: Limits-Driven Retrospective & Filterable Pitfall Tags (P1.9)
 
-> Tri-model ROI synthesis: eliminates hardcoded headroom drift (49.5 KB vs 46 KB, 50 vs 60 files, 5800 reviewer-only SKILL.md cap) and filters irrelevant OS/harness pitfalls.
+> Consolidates headroom policy alignment across `wiki-heartbeat.mjs` and `wiki-wave-recap.mjs`, plus shared `applies_to` pitfall filtering (`wiki-pitfalls.mjs`).
 
 ## Goal
 
-1. Have `wiki-heartbeat.mjs` and `wave-recap` consume authoritative headroom limits / alerts from `check:candidate` (or `scripts/limits.json`, with portable fallback when absent) instead of hardcoded thresholds.
-2. Add optional structured `applies_to` tags (`platform`, `client`, `stage`) to `runbooks/pitfalls.md` entries and expose `wiki.mjs pitfalls --platform <os> --client <c> --stage <s> --json` so irrelevant OS/harness workarounds stay out of session context.
+1. Extract a shared policy/threshold resolver (within `wiki-pitfalls.mjs` / `wiki-heartbeat.mjs` without growing `wiki.mjs` `46,464 B` or `wiki-wave-recap.mjs` `882` lines past limits) aligned with `scripts/check-candidate.mjs` classification (`46000/50000` expanded vs `49500/54999` default script warn/max, `46/50` vs `46/60` file caps, `5800/6499` char reviewer `SKILL.md` vs `20400/24000` B standard `SKILL.md`, `38250/45000` B specs, warning at `>= warn` and failing above `max`) and verified candidate-evidence provenance in `wiki-wave-recap.mjs` (`headroom_near_miss` without retroactively re-computing historical observations against unrelated current checkouts), preserving validated project overrides, external-store traversal, `13`-entry pitfall warning, and `< 85%` improvement target.
+2. Introduce shared active-rule pitfall parsing/filtering in `wiki-pitfalls.mjs` (registered in `wiki-runtime.mjs` within `<= 60` package files) supporting optional structured `applies_to` tags (`platform`, `client`, `stage`; untagged rules stay universal; malformed tags fail closed or report clearly), and wire `wiki.mjs pitfalls --platform <os> --client <c> --stage <s> --json`, `wiki-context.mjs`, `wiki-wave.mjs`, and `wiki-wave-recap.mjs` to consume it deterministically with mandatory untrusted-prose fencing.
 
 ## Hard Invariants
 
-- The 7 retrospective questions and causal reasoning stay prose.
-- Pitfalls budget (`<= 15` active rules) and `[fix: [[...]]]` / `[external]` tagging remain enforced.
+- Whole-runbook auditing (`needs_pruning`, excess rules, missing tracking tags, shipped fixes, external-rule protection, legacy Markdown compatibility) runs independently of any active display filter—filtering MUST never conceal audit violations or alter pruning eligibility.
+- All 7 retrospective questions, causal reasoning, and Q1 hosted CI timing evidence remain intact.
+- Preserve script byte/line headroom (`wiki-wave-recap.mjs <= 900` lines, `wiki.mjs <= 50,000 B`, `wiki-help.mjs <= 50,000 B` with zero unnecessary byte growth) and `wiki-delivery-sync <= 60` files.
 
 ## Done Looks Like
 
-- Headroom alerts in `heartbeat` and `wave-recap` match `scripts/limits.json` 100%, and `wiki.mjs pitfalls` filters cleanly by platform/client/stage.
+- Headroom alerts in `heartbeat` and `wave-recap` match `scripts/check-candidate.mjs` / `scripts/limits.json` boundaries (when no explicit project override applies), `wiki.mjs pitfalls` + `wiki-context.mjs` filter cleanly by platform/client/stage without suppressing whole-runbook audits, and all 3-OS tests pass.

@@ -7,16 +7,16 @@ change_id: herdr-core-wave-launch-and-batch-grant-cli-01mb47es0fgkdh6214t0jsqrk9
 github_issue: null
 track: loop-improvement
 priority: 13
-depends_on: none
-scope_paths: skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/herdr-supervision/spec.md, tests/, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/
-scope_specs: herdr-supervision
+depends_on: supervisor-stall-guard-and-herdr-alert-01mb5j2p8ttannb4my3q1dbvz2
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/herdr-supervision/spec.md, openspec/specs/release-train-driver-runtime/spec.md, openspec/specs/release-train-supervision/spec.md, tests/herdr-selection.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
+scope_specs: herdr-supervision, release-train-driver-runtime, release-train-supervision
 lane: later
 status: brief
 stage: brief
 prs: []
-next_action: Scope exact files (respecting release-train-supervisor 50/50 file cap) and dual-model brief review before promotion to next/
+next_action: "Run R2 dual-model brief review; promote after #1288 merges"
 worktree_head: null
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # Change Brief: Default CLI for multi-slot Herdr Core wave launch and batch decision grants
@@ -25,26 +25,24 @@ updated: 2026-12-30
 
 ## Goal
 
-Extend `release-train-supervisor` CLI tooling (`driver-prompt.mjs` / existing Herdr Core runner without adding net-new files past the `50/50` package cap) to provide one deterministic command for:
-1. Provisioning N disjoint worktrees from a verified `wave-plan --json` selection, writing per-slot private instruction/decision files under `$RECORDS_ROOT/<change_id>/`, resolving `herdr.space` (and `ovis.workspace` when present) via `hc get "$HC_TERMINAL_ID" --json`, and spawning N `hc run --bg --no-parent --no-notify` Drivers with verified pane identity readback.
-2. Issuing per-change atomic `supervisor-decision.json` grants + `<= 650`-char 1-line triggers across one or multiple active slots cleanly in a single invocation.
+Extend `herdr-core-launch.mjs` (`7,619 B`, primary CLI entry point, reusing `driver-prompt.mjs`, `herdr-windows-run.mjs`, and `handover-write.mjs` with zero net-new files past `50/50`) to provide deterministic `--wave-launch` and `--batch-grant` modes (with side-effect-free `--dry-run` and redacted `--json`):
+1. **Preflighted N-slot `--wave-launch`:** Require approved project/wave selection, verified checkout/base revision, current brief identities, disjoint scopes (`overlap-check` against all active `Now` Drivers + `parallel_companions`), applicable leases/claims, readiness, and separate phase authority BEFORE mutating; provision N linked worktrees cleanly, store private briefs under `$RECORDS_ROOT/changes/<change_id>/`, verify Core identity + caller space (`herdr.space`, inheriting `ovis.workspace` only when space matches), assign unique attempt UUIDs, spawn `hc run --bg --no-parent --no-notify` (`codex --no-daemon -c tui.notifications=false`, qualified `claude`/`agy`), and verify live terminal identity, placement, agent, `cwd`, and `first_message.sent`, holding uncertain slots without automatic replay.
+2. **Scoped `--batch-grant`:** Publish independently authorized `supervisor-decision.json` files atomically under `$RECORDS_ROOT/<change_id>/` (validating `change_id`, `decision_id`, `action`, freshness, checkpoint, freeze-ready `planCommit`/`planDigest` or finish-ready candidate as applicable, with separate private terminal-binding evidence), recheck the bound live session before each literal send, enforce existing `500`-char pointer / `650`-char decision ceiling, and emit monitoring verification requirements in the same turn.
 
 ## Scope
 
-- Extend existing `release-train-supervisor` scripts (0 net-new files in `skills/delivery-operations/release-train-supervisor/`, keeping `<= 50` files and `<= 50,000` bytes per script) with `--wave-launch` and `--batch-grant` modes supporting `--dry-run` and `--json`.
-- Enforce all Herdr Core safety invariants (`--no-parent --no-notify`, `-c tui.notifications=false`, `herdr.space` inheritance, owner-private records root, never mixing grants across changes).
-- Add unit tests with mocked `hc` / worktree lifecycle calls and update `openspec/specs/herdr-supervision/spec.md` + mechanical companions per root `AGENTS.md`.
+- Update `herdr-core-launch.mjs` (plus `driver-prompt.mjs`, `herdr-windows-run.mjs`, `handover-write.mjs` as needed), `references/{herdr,handover,wave-train}.md` (preserving `references/herdr.md` `2` `sh` fences and zero `hc stop`), `SKILL.md`, `skills/delivery-operations/AGENTS.md`, specs (`herdr-supervision`, `release-train-driver-runtime`, and `release-train-supervision` `< 45,000 B`), unit tests with mocked `hc`/worktree calls, and mechanical companions.
 
 ## Hard Invariants
 
-- Never share or broadcast one grant payload across multiple changes: every `supervisor-decision.json` and 1-line trigger remains strictly bound to a single `<change_id>` and target terminal handle.
-- Never omit `--no-parent --no-notify` or `herdr.space` labels on Driver launches, and never touch unrelated operator terminals.
-- Respect `release-train-supervisor <= 50` files and `<= 50,000` bytes per script.
+- Never derive authority from a decision file, trigger, or advisory `wave-plan`; never share or broadcast one grant payload across multiple changes.
+- Preserve both record layouts (`$RECORDS_ROOT/changes/<change_id>/` for briefs and `$RECORDS_ROOT/<change_id>/` for `supervisor-decision.json`) and never touch unrelated operator terminals or clean up partial failures silently.
+- Zero net-new files in `release-train-supervisor` (`50/50`), scripts `<= 50,000 B` (and `<= 900` lines advisory), specs `< 45,000 B`, and all 171 supervisor tests preserved.
 
 ## Non-Goals
 
-- Replacing the unattended `wave-train-runner.mjs tick` engine or modifying legacy POSIX standalone `herdr`.
+- Replacing `wave-train-runner.mjs tick` or modifying legacy POSIX standalone `herdr`.
 
 ## Done Looks Like
 
-- Multi-slot Herdr Core wave launches and per-slot decision grants execute via one framework CLI command across all delivery-wikis with zero ad-hoc scratch launch/grant `.mjs` scripts, verified by unit tests and full 3-OS CI.
+- N-slot Herdr Core wave launch, single/multi-slot atomic decision publication, cross-change rejection, stale-identity rejection, pure `--dry-run`, partial-failure hold/reconciliation, and 3-OS mocked regression tests pass CI cleanly (with live host qualification tracked separately).
