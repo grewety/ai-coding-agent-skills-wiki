@@ -15,7 +15,7 @@ status: brief
 stage: pr-open
 prs: "1293"
 next_action: "Watch rebased PR #1293 3-OS CI and Aikido checks, then merge"
-worktree_head: 31a79e4842a2cc4e7062e25a794013a4be865c55
+worktree_head: c54c25d2bd82428470352564a0b637cce0a318c9
 updated: 2026-12-31
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
