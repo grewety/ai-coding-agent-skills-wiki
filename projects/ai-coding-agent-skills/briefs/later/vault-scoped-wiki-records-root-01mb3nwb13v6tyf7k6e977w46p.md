@@ -16,6 +16,16 @@ prs: []
 next_action: Re-review R3 brief (dual-model) on post-#1287 main before promotion
 worktree_head: null
 updated: 2026-12-31
+brief_review_status: approved
+brief_review_by: codex-gpt-6.2-sol
+brief_review_at: 2026-12-31
+brief_review_sha256: 982b10abc8fca17d09ff380e9c825d4774954f55346ee53f182bcb9e0eeacaf0
+brief_review_family: gpt
+brief_review_2_status: approved
+brief_review_2_by: agy-gemini-4-neon-medium
+brief_review_2_at: 2026-12-31
+brief_review_2_sha256: 982b10abc8fca17d09ff380e9c825d4774954f55346ee53f182bcb9e0eeacaf0
+brief_review_2_family: gemini
 ---
 
 # Change Brief: Isolate default standalone records_root per vault for self-referential projects/wiki
