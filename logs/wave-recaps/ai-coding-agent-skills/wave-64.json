@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-64",
+  "date": "2027-01-01",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "wave64-verification.json",
+    "sha256": "6ca5b3a26195ca3ebb658a480a91db3d9babaa7b65fdc6c85b080ef880636d54"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "wave64-friction.json",
+      "sha256": "1c78a8abfbe2c525f82cffd7c0239831bf3b19b04e0970ab3c1a548f73554b1b"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 0,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "headroom": {
+    "status": "unavailable",
+    "reason": "missing",
+    "legacy_reported": 1
+  },
+  "candidates": [
+    {
+      "change_id": "wave-ci-failure-01mb78qn00bvcednzzwmbbw0dv",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "wave64-friction.json",
+        "sha256": "1c78a8abfbe2c525f82cffd7c0239831bf3b19b04e0970ab3c1a548f73554b1b"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective_notes_count": 4,
+  "retrospective_notes": {
+    "unexpected_footguns": [
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "implementation",
+        "summary": "P1 stalled on five mandatory manifest version mirrors missing from parent inventory. Cross-check harness-manifests parity before sealing a plugin bump. Q1 and R1 now cover the gap."
+      },
+      {
+        "change_id": "operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq",
+        "phase": "implementation",
+        "summary": "Exact operator authority alone returned BRIEF_AUTHORITY_UNVERIFIED. Native brief-continue bound the sealed assessment and ledger, carried 54498 tokens and admitted dispatch after all eight checks. Reuse this route before direct decision attempts and preserve separate scoped commit authority."
+      }
+    ],
+    "preventable_roundtrips": [
+      {
+        "change_id": "operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq",
+        "phase": "implementation",
+        "summary": "Two complete reviews versus two packet sends was ambiguous. AA1 expressly covers required packets within caps. R1 needed seven packets for a 220040 byte patch and 49 changed files. Preserve offline export and cost checks before each launch and record rounds separately from invocations."
+      }
+    ],
+    "headroom_pressure": [
+      {
+        "change_id": "operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq",
+        "phase": "implementation",
+        "summary": "R2 timed out after seven packet reports in a sequential eight-packet export at 600000 ms. Ledger settled all eight. Cumulative 17/20 leaves three, insufficient for another full pass. Timeout and sibling findings exclude framing retry. Forecast full multi-packet wall time and re-review capacity before dispatch. Preserve sealed limits and require independent policy resolution."
+      }
+    ]
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 64 shipped operator-deadlock-recovery (#1302) via PR #1303 (squash-merged as 5930ac78) and Archive PR #1304 (merged as a8e2e1a8), synced installed skills + @grewety/delivery-wiki@1.50.0 across WSL2 & Windows, and held #1301, #1289, and #1300 pending #1302 integration. Critical path on #1302 was 20 review/correction iterations across multi-packet (7-8 packet) Claude Opus 5.6 reviews (18 rounds, including 600s timeout on 8-packet R2) plus two Windows CI test-fixture iterations (PR #1303 18/18 checks completed in ~4m54s after final push 955c42a5; Archive PR #1304 completed in ~57s).",
+    "preventable_roundtrips": "Two Windows-only test fixture bugs on PR #1303 (tests/low-touch-review.test.mjs:1266 missing unconditional chmod 0o400 on win32; tests/delivery-runtime-setup.mjs missing APPDATA/LOCALAPPDATA/XDG_STATE_HOME/XDG_CACHE_HOME isolation inside profile) required two extra CI fix commits after initial push. Also #1301 P1 stalled on 5 missing harness manifest mirrors (plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/{marketplace,plugin}.json). Repeated ad-hoc wave-64-r18 scripts (dispatch-*.mjs, readback-*.py, record-*.py) and standalone packet-check/receipt-readback wrappers remain strong candidates for salvaging into deterministic CLI helpers.",
+    "token_efficiency": "Wave 64 executed 18 Supervisor rotations (wave-64-r1 through r18) cleanly in visible Herdr Core agy panes, keeping context bounded. Multi-packet (7-8 packet) Direct-CLI reviews dominated token and wall-time cost on #1302 (R2 hit 600s timeout after 7/8 packets); splitting large changes or forecasting multi-packet budgets up front reduces rework and repeated full-export sweeps.",
+    "unexpected_footguns": "1) Windows resolveRecordsLayout private-profile failures in tests/delivery-runtime-setup.mjs when outer test-shards env exports XDG_STATE_HOME/XDG_CACHE_HOME; 2) win32 chmod skip in tests/low-touch-review.test.mjs:1266 leaving sealed entry writable; 3) #1301 missing 5 harness manifest mirrors from initial scope_paths; 4) native brief-continue vs direct decision authority requirement (BRIEF_AUTHORITY_UNVERIFIED); 5) 2-complete-reviews vs 2-packet-sends ambiguity in AA1.",
+    "headroom_pressure": "check:candidate on main a8e2e1a8 passes with advisory headroomAlerts: contained-independent-review/spec.md 39,229 B, delivery-wiki/spec.md 41,502 B, release-train-pipeline/spec.md 40,499 B, release-train-supervision/spec.md 42,076 B, README.md 15,417 B, scripts/test-shard.mjs 927 L, win32 2/12 wave-train-runner-tick.test.mjs 205,059 ms, and cumulative skills/autonomous-ai-agents/AGENTS.md 24,456 B & skills/delivery-operations/AGENTS.md 24,470 B (near 24,576 B warn). Already tracked by modernize-candidate-guardrails-and-modularity-caps-01mb844gja5qkre9c7g5cxy4r7 in next/. runbooks/pitfalls.md remains minimal at 7 [external] rules (<= 15).",
+    "unnecessary_interruptions": "Operator was interrupted for Windows CI test-fixture scope grant AT1 (tests/delivery-runtime-setup.mjs outside frozen scope) and earlier multi-round review overrides on #1302, which #1302 itself now codifies into structured operator-selected recovery cycles and Low-finding dispositions.",
+    "plan_overhaul_actions": "Shipped #1302, intaken upgrade-openspec-2-5-0-prerequisites-01mb99dr5hpv7npcv6xpz3dx5e from inbox into later/, audited runbooks/pitfalls.md (7 [external] rules), and prepared to resume the unblocked briefs/now/ chain (#1301 -> #1289 -> #1300) followed by eligible briefs/next/ waves under the +25 wave extension."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "dc0e237b8d4babcc5719a6ee7453f2fb921fc4347151acbc6fee2f377c9d9286",
+        "capability": "contained-independent-review",
+        "head": "a8e2e1a89c96b001660d11887f642021868e073b",
+        "spec": "openspec/specs/contained-independent-review/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "69adbd42ac17c0ec05cd63b61307918a681f1a68ea76c83800e6c084c68cafe9",
+        "capability": "delivery-preflight-automation",
+        "head": "a8e2e1a89c96b001660d11887f642021868e073b",
+        "spec": "openspec/specs/delivery-preflight-automation/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "scripts/shard-weights.json"
+        ]
+      },
+      {
+        "request_id": "35dd6985924e69491fed615011f80584236662b3e18cbab517cd4452160c44bf",
+        "capability": "openspec-planning-and-freeze",
+        "head": "a8e2e1a89c96b001660d11887f642021868e073b",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "wave64-drift-results.json",
+      "sha256": "03b3d596f8d0060594d0bc43fd5f605c66e02fab89790080dca84d18f6d84401"
+    }
+  }
+}
