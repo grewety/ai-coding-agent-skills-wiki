@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "Recovery custody recorded (assess-2, cycles +2/+2, disposition F4 at head d2ca0990); t13y dispatched on wave64-qr2 for F4 wording repair and revalidation before R5 review, F4 closure, freeze, and P1."
+next_action: "qr2 F4 wording repair verified and recorded in recovery ledger (0000000006.json, head 37f4fe2d, corrections 4/5); R5 review prepare blocked at observeDirectRuntime (claude 2.1.357 --help spawns reg.exe on WSL2 with postLeaderGraceMs=0 -> surviving-descendants) — awaiting Decision Card A."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
