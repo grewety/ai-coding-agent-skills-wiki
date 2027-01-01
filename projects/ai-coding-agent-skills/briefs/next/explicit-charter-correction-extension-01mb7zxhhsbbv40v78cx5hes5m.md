@@ -9,7 +9,7 @@ scope_specs: openspec-planning-and-freeze
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/orchestration-core.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-schemas.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/software-development/openspec-delivery/scripts/operator-planning.mjs, tests/approach-convergence.test.mjs, tests/operator-workflow.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/orchestration-corrections.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/software-development/openspec-delivery/references/delivery-policy.md, openspec/specs/openspec-planning-and-freeze/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 priority: 13
 depends_on: none
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []
