@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: implementing
+stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "Final C1 correction in progress for wiki dry-run coverage, native root checks, fallback preconditions and overlapping umask restoration. Verify the full mask and coverage matrix, then run independent Stage 2 review on the corrected commit. Publication held."
-worktree_head: 8e510622ca84cde1002758a0b74397c0e2d814f6
+next_action: "Final C1 correction committed. All eight normal and coverage runs passed with 216 source paths and 171 supervisor registrations preserved. Independent Stage 2 R2 pending. Publication held."
+worktree_head: a08dea0463336cc8443b6b193f6febd9fb416da7
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
