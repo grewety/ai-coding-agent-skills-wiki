@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Await Decision Card AM. R13 resolved both repair findings but reported a High on run token accounting across phases and candidates and a Medium on finish custody with a custom records layout. Native capture still refused the retained fixture paths. AL1 is exhausted. Hold publication and all three dependent changes."
+next_action: "AM1 grants correction 14 for the R13 token accounting and finish custody findings after Supervisor rotation. Retain the two fixture permissions and separate native refusal. Require six gates, zero extended failures, clean OpenGrep and one standalone R14. Keep publication and the three dependent changes paused."
 worktree_head: c56b96515d55a4f5a53b285089661aa2522ba8fc
 updated: 2027-01-01
 depends_on: none
