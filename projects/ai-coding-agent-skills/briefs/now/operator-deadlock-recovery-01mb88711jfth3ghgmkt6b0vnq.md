@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "R1 fixes passed local gates and the changed-code scan. Verify the complete successor in the second and final authorized review. Keep publication and earlier changes held."
+next_action: "Hold after the second authorized review timed out on packet eight. Partial reports flag six items. The installed policy requires a complete review, but only three of twenty packet slots remain. Preserve the candidate, all charges and the three earlier holds pending a separate recovery decision. No publication."
 worktree_head: 95c8355fefb2552a24d99ebcd6d7293f47514f0e
 updated: 2027-01-01
 depends_on: none
