@@ -13,9 +13,9 @@ lane: now
 status: brief
 stage: implementing
 prs: []
-next_action: "Unblocked by #1308 (0ece3eb3). deliveryCommand(decision, dispatch) returned action: dispatch; launched Phase 2 Driver drv-1301-p1 in -qr1 (68c3012d) to reconcile wave64-p1 implementation + 5 mirror manifests + nested fixtureTest parity and run all gates."
-worktree_head: 68c3012ddaa18fd860040565188e402c32a30de9
-updated: 2027-01-01
+next_action: "P1 Driver drv-1301-p1 committed 861573c7 in -qr1 (all Goal Contract checks green, Hermes v19 parity 0 added_findings, opengrep-cli 0/114 findings). Rotating to wave-65-r3 after context compaction; successor to check tasks.md checkbox vs initialCandidate planning-inputs invariant, draft/ingest advance(implementation->review), run R1 claude-opus-5-6 + mcode review, rebase onto 0ece3eb3, PR -> CI -> merge -> archive -> install -> brief-ship."
+worktree_head: 861573c7a33337fdbd2858ac4dc4ae8a4d7470c7
+updated: 2027-01-02
 ---
 
 # Allow one explicitly authorized charter correction after exhaustion
