@@ -13,7 +13,7 @@ stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "Decision I pending. H1 gates passed, but independent review reproduced an archive regression and acceptance of Git symlink entries. Six corrections and four H1 reviews used. F1 withheld. Vault isolation (#1300) stays frozen."
+next_action: "I1 approved one correction for the verified archive and Git mode regressions and review gaps. Refreeze if required, rerun all gates and independent review, then apply F1 only on success. Vault isolation (#1300) stays frozen."
 worktree_head: dbf4f87c1139aacf39a23abe9dc79561b7101774
 updated: 2027-01-01
 brief_review_status: approved
