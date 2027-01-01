@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: finish-blocked
+stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "F1 authorized 6f06d533. Publication held for Decision G. The original freeze predates the C1 amendment, and the amended plan lacks an integrated parent. Single-change finish also requires current spec promotion before publication. Preserve the reviewed head and keep vault isolation (#1300) frozen."
-worktree_head: 6f06d5339ae511ec48d90f3a28531ed6d4cdb074
+next_action: "G1 approved one correction to refreeze the amended plan on main and promote the current spec before publication. Preserved 6f06d533. Repeat exact candidate gates and independent review before applying F1 to the verified replacement. Keep vault isolation (#1300) frozen."
+worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
