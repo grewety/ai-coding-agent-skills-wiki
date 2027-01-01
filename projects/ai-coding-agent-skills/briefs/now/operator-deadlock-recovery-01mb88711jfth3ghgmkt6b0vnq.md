@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: implementing
 prs: []
-next_action: "The operator approved the exact frozen plan, bounded local execution and separate scoped commits. Verify the regression and all candidate gates before Stage 2. Limit review to two Claude Opus 5.6 host OAuth disclosures. Stop for publication authority and keep the three earlier changes held until integration."
-worktree_head: 4e2f040ea9fc3907154db2774c34b190628c75a0
+next_action: "Local candidate gates passed. Resolve the accounting-field scan findings in both packages, rerun gates and scan, then verify Stage 2 under the existing two-review limit. Keep publication and earlier changes held."
+worktree_head: 6e19c9a67930dc398ef397b79ad771a1eefaf5eb
 updated: 2027-01-01
 depends_on: none
 ---
