@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: observe-direct-runtime-post-leader-grace
 change_id: observe-direct-runtime-post-leader-grace-01mb9gnzhyyerdyd5m8aw26jnh
-github_issue: 1305
+github_issue: "1305"
 scope_specs: contained-independent-review
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/bounded-worker.py, tests/review-direct-runtime.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/bounded-worker.test.mjs, openspec/specs/contained-independent-review/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 priority: 11
 depends_on: none
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: review
-prs: [1306]
+prs: "1306, 1307"
 next_action: "R2 Claude Opus 5.6 exact-candidate review clean (Verdict: No findings); PR #1306 opened at 0c8dd33a; watching Ubuntu/macOS/Windows CI and Aikido checks."
 worktree_head: 0c8dd33a7f24493f9d3b6c67bf770742a9ec207d
 updated: 2027-01-01
+shipped_date: 2027-01-01
+shipped_commit: 26174fe9bddf5fddbe6a88de076bf50e1f18f04e
+review_gates_required: none
+receipt_sha256: f606d7ff4ea57e1b6c388386e19aa00fab914455cb9333a49cb23f08c011b33b
+summary: Add bounded <=250ms post-leader grace (and clean-exit SIGPIPE handling) for Linux metadata capability probes; passes claude 2.1.358 live.
 ---
 
 # Change Brief: Add bounded post-leader grace to observeDirectRuntime metadata checks
