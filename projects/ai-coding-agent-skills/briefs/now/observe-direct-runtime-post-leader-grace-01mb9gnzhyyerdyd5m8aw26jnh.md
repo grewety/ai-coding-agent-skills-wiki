@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: observe-direct-runtime-post-leader-grace
 change_id: observe-direct-runtime-post-leader-grace-01mb9gnzhyyerdyd5m8aw26jnh
-github_issue: null
+github_issue: 1305
 scope_specs: contained-independent-review
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/bounded-worker.py, tests/review-direct-runtime.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/bounded-worker.test.mjs, openspec/specs/contained-independent-review/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 priority: 11
 depends_on: none
 lane: now
 status: brief
-stage: brief
+stage: planning
 prs: []
-next_action: "Approved (A2) for immediate Wave 65 execution from origin/main a8e2e1a8 while #1301, #1289, and #1300 remain held."
-worktree_head: null
+next_action: "GitHub #1305 and linked worktree created at a8e2e1a8; launching fresh Codex Driver for Phase 1 proposal/design/spec/tasks."
+worktree_head: a8e2e1a89c96b001660d11887f642021868e073b
 updated: 2027-01-01
 ---
 
