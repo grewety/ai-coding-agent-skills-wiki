@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Correction 15 (6a728420) passed all six detached gates, 462 scoped + 60 docs + 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R15 resolved R14 M1 and returned High 0, Medium 1 (N1 charter cumulative vs planning count), Low 2 (N2 offline post-transition spend, N3 status/decision source-phase open IDs). Decision Card AO pending operator decision; keep publication and #1301/#1289/#1300 held."
-worktree_head: 6a728420199dc6a81d5299c50ec8d688f471d148
+next_action: "Correction 16 (30a491fd) passed all six detached gates, 467 scoped + 60 docs + 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R16 closed at High 0, Medium 0, Low 2 (Low 1 offline same-ledger-phase advance clearing execution rounds/runTokens; Low 2 status with finishCheckpoint or planning open F4 throwing instead of returning hold status), 0 coverage gaps. Decision Card AP pending operator approval to fix both concrete Low findings before publication; keep publication and #1301/#1289/#1300 held."
+worktree_head: 30a491fd86607c7d7e9410f3e748960e42a4aaab
 updated: 2027-01-01
 depends_on: none
 ---
