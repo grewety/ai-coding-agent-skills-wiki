@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: implementing
+stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "E1 approved and dispatched for inherited setgid and host marker isolation. Verify both reproductions, repeat all C1 gates and obtain independent review of the corrected commit. Publication and vault isolation (#1300) remain on hold."
-worktree_head: a08dea0463336cc8443b6b193f6febd9fb416da7
+next_action: "E1 committed. Both Linux reproductions and all eight C1 matrix runs passed. Independent Stage 2 review pending on the corrected commit. Publication and vault isolation (#1300) remain on hold."
+worktree_head: 6f06d5339ae511ec48d90f3a28531ed6d4cdb074
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
