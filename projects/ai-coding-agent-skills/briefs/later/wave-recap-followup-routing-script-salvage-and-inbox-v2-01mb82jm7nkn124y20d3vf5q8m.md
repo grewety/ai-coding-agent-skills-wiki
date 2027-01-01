@@ -48,6 +48,7 @@ Close the end-of-wave recap follow-up gap so `wave-recap` and `release-train-sup
    - Update `release-train-supervisor` (`SKILL.md`, `references/self-improvement-loop.md`, `references/wave-train.md`, `wave-recap-proof.mjs`, `runner-integration.mjs`) so that:
      - Under active `auto_approve` / Wave-Train mode, non-destructive recap routing (committed recap, portfolio-split `Later` briefs, and sanitized `inbox-submit` to `openspec-delivery` inbox) executes automatically without operator confirmation.
      - The legacy direct-write `skills_wiki_root` relay is unified onto the target-hosted `inbox-submit` bus (eliminating uncommitted writes in external checkouts).
+     - Q5 (`headroom_pressure`) includes the standing **guardrail-fitness audit rule**: whenever any cap/guardrail triggers or crowds headroom, test whether it reflects a real external/platform cliff vs. an outdated self-imposed cap and route a guardrail-modernization brief instead of contorting code or prose.
      - Every actionable recap finding has an audited disposition recorded in the recap artifact (`upstream_inbox`, `project_brief`, `merged_into`, `pitfall`, or `no_action`).
 
 ## Hard Invariants
