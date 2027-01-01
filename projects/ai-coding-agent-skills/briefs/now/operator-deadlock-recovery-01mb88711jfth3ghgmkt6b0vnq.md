@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Correction 14 (dc6e5bc3) passed all six detached gates, 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R14 returned High 0, Medium 1 (live allowance/reviewRecovery/sharedCorrectionLimit still read unreconciled held runTokens after phase/candidate change), Low 0. Decision Card AN pending operator decision; keep publication and #1301/#1289/#1300 held."
-worktree_head: dc6e5bc387bd011002e7d18e9ed2610aeee5396f
+next_action: "Correction 15 (6a728420) passed all six detached gates, 462 scoped + 60 docs + 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R15 resolved R14 M1 and returned High 0, Medium 1 (N1 charter cumulative vs planning count), Low 2 (N2 offline post-transition spend, N3 status/decision source-phase open IDs). Decision Card AO pending operator decision; keep publication and #1301/#1289/#1300 held."
+worktree_head: 6a728420199dc6a81d5299c50ec8d688f471d148
 updated: 2027-01-01
 depends_on: none
 ---
