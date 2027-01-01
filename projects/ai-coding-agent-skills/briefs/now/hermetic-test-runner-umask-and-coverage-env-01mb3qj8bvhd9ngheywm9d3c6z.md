@@ -5,7 +5,7 @@ project: ai-coding-agent-skills
 slug: hermetic-test-runner-umask-and-coverage-env
 change_id: hermetic-test-runner-umask-and-coverage-env-01mb3qj8bvhd9ngheywm9d3c6z
 github_issue: 1289
-scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cli-compatibility.mjs, tests/openspec-metadata.test.mjs, tests/git-environment.test.mjs, tests/wave-train-runner-tick-helpers.mjs, tests/native-test-scheduling.test.mjs, tests/delivery-operations-supervisor.test.mjs, openspec/specs/test-runner-isolation
+scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cli-compatibility.mjs, tests/openspec-metadata.test.mjs, tests/git-environment.test.mjs, tests/wave-train-runner-tick-helpers.mjs, tests/native-test-scheduling.test.mjs, tests/delivery-operations-supervisor.test.mjs, openspec/specs/test-runner-isolation, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, CONTRIBUTING.md
 scope_specs: none
 lane: now
 status: brief
@@ -39,7 +39,8 @@ brief_review_2_family: gemini
 
 ## Scope
 
-- `tests/test-shards.mjs`, `tests/test-shard.test.mjs`, `tests/openspec-cli-compatibility.mjs`, `tests/openspec-metadata.test.mjs`, `tests/git-environment.test.mjs`, `tests/wave-train-runner-tick-helpers.mjs`, `tests/native-test-scheduling.test.mjs`, `tests/delivery-operations-supervisor.test.mjs`, and new ADDED-Requirements capability `openspec/specs/test-runner-isolation/spec.md` (created canonically at archive; `scope_specs` stays `none` pre-ship to pass `wave-plan --readiness-lint` and updates to `test-runner-isolation` at `brief-ship` for `wave-recap` drift audit).
+- `tests/test-shards.mjs`, `tests/test-shard.test.mjs`, `tests/openspec-cli-compatibility.mjs`, `tests/openspec-metadata.test.mjs`, `tests/git-environment.test.mjs`, `tests/wave-train-runner-tick-helpers.mjs`, `tests/native-test-scheduling.test.mjs`, `tests/delivery-operations-supervisor.test.mjs`, and new ADDED-Requirements capability `openspec/specs/test-runner-isolation/spec.md` (promoted before publication per G1; `scope_specs` stays `none` pre-ship to pass `wave-plan --readiness-lint` and updates to `test-runner-isolation` at `brief-ship` for `wave-recap` drift audit).
+- H1 covers `scripts/check-candidate.mjs`, `tests/check-candidate.test.mjs` and `CONTRIBUTING.md`. Allow a new capability only when one unambiguous active delta yields the exact current spec, including its identity, purpose and all requirements. Keep rejecting edits to existing capabilities, partial or mismatched promotions and unsafe inputs.
 
 ## Hard Invariants
 
