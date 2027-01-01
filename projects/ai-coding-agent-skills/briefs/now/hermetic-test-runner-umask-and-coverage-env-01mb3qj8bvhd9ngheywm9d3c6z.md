@@ -13,7 +13,7 @@ stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "Final C1 correction committed. All eight normal and coverage runs passed with 216 source paths and 171 supervisor registrations preserved. Independent Stage 2 R2 pending. Publication held."
+next_action: "Await operator decision on the exhausted C1 correction budget (3 of 3). Opus R2 and MiniMax-M4 confirmed two reproduced failures in Linux scratch selection with inherited setgid and a host marker above the test fixture. All eight standard runs passed. Keep publication and vault isolation (#1300) on hold."
 worktree_head: a08dea0463336cc8443b6b193f6febd9fb416da7
 updated: 2027-01-01
 brief_review_status: approved
