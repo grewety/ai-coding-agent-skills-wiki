@@ -4,16 +4,16 @@ type: brief
 project: ai-coding-agent-skills
 slug: operator-deadlock-recovery
 change_id: operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq
-github_issue: null
+github_issue: 1302
 scope_specs: openspec-planning-and-freeze, contained-independent-review, delivery-preflight-automation
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/, skills/software-development/openspec-delivery/, openspec/specs/openspec-planning-and-freeze/spec.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, tests/approach-convergence.test.mjs, tests/orchestration-corrections.test.mjs, tests/review-candidate.test.mjs, tests/review-direct-receipts.test.mjs, tests/operator-workflow.test.mjs, tests/delivery-preflight.test.mjs, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, .cursor-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, docs/openspec-review-configuration.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
-lane: next
+lane: now
 priority: 1
 status: brief
-stage: brief
+stage: planning
 prs: []
 next_action: "V1 authorizes independent recovery planning in manual Wave 64. Use the integrated parent and separate limits. Keep charter correction (#1301) and the other changes held. Require independent review and verified integration before use."
-worktree_head: null
+worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 depends_on: none
 ---
