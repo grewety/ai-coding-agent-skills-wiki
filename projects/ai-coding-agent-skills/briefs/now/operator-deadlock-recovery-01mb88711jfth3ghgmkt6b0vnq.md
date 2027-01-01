@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AJ1 grants correction 11 on the three R10 findings and retains both fixture permissions. Require six gates, zero extended failures, clean OpenGrep and one standalone R11. Preserve the native refusal separately. Keep publication and the three dependent changes paused."
-worktree_head: 71162582851a3b6e3a7afb8468dbf5543490e853
+next_action: "AJ1 correction 11 committed. Extended suite passed with zero failures. Verify committed gates, retained native scope refusal and OpenGrep before one standalone R11. Keep publication and the three dependent changes paused."
+worktree_head: 709f712c529bee4456d3b1b9a32532e33e998286
 updated: 2027-01-01
 depends_on: none
 ---
