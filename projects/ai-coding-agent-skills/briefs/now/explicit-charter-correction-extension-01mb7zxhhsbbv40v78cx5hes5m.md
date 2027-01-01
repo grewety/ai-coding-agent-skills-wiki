@@ -6,14 +6,14 @@ slug: explicit-charter-correction-extension
 change_id: explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m
 github_issue: 1301
 scope_specs: openspec-planning-and-freeze
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/orchestration-core.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-schemas.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/software-development/openspec-delivery/scripts/operator-planning.mjs, tests/approach-convergence.test.mjs, tests/operator-workflow.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/orchestration-corrections.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/software-development/openspec-delivery/references/delivery-policy.md, openspec/specs/openspec-planning-and-freeze/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/orchestration-core.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-schemas.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/software-development/openspec-delivery/scripts/operator-planning.mjs, tests/approach-convergence.test.mjs, tests/operator-workflow.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/orchestration-corrections.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/software-development/openspec-delivery/references/delivery-policy.md, openspec/specs/openspec-planning-and-freeze/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .agents/plugins/marketplace.json, .cursor-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json
 priority: 13
 depends_on: none
 lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "P1 paused before commit. The frozen scope omits five required core version pins. Preserve the draft and ledger pending a scope decision, renewed planning review and exact approval. Resolve fixture timing and two new Hermes findings before candidate review. Hold spec promotion and publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+next_action: "Q1 and R1 approved five version-only companion pins and local spec sync. Preserve the P1 draft and ledger, revalidate the revised plan, obtain fresh independent review and exact reapproval, then resume bounded local execution through finish-ready. No publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
 worktree_head: 364896193990ba5dfca6f65b529d6d7836d9aa98
 updated: 2027-01-01
 ---
@@ -29,6 +29,8 @@ Allow a Supervisor with separate, explicit operator authority to submit one furt
 Keep the extension rule in the autonomous review package. Carry its evidence through the sealed approach request, packet identity, receipt and replay. Check the independently held grant at the OpenSpec delivery boundary. Cover both the portable reviewer and the actual delivery path, including a previously retained three-cycle record. Update the planning and freeze capability and current operator guidance.
 
 Pre-approved mechanical companions are limited to affected version pins, package metadata, release notes, guides and inventory tests in the declared paths. Keep unrelated content intact.
+
+The two single-root catalogs and three root manifests may change only to match the Claude core bundle version. Sync only the approved planning and freeze delta into its current spec locally.
 
 ## Hard Invariants
 
