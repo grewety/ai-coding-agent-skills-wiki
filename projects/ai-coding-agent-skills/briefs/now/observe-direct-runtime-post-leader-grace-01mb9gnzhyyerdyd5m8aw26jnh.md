@@ -11,10 +11,10 @@ priority: 11
 depends_on: none
 lane: now
 status: brief
-stage: implementing
-prs: []
-next_action: "Bootstrap R1 planning review clean (Verdict: No findings); plan frozen at 533d170b; dispatching Phase 2 implementation in t14m."
-worktree_head: 533d170b5783d8e6663eed96b6a44f35bd2a61ad
+stage: review
+prs: [1306]
+next_action: "R2 Claude Opus 5.6 exact-candidate review clean (Verdict: No findings); PR #1306 opened at 0c8dd33a; watching Ubuntu/macOS/Windows CI and Aikido checks."
+worktree_head: 0c8dd33a7f24493f9d3b6c67bf770742a9ec207d
 updated: 2027-01-01
 ---
 
