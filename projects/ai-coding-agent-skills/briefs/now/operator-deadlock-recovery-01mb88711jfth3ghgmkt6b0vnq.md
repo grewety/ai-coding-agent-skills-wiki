@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Standalone R4 covered all 58 files. Three Medium findings block review-phase corrections, post-merge closeout and explicit review admission under unversioned policies. A fixable Low finding affects acceptance of completed corrections after grant expiry. Hold for operator authority for correction 5 and a fresh review. Keep publication and the three dependent changes paused."
+next_action: "Operator AD1 authorized one bounded fifth correction for all four R4 findings with end-to-end lifecycle tests, all six gates, a clean OpenGrep scan and one standalone full R5. Keep all review records intact, publication paused and the three dependent changes held."
 worktree_head: e123a8fa00c930cae727bf41055ccf4dafa6a513
 updated: 2027-01-01
 depends_on: none
