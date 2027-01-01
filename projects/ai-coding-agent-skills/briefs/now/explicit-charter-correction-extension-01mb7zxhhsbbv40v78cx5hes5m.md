@@ -13,8 +13,8 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "Q1 and R1 approved five version-only companion pins and local spec sync. Preserve the P1 draft and ledger, revalidate the revised plan, obtain fresh independent review and exact reapproval, then resume bounded local execution through finish-ready. No publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
-worktree_head: 364896193990ba5dfca6f65b529d6d7836d9aa98
+next_action: "Q1 and R1 revised draft passed strict validation, issue metadata and offline admission. Await explicit authorization to transmit the sealed planning packet to Anthropic for Claude review. Preserve the P1 draft and ledger. Require fresh review and exact reapproval before local execution and spec sync. No publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
 
