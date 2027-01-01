@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AK1 grants correction 12 for all three R11 findings and retains both fixture permissions. Require six gates, zero extended failures, clean OpenGrep and one standalone R12. Preserve the native refusal separately. Keep publication and the three dependent changes paused."
-worktree_head: 709f712c529bee4456d3b1b9a32532e33e998286
+next_action: "AK1 correction 12 committed. Extended suite passed with zero failures. Verify committed gates, retained native scope refusal and OpenGrep before one standalone R12. Keep publication and the three dependent changes paused."
+worktree_head: b52312d49541a7cb6997a2b838b40535ccfefea9
 updated: 2027-01-01
 depends_on: none
 ---
