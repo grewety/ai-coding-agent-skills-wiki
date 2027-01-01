@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AH2 correction 9 is committed locally. Verify six gates and OpenGrep for R9. Include two extended test failures caused by missing push-trigger context in the review. Publication and the three dependent changes remain paused."
+next_action: "R9 confirmed all three R8 fixes. Hold for Decision Card AI after two Medium findings on assessor independence and two failing push-trigger fixtures, plus one Low on delegated delivery during finish. No further correction or review authorized. Publication and the three dependent changes remain paused."
 worktree_head: 0c23c9f21cb6b45ae114ae0ffa865ce334ede6c0
 updated: 2027-01-01
 depends_on: none
