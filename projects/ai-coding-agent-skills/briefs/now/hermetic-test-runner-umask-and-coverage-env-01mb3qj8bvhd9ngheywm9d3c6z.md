@@ -13,7 +13,7 @@ stage: reviewing
 priority: 14
 depends_on: none
 prs: []
-next_action: "C1 charter passed. Stage 2 Opus R1 raised three Low findings on native scratch checks, wiki dry-run coverage and fallback tests. AgY second opinion blocked by unverified Orca hook. Keep the candidate fixed pending that review, then correct and re-gate."
+next_action: "C1 charter passed. MiniMax-M4 confirmed all three Opus findings and added overlapping umask restoration. Correct wiki dry-run coverage, native root checks, fallback preconditions and mask restoration together, then re-gate before publication."
 worktree_head: 8e510622ca84cde1002758a0b74397c0e2d814f6
 updated: 2027-01-01
 brief_review_status: approved
