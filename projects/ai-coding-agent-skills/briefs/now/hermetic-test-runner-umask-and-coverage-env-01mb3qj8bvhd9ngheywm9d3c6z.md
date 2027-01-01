@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: review
+stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "J1 approved. Retry the I1 second opinion and refreeze for correction 8 of 8. Require all gates and independent acceptance before F1. Vault isolation (#1300) stays frozen."
-worktree_head: 7a9e80041ead0663751bd5f4374c485a28d34ff6
+next_action: "Decision K pending. J1 draft passed strict validation. Charter-v1 stopped before review at 3 of 3 plan corrections and the frozen I1 contract has used 7 of 7 implementation corrections. Preserve all four heads and the unchecked draft. Hold F1 and vault isolation (#1300)."
+worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
