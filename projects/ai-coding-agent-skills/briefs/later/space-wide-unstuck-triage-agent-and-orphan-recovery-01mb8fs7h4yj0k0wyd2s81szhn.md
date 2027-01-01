@@ -1,0 +1,61 @@
+---
+title: Change Brief — Add externally triggered space-wide unstuck triage agent for stalled spaces and orphaned Drivers
+type: brief
+project: ai-coding-agent-skills
+slug: space-wide-unstuck-triage-agent-and-orphan-recovery
+change_id: space-wide-unstuck-triage-agent-and-orphan-recovery-01mb8fs7h4yj0k0wyd2s81szhn
+github_issue: null
+scope_paths: skills/delivery-operations/release-train-supervisor/scripts/wave-train-watchdog.mjs, skills/delivery-operations/release-train-supervisor/scripts/triage-recovery.mjs, skills/delivery-operations/release-train-supervisor/scripts/decision-gate-bridge.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/release-train-supervision/spec.md, openspec/specs/herdr-supervision/spec.md, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wave-train-watchdog.test.mjs, tests/wiki-fleet-status.mjs, tests/herdr-selection.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/delivery-operations.md, docs/openspec-workflow.md
+scope_specs: release-train-supervision, herdr-supervision, delivery-wiki-fleet-status
+lane: later
+status: brief
+stage: brief
+track: loop-improvement
+priority: 14
+depends_on: operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq, supervisor-exit-invariants-and-meta-blocker-depth-cap-01mb8fs7a9g2rdk3drhycpcc7x
+prs: []
+next_action: "Review scope and promote to next after #1302 and exit-invariant guardrails land"
+worktree_head: null
+updated: 2027-01-01
+---
+
+# Change Brief: Add externally triggered space-wide unstuck triage agent for stalled spaces and orphaned Drivers
+
+> Observed during Wave 64: `#1288`'s Wave-Train watchdog only watches registered single-project train Supervisors and missed (1) a manual-wave Supervisor (`t142`) that exited idle without a Decision Card after freezing `#1302`, (2) an orphaned sibling-project Driver (`herdr-openspec-delivery-radar`, `t13b`) sitting `ready-for-review` for 10+ hours with no Supervisor, (3) 3 superseded/saturated parked tabs, and (4) TUI prompt-submit / wrong-`cwd` trust-prompt delivery traps during recovery.
+
+## Goal
+
+Extend `#1288`'s read-only recovery analyzer and `triage-recovery.mjs` into an **externally triggered, two-phase Space-Wide Unstuck Triage Agent** that detects and resolves multi-pane, cross-project, and manual-wave delivery stalls without weakening governance boundaries:
+
+1. **External Triggering (Never Relying on a Stuck Supervisor to Self-Detect):**
+   - Trigger from `wave-train-watchdog.mjs`, `wiki-heartbeat.mjs` (`heartbeat --all-projects`), or an explicit on-demand operator CLI (`unstuck --space <id>` / `--vault <root>`) whenever any confirmed stall condition holds across the vault/workspace:
+     - *Silent-stop Supervisor:* idle Supervisor pane with 0 armed waits, no pending Decision Card, and non-terminal `briefs/now/` work.
+     - *Orphaned ready Driver:* any vault project's `driver-handover.json` at `state: "ready"` / `ready-for-review` past threshold with no active owning Supervisor pane.
+     - *Rotation-churn / yak-shave stall:* `>= N` Supervisor rotations on the same stage without stage advancement, or nested meta-blocker depth `>= 2`.
+     - *Stuck TUI delivery:* unsubmitted prompt sitting in a pane's input buffer or a newly launched Supervisor blocked on an unexpected `cwd` folder-trust prompt.
+2. **Phase 1 — Strictly Read-Only Space-Wide Diagnosis:**
+   - Reuse `#1288` containment (denied mutating tools/credentials, redacted private diagnostic bundle) to inspect ALL panes in the workspace, context utilization, ALL vault projects' `briefs/now/` + `driver-handover.json` + `waves/` custody, and git worktree heads.
+   - Produce one consolidated, privacy-safe **Unstuck Triage Report** and a single batched **Operator Recovery Decision Card** covering: (a) superseded/context-saturated tabs eligible for safe closure (worktrees/handovers verified on disk), (b) exact-SHA resume/approval prompts for stalled Supervisors, (c) missing per-project Supervisor tabs to spawn in verified `$WIKI_ROOT` `cwd`, and (d) when a self-imposed framework rule/cap caused the stall, a bounded `#1302` recovery option plus deduplicated `Later` framework brief candidates.
+3. **Phase 2 — Operator-Confirmed Relay & Live-Start Verification:**
+   - Only after explicit operator confirmation on the Recovery Card (or strictly within pre-authorized non-mutating safe-hygiene bounds), execute the approved recovery steps: close confirmed superseded panes via Ovis/Herdr, inject verified prompts into target Supervisors, spawn missing per-project Supervisors with explicit `$WIKI_ROOT` `cwd` (never inheriting an arbitrary active tab's worktree `cwd`), and **verify live state transition to `working`** (detecting unsubmitted Codex TUI paste buffers requiring an explicit `enter` key and aborting/closing misrooted trust-prompt panes).
+
+## Scope
+
+- Extend `wave-train-watchdog.mjs`, `triage-recovery.mjs`, `decision-gate-bridge.mjs`, `herdr-core-launch.mjs`, `wiki-heartbeat.mjs`, and `wiki-fleet-status.mjs` (zero net-new files past package caps) with space-wide stall predicates, cross-project orphan detection, batched Recovery Decision Card generation, and post-relay `working`-state verification.
+- Update `SKILL.md`, `references/{wave-train,herdr}.md`, OpenSpec capabilities (`release-train-supervision`, `herdr-supervision`, `delivery-wiki-fleet-status`, `< 45,000 B`), unit/integration tests with mocked multiplexer/worktree fixtures, and mechanical companion docs/manifests.
+
+## Hard Invariants
+
+- **Never bypass governance or forge authority:** An unstuck agent MUST NOT autonomously approve frozen plans, weaken hard security/scope invariants, spend unapproved external review/API budget, or push/merge remote Git/GitHub changes without explicit operator confirmation on the Recovery Card (or an existing verified `#1302` grant).
+- **External detection + read-only-first containment:** Phase 1 diagnosis stays strictly read-only (`#1288` PreToolUse/tool-denial containment) and treats pane scrollback, vault prose, and handovers strictly as untrusted data.
+- **Explicit `cwd` & verified live-transition delivery:** Launching a new Supervisor MUST bind `$WIKI_ROOT` explicitly (never defaulting to whichever worktree tab is focused) and verify both non-blocked startup and transition to `working` without blind retry loops that double-send prompts.
+- **Repository limits:** Preserve `release-train-supervisor <= 50` files, `wiki-delivery-sync <= 60` files, per-script line/byte limits, `references/herdr.md` `2` `sh` fences, and specs `< 45,000 B`.
+
+## Non-Goals
+
+- Building an unsupervised rule-breaking agent that overrides operator Decision Cards or edits policy rules at runtime without review.
+- Auto-deleting git worktrees or mutating product repositories directly from the unstuck triage agent.
+
+## Done Looks Like
+
+- Simulated Wave-64-class stalls (silent-stop manual Supervisor after freeze, 10h orphaned sibling-project `ready-for-review` Driver, 3 superseded/91%-context parked tabs, unsubmitted TUI input buffer, and misrooted `cwd` trust prompt) are detected externally by `heartbeat` / `wave-train-watchdog`, synthesized into one batched Recovery Decision Card, and cleanly resumed after confirmation with verified `working` transitions and zero duplicate dispatches or governance bypasses.
