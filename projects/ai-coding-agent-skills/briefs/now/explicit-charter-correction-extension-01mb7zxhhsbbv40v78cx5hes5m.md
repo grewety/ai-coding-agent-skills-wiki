@@ -11,9 +11,9 @@ priority: 13
 depends_on: none
 lane: now
 status: brief
-stage: frozen
+stage: implementing
 prs: []
-next_action: "Ingested t13z signed advance-signed.json into 0000000008.json (head 7b15ace6, phase implementation, candidate 68c3012d). Paused at Decision Card A: installed #1302 openspec-delivery (26174fe9) rejects post-advance implementation dispatch (RECOVERY_UNVERIFIED / Missing current phase allowance, node_modules ignored check, and state.candidate pinned to plan SHA before C1)."
+next_action: "Unblocked by #1308 (0ece3eb3). deliveryCommand(decision, dispatch) returned action: dispatch; launched Phase 2 Driver drv-1301-p1 in -qr1 (68c3012d) to reconcile wave64-p1 implementation + 5 mirror manifests + nested fixtureTest parity and run all gates."
 worktree_head: 68c3012ddaa18fd860040565188e402c32a30de9
 updated: 2027-01-01
 ---
