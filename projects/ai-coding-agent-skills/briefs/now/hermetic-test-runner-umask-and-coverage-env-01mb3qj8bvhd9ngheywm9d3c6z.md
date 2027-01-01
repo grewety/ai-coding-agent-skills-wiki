@@ -13,8 +13,8 @@ stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "I1 approved one correction for the verified archive and Git mode regressions and review gaps. Refreeze if required, rerun all gates and independent review, then apply F1 only on success. Vault isolation (#1300) stays frozen."
-worktree_head: dbf4f87c1139aacf39a23abe9dc79561b7101774
+next_action: "Preserved all three candidates. Review the I1 amendment on main before refreezing correction 7 of 7. Vault isolation (#1300) stays frozen."
+worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
