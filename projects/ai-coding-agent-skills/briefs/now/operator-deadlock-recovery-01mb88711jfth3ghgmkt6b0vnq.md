@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "R6 reviewed all 58 changed files and found 0 High, 5 Medium and 1 Low. Hold for Decision Card AF. Repeated grants, correction counts and limits, open planning obligations, finish readiness and archived push checks need a new correction and review grant. Keep publication and the three dependent changes paused."
+next_action: "AF1 authorized one local correction for all six R6 findings. Keep the existing cutoff and verify the six gates and OpenGrep before one standalone R7 review. Keep publication and the three dependent changes paused."
 worktree_head: 26a3852771abebb63c07c3b6208c4526aafb9bcc
 updated: 2027-01-01
 depends_on: none
