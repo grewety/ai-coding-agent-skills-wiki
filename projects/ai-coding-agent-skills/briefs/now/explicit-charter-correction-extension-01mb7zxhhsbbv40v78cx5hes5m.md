@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "Decision P pending. Opus R3 resolved F3 with zero findings. Verified the local plan-only commit, exact inputs and modes, mandatory validation and ledger. Two planning corrections consumed. Automatic approval review blocked recording execution authority beyond the plan-only grant. Hold before implementation. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+next_action: "P1 approved the exact frozen plan after zero-finding Opus R3. Local execution grant recorded. Verify delivery identity before dispatch and preserve all ledger charges. Stop at local finish-ready. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
 worktree_head: 364896193990ba5dfca6f65b529d6d7836d9aa98
 updated: 2027-01-01
 ---
