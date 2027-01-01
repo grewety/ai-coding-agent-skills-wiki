@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AL1 correction 13 committed. Extended suite passed with zero failures. Verify committed gates, retained native scope refusal and OpenGrep before one standalone R13. Keep publication and the three dependent changes paused."
+next_action: "Await Decision Card AM. R13 resolved both repair findings but reported a High on run token accounting across phases and candidates and a Medium on finish custody with a custom records layout. Native capture still refused the retained fixture paths. AL1 is exhausted. Hold publication and all three dependent changes."
 worktree_head: c56b96515d55a4f5a53b285089661aa2522ba8fc
 updated: 2027-01-01
 depends_on: none
