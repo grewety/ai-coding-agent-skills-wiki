@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "Operator requests two additional cycles and local continuation with Low F4 open. Fix the wording before publication. Installed proof and exhausted limits still hold freeze. Preserve the P1 draft, revised plan and ledger pending independent recovery. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+next_action: "Recovery custody recorded (assess-2, cycles +2/+2, disposition F4 at head d2ca0990); t13y dispatched on wave64-qr2 for F4 wording repair and revalidation before R5 review, F4 closure, freeze, and P1."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
