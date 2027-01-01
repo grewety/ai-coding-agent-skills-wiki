@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Operator AD1 authorized one bounded fifth correction for all four R4 findings with end-to-end lifecycle tests, all six gates, a clean OpenGrep scan and one standalone full R5. Keep all review records intact, publication paused and the three dependent changes held."
-worktree_head: e123a8fa00c930cae727bf41055ccf4dafa6a513
+next_action: "Correction 5 passed the six committed gates and the changed-code OpenGrep scan. Verify detached evidence and run the single standalone R5 authorized by AD1. Keep publication and the three dependent changes paused."
+worktree_head: c8171504dd95092e20259b0b7eddf67a24b09f53
 updated: 2027-01-01
 depends_on: none
 ---
