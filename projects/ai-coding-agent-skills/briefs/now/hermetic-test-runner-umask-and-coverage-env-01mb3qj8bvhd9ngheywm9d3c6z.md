@@ -9,11 +9,11 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: implementing
+stage: review
 priority: 14
 depends_on: none
 prs: []
-next_action: "I1 implementation committed with the task unchecked. Verify the full matrix, captured gates and sealed review before any checkbox-only completion. Vault isolation (#1300) remains frozen."
+next_action: "Decision J pending. I1 exhausted correction 7 of 7 and four review invocations. Two verified Git link regressions remain, and the second opinion timed out. Hold F1 and leave the task unchecked. Vault isolation (#1300) stays frozen."
 worktree_head: 7a9e80041ead0663751bd5f4374c485a28d34ff6
 updated: 2027-01-01
 brief_review_status: approved
