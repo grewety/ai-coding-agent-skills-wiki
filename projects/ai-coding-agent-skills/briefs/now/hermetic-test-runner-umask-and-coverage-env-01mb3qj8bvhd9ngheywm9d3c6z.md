@@ -13,7 +13,7 @@ stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "Decision K pending. J1 draft passed strict validation. Charter-v1 stopped before review at 3 of 3 plan corrections and the frozen I1 contract has used 7 of 7 implementation corrections. Preserve all four heads and the unchecked draft. Hold F1 and vault isolation (#1300)."
+next_action: "K1 approved. Hold the validated, unchecked J1 draft pending verified integration of explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m. Preserve all four heads and the full ledger. Hold F1 and vault isolation (#1300)."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 brief_review_status: approved
