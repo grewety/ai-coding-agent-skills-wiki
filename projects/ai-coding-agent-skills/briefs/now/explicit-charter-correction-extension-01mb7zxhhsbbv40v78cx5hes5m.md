@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "Decision N pending. Opus found two Low ambiguities. MiniMax confirmed both and identified two related gaps. The corrected design and delta passed 41 strict checks and required issue validation. Three Claude help probes failed before R2 launch. Retain the same reviewer, ledger and pending first correction. Hold test-runner isolation (#1289) and vault isolation (#1300)."
+next_action: "Decision O pending. Pinned Opus R2 replay verified and resolved F1 and F2. Low F3 needs a rule for counting a verified receipt when live acceptance is refused. Both admitted planning rounds are used. Preserve the ledger and one of three corrections consumed. Hold before freeze, with test-runner isolation (#1289) and vault isolation (#1300) still paused."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
