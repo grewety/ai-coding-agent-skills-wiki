@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: planning
 prs: []
-next_action: "Draft validated and first review packet verified offline. Hold for explicit operator permission to send that unpublished packet to Anthropic for read-only review. No review consumed. Require independent review and verified integration before use. Keep charter correction (#1301) and the other changes held."
+next_action: "First independent review consumed. Replay blocked on four Low findings. Clarify assessment accounting at exhaustion, operator key and revocation custody, conflicting grants and the synthetic example. Require fresh validation and separately authorized review before freeze. Keep the three earlier changes held."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 depends_on: none
