@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Correction 8 for R7 M1 and M2 is committed locally. Verify the gates and run one final standalone R8 with the archive convention and candidate gate in context. Keep publication and the three dependent changes paused."
+next_action: "R8 confirmed R7 M1 and M2 resolved and accepted archive-time promotion for M3. Hold for Decision Card AH. Two new Medium findings concern unequal correction ceilings and content-bound approvals. One Low concerns missing push-trigger context. No further review or correction authorized. Keep publication and the three dependent changes paused."
 worktree_head: 948f552047fd59d508d5a044d42f5297ac016bea
 updated: 2027-01-01
 depends_on: none
