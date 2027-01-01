@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AM1 grants correction 14 for the R13 token accounting and finish custody findings after Supervisor rotation. Retain the two fixture permissions and separate native refusal. Require six gates, zero extended failures, clean OpenGrep and one standalone R14. Keep publication and the three dependent changes paused."
-worktree_head: c56b96515d55a4f5a53b285089661aa2522ba8fc
+next_action: "Correction 14 (dc6e5bc3) passed all six detached gates, 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R14 returned High 0, Medium 1 (live allowance/reviewRecovery/sharedCorrectionLimit still read unreconciled held runTokens after phase/candidate change), Low 0. Decision Card AN pending operator decision; keep publication and #1301/#1289/#1300 held."
+worktree_head: dc6e5bc387bd011002e7d18e9ed2610aeee5396f
 updated: 2027-01-01
 depends_on: none
 ---
