@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: operator-deadlock-recovery
 change_id: operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq
-github_issue: 1302
+github_issue: "1302"
 scope_specs: openspec-planning-and-freeze, contained-independent-review, delivery-preflight-automation
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/, skills/software-development/openspec-delivery/, openspec/specs/openspec-planning-and-freeze/spec.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, tests/approach-convergence.test.mjs, tests/orchestration-corrections.test.mjs, tests/review-candidate.test.mjs, tests/review-direct-receipts.test.mjs, tests/operator-workflow.test.mjs, tests/delivery-preflight.test.mjs, tests/low-touch-delivery.test.mjs, tests/low-touch-review.test.mjs, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, .cursor-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, docs/openspec-review-configuration.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/external-verification.test.mjs, tests/openspec-routing.test.mjs
-lane: now
+lane: shipped
 priority: 1
-status: brief
+status: shipped
 stage: finish
-prs: [1303]
+prs: "1303, 1304"
 next_action: "PR #1303 (0d6d04f5) passed Ubuntu and macOS CI and 8/12 Windows shards, but failed 4 Windows shards (3/12, 9/12, 10/12, 11/12) on two Windows-only test issues: (1) tests/low-touch-review.test.mjs:1266 skipped chmod(entryFile, 0o400) on win32 before sealed readClosed check; (2) tests/delivery-runtime-setup.mjs:43-44 sets XDG_CONFIG_HOME outside USERPROFILE without APPDATA/LOCALAPPDATA, tripping resolveRecordsLayout private-profile guard when recoveryBoundary runs on local commands. Decision Card AT pending operator approval for bounded PR-fix commit; #1301/#1289/#1300 remain held."
 worktree_head: 0d6d04f51dee5ef1d715eb416def488a62416686
 updated: 2027-01-01
 depends_on: none
+shipped_date: 2027-01-01
+shipped_commit: a8e2e1a89c96b001660d11887f642021868e073b
+review_gates_required: none
+receipt_sha256: c868ead3e91096c9ff1d2ba3631797637596ca217249ccff54eda2b41a155c30
+summary: "Add operator-selected deadlock recovery cycles, Low-finding deferral custody, and replay/status closure"
 ---
 
 # Change Brief: Recover stalled delivery with operator-selected additional cycles
