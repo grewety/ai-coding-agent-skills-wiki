@@ -9,7 +9,7 @@ scope_specs: contained-independent-review
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/bounded-worker.py, tests/review-direct-runtime.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/bounded-worker.test.mjs, openspec/specs/contained-independent-review/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 priority: 11
 depends_on: none
-lane: later
+lane: now
 status: brief
 stage: brief
 prs: []
