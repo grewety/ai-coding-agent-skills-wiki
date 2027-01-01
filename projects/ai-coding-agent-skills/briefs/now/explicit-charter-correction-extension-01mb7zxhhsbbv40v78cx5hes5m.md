@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "Hold before freeze. S1 review verified one open Low finding (F4) about naming the Claude core bundle as the version reference. All three corrections and four planning rounds are used. Preserve the P1 draft, revised plan and ledger pending operator disposition. No self-application, implementation, spec sync or publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+next_action: "Operator requests two additional cycles and local continuation with Low F4 open. Fix the wording before publication. Installed proof and exhausted limits still hold freeze. Preserve the P1 draft, revised plan and ledger pending independent recovery. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
@@ -25,6 +25,8 @@ updated: 2027-01-01
 Allow a Supervisor with separate, explicit operator authority to submit one further amended draft for independent charter review after the normal three planning corrections have been consumed. Test-runner isolation (#1289) reached this limit with a complete ledger and an approved implementation correction. Its previous plan still binds the old implementation ceiling.
 
 ## Scope
+
+The operator classified F4 as advisory for local progress. In the next authorized planning edit, name the Claude marketplace’s `openspec-development` entry as the version reference for the five mirrors. Require independent verification before publication. See [[operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq]] for recovery of the exhausted planning and review allowances. This disposition preserves the original review and grants no bypass.
 
 Keep the extension rule in the autonomous review package. Carry its evidence through the sealed approach request, packet identity, receipt and replay. Check the independently held grant at the OpenSpec delivery boundary. Cover both the portable reviewer and the actual delivery path, including a previously retained three-cycle record. Update the planning and freeze capability and current operator guidance.
 

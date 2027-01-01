@@ -1,0 +1,53 @@
+---
+title: Change Brief — Recover stalled delivery with operator-selected additional cycles
+type: brief
+project: ai-coding-agent-skills
+slug: operator-deadlock-recovery
+change_id: operator-deadlock-recovery-01mb88711jfth3ghgmkt6b0vnq
+github_issue: null
+scope_specs: openspec-planning-and-freeze, contained-independent-review, delivery-preflight-automation
+lane: next
+priority: 1
+status: brief
+stage: brief
+prs: []
+next_action: "Priority unblocker. Design independent recovery for already stalled changes and reconcile advisory findings with selected proof before applying it to the charter correction (#1301)."
+worktree_head: null
+updated: 2027-01-01
+---
+
+# Change Brief: Recover stalled delivery with operator-selected additional cycles
+
+## Goal
+
+Let the operator request a bounded way forward whenever delivery stalls, including after a correction or review limit is reached. Let the operator choose how many additional cycles to authorize. Keep useful local work moving when the only remaining issue is advisory, while ensuring the issue is fixed before publication.
+
+The first case is [[explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m]] (charter correction, #1301). The operator requested two further cycles. The fourth review found a real wording issue, F4. The intended version is already determined by the repository packaging rules. Name the Claude marketplace’s `openspec-development` entry as the reference for the five mirrors in the next authorized proposal edit. Keep F4 visible until independently verified.
+
+## Scope
+
+Provide one operator-facing recovery procedure for planning, implementation and review, including resumed work. Diagnose the actual stop and report which limits bind before asking for a decision. Show consumption, remaining time and spend, proposed additional cycles, new totals and what the next action would be. Report non-cycle blockers separately.
+
+Allow a fresh, independent, read-only reviewer from another model family to assess whether the approach is sound, the remedy is feasible and a Low finding can safely wait. The reviewer must see the exact held inputs, findings and relevant project rules under an authorized disclosure. Require qualified routing and a recorded assessment. The operator owns the grant. An endorsement alone changes no authority.
+
+Separate two decisions. A cycle grant adds a positive, finite operator-selected count to the named phase and explicitly covered review allowance. A finding disposition allows bounded local progress while a particular grounded Low issue remains open. Either may be requested independently. Reconcile the generic charter, selected proof replay, freeze, approval and dispatch checks so that a permitted deferral is preserved as such throughout. Keep ordinary clean approval distinct. Show the same disposition after restart.
+
+For Wave 64, demonstrate the requested transition from three consumed corrections and four consumed planning rounds to ceilings of five and six respectively. Treat these numbers as an example. Show how a proposal fix can receive fresh validation, exact review and reapproval without losing the previous plan or implementation draft. Coordinate with the one-amendment design in #1301 to avoid competing grants. Keep the general policy and its verification independent of the held implementation.
+
+## Hard Invariants
+
+Only an authenticated, explicit operator decision may extend an exhausted allowance. Bind it to the exact change, phase, reviewed inputs, policy, evidence history, independent assessment, permitted actions, additional counts and expiry. Preserve all prior charges, findings, attempts and approvals. Consume each grant once across retries, crashes, concurrent claims and rotations. Never renew implicitly. A later request requires fresh evidence and a new decision.
+
+Defer only a verified in-scope Low finding that leaves the goal, implementation, safety and acceptance unambiguous. Record the remedy, owner, evidence and closure gate. Keep it open without changing its severity or reporting a clean review. Require the fix and independent verification before publication. Keep the OpenSpec task record authoritative.
+
+Do not extend time, cost, token, external disclosure, Git or publication authority by implication. Preserve exact approval for changed planning bytes. Fail closed on missing custody, substantive blockers, coverage gaps, security concerns, unclear scope or conflicting authority. A change cannot authorize itself. Support previously exhausted histories only after an independently verified policy is in effect.
+
+## Non-Goals
+
+No global ceiling increase, automatic retry loop, replacement identity to reset usage, blanket Low waiver, new reviewer credentials or model-specific dependency. No edits to historical receipts, no release authorization and no automatic resumption of unrelated held work.
+
+## Done Looks Like
+
+Replay the Wave 64 case offline. Show the original refusal, an independently authorized local continuation with F4 visibly open, the later wording fix, fresh review and exact reapproval, and refusal to publish while F4 remains unresolved. Prove a one-cycle grant, a two-cycle grant, a narrower grant, exhaustion and a second separately requested decision.
+
+Test missing, forged, revoked, stale, replayed and concurrent grants, reviewer disagreement, higher severity, changed inputs and exhausted unrelated budgets. Verify identical decisions in live delivery, offline replay and Supervisor resume. Keep limits and transitions owned in validated code and queryable from the CLI. Update the product specifications, tests and guidance together.

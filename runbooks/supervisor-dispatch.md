@@ -90,6 +90,12 @@ Apply the [Agent Dispatch Contract](agent-dispatch-contract.md) §3 matrix. Neve
   - Updating the active brief's frontmatter (`stage`, `next_action`, `prs`, `worktree_head`) and running `brief-ship` on closeout
   - Closing finished Driver panes
 
+### Operator-requested recovery from a deadlock
+
+When an operator asks to continue stalled work, identify the exact stop in the installed policy and separate the requested allowance from the effective one. Record the operator's requested number of additional cycles, the work each cycle would cover, and any related review limit. Preserve the existing change identity, evidence and charges. Use the owning project's verified recovery procedure when available. If it cannot admit the request, report the specific remaining blocker and keep unaffected work moving within its existing authority.
+
+Distinguish a Low finding that can safely wait from one that makes implementation ambiguous. Record the operator's disposition, the intended fix and the point at which it must be verified. Continue permitted local work where the active gate accepts that disposition. Keep deferred findings visible until independently verified. An operator's preference or another model's opinion cannot change a sealed verdict, authorize an external disclosure or replace a required proof.
+
 ## 4. 3-Strike Diagnostic Rule
 
 When diagnosing a local tool, pane, or gate failure without a clear root cause:
