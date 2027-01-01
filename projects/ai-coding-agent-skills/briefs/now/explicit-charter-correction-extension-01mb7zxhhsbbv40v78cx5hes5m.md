@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "K1 approved. Draft and validate the bounded extension for independent charter review. Keep test-runner isolation (#1289) and vault isolation (#1300) on hold."
+next_action: "Decision M pending. Draft passed 41 strict checks. Automatic approval review blocked proposal issue creation pending approval of the destination and text. Bind and revalidate before charter review. Hold test-runner isolation (#1289) and vault isolation (#1300)."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
