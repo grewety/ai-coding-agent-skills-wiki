@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Standalone R3 reviewed the full 58-file diff and all four packet eight tests. Three Medium findings block publication. Legacy USD recovery blocks review admission, corrected candidates cannot use additional review rounds, and source-only repairs cannot advance correction counts or close deferred findings. Hold for explicit authority for a fourth correction and a fresh review. Keep all three dependent changes paused."
+next_action: "Operator AC1 authorized a fourth scoped local correction for all three Medium findings and one standalone full R4 after all six gates and a clean OpenGrep scan. Preserve prior review records. Keep publication and the three dependent changes paused."
 worktree_head: 31ca26cc1d06be6f254187c38f96bc7224f52fea
 updated: 2027-01-01
 depends_on: none
