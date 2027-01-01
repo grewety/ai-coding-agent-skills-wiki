@@ -11,10 +11,10 @@ priority: 11
 depends_on: none
 lane: now
 status: brief
-stage: implementing
-prs: []
-next_action: "R3 charter-v1 planning review passed (Verdict: No findings), plan frozen at cc9d2f87a44904ea7747448ac43bfcd8fef84140, and auto-approved on-brief; Phase 2 Driver executing TDD implementation and Goal Contract gates."
-worktree_head: cc9d2f87a44904ea7747448ac43bfcd8fef84140
+stage: review
+prs: [1309]
+next_action: "R2 Claude Opus 5.6 exact-candidate review clean (Verdict: No findings), Opengrep 0 findings; PR #1309 opened at 060f7486; watching CI and Aikido checks."
+worktree_head: 060f7486789c0c409a34c76eace9de624b6e7679
 updated: 2027-01-01
 ---
 
