@@ -11,9 +11,9 @@ priority: 13
 depends_on: none
 lane: now
 status: brief
-stage: implementation
+stage: planning
 prs: []
-next_action: "P1 local dispatch passed all eight checks. Both regression paths reproduced the fourth-correction refusal. Monitor implementation and verify the committed candidate, gates and independent review. Hold current-spec promotion for separate authorization. No publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+next_action: "P1 paused before commit. The frozen scope omits five required core version pins. Preserve the draft and ledger pending a scope decision, renewed planning review and exact approval. Resolve fixture timing and two new Hermes findings before candidate review. Hold spec promotion and publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
 worktree_head: 364896193990ba5dfca6f65b529d6d7836d9aa98
 updated: 2027-01-01
 ---
