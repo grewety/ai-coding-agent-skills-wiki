@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Correction 16 (30a491fd) passed all six detached gates, 467 scoped + 60 docs + 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R16 closed at High 0, Medium 0, Low 2 (Low 1 offline same-ledger-phase advance clearing execution rounds/runTokens; Low 2 status with finishCheckpoint or planning open F4 throwing instead of returning hold status), 0 coverage gaps. Decision Card AP pending operator approval to fix both concrete Low findings before publication; keep publication and #1301/#1289/#1300 held."
-worktree_head: 30a491fd86607c7d7e9410f3e748960e42a4aaab
+next_action: "Correction 17 (f4f5f4ab) passed all six detached gates, 469 scoped + 60 docs + 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R17 resolved R16 L1 and L2 and closed at High 0, Medium 0, Low 1 (N1 liveRecoveryCard ignores state.spend rounds/reviews on a second corrections-only grant), 0 coverage gaps. Decision Card AQ pending operator approval to fix Low N1 before publication; keep publication and #1301/#1289/#1300 held."
+worktree_head: f4f5f4abf1737971cb38f81483cbab268dde3ef2
 updated: 2027-01-01
 depends_on: none
 ---
