@@ -13,8 +13,8 @@ stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "H1 approved a narrow exception for verified exact promotion of new specs with fail-closed regression tests and docs. Preserve both heads, refreeze on main, rerun all gates and independent review, then apply F1 only on success. Vault isolation (#1300) stays frozen."
-worktree_head: 61e6e2ed7e919fa18854852de9ca6b24ebad5c14
+next_action: "Both prior heads preserved. Review the H1 draft before freezing, run gates and independent review, then apply F1 only on success. Vault isolation (#1300) stays frozen."
+worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
