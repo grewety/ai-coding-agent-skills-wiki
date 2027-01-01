@@ -9,12 +9,12 @@ scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/deliv
 scope_specs: none
 lane: now
 status: brief
-stage: implementing
+stage: reviewing
 priority: 10
 depends_on: none
 prs: []
-next_action: "Brief-First and B1 plan frozen in the external store at 589ed7f after charter-v1 R2 resolved all three findings. Phase 2 implementation underway. Verify host checks, visual evidence and independent review before publication."
-worktree_head: 5732a87518de75b878dc874b6f1a0c4bffcd4891
+next_action: "Phase 2 completed locally on 43cbfe1 with four external tasks checked at 09341e0. Native host check passed. Preview uses the rendered tree with synthetic data in Edge. Independent Stage 2 review pending before publication."
+worktree_head: 43cbfe1231422a2cd5447c8777abb2829ef76c16
 updated: 2027-01-01
 ---
 
