@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AF1 authorized one local correction for all six R6 findings. Keep the existing cutoff and verify the six gates and OpenGrep before one standalone R7 review. Keep publication and the three dependent changes paused."
-worktree_head: 26a3852771abebb63c07c3b6208c4526aafb9bcc
+next_action: "AF1 correction 7 is committed locally. Verify all six gates and the clean OpenGrep scan on this commit, then run one standalone Claude Opus 5.6 R7 review via host OAuth. Keep publication and the three dependent changes paused."
+worktree_head: 706bd341c2cefec7156051c81c0ebc4e7adf4780
 updated: 2027-01-01
 depends_on: none
 ---
