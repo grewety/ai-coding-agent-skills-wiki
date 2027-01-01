@@ -7,15 +7,20 @@ change_id: radar-project-cards-and-inline-issues-01mb72ec21nss7k8hhfzbkwe8h
 github_issue: null
 scope_paths: mods/delivery-radar/delivery-settings.js, mods/delivery-radar/delivery-model.js, mods/delivery-radar/delivery-train-view.js, mods/delivery-radar/delivery-board.js, mods/delivery-radar/cockpit.js, mods/delivery-radar/check-delivery.cjs, mods/delivery-radar/check-cockpit.cjs, preview.png, README.md, README.zh-CN.md, RECIPE.md, RECIPE.zh-CN.md
 scope_specs: none
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: finish-ready
 priority: 10
 depends_on: none
-prs: []
+prs: "12"
 next_action: "Stage 2 R2 clean (Claude Opus 5.6 approve, 0 findings; Gemini Neon R1 + opengrep SAST clean) at 2be1c84. Awaiting operator publication Decision Card."
 worktree_head: 2be1c84301e534026d7ea293ce264008fba6458d
 updated: 2027-01-01
+shipped_date: 2027-01-01
+shipped_commit: 304b40b8a1e6b60e464373502e3a9a18a2104dca
+review_gates_required: none
+receipt_sha256: none
+summary: "Shipped bordered Brief-First project cards, quiet B1 spend footers, fail-closed cleanError host mapping, inline diagnostics, Overview issue cues, and dual-tab preview (PR #12)."
 ---
 
 # Change Brief: Per-project cards, inline diagnostics, Overview alerts and dual-tab preview
