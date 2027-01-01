@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: planning
 prs: []
-next_action: "V1 authorizes independent recovery planning in manual Wave 64. Use the integrated parent and separate limits. Keep charter correction (#1301) and the other changes held. Require independent review and verified integration before use."
+next_action: "Draft validated and first review packet verified offline. Hold for explicit operator permission to send that unpublished packet to Anthropic for read-only review. No review consumed. Require independent review and verified integration before use. Keep charter correction (#1301) and the other changes held."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 depends_on: none
