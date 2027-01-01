@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: frozen
+stage: implementing
 priority: 14
 depends_on: none
 prs: []
-next_action: "I1 plan approved after strict validation and clean charter review. Run correction 7 of 7, repeat all gates and require independent acceptance before F1. Vault isolation (#1300) stays frozen."
-worktree_head: 27d0a84a82829dcc65b7480116fb8705b4d0c4e2
+next_action: "I1 implementation committed with the task unchecked. Verify the full matrix, captured gates and sealed review before any checkbox-only completion. Vault isolation (#1300) remains frozen."
+worktree_head: 7a9e80041ead0663751bd5f4374c485a28d34ff6
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
