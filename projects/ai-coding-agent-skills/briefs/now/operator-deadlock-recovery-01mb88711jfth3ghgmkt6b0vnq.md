@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AL1 grants final correction 13 for both R12 planning repair findings, retaining both fixture permissions. Require six gates, zero extended failures, clean OpenGrep and one standalone R13. Preserve the native refusal separately. Keep publication and the three dependent changes paused."
-worktree_head: b52312d49541a7cb6997a2b838b40535ccfefea9
+next_action: "AL1 correction 13 committed. Extended suite passed with zero failures. Verify committed gates, retained native scope refusal and OpenGrep before one standalone R13. Keep publication and the three dependent changes paused."
+worktree_head: c56b96515d55a4f5a53b285089661aa2522ba8fc
 updated: 2027-01-01
 depends_on: none
 ---
