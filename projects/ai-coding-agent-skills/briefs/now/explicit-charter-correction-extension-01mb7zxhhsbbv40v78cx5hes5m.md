@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: frozen
 prs: []
-next_action: "R6 charter-v1 review passed (Verdict: No findings, zeroWaiver: true), plan frozen (68c3012ddaa18fd860040565188e402c32a30de9), short approval-reply (approve and run) recorded, and recovery-drafts/advance-unsigned.json verified; awaiting coordinator t13z signing to record 0000000008.json and dispatch P1 implementation in -qr1 worktree."
+next_action: "Ingested t13z signed advance-signed.json into 0000000008.json (head 7b15ace6, phase implementation, candidate 68c3012d). Paused at Decision Card A: installed #1302 openspec-delivery (26174fe9) rejects post-advance implementation dispatch (RECOVERY_UNVERIFIED / Missing current phase allowance, node_modules ignored check, and state.candidate pinned to plan SHA before C1)."
 worktree_head: 68c3012ddaa18fd860040565188e402c32a30de9
 updated: 2027-01-01
 ---
