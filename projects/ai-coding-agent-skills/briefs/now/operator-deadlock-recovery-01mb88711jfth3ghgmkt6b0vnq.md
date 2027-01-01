@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Await Decision Card AL. R12 found one Medium and one Low in planning repairs. A repair can record only one draft writer and skips the check for a conflict with the assessor who authorized the cycle. Six commands passed on the commit and detached tree. Native capture refused the retained fixture paths. AK1 is exhausted. Hold publication and all three dependent changes."
+next_action: "AL1 grants final correction 13 for both R12 planning repair findings, retaining both fixture permissions. Require six gates, zero extended failures, clean OpenGrep and one standalone R13. Preserve the native refusal separately. Keep publication and the three dependent changes paused."
 worktree_head: b52312d49541a7cb6997a2b838b40535ccfefea9
 updated: 2027-01-01
 depends_on: none
