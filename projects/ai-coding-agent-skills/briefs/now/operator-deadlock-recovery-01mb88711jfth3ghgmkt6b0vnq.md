@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Correction 5 passed the six committed gates and the changed-code OpenGrep scan. Verify detached evidence and run the single standalone R5 authorized by AD1. Keep publication and the three dependent changes paused."
+next_action: "Standalone R5 covered 58 files. Three Medium findings block review-only result acceptance, recording closeout evidence after resource limits and recovery across phases. Two fixable Low findings affect expired or revoked grants at work boundaries and Task-Guided source recovery. Hold for explicit operator authority for correction 6 and a fresh review. Keep publication and the three dependent changes paused."
 worktree_head: c8171504dd95092e20259b0b7eddf67a24b09f53
 updated: 2027-01-01
 depends_on: none
