@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Await Decision Card AK. R11 found one Medium on missing writer history and two Lows on assessor independence and repository defaults for external finish and archive. Six commands passed on the commit and detached tree. Native capture refused the retained fixture paths. AJ1 is exhausted. Hold publication and all three dependent changes."
+next_action: "AK1 grants correction 12 for all three R11 findings and retains both fixture permissions. Require six gates, zero extended failures, clean OpenGrep and one standalone R12. Preserve the native refusal separately. Keep publication and the three dependent changes paused."
 worktree_head: 709f712c529bee4456d3b1b9a32532e33e998286
 updated: 2027-01-01
 depends_on: none
