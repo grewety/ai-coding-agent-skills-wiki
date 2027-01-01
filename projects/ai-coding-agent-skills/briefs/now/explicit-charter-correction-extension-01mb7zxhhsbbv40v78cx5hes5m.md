@@ -11,9 +11,9 @@ priority: 13
 depends_on: none
 lane: now
 status: brief
-stage: planning
+stage: implementation
 prs: []
-next_action: "P1 approved the exact frozen plan after zero-finding Opus R3. Local execution grant recorded. Verify delivery identity before dispatch and preserve all ledger charges. Stop at local finish-ready. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+next_action: "P1 local dispatch passed all eight checks. Both regression paths reproduced the fourth-correction refusal. Monitor implementation and verify the committed candidate, gates and independent review. Hold current-spec promotion for separate authorization. No publication. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
 worktree_head: 364896193990ba5dfca6f65b529d6d7836d9aa98
 updated: 2027-01-01
 ---
