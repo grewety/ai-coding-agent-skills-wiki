@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "AH2 authorizes correction 9 for only the three R8 findings and their focused tests. Verify six gates and OpenGrep before one standalone R9 with archive context. Keep publication and the three dependent changes paused."
-worktree_head: 948f552047fd59d508d5a044d42f5297ac016bea
+next_action: "AH2 correction 9 is committed locally. Verify six gates and OpenGrep for R9. Include two extended test failures caused by missing push-trigger context in the review. Publication and the three dependent changes remain paused."
+worktree_head: 0c23c9f21cb6b45ae114ae0ffa865ce334ede6c0
 updated: 2027-01-01
 depends_on: none
 ---
