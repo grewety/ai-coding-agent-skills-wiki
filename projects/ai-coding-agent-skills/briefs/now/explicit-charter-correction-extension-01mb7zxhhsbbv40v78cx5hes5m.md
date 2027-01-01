@@ -13,7 +13,7 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "M1 issue verified and bound. Required issue metadata and all 41 strict checks passed. Verify planning custody and review the exact draft under the existing charter rules. Hold test-runner isolation (#1289) and vault isolation (#1300)."
+next_action: "Decision N pending. Opus found two Low ambiguities. MiniMax confirmed both and identified two related gaps. The corrected design and delta passed 41 strict checks and required issue validation. Three Claude help probes failed before R2 launch. Retain the same reviewer, ledger and pending first correction. Hold test-runner isolation (#1289) and vault isolation (#1300)."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
