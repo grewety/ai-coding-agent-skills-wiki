@@ -11,10 +11,10 @@ priority: 13
 depends_on: none
 lane: now
 status: brief
-stage: planning
+stage: frozen
 prs: []
-next_action: "qr2 F4 wording repair verified and recorded in recovery ledger (0000000006.json, head 37f4fe2d, corrections 4/5); R5 review prepare blocked at observeDirectRuntime (claude 2.1.357 --help spawns reg.exe on WSL2 with postLeaderGraceMs=0 -> surviving-descendants) — awaiting Decision Card A."
-worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
+next_action: "R6 charter-v1 review passed (Verdict: No findings, zeroWaiver: true), plan frozen (68c3012ddaa18fd860040565188e402c32a30de9), short approval-reply (approve and run) recorded, and recovery-drafts/advance-unsigned.json verified; awaiting coordinator t13z signing to record 0000000008.json and dispatch P1 implementation in -qr1 worktree."
+worktree_head: 68c3012ddaa18fd860040565188e402c32a30de9
 updated: 2027-01-01
 ---
 
