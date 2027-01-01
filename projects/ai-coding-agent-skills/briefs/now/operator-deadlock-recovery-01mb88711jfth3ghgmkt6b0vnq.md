@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Correction 18 (0d6d04f5) passed all six detached gates, 470 scoped + 60 docs + 386 extended tests (0 failures), and OpenGrep (0 findings). Standalone R18 resolved R17 N1 and closed at High 0, Medium 0, Low 1 (L1 multi-correction single-grant stale state.spend in pure convergenceDecision after first review settles), 0 coverage gaps. Decision Card AR pending operator choice to fix L1 or record as pure-function boundary before publication; keep publication and #1301/#1289/#1300 held."
+next_action: "AR2 recorded R18 Low L1 as an architectural pure-function boundary disposition for the PR body (0 High, 0 Medium, 1 Low, 0 coverage gaps on 0d6d04f5; all 6 detached gates, 470 scoped + 60 docs + 386 extended tests, and OpenGrep clean). Publication Decision Card AS presented for #1302; push/PR/merge and #1301/#1289/#1300 remain held until confirmed."
 worktree_head: 0d6d04f51dee5ef1d715eb416def488a62416686
 updated: 2027-01-01
 depends_on: none
