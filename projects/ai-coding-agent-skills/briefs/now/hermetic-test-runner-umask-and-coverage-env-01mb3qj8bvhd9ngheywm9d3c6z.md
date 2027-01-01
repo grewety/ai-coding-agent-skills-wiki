@@ -9,11 +9,11 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: finish-blocked
+stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "G1 corrected plan ancestry and preserved the reviewed tests. The single-change finish guard requires current spec promotion while main_spec_edits rejects it alongside the active delta. Matrix interrupted. Await Decision H on the policy conflict. Keep vault isolation (#1300) frozen."
+next_action: "H1 approved a narrow exception for verified exact promotion of new specs with fail-closed regression tests and docs. Preserve both heads, refreeze on main, rerun all gates and independent review, then apply F1 only on success. Vault isolation (#1300) stays frozen."
 worktree_head: 61e6e2ed7e919fa18854852de9ca6b24ebad5c14
 updated: 2027-01-01
 brief_review_status: approved
