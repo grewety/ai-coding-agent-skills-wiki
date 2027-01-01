@@ -13,8 +13,8 @@ lane: now
 status: brief
 stage: planning
 prs: []
-next_action: "Decision O pending. Pinned Opus R2 replay verified and resolved F1 and F2. Low F3 needs a rule for counting a verified receipt when live acceptance is refused. Both admitted planning rounds are used. Preserve the ledger and one of three corrections consumed. Hold before freeze, with test-runner isolation (#1289) and vault isolation (#1300) still paused."
-worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
+next_action: "Decision P pending. Opus R3 resolved F3 with zero findings. Verified the local plan-only commit, exact inputs and modes, mandatory validation and ledger. Two planning corrections consumed. Automatic approval review blocked recording execution authority beyond the plan-only grant. Hold before implementation. Keep test-runner isolation (#1289) and vault isolation (#1300) paused."
+worktree_head: 364896193990ba5dfca6f65b529d6d7836d9aa98
 updated: 2027-01-01
 ---
 
