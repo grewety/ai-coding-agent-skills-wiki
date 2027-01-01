@@ -9,11 +9,11 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: reviewing
+stage: implementing
 priority: 14
 depends_on: none
 prs: []
-next_action: "C1 charter passed. MiniMax-M4 confirmed all three Opus findings and added overlapping umask restoration. Correct wiki dry-run coverage, native root checks, fallback preconditions and mask restoration together, then re-gate before publication."
+next_action: "Final C1 correction in progress for wiki dry-run coverage, native root checks, fallback preconditions and overlapping umask restoration. Verify the full mask and coverage matrix, then run independent Stage 2 review on the corrected commit. Publication held."
 worktree_head: 8e510622ca84cde1002758a0b74397c0e2d814f6
 updated: 2027-01-01
 brief_review_status: approved
