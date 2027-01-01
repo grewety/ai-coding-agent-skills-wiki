@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Await Decision Card AJ. Standalone R10 found one Medium on implementer independence and two Lows on delegated finish work and missing repository context. All six commands passed separately under AI. Native capture refused the two fixture paths. No further correction, review or publication authorized. Keep all three dependent changes paused."
+next_action: "AJ1 grants correction 11 on the three R10 findings and retains both fixture permissions. Require six gates, zero extended failures, clean OpenGrep and one standalone R11. Preserve the native refusal separately. Keep publication and the three dependent changes paused."
 worktree_head: 71162582851a3b6e3a7afb8468dbf5543490e853
 updated: 2027-01-01
 depends_on: none
