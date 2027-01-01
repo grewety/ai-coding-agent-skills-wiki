@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Operator rejected AG1 and confirmed that current specs are promoted in the archive PR. Correction 8 covers only R7 M1 and M2 with two regressions. Verify the six gates and OpenGrep before one standalone R8. Keep publication and the three dependent changes paused."
-worktree_head: 706bd341c2cefec7156051c81c0ebc4e7adf4780
+next_action: "Correction 8 for R7 M1 and M2 is committed locally. Verify the gates and run one final standalone R8 with the archive convention and candidate gate in context. Keep publication and the three dependent changes paused."
+worktree_head: 948f552047fd59d508d5a044d42f5297ac016bea
 updated: 2027-01-01
 depends_on: none
 ---
