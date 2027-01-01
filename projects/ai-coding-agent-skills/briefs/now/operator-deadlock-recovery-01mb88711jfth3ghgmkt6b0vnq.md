@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "R8 confirmed R7 M1 and M2 resolved and accepted archive-time promotion for M3. Hold for Decision Card AH. Two new Medium findings concern unequal correction ceilings and content-bound approvals. One Low concerns missing push-trigger context. No further review or correction authorized. Keep publication and the three dependent changes paused."
+next_action: "AH2 authorizes correction 9 for only the three R8 findings and their focused tests. Verify six gates and OpenGrep before one standalone R9 with archive context. Keep publication and the three dependent changes paused."
 worktree_head: 948f552047fd59d508d5a044d42f5297ac016bea
 updated: 2027-01-01
 depends_on: none
