@@ -12,8 +12,8 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "Hold after the second authorized review timed out on packet eight. Partial reports flag six items. The installed policy requires a complete review, but only three of twenty packet slots remain. Preserve the candidate, all charges and the three earlier holds pending a separate recovery decision. No publication."
-worktree_head: 95c8355fefb2552a24d99ebcd6d7293f47514f0e
+next_action: "Correction 3 addresses the five distinct findings from the incomplete second review. Verify all six gates and the clean scan on the committed tree before one operator-authorized standalone full review, including the four test files from packet eight. Keep prior review records intact, all three dependent changes on hold and publication blocked."
+worktree_head: 31ca26cc1d06be6f254187c38f96bc7224f52fea
 updated: 2027-01-01
 depends_on: none
 ---
