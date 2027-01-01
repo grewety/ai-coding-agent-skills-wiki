@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: review
 prs: []
-next_action: "R7 reviewed 58 files and found 0 High, 3 Medium and 0 Low. Hold for Decision Card AG. Fix reopened obligations and previously charged cumulative usage under fresh authority. Current-spec promotion conflicts with the required candidate gate. Resolve scope before further implementation. Keep publication and the three dependent changes paused."
+next_action: "Operator rejected AG1 and confirmed that current specs are promoted in the archive PR. Correction 8 covers only R7 M1 and M2 with two regressions. Verify the six gates and OpenGrep before one standalone R8. Keep publication and the three dependent changes paused."
 worktree_head: 706bd341c2cefec7156051c81c0ebc4e7adf4780
 updated: 2027-01-01
 depends_on: none
