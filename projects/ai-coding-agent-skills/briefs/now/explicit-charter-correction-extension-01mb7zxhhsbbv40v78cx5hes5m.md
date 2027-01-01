@@ -11,10 +11,10 @@ priority: 13
 depends_on: none
 lane: now
 status: brief
-stage: brief
+stage: planning
 prs: []
-next_action: "K1 approved for separate local delivery. Verify clean checkouts and custody before claim. Hold test-runner isolation (#1289) until the framework change is integrated and verified."
-worktree_head: null
+next_action: "K1 approved. Draft and validate the bounded extension for independent charter review. Keep test-runner isolation (#1289) and vault isolation (#1300) on hold."
+worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 ---
 
