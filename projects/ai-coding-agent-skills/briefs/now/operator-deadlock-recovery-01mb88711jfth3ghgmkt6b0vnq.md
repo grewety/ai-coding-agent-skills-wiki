@@ -12,7 +12,7 @@ priority: 1
 status: brief
 stage: planning
 prs: []
-next_action: "First independent review consumed. Replay blocked on four Low findings. Clarify assessment accounting at exhaustion, operator key and revocation custody, conflicting grants and the synthetic example. Require fresh validation and separately authorized review before freeze. Keep the three earlier changes held."
+next_action: "Y1 re-review resolved all four Low findings. Strict validation and charter-v1 replay passed. The draft is ready for a separately authorized local freeze. Both review grants are spent. Keep the three earlier changes held pending verified integration."
 worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
 updated: 2027-01-01
 depends_on: none
