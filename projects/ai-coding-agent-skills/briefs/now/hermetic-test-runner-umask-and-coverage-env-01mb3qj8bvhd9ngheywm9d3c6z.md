@@ -9,11 +9,11 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: finish-ready
+stage: finish-blocked
 priority: 14
 depends_on: none
 prs: []
-next_action: "Await finish authority at 6f06d533. Opus Stage 2 R3 returned no findings or coverage limitations. Both E1 reproductions and all eight C1 runs passed. Keep vault isolation (#1300) sequenced until the shared test clears."
+next_action: "F1 authorized 6f06d533. Publication held for Decision G. The original freeze predates the C1 amendment, and the amended plan lacks an integrated parent. Single-change finish also requires current spec promotion before publication. Preserve the reviewed head and keep vault isolation (#1300) frozen."
 worktree_head: 6f06d5339ae511ec48d90f3a28531ed6d4cdb074
 updated: 2027-01-01
 brief_review_status: approved
