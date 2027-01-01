@@ -6,14 +6,14 @@ slug: observe-direct-runtime-post-leader-grace
 change_id: observe-direct-runtime-post-leader-grace-01mb9gnzhyyerdyd5m8aw26jnh
 github_issue: null
 scope_specs: contained-independent-review
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/bounded-worker.py, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-direct-supervisor.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-runtime.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/bounded-worker.py, tests/review-direct-runtime.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/bounded-worker.test.mjs, openspec/specs/contained-independent-review/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/autonomous-ai-agents/AGENTS.md, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 priority: 11
 depends_on: none
 lane: later
 status: brief
 stage: brief
 prs: []
-next_action: "Confirm planning authority and promote to Next to eliminate WSL2 interop surviving-descendants flakes during observeDirectRuntime metadata probes."
+next_action: "Approved (A2) for immediate Wave 65 execution from origin/main a8e2e1a8 while #1301, #1289, and #1300 remain held."
 worktree_head: null
 updated: 2027-01-01
 ---
@@ -32,10 +32,13 @@ On WSL2, `claude --help` spawns short-lived asynchronous Windows interop childre
    - Pass a bounded `postLeaderGraceMs` (e.g., `250ms`, capped tightly and matching `worker-handoff.mjs` conventions) in `superviseReview` payload when `metadata: true` (read-only `--help` / `--version` capability probes).
    - Keep `postLeaderGraceMs` strictly bounded inside `timeoutMs`, preserve subreaper/process-group reaping and `quiescent` verification after the grace window, and continue failing closed (`outcome=surviving-descendants`) if any descendant still survives past the bounded grace window.
    - Keep non-metadata review execution semantics unchanged (no grace relaxation on full reviewer runs or failing exits).
-2. **Regression tests (`tests/review-direct-receipts.test.mjs`, `tests/review-candidate.test.mjs`):**
+2. **Regression tests (`tests/review-direct-runtime.test.mjs`, `tests/bounded-worker.test.mjs`, `tests/review-direct-receipts.test.mjs`, `tests/review-candidate.test.mjs`):**
    - Reproduce a `metadata: true` probe whose leader exits `0` while a short-lived child exits ~50ms later, verifying it settles cleanly as completed/quiescent within the bounded grace window.
    - Verify a `metadata: true` probe whose child outlives the bounded grace window is still reaped and rejected fail-closed as `surviving-descendants`.
    - Verify non-metadata (`metadata: false`) runs retain zero post-leader grace.
+3. **Pre-approved mechanical companions & spec sync:**
+   - Update `openspec/specs/contained-independent-review/spec.md` for bounded metadata probe post-leader grace (`<= 250ms` on exit `0`).
+   - Bump `autonomous-implementation-review` `0.44.0 -> 0.44.1` and `.claude-plugin/marketplace.json` `autonomous-orchestration` `1.34.0 -> 1.34.1` (leaving `openspec-development` and the 5 single-root mirrors untouched at `1.34.0`), synchronizing `CHANGELOG.md`, `README.md`, `AGENTS.md`, `skills/autonomous-ai-agents/AGENTS.md`, `skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md`, `docs/environment-preparation.md`, `docs/claude-installation.md`, `docs/claude-reviewer.md`, `docs/openspec-installation.md`, `docs/openspec-workflow.md`, `docs/worker-runtime.md`, and packaging/release/documentation tests (`tests/claude-packaging.test.mjs`, `tests/well-known-skills.test.mjs`, `tests/release-notes.test.mjs`, `tests/documentation.test.mjs`).
 
 ## Hard Invariants
 
