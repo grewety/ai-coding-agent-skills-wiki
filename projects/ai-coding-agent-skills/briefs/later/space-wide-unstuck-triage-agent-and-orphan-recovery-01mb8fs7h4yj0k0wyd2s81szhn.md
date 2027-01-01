@@ -28,7 +28,7 @@ updated: 2027-01-01
 Extend `#1288`'s read-only recovery analyzer and `triage-recovery.mjs` into an **externally triggered, two-phase Space-Wide Unstuck Triage Agent** that detects and resolves multi-pane, cross-project, and manual-wave delivery stalls without weakening governance boundaries:
 
 1. **External Triggering (Never Relying on a Stuck Supervisor to Self-Detect):**
-   - Trigger from `wave-train-watchdog.mjs`, `wiki-heartbeat.mjs` (`heartbeat --all-projects`), or an explicit on-demand operator CLI (`unstuck --space <id>` / `--vault <root>`) whenever any confirmed stall condition holds across the vault/workspace:
+   - Trigger from `wave-train-watchdog.mjs` (generalizing beyond the hardcoded `owner.agent === "agy"` check so `agy`, `codex`, and `claude` Supervisors are all guarded uniformly across both Wave-Trains and manual waves), `wiki-heartbeat.mjs` (`heartbeat --all-projects`), or an explicit on-demand operator CLI (`unstuck --space <id>` / `--vault <root>`) whenever any confirmed stall condition holds across the vault/workspace:
      - *Silent-stop Supervisor:* idle Supervisor pane with 0 armed waits, no pending Decision Card, and non-terminal `briefs/now/` work.
      - *Orphaned ready Driver:* any vault project's `driver-handover.json` at `state: "ready"` / `ready-for-review` past threshold with no active owning Supervisor pane.
      - *Rotation-churn / yak-shave stall:* `>= N` Supervisor rotations on the same stage without stage advancement, or nested meta-blocker depth `>= 2`.
