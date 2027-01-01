@@ -13,7 +13,7 @@ stage: review
 priority: 14
 depends_on: none
 prs: []
-next_action: "Decision J pending. I1 exhausted correction 7 of 7 and four review invocations. Two verified Git link regressions remain, and the second opinion timed out. Hold F1 and leave the task unchecked. Vault isolation (#1300) stays frozen."
+next_action: "J1 approved. Retry the I1 second opinion and refreeze for correction 8 of 8. Require all gates and independent acceptance before F1. Vault isolation (#1300) stays frozen."
 worktree_head: 7a9e80041ead0663751bd5f4374c485a28d34ff6
 updated: 2027-01-01
 brief_review_status: approved
