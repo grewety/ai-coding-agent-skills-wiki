@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: planning
+stage: implementing
 priority: 14
 depends_on: none
 prs: []
-next_action: "Both prior heads preserved. Review the H1 draft before freezing, run gates and independent review, then apply F1 only on success. Vault isolation (#1300) stays frozen."
-worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
+next_action: "Strict validation and charter review passed with zero findings. Implement the H1 policy test first, repeat all gates and verify independent acceptance before F1. Vault isolation (#1300) stays frozen."
+worktree_head: 3b1cfb4fca43abeb6a323886dde11d7a66eba220
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
