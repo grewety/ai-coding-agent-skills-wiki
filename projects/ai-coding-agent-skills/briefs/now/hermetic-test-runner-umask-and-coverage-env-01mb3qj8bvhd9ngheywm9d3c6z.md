@@ -13,8 +13,8 @@ stage: implementing
 priority: 14
 depends_on: none
 prs: []
-next_action: "Strict validation and charter review passed with zero findings. Implement the H1 policy test first, repeat all gates and verify independent acceptance before F1. Vault isolation (#1300) stays frozen."
-worktree_head: 3b1cfb4fca43abeb6a323886dde11d7a66eba220
+next_action: "H1 committed. Verify the complete mask matrix and isolated gates, then obtain independent acceptance and protected readiness before F1. Vault isolation (#1300) stays frozen."
+worktree_head: dbf4f87c1139aacf39a23abe9dc79561b7101774
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
