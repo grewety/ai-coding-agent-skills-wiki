@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: post-advance-recovery-dispatch-and-candidate-bind
 change_id: post-advance-recovery-dispatch-and-candidate-bind-01mb9mwqpg3wtevqa5mv9d984x
-github_issue: 1308
+github_issue: "1308"
 scope_specs: openspec-planning-and-freeze
 scope_paths: skills/software-development/openspec-delivery/scripts/operator-recovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/operator-recovery.mjs, skills/software-development/openspec-delivery/scripts/delivery-control.mjs, skills/software-development/openspec-delivery/scripts/recovery-custody.mjs, tests/approach-convergence.test.mjs, skills/software-development/openspec-delivery/references/operator-recovery.md, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, .cursor-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 priority: 11
 depends_on: none
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: review
-prs: [1309]
+prs: "1309, 1310"
 next_action: "R2 Claude Opus 5.6 exact-candidate review clean (Verdict: No findings), Opengrep 0 findings; PR #1309 opened at 060f7486; watching CI and Aikido checks."
 worktree_head: 060f7486789c0c409a34c76eace9de624b6e7679
 updated: 2027-01-01
+shipped_date: 2027-01-01
+shipped_commit: 0ece3eb3cf198affbcb7c0166319b86b4a010f21
+review_gates_required: none
+receipt_sha256: none
+summary: "Fix post-advance recovery dispatch, un-exhausted source capacity, and initial C1 candidate binding across openspec-delivery 1.34.1 and autonomous-implementation-review 0.44.2."
 ---
 
 # Change Brief: Fix post-advance recovery dispatch and initial candidate binding
