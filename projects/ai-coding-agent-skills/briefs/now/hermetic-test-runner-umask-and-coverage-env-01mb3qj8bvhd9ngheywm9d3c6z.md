@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: frozen
+stage: verification
 priority: 14
 depends_on: none
 prs: []
-next_action: "G1 plan refrozen directly on main. Charter review passed without findings and six hashes match. Restore the reviewed tests, promote the current spec and verify the replacement before F1 publication. Vault isolation (#1300) stays frozen."
-worktree_head: 6f7136b3f5354602f13cf831e9038a54096d2e11
+next_action: "G1 replacement passes the candidate guard with the reviewed test tree and promoted current spec. Verify both masks and coverage, then independent review and protected F1 finish. Keep vault isolation (#1300) frozen."
+worktree_head: 61e6e2ed7e919fa18854852de9ca6b24ebad5c14
 updated: 2027-01-01
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
