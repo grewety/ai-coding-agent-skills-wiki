@@ -8,8 +8,8 @@ github_issue: 1321
 track: loop-improvement
 priority: 11
 depends_on: none
-scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs
-scope_specs: none
+scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, openspec/specs/native-test-scheduling/spec.md
+scope_specs: native-test-scheduling
 lane: now
 status: brief
 stage: brief
@@ -29,7 +29,7 @@ Update `scripts/shard-weights.json` (`calibration.blacksmithMacos`) and macOS sh
 
 ## Scope
 
-- `scripts/shard-weights.json`, `scripts/test-shard.mjs`, `tests/test-shard.test.mjs` (plus hosted macOS CI timing calibration from run `53251720752`).
+- `scripts/shard-weights.json`, `scripts/test-shard.mjs`, `tests/test-shard.test.mjs`, `openspec/specs/native-test-scheduling/spec.md` (plus hosted macOS CI timing calibration from run `53251720752`).
 
 ## Hard Invariants
 
