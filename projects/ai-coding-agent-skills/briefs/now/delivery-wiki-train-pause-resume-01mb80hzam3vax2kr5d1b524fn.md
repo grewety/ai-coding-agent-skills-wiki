@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-train-pause-resume
 change_id: delivery-wiki-train-pause-resume-01mb80hzam3vax2kr5d1b524fn
-github_issue: null
+github_issue: 1318
 priority: 15
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/README.md, packages/delivery-wiki-cli/package.json, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, docs/delivery-operations.md
 scope_specs: delivery-wiki-fleet-status
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 prs: []
-next_action: "Promote/dispatch to implement train-pause and train-resume CLI subcommands (unlocks radar-pause-resume-wave-controls)"
-worktree_head: null
+next_action: "Run Phase 1 /openspec-propose and freeze plan for #1318"
+worktree_head: 7a852e05bd4f525a164adc834f233a9c65e32803
 updated: 2027-01-02
 ---
 
