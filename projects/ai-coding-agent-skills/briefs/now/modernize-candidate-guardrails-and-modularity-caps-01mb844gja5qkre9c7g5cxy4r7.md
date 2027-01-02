@@ -9,12 +9,12 @@ scope_paths: scripts/limits.json, scripts/check-candidate.mjs, scripts/check-can
 scope_specs: openspec-integration, openspec-protected-finish, delivery-wiki, contained-independent-review, delivery-preflight-automation, delivery-preflight-and-parity, delivery-wiki-readiness, exclusive-worker-runtime, release-train-driver-runtime, intent-driven-adr
 lane: now
 status: active
-stage: proposing
+stage: blocked
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: []
-next_action: Phase 1 planning & proposal freeze (#1329)
+next_action: Resolve 20/20 packet exhaustion and R11 packet-gap/F1-F2 (Decision Card)
 worktree_head: 0c256fc251c740cd8b99945f8afec17244e478a2
 updated: 2027-01-02
 ---
