@@ -13,8 +13,8 @@ stage: finish
 priority: 15
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: [1315]
-next_action: "Stage 2 R3 No findings on ce1af2a4; PR #1315 opened and watching CI checks"
-worktree_head: ce1af2a40b4e69ebf8d40ba1b0dff88f1759d267
+next_action: "Pushed macOS test-fixture fix ae862c94 to PR #1315; watching CI checks"
+worktree_head: ae862c941668cd88980da3a39f98ebaf31b616f2
 updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.2-sol
