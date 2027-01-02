@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: herdr-core-wave-launch-and-batch-grant-cli
 change_id: herdr-core-wave-launch-and-batch-grant-cli-01mbaezft8c6s6np0qebqm5cnk
-github_issue: 1317
+github_issue: "1317"
 track: loop-improvement
 priority: 13
 depends_on: none
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/herdr-supervision/spec.md, openspec/specs/release-train-driver-runtime/spec.md, openspec/specs/release-train-supervision/spec.md, tests/herdr-selection.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: herdr-supervision, release-train-driver-runtime, release-train-supervision
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [1327]
+prs: "1327, 1328"
 next_action: "Watch PR #1327 CI checks and merge once clean"
 worktree_head: 65d5be8c74c9ce81b10c271e848274425feae8c1
 updated: 2027-01-02
+shipped_date: 2027-01-02
+shipped_commit: e592eca129f9a57151572b6fb48a13a8ac0c2537
+review_gates_required: none
+receipt_sha256: none
+summary: Add Herdr Core --wave-launch wave dispatch and --batch-grant atomic decision relay CLIs
 ---
 
 # Change Brief: Default CLI for multi-slot Herdr Core wave launch and batch decision grants
