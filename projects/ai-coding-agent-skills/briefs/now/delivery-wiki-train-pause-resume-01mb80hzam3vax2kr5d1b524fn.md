@@ -9,13 +9,13 @@ priority: 15
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/README.md, packages/delivery-wiki-cli/package.json, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, docs/delivery-operations.md
 scope_specs: delivery-wiki-fleet-status
-lane: next
+lane: now
 status: brief
 stage: brief
 prs: []
 next_action: "Promote/dispatch to implement train-pause and train-resume CLI subcommands (unlocks radar-pause-resume-wave-controls)"
 worktree_head: null
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Change Brief: Add delivery-wiki train-pause and train-resume CLI commands
