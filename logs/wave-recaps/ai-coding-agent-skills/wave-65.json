@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "project": "ai-coding-agent-skills",
+  "wave_id": "wave-65",
+  "date": "2027-01-02",
+  "state": "completed",
+  "authority": "none",
+  "evidence": {
+    "source": "wave65-verification.json",
+    "sha256": "fde55dd50f77218c34504b9d4081eba27dfe86fd0aa344782f471e83370e5faa"
+  },
+  "friction": {
+    "status": "measured",
+    "evidence": {
+      "source": "wave65-friction.json",
+      "sha256": "218eaa5c0e1cd4a72d81edf6f56229538a29637ad133d8c97f5f7733363149a7"
+    },
+    "receipt_retries": 0,
+    "counts": {
+      "receipt_retry": 0,
+      "cli_error": 1,
+      "schema_error": 0,
+      "shell_startup_race": 0,
+      "headroom_near_miss": 1,
+      "overlap_collision": 0,
+      "goal_drift": 0,
+      "scope_drift": 0,
+      "invariant_drift": 0,
+      "ci_failure": 1,
+      "security_finding": 0,
+      "governance_observation": 0
+    }
+  },
+  "headroom": {
+    "status": "unavailable",
+    "reason": "missing",
+    "legacy_reported": 1
+  },
+  "candidates": [
+    {
+      "change_id": "wave-cli-error-01mb9v4c00j6t1f1jh88era7g8",
+      "slug": "wave-cli-error",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "wave65-friction.json",
+        "sha256": "218eaa5c0e1cd4a72d81edf6f56229538a29637ad133d8c97f5f7733363149a7"
+      },
+      "status": "brief",
+      "gate": "full-delivery",
+      "detail": "Reproduce and correct the CLI error with a local fixture."
+    },
+    {
+      "change_id": "wave-ci-failure-01mb9v4c00yj1yyw970jg6zmeh",
+      "slug": "wave-ci-failure",
+      "kind": "ci_failure",
+      "count": 1,
+      "evidence": {
+        "source": "wave65-friction.json",
+        "sha256": "218eaa5c0e1cd4a72d81edf6f56229538a29637ad133d8c97f5f7733363149a7"
+      },
+      "status": "observation",
+      "gate": "human-required",
+      "detail": "Review the recorded CI failure."
+    }
+  ],
+  "provisional_hints": [
+    {
+      "change_id": "wave-cli-error-01mb9v4c00j6t1f1jh88era7g8",
+      "kind": "cli_error",
+      "count": 1,
+      "evidence": {
+        "source": "wave65-friction.json",
+        "sha256": "218eaa5c0e1cd4a72d81edf6f56229538a29637ad133d8c97f5f7733363149a7"
+      }
+    }
+  ],
+  "pitfalls_audit": {
+    "active_count": 7,
+    "target_max": 15,
+    "untracked_count": 0,
+    "shipped_fix_links": [],
+    "needs_pruning": false
+  },
+  "retrospective_notes_count": 14,
+  "retrospective_notes": {
+    "unexpected_footguns": [
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "planning",
+        "summary": "Verified #1302 Ed25519 recovery custody live end-to-end: canonical JSON requires trailing newline and every grant envelope requires spend matching verifySpend(); openspec-sign-pending skips *.done.json drafts cleanly."
+      },
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "planning",
+        "summary": "On WSL2, claude 2.1.357 --help asynchronously spawns two reg.exe interop processes (~36-45ms) while exiting in ~39ms; bounded-worker.py runs metadata probes with postLeaderGraceMs=0 and fails fail-closed with surviving-descendants (0/8 attempts)."
+      },
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "planning",
+        "summary": "In planning recovery (held.phase=planning), brief-continue is blocked and delivery-policy checks reviewAcceptance.reviewProof.statusSha256 === closure.receipt (r5) while assessProposal checks request.policy.target === context.target (r6); salvage a deterministic planning-freeze/approval helper for recovery transitions."
+      },
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "execution",
+        "summary": "Post-advance implementation dispatch deadlock in installed openspec-delivery (26174fe9): after 0000000008.json advances planning to implementation (0/3 corrections), deliveryCommand decision dispatch fails with RECOVERY_UNVERIFIED because allowance() demands an implementation cycles grant, candidate(WT) hits node_modules symlink, and state.candidate pins plan SHA before C1 exists."
+      },
+      {
+        "change_id": "post-advance-recovery-dispatch-and-candidate-bind-01mb9mwqpg3wtevqa5mv9d984x",
+        "phase": "finish",
+        "summary": "Windows shard 5/12 flaky 15s timeout in wave-train-runner-tick-helpers.mjs:32 pre-work denial (null !== job) on PR 1309; reran failed jobs."
+      },
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "implementation",
+        "summary": "Completed #1308 merge/archive/install and #1301 P1 implementation (861573c7, 0 opengrep findings, 0 Hermes added findings); hit context compaction after PR #1309 CI/archive + #1301 P1 launch, rotating to fresh 0%-context supervisor wave-65-r3 per AGENTS.md §9."
+      },
+      {
+        "change_id": "hermetic-test-runner-umask-and-coverage-env-01mb3qj8bvhd9ngheywm9d3c6z",
+        "phase": "planning",
+        "summary": "Discovered #1301 amendmentHistory() assumes constant final budget and charter across all entries in a historical charter settlement (e.g. #1289 i1 stepped budget 1->1->2->3 and clauses 3->3->4->4), causing Review identity or input drift on J1 amendment; pivoted #1289 J1 to #1302 operator-recovery and minted follow-up Later brief."
+      },
+      {
+        "change_id": "hermetic-test-runner-umask-and-coverage-env-01mb3qj8bvhd9ngheywm9d3c6z",
+        "phase": "finish",
+        "summary": "Quirks observed: install:local default Hermes profile hit conflicting hub registration for autonomous-implementation-review while native client updates succeeded; opengrep CLI required explicit Aikido cache binary path when absent from PATH; mcode lightweight mode expects stdin and strict JSON schema verification."
+      },
+      {
+        "change_id": "vault-scoped-wiki-records-root-01mb3nwb13v6tyf7k6e977w46p",
+        "phase": "finish",
+        "summary": "Windows pwsh npm install -g on WSL UNC tarball fails ENOENT unless staged in Windows TEMP first; mcode --output-schema fails exit 4 when inner prompt omits a schema-required field."
+      }
+    ],
+    "token_efficiency": [
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "planning",
+        "summary": "Always isolate record-recovery dry-runs under $RECORDS_ROOT/.dryrun-* with 0700 dirs, 0600 files, and synthetic ledgerIdentity so real review-ledger/ never collects stray .recovery anchors."
+      }
+    ],
+    "preventable_roundtrips": [
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "planning",
+        "summary": "prepare-r5.mjs copied r4 policy.target (522fafa2) instead of integrated origin/main (26174fe9), forcing a full R6 round (using retryGrant) because charterObservation enforces request.policy.target === context.target while recovery-custody requires ancestor(policy.integration, target)."
+      },
+      {
+        "change_id": "explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m",
+        "phase": "closeout",
+        "summary": "#1301 shipped (PR #1311 at 66bca558, archive PR #1312 at 079593c4). Friction: (1) Driver checked tasks.md [x] before advance(implementation->review), breaking planning().inputs check until amended back to [ ]; (2) mcode Option A timed out at 180s on 124KB diff (succeeded at 360s); (3) R3 post-rebase claude-opus-5-6 caught R3-1 recoveryBinding?.limit regression in orchestration-core.mjs:387; (4) t13z cwd in -qr1 kept -qr1 as orphan_worktree after ship."
+      }
+    ],
+    "speed_critical_path": [
+      {
+        "change_id": "hermetic-test-runner-umask-and-coverage-env-01mb3qj8bvhd9ngheywm9d3c6z",
+        "phase": "finish",
+        "summary": "J1 planning recovery (#1302) -> charter-v1 -> Phase 2 -> Stage 2 R1/R2 -> PR #1313 -> Archive PR #1314 shipped cleanly; batching gate-capture, PR creation, and check watches saved multiple roundtrips."
+      },
+      {
+        "change_id": "vault-scoped-wiki-records-root-01mb3nwb13v6tyf7k6e977w46p",
+        "phase": "finish",
+        "summary": "PR #1315 final run ae862c94 passed 17/17 checks in 5m44s (macOS 1/2 4m53s, macOS 2/2 4m55s, Windows peak 4m29s, Ubuntu 3m13s); Archive PR #1316 passed in 1m05s; Driver Phase 2 + R1/R2 fixes totaled ~40m + 3 Claude Opus 5.6 + 2 mcode MiniMax-M4 reviews."
+      }
+    ]
+  },
+  "retrospective": {
+    "speed_critical_path": "Wave 65 shipped 5 changes (#1305, #1308, #1301, #1289, #1300) cleanly across 5 Supervisor rotations (r1..r5). On #1300, Phase 2 took ~21m40s, R1+R2 bounded fixes ~18m40s, 3 Claude Opus 5.6 + 2 MiniMax-M4 reviews ~10m total, PR #1315 CI (17/17 checks) 5m44s (critical path macOS 1/2 4m53s & 2/2 4m55s; Windows peak shard 9/12 4m29s; Ubuntu 3m13s), and Archive PR #1316 1m05s. Earlier in Wave 65, #1308 unblocked post-advance recovery, #1301 shipped 4th charter correction, and #1289 resolved hermetic umask/coverage isolation.",
+    "preventable_roundtrips": "Three preventable roundtrips surfaced: (1) #1300 PR #1315 failed macOS 1/2 once because tests/xdg-records.test.mjs:206 passed fixture.home on darwin where /home is a system symlink (WIKI_SYMLINK); (2) run-readonly-review.mjs --client claude --host-auth exited 1 on Linux worktree route, falling back to inline node -e static zero-tool claude -p + mcode Option A prompt builders repeated across #1301/#1289/#1300 (prime candidate to salvage into a first-class CLI route in run-readonly-review.mjs); (3) rebasing #1300 after #1302/#1289 shifted AGENTS.md chain +96 B (to 24,526 B > 24,430 B) and shifted tests/delivery-operations-supervisor.test.mjs lines 846-851 -> 847-852, requiring a charter-v1 rebase block + 96 B cut. Earlier #1301 also hit tasks.md [x] checked pre-advance and Windows shard 5/12 15s flake on #1308.",
+    "token_efficiency": "Wave 65 rotated proactively across 5 visible Herdr Core agy panes (r1..r5) on compaction without losing continuity thanks to incremental retro-note capture. Static zero-tool claude -p (3 rounds: $1.08 + $1.26 + $1.03 on host OAuth) + mcode Option A (2 rounds, ~75k & ~92k tokens) caught 7 real defects in R1 and 1 Low + 1 Git-vault check in R2. Consolidating static zero-tool + mcode Option A prompt generation into run-readonly-review.mjs will eliminate repeated ad-hoc node -e scripting tokens.",
+    "unexpected_footguns": "1) macOS /home symlink breaking synthetic fixture.home test paths under assertUnlinkedPath; 2) pwsh.exe npm install -g failing ENOENT on C:\\wsl.localhost\\ UNC tarballs unless staged in $env:TEMP; 3) mcode --output-schema failing exit 4 when inner prompt text omits a required schema property; 4) install-local-skills.mjs default Hermes profile conflict on existing .hub registrations; 5) WSL2 claude --help async reg.exe descendant exit quirk (fixed by #1305); 6) #1301 amendmentHistory() assuming constant budget/clauses across historical stepped rounds (pivoted #1289 J1 to #1302 recovery).",
+    "headroom_pressure": "check:candidate on main (9d61af38/7a852e05) passes (ok: true) with 18 advisory headroom alerts: wiki-delivery-sync 58/60 files, release-train-supervisor 50/50 files, scripts approaching 50 KB (operator-recovery.mjs 47,533 B, review-spend.mjs 47,411 B, wiki.mjs 47,072 B, wiki-help.mjs 47,054 B, scaffold.mjs 46,140 B), specs > 38.25 KB (release-train-supervision 42,076 B, external-contribution-intake 41,526 B, delivery-wiki 41,502 B, contained-independent-review 41,487 B, release-train-pipeline 40,499 B), README.md 15,722 B, test-shard.mjs 927 L, win32 2/12 205,059 ms, and AGENTS.md chain cut to 24,419 B (near 24,576 B warn). Already tracked by modernize-candidate-guardrails-and-modularity-caps-01mb844gja5qkre9c7g5cxy4r7 in briefs/next/. runbooks/pitfalls.md stays at 7 [external] rules (<= 15).",
+    "unnecessary_interruptions": "Zero unnecessary operator interruptions across Wave 65 rotations r1..r5 under Wave-Train grant (auto_approve: true): #1301/#1289/#1300 executed planning recovery, charter-v1 checks, Phase 2, Stage 2 R1-R3 + mcode second opinions, PR CI fixes, merges, archives, and CLI syncs autonomously.",
+    "plan_overhaul_actions": "Shipped 5 changes (#1305, #1308, #1301, #1289, #1300) and updated @grewety/delivery-wiki@1.51.0 across WSL2 & Windows. Next: refresh wave-plan across eligible briefs/next/ (herdr-core-wave-launch-and-batch-grant-cli, delivery-wiki-train-pause-resume, modernize-candidate-guardrails-and-modularity-caps, portable-harness-capability-registry, rolling-slot-backfill-and-companion-batching, etc.) and mint/deduplicate any untracked Wave 65 friction (static zero-tool + mcode Option A integration in run-readonly-review.mjs, pwsh $env:TEMP cli-install helper) into briefs/later/ without inventing synthetic thresholds."
+  },
+  "drift": {
+    "scope": "shipped",
+    "requests": [
+      {
+        "request_id": "5e03f0b3161e0feff7c754407b6ae6ec7de756c46ebbc4a14ca72f5b84fce2cf",
+        "capability": "contained-independent-review",
+        "head": "7a852e05bd4f525a164adc834f233a9c65e32803",
+        "spec": "openspec/specs/contained-independent-review/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "b6aae31e76c8bb5a44d17d6fa58b555197d62e03f6039fa7633942e17d226463",
+        "capability": "delivery-wiki-fleet-status",
+        "head": "7a852e05bd4f525a164adc834f233a9c65e32803",
+        "spec": "openspec/specs/delivery-wiki-fleet-status/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "a351f3cf66dbe45e85552b8f134c8e57a4d47cea628156b9c28cc5f8c58f103f",
+        "capability": "delivery-wiki-onboarding",
+        "head": "7a852e05bd4f525a164adc834f233a9c65e32803",
+        "spec": "openspec/specs/delivery-wiki-onboarding/spec.md",
+        "paths": [
+          "AGENTS.md"
+        ]
+      },
+      {
+        "request_id": "980fb690f2b493752b2b6f3ae5a13001a14cb3e7103b3c7d10dda8a8cbdf0efd",
+        "capability": "external-contribution-intake",
+        "head": "7a852e05bd4f525a164adc834f233a9c65e32803",
+        "spec": "openspec/specs/external-contribution-intake/spec.md",
+        "paths": [
+          "AGENTS.md",
+          "plugin.json",
+          "skills/delivery-operations/release-train-supervisor/scripts/contribution-admission.mjs"
+        ]
+      },
+      {
+        "request_id": "b6a5ac419a4d46f41fc1cdd6d3fe3fa57a075830be21c8476974d5695d05e13b",
+        "capability": "openspec-planning-and-freeze",
+        "head": "7a852e05bd4f525a164adc834f233a9c65e32803",
+        "spec": "openspec/specs/openspec-planning-and-freeze/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "8c4efd5eaa274744737e5063c338b0cd08593ab10bf95a6681414d171c593442",
+        "capability": "test-runner-isolation",
+        "head": "7a852e05bd4f525a164adc834f233a9c65e32803",
+        "spec": "openspec/specs/test-runner-isolation/spec.md",
+        "paths": []
+      },
+      {
+        "request_id": "9c05ce775b11fe2e430166c4280fc8d0d4a8082819e1fc79fc07d4a1464163c3",
+        "capability": "xdg-records-layout",
+        "head": "7a852e05bd4f525a164adc834f233a9c65e32803",
+        "spec": "openspec/specs/xdg-records-layout/spec.md",
+        "paths": []
+      }
+    ],
+    "findings": [],
+    "complete": true,
+    "evidence": {
+      "source": "wave65-drift-results.json",
+      "sha256": "dcdd4b8d21090c8d85e0154b2a56e4af5740dd8940a073c1fbac46680d258284"
+    }
+  }
+}
