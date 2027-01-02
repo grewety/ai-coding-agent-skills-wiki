@@ -10,7 +10,7 @@ priority: 14
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/operator-recovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/operator-recovery.mjs, skills/software-development/openspec-delivery/scripts/low-touch-policy.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/low-touch-policy.mjs, tests/delivery-preflight.test.mjs, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-integration
-lane: later
+lane: next
 status: brief
 stage: brief
 prs: []

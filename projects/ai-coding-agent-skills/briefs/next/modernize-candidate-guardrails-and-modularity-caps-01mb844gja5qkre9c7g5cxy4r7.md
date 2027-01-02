@@ -11,12 +11,12 @@ lane: next
 status: brief
 stage: brief
 track: loop-improvement
-priority: 26
+priority: 10
 depends_on: none
 prs: []
-next_action: Ready for Wave dispatch to unblock release-train-supervisor (50/50) and wiki-delivery-sync (58/60)
+next_action: Ready for Wave 68 dispatch to unblock release-train-supervisor (50/50), wiki-delivery-sync (59/60), and specs (~44.9 KB)
 worktree_head: null
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Change Brief: Modernize candidate guardrails: keep platform caps hard, demote internal modularity caps
