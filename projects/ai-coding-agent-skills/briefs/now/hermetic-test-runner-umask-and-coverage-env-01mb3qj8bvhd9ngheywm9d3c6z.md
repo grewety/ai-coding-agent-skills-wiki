@@ -6,7 +6,7 @@ slug: hermetic-test-runner-umask-and-coverage-env
 change_id: hermetic-test-runner-umask-and-coverage-env-01mb3qj8bvhd9ngheywm9d3c6z
 github_issue: 1289
 scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cli-compatibility.mjs, tests/openspec-metadata.test.mjs, tests/git-environment.test.mjs, tests/wave-train-runner-tick-helpers.mjs, tests/native-test-scheduling.test.mjs, tests/delivery-operations-supervisor.test.mjs, openspec/specs/test-runner-isolation, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, CONTRIBUTING.md
-scope_specs: none
+scope_specs: test-runner-isolation
 lane: now
 status: brief
 stage: pr-open
