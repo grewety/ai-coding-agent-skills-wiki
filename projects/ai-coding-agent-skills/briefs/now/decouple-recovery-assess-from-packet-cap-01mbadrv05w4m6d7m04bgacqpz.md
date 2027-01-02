@@ -8,14 +8,14 @@ github_issue: "1330"
 track: loop-improvement
 priority: 14
 depends_on: none
-scope_paths: skills/software-development/openspec-delivery/scripts/operator-recovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/operator-recovery.mjs, skills/software-development/openspec-delivery/scripts/low-touch-policy.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/low-touch-policy.mjs, tests/delivery-preflight.test.mjs, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_paths: skills/software-development/openspec-delivery/scripts/operator-recovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/operator-recovery.mjs, skills/software-development/openspec-delivery/scripts/low-touch-policy.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/low-touch-policy.mjs, tests/delivery-preflight.test.mjs, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/plugin.json, README.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-integration
 lane: now
 status: in-progress
-stage: proposing
-prs: []
-next_action: "Run Phase 1 propose and charter-v1 freeze for #1330"
-worktree_head: 0c256fc251c740cd8b99945f8afec17244e478a2
+stage: pr-open
+prs: "1331"
+next_action: "Watch PR #1331 CI checks and merge once green"
+worktree_head: 78cabd8133cc9b558e12d9bf06e5c422403d2850
 updated: 2027-01-02
 ---
 
