@@ -13,9 +13,9 @@ lane: next
 status: brief
 stage: brief
 prs: []
-next_action: "Promote/dispatch after radar-project-cards-and-inline-issues ships and ai-coding-agent-skills brief delivery-wiki-train-pause-resume-01mb80hzam3vax2kr5d1b524fn lands in delivery-wiki"
+next_action: "Ready for Wave dispatch — radar-project-cards-and-inline-issues and #1318 (@grewety/delivery-wiki@1.52.0) both shipped"
 worktree_head: null
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Change Brief: Add pause-file Pause/Resume controls to Delivery Radar

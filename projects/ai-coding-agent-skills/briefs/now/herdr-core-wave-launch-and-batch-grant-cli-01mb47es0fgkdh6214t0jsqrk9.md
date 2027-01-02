@@ -14,7 +14,7 @@ lane: now
 status: active
 stage: proposing
 prs: []
-next_action: "Run Phase 1 /openspec-propose and freeze plan for #1317"
+next_action: "HOLD at Decision Card A (packets 20/20 after r11 F1..F17 fixes; planning backed up in r11-fixed-backup/)"
 worktree_head: 7a852e05bd4f525a164adc834f233a9c65e32803
 updated: 2027-01-02
 brief_review_status: approved
