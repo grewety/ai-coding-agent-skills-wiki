@@ -10,13 +10,18 @@ priority: 14
 depends_on: none
 scope_paths: skills/software-development/openspec-delivery/scripts/operator-recovery.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/operator-recovery.mjs, skills/software-development/openspec-delivery/scripts/low-touch-policy.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/low-touch-policy.mjs, tests/delivery-preflight.test.mjs, CHANGELOG.md, .claude-plugin/marketplace.json, plugin.json, .agents/plugins/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/marketplace.json, .cursor-plugin/plugin.json, README.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: openspec-integration
-lane: now
-status: in-progress
+lane: shipped
+status: shipped
 stage: pr-open
-prs: "1331"
+prs: "1331, 1332"
 next_action: "Watch PR #1331 CI checks and merge once green"
 worktree_head: 78cabd8133cc9b558e12d9bf06e5c422403d2850
 updated: 2027-01-02
+shipped_date: 2027-01-02
+shipped_commit: bdd0f6ebc80623ec32d642af91c7f9c04acfd906
+review_gates_required: none
+receipt_sha256: none
+summary: Decouple verified zero-packet assess-control recovery assessments from the 20-packet execution review cap and clarify settlement accounting.
 ---
 
 # Change Brief: Decouple lightweight recovery assess settlements from 20-packet ceiling
