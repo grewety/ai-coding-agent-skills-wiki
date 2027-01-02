@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: frozen
+stage: pr-open
 priority: 14
 depends_on: none
-prs: []
-next_action: "J1 plan frozen at c2a94cf2 (charter-v1 Opus 5.6 + mcode MiniMax-M4 clean); requesting t13z advance(planning -> implementation) for Phase 2."
-worktree_head: c2a94cf299300b7158f5c0905a952c55ba86dd3d
+prs: [1313]
+next_action: "PR #1313 opened (d5a0e79e); watching CI checks (verify, Aikido)."
+worktree_head: d5a0e79e5b6f5efda730ed39e15f54bacea87ad5
 updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
