@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: unblock-review-inputs-file-limit-and-large-test-diffs
 change_id: unblock-review-inputs-file-limit-and-large-test-diffs-01mbadrttnrz4mc1v8ym8wyq5w
-github_issue: 1322
+github_issue: "1322"
 track: loop-improvement
 priority: 12
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/run-implementer.mjs, tests/review-candidate.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: contained-independent-review
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [1325]
+prs: "1325, 1326"
 next_action: "Watch PR #1325 CI checks and merge once green"
 worktree_head: 9f66ab938b298da308a67a488b3198e8e889f7d7
 updated: 2027-01-02
+shipped_date: 2027-01-02
+shipped_commit: b0925d0797edc9ef2c57557bd0c038ecdae6d299
+review_gates_required: none
+receipt_sha256: none
+summary: "Review oversized top-level tests/*.mjs diffs via full-source scan with bounded change hunks"
 ---
 
 # Change Brief: Unblock review-inputs fileLimit for large modified test files
