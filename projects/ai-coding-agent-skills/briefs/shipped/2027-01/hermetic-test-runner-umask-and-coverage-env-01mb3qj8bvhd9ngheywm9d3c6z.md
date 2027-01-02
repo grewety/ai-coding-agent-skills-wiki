@@ -7,12 +7,12 @@ change_id: hermetic-test-runner-umask-and-coverage-env-01mb3qj8bvhd9ngheywm9d3c6
 github_issue: 1289
 scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cli-compatibility.mjs, tests/openspec-metadata.test.mjs, tests/git-environment.test.mjs, tests/wave-train-runner-tick-helpers.mjs, tests/native-test-scheduling.test.mjs, tests/delivery-operations-supervisor.test.mjs, openspec/specs/test-runner-isolation, scripts/check-candidate.mjs, tests/check-candidate.test.mjs, CONTRIBUTING.md
 scope_specs: test-runner-isolation
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
 priority: 14
 depends_on: none
-prs: [1313]
+prs: "1313, 1314"
 next_action: "PR #1313 opened (d5a0e79e); watching CI checks (verify, Aikido)."
 worktree_head: d5a0e79e5b6f5efda730ed39e15f54bacea87ad5
 updated: 2027-01-02
@@ -26,6 +26,11 @@ brief_review_2_by: agy-gemini-4-neon-high
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 9a3c8632f23c16760cb02ea616ce2f9a2cc638d2befe0b807a1a15247289bad7
 brief_review_2_family: gemini
+shipped_date: 2027-01-02
+shipped_commit: e5f3bdfff79e3beec9532713fc3406c1ac4f0775
+review_gates_required: none
+receipt_sha256: none
+summary: Normalized permissive POSIX umask in test-shards and isolated child NODE_V8_COVERAGE while enforcing strict candidate delta-matching for new capability promotions.
 ---
 
 # Change Brief — Enforce hermetic umask and NODE_V8_COVERAGE child-env isolation in test suites
