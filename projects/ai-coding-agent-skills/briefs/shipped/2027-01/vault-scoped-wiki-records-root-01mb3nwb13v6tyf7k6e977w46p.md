@@ -4,15 +4,15 @@ type: brief
 project: ai-coding-agent-skills
 slug: vault-scoped-wiki-records-root
 change_id: vault-scoped-wiki-records-root-01mb3nwb13v6tyf7k6e977w46p
-github_issue: 1300
+github_issue: "1300"
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold-paths.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-env-probe.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-contribution-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-check.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-context.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-issue-intake.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-brief-grooming.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-vault-lock.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-runtime.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/local-config.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/wiki-delivery-sync/references/local-environment-onboarding.md, skills/delivery-operations/wiki-delivery-sync/references/bootstrap-and-migration.md, skills/delivery-operations/wiki-delivery-sync/references/runtime-provenance.md, skills/delivery-operations/wiki-delivery-sync/templates/vault-local.md, skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/references/contribution-analyst.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/xdg-records-layout/spec.md, openspec/specs/delivery-wiki-fleet-status/spec.md, openspec/specs/delivery-wiki-onboarding/spec.md, openspec/specs/external-contribution-intake/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-evaluation.test.mjs, tests/xdg-records.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-oss-pr-lifecycle.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, docs/delivery-operations.md, docs/claude-installation.md, docs/environment-preparation.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/openspec-operator-runbook.md, AGENTS.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, README.md, CHANGELOG.md
 scope_specs: xdg-records-layout, delivery-wiki-fleet-status, delivery-wiki-onboarding, external-contribution-intake
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: finish
 priority: 15
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
-prs: [1315]
+prs: "1315, 1316"
 next_action: "Pushed macOS test-fixture fix ae862c94 to PR #1315; watching CI checks"
 worktree_head: ae862c941668cd88980da3a39f98ebaf31b616f2
 updated: 2027-01-02
@@ -26,6 +26,11 @@ brief_review_2_by: agy-gemini-4-neon-medium
 brief_review_2_at: 2026-12-31
 brief_review_2_sha256: 94766cc0399bcf0695e2a65373095fe426194d87ea327e34929125b56ce2dda1
 brief_review_2_family: gemini
+shipped_date: 2027-01-02
+shipped_commit: 7a852e05bd4f525a164adc834f233a9c65e32803
+review_gates_required: none
+receipt_sha256: none
+summary: "Isolated default standalone records_root per vault for projects/wiki across readers, writers, intake, fleet, env-probe, wiki-context, and isolated Supervisor dispatch"
 ---
 
 # Change Brief: Isolate default standalone records_root per vault for self-referential projects/wiki
