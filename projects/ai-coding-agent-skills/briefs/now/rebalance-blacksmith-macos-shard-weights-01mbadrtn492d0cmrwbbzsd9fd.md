@@ -12,10 +12,10 @@ scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shar
 scope_specs: native-test-scheduling
 lane: now
 status: brief
-stage: brief
-prs: []
-next_action: "Dispatch Phase 1 on fresh main (b4744667)"
-worktree_head: null
+stage: pr-open
+prs: [1323]
+next_action: "Watch PR #1323 CI checks and merge once green"
+worktree_head: e38d84b093d9283c4bdffa627778d85dcec8e355
 updated: 2027-01-02
 ---
 
