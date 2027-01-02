@@ -11,10 +11,10 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-st
 scope_specs: delivery-wiki-fleet-status
 lane: now
 status: active
-stage: proposing
-prs: []
-next_action: "Run Phase 1 /openspec-propose and freeze plan for #1318"
-worktree_head: 7a852e05bd4f525a164adc834f233a9c65e32803
+stage: pr-open
+prs: [1319]
+next_action: "Watch PR #1319 CI checks and merge once green"
+worktree_head: ee2eaba0924660723c4b67ebd62b75cd363a7953
 updated: 2027-01-02
 ---
 
