@@ -9,13 +9,13 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: xdg-records-layout, delivery-wiki-fleet-status, delivery-wiki-onboarding, external-contribution-intake
 lane: now
 status: brief
-stage: frozen
+stage: executing
 priority: 15
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: []
-next_action: "Plan frozen at 0395aab2 with zero charter-v1 R5 findings. Test-runner isolation (#1289) passed R3 but still overlaps tests/delivery-operations-supervisor.test.mjs. Hold Phase 2 until the path clears and recheck the integration base."
-worktree_head: 0395aab23f0ca254cfc6610d937020850e620db2
-updated: 2027-01-01
+next_action: "Rebased onto post-#1289 main (05bd6076 -> e830daaa); executing Phase 2 implementation -> Stage 2 review"
+worktree_head: e830daaa1ea659b5ec8bd876d4ae8bcad0c36897
+updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.2-sol
 brief_review_at: 2026-12-31
