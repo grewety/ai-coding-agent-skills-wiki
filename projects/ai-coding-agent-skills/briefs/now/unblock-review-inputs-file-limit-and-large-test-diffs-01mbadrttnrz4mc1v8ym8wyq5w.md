@@ -8,7 +8,7 @@ github_issue: 1322
 track: loop-improvement
 priority: 12
 depends_on: none
-scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/run-implementer.mjs, tests/review-candidate.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
+scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/run-implementer.mjs, tests/review-candidate.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, docs/claude-reviewer.md, docs/worker-runtime.md, docs/environment-preparation.md, docs/claude-installation.md, docs/openspec-installation.md, docs/openspec-workflow.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: contained-independent-review
 lane: now
 status: brief
