@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: delivery-wiki-train-pause-resume
 change_id: delivery-wiki-train-pause-resume-01mb80hzam3vax2kr5d1b524fn
-github_issue: 1318
+github_issue: "1318"
 priority: 15
 depends_on: none
 scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/wiki-fleet-status.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-help.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skills/delivery-operations/wiki-delivery-sync/SKILL.md, packages/delivery-wiki-cli/bin/delivery-wiki.mjs, packages/delivery-wiki-cli/README.md, packages/delivery-wiki-cli/package.json, openspec/specs/delivery-wiki-fleet-status/spec.md, tests/wiki-fleet-status.mjs, tests/delivery-operations.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, docs/delivery-operations.md
 scope_specs: delivery-wiki-fleet-status
-lane: now
-status: active
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [1319]
+prs: "1319, 1320"
 next_action: "Watch PR #1319 CI checks and merge once green"
 worktree_head: ee2eaba0924660723c4b67ebd62b75cd363a7953
 updated: 2027-01-02
+shipped_date: 2027-01-02
+shipped_commit: 094b16c7ae5216ed649723fba85b571a5fd7c170
+review_gates_required: none
+receipt_sha256: none
+summary: "Shipped train-pause and train-resume CLI commands (#1319) and archive (#1320)"
 ---
 
 # Change Brief: Add delivery-wiki train-pause and train-resume CLI commands
