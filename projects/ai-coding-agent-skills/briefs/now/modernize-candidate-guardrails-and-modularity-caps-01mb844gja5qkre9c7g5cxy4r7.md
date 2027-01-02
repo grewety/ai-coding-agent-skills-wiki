@@ -4,18 +4,18 @@ type: brief
 project: ai-coding-agent-skills
 slug: modernize-candidate-guardrails-and-modularity-caps
 change_id: modernize-candidate-guardrails-and-modularity-caps-01mb844gja5qkre9c7g5cxy4r7
-github_issue: null
+github_issue: "#1329"
 scope_paths: scripts/limits.json, scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, scripts/archive-change.mjs, scripts/run-readonly-review.mjs, skills/software-development/openspec-delivery/scripts/delivery-status.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, openspec/specs/openspec-integration/spec.md, openspec/specs/openspec-protected-finish/spec.md, openspec/specs/delivery-wiki/spec.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/exclusive-worker-runtime/spec.md, openspec/specs/release-train-driver-runtime/spec.md, openspec/specs/intent-driven-adr/spec.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, docs/, tests/check-candidate.test.mjs, tests/claude-packaging.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-preflight.test.mjs, tests/run-readonly-review.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/wiki-bootstrap-installers.test.mjs
 scope_specs: openspec-integration, openspec-protected-finish, delivery-wiki, contained-independent-review, delivery-preflight-automation, exclusive-worker-runtime, release-train-driver-runtime, intent-driven-adr
 lane: now
-status: brief
-stage: brief
+status: active
+stage: proposing
 track: loop-improvement
 priority: 10
 depends_on: none
 prs: []
-next_action: Ready for Wave 68 dispatch to unblock release-train-supervisor (50/50), wiki-delivery-sync (59/60), and specs (~44.9 KB)
-worktree_head: null
+next_action: Phase 1 planning & proposal freeze (#1329)
+worktree_head: 0c256fc251c740cd8b99945f8afec17244e478a2
 updated: 2027-01-02
 ---
 
