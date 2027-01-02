@@ -4,18 +4,23 @@ type: brief
 project: ai-coding-agent-skills
 slug: explicit-charter-correction-extension
 change_id: explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m
-github_issue: 1301
+github_issue: "1301"
 scope_specs: openspec-planning-and-freeze
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/orchestration-core.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-schemas.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-candidate.mjs, skills/software-development/openspec-delivery/scripts/operator-planning.mjs, tests/approach-convergence.test.mjs, tests/operator-workflow.test.mjs, tests/review-direct-receipts.test.mjs, tests/review-candidate.test.mjs, tests/orchestration-corrections.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/references/worker-handoff.md, skills/software-development/openspec-delivery/references/delivery-policy.md, openspec/specs/openspec-planning-and-freeze/spec.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, skills/software-development/AGENTS.md, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/claude-reviewer.md, docs/openspec-installation.md, docs/openspec-workflow.md, docs/worker-runtime.md, docs/openspec-operator-runbook.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, .agents/plugins/marketplace.json, .cursor-plugin/marketplace.json, plugin.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json
 priority: 13
 depends_on: none
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: implementing
-prs: []
+prs: "1311, 1312"
 next_action: "P1 Driver drv-1301-p1 committed 861573c7 in -qr1 (all Goal Contract checks green, Hermes v19 parity 0 added_findings, opengrep-cli 0/114 findings). Rotating to wave-65-r3 after context compaction; successor to check tasks.md checkbox vs initialCandidate planning-inputs invariant, draft/ingest advance(implementation->review), run R1 claude-opus-5-6 + mcode review, rebase onto 0ece3eb3, PR -> CI -> merge -> archive -> install -> brief-ship."
 worktree_head: 861573c7a33337fdbd2858ac4dc4ae8a4d7470c7
 updated: 2027-01-02
+shipped_date: 2027-01-02
+shipped_commit: 079593c4c67c70a20a8a0c3679065d132e723c47
+review_gates_required: none
+receipt_sha256: none
+summary: "Allow one explicitly authorized fourth charter correction after 3-cycle planning exhaustion across openspec-delivery 1.34.2 and autonomous-implementation-review 0.44.3 (PR #1311 at 66bca558, archived PR #1312 at 079593c4)."
 ---
 
 # Allow one explicitly authorized charter correction after exhaustion
