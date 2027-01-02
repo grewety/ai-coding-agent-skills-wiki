@@ -9,12 +9,12 @@ scope_paths: tests/test-shards.mjs, tests/test-shard.test.mjs, tests/openspec-cl
 scope_specs: none
 lane: now
 status: brief
-stage: planning
+stage: frozen
 priority: 14
 depends_on: none
 prs: []
-next_action: "K1/J1 planning recovery via #1302 operator-recovery in progress on 079593c4."
-worktree_head: 079593c4c67c70a20a8a0c3679065d132e723c47
+next_action: "J1 plan frozen at c2a94cf2 (charter-v1 Opus 5.6 + mcode MiniMax-M4 clean); requesting t13z advance(planning -> implementation) for Phase 2."
+worktree_head: c2a94cf299300b7158f5c0905a952c55ba86dd3d
 updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
