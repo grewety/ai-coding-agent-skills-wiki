@@ -13,9 +13,9 @@ stage: planning
 priority: 14
 depends_on: none
 prs: []
-next_action: "K1 approved. Hold the validated, unchecked J1 draft pending verified integration of explicit-charter-correction-extension-01mb7zxhhsbbv40v78cx5hes5m. Preserve all four heads and the full ledger. Hold F1 and vault isolation (#1300)."
-worktree_head: 522fafa290d9ad78cd15b34fe0c49d9f7ec95a31
-updated: 2027-01-01
+next_action: "K1/J1 planning recovery via #1302 operator-recovery in progress on 079593c4."
+worktree_head: 079593c4c67c70a20a8a0c3679065d132e723c47
+updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
 brief_review_at: 2026-12-31
