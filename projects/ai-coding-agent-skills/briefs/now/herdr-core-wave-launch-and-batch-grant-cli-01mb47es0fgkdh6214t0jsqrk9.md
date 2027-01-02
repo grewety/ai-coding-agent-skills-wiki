@@ -10,13 +10,13 @@ priority: 13
 depends_on: supervisor-stall-guard-and-herdr-alert-01mb5j2p8ttannb4my3q1dbvz2
 scope_paths: skills/delivery-operations/release-train-supervisor/scripts/herdr-core-launch.mjs, skills/delivery-operations/release-train-supervisor/scripts/driver-prompt.mjs, skills/delivery-operations/release-train-supervisor/scripts/herdr-windows-run.mjs, skills/delivery-operations/release-train-supervisor/scripts/handover-write.mjs, skills/delivery-operations/release-train-supervisor/references/herdr.md, skills/delivery-operations/release-train-supervisor/references/handover.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/delivery-operations/AGENTS.md, openspec/specs/herdr-supervision/spec.md, openspec/specs/release-train-driver-runtime/spec.md, openspec/specs/release-train-supervision/spec.md, tests/herdr-selection.test.mjs, tests/delivery-operations-supervisor.test.mjs, tests/delivery-operations-supervisor-runner-boundary.test.mjs, tests/delivery-operations-supervisor-runner-recovery.test.mjs, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, README.md, AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, docs/environment-preparation.md, docs/claude-installation.md, docs/delivery-operations.md, docs/openspec-workflow.md
 scope_specs: herdr-supervision, release-train-driver-runtime, release-train-supervision
-lane: next
+lane: now
 status: brief
 stage: brief
 prs: []
 next_action: "Run R2 dual-model brief review; promote after #1288 merges"
 worktree_head: null
-updated: 2026-12-31
+updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.3-astra
 brief_review_at: 2026-12-31
