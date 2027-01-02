@@ -15,7 +15,7 @@ status: brief
 stage: pr-open
 prs: [1327]
 next_action: "Watch PR #1327 CI checks and merge once clean"
-worktree_head: 9222f1e93b17c19aa726e81728b923f04b5baa0f
+worktree_head: 65d5be8c74c9ce81b10c271e848274425feae8c1
 updated: 2027-01-02
 ---
 
