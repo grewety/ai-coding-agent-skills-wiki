@@ -9,11 +9,11 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: xdg-records-layout, delivery-wiki-fleet-status, delivery-wiki-onboarding, external-contribution-intake
 lane: now
 status: brief
-stage: review
+stage: finish
 priority: 15
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
-prs: []
-next_action: "Stage 2 R2 items fixed at ce1af2a4 (2,618 tests + fleet pass); running Stage 2 R3 review"
+prs: [1315]
+next_action: "Stage 2 R3 No findings on ce1af2a4; PR #1315 opened and watching CI checks"
 worktree_head: ce1af2a40b4e69ebf8d40ba1b0dff88f1759d267
 updated: 2027-01-02
 brief_review_status: approved
