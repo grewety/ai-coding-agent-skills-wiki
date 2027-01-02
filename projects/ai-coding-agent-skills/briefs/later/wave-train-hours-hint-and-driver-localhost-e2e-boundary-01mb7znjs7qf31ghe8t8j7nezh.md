@@ -11,7 +11,7 @@ lane: later
 status: brief
 stage: brief
 priority: 23
-depends_on: herdr-core-wave-launch-and-batch-grant-cli-01mb47es0fgkdh6214t0jsqrk9
+depends_on: herdr-core-wave-launch-and-batch-grant-cli-01mbaezft8c6s6np0qebqm5cnk
 prs: []
 next_action: Confirm planning authority
 worktree_head: null

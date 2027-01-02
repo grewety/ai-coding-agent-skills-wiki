@@ -11,7 +11,7 @@ lane: next
 status: brief
 stage: brief
 priority: 23
-depends_on: supervisor-stall-guard-and-herdr-alert-01mb5j2p8ttannb4my3q1dbvz2, herdr-core-wave-launch-and-batch-grant-cli-01mb47es0fgkdh6214t0jsqrk9, opencode-readonly-reviewer-and-intake-diagnostics-01mb6f2ja0zx4wk2j60hkzj316, limits-driven-retrospective-and-pitfall-tags-01mb33xk9ctbwtwrdxzk8nfjzp
+depends_on: supervisor-stall-guard-and-herdr-alert-01mb5j2p8ttannb4my3q1dbvz2, herdr-core-wave-launch-and-batch-grant-cli-01mbaezft8c6s6np0qebqm5cnk, opencode-readonly-reviewer-and-intake-diagnostics-01mb6f2ja0zx4wk2j60hkzj316, limits-driven-retrospective-and-pitfall-tags-01mb33xk9ctbwtwrdxzk8nfjzp
 prs: []
 next_action: Ready in next/ (dual-model approved R15); launch after dependencies land
 worktree_head: null
