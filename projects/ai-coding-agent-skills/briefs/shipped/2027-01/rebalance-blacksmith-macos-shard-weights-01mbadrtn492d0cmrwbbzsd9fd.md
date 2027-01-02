@@ -4,19 +4,24 @@ type: brief
 project: ai-coding-agent-skills
 slug: rebalance-blacksmith-macos-shard-weights
 change_id: rebalance-blacksmith-macos-shard-weights-01mbadrtn492d0cmrwbbzsd9fd
-github_issue: 1321
+github_issue: "1321"
 track: loop-improvement
 priority: 11
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs, openspec/specs/native-test-scheduling/spec.md
 scope_specs: native-test-scheduling
-lane: now
-status: brief
+lane: shipped
+status: shipped
 stage: pr-open
-prs: [1323]
+prs: "1323, 1324"
 next_action: "Watch PR #1323 CI checks and merge once green"
 worktree_head: e38d84b093d9283c4bdffa627778d85dcec8e355
 updated: 2027-01-02
+shipped_date: 2027-01-02
+shipped_commit: 0f33b2eae1db393afb75ae41c48a369173c937f6
+review_gates_required: none
+receipt_sha256: none
+summary: "Calibrated calibration.blacksmithMacos from run 53251720752 and separated review hotspots in test-shard.mjs; PR #1323 passed all 15 Verify skills shards (macos 1/2 187s, macos 2/2 248s) and archive PR #1324 closed #1321."
 ---
 
 # Change Brief: Rebalance Blacksmith macOS test shard weights under 300s
