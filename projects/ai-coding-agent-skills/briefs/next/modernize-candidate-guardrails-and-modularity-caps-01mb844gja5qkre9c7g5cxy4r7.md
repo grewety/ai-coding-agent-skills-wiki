@@ -7,15 +7,15 @@ change_id: modernize-candidate-guardrails-and-modularity-caps-01mb844gja5qkre9c7
 github_issue: "#1329"
 scope_paths: scripts/limits.json, scripts/check-candidate.mjs, scripts/check-candidate-contracts.mjs, scripts/archive-change.mjs, scripts/run-readonly-review.mjs, scripts/AGENTS.md, skills/AGENTS.md, skills/software-development/openspec-delivery/scripts/delivery-status.mjs, skills/software-development/openspec-delivery/references/integration.md, skills/delivery-operations/wiki-delivery-sync/scripts/wiki-heartbeat.mjs, skills/delivery-operations/wiki-delivery-sync/scripts/scaffold.mjs, skills/delivery-operations/wiki-delivery-sync/references/wave-friction.md, skills/delivery-operations/release-train-supervisor/references/self-improvement-loop.md, skills/delivery-operations/release-train-supervisor/references/wave-train.md, skills/delivery-operations/wiki-delivery-sync/SKILL.md, skills/delivery-operations/release-train-supervisor/SKILL.md, skills/software-development/openspec-delivery/SKILL.md, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/delivery-operations/AGENTS.md, skills/software-development/AGENTS.md, skills/autonomous-ai-agents/AGENTS.md, openspec/specs/openspec-integration/spec.md, openspec/specs/openspec-protected-finish/spec.md, openspec/specs/delivery-wiki/spec.md, openspec/specs/contained-independent-review/spec.md, openspec/specs/delivery-preflight-automation/spec.md, openspec/specs/delivery-preflight-and-parity/spec.md, openspec/specs/delivery-wiki-readiness/spec.md, openspec/specs/exclusive-worker-runtime/spec.md, openspec/specs/release-train-driver-runtime/spec.md, openspec/specs/intent-driven-adr/spec.md, packages/delivery-wiki-cli/package.json, .claude-plugin/marketplace.json, README.md, AGENTS.md, CHANGELOG.md, docs/, tests/check-candidate.test.mjs, tests/claude-packaging.test.mjs, tests/delivery-operations-portfolio.test.mjs, tests/delivery-preflight.test.mjs, tests/run-readonly-review.test.mjs, tests/worktree-lifecycle.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs, tests/wiki-bootstrap-installers.test.mjs, tests/delivery-operations.test.mjs, tests/delivery-operations-env-probe.test.mjs, tests/delivery-operations-wave-train.mjs, tests/wiki-oss-pr-lifecycle.mjs
 scope_specs: openspec-integration, openspec-protected-finish, delivery-wiki, contained-independent-review, delivery-preflight-automation, delivery-preflight-and-parity, delivery-wiki-readiness, exclusive-worker-runtime, release-train-driver-runtime, intent-driven-adr
-lane: now
+lane: next
 status: active
-stage: blocked
+stage: shaped
 track: loop-improvement
 priority: 10
-depends_on: none
+depends_on: decouple-recovery-assess-from-packet-cap-01mbadrv05w4m6d7m04bgacqpz
 prs: []
-next_action: Resolve 20/20 packet exhaustion and R11 packet-gap/F1-F2 (Decision Card)
-worktree_head: 0c256fc251c740cd8b99945f8afec17244e478a2
+next_action: Re-stage issue 1329 after decouple-recovery-assess-from-packet-cap ships on main
+worktree_head: null
 updated: 2027-01-02
 ---
 
