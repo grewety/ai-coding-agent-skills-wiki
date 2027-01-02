@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: rebalance-blacksmith-macos-shard-weights
 change_id: rebalance-blacksmith-macos-shard-weights-01mbadrtn492d0cmrwbbzsd9fd
-github_issue: null
+github_issue: 1321
 track: loop-improvement
 priority: 11
 depends_on: none
 scope_paths: scripts/shard-weights.json, scripts/test-shard.mjs, tests/test-shard.test.mjs
 scope_specs: none
-lane: next
+lane: now
 status: brief
 stage: brief
 prs: []
-next_action: Ready for brief review and promotion to prevent >300s macOS shard timeouts
+next_action: "Dispatch Phase 1 on fresh main (b4744667)"
 worktree_head: null
 updated: 2027-01-02
 ---

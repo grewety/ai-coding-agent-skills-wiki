@@ -4,17 +4,17 @@ type: brief
 project: ai-coding-agent-skills
 slug: unblock-review-inputs-file-limit-and-large-test-diffs
 change_id: unblock-review-inputs-file-limit-and-large-test-diffs-01mbadrttnrz4mc1v8ym8wyq5w
-github_issue: null
+github_issue: 1322
 track: loop-improvement
 priority: 12
 depends_on: none
 scope_paths: skills/autonomous-ai-agents/autonomous-implementation-review/scripts/review-inputs.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/scripts/run-implementer.mjs, tests/review-candidate.test.mjs, skills/autonomous-ai-agents/autonomous-implementation-review/SKILL.md, skills/autonomous-ai-agents/AGENTS.md, CHANGELOG.md, .claude-plugin/marketplace.json, README.md, tests/claude-packaging.test.mjs, tests/well-known-skills.test.mjs, tests/release-notes.test.mjs, tests/documentation.test.mjs
 scope_specs: contained-independent-review
-lane: next
+lane: now
 status: brief
 stage: brief
 prs: []
-next_action: Ready to promote to stop review-candidate --prepare blocks on >128 KiB test files
+next_action: "Dispatch Phase 1 on fresh main (b4744667)"
 worktree_head: null
 updated: 2027-01-02
 ---
