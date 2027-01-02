@@ -13,8 +13,8 @@ stage: review
 priority: 15
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: []
-next_action: "Stage 2 R1 7 findings fixed at 34e7eb99 (2,617 tests pass); running Stage 2 R2 review"
-worktree_head: 34e7eb9955d14c8ca8c828cff20b46f0a772d5ec
+next_action: "Stage 2 R2 items fixed at ce1af2a4 (2,618 tests + fleet pass); running Stage 2 R3 review"
+worktree_head: ce1af2a40b4e69ebf8d40ba1b0dff88f1759d267
 updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.2-sol
