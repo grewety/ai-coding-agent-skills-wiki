@@ -12,10 +12,10 @@ scope_paths: skills/delivery-operations/release-train-supervisor/scripts/herdr-c
 scope_specs: herdr-supervision, release-train-driver-runtime, release-train-supervision
 lane: now
 status: brief
-stage: brief
-prs: []
-next_action: "Dispatch Phase 1 from seeded R11 planning in $RECORDS_ROOT/changes/herdr-core-wave-launch-and-batch-grant-cli-01mbaezft8c6s6np0qebqm5cnk/seeded-r11-planning/ on fresh main (b4744667)"
-worktree_head: null
+stage: pr-open
+prs: [1327]
+next_action: "Watch PR #1327 CI checks and merge once clean"
+worktree_head: 9222f1e93b17c19aa726e81728b923f04b5baa0f
 updated: 2027-01-02
 ---
 
