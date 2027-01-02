@@ -9,12 +9,12 @@ scope_paths: skills/delivery-operations/wiki-delivery-sync/scripts/lib.mjs, skil
 scope_specs: xdg-records-layout, delivery-wiki-fleet-status, delivery-wiki-onboarding, external-contribution-intake
 lane: now
 status: brief
-stage: executing
+stage: review
 priority: 15
 depends_on: default-concurrent-next-promotion-policy-01mb61rjb89s933nq65cta7wpc
 prs: []
-next_action: "Rebased onto post-#1289 main (05bd6076 -> e830daaa); executing Phase 2 implementation -> Stage 2 review"
-worktree_head: e830daaa1ea659b5ec8bd876d4ae8bcad0c36897
+next_action: "Phase 2 committed at 9d6aa4b3 (all 8 Goal Contract gates + npm test pass); running Stage 2 independent review"
+worktree_head: 9d6aa4b384f7ccc686adb2a35769c9d5eed260ea
 updated: 2027-01-02
 brief_review_status: approved
 brief_review_by: codex-gpt-6.2-sol
